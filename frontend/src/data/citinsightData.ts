@@ -412,6 +412,12 @@ export function mesclarMedicoesApi(
       case 'REDESIM_TEMPO_ABERTURA_HORAS':
         alvo.tempo_abertura_empresas_horas = med.valor;
         break;
+      case 'COLETA_ESGOTO_PCT':
+        alvo.coleta_esgoto_pct = med.valor;
+        break;
+      case 'IDEB_ANOS_INICIAIS':
+        alvo.ideb_anos_iniciais = med.valor;
+        break;
       default:
         break;
     }

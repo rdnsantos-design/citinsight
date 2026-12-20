@@ -1,8 +1,9 @@
 """Orquestrador sequencial dos coletores ETL do CitInsight.
 
-Executa os coletores da Onda 1 (IBGE + Siconfi) e da Torre 2 (Anatel + RedeSIM)
-em sequência, isolando exceções por fonte para que uma falha pontual não derrube
-o pipeline inteiro, e grava um log estruturado em JSON em `dados_brutos/`.
+Executa os coletores da Onda 1 (IBGE + Siconfi), Torre 1 (SNIS + Inep/IDEB) e
+Torre 2 (Anatel + RedeSIM) em sequência, isolando exceções por fonte para que
+uma falha pontual não derrube o pipeline inteiro, e grava um log estruturado em
+JSON em `dados_brutos/`.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from typing import Any, Callable
 
 from .anatel_redesim import executar_coleta_anatel_redesim
 from .ibge_siconfi import DADOS_BRUTOS_DIR, executar_coleta_ibge_siconfi
+from .snis_inep import executar_coleta_snis_inep
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +28,7 @@ CollectorFn = Callable[[], dict[str, Any]]
 
 def executar_todos_coletores(
     ano_referencia_siconfi: int = 2023,
+    ano_referencia_snis_inep: int = 2023,
     ano_referencia_torre2: int = 2024,
     log_path: Path | None = None,
 ) -> dict[str, Any]:
@@ -40,6 +43,10 @@ def executar_todos_coletores(
         (
             "ibge_siconfi",
             lambda: executar_coleta_ibge_siconfi(ano_referencia=ano_referencia_siconfi),
+        ),
+        (
+            "snis_inep",
+            lambda: executar_coleta_snis_inep(ano_referencia=ano_referencia_snis_inep),
         ),
         (
             "anatel_redesim",

@@ -26,6 +26,10 @@ from .services.etl.ibge_siconfi import (
     SILVER_ONDA1_PATH,
     executar_coleta_ibge_siconfi,
 )
+from .services.etl.snis_inep import (
+    SILVER_SNIS_INEP_PATH,
+    executar_coleta_snis_inep,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -56,11 +60,12 @@ class MedicaoOut(BaseModel):
 
 
 class ExecutarEtlRequest(BaseModel):
-    fontes: list[Literal["ibge_siconfi", "anatel_redesim"]] = Field(
-        default_factory=lambda: ["ibge_siconfi", "anatel_redesim"],
+    fontes: list[Literal["ibge_siconfi", "snis_inep", "anatel_redesim"]] = Field(
+        default_factory=lambda: ["ibge_siconfi", "snis_inep", "anatel_redesim"],
         description="Lista de coletores ETL a executar.",
     )
     ano_referencia_siconfi: int = Field(default=2023, ge=2018, le=2030)
+    ano_referencia_snis_inep: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_torre2: int = Field(default=2024, ge=2018, le=2030)
 
 
@@ -182,10 +187,39 @@ def _persistir_silver_torre2(db: Session) -> int:
     return gravados
 
 
+def _persistir_silver_snis_inep(db: Session) -> int:
+    """Lê o CSV silver Torre 1 (SNIS + Inep) e persiste indicadores no banco."""
+    if not SILVER_SNIS_INEP_PATH.exists():
+        return 0
+
+    df = pd.read_csv(SILVER_SNIS_INEP_PATH, dtype={"codigo_ibge": str})
+    colunas_metricas = [
+        ("cobertura_esgoto_pct", "COLETA_ESGOTO_PCT"),
+        ("cobertura_agua_pct", "COBERTURA_AGUA_PCT"),
+        ("ideb_anos_iniciais", "IDEB_ANOS_INICIAIS"),
+        ("ideb_anos_finais", "IDEB_ANOS_FINAIS"),
+    ]
+
+    gravados = 0
+    for _, row in df.iterrows():
+        cod = str(row["codigo_ibge"]).strip()
+        ano = int(row["ano_referencia"])
+        fonte = str(row.get("origem_dado", "SNIS / Inep"))
+        for col_csv, indicador_cod in colunas_metricas:
+            val = pd.to_numeric(row.get(col_csv), errors="coerce")
+            if pd.notna(val):
+                _upsert_medicao(db, cod, indicador_cod, ano, float(val), fonte)
+                gravados += 1
+
+    db.commit()
+    return gravados
+
+
 def _executar_pipeline_background(
     job_id: str,
     fontes: list[str],
     ano_siconfi: int,
+    ano_snis_inep: int,
     ano_torre2: int,
 ) -> None:
     """Executa os coletores selecionados em background e atualiza o status do job."""
@@ -206,6 +240,12 @@ def _executar_pipeline_background(
             qtd = _persistir_silver_onda1(db)
             total_medicoes += qtd
             detalhes.append(f"IBGE/Siconfi ({res_onda1['registros']} municípios, {qtd} medições)")
+
+        if "snis_inep" in fontes:
+            res_snis = executar_coleta_snis_inep(ano_referencia=ano_snis_inep)
+            qtd = _persistir_silver_snis_inep(db)
+            total_medicoes += qtd
+            detalhes.append(f"SNIS/Inep ({res_snis['registros']} municípios, {qtd} medições)")
 
         if "anatel_redesim" in fontes:
             res_torre2 = executar_coleta_anatel_redesim(ano_referencia=ano_torre2)
@@ -361,6 +401,7 @@ def executar_etl(
         job_id=job_id,
         fontes=list(req.fontes),
         ano_siconfi=req.ano_referencia_siconfi,
+        ano_snis_inep=req.ano_referencia_snis_inep,
         ano_torre2=req.ano_referencia_torre2,
     )
     return execucao

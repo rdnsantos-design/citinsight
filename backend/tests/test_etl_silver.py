@@ -14,7 +14,7 @@ from backend.database import (
     build_engine_kwargs,
     normalize_database_url,
 )
-from backend.services.etl import anatel_redesim, ibge_siconfi, run_all
+from backend.services.etl import anatel_redesim, ibge_siconfi, run_all, snis_inep
 
 CODIGOS_IBGE_ESPERADOS = {
     "4209102",  # Joinville
@@ -83,12 +83,18 @@ def _mock_siconfi_dca(
 def _patch_etl_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, Path]:
     bronze = tmp_path / "camada_bronze_ibge_siconfi.json"
     silver_onda1 = tmp_path / "camada_silver_indicadores_onda1.csv"
+    silver_snis_inep = tmp_path / "camada_silver_torre1_snis_inep.csv"
     silver_torre2 = tmp_path / "camada_silver_torre2_conectividade_redesim.csv"
     etl_log = tmp_path / "etl_execucao_log.json"
 
     monkeypatch.setattr(ibge_siconfi, "DADOS_BRUTOS_DIR", tmp_path)
     monkeypatch.setattr(ibge_siconfi, "BRONZE_PATH", bronze)
     monkeypatch.setattr(ibge_siconfi, "SILVER_ONDA1_PATH", silver_onda1)
+
+    monkeypatch.setattr(snis_inep, "DADOS_BRUTOS_DIR", tmp_path)
+    monkeypatch.setattr(snis_inep, "SILVER_SNIS_INEP_PATH", silver_snis_inep)
+    monkeypatch.setattr(snis_inep, "LOCAL_SNIS_CANDIDATES", [])
+    monkeypatch.setattr(snis_inep, "LOCAL_INEP_CANDIDATES", [])
 
     monkeypatch.setattr(anatel_redesim, "DADOS_BRUTOS_DIR", tmp_path)
     monkeypatch.setattr(anatel_redesim, "SILVER_ONDA1_PATH", silver_onda1)
@@ -101,6 +107,7 @@ def _patch_etl_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[st
     return {
         "bronze": bronze,
         "silver_onda1": silver_onda1,
+        "silver_snis_inep": silver_snis_inep,
         "silver_torre2": silver_torre2,
         "etl_log": etl_log,
     }
@@ -166,10 +173,80 @@ def test_silver_ibge_siconfi_schema_e_integridade(
     assert (df["pct_despesa_subfuncao_126_ti"] > 0).all()
     assert (df["pct_despesa_subfuncao_126_ti"] <= 100).all()
 
-    # Verifica fórmula per capita na linha de Joinville
     jvl = df[df["codigo_ibge"] == "4209102"].iloc[0]
     esperado_rc = round(jvl["receita_orcamentaria_total"] / jvl["populacao_estimada"], 2)
     assert jvl["receita_per_capita"] == pytest.approx(esperado_rc, rel=1e-4)
+
+
+def test_silver_snis_inep_schema_e_faixas_validas(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Valida schema Torre 1 (SNIS + Inep), 5 códigos IBGE, percentuais [0,100] e IDEB [0,10]."""
+    paths = _patch_etl_paths(monkeypatch, tmp_path)
+
+    resultado = snis_inep.executar_coleta_snis_inep(ano_referencia=2023)
+
+    assert resultado["registros"] == 5
+    assert paths["silver_snis_inep"].exists()
+
+    df = pd.read_csv(paths["silver_snis_inep"], dtype={"codigo_ibge": str})
+
+    colunas_obrigatorias = [
+        "codigo_ibge",
+        "municipio",
+        "uf",
+        "ano_referencia",
+        "cobertura_esgoto_pct",
+        "cobertura_agua_pct",
+        "ideb_anos_iniciais",
+        "ideb_anos_finais",
+        "origem_dado",
+    ]
+    assert list(df.columns) == colunas_obrigatorias
+    assert set(df["codigo_ibge"]) == CODIGOS_IBGE_ESPERADOS
+    assert len(df) == 5
+    assert not df[colunas_obrigatorias].isna().any().any()
+
+    for col in ["cobertura_esgoto_pct", "cobertura_agua_pct"]:
+        assert pd.api.types.is_numeric_dtype(df[col]), f"Coluna '{col}' deve ser numérica"
+        assert ((df[col] >= 0) & (df[col] <= 100)).all(), f"Coluna '{col}' fora de [0, 100]"
+
+    for col in ["ideb_anos_iniciais", "ideb_anos_finais"]:
+        assert pd.api.types.is_numeric_dtype(df[col]), f"Coluna '{col}' deve ser numérica"
+        assert ((df[col] >= 0) & (df[col] <= 10)).all(), f"Coluna '{col}' fora de [0, 10]"
+
+    assert df["origem_dado"].str.contains("SNIS").all()
+    assert df["origem_dado"].str.contains("Inep/IDEB").all()
+
+
+def test_silver_snis_inep_prioriza_arquivo_local_lote(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Garante leitura prioritária de arquivo local em dados_brutos/ e registro em origem_dado."""
+    paths = _patch_etl_paths(monkeypatch, tmp_path)
+    arquivo_snis = tmp_path / "snis_saneamento.csv"
+    pd.DataFrame(
+        [
+            {
+                "codigo_ibge": "4209102",
+                "cobertura_esgoto_pct": 54.25,
+                "cobertura_agua_pct": 99.4,
+            }
+        ]
+    ).to_csv(arquivo_snis, index=False)
+
+    monkeypatch.setattr(snis_inep, "LOCAL_SNIS_CANDIDATES", [arquivo_snis])
+
+    resultado = snis_inep.executar_coleta_snis_inep(ano_referencia=2024)
+    assert resultado["arquivo_local_snis"] == "snis_saneamento.csv"
+
+    df = pd.read_csv(paths["silver_snis_inep"], dtype={"codigo_ibge": str})
+    jvl = df[df["codigo_ibge"] == "4209102"].iloc[0]
+    assert jvl["cobertura_esgoto_pct"] == pytest.approx(54.25, rel=1e-4)
+    assert jvl["cobertura_agua_pct"] == pytest.approx(99.4, rel=1e-4)
+    assert "arquivo local: snis_saneamento.csv" in jvl["origem_dado"]
 
 
 def test_silver_anatel_redesim_schema_e_cruzamento_ibge(
@@ -239,14 +316,19 @@ def test_orquestrador_run_all_isola_falhas_e_grava_log_json(
     resumo = run_all.executar_todos_coletores(log_path=paths["etl_log"])
 
     assert resumo["status"] == "parcial"
-    assert resumo["resumo"] == {"total_fontes": 2, "sucessos": 1, "falhas": 1}
+    assert resumo["resumo"] == {"total_fontes": 3, "sucessos": 2, "falhas": 1}
     assert paths["etl_log"].exists()
+    assert paths["silver_snis_inep"].exists()
     assert paths["silver_torre2"].exists()
 
     log_lido = json.loads(paths["etl_log"].read_text(encoding="utf-8"))
     assert log_lido["status"] == "parcial"
     status_por_fonte = {item["fonte"]: item["status"] for item in log_lido["fontes"]}
-    assert status_por_fonte == {"ibge_siconfi": "erro", "anatel_redesim": "sucesso"}
+    assert status_por_fonte == {
+        "ibge_siconfi": "erro",
+        "snis_inep": "sucesso",
+        "anatel_redesim": "sucesso",
+    }
 
 
 def test_database_url_normalizacao_postgresql_e_fallback_sqlite() -> None:
