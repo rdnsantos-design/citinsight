@@ -26,6 +26,10 @@ from .services.etl.ibge_siconfi import (
     SILVER_ONDA1_PATH,
     executar_coleta_ibge_siconfi,
 )
+from .services.etl.datasus_tcesc import (
+    SILVER_DATASUS_TCESC_PATH,
+    executar_coleta_datasus_tcesc,
+)
 from .services.etl.snis_inep import (
     SILVER_SNIS_INEP_PATH,
     executar_coleta_snis_inep,
@@ -60,12 +64,18 @@ class MedicaoOut(BaseModel):
 
 
 class ExecutarEtlRequest(BaseModel):
-    fontes: list[Literal["ibge_siconfi", "snis_inep", "anatel_redesim"]] = Field(
-        default_factory=lambda: ["ibge_siconfi", "snis_inep", "anatel_redesim"],
+    fontes: list[Literal["ibge_siconfi", "snis_inep", "datasus_tcesc", "anatel_redesim"]] = Field(
+        default_factory=lambda: [
+            "ibge_siconfi",
+            "snis_inep",
+            "datasus_tcesc",
+            "anatel_redesim",
+        ],
         description="Lista de coletores ETL a executar.",
     )
     ano_referencia_siconfi: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_snis_inep: int = Field(default=2023, ge=2018, le=2030)
+    ano_referencia_datasus_tcesc: int = Field(default=2024, ge=2018, le=2030)
     ano_referencia_torre2: int = Field(default=2024, ge=2018, le=2030)
 
 
@@ -215,11 +225,58 @@ def _persistir_silver_snis_inep(db: Session) -> int:
     return gravados
 
 
+def _persistir_silver_datasus_tcesc(db: Session) -> int:
+    """Lê o CSV silver Torre 1 (DataSUS + TCE-SC) e persiste medições válidas via ORM.
+
+    Respeita o escopo estadual do TCE-SC: registros com `indice_transparencia_tcesc` nulo
+    (municípios fora de SC) não são gravados nem zerados na tabela de medições.
+    """
+    if not SILVER_DATASUS_TCESC_PATH.exists():
+        return 0
+
+    df = pd.read_csv(SILVER_DATASUS_TCESC_PATH, dtype={"codigo_ibge": str})
+    colunas_saude = [
+        ("cobertura_atencao_basica_pct", "COBERTURA_ATENCAO_BASICA_PCT"),
+        ("leitos_por_mil_hab", "LEITOS_POR_MIL_HAB"),
+    ]
+
+    gravados = 0
+    for _, row in df.iterrows():
+        cod = str(row["codigo_ibge"]).strip()
+        uf = str(row.get("uf", "")).strip().upper()
+        ano = int(row["ano_referencia"])
+        fonte_saude = str(row.get("origem_dado_datasus", "DataSUS"))
+        fonte_tce = str(row.get("origem_dado_tce", "TCE-SC"))
+
+        for col_csv, indicador_cod in colunas_saude:
+            val = pd.to_numeric(row.get(col_csv), errors="coerce")
+            if pd.notna(val):
+                _upsert_medicao(db, cod, indicador_cod, ano, float(val), fonte_saude)
+                gravados += 1
+
+        if uf == "SC":
+            val_tce = pd.to_numeric(row.get("indice_transparencia_tcesc"), errors="coerce")
+            if pd.notna(val_tce):
+                _upsert_medicao(
+                    db,
+                    cod,
+                    "INDICE_TRANSPARENCIA_TCESC",
+                    ano,
+                    float(val_tce),
+                    fonte_tce,
+                )
+                gravados += 1
+
+    db.commit()
+    return gravados
+
+
 def _executar_pipeline_background(
     job_id: str,
     fontes: list[str],
     ano_siconfi: int,
     ano_snis_inep: int,
+    ano_datasus_tcesc: int,
     ano_torre2: int,
 ) -> None:
     """Executa os coletores selecionados em background e atualiza o status do job."""
@@ -246,6 +303,14 @@ def _executar_pipeline_background(
             qtd = _persistir_silver_snis_inep(db)
             total_medicoes += qtd
             detalhes.append(f"SNIS/Inep ({res_snis['registros']} municípios, {qtd} medições)")
+
+        if "datasus_tcesc" in fontes:
+            res_saude = executar_coleta_datasus_tcesc(ano_referencia=ano_datasus_tcesc)
+            qtd = _persistir_silver_datasus_tcesc(db)
+            total_medicoes += qtd
+            detalhes.append(
+                f"DataSUS/TCE-SC ({res_saude['registros']} municípios, {qtd} medições)"
+            )
 
         if "anatel_redesim" in fontes:
             res_torre2 = executar_coleta_anatel_redesim(ano_referencia=ano_torre2)
@@ -402,6 +467,7 @@ def executar_etl(
         fontes=list(req.fontes),
         ano_siconfi=req.ano_referencia_siconfi,
         ano_snis_inep=req.ano_referencia_snis_inep,
+        ano_datasus_tcesc=req.ano_referencia_datasus_tcesc,
         ano_torre2=req.ano_referencia_torre2,
     )
     return execucao

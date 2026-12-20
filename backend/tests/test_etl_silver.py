@@ -14,7 +14,13 @@ from backend.database import (
     build_engine_kwargs,
     normalize_database_url,
 )
-from backend.services.etl import anatel_redesim, ibge_siconfi, run_all, snis_inep
+from backend.services.etl import (
+    anatel_redesim,
+    datasus_tcesc,
+    ibge_siconfi,
+    run_all,
+    snis_inep,
+)
 
 CODIGOS_IBGE_ESPERADOS = {
     "4209102",  # Joinville
@@ -23,6 +29,8 @@ CODIGOS_IBGE_ESPERADOS = {
     "4113700",  # Londrina
     "4305108",  # Caxias do Sul
 }
+CODIGOS_IBGE_SC = {"4209102", "4205407", "4202404"}
+CODIGOS_IBGE_FORA_SC = {"4113700", "4305108"}
 
 
 def _mock_populacao_ibge(
@@ -84,6 +92,7 @@ def _patch_etl_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[st
     bronze = tmp_path / "camada_bronze_ibge_siconfi.json"
     silver_onda1 = tmp_path / "camada_silver_indicadores_onda1.csv"
     silver_snis_inep = tmp_path / "camada_silver_torre1_snis_inep.csv"
+    silver_datasus_tcesc = tmp_path / "camada_silver_torre1_datasus_tcesc.csv"
     silver_torre2 = tmp_path / "camada_silver_torre2_conectividade_redesim.csv"
     etl_log = tmp_path / "etl_execucao_log.json"
 
@@ -95,6 +104,11 @@ def _patch_etl_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[st
     monkeypatch.setattr(snis_inep, "SILVER_SNIS_INEP_PATH", silver_snis_inep)
     monkeypatch.setattr(snis_inep, "LOCAL_SNIS_CANDIDATES", [])
     monkeypatch.setattr(snis_inep, "LOCAL_INEP_CANDIDATES", [])
+
+    monkeypatch.setattr(datasus_tcesc, "DADOS_BRUTOS_DIR", tmp_path)
+    monkeypatch.setattr(datasus_tcesc, "SILVER_DATASUS_TCESC_PATH", silver_datasus_tcesc)
+    monkeypatch.setattr(datasus_tcesc, "LOCAL_DATASUS_CANDIDATES", [])
+    monkeypatch.setattr(datasus_tcesc, "LOCAL_TCESC_CANDIDATES", [])
 
     monkeypatch.setattr(anatel_redesim, "DADOS_BRUTOS_DIR", tmp_path)
     monkeypatch.setattr(anatel_redesim, "SILVER_ONDA1_PATH", silver_onda1)
@@ -108,6 +122,7 @@ def _patch_etl_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[st
         "bronze": bronze,
         "silver_onda1": silver_onda1,
         "silver_snis_inep": silver_snis_inep,
+        "silver_datasus_tcesc": silver_datasus_tcesc,
         "silver_torre2": silver_torre2,
         "etl_log": etl_log,
     }
@@ -249,6 +264,103 @@ def test_silver_snis_inep_prioriza_arquivo_local_lote(
     assert "arquivo local: snis_saneamento.csv" in jvl["origem_dado"]
 
 
+def test_silver_datasus_tcesc_schema_faixas_e_escopo_sc(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Valida DataSUS [0,100] / >=0 e regra estrita de escopo estadual SC para TCE-SC."""
+    paths = _patch_etl_paths(monkeypatch, tmp_path)
+
+    resultado = datasus_tcesc.executar_coleta_datasus_tcesc(ano_referencia=2024)
+
+    assert resultado["registros"] == 5
+    assert paths["silver_datasus_tcesc"].exists()
+
+    df = pd.read_csv(paths["silver_datasus_tcesc"], dtype={"codigo_ibge": str})
+
+    colunas_esperadas = [
+        "codigo_ibge",
+        "municipio",
+        "uf",
+        "ano_referencia",
+        "cobertura_atencao_basica_pct",
+        "leitos_por_mil_hab",
+        "indice_transparencia_tcesc",
+        "origem_dado_datasus",
+        "origem_dado_tce",
+        "origem_dado",
+    ]
+    assert list(df.columns) == colunas_esperadas
+    assert set(df["codigo_ibge"]) == CODIGOS_IBGE_ESPERADOS
+    assert len(df) == 5
+
+    colunas_sem_nulo = [c for c in colunas_esperadas if c != "indice_transparencia_tcesc"]
+    assert not df[colunas_sem_nulo].isna().any().any()
+
+    assert pd.api.types.is_numeric_dtype(df["cobertura_atencao_basica_pct"])
+    assert ((df["cobertura_atencao_basica_pct"] >= 0) & (df["cobertura_atencao_basica_pct"] <= 100)).all()
+    assert pd.api.types.is_numeric_dtype(df["leitos_por_mil_hab"])
+    assert (df["leitos_por_mil_hab"] >= 0).all()
+
+    # Municípios catarinenses devem possuir índice TCE-SC válido em [0, 100]
+    df_sc = df[df["codigo_ibge"].isin(CODIGOS_IBGE_SC)]
+    assert len(df_sc) == 3
+    assert df_sc["indice_transparencia_tcesc"].notna().all()
+    assert ((df_sc["indice_transparencia_tcesc"] >= 0) & (df_sc["indice_transparencia_tcesc"] <= 100)).all()
+    assert df_sc["origem_dado_tce"].str.contains("TCE-SC").all()
+
+    # Municípios fora de SC (Londrina/PR e Caxias do Sul/RS) devem ter nulo explícito
+    df_fora_sc = df[df["codigo_ibge"].isin(CODIGOS_IBGE_FORA_SC)]
+    assert len(df_fora_sc) == 2
+    assert df_fora_sc["indice_transparencia_tcesc"].isna().all()
+    assert (df_fora_sc["origem_dado_tce"] == "nao_aplicavel_fora_sc").all()
+
+
+def test_silver_datasus_tcesc_local_respeita_escopo_fora_sc(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Garante prioridade de arquivos locais mantendo nulo fora de SC mesmo com linha extra."""
+    paths = _patch_etl_paths(monkeypatch, tmp_path)
+
+    arq_saude = tmp_path / "datasus_saude.csv"
+    pd.DataFrame(
+        [
+            {
+                "codigo_ibge": "4209102",
+                "cobertura_atencao_basica_pct": 79.5,
+                "leitos_por_mil_hab": 2.48,
+            }
+        ]
+    ).to_csv(arq_saude, index=False)
+
+    arq_tce = tmp_path / "tcesc_indicadores.csv"
+    pd.DataFrame(
+        [
+            {"codigo_ibge": "4209102", "indice_transparencia_tcesc": 96.4},
+            # Linha fora de SC propositalmente incluída para testar proteção de escopo
+            {"codigo_ibge": "4113700", "indice_transparencia_tcesc": 88.0},
+        ]
+    ).to_csv(arq_tce, index=False)
+
+    monkeypatch.setattr(datasus_tcesc, "LOCAL_DATASUS_CANDIDATES", [arq_saude])
+    monkeypatch.setattr(datasus_tcesc, "LOCAL_TCESC_CANDIDATES", [arq_tce])
+
+    datasus_tcesc.executar_coleta_datasus_tcesc(ano_referencia=2024)
+    df = pd.read_csv(paths["silver_datasus_tcesc"], dtype={"codigo_ibge": str})
+
+    jvl = df[df["codigo_ibge"] == "4209102"].iloc[0]
+    assert jvl["cobertura_atencao_basica_pct"] == pytest.approx(79.5, rel=1e-4)
+    assert jvl["leitos_por_mil_hab"] == pytest.approx(2.48, rel=1e-4)
+    assert jvl["indice_transparencia_tcesc"] == pytest.approx(96.4, rel=1e-4)
+    assert "arquivo local: datasus_saude.csv" in jvl["origem_dado_datasus"]
+    assert "arquivo local: tcesc_indicadores.csv" in jvl["origem_dado_tce"]
+
+    londrina = df[df["codigo_ibge"] == "4113700"].iloc[0]
+    assert pd.isna(londrina["indice_transparencia_tcesc"])
+    assert londrina["origem_dado_tce"] == "nao_aplicavel_fora_sc"
+
+
 def test_silver_anatel_redesim_schema_e_cruzamento_ibge(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
@@ -304,7 +416,7 @@ def test_orquestrador_run_all_isola_falhas_e_grava_log_json(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    """Garante que erro em um coletor não derruba o pipeline e gera log JSON estruturado."""
+    """Garante isolamento das 4 fontes no pipeline e geração do log JSON estruturado."""
     paths = _patch_etl_paths(monkeypatch, tmp_path)
 
     def _falha_simulada(ano_referencia: int = 2023) -> dict[str, Any]:
@@ -316,9 +428,10 @@ def test_orquestrador_run_all_isola_falhas_e_grava_log_json(
     resumo = run_all.executar_todos_coletores(log_path=paths["etl_log"])
 
     assert resumo["status"] == "parcial"
-    assert resumo["resumo"] == {"total_fontes": 3, "sucessos": 2, "falhas": 1}
+    assert resumo["resumo"] == {"total_fontes": 4, "sucessos": 3, "falhas": 1}
     assert paths["etl_log"].exists()
     assert paths["silver_snis_inep"].exists()
+    assert paths["silver_datasus_tcesc"].exists()
     assert paths["silver_torre2"].exists()
 
     log_lido = json.loads(paths["etl_log"].read_text(encoding="utf-8"))
@@ -327,6 +440,7 @@ def test_orquestrador_run_all_isola_falhas_e_grava_log_json(
     assert status_por_fonte == {
         "ibge_siconfi": "erro",
         "snis_inep": "sucesso",
+        "datasus_tcesc": "sucesso",
         "anatel_redesim": "sucesso",
     }
 
