@@ -1,22 +1,49 @@
-"""Configuração de conexão SQLAlchemy para o CitInsight."""
+"""Configuração de conexão SQLAlchemy para o CitInsight (PostgreSQL + fallback SQLite)."""
 
 from __future__ import annotations
 
 import os
 from collections.abc import Generator
+from typing import Any
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 DEFAULT_DATABASE_URL = "sqlite:///./joinville_hub.db"
-DATABASE_URL = os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL).strip() or DEFAULT_DATABASE_URL
 
-connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+
+def normalize_database_url(raw_url: str | None) -> str:
+    """Normaliza DATABASE_URL para compatibilidade com SQLAlchemy 2.x em produção.
+
+    - Aplica fallback seguro para SQLite local quando vazia/ausente.
+    - Converte URLs legadas `postgres://...` (Render/Heroku/Railway) para `postgresql://...`.
+    """
+    cleaned = (raw_url or "").strip()
+    if not cleaned:
+        return DEFAULT_DATABASE_URL
+    if cleaned.startswith("postgres://"):
+        return "postgresql://" + cleaned[len("postgres://") :]
+    return cleaned
+
+
+def build_engine_kwargs(database_url: str) -> dict[str, Any]:
+    """Retorna argumentos de engine adequados para SQLite local ou PostgreSQL cloud."""
+    if database_url.startswith("sqlite"):
+        return {
+            "connect_args": {"check_same_thread": False},
+            "pool_pre_ping": True,
+        }
+    return {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
+
+
+DATABASE_URL = normalize_database_url(os.getenv("DATABASE_URL"))
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args=connect_args,
-    pool_pre_ping=True,
+    **build_engine_kwargs(DATABASE_URL),
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
