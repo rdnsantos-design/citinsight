@@ -1,4 +1,7 @@
+import type { ApiMedicao } from '../services/api';
+
 export type TorreId = 'torre1' | 'torre2';
+export type OkrStatus = 'no_prazo' | 'atencao' | 'critico';
 
 export interface MunicipioBenchmark {
   codigo_ibge: string;
@@ -52,6 +55,27 @@ export const TORRE_META: Record<TorreId, { nome: string; subtitulo: string; resu
     subtitulo: 'Investimento em TI, Banda Larga e Ambiente de Negócios',
     resumo:
       'Maturidade digital municipal: orçamento da Subfunção 126 (TI), acessos Anatel (SCM/SMP) e agilidade RedeSIM.',
+  },
+};
+
+export const OKR_STATUS_META: Record<
+  OkrStatus,
+  { label: string; textClass: string; barClass: string }
+> = {
+  no_prazo: {
+    label: 'No prazo',
+    textClass: 'text-emerald-700',
+    barClass: 'bg-emerald-600',
+  },
+  atencao: {
+    label: 'Atenção',
+    textClass: 'text-amber-700',
+    barClass: 'bg-amber-500',
+  },
+  critico: {
+    label: 'Crítico',
+    textClass: 'text-rose-700',
+    barClass: 'bg-rose-600',
   },
 };
 
@@ -165,13 +189,13 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
       {
         id: 'kr-2',
         codigo: 'KR-T1.2',
-        descricao: 'Expandir cobertura de coleta e tratamento de esgoto sanitário',
+        descricao: 'Expandir cobertura de coleta e tratamento de esgoto sanitário urbano',
         indicador_codigo: 'COLETA_ESGOTO_PCT',
         torre: 'torre1',
         valor_atual: 50.8,
-        meta: 60.0,
+        meta: 75.0,
         unidade: '%',
-        fonte: 'SNIS / Águas de Joinville',
+        fonte: 'SNIS / Companhia Águas de Joinville',
         responsavel: 'Companhia Águas de Joinville',
       },
       {
@@ -201,7 +225,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         indicador_codigo: 'PCT_DESPESA_TI_SUBFUNCAO_126',
         torre: 'torre2',
         valor_atual: 1.48,
-        meta: 2.0,
+        meta: 2.2,
         unidade: '% da despesa',
         fonte: 'Siconfi (DCA Anexo I-E)',
         responsavel: 'SAP / Diretoria de TI',
@@ -221,7 +245,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
       {
         id: 'kr-6',
         codigo: 'KR-T2.3',
-        descricao: 'Reduzir tempo médio de abertura de empresas para menos de 12 horas',
+        descricao: 'Reduzir tempo médio de abertura de empresas para até 12 horas',
         indicador_codigo: 'REDESIM_TEMPO_ABERTURA_HORAS',
         torre: 'torre2',
         valor_atual: 14.5,
@@ -238,12 +262,19 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
 export function calcularProgressoKr(kr: KeyResult): number {
   if (kr.menor_e_melhor) {
     if (kr.valor_atual <= kr.meta) return 100;
-    const base = kr.meta * 1.8;
-    const ratio = ((base - kr.valor_atual) / (base - kr.meta)) * 100;
+    const limiteSuperior = kr.meta * 2.0;
+    const ratio = ((limiteSuperior - kr.valor_atual) / (limiteSuperior - kr.meta)) * 100;
     return Math.max(8, Math.min(100, Math.round(ratio)));
   }
   if (kr.meta <= 0) return 0;
   return Math.max(0, Math.min(100, Math.round((kr.valor_atual / kr.meta) * 100)));
+}
+
+export function classificarStatusKr(kr: KeyResult): OkrStatus {
+  const pct = calcularProgressoKr(kr);
+  if (pct >= 88) return 'no_prazo';
+  if (pct >= 72) return 'atencao';
+  return 'critico';
 }
 
 export function formatarMoeda(valor: number): string {
@@ -253,4 +284,138 @@ export function formatarMoeda(valor: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
+}
+
+/**
+ * Gera medições consolidadas em formato compatível com GET /api/v1/medicoes
+ * para exibição transparente quando a API FastAPI está offline (ex.: Netlify).
+ */
+export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMedicao[] {
+  const rows: ApiMedicao[] = [];
+  const timestamp = '2025-11-15T12:00:00Z';
+  let idCounter = 1;
+
+  for (const m of municipios) {
+    const entries: Array<{ codigo: string; ano: number; valor: number; fonte: string }> = [
+      {
+        codigo: 'POPULACAO_ESTIMADA',
+        ano: 2024,
+        valor: m.populacao_estimada,
+        fonte: 'IBGE (Tab. 6579) · Cache Consolidado',
+      },
+      {
+        codigo: 'RECEITA_ORCAMENTARIA_PER_CAPITA',
+        ano: 2023,
+        valor: m.receita_per_capita,
+        fonte: 'Siconfi (DCA I-C) · Cache Consolidado',
+      },
+      {
+        codigo: 'DESPESA_EMPENHADA_PER_CAPITA',
+        ano: 2023,
+        valor: m.despesa_per_capita,
+        fonte: 'Siconfi (DCA I-D) · Cache Consolidado',
+      },
+      {
+        codigo: 'INVESTIMENTO_PER_CAPITA',
+        ano: 2023,
+        valor: m.investimento_per_capita,
+        fonte: 'Siconfi (DCA I-D) · Cache Consolidado',
+      },
+      {
+        codigo: 'PCT_DESPESA_TI_SUBFUNCAO_126',
+        ano: 2023,
+        valor: m.pct_despesa_ti_126,
+        fonte: 'Siconfi (DCA I-E) · Cache Consolidado',
+      },
+      {
+        codigo: 'ANATEL_SCM_POR_100_HAB',
+        ano: 2024,
+        valor: m.banda_larga_fixa_scm_100hab,
+        fonte: 'Anatel (SCM) · Cache Consolidado',
+      },
+      {
+        codigo: 'ANATEL_SMP_POR_100_HAB',
+        ano: 2024,
+        valor: m.banda_larga_movel_smp_100hab,
+        fonte: 'Anatel (SMP) · Cache Consolidado',
+      },
+      {
+        codigo: 'REDESIM_TEMPO_ABERTURA_HORAS',
+        ano: 2024,
+        valor: m.tempo_abertura_empresas_horas,
+        fonte: 'RedeSIM / Mapa de Empresas · Cache Consolidado',
+      },
+    ];
+
+    for (const item of entries) {
+      rows.push({
+        id: idCounter++,
+        codigo_ibge: m.codigo_ibge,
+        indicador_codigo: item.codigo,
+        ano_referencia: item.ano,
+        valor: item.valor,
+        fonte: item.fonte,
+        status_workflow: 'consolidado_local',
+        atualizado_em: timestamp,
+      });
+    }
+  }
+  return rows;
+}
+
+/**
+ * Mescla medições retornadas pela API FastAPI sobre a base de referência,
+ * mantendo todos os indicadores intactos mesmo em cargas parciais do ETL.
+ */
+export function mesclarMedicoesApi(
+  base: MunicipioBenchmark[],
+  medicoes: ApiMedicao[]
+): MunicipioBenchmark[] {
+  if (!medicoes.length) return base;
+
+  const porMunicipio = new Map<string, MunicipioBenchmark>(
+    base.map((m) => [m.codigo_ibge, { ...m }])
+  );
+
+  // Ordena por ano crescente para que o exercício mais recente prevaleça na projeção atual.
+  const ordenadas = [...medicoes].sort((a, b) => a.ano_referencia - b.ano_referencia);
+
+  for (const med of ordenadas) {
+    const alvo = porMunicipio.get(med.codigo_ibge);
+    if (!alvo || !Number.isFinite(med.valor) || med.valor <= 0) continue;
+
+    switch (med.indicador_codigo) {
+      case 'POPULACAO_ESTIMADA':
+        alvo.populacao_estimada = Math.round(med.valor);
+        break;
+      case 'RECEITA_ORCAMENTARIA_PER_CAPITA':
+        alvo.receita_per_capita = med.valor;
+        break;
+      case 'DESPESA_EMPENHADA_PER_CAPITA':
+        alvo.despesa_per_capita = med.valor;
+        break;
+      case 'INVESTIMENTO_PER_CAPITA':
+        alvo.investimento_per_capita = med.valor;
+        break;
+      case 'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA':
+        alvo.despesa_ti_per_capita = med.valor;
+        break;
+      case 'PCT_DESPESA_TI_SUBFUNCAO_126':
+        alvo.pct_despesa_ti_126 = med.valor;
+        break;
+      case 'ANATEL_SCM_POR_100_HAB':
+        alvo.banda_larga_fixa_scm_100hab = med.valor;
+        break;
+      case 'ANATEL_SMP_POR_100_HAB':
+        alvo.banda_larga_movel_smp_100hab = med.valor;
+        break;
+      case 'REDESIM_TEMPO_ABERTURA_HORAS':
+        alvo.tempo_abertura_empresas_horas = med.valor;
+        break;
+      default:
+        break;
+    }
+  }
+
+  return Array.from(porMunicipio.values());
 }

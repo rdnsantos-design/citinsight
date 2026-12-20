@@ -3,6 +3,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -10,37 +11,43 @@ import {
 } from 'recharts';
 import { ChevronRight } from 'lucide-react';
 import {
-  MUNICIPIOS_REFERENCIA,
+  MunicipioBenchmark,
   TORRE_META,
   formatarMoeda,
 } from '../data/citinsightData';
 
 interface OverviewViewProps {
+  municipios: MunicipioBenchmark[];
+  lastSyncLabel: string;
   onNavigateBenchmarking: () => void;
   onNavigateOkrs: () => void;
 }
 
 export const OverviewView: React.FC<OverviewViewProps> = ({
+  municipios,
+  lastSyncLabel,
   onNavigateBenchmarking,
   onNavigateOkrs,
 }) => {
-  const joinville = MUNICIPIOS_REFERENCIA.find((m) => m.is_principal) ?? MUNICIPIOS_REFERENCIA[0];
-  const pares = MUNICIPIOS_REFERENCIA.filter((m) => !m.is_principal);
-  const mediaPares = (key: keyof typeof joinville) => {
+  const joinville = municipios.find((m) => m.is_principal) ?? municipios[0];
+  const pares = municipios.filter((m) => !m.is_principal);
+
+  const mediaPares = (key: keyof MunicipioBenchmark) => {
+    if (pares.length === 0) return Number(joinville[key]);
     const valores = pares.map((p) => Number(p[key]));
     return valores.reduce((a, b) => a + b, 0) / valores.length;
   };
 
-  const chartFiscal = MUNICIPIOS_REFERENCIA.map((m) => ({
+  const chartFiscal = municipios.map((m) => ({
     nome: m.nome,
+    isPrincipal: m.is_principal,
     receitaPerCapita: m.receita_per_capita,
-    investimentoPerCapita: m.investimento_per_capita,
   }));
 
-  const chartTorre2 = MUNICIPIOS_REFERENCIA.map((m) => ({
+  const chartTorre2 = municipios.map((m) => ({
     nome: m.nome,
+    isPrincipal: m.is_principal,
     tiPct: m.pct_despesa_ti_126,
-    scm: m.banda_larga_fixa_scm_100hab,
   }));
 
   return (
@@ -51,8 +58,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             Hub de Indicadores Municipais — Joinville
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Arquitetura de duas torres comparando Joinville (4209102) aos 4 pares nacionais de
-            benchmarking
+            Arquitetura de duas torres comparando Joinville ({joinville.codigo_ibge}) aos{' '}
+            {pares.length} pares nacionais · {lastSyncLabel}
           </p>
         </div>
         <button
@@ -223,7 +230,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   }}
                   formatter={(v: number) => [formatarMoeda(v), 'Receita per capita']}
                 />
-                <Bar dataKey="receitaPerCapita" fill="#0F766E" radius={[4, 4, 0, 0]} barSize={32} />
+                <Bar dataKey="receitaPerCapita" radius={[4, 4, 0, 0]} barSize={32}>
+                  {chartFiscal.map((entry) => (
+                    <Cell
+                      key={entry.nome}
+                      fill={entry.isPrincipal ? '#0F766E' : '#94A3B8'}
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -274,7 +288,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   }}
                   formatter={(v: number) => [`${v.toFixed(2)}%`, 'Subfunção 126 (TI)']}
                 />
-                <Bar dataKey="tiPct" fill="#0F766E" radius={[4, 4, 0, 0]} barSize={32} />
+                <Bar dataKey="tiPct" radius={[4, 4, 0, 0]} barSize={32}>
+                  {chartTorre2.map((entry) => (
+                    <Cell
+                      key={entry.nome}
+                      fill={entry.isPrincipal ? '#0F766E' : '#94A3B8'}
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -5,7 +5,7 @@ import { OverviewView } from './components/OverviewView';
 import { BenchmarkingView } from './components/BenchmarkingView';
 import { OkrsView } from './components/OkrsView';
 import { EtlPanelView } from './components/EtlPanelView';
-import { MUNICIPIOS_REFERENCIA } from './data/citinsightData';
+import { useCitinsightData } from './hooks/useCitinsightData';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   overview: 'Visão Geral (Duas Torres)',
@@ -17,6 +17,8 @@ const SECTION_LABELS: Record<NavSection, string> = {
 export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { mode, municipios, medicoes, lastSyncLabel, isRefreshing, syncWithApi } =
+    useCitinsightData();
 
   const handleExportBenchmarkCsv = () => {
     const header = [
@@ -32,7 +34,7 @@ export function App() {
       'banda_larga_movel_smp_100hab',
       'tempo_abertura_empresas_horas',
     ];
-    const rows = MUNICIPIOS_REFERENCIA.map((m) => [
+    const rows = municipios.map((m) => [
       m.codigo_ibge,
       `"${m.nome}"`,
       m.uf,
@@ -56,6 +58,13 @@ export function App() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   };
+
+  const connectionLabel =
+    mode === 'live'
+      ? 'Conectado à API ao vivo'
+      : mode === 'checking'
+      ? 'Verificando API...'
+      : 'Dados Consolidados (Modo Offline)';
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] text-slate-900">
@@ -88,27 +97,76 @@ export function App() {
             </nav>
           </div>
 
+          <div className="flex items-center gap-4 shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveSection('etl')}
+              title="Ver detalhes da conexão com a API e pipeline ETL"
+              className={`hidden md:inline-flex items-center gap-2 px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                mode === 'live'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100/70'
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  mode === 'live'
+                    ? 'bg-emerald-600'
+                    : mode === 'checking'
+                    ? 'bg-slate-400'
+                    : 'bg-amber-500'
+                }`}
+              />
+              {connectionLabel}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportBenchmarkCsv}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Exportar Benchmark CSV</span>
+              <span className="sm:hidden">CSV</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Compact mobile connection banner so mobile presentations also see live vs offline mode */}
+        <div className="md:hidden px-4 py-2 bg-white border-b border-slate-200 flex items-center justify-between text-xs">
+          <span className={mode === 'live' ? 'text-emerald-800 font-medium' : 'text-slate-600'}>
+            {connectionLabel}
+          </span>
           <button
             type="button"
-            onClick={handleExportBenchmarkCsv}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+            onClick={() => setActiveSection('etl')}
+            className="text-teal-700 font-medium whitespace-nowrap"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Exportar Benchmark CSV</span>
-            <span className="sm:hidden">CSV</span>
+            Detalhes API
           </button>
-        </header>
+        </div>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8">
           {activeSection === 'overview' && (
             <OverviewView
+              municipios={municipios}
+              lastSyncLabel={lastSyncLabel}
               onNavigateBenchmarking={() => setActiveSection('benchmarking')}
               onNavigateOkrs={() => setActiveSection('okrs')}
             />
           )}
-          {activeSection === 'benchmarking' && <BenchmarkingView />}
-          {activeSection === 'okrs' && <OkrsView />}
-          {activeSection === 'etl' && <EtlPanelView />}
+          {activeSection === 'benchmarking' && <BenchmarkingView municipios={municipios} />}
+          {activeSection === 'okrs' && <OkrsView municipios={municipios} />}
+          {activeSection === 'etl' && (
+            <EtlPanelView
+              mode={mode}
+              medicoes={medicoes}
+              lastSyncLabel={lastSyncLabel}
+              isRefreshing={isRefreshing}
+              onRefresh={syncWithApi}
+            />
+          )}
         </main>
       </div>
     </div>

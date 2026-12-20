@@ -1,43 +1,50 @@
-import React, { useEffect, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Play, RefreshCw } from 'lucide-react';
+import { DataSourceMode } from '../hooks/useCitinsightData';
 import {
   ApiExecucaoEtl,
   ApiMedicao,
   consultarStatusEtlApi,
   dispararEtlApi,
   getConfiguredApiBase,
-  listarMedicoesApi,
-  verificarSaudeApi,
 } from '../services/api';
 
-export const EtlPanelView: React.FC = () => {
-  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
-  const [medicoes, setMedicoes] = useState<ApiMedicao[]>([]);
+interface EtlPanelViewProps {
+  mode: DataSourceMode;
+  medicoes: ApiMedicao[];
+  lastSyncLabel: string;
+  isRefreshing: boolean;
+  onRefresh: () => Promise<boolean>;
+}
+
+const NOME_MUNICIPIO_POR_IBGE: Record<string, string> = {
+  '4209102': 'Joinville (SC)',
+  '4205407': 'Florianópolis (SC)',
+  '4202404': 'Blumenau (SC)',
+  '4113700': 'Londrina (PR)',
+  '4305108': 'Caxias do Sul (RS)',
+};
+
+export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
+  mode,
+  medicoes,
+  lastSyncLabel,
+  isRefreshing,
+  onRefresh,
+}) => {
   const [jobAtual, setJobAtual] = useState<ApiExecucaoEtl | null>(null);
   const [executando, setExecutando] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
   const [filtroIbge, setFiltroIbge] = useState<string>('4209102');
 
-  const carregarEstado = async (ibge?: string) => {
-    setErro(null);
-    const ok = await verificarSaudeApi();
-    setApiOnline(ok);
-    if (!ok) return;
-    try {
-      const dados = await listarMedicoesApi(ibge || undefined);
-      setMedicoes(dados);
-    } catch {
-      setErro('Não foi possível consultar as medições na API.');
-    }
-  };
-
-  useEffect(() => {
-    void carregarEstado(filtroIbge);
-  }, [filtroIbge]);
+  const medicoesFiltradas = useMemo(() => {
+    if (!filtroIbge) return medicoes;
+    return medicoes.filter((m) => m.codigo_ibge === filtroIbge);
+  }, [medicoes, filtroIbge]);
 
   const handleExecutarEtl = async (fontes: Array<'ibge_siconfi' | 'anatel_redesim'>) => {
     setExecutando(true);
-    setErro(null);
+    setAviso(null);
     try {
       const job = await dispararEtlApi(fontes);
       setJobAtual(job);
@@ -50,10 +57,10 @@ export const EtlPanelView: React.FC = () => {
           break;
         }
       }
-      await carregarEstado(filtroIbge);
+      await onRefresh();
     } catch {
-      setErro(
-        `Backend FastAPI indisponível em ${getConfiguredApiBase()}. Execute uvicorn backend.main:app --reload na raiz do repositório.`
+      setAviso(
+        `API FastAPI inacessível em ${getConfiguredApiBase()}. A interface segue operando normalmente com o cache local consolidado.`
       );
     } finally {
       setExecutando(false);
@@ -68,18 +75,19 @@ export const EtlPanelView: React.FC = () => {
             Pipeline ETL e Integração FastAPI
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Acione os coletores IBGE/Siconfi e Anatel/RedeSIM e consulte as medições persistidas no
-            banco SQLAlchemy
+            Coleta automatizada das camadas Bronze/Silver com resiliência automática entre API ao
+            vivo e cache local consolidado
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => void carregarEstado(filtroIbge)}
-          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg whitespace-nowrap shrink-0 self-start sm:self-auto"
+          disabled={isRefreshing}
+          onClick={() => void onRefresh()}
+          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
-          Atualizar conexão
+          <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+          {isRefreshing ? 'Verificando API...' : 'Tentar reconectar API'}
         </button>
       </div>
 
@@ -91,20 +99,25 @@ export const EtlPanelView: React.FC = () => {
               Conexão com o Backend FastAPI
             </h2>
             <p className="text-xs font-mono text-slate-500 mt-0.5">
-              Base URL: {getConfiguredApiBase()} ·{' '}
-              {apiOnline === null
-                ? 'Verificando...'
-                : apiOnline
-                ? 'API respondendo normalmente'
-                : 'Backend local não iniciado (exibindo instruções)'}
+              Endpoint: {getConfiguredApiBase()} ·{' '}
+              {mode === 'live'
+                ? `Conectado à API ao vivo (${lastSyncLabel})`
+                : mode === 'checking'
+                ? 'Verificando disponibilidade...'
+                : `Modo Offline ativo — exibindo ${medicoes.length} registros do cache local`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              disabled={executando}
+              disabled={executando || mode !== 'live'}
+              title={
+                mode !== 'live'
+                  ? 'Inicie o backend FastAPI para disparar coletas ETL ao vivo'
+                  : 'Executar coletores IBGE/Siconfi e Anatel/RedeSIM'
+              }
               onClick={() => void handleExecutarEtl(['ibge_siconfi', 'anatel_redesim'])}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 disabled:text-slate-600 rounded-lg whitespace-nowrap shrink-0 transition-colors"
             >
               <Play className="w-3.5 h-3.5" />
               {executando ? 'Executando ETL...' : 'Executar ETL Completo'}
@@ -112,16 +125,17 @@ export const EtlPanelView: React.FC = () => {
           </div>
         </div>
 
-        {erro && (
-          <div className="p-4 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800">
-            {erro}
+        {aviso && (
+          <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
+            {aviso}
           </div>
         )}
 
         {jobAtual && (
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1 text-xs">
             <p className="font-mono text-slate-700">
-              Job {jobAtual.job_id} · Status: <span className="font-semibold">{jobAtual.status}</span>
+              Job {jobAtual.job_id} · Status:{' '}
+              <span className="font-semibold">{jobAtual.status}</span>
             </p>
             {jobAtual.mensagem && <p className="text-slate-600">{jobAtual.mensagem}</p>}
           </div>
@@ -152,15 +166,19 @@ export const EtlPanelView: React.FC = () => {
         </div>
       </section>
 
-      {/* Persisted database table */}
+      {/* Persisted or cached measurements table */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
-              Medições Persistidas (GET /api/v1/medicoes)
+              {mode === 'live'
+                ? 'Medições Persistidas (GET /api/v1/medicoes)'
+                : 'Medições Consolidadas em Cache Local'}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Registros gravados no banco configurado via DATABASE_URL
+              {mode === 'live'
+                ? 'Dados retornados diretamente do banco SQLAlchemy configurado em DATABASE_URL'
+                : 'Fallback automático para apresentações estáticas (Netlify) · compatível com o schema de /api/v1/medicoes'}
             </p>
           </div>
           <select
@@ -169,7 +187,7 @@ export const EtlPanelView: React.FC = () => {
             onChange={(e) => setFiltroIbge(e.target.value)}
             className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:border-teal-600"
           >
-            <option value="">Todos os 5 municípios</option>
+            <option value="">Todos os 5 municípios ({medicoes.length})</option>
             <option value="4209102">Joinville (4209102)</option>
             <option value="4205407">Florianópolis (4205407)</option>
             <option value="4202404">Blumenau (4202404)</option>
@@ -178,51 +196,44 @@ export const EtlPanelView: React.FC = () => {
           </select>
         </div>
 
-        {medicoes.length === 0 ? (
-          <div className="px-6 py-12 text-center space-y-2">
-            <p className="text-sm font-semibold text-slate-900">
-              {apiOnline
-                ? 'Nenhuma medição gravada no banco para este filtro'
-                : 'Conecte o backend FastAPI para consultar e executar o ETL ao vivo'}
-            </p>
-            <p className="text-xs text-slate-500 max-w-lg mx-auto">
-              {apiOnline
-                ? 'Clique em "Executar ETL Completo" acima para coletar os dados abertos e popular a tabela medicoes_indicadores.'
-                : 'No ambiente local, instale backend/requirements.txt, inicie `uvicorn backend.main:app --reload` e clique em "Atualizar conexão".'}
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                  <th className="py-3 pl-6 pr-4">IBGE</th>
-                  <th className="py-3 px-4">Indicador</th>
-                  <th className="py-3 px-4 text-right">Ano</th>
-                  <th className="py-3 px-4 text-right">Valor</th>
-                  <th className="py-3 pl-4 pr-6">Fonte</th>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                <th className="py-3 pl-6 pr-4">Município · IBGE</th>
+                <th className="py-3 px-4">Indicador</th>
+                <th className="py-3 px-4 text-right">Ano</th>
+                <th className="py-3 px-4 text-right">Valor</th>
+                <th className="py-3 pl-4 pr-6">Fonte</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-xs">
+              {medicoesFiltradas.map((m) => (
+                <tr key={`${m.codigo_ibge}-${m.indicador_codigo}-${m.ano_referencia}-${m.id}`} className="hover:bg-slate-50">
+                  <td className="py-3 pl-6 pr-4 whitespace-nowrap">
+                    <span className="font-medium text-slate-800">
+                      {NOME_MUNICIPIO_POR_IBGE[m.codigo_ibge] ?? m.codigo_ibge}
+                    </span>
+                    <span aria-hidden="true" className="mx-1.5 text-slate-300">
+                      ·
+                    </span>
+                    <span className="font-mono text-slate-500">{m.codigo_ibge}</span>
+                  </td>
+                  <td className="py-3 px-4 font-mono font-medium text-slate-900 whitespace-nowrap">
+                    {m.indicador_codigo}
+                  </td>
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-600">
+                    {m.ano_referencia}
+                  </td>
+                  <td className="py-3 px-4 text-right font-mono font-medium tabular-nums text-slate-900">
+                    {m.valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}
+                  </td>
+                  <td className="py-3 pl-4 pr-6 text-slate-600">{m.fonte}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
-                {medicoes.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-50">
-                    <td className="py-3 pl-6 pr-4 font-mono text-slate-600">{m.codigo_ibge}</td>
-                    <td className="py-3 px-4 font-mono font-medium text-slate-900">
-                      {m.indicador_codigo}
-                    </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-600">
-                      {m.ano_referencia}
-                    </td>
-                    <td className="py-3 px-4 text-right font-mono font-medium tabular-nums text-slate-900">
-                      {m.valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}
-                    </td>
-                    <td className="py-3 pl-4 pr-6 text-slate-600">{m.fonte}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   );
