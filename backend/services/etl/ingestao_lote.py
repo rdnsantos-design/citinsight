@@ -21,12 +21,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+from .datasus_parser import parse_datasus_arquivo
 from .inep_ideb_parser import EtapaIdeb, parse_inep_ideb_arquivo
+from .snis_parser import parse_snis_arquivo
 
 logger = logging.getLogger(__name__)
 
 TAMANHO_LOTE_PADRAO = 200
-FONTES_LOTE_SUPORTADAS = ("inep_ideb",)
+FONTES_LOTE_SUPORTADAS = ("inep_ideb", "snis_esgoto", "datasus_ab")
 
 
 def _normalizar_codigo_ibge(codigo: Any) -> str | None:
@@ -319,6 +321,7 @@ def executar_ingestao_lote(
     arquivo_finais: str | Path | None = None,
     etapa: EtapaIdeb = "auto",
     codigos_ibge: Sequence[str] | None = None,
+    ano_referencia: int | None = None,
     tamanho_lote: int = TAMANHO_LOTE_PADRAO,
     dry_run: bool = False,
     db: Any | None = None,
@@ -330,12 +333,28 @@ def executar_ingestao_lote(
             f"Fonte '{fonte}' não suportada na ingestão em lote. Opções: {', '.join(FONTES_LOTE_SUPORTADAS)}."
         )
 
-    parsed = parse_inep_ideb_arquivo(
-        arquivo,
-        caminho_arquivo_finais=arquivo_finais,
-        etapa=etapa,
-        codigos_ibge=codigos_ibge,
-    )
+    if fonte_norm == "inep_ideb":
+        parsed = parse_inep_ideb_arquivo(
+            arquivo,
+            caminho_arquivo_finais=arquivo_finais,
+            etapa=etapa,
+            codigos_ibge=codigos_ibge,
+        )
+    elif fonte_norm == "snis_esgoto":
+        parsed = parse_snis_arquivo(
+            arquivo,
+            codigos_ibge=codigos_ibge,
+            ano_referencia_padrao=ano_referencia,
+        )
+    elif fonte_norm == "datasus_ab":
+        parsed = parse_datasus_arquivo(
+            arquivo,
+            codigos_ibge=codigos_ibge,
+            ano_referencia_padrao=ano_referencia,
+        )
+    else:  # pragma: no cover
+        raise ValueError(f"Fonte não suportada: {fonte_norm}")
+
     medicoes = parsed["medicoes"]
 
     if dry_run:
@@ -382,7 +401,7 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         "--fonte",
         required=True,
         choices=FONTES_LOTE_SUPORTADAS,
-        help="Fonte oficial a ingerir (ex.: inep_ideb).",
+        help="Fonte oficial a ingerir (inep_ideb, snis_esgoto, datasus_ab).",
     )
     parser.add_argument(
         "--arquivo",
@@ -399,6 +418,12 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         default="auto",
         choices=("auto", "anos_iniciais", "anos_finais"),
         help="Etapa do IDEB quando o arquivo oficial traz uma única etapa sem coluna explícita.",
+    )
+    parser.add_argument(
+        "--ano-referencia",
+        type=int,
+        default=None,
+        help="Ano de referência opcional para arquivos SNIS/DataSUS que não tragam coluna de ano/competência.",
     )
     parser.add_argument(
         "--codigos-ibge",
@@ -430,6 +455,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         arquivo_finais=args.arquivo_finais,
         etapa=args.etapa,
         codigos_ibge=codigos,
+        ano_referencia=args.ano_referencia,
         tamanho_lote=args.tamanho_lote,
         dry_run=args.dry_run,
     )
