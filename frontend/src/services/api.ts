@@ -83,6 +83,49 @@ export async function dispararEtlApi(fontes: EtlFonte[]): Promise<ApiExecucaoEtl
   });
 }
 
+export interface ApiConfiancaAmostral {
+  nivel: 'boa' | 'parcial' | 'baixa';
+  rotulo: string;
+  seguro_fepese: boolean;
+  cobertura_pct: number;
+  nota_fepese: string;
+}
+
+export interface ApiBaseAuditoria {
+  id: string;
+  nome: string;
+  orgao: string;
+  torre: 'torre1' | 'torre2';
+  coletor: string;
+  status: 'carregada' | 'em_coleta' | 'vazia';
+  registros_banco: number;
+  municipios_com_dado: number;
+  total_municipios_banco: number;
+  cobertura_pct: number;
+  anos_competencia: number[];
+  ultima_atualizacao: string | null;
+  confianca_amostral: ApiConfiancaAmostral;
+  escopo_observacao: string;
+}
+
+export interface ApiAuditoriaOnda1 {
+  origem_auditoria: 'banco_ao_vivo' | 'cache_local';
+  gerado_em: string;
+  ano_base_ibge: number;
+  total_municipios_banco: number;
+  resumo_bases: {
+    total: number;
+    carregadas: number;
+    em_coleta: number;
+    vazias: number;
+  };
+  bases: ApiBaseAuditoria[];
+}
+
+export async function obterAuditoriaOnda1Api(anoBase = 2024): Promise<ApiAuditoriaOnda1> {
+  return fetchJson<ApiAuditoriaOnda1>(`/api/v1/auditoria/onda1?ano_base=${anoBase}`);
+}
+
 export async function consultarStatusEtlApi(jobId: string): Promise<ApiExecucaoEtl> {
   return fetchJson<ApiExecucaoEtl>(`/api/v1/etl/status/${encodeURIComponent(jobId)}`);
 }

@@ -1,11 +1,27 @@
 import {
+  ANO_BASE_IBGE_PADRAO,
+  BASES_PUBLICAS_ONDA1,
   INDICADORES_PUBLICOS,
   IndicadorPublicoMeta,
   MunicipioBenchmark,
 } from '../data/citinsightData';
+import type {
+  ApiAuditoriaOnda1,
+  ApiBaseAuditoria,
+  ApiConfiancaAmostral,
+  ApiMedicao,
+} from '../services/api';
+
+export type ConfiancaNivel = 'boa' | 'parcial' | 'baixa';
+
+export interface ConfiancaAmostral extends ApiConfiancaAmostral {
+  badgeClass: string;
+  dotClass: string;
+}
 
 export interface EstatisticaFaixaIndicador {
   meta: IndicadorPublicoMeta;
+  anoCompetencia: number;
   valorBase: number | null;
   media: number | null;
   mediana: number | null;
@@ -16,6 +32,7 @@ export interface EstatisticaFaixaIndicador {
   nMunicipiosCalculo: number;
   totalMunicipiosFaixa: number;
   coberturaPct: number;
+  confianca: ConfiancaAmostral;
   cidadesComDado: Array<{
     codigo_ibge: string;
     nome: string;
@@ -24,6 +41,60 @@ export interface EstatisticaFaixaIndicador {
     valor: number;
     isBase: boolean;
   }>;
+}
+
+export function classificarConfiancaAmostral(
+  nValidos: number,
+  totalReferencia: number
+): ConfiancaAmostral {
+  const coberturaPct =
+    totalReferencia > 0 ? Math.round((nValidos / totalReferencia) * 1000) / 10 : 0;
+
+  if (nValidos >= 3 && coberturaPct >= 90) {
+    return {
+      nivel: 'boa',
+      rotulo: 'Amostra boa',
+      seguro_fepese: true,
+      cobertura_pct: coberturaPct,
+      nota_fepese: 'Seguro citar média, mediana e posição na conversa com a FEPESE.',
+      badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      dotClass: 'bg-emerald-600',
+    };
+  }
+
+  if (nValidos >= 3 && coberturaPct >= 50) {
+    return {
+      nivel: 'parcial',
+      rotulo: 'Amostra parcial',
+      seguro_fepese: false,
+      cobertura_pct: coberturaPct,
+      nota_fepese: `Citar com ressalva explícita da amostra (${nValidos}/${totalReferencia}).`,
+      badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+      dotClass: 'bg-amber-500',
+    };
+  }
+
+  return {
+    nivel: 'baixa',
+    rotulo: 'Cobertura baixa/pendente',
+    seguro_fepese: false,
+    cobertura_pct: coberturaPct,
+    nota_fepese:
+      nValidos > 0
+        ? 'Não generalizar como média da faixa — usar apenas valor individual ou ampliar coleta.'
+        : 'Sem registros carregados para este indicador — coleta pendente.',
+    badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+    dotClass: 'bg-rose-600',
+  };
+}
+
+export function resolverAnosPorIndicador(medicoes: ApiMedicao[]): Record<string, number> {
+  const mapa: Record<string, number> = {};
+  for (const med of medicoes) {
+    if (!Number.isFinite(med.ano_referencia)) continue;
+    mapa[med.indicador_codigo] = Math.max(mapa[med.indicador_codigo] ?? 0, med.ano_referencia);
+  }
+  return mapa;
 }
 
 function calcularMediana(valores: number[]): number {
@@ -47,13 +118,15 @@ export function filtrarPorFaixaPopulacional(
 
 export function calcularEstatisticasFaixa(
   municipiosFaixa: MunicipioBenchmark[],
-  municipioBase: MunicipioBenchmark | undefined
+  municipioBase: MunicipioBenchmark | undefined,
+  anosPorIndicador: Record<string, number> = {}
 ): EstatisticaFaixaIndicador[] {
   const totalFaixa = municipiosFaixa.length;
   const codigoBase = municipioBase?.codigo_ibge ?? '';
   const baseNaFaixa = municipiosFaixa.some((m) => m.codigo_ibge === codigoBase);
 
   return INDICADORES_PUBLICOS.map((meta) => {
+    const anoCompetencia = anosPorIndicador[meta.codigoApi] ?? meta.anoCompetencia;
     const validos = municipiosFaixa
       .map((m) => ({ municipio: m, valor: m[meta.key] }))
       .filter(
@@ -62,12 +135,13 @@ export function calcularEstatisticasFaixa(
       );
 
     const nCalculo = validos.length;
-    const coberturaPct = totalFaixa > 0 ? Math.round((nCalculo / totalFaixa) * 1000) / 10 : 0;
+    const confianca = classificarConfiancaAmostral(nCalculo, totalFaixa);
     const valorBaseRaw = municipioBase ? municipioBase[meta.key] : null;
 
     if (nCalculo === 0) {
       return {
         meta,
+        anoCompetencia,
         valorBase: valorBaseRaw,
         media: null,
         mediana: null,
@@ -78,6 +152,7 @@ export function calcularEstatisticasFaixa(
         nMunicipiosCalculo: 0,
         totalMunicipiosFaixa: totalFaixa,
         coberturaPct: 0,
+        confianca,
         cidadesComDado: [],
       };
     }
@@ -108,6 +183,7 @@ export function calcularEstatisticasFaixa(
 
     return {
       meta,
+      anoCompetencia,
       valorBase: valorBaseRaw,
       media,
       mediana,
@@ -117,7 +193,8 @@ export function calcularEstatisticasFaixa(
       percentil,
       nMunicipiosCalculo: nCalculo,
       totalMunicipiosFaixa: totalFaixa,
-      coberturaPct,
+      coberturaPct: confianca.cobertura_pct,
+      confianca,
       cidadesComDado: ordenados.map((item) => ({
         codigo_ibge: item.municipio.codigo_ibge,
         nome: item.municipio.nome,
@@ -128,4 +205,81 @@ export function calcularEstatisticasFaixa(
       })),
     };
   });
+}
+
+export function gerarAuditoriaOnda1Local(
+  municipios: MunicipioBenchmark[],
+  medicoes: ApiMedicao[]
+): ApiAuditoriaOnda1 {
+  const totalMunicipios = municipios.length;
+  const bases: ApiBaseAuditoria[] = BASES_PUBLICAS_ONDA1.map((base) => {
+    let registrosCount = 0;
+    let municipiosDistintos = 0;
+    let anosCompetencia: number[] = [];
+    let ultimaAtualizacao: string | null = null;
+
+    if (base.tabelaPopulacao) {
+      const validos = municipios.filter((m) => m.populacao_estimada > 0);
+      registrosCount = validos.length;
+      municipiosDistintos = validos.length;
+      anosCompetencia = Array.from(new Set(validos.map((m) => m.ano_populacao_ibge))).sort(
+        (a, b) => a - b
+      );
+      const popMeds = medicoes.filter((m) => m.indicador_codigo === 'POPULACAO_ESTIMADA');
+      ultimaAtualizacao = popMeds.length > 0 ? popMeds[0].atualizado_em : null;
+    } else {
+      const indSet = new Set(base.indicadores);
+      const medsBase = medicoes.filter((m) => indSet.has(m.indicador_codigo));
+      registrosCount = medsBase.length;
+      municipiosDistintos = new Set(medsBase.map((m) => m.codigo_ibge)).size;
+      anosCompetencia = Array.from(new Set(medsBase.map((m) => m.ano_referencia))).sort(
+        (a, b) => a - b
+      );
+      ultimaAtualizacao =
+        medsBase.length > 0
+          ? medsBase.reduce(
+              (latest, item) => (item.atualizado_em > latest ? item.atualizado_em : latest),
+              medsBase[0].atualizado_em
+            )
+          : null;
+    }
+
+    const confianca = classificarConfiancaAmostral(municipiosDistintos, totalMunicipios);
+    return {
+      id: base.id,
+      nome: base.nome,
+      orgao: base.orgao,
+      torre: base.torre,
+      coletor: base.coletor,
+      status: registrosCount > 0 ? 'carregada' : 'vazia',
+      registros_banco: registrosCount,
+      municipios_com_dado: municipiosDistintos,
+      total_municipios_banco: totalMunicipios,
+      cobertura_pct: confianca.cobertura_pct,
+      anos_competencia: anosCompetencia,
+      ultima_atualizacao: ultimaAtualizacao,
+      confianca_amostral: {
+        nivel: confianca.nivel,
+        rotulo: confianca.rotulo,
+        seguro_fepese: confianca.seguro_fepese,
+        cobertura_pct: confianca.cobertura_pct,
+        nota_fepese: confianca.nota_fepese,
+      },
+      escopo_observacao: base.escopoObservacao,
+    };
+  });
+
+  return {
+    origem_auditoria: 'cache_local',
+    gerado_em: new Date().toISOString(),
+    ano_base_ibge: ANO_BASE_IBGE_PADRAO,
+    total_municipios_banco: totalMunicipios,
+    resumo_bases: {
+      total: bases.length,
+      carregadas: bases.filter((b) => b.status === 'carregada').length,
+      em_coleta: 0,
+      vazias: bases.filter((b) => b.status === 'vazia').length,
+    },
+    bases,
+  };
 }

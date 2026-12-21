@@ -2,12 +2,13 @@ import React from 'react';
 import {
   LayoutDashboard,
   Scale,
+  ShieldCheck,
   Target,
   Database,
   X,
 } from 'lucide-react';
 
-export type NavSection = 'overview' | 'benchmarking' | 'okrs' | 'etl';
+export type NavSection = 'overview' | 'benchmarking' | 'auditoria' | 'okrs' | 'etl';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -24,6 +25,7 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
   { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
+  { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
   { id: 'okrs', label: 'OKRs Estratégicos', icon: Target },
   { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
 ];

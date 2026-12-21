@@ -42,13 +42,37 @@ export type BenchmarkMetricKey =
   | 'banda_larga_movel_smp_100hab'
   | 'tempo_abertura_empresas_horas';
 
+export type BasePublicaId =
+  | 'ibge'
+  | 'siconfi'
+  | 'snis'
+  | 'inep_ideb'
+  | 'datasus'
+  | 'tcesc'
+  | 'anatel'
+  | 'redesim';
+
+export interface BasePublicaDef {
+  id: BasePublicaId;
+  nome: string;
+  orgao: string;
+  torre: TorreId;
+  coletor: 'ibge_siconfi' | 'snis_inep' | 'datasus_tcesc' | 'anatel_redesim';
+  tabelaPopulacao?: boolean;
+  indicadores: string[];
+  escopoObservacao: string;
+}
+
 export interface IndicadorPublicoMeta {
   key: BenchmarkMetricKey;
   codigoApi: string;
+  baseId: BasePublicaId;
   label: string;
   shortLabel: string;
   torre: TorreId;
   fonte: string;
+  anoCompetencia: number;
+  competenciaLabel: string;
   unidade: string;
   menorEMelhor?: boolean;
   format: (v: number) => string;
@@ -121,127 +145,252 @@ export function formatarMoeda(valor: number): string {
   });
 }
 
+export const BASES_PUBLICAS_ONDA1: BasePublicaDef[] = [
+  {
+    id: 'ibge',
+    nome: 'IBGE',
+    orgao: 'Tabela 6579 — Estimativa Populacional',
+    torre: 'torre1',
+    coletor: 'ibge_siconfi',
+    tabelaPopulacao: true,
+    indicadores: ['POPULACAO_ESTIMADA'],
+    escopoObservacao: 'Cobertura nacional (base demográfica das faixas populacionais).',
+  },
+  {
+    id: 'siconfi',
+    nome: 'Siconfi',
+    orgao: 'STN — DCA Anexos I-C, I-D e I-E (Subfunção 126 TI)',
+    torre: 'torre1',
+    coletor: 'ibge_siconfi',
+    indicadores: [
+      'RECEITA_ORCAMENTARIA_PER_CAPITA',
+      'DESPESA_EMPENHADA_PER_CAPITA',
+      'INVESTIMENTO_PER_CAPITA',
+      'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA',
+      'PCT_DESPESA_TI_SUBFUNCAO_126',
+    ],
+    escopoObservacao:
+      'Receita/despesa com cobertura ampla; Subfunção 126 TI depende de classificação contábil municipal.',
+  },
+  {
+    id: 'snis',
+    nome: 'SNIS',
+    orgao: 'SINISA / MDR — Saneamento (Esgoto e Água)',
+    torre: 'torre1',
+    coletor: 'snis_inep',
+    indicadores: ['COLETA_ESGOTO_PCT', 'COBERTURA_AGUA_PCT'],
+    escopoObservacao: 'Saneamento urbano municipal declarado pelas prestadoras ao SNIS.',
+  },
+  {
+    id: 'inep_ideb',
+    nome: 'Inep/IDEB',
+    orgao: 'Inep / MEC — IDEB Rede Municipal',
+    torre: 'torre1',
+    coletor: 'snis_inep',
+    indicadores: ['IDEB_ANOS_INICIAIS', 'IDEB_ANOS_FINAIS'],
+    escopoObservacao:
+      'Anos Iniciais com alta cobertura; Anos Finais pode ter lacuna onde predomina rede estadual.',
+  },
+  {
+    id: 'datasus',
+    nome: 'DataSUS',
+    orgao: 'Ministério da Saúde — e-Gestor AB / CNES',
+    torre: 'torre1',
+    coletor: 'datasus_tcesc',
+    indicadores: ['COBERTURA_ATENCAO_BASICA_PCT', 'LEITOS_POR_MIL_HAB'],
+    escopoObservacao: 'Atenção Básica e estrutura hospitalar pública por município.',
+  },
+  {
+    id: 'tcesc',
+    nome: 'TCE-SC',
+    orgao: 'Tribunal de Contas de SC — Transparência Municipal',
+    torre: 'torre1',
+    coletor: 'datasus_tcesc',
+    indicadores: ['INDICE_TRANSPARENCIA_TCESC'],
+    escopoObservacao: 'Escopo estritamente estadual (SC); cidades fora de SC permanecem nulas.',
+  },
+  {
+    id: 'anatel',
+    nome: 'Anatel',
+    orgao: 'Painéis de Dados Abertos — SCM (Fixa) e SMP (Móvel)',
+    torre: 'torre2',
+    coletor: 'anatel_redesim',
+    indicadores: ['ANATEL_SCM_POR_100_HAB', 'ANATEL_SMP_POR_100_HAB'],
+    escopoObservacao: 'Densidade de acessos por 100 habitantes cruzada com população IBGE.',
+  },
+  {
+    id: 'redesim',
+    nome: 'RedeSIM',
+    orgao: 'MDIC / Mapa de Empresas — Tempo de Abertura',
+    torre: 'torre2',
+    coletor: 'anatel_redesim',
+    indicadores: ['REDESIM_TEMPO_ABERTURA_HORAS'],
+    escopoObservacao: 'Tempo médio de registro e viabilidade empresarial em horas.',
+  },
+];
+
 export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
   {
     key: 'receita_per_capita',
     codigoApi: 'RECEITA_ORCAMENTARIA_PER_CAPITA',
+    baseId: 'siconfi',
     label: 'Receita Orçamentária per Capita',
     shortLabel: 'Receita/hab',
     torre: 'torre1',
-    fonte: 'Siconfi (DCA I-C) + IBGE',
+    fonte: 'Siconfi (DCA Anexo I-C) + IBGE',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Exercício 2023',
     unidade: 'R$/hab',
     format: formatarMoeda,
   },
   {
     key: 'despesa_per_capita',
     codigoApi: 'DESPESA_EMPENHADA_PER_CAPITA',
+    baseId: 'siconfi',
     label: 'Despesa Empenhada per Capita',
     shortLabel: 'Despesa/hab',
     torre: 'torre1',
-    fonte: 'Siconfi (DCA I-D) + IBGE',
+    fonte: 'Siconfi (DCA Anexo I-D) + IBGE',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Exercício 2023',
     unidade: 'R$/hab',
     format: formatarMoeda,
   },
   {
     key: 'investimento_per_capita',
     codigoApi: 'INVESTIMENTO_PER_CAPITA',
+    baseId: 'siconfi',
     label: 'Investimento Empenhado per Capita',
     shortLabel: 'Invest./hab',
     torre: 'torre1',
-    fonte: 'Siconfi (DCA I-D) + IBGE',
+    fonte: 'Siconfi (DCA Anexo I-D) + IBGE',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Exercício 2023',
     unidade: 'R$/hab',
     format: formatarMoeda,
   },
   {
     key: 'coleta_esgoto_pct',
     codigoApi: 'COLETA_ESGOTO_PCT',
+    baseId: 'snis',
     label: 'Cobertura de Esgoto Sanitário',
     shortLabel: 'Esgoto (%)',
     torre: 'torre1',
     fonte: 'SNIS / SINISA',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Ano-base 2023',
     unidade: '%',
-    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+    format: (v) =>
+      `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
   },
   {
     key: 'ideb_anos_iniciais',
     codigoApi: 'IDEB_ANOS_INICIAIS',
+    baseId: 'inep_ideb',
     label: 'IDEB — Anos Iniciais (Rede Municipal)',
     shortLabel: 'IDEB Iniciais',
     torre: 'torre1',
     fonte: 'Inep / MEC',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Edição 2023',
     unidade: 'pontos',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
   {
     key: 'ideb_anos_finais',
     codigoApi: 'IDEB_ANOS_FINAIS',
+    baseId: 'inep_ideb',
     label: 'IDEB — Anos Finais (Rede Municipal)',
     shortLabel: 'IDEB Finais',
     torre: 'torre1',
     fonte: 'Inep / MEC',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Edição 2023',
     unidade: 'pontos',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
   {
     key: 'cobertura_atencao_basica_pct',
     codigoApi: 'COBERTURA_ATENCAO_BASICA_PCT',
+    baseId: 'datasus',
     label: 'Cobertura da Atenção Básica',
     shortLabel: 'Atenção Básica',
     torre: 'torre1',
     fonte: 'DataSUS / e-Gestor AB',
+    anoCompetencia: 2024,
+    competenciaLabel: 'Competência 2024',
     unidade: '%',
-    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+    format: (v) =>
+      `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
   },
   {
     key: 'indice_transparencia_tcesc',
     codigoApi: 'INDICE_TRANSPARENCIA_TCESC',
+    baseId: 'tcesc',
     label: 'Transparência Municipal (TCE-SC)',
     shortLabel: 'TCE-SC (%)',
     torre: 'torre1',
     fonte: 'TCE-SC (escopo SC)',
+    anoCompetencia: 2024,
+    competenciaLabel: 'Ciclo 2024',
     unidade: '%',
-    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+    format: (v) =>
+      `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
   },
   {
     key: 'pct_despesa_ti_126',
     codigoApi: 'PCT_DESPESA_TI_SUBFUNCAO_126',
+    baseId: 'siconfi',
     label: 'Despesa em TI (Subfunção 126)',
     shortLabel: 'TI 126 (%)',
     torre: 'torre2',
-    fonte: 'Siconfi (DCA I-E)',
+    fonte: 'Siconfi (DCA Anexo I-E)',
+    anoCompetencia: 2023,
+    competenciaLabel: 'Exercício 2023',
     unidade: '%',
-    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
+    format: (v) =>
+      `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
   },
   {
     key: 'banda_larga_fixa_scm_100hab',
     codigoApi: 'ANATEL_SCM_POR_100_HAB',
+    baseId: 'anatel',
     label: 'Banda Larga Fixa (Anatel SCM)',
     shortLabel: 'SCM/100 hab',
     torre: 'torre2',
     fonte: 'Anatel (SCM) + IBGE',
+    anoCompetencia: 2024,
+    competenciaLabel: 'Competência 2024',
     unidade: 'acessos/100 hab',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
   },
   {
     key: 'banda_larga_movel_smp_100hab',
     codigoApi: 'ANATEL_SMP_POR_100_HAB',
+    baseId: 'anatel',
     label: 'Banda Larga Móvel (Anatel SMP)',
     shortLabel: 'SMP/100 hab',
     torre: 'torre2',
     fonte: 'Anatel (SMP) + IBGE',
+    anoCompetencia: 2024,
+    competenciaLabel: 'Competência 2024',
     unidade: 'acessos/100 hab',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
   {
     key: 'tempo_abertura_empresas_horas',
     codigoApi: 'REDESIM_TEMPO_ABERTURA_HORAS',
+    baseId: 'redesim',
     label: 'Tempo de Abertura de Empresas',
     shortLabel: 'RedeSIM (h)',
     torre: 'torre2',
     fonte: 'RedeSIM / Mapa de Empresas',
+    anoCompetencia: 2024,
+    competenciaLabel: 'Competência 2024',
     unidade: 'horas',
     menorEMelhor: true,
-    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h`,
+    format: (v) =>
+      `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h`,
   },
 ];
 
@@ -636,7 +785,7 @@ export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMe
         id: idCounter++,
         codigo_ibge: m.codigo_ibge,
         indicador_codigo: meta.codigoApi,
-        ano_referencia: meta.torre === 'torre1' ? 2023 : 2024,
+        ano_referencia: meta.anoCompetencia,
         valor: val,
         fonte: `${meta.fonte} · Dados Abertos`,
         status_workflow: 'consolidado_local',

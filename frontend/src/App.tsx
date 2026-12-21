@@ -3,6 +3,7 @@ import { Download, Menu } from 'lucide-react';
 import { Sidebar, NavSection } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
 import { BenchmarkingView } from './components/BenchmarkingView';
+import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
 import { OkrsView } from './components/OkrsView';
 import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
@@ -10,6 +11,7 @@ import { useCitinsightData } from './hooks/useCitinsightData';
 const SECTION_LABELS: Record<NavSection, string> = {
   overview: 'Visão Geral (Duas Torres)',
   benchmarking: 'Benchmarking Nacional',
+  auditoria: 'Auditoria Onda 1',
   okrs: 'OKRs Estratégicos',
   etl: 'Pipeline ETL e API',
 };
@@ -17,7 +19,7 @@ const SECTION_LABELS: Record<NavSection, string> = {
 export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { mode, municipios, medicoes, lastSyncLabel, isRefreshing, syncWithApi } =
+  const { mode, municipios, medicoes, auditoriaOnda1, lastSyncLabel, isRefreshing, syncWithApi } =
     useCitinsightData();
 
   const handleExportBenchmarkCsv = () => {
@@ -164,12 +166,33 @@ export function App() {
           {activeSection === 'overview' && (
             <OverviewView
               municipios={municipios}
+              medicoes={medicoes}
+              auditoria={auditoriaOnda1}
               lastSyncLabel={lastSyncLabel}
               onNavigateBenchmarking={() => setActiveSection('benchmarking')}
               onNavigateOkrs={() => setActiveSection('okrs')}
+              onNavigateAuditoria={() => setActiveSection('auditoria')}
             />
           )}
-          {activeSection === 'benchmarking' && <BenchmarkingView municipios={municipios} />}
+          {activeSection === 'benchmarking' && (
+            <BenchmarkingView
+              municipios={municipios}
+              medicoes={medicoes}
+              onNavigateAuditoria={() => setActiveSection('auditoria')}
+            />
+          )}
+          {activeSection === 'auditoria' && (
+            <AuditoriaOnda1View
+              mode={mode}
+              municipios={municipios}
+              medicoes={medicoes}
+              auditoria={auditoriaOnda1}
+              isRefreshing={isRefreshing}
+              onRefresh={syncWithApi}
+              onNavigateBenchmarking={() => setActiveSection('benchmarking')}
+              onNavigateEtl={() => setActiveSection('etl')}
+            />
+          )}
           {activeSection === 'okrs' && <OkrsView municipios={municipios} />}
           {activeSection === 'etl' && (
             <EtlPanelView

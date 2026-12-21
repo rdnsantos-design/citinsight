@@ -547,3 +547,46 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
     assert redesim["n_municipios_calculo"] == 10
     assert redesim["posicao"] == 3
     assert redesim["percentil"] == pytest.approx(((10 - 3) / 9) * 100, abs=0.1)
+    assert redesim["confianca_amostral"]["nivel"] == "boa"
+    assert redesim["confianca_amostral"]["seguro_fepese"] is True
+
+
+def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
+    """Garante selos de confiança amostral (boa/parcial/baixa) e catálogo exato das 8 bases públicas."""
+    from backend.services.benchmark import (
+        BASES_PUBLICAS_ONDA1,
+        classificar_confianca_amostral,
+    )
+
+    assert len(BASES_PUBLICAS_ONDA1) == 8
+    nomes = [b["nome"] for b in BASES_PUBLICAS_ONDA1]
+    assert nomes == [
+        "IBGE",
+        "Siconfi",
+        "SNIS",
+        "Inep/IDEB",
+        "DataSUS",
+        "TCE-SC",
+        "Anatel",
+        "RedeSIM",
+    ]
+
+    boa = classificar_confianca_amostral(10, 10)
+    assert boa["nivel"] == "boa"
+    assert boa["rotulo"] == "Amostra boa"
+    assert boa["seguro_fepese"] is True
+
+    parcial = classificar_confianca_amostral(8, 10)
+    assert parcial["nivel"] == "parcial"
+    assert parcial["rotulo"] == "Amostra parcial"
+    assert parcial["seguro_fepese"] is False
+
+    baixa = classificar_confianca_amostral(2, 10)
+    assert baixa["nivel"] == "baixa"
+    assert baixa["rotulo"] == "Cobertura baixa/pendente"
+    assert baixa["seguro_fepese"] is False
+
+    vazia = classificar_confianca_amostral(0, 10)
+    assert vazia["nivel"] == "baixa"
+    assert vazia["cobertura_pct"] == 0.0
+

@@ -18,6 +18,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "RECEITA_ORCAMENTARIA_PER_CAPITA": {
         "nome": "Receita Orçamentária per Capita",
         "torre": "torre1",
+        "base_id": "siconfi",
+        "ano_competencia_padrao": 2023,
         "unidade": "R$/hab",
         "menor_e_melhor": False,
         "fonte_padrao": "Siconfi (DCA Anexo I-C) + IBGE",
@@ -25,6 +27,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "DESPESA_EMPENHADA_PER_CAPITA": {
         "nome": "Despesa Empenhada per Capita",
         "torre": "torre1",
+        "base_id": "siconfi",
+        "ano_competencia_padrao": 2023,
         "unidade": "R$/hab",
         "menor_e_melhor": False,
         "fonte_padrao": "Siconfi (DCA Anexo I-D) + IBGE",
@@ -32,6 +36,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "INVESTIMENTO_PER_CAPITA": {
         "nome": "Investimento Empenhado per Capita",
         "torre": "torre1",
+        "base_id": "siconfi",
+        "ano_competencia_padrao": 2023,
         "unidade": "R$/hab",
         "menor_e_melhor": False,
         "fonte_padrao": "Siconfi (DCA Anexo I-D) + IBGE",
@@ -39,6 +45,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "COLETA_ESGOTO_PCT": {
         "nome": "Cobertura de Esgoto Sanitário",
         "torre": "torre1",
+        "base_id": "snis",
+        "ano_competencia_padrao": 2023,
         "unidade": "%",
         "menor_e_melhor": False,
         "fonte_padrao": "SNIS / SINISA",
@@ -46,6 +54,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "IDEB_ANOS_INICIAIS": {
         "nome": "IDEB — Anos Iniciais (Rede Municipal)",
         "torre": "torre1",
+        "base_id": "inep_ideb",
+        "ano_competencia_padrao": 2023,
         "unidade": "pontos",
         "menor_e_melhor": False,
         "fonte_padrao": "Inep / MEC",
@@ -53,6 +63,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "IDEB_ANOS_FINAIS": {
         "nome": "IDEB — Anos Finais (Rede Municipal)",
         "torre": "torre1",
+        "base_id": "inep_ideb",
+        "ano_competencia_padrao": 2023,
         "unidade": "pontos",
         "menor_e_melhor": False,
         "fonte_padrao": "Inep / MEC",
@@ -60,6 +72,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "COBERTURA_ATENCAO_BASICA_PCT": {
         "nome": "Cobertura da Atenção Básica",
         "torre": "torre1",
+        "base_id": "datasus",
+        "ano_competencia_padrao": 2024,
         "unidade": "%",
         "menor_e_melhor": False,
         "fonte_padrao": "DataSUS / e-Gestor AB",
@@ -67,6 +81,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "INDICE_TRANSPARENCIA_TCESC": {
         "nome": "Índice de Transparência Municipal (TCE-SC)",
         "torre": "torre1",
+        "base_id": "tcesc",
+        "ano_competencia_padrao": 2024,
         "unidade": "%",
         "menor_e_melhor": False,
         "fonte_padrao": "TCE-SC (escopo SC)",
@@ -74,6 +90,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "PCT_DESPESA_TI_SUBFUNCAO_126": {
         "nome": "Despesa em TI (Subfunção 126)",
         "torre": "torre2",
+        "base_id": "siconfi",
+        "ano_competencia_padrao": 2023,
         "unidade": "%",
         "menor_e_melhor": False,
         "fonte_padrao": "Siconfi (DCA Anexo I-E)",
@@ -81,6 +99,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "ANATEL_SCM_POR_100_HAB": {
         "nome": "Banda Larga Fixa (Anatel SCM)",
         "torre": "torre2",
+        "base_id": "anatel",
+        "ano_competencia_padrao": 2024,
         "unidade": "acessos/100 hab",
         "menor_e_melhor": False,
         "fonte_padrao": "Anatel (SCM) + IBGE",
@@ -88,6 +108,8 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "ANATEL_SMP_POR_100_HAB": {
         "nome": "Banda Larga Móvel (Anatel SMP)",
         "torre": "torre2",
+        "base_id": "anatel",
+        "ano_competencia_padrao": 2024,
         "unidade": "acessos/100 hab",
         "menor_e_melhor": False,
         "fonte_padrao": "Anatel (SMP) + IBGE",
@@ -95,11 +117,102 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "REDESIM_TEMPO_ABERTURA_HORAS": {
         "nome": "Tempo de Abertura de Empresas",
         "torre": "torre2",
+        "base_id": "redesim",
+        "ano_competencia_padrao": 2024,
         "unidade": "horas",
         "menor_e_melhor": True,
         "fonte_padrao": "RedeSIM / Mapa de Empresas",
     },
 }
+
+BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
+    {
+        "id": "ibge",
+        "nome": "IBGE",
+        "orgao": "Tabela 6579 — Estimativa Populacional",
+        "torre": "torre1",
+        "coletor": "ibge_siconfi",
+        "tabela_populacao": True,
+        "indicadores": ["POPULACAO_ESTIMADA"],
+        "escopo_observacao": "Cobertura nacional (base demográfica das faixas populacionais).",
+    },
+    {
+        "id": "siconfi",
+        "nome": "Siconfi",
+        "orgao": "STN — DCA Anexos I-C, I-D e I-E (Subfunção 126 TI)",
+        "torre": "torre1",
+        "coletor": "ibge_siconfi",
+        "tabela_populacao": False,
+        "indicadores": [
+            "RECEITA_ORCAMENTARIA_PER_CAPITA",
+            "DESPESA_EMPENHADA_PER_CAPITA",
+            "INVESTIMENTO_PER_CAPITA",
+            "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA",
+            "PCT_DESPESA_TI_SUBFUNCAO_126",
+        ],
+        "escopo_observacao": "Receita/despesa com cobertura nacional; Subfunção 126 TI depende de classificação contábil municipal.",
+    },
+    {
+        "id": "snis",
+        "nome": "SNIS",
+        "orgao": "SINISA / MDR — Saneamento (Esgoto e Água)",
+        "torre": "torre1",
+        "coletor": "snis_inep",
+        "tabela_populacao": False,
+        "indicadores": ["COLETA_ESGOTO_PCT", "COBERTURA_AGUA_PCT"],
+        "escopo_observacao": "Saneamento urbano municipal declarado pelas prestadoras ao SNIS.",
+    },
+    {
+        "id": "inep_ideb",
+        "nome": "Inep/IDEB",
+        "orgao": "Inep / MEC — IDEB Rede Municipal",
+        "torre": "torre1",
+        "coletor": "snis_inep",
+        "tabela_populacao": False,
+        "indicadores": ["IDEB_ANOS_INICIAIS", "IDEB_ANOS_FINAIS"],
+        "escopo_observacao": "Anos Iniciais com alta cobertura; Anos Finais pode ter lacuna onde predomina rede estadual.",
+    },
+    {
+        "id": "datasus",
+        "nome": "DataSUS",
+        "orgao": "Ministério da Saúde — e-Gestor AB / CNES",
+        "torre": "torre1",
+        "coletor": "datasus_tcesc",
+        "tabela_populacao": False,
+        "indicadores": ["COBERTURA_ATENCAO_BASICA_PCT", "LEITOS_POR_MIL_HAB"],
+        "escopo_observacao": "Atenção Básica e estrutura hospitalar pública por município.",
+    },
+    {
+        "id": "tcesc",
+        "nome": "TCE-SC",
+        "orgao": "Tribunal de Contas de SC — Transparência Municipal",
+        "torre": "torre1",
+        "coletor": "datasus_tcesc",
+        "tabela_populacao": False,
+        "indicadores": ["INDICE_TRANSPARENCIA_TCESC"],
+        "escopo_observacao": "Escopo estritamente estadual (SC); municípios fora de SC permanecem nulos.",
+    },
+    {
+        "id": "anatel",
+        "nome": "Anatel",
+        "orgao": "Painéis de Dados Abertos — SCM (Fixa) e SMP (Móvel)",
+        "torre": "torre2",
+        "coletor": "anatel_redesim",
+        "tabela_populacao": False,
+        "indicadores": ["ANATEL_SCM_POR_100_HAB", "ANATEL_SMP_POR_100_HAB"],
+        "escopo_observacao": "Densidade de acessos por 100 habitantes cruzada com população IBGE.",
+    },
+    {
+        "id": "redesim",
+        "nome": "RedeSIM",
+        "orgao": "MDIC / Mapa de Empresas — Tempo de Abertura",
+        "torre": "torre2",
+        "coletor": "anatel_redesim",
+        "tabela_populacao": False,
+        "indicadores": ["REDESIM_TEMPO_ABERTURA_HORAS"],
+        "escopo_observacao": "Tempo médio de registro e viabilidade empresarial em horas.",
+    },
+]
 
 # Catálogo público inicial (IBGE Tabela 6579 ano-base 2024):
 # 10 municípios na faixa 500 mil – 1 milhão hab. + 2 municípios pares do Sul (350 mil – 500 mil).
@@ -359,6 +472,48 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
 ]
 
 
+def classificar_confianca_amostral(
+    n_validos: int,
+    total_referencia: int,
+) -> dict[str, Any]:
+    """Classifica a confiança amostral (n / N) para orientar uso seguro em reuniões técnicas (FEPESE)."""
+    cobertura_pct = (
+        round((n_validos / total_referencia) * 100.0, 1)
+        if total_referencia > 0
+        else 0.0
+    )
+
+    if n_validos >= 3 and cobertura_pct >= 90.0:
+        return {
+            "nivel": "boa",
+            "rotulo": "Amostra boa",
+            "seguro_fepese": True,
+            "cobertura_pct": cobertura_pct,
+            "nota_fepese": "Seguro citar média, mediana e posição na conversa com a FEPESE.",
+        }
+
+    if n_validos >= 3 and cobertura_pct >= 50.0:
+        return {
+            "nivel": "parcial",
+            "rotulo": "Amostra parcial",
+            "seguro_fepese": False,
+            "cobertura_pct": cobertura_pct,
+            "nota_fepese": f"Citar com ressalva explícita da amostra ({n_validos}/{total_referencia}).",
+        }
+
+    return {
+        "nivel": "baixa",
+        "rotulo": "Cobertura baixa/pendente",
+        "seguro_fepese": False,
+        "cobertura_pct": cobertura_pct,
+        "nota_fepese": (
+            "Não generalizar como média da faixa — usar apenas o dado individual ou ampliar coleta."
+            if n_validos > 0
+            else "Sem registros carregados para este indicador — coleta pendente."
+        ),
+    }
+
+
 def calcular_estatisticas_indicador(
     valores_por_municipio: dict[str, float | None],
     codigo_base: str,
@@ -372,11 +527,8 @@ def calcular_estatisticas_indicador(
         if val is not None and not math.isnan(float(val))
     ]
     n_validos = len(pares_validos)
-    cobertura_pct = (
-        round((n_validos / total_municipios_faixa) * 100.0, 1)
-        if total_municipios_faixa > 0
-        else 0.0
-    )
+    confianca = classificar_confianca_amostral(n_validos, total_municipios_faixa)
+    cobertura_pct = confianca["cobertura_pct"]
 
     if n_validos == 0:
         return {
@@ -390,6 +542,7 @@ def calcular_estatisticas_indicador(
             "n_municipios_calculo": 0,
             "total_municipios_faixa": total_municipios_faixa,
             "cobertura_pct": 0.0,
+            "confianca_amostral": confianca,
         }
 
     valores_lista = [v for _, v in pares_validos]
@@ -433,6 +586,7 @@ def calcular_estatisticas_indicador(
         "n_municipios_calculo": n_validos,
         "total_municipios_faixa": total_municipios_faixa,
         "cobertura_pct": cobertura_pct,
+        "confianca_amostral": confianca,
     }
 
 
@@ -444,6 +598,7 @@ def calcular_benchmark_faixa(
     pop_max: int,
     ano_base: int = ANO_BASE_POPULACAO_PADRAO,
     municipio_base_info: dict[str, Any] | None = None,
+    anos_por_indicador: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Monta o payload completo de benchmark automático para uma faixa populacional IBGE."""
     codigos_faixa = {m["codigo_ibge"] for m in municipios_faixa}
@@ -465,14 +620,22 @@ def calcular_benchmark_faixa(
         if not dentro_da_faixa and codigo_base in mapa_bruto and mapa_bruto[codigo_base] is not None:
             stats["valor_base"] = round(float(mapa_bruto[codigo_base]), 2)
 
+        ano_comp = (
+            anos_por_indicador.get(ind_codigo)
+            if anos_por_indicador and ind_codigo in anos_por_indicador
+            else meta.get("ano_competencia_padrao", ano_base)
+        )
+
         indicadores_resumo.append(
             {
                 "indicador_codigo": ind_codigo,
                 "nome": meta["nome"],
                 "torre": meta["torre"],
+                "base_id": meta.get("base_id"),
                 "unidade": meta["unidade"],
                 "menor_e_melhor": meta["menor_e_melhor"],
                 "fonte": meta["fonte_padrao"],
+                "ano_competencia": ano_comp,
                 **stats,
             }
         )

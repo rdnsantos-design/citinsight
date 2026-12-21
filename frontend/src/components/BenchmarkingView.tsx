@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDown, ArrowUp, ArrowUpDown, RotateCcw, Search } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, RotateCcw, Search, ShieldCheck } from 'lucide-react';
 import {
   ANO_BASE_IBGE_PADRAO,
   BenchmarkMetricKey,
@@ -20,13 +20,19 @@ import {
   TorreId,
   formatarMoeda,
 } from '../data/citinsightData';
+import { ApiMedicao } from '../services/api';
 import {
   calcularEstatisticasFaixa,
+  classificarConfiancaAmostral,
   filtrarPorFaixaPopulacional,
+  resolverAnosPorIndicador,
 } from '../utils/benchmarkStats';
+import { ConfiancaBadge } from './ConfiancaBadge';
 
 interface BenchmarkingViewProps {
   municipios: MunicipioBenchmark[];
+  medicoes: ApiMedicao[];
+  onNavigateAuditoria: () => void;
 }
 
 type BenchmarkMode = 'faixa' | 'livre';
@@ -64,7 +70,11 @@ function formatCellValue(val: number | null, formatter: (v: number) => string): 
   return formatter(val);
 }
 
-export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }) => {
+export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
+  municipios,
+  medicoes,
+  onNavigateAuditoria,
+}) => {
   const defaultBaseCode = useMemo(
     () => (municipios.find((m) => m.is_principal) ?? municipios[0])?.codigo_ibge ?? '4209102',
     [municipios]
@@ -75,10 +85,10 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
   const [popMinInput, setPopMinInput] = useState<string>(String(POP_MIN_PADRAO));
   const [popMaxInput, setPopMaxInput] = useState<string>(String(POP_MAX_PADRAO));
   const [torreFiltro, setTorreFiltro] = useState<'todas' | TorreId>('todas');
+  const [somenteSegurosFepese, setSomenteSegurosFepese] = useState<boolean>(false);
   const [selectedMetricKey, setSelectedMetricKey] =
     useState<BenchmarkMetricKey>('pct_despesa_ti_126');
 
-  // Estado do modo Comparação Livre (qualquer cidade vs. qualquer cidade)
   const [selectedPeerCodes, setSelectedPeerCodes] = useState<string[]>(() =>
     municipios
       .filter(
@@ -92,6 +102,12 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
   const [buscaCidade, setBuscaCidade] = useState('');
   const [sortField, setSortField] = useState<SortField>('pct_despesa_ti_126');
   const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
+
+  const anosPorIndicador = useMemo(() => resolverAnosPorIndicador(medicoes), [medicoes]);
+  const metaPorKey = useMemo(
+    () => new Map(INDICADORES_PUBLICOS.map((item) => [item.key, item])),
+    []
+  );
 
   const municipiosOrdenados = useMemo(
     () =>
@@ -133,16 +149,28 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
   );
 
   const estatisticasFaixa = useMemo(
-    () => calcularEstatisticasFaixa(municipiosNaFaixa, municipioBase),
-    [municipiosNaFaixa, municipioBase]
+    () => calcularEstatisticasFaixa(municipiosNaFaixa, municipioBase, anosPorIndicador),
+    [municipiosNaFaixa, municipioBase, anosPorIndicador]
   );
+
+  const resumoConfiancaFaixa = useMemo(() => {
+    return estatisticasFaixa.reduce(
+      (acc, item) => {
+        acc[item.confianca.nivel] += 1;
+        return acc;
+      },
+      { boa: 0, parcial: 0, baixa: 0 }
+    );
+  }, [estatisticasFaixa]);
 
   const estatisticasFiltradas = useMemo(
     () =>
-      estatisticasFaixa.filter(
-        (item) => torreFiltro === 'todas' || item.meta.torre === torreFiltro
-      ),
-    [estatisticasFaixa, torreFiltro]
+      estatisticasFaixa.filter((item) => {
+        if (torreFiltro !== 'todas' && item.meta.torre !== torreFiltro) return false;
+        if (somenteSegurosFepese && !item.confianca.seguro_fepese) return false;
+        return true;
+      }),
+    [estatisticasFaixa, torreFiltro, somenteSegurosFepese]
   );
 
   const statAtiva = useMemo(
@@ -151,7 +179,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
     [estatisticasFaixa, selectedMetricKey]
   );
 
-  // --- Dados do Modo Livre ---
+  // --- Modo Livre ---
   const candidatosPares = useMemo(() => {
     const termo = buscaCidade.trim().toLowerCase();
     return municipiosOrdenados.filter((m) => {
@@ -177,6 +205,9 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
     [selectedMetricKey]
   );
 
+  const anoMetricaAtiva =
+    anosPorIndicador[metricaAtiva.codigoApi] ?? metricaAtiva.anoCompetencia;
+
   const chartLivre = useMemo(() => {
     const dir = metricaAtiva.menorEMelhor ? 1 : -1;
     return activeMunicipiosLivre
@@ -189,6 +220,11 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
         isBase: m.codigo_ibge === municipioBase?.codigo_ibge,
       }));
   }, [activeMunicipiosLivre, metricaAtiva, municipioBase]);
+
+  const confiancaLivre = useMemo(
+    () => classificarConfiancaAmostral(chartLivre.length, activeMunicipiosLivre.length),
+    [chartLivre.length, activeMunicipiosLivre.length]
+  );
 
   const mediaParesLivre = useMemo(() => {
     const peersValidos = activeMunicipiosLivre
@@ -213,7 +249,6 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
       }
       const valA = a[sortField];
       const valB = b[sortField];
-      // Mantém valores nulos sempre no final para não distorcer rankings
       if (valA === null && valB === null) return a.nome.localeCompare(b.nome, 'pt-BR');
       if (valA === null) return 1;
       if (valB === null) return -1;
@@ -501,10 +536,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
               <p className="text-xs text-slate-500 leading-relaxed">
                 Grupo da faixa:{' '}
                 {municipiosNaFaixa
-                  .map(
-                    (m) =>
-                      `${m.nome}/${m.uf} (${formatCompactPop(m.populacao_estimada)})`
-                  )
+                  .map((m) => `${m.nome}/${m.uf} (${formatCompactPop(m.populacao_estimada)})`)
                   .join(' · ')}
               </p>
             )}
@@ -528,7 +560,9 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
               contra{' '}
               <strong className="text-slate-900">
                 {selectedPeerCodes.length}{' '}
-                {selectedPeerCodes.length === 1 ? 'município selecionado' : 'municípios selecionados'}
+                {selectedPeerCodes.length === 1
+                  ? 'município selecionado'
+                  : 'municípios selecionados'}
               </strong>
               :
             </p>
@@ -586,21 +620,69 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
             </div>
           ) : (
             <>
+              {/* FEPESE Sample Confidence Summary Strip */}
+              <div className="bg-white border border-slate-200 rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
+                    <ShieldCheck className="w-4 h-4 text-teal-700 shrink-0" />
+                    Confiança na faixa:
+                  </span>
+                  <span className="text-emerald-700 font-medium tabular-nums">
+                    {resumoConfiancaFaixa.boa} Amostra boa (seguros p/ FEPESE)
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300">
+                    ·
+                  </span>
+                  <span className="text-amber-700 font-medium tabular-nums">
+                    {resumoConfiancaFaixa.parcial} Amostra parcial
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300">
+                    ·
+                  </span>
+                  <span className="text-rose-700 font-medium tabular-nums">
+                    {resumoConfiancaFaixa.baixa} Cobertura baixa/pendente
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onNavigateAuditoria}
+                  className="inline-flex items-center gap-1 text-teal-700 hover:text-teal-900 font-medium whitespace-nowrap self-start sm:self-auto shrink-0"
+                >
+                  Auditoria das 8 bases
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
               {/* Active indicator distribution chart with Mean & Median reference lines */}
               {statAtiva && (
                 <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
                   <div className="pb-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
-                    <div>
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-base font-semibold text-slate-900">
+                          Distribuição na Faixa — {statAtiva.meta.label}
+                        </h2>
+                        <ConfiancaBadge confianca={statAtiva.confianca} showFepeseTag />
+                      </div>
                       <p className="text-xs text-slate-500">
-                        {statAtiva.meta.torre === 'torre1'
-                          ? 'Torre 1: Serviços Urbanos'
-                          : 'Torre 2: Tecnologia e Conectividade'}{' '}
-                        · Fonte: {statAtiva.meta.fonte}
+                        Fonte oficial: <strong className="text-slate-700">{statAtiva.meta.fonte}</strong>
+                        <span aria-hidden="true" className="mx-1.5 text-slate-300">
+                          ·
+                        </span>
+                        Competência/Ano-base:{' '}
+                        <strong className="font-mono text-slate-700">
+                          {statAtiva.anoCompetencia}
+                        </strong>
+                        <span aria-hidden="true" className="mx-1.5 text-slate-300">
+                          ·
+                        </span>
+                        Amostra:{' '}
+                        <strong className="font-mono text-slate-700">
+                          {statAtiva.nMunicipiosCalculo} / {statAtiva.totalMunicipiosFaixa}
+                        </strong>
                         {statAtiva.meta.menorEMelhor ? ' · Menor valor é melhor' : ''}
                       </p>
-                      <h2 className="mt-1 text-base font-semibold text-slate-900">
-                        Distribuição na Faixa — {statAtiva.meta.label}
-                      </h2>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2 text-xs font-mono tabular-nums shrink-0">
@@ -631,32 +713,35 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                         </p>
                       </div>
                       <div>
-                        <p className="font-sans text-slate-500">Municípios no cálculo</p>
+                        <p className="font-sans text-slate-500">Amostra (n / N)</p>
                         <p
                           className={`text-sm font-semibold ${
-                            statAtiva.nMunicipiosCalculo < statAtiva.totalMunicipiosFaixa
+                            statAtiva.confianca.nivel === 'boa'
+                              ? 'text-emerald-700'
+                              : statAtiva.confianca.nivel === 'parcial'
                               ? 'text-amber-700'
-                              : 'text-emerald-700'
+                              : 'text-rose-700'
                           }`}
                         >
-                          {statAtiva.nMunicipiosCalculo} de {statAtiva.totalMunicipiosFaixa} (
+                          {statAtiva.nMunicipiosCalculo} / {statAtiva.totalMunicipiosFaixa} (
                           {statAtiva.coberturaPct.toFixed(0)}%)
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  {statAtiva.nMunicipiosCalculo < statAtiva.totalMunicipiosFaixa && (
-                    <p className="text-xs text-amber-800 bg-amber-50/80 border border-amber-200 rounded-lg px-3.5 py-2">
-                      Cobertura parcial nesta base pública: apenas{' '}
-                      <strong>
-                        {statAtiva.nMunicipiosCalculo} de {statAtiva.totalMunicipiosFaixa}
-                      </strong>{' '}
-                      municípios da faixa possuem medição publicada em {statAtiva.meta.fonte}. As
-                      demais cidades foram excluídas do cálculo de média, mediana e percentil para
-                      evitar viés.
-                    </p>
-                  )}
+                  {/* Direct FEPESE citation guidance */}
+                  <div
+                    className={`text-xs rounded-lg px-3.5 py-2 border ${
+                      statAtiva.confianca.nivel === 'boa'
+                        ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                        : statAtiva.confianca.nivel === 'parcial'
+                        ? 'bg-amber-50/80 border-amber-200 text-amber-900'
+                        : 'bg-rose-50/80 border-rose-200 text-rose-900'
+                    }`}
+                  >
+                    <strong>Uso em conversa com a FEPESE:</strong> {statAtiva.confianca.nota_fepese}
+                  </div>
 
                   {statAtiva.cidadesComDado.length > 0 ? (
                     <>
@@ -760,45 +845,60 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
 
               {/* Complete 12-indicator statistical summary table */}
               <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                   <div>
                     <h2 className="text-base font-semibold text-slate-900">
                       Resumo Estatístico da Faixa ({popMin.toLocaleString('pt-BR')} –{' '}
                       {popMax.toLocaleString('pt-BR')} hab.)
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Clique em qualquer indicador para inspecionar a distribuição por município no
-                      gráfico acima
+                      Exibe fonte oficial, ano-base/competência, amostra exata (n / N) e selo de
+                      confiança. Clique na linha para abrir o gráfico.
                     </p>
                   </div>
 
-                  <div
-                    role="tablist"
-                    aria-label="Filtrar indicadores por torre"
-                    className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start sm:self-auto shrink-0"
-                  >
-                    {(
-                      [
-                        { id: 'todas', label: 'Todas (12)' },
-                        { id: 'torre1', label: 'Torre 1' },
-                        { id: 'torre2', label: 'Torre 2' },
-                      ] as const
-                    ).map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={torreFiltro === tab.id}
-                        onClick={() => setTorreFiltro(tab.id)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                          torreFiltro === tab.id
-                            ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
+                  <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto shrink-0">
+                    <button
+                      type="button"
+                      aria-pressed={somenteSegurosFepese}
+                      onClick={() => setSomenteSegurosFepese((prev) => !prev)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
+                        somenteSegurosFepese
+                          ? 'bg-emerald-700 border-emerald-700 text-white'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      Apenas seguros FEPESE ({resumoConfiancaFaixa.boa})
+                    </button>
+
+                    <div
+                      role="tablist"
+                      aria-label="Filtrar indicadores por torre"
+                      className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                    >
+                      {(
+                        [
+                          { id: 'todas', label: 'Todas' },
+                          { id: 'torre1', label: 'Torre 1' },
+                          { id: 'torre2', label: 'Torre 2' },
+                        ] as const
+                      ).map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={torreFiltro === tab.id}
+                          onClick={() => setTorreFiltro(tab.id)}
+                          className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                            torreFiltro === tab.id
+                              ? 'bg-white text-slate-900 shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -806,7 +906,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600">
-                        <th className="py-3 pl-6 pr-3">Indicador · Fonte Pública</th>
+                        <th className="py-3 pl-6 pr-3">Indicador · Fonte Oficial · Competência</th>
                         <th className="py-3 px-3 text-right whitespace-nowrap">
                           {municipioBase?.nome}
                         </th>
@@ -815,15 +915,13 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                         <th className="py-3 px-3 text-right whitespace-nowrap">
                           Posição · Percentil
                         </th>
-                        <th className="py-3 pl-3 pr-6 text-right whitespace-nowrap">
-                          Cobertura (n / N)
-                        </th>
+                        <th className="py-3 px-3 text-right whitespace-nowrap">Amostra (n / N)</th>
+                        <th className="py-3 pl-3 pr-6 whitespace-nowrap">Confiança Amostral</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-sm">
                       {estatisticasFiltradas.map((row) => {
                         const isSelected = row.meta.key === selectedMetricKey;
-                        const isParcial = row.nMunicipiosCalculo < row.totalMunicipiosFaixa;
 
                         return (
                           <tr
@@ -843,8 +941,11 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                                 )}
                               </p>
                               <p className="text-xs text-slate-500">
-                                {row.meta.torre === 'torre1' ? 'Torre 1' : 'Torre 2'} ·{' '}
                                 {row.meta.fonte}
+                                <span aria-hidden="true" className="mx-1.5 text-slate-300">
+                                  ·
+                                </span>
+                                <span className="font-mono">Ano {row.anoCompetencia}</span>
                               </p>
                             </td>
                             <td className="py-3.5 px-3 text-right font-mono font-semibold tabular-nums text-teal-800 whitespace-nowrap">
@@ -875,19 +976,16 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                                 </span>
                               )}
                             </td>
-                            <td className="py-3.5 pl-3 pr-6 text-right font-mono text-xs tabular-nums whitespace-nowrap">
-                              <span
-                                className={
-                                  isParcial
-                                    ? 'font-semibold text-amber-700'
-                                    : 'font-medium text-emerald-700'
-                                }
-                              >
+                            <td className="py-3.5 px-3 text-right font-mono text-xs tabular-nums whitespace-nowrap">
+                              <span className="font-semibold text-slate-900">
                                 {row.nMunicipiosCalculo} / {row.totalMunicipiosFaixa}
                               </span>
-                              <span className="text-slate-400 ml-1.5">
+                              <span className="text-slate-400 ml-1">
                                 ({row.coberturaPct.toFixed(0)}%)
                               </span>
+                            </td>
+                            <td className="py-3.5 pl-3 pr-6 whitespace-nowrap">
+                              <ConfiancaBadge confianca={row.confianca} showFepeseTag compact />
                             </td>
                           </tr>
                         );
@@ -904,7 +1002,6 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
       {/* ==================== MODE B: COMPARAÇÃO LIVRE ==================== */}
       {mode === 'livre' && (
         <>
-          {/* Indicator tabs + ranking chart */}
           <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
             <div
               role="tablist"
@@ -933,24 +1030,23 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
               ))}
             </div>
 
-            <div className="pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">
-                  Comparação — {metricaAtiva.label}
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Fonte: {metricaAtiva.fonte}
-                  {metricaAtiva.menorEMelhor ? ' · Menor valor é melhor' : ''} ·{' '}
-                  <span
-                    className={
-                      chartLivre.length < activeMunicipiosLivre.length
-                        ? 'text-amber-700 font-medium'
-                        : 'text-slate-600'
-                    }
-                  >
-                    {chartLivre.length} de {activeMunicipiosLivre.length} cidades selecionadas com
-                    dado público
-                  </span>
+            <div className="pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Comparação — {metricaAtiva.label}
+                  </h2>
+                  <ConfiancaBadge confianca={confiancaLivre} showFepeseTag compact />
+                </div>
+                <p className="text-xs text-slate-500">
+                  Fonte oficial: <strong className="text-slate-700">{metricaAtiva.fonte}</strong> ·
+                  Competência: <strong className="font-mono text-slate-700">{anoMetricaAtiva}</strong>{' '}
+                  · Amostra:{' '}
+                  <strong className="font-mono text-slate-700">
+                    {chartLivre.length} / {activeMunicipiosLivre.length}
+                  </strong>{' '}
+                  cidades selecionadas
+                  {metricaAtiva.menorEMelhor ? ' · Menor valor é melhor' : ''}
                 </p>
               </div>
               {municipioBase && (
@@ -1033,8 +1129,8 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                   {sortedTableLivre.length === 1 ? 'município' : 'municípios'})
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Células com “—” indicam ausência de dado público na fonte original (nunca zeradas
-                  nem estimadas)
+                  Cada coluna informa o ano-base e a amostra real n/N; células com “—” indicam
+                  ausência na fonte original
                 </p>
               </div>
               <span className="text-xs font-mono text-slate-500 whitespace-nowrap">
@@ -1049,7 +1145,15 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                   <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600">
                     {MATRIX_COLUMNS.map((col, idx) => {
                       const isSorted = sortField === col.field;
-                      const nValid = col.metricKey ? contagemValidosColuna[col.metricKey] : undefined;
+                      const nValid = col.metricKey
+                        ? contagemValidosColuna[col.metricKey]
+                        : undefined;
+                      const metaCol = col.metricKey ? metaPorKey.get(col.metricKey) : undefined;
+                      const anoCol = metaCol
+                        ? anosPorIndicador[metaCol.codigoApi] ?? metaCol.anoCompetencia
+                        : col.field === 'populacao_estimada'
+                        ? anoBaseIbge
+                        : undefined;
                       const paddingClass =
                         idx === 0
                           ? 'pl-6 pr-3'
@@ -1089,15 +1193,18 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({ municipios }
                               <ArrowUpDown className="w-3 h-3 text-slate-400 shrink-0" />
                             )}
                           </button>
-                          {nValid !== undefined && (
+                          {(nValid !== undefined || anoCol !== undefined) && (
                             <div
                               className={`text-[10px] font-mono tabular-nums mt-0.5 ${
-                                nValid < activeMunicipiosLivre.length
+                                nValid !== undefined && nValid < activeMunicipiosLivre.length
                                   ? 'text-amber-700'
                                   : 'text-slate-400'
                               }`}
                             >
-                              n={nValid}/{activeMunicipiosLivre.length}
+                              {anoCol ? `${anoCol}` : ''}
+                              {nValid !== undefined
+                                ? `${anoCol ? ' · ' : ''}${nValid}/${activeMunicipiosLivre.length}`
+                                : ''}
                             </div>
                           )}
                         </th>

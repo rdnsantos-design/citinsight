@@ -19,10 +19,12 @@ from .database import SessionLocal, get_db, init_db
 from .models import ExecucaoEtl, MedicaoIndicador, Municipio, PopulacaoIbge
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
+    BASES_PUBLICAS_ONDA1,
     FONTE_POPULACAO_PADRAO,
     INDICADORES_PUBLICOS_META,
     MUNICIPIOS_PUBLICOS_SEED,
     calcular_benchmark_faixa,
+    classificar_confianca_amostral,
 )
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
@@ -220,7 +222,7 @@ def seed_municipios(db: Session) -> None:
             )
             if med_existente is None:
                 meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
-                ano_ref = 2023 if meta.get("torre") == "torre1" else 2024
+                ano_ref = int(meta.get("ano_competencia_padrao", 2023))
                 _upsert_medicao(
                     db,
                     codigo_ibge=cod,
@@ -438,8 +440,8 @@ def _executar_pipeline_background(
 def _carregar_mapa_medicoes_recentes(
     db: Session,
     codigos_ibge: list[str] | None = None,
-) -> dict[str, dict[str, float | None]]:
-    """Retorna `{indicador_codigo: {codigo_ibge: valor_mais_recente}}` via ORM parametrizado."""
+) -> tuple[dict[str, dict[str, float | None]], dict[str, int]]:
+    """Retorna `(valores_por_indicador, ano_mais_recente_por_indicador)` via ORM parametrizado."""
     query = db.query(MedicaoIndicador)
     if codigos_ibge:
         query = query.filter(MedicaoIndicador.codigo_ibge.in_(codigos_ibge))
@@ -447,9 +449,11 @@ def _carregar_mapa_medicoes_recentes(
     # Ordena por ano crescente para que o valor mais recente prevaleça.
     medicoes = query.order_by(MedicaoIndicador.ano_referencia.asc()).all()
     mapa: dict[str, dict[str, float | None]] = {}
+    anos: dict[str, int] = {}
     for med in medicoes:
         mapa.setdefault(med.indicador_codigo, {})[med.codigo_ibge] = med.valor
-    return mapa
+        anos[med.indicador_codigo] = max(anos.get(med.indicador_codigo, 0), med.ano_referencia)
+    return mapa, anos
 
 
 # --- Aplicação FastAPI ---
@@ -659,7 +663,9 @@ def benchmark_faixa_populacional(
     }
 
     codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {codigo_base})
-    mapa_medicoes = _carregar_mapa_medicoes_recentes(db, codigos_ibge=codigos_consulta)
+    mapa_medicoes, anos_indicadores = _carregar_mapa_medicoes_recentes(
+        db, codigos_ibge=codigos_consulta
+    )
 
     return calcular_benchmark_faixa(
         municipios_faixa=municipios_faixa,
@@ -669,6 +675,7 @@ def benchmark_faixa_populacional(
         pop_max=pop_max,
         ano_base=ano_base,
         municipio_base_info=municipio_base_info,
+        anos_por_indicador=anos_indicadores,
     )
 
 
@@ -713,7 +720,7 @@ def comparar_municipios(
         .filter(Municipio.codigo_ibge.in_(codigos_validados))
         .all()
     )
-    mapa_medicoes = _carregar_mapa_medicoes_recentes(db, codigos_ibge=codigos_validados)
+    mapa_medicoes, _ = _carregar_mapa_medicoes_recentes(db, codigos_ibge=codigos_validados)
 
     cidades_saida: list[dict[str, Any]] = []
     for mun, pop in registros:
@@ -739,6 +746,89 @@ def comparar_municipios(
         "ano_base_ibge": ano_base,
         "total_cidades": len(cidades_saida),
         "cidades": cidades_saida,
+    }
+
+
+@app.get("/api/v1/auditoria/onda1", tags=["Auditoria"])
+def auditoria_onda1(
+    ano_base: int = Query(default=ANO_BASE_POPULACAO_PADRAO, ge=2015, le=2035),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Auditoria transparente das 8 bases públicas no banco atual (carregadas, em coleta ou vazias)."""
+    total_municipios = db.query(Municipio).count()
+    populacoes = db.query(PopulacaoIbge).filter(PopulacaoIbge.ano_base == ano_base).all()
+    todas_medicoes = db.query(MedicaoIndicador).all()
+    jobs_ativos = (
+        db.query(ExecucaoEtl)
+        .filter(ExecucaoEtl.status.in_(["enfileirado", "em_execucao"]))
+        .all()
+    )
+
+    coletores_em_execucao: set[str] = set()
+    for job in jobs_ativos:
+        for parte in (job.fontes or "").split(","):
+            limpo = parte.strip()
+            if limpo:
+                coletores_em_execucao.add(limpo)
+
+    bases_saida: list[dict[str, Any]] = []
+    for base in BASES_PUBLICAS_ONDA1:
+        em_coleta = base["coletor"] in coletores_em_execucao
+
+        if base["tabela_populacao"]:
+            registros_count = len(populacoes)
+            municipios_distintos = len({p.codigo_ibge for p in populacoes if p.populacao > 0})
+            anos_encontrados = sorted({p.ano_base for p in populacoes})
+            datas = [p.atualizado_em for p in populacoes if p.atualizado_em is not None]
+        else:
+            ind_set = set(base["indicadores"])
+            meds_base = [m for m in todas_medicoes if m.indicador_codigo in ind_set]
+            registros_count = len(meds_base)
+            municipios_distintos = len({m.codigo_ibge for m in meds_base})
+            anos_encontrados = sorted({m.ano_referencia for m in meds_base})
+            datas = [m.atualizado_em for m in meds_base if m.atualizado_em is not None]
+
+        if em_coleta:
+            status_base = "em_coleta"
+        elif registros_count > 0:
+            status_base = "carregada"
+        else:
+            status_base = "vazia"
+
+        ultima_atualizacao = max(datas).isoformat() if datas else None
+        confianca = classificar_confianca_amostral(municipios_distintos, total_municipios)
+
+        bases_saida.append(
+            {
+                "id": base["id"],
+                "nome": base["nome"],
+                "orgao": base["orgao"],
+                "torre": base["torre"],
+                "coletor": base["coletor"],
+                "status": status_base,
+                "registros_banco": registros_count,
+                "municipios_com_dado": municipios_distintos,
+                "total_municipios_banco": total_municipios,
+                "cobertura_pct": confianca["cobertura_pct"],
+                "anos_competencia": anos_encontrados,
+                "ultima_atualizacao": ultima_atualizacao,
+                "confianca_amostral": confianca,
+                "escopo_observacao": base["escopo_observacao"],
+            }
+        )
+
+    return {
+        "origem_auditoria": "banco_ao_vivo",
+        "gerado_em": datetime.now(timezone.utc).isoformat(),
+        "ano_base_ibge": ano_base,
+        "total_municipios_banco": total_municipios,
+        "resumo_bases": {
+            "total": len(bases_saida),
+            "carregadas": sum(1 for b in bases_saida if b["status"] == "carregada"),
+            "em_coleta": sum(1 for b in bases_saida if b["status"] == "em_coleta"),
+            "vazias": sum(1 for b in bases_saida if b["status"] == "vazia"),
+        },
+        "bases": bases_saida,
     }
 
 

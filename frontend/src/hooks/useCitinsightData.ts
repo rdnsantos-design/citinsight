@@ -6,13 +6,16 @@ import {
   mesclarDadosApi,
 } from '../data/citinsightData';
 import {
+  ApiAuditoriaOnda1,
   ApiMedicao,
   listarMedicoesApi,
   listarMunicipiosApi,
+  obterAuditoriaOnda1Api,
   verificarSaudeApi,
 } from '../services/api';
+import { gerarAuditoriaOnda1Local } from '../utils/benchmarkStats';
 
-const CACHE_KEY = 'citinsight_joinville_snapshot_v2';
+const CACHE_KEY = 'citinsight_joinville_snapshot_v3';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 
@@ -46,7 +49,8 @@ function loadLocalSnapshot(): CachedSnapshot {
   return {
     municipios: MUNICIPIOS_REFERENCIA,
     medicoes: gerarMedicoesCacheLocal(MUNICIPIOS_REFERENCIA),
-    syncedAt: 'Base aberta consolidada (IBGE 2024 · Siconfi · SNIS · Inep · DataSUS · Anatel · RedeSIM)',
+    syncedAt:
+      'Base aberta consolidada (IBGE 2024 · Siconfi · SNIS · Inep · DataSUS · TCE-SC · Anatel · RedeSIM)',
   };
 }
 
@@ -55,6 +59,9 @@ export function useCitinsightData() {
   const [mode, setMode] = useState<DataSourceMode>('checking');
   const [municipios, setMunicipios] = useState<MunicipioBenchmark[]>(initial.municipios);
   const [medicoes, setMedicoes] = useState<ApiMedicao[]>(initial.medicoes);
+  const [auditoriaOnda1, setAuditoriaOnda1] = useState<ApiAuditoriaOnda1>(() =>
+    gerarAuditoriaOnda1Local(initial.municipios, initial.medicoes)
+  );
   const [lastSyncLabel, setLastSyncLabel] = useState<string>(initial.syncedAt);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
@@ -66,32 +73,43 @@ export function useCitinsightData() {
         const fallback = loadLocalSnapshot();
         setMunicipios(fallback.municipios);
         setMedicoes(fallback.medicoes);
+        setAuditoriaOnda1(gerarAuditoriaOnda1Local(fallback.municipios, fallback.medicoes));
         setLastSyncLabel(fallback.syncedAt);
         setMode('offline');
         return false;
       }
 
-      const [municipiosApi, liveMedicoes] = await Promise.all([
+      const [municipiosApi, liveMedicoes, liveAuditoria] = await Promise.all([
         listarMunicipiosApi(2024),
         listarMedicoesApi(),
+        obterAuditoriaOnda1Api(2024).catch(() => null),
       ]);
-      const mergedMunicipios = mesclarDadosApi(MUNICIPIOS_REFERENCIA, municipiosApi, liveMedicoes);
-      const effectiveMedicoes =
-        liveMedicoes.length > 0 ? liveMedicoes : gerarMedicoesCacheLocal(mergedMunicipios);
+
+      // Quando conectado ao banco ao vivo, nunca mascara lacunas reais com valores locais fictícios.
+      const baseVaziaParaBancoVivo: MunicipioBenchmark[] = [];
+      const mergedMunicipios =
+        municipiosApi.length > 0
+          ? mesclarDadosApi(baseVaziaParaBancoVivo, municipiosApi, liveMedicoes)
+          : MUNICIPIOS_REFERENCIA;
+
+      const effectiveAuditoria =
+        liveAuditoria ?? gerarAuditoriaOnda1Local(mergedMunicipios, liveMedicoes);
+
       const syncedAt = new Date().toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
       });
 
       setMunicipios(mergedMunicipios);
-      setMedicoes(effectiveMedicoes);
+      setMedicoes(liveMedicoes);
+      setAuditoriaOnda1(effectiveAuditoria);
       setLastSyncLabel(`Sincronizado às ${syncedAt}`);
       setMode('live');
 
       try {
         const snapshot: CachedSnapshot = {
           municipios: mergedMunicipios,
-          medicoes: effectiveMedicoes,
+          medicoes: liveMedicoes,
           syncedAt: `Última sincronização às ${syncedAt}`,
         };
         window.localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot));
@@ -103,6 +121,7 @@ export function useCitinsightData() {
       const fallback = loadLocalSnapshot();
       setMunicipios(fallback.municipios);
       setMedicoes(fallback.medicoes);
+      setAuditoriaOnda1(gerarAuditoriaOnda1Local(fallback.municipios, fallback.medicoes));
       setLastSyncLabel(fallback.syncedAt);
       setMode('offline');
       return false;
@@ -119,6 +138,7 @@ export function useCitinsightData() {
     mode,
     municipios,
     medicoes,
+    auditoriaOnda1,
     lastSyncLabel,
     isRefreshing,
     syncWithApi,
