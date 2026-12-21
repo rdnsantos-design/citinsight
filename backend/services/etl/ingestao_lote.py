@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+from .anatel_parser import CHUNK_SIZE_PADRAO, parse_anatel_arquivo
 from .datasus_parser import parse_datasus_arquivo
 from .inep_ideb_parser import EtapaIdeb, parse_inep_ideb_arquivo
 from .snis_parser import parse_snis_arquivo
@@ -28,7 +29,7 @@ from .snis_parser import parse_snis_arquivo
 logger = logging.getLogger(__name__)
 
 TAMANHO_LOTE_PADRAO = 200
-FONTES_LOTE_SUPORTADAS = ("inep_ideb", "snis_esgoto", "datasus_ab")
+FONTES_LOTE_SUPORTADAS = ("inep_ideb", "snis_esgoto", "datasus_ab", "anatel_scm", "anatel_smp")
 
 
 def _normalizar_codigo_ibge(codigo: Any) -> str | None:
@@ -314,6 +315,24 @@ def upsert_medicoes_em_lote_sqlite(
     }
 
 
+def _carregar_populacoes_do_banco(db: Any | None) -> dict[str, int]:
+    """Lê populações IBGE oficiais já persistidas no banco (ano-base mais recente por cidade)."""
+    if db is None:
+        return {}
+    try:
+        from ...models import PopulacaoIbge
+
+        linhas = db.query(PopulacaoIbge).order_by(PopulacaoIbge.ano_base.asc()).all()
+        return {
+            row.codigo_ibge: int(row.populacao)
+            for row in linhas
+            if row.populacao is not None and int(row.populacao) > 0
+        }
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Não foi possível carregar populações IBGE do banco: %s", exc)
+        return {}
+
+
 def executar_ingestao_lote(
     *,
     fonte: str,
@@ -322,6 +341,8 @@ def executar_ingestao_lote(
     etapa: EtapaIdeb = "auto",
     codigos_ibge: Sequence[str] | None = None,
     ano_referencia: int | None = None,
+    populacoes_por_ibge: dict[str, int] | None = None,
+    chunk_size: int = CHUNK_SIZE_PADRAO,
     tamanho_lote: int = TAMANHO_LOTE_PADRAO,
     dry_run: bool = False,
     db: Any | None = None,
@@ -333,41 +354,9 @@ def executar_ingestao_lote(
             f"Fonte '{fonte}' não suportada na ingestão em lote. Opções: {', '.join(FONTES_LOTE_SUPORTADAS)}."
         )
 
-    if fonte_norm == "inep_ideb":
-        parsed = parse_inep_ideb_arquivo(
-            arquivo,
-            caminho_arquivo_finais=arquivo_finais,
-            etapa=etapa,
-            codigos_ibge=codigos_ibge,
-        )
-    elif fonte_norm == "snis_esgoto":
-        parsed = parse_snis_arquivo(
-            arquivo,
-            codigos_ibge=codigos_ibge,
-            ano_referencia_padrao=ano_referencia,
-        )
-    elif fonte_norm == "datasus_ab":
-        parsed = parse_datasus_arquivo(
-            arquivo,
-            codigos_ibge=codigos_ibge,
-            ano_referencia_padrao=ano_referencia,
-        )
-    else:  # pragma: no cover
-        raise ValueError(f"Fonte não suportada: {fonte_norm}")
-
-    medicoes = parsed["medicoes"]
-
-    if dry_run:
-        return {
-            "fonte": fonte_norm,
-            "dry_run": True,
-            "resumo_parse": parsed["resumo"],
-            "persistencia": None,
-        }
-
     sessao_propria = False
     sessao = db
-    if sessao is None:
+    if sessao is None and (not dry_run or (fonte_norm in ("anatel_scm", "anatel_smp") and populacoes_por_ibge is None)):
         from ...database import SessionLocal, init_db
 
         init_db()
@@ -375,13 +364,59 @@ def executar_ingestao_lote(
         sessao_propria = True
 
     try:
+        if fonte_norm == "inep_ideb":
+            parsed = parse_inep_ideb_arquivo(
+                arquivo,
+                caminho_arquivo_finais=arquivo_finais,
+                etapa=etapa,
+                codigos_ibge=codigos_ibge,
+            )
+        elif fonte_norm == "snis_esgoto":
+            parsed = parse_snis_arquivo(
+                arquivo,
+                codigos_ibge=codigos_ibge,
+                ano_referencia_padrao=ano_referencia,
+            )
+        elif fonte_norm == "datasus_ab":
+            parsed = parse_datasus_arquivo(
+                arquivo,
+                codigos_ibge=codigos_ibge,
+                ano_referencia_padrao=ano_referencia,
+            )
+        elif fonte_norm in ("anatel_scm", "anatel_smp"):
+            pops = (
+                populacoes_por_ibge
+                if populacoes_por_ibge is not None
+                else _carregar_populacoes_do_banco(sessao)
+            )
+            parsed = parse_anatel_arquivo(
+                arquivo,
+                servico="scm" if fonte_norm == "anatel_scm" else "smp",
+                populacoes_por_ibge=pops,
+                codigos_ibge=codigos_ibge,
+                ano_referencia_padrao=ano_referencia,
+                chunk_size=chunk_size,
+            )
+        else:  # pragma: no cover
+            raise ValueError(f"Fonte não suportada: {fonte_norm}")
+
+        medicoes = parsed["medicoes"]
+
+        if dry_run:
+            return {
+                "fonte": fonte_norm,
+                "dry_run": True,
+                "resumo_parse": parsed["resumo"],
+                "persistencia": None,
+            }
+
         resultado_db = upsert_medicoes_em_lote(
             sessao,
             medicoes,
             tamanho_lote=tamanho_lote,
         )
     finally:
-        if sessao_propria:
+        if sessao_propria and sessao is not None:
             sessao.close()
 
     return {
@@ -401,7 +436,7 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         "--fonte",
         required=True,
         choices=FONTES_LOTE_SUPORTADAS,
-        help="Fonte oficial a ingerir (inep_ideb, snis_esgoto, datasus_ab).",
+        help="Fonte oficial a ingerir (inep_ideb, snis_esgoto, datasus_ab, anatel_scm, anatel_smp).",
     )
     parser.add_argument(
         "--arquivo",
@@ -423,12 +458,18 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         "--ano-referencia",
         type=int,
         default=None,
-        help="Ano de referência opcional para arquivos SNIS/DataSUS que não tragam coluna de ano/competência.",
+        help="Ano de referência opcional para arquivos SNIS/DataSUS/Anatel sem coluna de ano/competência.",
     )
     parser.add_argument(
         "--codigos-ibge",
         default=None,
         help="Opcional: lista separada por vírgula (ex.: 4209102,4205407) ou 'faixa_500k_1m'. Quando omitido, processa todos os municípios do arquivo.",
+    )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=CHUNK_SIZE_PADRAO,
+        help=f"Linhas por chunk no modo streaming Anatel (padrão: {CHUNK_SIZE_PADRAO}).",
     )
     parser.add_argument(
         "--tamanho-lote",
@@ -456,6 +497,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         etapa=args.etapa,
         codigos_ibge=codigos,
         ano_referencia=args.ano_referencia,
+        chunk_size=args.chunk_size,
         tamanho_lote=args.tamanho_lote,
         dry_run=args.dry_run,
     )
