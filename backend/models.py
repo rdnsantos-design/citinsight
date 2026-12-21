@@ -310,3 +310,60 @@ class OkrKeyResult(Base):
     )
 
     okr: Mapped["Okr"] = relationship(back_populates="key_results")
+
+
+class VinculoOperacionalEstrategico(Base):
+    """Vínculo entre indicadores operacionais (ex.: Joinville 360 / FEPESE) e estratégicos do CitInsight."""
+
+    __tablename__ = "vinculo_operacional_estrategico"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    indicador_operacional: Mapped[str] = mapped_column(String(180), nullable=False)
+    origem: Mapped[str] = mapped_column(
+        String(120),
+        nullable=False,
+        default="FEPESE / Joinville 360",
+    )
+    pasta_sigla: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    status_esteira: Mapped[str] = mapped_column(String(24), nullable=False, index=True)
+    indicador_estrategico_codigo: Mapped[str] = mapped_column(
+        String(80),
+        nullable=False,
+        index=True,
+    )
+    nivel_impacto: Mapped[str] = mapped_column(String(12), nullable=False, index=True)
+    peso_impacto: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+        onupdate=utc_now,
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "status_esteira IN ('Publicado', 'QA', 'Backlog', 'Bloqueado')",
+            name="ck_vinculo_op_est_status_esteira",
+        ),
+        CheckConstraint(
+            "nivel_impacto IN ('ALTO', 'MEDIO', 'BAIXO')",
+            name="ck_vinculo_op_est_nivel_impacto",
+        ),
+        CheckConstraint(
+            "peso_impacto IN (1, 2, 3)",
+            name="ck_vinculo_op_est_peso_impacto",
+        ),
+        Index(
+            "ix_vinculo_op_est_unico",
+            "indicador_operacional",
+            "pasta_sigla",
+            "indicador_estrategico_codigo",
+            unique=True,
+        ),
+    )
+

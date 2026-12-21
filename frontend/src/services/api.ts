@@ -249,6 +249,87 @@ export async function getGovernancaPrefeitaOverview(): Promise<ApiGovernancaPref
   return fetchJson<ApiGovernancaPrefeitaOverview>('/api/v1/governanca/prefeita-overview');
 }
 
+export type NivelImpactoOperacional = 'ALTO' | 'MEDIO' | 'BAIXO';
+export type StatusEsteiraOperacional = 'Publicado' | 'QA' | 'Backlog' | 'Bloqueado';
+
+export interface ApiVinculoMatrizImpacto {
+  id: number;
+  indicador_operacional: string;
+  origem: string;
+  pasta_sigla: string;
+  pasta_nome: string;
+  status_esteira: StatusEsteiraOperacional;
+  indicador_estrategico_codigo: string;
+  indicador_estrategico_nome: string;
+  indicador_unidade: string;
+  menor_e_melhor: boolean;
+  nivel_impacto: NivelImpactoOperacional;
+  peso_impacto: number;
+  destaque_destravamento: boolean;
+  posicao_joinville: number | null;
+  n_municipios_calculo: number;
+  total_municipios_faixa: number;
+  percentil_joinville: number | null;
+  valor_joinville: number | null;
+  media_faixa: number | null;
+  gap_para_media: number | null;
+  atraso_relativo_pct: number | null;
+  score_prioridade: number;
+  confianca_amostral: ApiConfiancaAmostral | null;
+}
+
+export interface ApiMatrizImpactoResponse {
+  municipio_ibge: string;
+  municipio_nome: string;
+  uf: string;
+  ano_base_ibge: number;
+  faixa_populacional: {
+    pop_min: number;
+    pop_max: number;
+    total_municipios_faixa: number;
+  };
+  formula_score: string;
+  totais: {
+    total_vinculos: number;
+    criticos_destravar: number;
+    bloqueados: number;
+    backlog: number;
+    qa: number;
+    publicados: number;
+    impacto_alto: number;
+    impacto_medio: number;
+    impacto_baixo: number;
+    maior_score_prioridade: number;
+  };
+  filtros_disponiveis: {
+    pastas: string[];
+    niveis_impacto: NivelImpactoOperacional[];
+    status_esteira: StatusEsteiraOperacional[];
+  };
+  itens: ApiVinculoMatrizImpacto[];
+}
+
+export async function getGovernancaMatrizImpacto(filtros?: {
+  pasta_sigla?: string;
+  nivel_impacto?: NivelImpactoOperacional;
+  status_esteira?: StatusEsteiraOperacional;
+}): Promise<ApiMatrizImpactoResponse> {
+  const params = new URLSearchParams();
+  if (filtros?.pasta_sigla?.trim()) {
+    params.set('pasta_sigla', filtros.pasta_sigla.trim());
+  }
+  if (filtros?.nivel_impacto) {
+    params.set('nivel_impacto', filtros.nivel_impacto);
+  }
+  if (filtros?.status_esteira) {
+    params.set('status_esteira', filtros.status_esteira);
+  }
+  const query = params.toString();
+  return fetchJson<ApiMatrizImpactoResponse>(
+    `/api/v1/governanca/matriz-impacto${query ? `?${query}` : ''}`
+  );
+}
+
 // --- OKRs por Secretaria (Joinville 4209102 — Somente Leitura) ---
 
 export type OkrStatusApi = 'PLANEJADO' | 'EM_ANDAMENTO' | 'CONCLUIDO';

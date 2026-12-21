@@ -127,6 +127,7 @@ class TestGovernancaReadOnlyContrato(unittest.TestCase):
                 ("GET", "/api/v1/governanca/secretarias"),
                 ("GET", "/api/v1/governanca/secretarias/{sigla}"),
                 ("GET", "/api/v1/governanca/prefeita-overview"),
+                ("GET", "/api/v1/governanca/matriz-impacto"),
             },
         )
         # Nenhuma rota de escrita sob /governanca

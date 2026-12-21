@@ -26,6 +26,7 @@ from .models import (
     OkrKeyResult,
     PopulacaoIbge,
     Secretaria,
+    VinculoOperacionalEstrategico,
 )
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
@@ -45,6 +46,11 @@ from .services.governanca import (
     montar_prefeita_overview,
 )
 from .services.governanca_seed import seed_secretarias
+from .services.matriz_impacto import (
+    montar_matriz_impacto,
+    normalizar_nivel_impacto,
+    seed_vinculos_operacionais,
+)
 from .services.okrs import montar_lista_okrs, montar_matriz_okrs
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
@@ -563,6 +569,7 @@ async def lifespan(_app: FastAPI):
     try:
         seed_municipios(db)
         seed_secretarias(db)
+        seed_vinculos_operacionais(db)
     finally:
         db.close()
     yield
@@ -1224,6 +1231,139 @@ def overview_governanca_prefeita(
         governancas=governancas,
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
+    )
+
+
+@app.get("/api/v1/governanca/matriz-impacto", tags=["Governança"])
+def obter_matriz_impacto_operacional(
+    pasta_sigla: str | None = Query(
+        default=None,
+        max_length=20,
+        description="Filtro opcional pela sigla da pasta (ex.: CAJ, SES, SITEC).",
+    ),
+    nivel_impacto: Literal["ALTO", "MEDIO", "BAIXO"] | None = Query(
+        default=None,
+        description="Filtro opcional pelo nível de impacto (ALTO, MEDIO, BAIXO).",
+    ),
+    status_esteira: Literal["Publicado", "QA", "Backlog", "Bloqueado"] | None = Query(
+        default=None,
+        description="Filtro opcional pelo status na esteira operacional.",
+    ),
+    pop_min: int = Query(
+        default=500000,
+        ge=0,
+        description="Limite inferior da faixa populacional IBGE para cálculo do ranking.",
+    ),
+    pop_max: int = Query(
+        default=1000000,
+        ge=1,
+        description="Limite superior da faixa populacional IBGE para cálculo do ranking.",
+    ),
+    ano_base: int = Query(
+        default=ANO_BASE_POPULACAO_PADRAO,
+        ge=2015,
+        le=2035,
+        description="Ano-base da população IBGE (Tabela 6579).",
+    ),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Cruza alavancas operacionais (Joinville 360 / FEPESE) com o gap de Joinville no ranking."""
+    if pop_min > pop_max:
+        raise HTTPException(
+            status_code=422,
+            detail="O limite mínimo de população (pop_min) não pode ser maior que pop_max.",
+        )
+
+    nivel_normalizado: str | None = None
+    if nivel_impacto:
+        try:
+            nivel_normalizado = normalizar_nivel_impacto(nivel_impacto)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    registros_faixa = (
+        db.query(Municipio, PopulacaoIbge)
+        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
+        .filter(
+            PopulacaoIbge.ano_base == ano_base,
+            PopulacaoIbge.populacao >= pop_min,
+            PopulacaoIbge.populacao <= pop_max,
+        )
+        .order_by(PopulacaoIbge.populacao.desc())
+        .all()
+    )
+    municipios_faixa = [
+        {
+            "codigo_ibge": mun.codigo_ibge,
+            "nome": mun.nome,
+            "uf": mun.uf,
+            "is_principal": mun.is_principal,
+            "populacao_ibge": pop.populacao,
+            "ano_base": pop.ano_base,
+        }
+        for mun, pop in registros_faixa
+    ]
+
+    mun_joinville = db.get(Municipio, MUNICIPIO_IBGE_JOINVILLE)
+    pop_joinville = (
+        db.query(PopulacaoIbge)
+        .filter(
+            PopulacaoIbge.codigo_ibge == MUNICIPIO_IBGE_JOINVILLE,
+            PopulacaoIbge.ano_base == ano_base,
+        )
+        .first()
+    )
+    municipio_base_info = {
+        "codigo_ibge": MUNICIPIO_IBGE_JOINVILLE,
+        "nome": mun_joinville.nome if mun_joinville else "Joinville",
+        "uf": mun_joinville.uf if mun_joinville else "SC",
+        "is_principal": True,
+        "populacao_ibge": pop_joinville.populacao if pop_joinville else None,
+        "ano_base": ano_base,
+    }
+
+    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {MUNICIPIO_IBGE_JOINVILLE})
+    mapa_medicoes, anos_indicadores = _carregar_mapa_medicoes_recentes(
+        db, codigos_ibge=codigos_consulta
+    )
+    benchmark_faixa = calcular_benchmark_faixa(
+        municipios_faixa=municipios_faixa,
+        medicoes_por_indicador=mapa_medicoes,
+        codigo_base=MUNICIPIO_IBGE_JOINVILLE,
+        pop_min=pop_min,
+        pop_max=pop_max,
+        ano_base=ano_base,
+        municipio_base_info=municipio_base_info,
+        anos_por_indicador=anos_indicadores,
+    )
+
+    vinculos_rows = db.query(VinculoOperacionalEstrategico).all()
+    vinculos = [
+        {
+            "id": v.id,
+            "indicador_operacional": v.indicador_operacional,
+            "origem": v.origem,
+            "pasta_sigla": v.pasta_sigla,
+            "status_esteira": v.status_esteira,
+            "indicador_estrategico_codigo": v.indicador_estrategico_codigo,
+            "nivel_impacto": v.nivel_impacto,
+            "peso_impacto": v.peso_impacto,
+        }
+        for v in vinculos_rows
+    ]
+    secretarias_rows = db.query(Secretaria).all()
+    secretarias = [
+        {"sigla": s.sigla, "nome": s.nome, "tipo": s.tipo}
+        for s in secretarias_rows
+    ]
+
+    return montar_matriz_impacto(
+        vinculos=vinculos,
+        benchmark_faixa=benchmark_faixa,
+        secretarias=secretarias,
+        pasta_sigla=pasta_sigla,
+        nivel_impacto=nivel_normalizado,
+        status_esteira=status_esteira,
     )
 
 

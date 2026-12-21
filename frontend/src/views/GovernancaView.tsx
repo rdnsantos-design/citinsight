@@ -2,25 +2,58 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Building2, RefreshCw, Search, X } from 'lucide-react';
 import {
   ApiGovernancaPrefeitaOverview,
+  ApiMatrizImpactoResponse,
   ApiSecretariaDetalhe,
   ApiSecretariaResumo,
+  NivelImpactoOperacional,
   SecretariaTipo,
+  StatusEsteiraOperacional,
   getConfiguredApiBase,
+  getGovernancaMatrizImpacto,
   getGovernancaPrefeitaOverview,
   getGovernancaSecretariaDetalhe,
   getGovernancaSecretarias,
 } from '../services/api';
 
+type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
+type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
+type FiltroStatusEsteira = 'TODOS' | StatusEsteiraOperacional;
+
+const ROTULO_NIVEL_IMPACTO: Record<NivelImpactoOperacional, string> = {
+  ALTO: 'Alto',
+  MEDIO: 'Médio',
+  BAIXO: 'Baixo',
+};
+
+function formatarValorIndicador(valor: number | null, unidade: string): string {
+  if (valor === null || Number.isNaN(valor)) return '—';
+  const formatado = valor.toLocaleString('pt-BR', {
+    minimumFractionDigits: unidade === 'pontos' ? 1 : 1,
+    maximumFractionDigits: 2,
+  });
+  if (unidade === 'R$/hab') return `R$ ${formatado}/hab`;
+  if (unidade === '%') return `${formatado}%`;
+  if (unidade) return `${formatado} ${unidade}`;
+  return formatado;
+}
 
 export const GovernancaView: React.FC = () => {
+  const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
+
   const [overview, setOverview] = useState<ApiGovernancaPrefeitaOverview | null>(null);
   const [secretarias, setSecretarias] = useState<ApiSecretariaResumo[]>([]);
+  const [matrizImpacto, setMatrizImpacto] = useState<ApiMatrizImpactoResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [erroCarga, setErroCarga] = useState<string | null>(null);
+  const [erroMatriz, setErroMatriz] = useState<string | null>(null);
 
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
   const [busca, setBusca] = useState<string>('');
+
+  const [filtroPastaImpacto, setFiltroPastaImpacto] = useState<string>('TODAS');
+  const [filtroNivelImpacto, setFiltroNivelImpacto] = useState<FiltroNivelImpacto>('TODOS');
+  const [filtroStatusEsteira, setFiltroStatusEsteira] = useState<FiltroStatusEsteira>('TODOS');
 
   const [siglaSelecionada, setSiglaSelecionada] = useState<string | null>(null);
   const [detalhe, setDetalhe] = useState<ApiSecretariaDetalhe | null>(null);
@@ -30,19 +63,33 @@ export const GovernancaView: React.FC = () => {
   const carregarGovernanca = useCallback(async () => {
     setLoading(true);
     setErroCarga(null);
+    setErroMatriz(null);
     try {
-      const [overviewRes, secretariasRes] = await Promise.all([
+      const [overviewRes, secretariasRes, matrizRes] = await Promise.allSettled([
         getGovernancaPrefeitaOverview(),
         getGovernancaSecretarias(),
+        getGovernancaMatrizImpacto(),
       ]);
-      setOverview(overviewRes);
-      setSecretarias(secretariasRes);
-    } catch {
-      setOverview(null);
-      setSecretarias([]);
-      setErroCarga(
-        `Não foi possível consultar os endpoints de governança em ${getConfiguredApiBase()}. Nenhum dado fictício foi preenchido; verifique se o backend FastAPI está ativo e tente novamente.`
-      );
+
+      if (overviewRes.status === 'fulfilled' && secretariasRes.status === 'fulfilled') {
+        setOverview(overviewRes.value);
+        setSecretarias(secretariasRes.value);
+      } else {
+        setOverview(null);
+        setSecretarias([]);
+        setErroCarga(
+          `Não foi possível consultar os endpoints de governança em ${getConfiguredApiBase()}. Nenhum dado fictício foi preenchido; verifique se o backend FastAPI está ativo e tente novamente.`
+        );
+      }
+
+      if (matrizRes.status === 'fulfilled') {
+        setMatrizImpacto(matrizRes.value);
+      } else {
+        setMatrizImpacto(null);
+        setErroMatriz(
+          `Não foi possível carregar a Matriz de Impacto em ${getConfiguredApiBase()}/api/v1/governanca/matriz-impacto.`
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -94,6 +141,34 @@ export const GovernancaView: React.FC = () => {
     });
   }, [secretarias, filtroTipo, busca]);
 
+  const alavancasFiltradas = useMemo(() => {
+    const itens = matrizImpacto?.itens ?? [];
+    return itens
+      .filter((item) => {
+        if (filtroPastaImpacto !== 'TODAS' && item.pasta_sigla !== filtroPastaImpacto) {
+          return false;
+        }
+        if (filtroNivelImpacto !== 'TODOS' && item.nivel_impacto !== filtroNivelImpacto) {
+          return false;
+        }
+        if (filtroStatusEsteira !== 'TODOS' && item.status_esteira !== filtroStatusEsteira) {
+          return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (b.score_prioridade !== a.score_prioridade) {
+          return b.score_prioridade - a.score_prioridade;
+        }
+        if (b.peso_impacto !== a.peso_impacto) {
+          return b.peso_impacto - a.peso_impacto;
+        }
+        return a.indicador_operacional.localeCompare(b.indicador_operacional, 'pt-BR');
+      });
+  }, [matrizImpacto, filtroPastaImpacto, filtroNivelImpacto, filtroStatusEsteira]);
+
+  const pastasImpactoDisponiveis = matrizImpacto?.filtros_disponiveis.pastas ?? [];
+
   return (
     <div className="space-y-6">
       {/* Cabeçalho */}
@@ -104,7 +179,8 @@ export const GovernancaView: React.FC = () => {
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Pastas da Prefeitura de Joinville — Administração Direta e Indireta (IBGE 4209102), com
-            atribuição somente leitura de indicadores públicos por pasta responsável e corresponsável
+            atribuição somente leitura de indicadores públicos e priorização de alavancas
+            operacionais
           </p>
         </div>
 
@@ -119,6 +195,43 @@ export const GovernancaView: React.FC = () => {
         </button>
       </div>
 
+      {/* Navegação interna entre Pastas e Matriz de Impacto */}
+      <div
+        role="tablist"
+        aria-label="Seções de Governança"
+        className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={abaAtiva === 'PASTAS'}
+          onClick={() => setAbaAtiva('PASTAS')}
+          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-teal-700 ${
+            abaAtiva === 'PASTAS'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Pastas da Prefeitura ({totalTodas || 25})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={abaAtiva === 'MATRIZ_IMPACTO'}
+          onClick={() => setAbaAtiva('MATRIZ_IMPACTO')}
+          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-teal-700 ${
+            abaAtiva === 'MATRIZ_IMPACTO'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Alavancas Operacionais (Impacto no Ranking)
+          {matrizImpacto ? ` (${matrizImpacto.totais.total_vinculos})` : ''}
+        </button>
+      </div>
+
+      {abaAtiva === 'PASTAS' ? (
+        <>
       {/* Estado de erro amigável quando a API está indisponível */}
       {!loading && erroCarga && (
         <section
@@ -598,6 +711,372 @@ export const GovernancaView: React.FC = () => {
           </p>
         </section>
       )}
+        </>
+      ) : (
+        <div className="space-y-6">
+          {/* Erro amigável da Matriz de Impacto */}
+          {!loading && erroMatriz && (
+            <section
+              role="alert"
+              className="bg-white border border-amber-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-start gap-4"
+            >
+              <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="space-y-2 flex-1">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  Matriz de Impacto indisponível no momento
+                </h2>
+                <p className="text-xs text-slate-600 leading-relaxed">{erroMatriz}</p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => void carregarGovernanca()}
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Tentar novamente
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* KPIs da Matriz de Impacto */}
+          {loading ? (
+            <section
+              aria-label="Carregando matriz de impacto"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            >
+              {[0, 1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 animate-pulse"
+                >
+                  <div className="h-3.5 w-32 bg-slate-200 rounded" />
+                  <div className="h-7 w-20 bg-slate-200 rounded" />
+                  <div className="h-3 w-44 bg-slate-100 rounded" />
+                </div>
+              ))}
+            </section>
+          ) : (
+            matrizImpacto && (
+              <section
+                aria-label="Resumo de alavancas operacionais"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              >
+                <div className="bg-white border border-slate-200 rounded-xl p-5">
+                  <p className="text-xs font-medium text-slate-500">Alavancas Mapeadas</p>
+                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                    {matrizImpacto.totais.total_vinculos}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                    {matrizImpacto.totais.impacto_alto} Alto · {matrizImpacto.totais.impacto_medio}{' '}
+                    Médio · {matrizImpacto.totais.impacto_baixo} Baixo
+                  </p>
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded-xl p-5">
+                  <p className="text-xs font-medium text-slate-500">
+                    Críticas para Destravar
+                  </p>
+                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-700">
+                    {matrizImpacto.totais.criticos_destravar}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                    Impacto Alto em Bloqueado ({matrizImpacto.totais.bloqueados}) ou Backlog (
+                    {matrizImpacto.totais.backlog})
+                  </p>
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded-xl p-5">
+                  <p className="text-xs font-medium text-slate-500">Em QA ou Publicadas</p>
+                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
+                    {matrizImpacto.totais.qa + matrizImpacto.totais.publicados}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                    {matrizImpacto.totais.publicados} Publicadas · {matrizImpacto.totais.qa} em QA
+                  </p>
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded-xl p-5">
+                  <p className="text-xs font-medium text-slate-500">Maior Score de Prioridade</p>
+                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                    {matrizImpacto.totais.maior_score_prioridade.toLocaleString('pt-BR', {
+                      minimumFractionDigits: 1,
+                      maximumFractionDigits: 1,
+                    })}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                    Atraso relativo (%) × peso (escala 0–300)
+                  </p>
+                </div>
+              </section>
+            )
+          )}
+
+          {/* Filtros da Matriz de Impacto */}
+          {!erroMatriz && (
+            <section className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Filtro por Pasta */}
+                <label className="flex items-center gap-2 text-xs text-slate-600">
+                  <span className="font-medium whitespace-nowrap">Pasta</span>
+                  <select
+                    aria-label="Filtrar alavancas por pasta"
+                    value={filtroPastaImpacto}
+                    onChange={(e) => setFiltroPastaImpacto(e.target.value)}
+                    className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
+                  >
+                    <option value="TODAS">Todas as pastas</option>
+                    {pastasImpactoDisponiveis.map((sigla) => (
+                      <option key={sigla} value={sigla}>
+                        {sigla}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                {/* Filtro por Nível de Impacto */}
+                <div
+                  role="group"
+                  aria-label="Filtrar por nível de impacto"
+                  className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                >
+                  {(
+                    [
+                      ['TODOS', 'Impacto: Todos'],
+                      ['ALTO', 'Alto (3)'],
+                      ['MEDIO', 'Médio (2)'],
+                      ['BAIXO', 'Baixo (1)'],
+                    ] as const
+                  ).map(([valor, rotulo]) => (
+                    <button
+                      key={valor}
+                      type="button"
+                      onClick={() => setFiltroNivelImpacto(valor)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                        filtroNivelImpacto === valor
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {rotulo}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Filtro por Status da Esteira */}
+              <div
+                role="group"
+                aria-label="Filtrar por status da esteira"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start xl:self-auto"
+              >
+                {(
+                  [
+                    ['TODOS', 'Esteira: Todos'],
+                    ['Bloqueado', 'Bloqueado'],
+                    ['Backlog', 'Backlog'],
+                    ['QA', 'QA'],
+                    ['Publicado', 'Publicado'],
+                  ] as const
+                ).map(([valor, rotulo]) => (
+                  <button
+                    key={valor}
+                    type="button"
+                    onClick={() => setFiltroStatusEsteira(valor)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      filtroStatusEsteira === valor
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {rotulo}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Tabela Principal: Alavancas Operacionais (Impacto no Ranking) */}
+          {!erroMatriz && (
+            <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+              <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Alavancas Operacionais (Impacto no Ranking)
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                    Ordenado do maior para o menor score de prioridade · Quais painéis operacionais
+                    destravar primeiro para melhorar a posição de Joinville na faixa 500k–1M hab.
+                  </p>
+                </div>
+                <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+                  Exibindo {alavancasFiltradas.length} de{' '}
+                  {matrizImpacto?.totais.total_vinculos ?? 0} alavancas
+                </span>
+              </div>
+
+              {loading ? (
+                <div className="divide-y divide-slate-100">
+                  {[0, 1, 2, 3, 4].map((idx) => (
+                    <div
+                      key={idx}
+                      className="px-5 py-4 flex items-center justify-between gap-4 animate-pulse"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="h-3.5 w-64 bg-slate-200 rounded" />
+                        <div className="h-3 w-44 bg-slate-100 rounded" />
+                      </div>
+                      <div className="h-4 w-20 bg-slate-100 rounded" />
+                    </div>
+                  ))}
+                </div>
+              ) : alavancasFiltradas.length === 0 ? (
+                <div className="p-8 text-center space-y-2">
+                  <p className="text-sm font-medium text-slate-700">
+                    Nenhuma alavanca operacional encontrada para os filtros selecionados.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFiltroPastaImpacto('TODAS');
+                      setFiltroNivelImpacto('TODOS');
+                      setFiltroStatusEsteira('TODOS');
+                    }}
+                    className="text-xs font-medium text-teal-700 hover:text-teal-800"
+                  >
+                    Limpar filtros
+                  </button>
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                        <th className="py-3 pl-5 pr-3">Alavanca Operacional</th>
+                        <th className="py-3 px-3">Pasta</th>
+                        <th className="py-3 px-3">Esteira</th>
+                        <th className="py-3 px-3">Indicador Estratégico · Ranking Joinville</th>
+                        <th className="py-3 px-3">Impacto</th>
+                        <th className="py-3 pl-3 pr-5 text-right">Score Prioridade</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-xs">
+                      {alavancasFiltradas.map((item) => {
+                        const statusCor =
+                          item.status_esteira === 'Bloqueado'
+                            ? 'text-rose-700 font-semibold'
+                            : item.status_esteira === 'Backlog'
+                            ? 'text-amber-700 font-semibold'
+                            : item.status_esteira === 'QA'
+                            ? 'text-slate-700 font-medium'
+                            : 'text-teal-700 font-medium';
+
+                        const impactoCor =
+                          item.nivel_impacto === 'ALTO'
+                            ? 'text-slate-900 font-semibold'
+                            : item.nivel_impacto === 'MEDIO'
+                            ? 'text-slate-700 font-medium'
+                            : 'text-slate-500';
+
+                        return (
+                          <tr
+                            key={item.id}
+                            className={`transition-colors ${
+                              item.destaque_destravamento
+                                ? 'bg-amber-50/50 hover:bg-amber-50/80'
+                                : 'hover:bg-slate-50'
+                            }`}
+                          >
+                            <td className="py-3.5 pl-5 pr-3 align-top">
+                              <p className="font-semibold text-slate-900 leading-snug">
+                                {item.indicador_operacional}
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-slate-500">
+                                {item.origem}
+                                {item.destaque_destravamento && (
+                                  <span className="text-rose-700 font-semibold">
+                                    {' '}
+                                    · Destravar primeiro (Alto impacto)
+                                  </span>
+                                )}
+                              </p>
+                            </td>
+
+                            <td className="py-3.5 px-3 align-top whitespace-nowrap">
+                              <p className="font-mono font-bold text-slate-900">
+                                {item.pasta_sigla}
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-slate-500 max-w-[180px] truncate">
+                                {item.pasta_nome}
+                              </p>
+                            </td>
+
+                            <td className="py-3.5 px-3 align-top whitespace-nowrap">
+                              <span className={statusCor}>{item.status_esteira}</span>
+                            </td>
+
+                            <td className="py-3.5 px-3 align-top">
+                              <p className="font-medium text-slate-900 leading-snug">
+                                {item.indicador_estrategico_nome}
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-slate-500 font-mono tabular-nums">
+                                {item.posicao_joinville !== null
+                                  ? `${item.posicao_joinville}º / ${item.n_municipios_calculo}`
+                                  : 'Posição pendente'}
+                                {' · Joinville: '}
+                                {formatarValorIndicador(
+                                  item.valor_joinville,
+                                  item.indicador_unidade
+                                )}
+                                {' · Média: '}
+                                {formatarValorIndicador(item.media_faixa, item.indicador_unidade)}
+                              </p>
+                            </td>
+
+                            <td className="py-3.5 px-3 align-top whitespace-nowrap tabular-nums">
+                              <span className={impactoCor}>
+                                {ROTULO_NIVEL_IMPACTO[item.nivel_impacto]}
+                              </span>
+                              <span className="text-slate-400"> · peso {item.peso_impacto}</span>
+                            </td>
+
+                            <td className="py-3.5 pl-3 pr-5 align-top text-right whitespace-nowrap">
+                              <p
+                                className={`font-mono font-bold tabular-nums text-sm ${
+                                  item.destaque_destravamento
+                                    ? 'text-rose-700'
+                                    : item.score_prioridade > 0
+                                    ? 'text-slate-900'
+                                    : 'text-teal-700'
+                                }`}
+                              >
+                                {item.score_prioridade.toLocaleString('pt-BR', {
+                                  minimumFractionDigits: 1,
+                                  maximumFractionDigits: 1,
+                                })}
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-slate-500 font-mono tabular-nums">
+                                {item.atraso_relativo_pct !== null
+                                  ? `${item.atraso_relativo_pct.toLocaleString('pt-BR', {
+                                      minimumFractionDigits: 1,
+                                      maximumFractionDigits: 1,
+                                    })}% atraso`
+                                  : 'Sem amostra'}
+                              </p>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+      )}
     </div>
   );
 };
+
