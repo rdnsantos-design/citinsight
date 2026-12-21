@@ -137,7 +137,12 @@ def test_silver_ibge_siconfi_schema_e_integridade(
     monkeypatch.setattr(ibge_siconfi, "coletar_populacao_ibge", _mock_populacao_ibge)
     monkeypatch.setattr(ibge_siconfi, "coletar_siconfi_dca", _mock_siconfi_dca)
 
-    resultado = ibge_siconfi.executar_coleta_ibge_siconfi(ano_referencia=2023)
+    resultado = ibge_siconfi.executar_coleta_ibge_siconfi(
+        ano_referencia=2023,
+        codigos_ibge=sorted(CODIGOS_IBGE_ESPERADOS),
+        salvar_em_disco=True,
+        pausa_siconfi_segundos=0.0,
+    )
 
     assert resultado["registros"] == 5
     assert paths["bronze"].exists()
@@ -371,7 +376,12 @@ def test_silver_anatel_redesim_schema_e_cruzamento_ibge(
     monkeypatch.setattr(ibge_siconfi, "coletar_siconfi_dca", _mock_siconfi_dca)
     monkeypatch.setattr(anatel_redesim, "_verificar_disponibilidade_endpoint", lambda _url: False)
 
-    ibge_siconfi.executar_coleta_ibge_siconfi(ano_referencia=2023)
+    ibge_siconfi.executar_coleta_ibge_siconfi(
+        ano_referencia=2023,
+        codigos_ibge=sorted(CODIGOS_IBGE_ESPERADOS),
+        salvar_em_disco=True,
+        pausa_siconfi_segundos=0.0,
+    )
     resultado = anatel_redesim.executar_coleta_anatel_redesim(ano_referencia=2024)
 
     assert resultado["registros"] == 5

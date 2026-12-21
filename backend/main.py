@@ -55,6 +55,7 @@ from .services.etl.datasus_tcesc import (
     executar_coleta_datasus_tcesc,
 )
 from .services.etl.ibge_siconfi import (
+    MUNICIPIOS_BENCHMARK,
     SILVER_ONDA1_PATH,
     executar_coleta_ibge_siconfi,
 )
@@ -104,9 +105,17 @@ class ExecutarEtlRequest(BaseModel):
         ],
         description="Lista de coletores ETL a executar.",
     )
-    escopo_ibge_siconfi: Literal["benchmark_5", "faixa_500k_1m"] = Field(
-        default="benchmark_5",
-        description="Escopo da coleta IBGE + Siconfi (5 cidades de referência ou todas as 32 cidades de 500 mil a 1 milhão hab.).",
+    escopo_ibge_siconfi: Literal["faixa_500k_1m", "todos_banco", "benchmark_5"] = Field(
+        default="faixa_500k_1m",
+        description="Escopo padrão quando codigos_ibge não é informado: 32 cidades (500k–1M), todos no banco ou 5 de referência.",
+    )
+    codigos_ibge: list[str] | None = Field(
+        default=None,
+        description="Lista dinâmica opcional de códigos IBGE (7 dígitos) para coleta IBGE + Siconfi.",
+    )
+    salvar_em_disco: bool | None = Field(
+        default=None,
+        description="Controla gravação opcional em dados_brutos/. Em produção (Render), o padrão é False.",
     )
     ano_referencia_siconfi: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_snis_inep: int = Field(default=2023, ge=2018, le=2030)
@@ -279,12 +288,11 @@ def seed_municipios(db: Session) -> None:
     db.commit()
 
 
-def _persistir_silver_onda1(db: Session) -> int:
-    """Lê o CSV silver Onda 1 e persiste indicadores e população IBGE no banco relacional."""
-    if not SILVER_ONDA1_PATH.exists():
+def _persistir_linhas_onda1(db: Session, linhas: list[dict[str, Any]]) -> int:
+    """Persiste diretamente no banco os registros estruturados da Onda 1 (sem depender de disco)."""
+    if not linhas:
         return 0
 
-    df = pd.read_csv(SILVER_ONDA1_PATH, dtype={"codigo_ibge": str})
     colunas_metricas = [
         ("populacao_estimada", "POPULACAO_ESTIMADA"),
         ("receita_per_capita", "RECEITA_ORCAMENTARIA_PER_CAPITA"),
@@ -295,23 +303,51 @@ def _persistir_silver_onda1(db: Session) -> int:
     ]
 
     gravados = 0
-    for _, row in df.iterrows():
-        cod = str(row["codigo_ibge"]).strip()
+    for row in linhas:
+        cod = str(row.get("codigo_ibge", "")).strip()
+        if not cod:
+            continue
         ano = int(row["ano_referencia"])
         fonte = str(row.get("fonte", "IBGE + Siconfi"))
 
-        pop_val = pd.to_numeric(row.get("populacao_estimada"), errors="coerce")
-        if pd.notna(pop_val) and int(pop_val) > 0:
-            _upsert_populacao_ibge(db, cod, ANO_BASE_POPULACAO_PADRAO, int(pop_val))
+        if db.get(Municipio, cod) is None:
+            db.add(
+                Municipio(
+                    codigo_ibge=cod,
+                    nome=str(row.get("municipio") or f"Município {cod}"),
+                    uf=str(row.get("uf") or "")[:2],
+                    is_principal=False,
+                )
+            )
+            db.flush()
 
-        for col_csv, indicador_cod in colunas_metricas:
-            val = pd.to_numeric(row.get(col_csv), errors="coerce")
+        pop_raw = row.get("populacao_estimada")
+        if pop_raw is not None:
+            pop_val = pd.to_numeric(pop_raw, errors="coerce")
+            if pd.notna(pop_val) and int(pop_val) > 0:
+                _upsert_populacao_ibge(db, cod, ANO_BASE_POPULACAO_PADRAO, int(pop_val))
+
+        for col_nome, indicador_cod in colunas_metricas:
+            raw_val = row.get(col_nome)
+            if raw_val is None:
+                continue
+            val = pd.to_numeric(raw_val, errors="coerce")
             if pd.notna(val):
                 _upsert_medicao(db, cod, indicador_cod, ano, float(val), fonte)
                 gravados += 1
 
     db.commit()
     return gravados
+
+
+def _persistir_silver_onda1(db: Session) -> int:
+    """Lê o CSV silver Onda 1 (quando gravado em disco) e persiste indicadores no banco."""
+    if not SILVER_ONDA1_PATH.exists():
+        return 0
+
+    df = pd.read_csv(SILVER_ONDA1_PATH, dtype={"codigo_ibge": str})
+    linhas = df.where(pd.notna(df), None).to_dict(orient="records")
+    return _persistir_linhas_onda1(db, linhas)
 
 
 def _persistir_silver_torre2(db: Session) -> int:
@@ -422,7 +458,9 @@ def _executar_pipeline_background(
     ano_snis_inep: int,
     ano_datasus_tcesc: int,
     ano_torre2: int,
-    escopo_ibge_siconfi: str = "benchmark_5",
+    escopo_ibge_siconfi: str = "faixa_500k_1m",
+    codigos_ibge: list[str] | None = None,
+    salvar_em_disco: bool | None = None,
 ) -> None:
     """Executa os coletores selecionados em background e atualiza o status do job."""
     db = SessionLocal()
@@ -438,13 +476,23 @@ def _executar_pipeline_background(
         detalhes: list[str] = []
 
         if "ibge_siconfi" in fontes:
+            codigos_alvo = codigos_ibge
+            if codigos_alvo is None and escopo_ibge_siconfi == "benchmark_5":
+                codigos_alvo = [m["codigo_ibge"] for m in MUNICIPIOS_BENCHMARK]
+
             res_onda1 = executar_coleta_ibge_siconfi(
                 ano_referencia=ano_siconfi,
                 incluir_faixa_500k_1m=(escopo_ibge_siconfi == "faixa_500k_1m"),
+                codigos_ibge=codigos_alvo,
+                db=db,
+                salvar_em_disco=salvar_em_disco,
             )
-            qtd = _persistir_silver_onda1(db)
+            qtd = _persistir_linhas_onda1(db, res_onda1.get("linhas", []))
             total_medicoes += qtd
-            detalhes.append(f"IBGE/Siconfi ({res_onda1['registros']} municípios, {qtd} medições)")
+            detalhes.append(
+                f"IBGE/Siconfi ({res_onda1['registros']} municípios, "
+                f"Subfunção 126 em {res_onda1.get('cobertura_subfuncao_126', 0)}, {qtd} medições)"
+            )
 
         if "snis_inep" in fontes:
             res_snis = executar_coleta_snis_inep(ano_referencia=ano_snis_inep)
@@ -973,12 +1021,36 @@ def executar_etl(
 ) -> ExecucaoEtl:
     """Agenda execução assíncrona dos coletores ETL (protegido por X-ETL-Token quando configurado)."""
     req = payload or ExecutarEtlRequest()
+
+    codigos_validados: list[str] | None = None
+    if req.codigos_ibge is not None:
+        codigos_validados = []
+        for raw_cod in req.codigos_ibge:
+            limpo = raw_cod.strip()
+            if len(limpo) != 7 or not limpo.isdigit():
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Código IBGE inválido na requisição: '{raw_cod}'. Informe códigos numéricos de 7 dígitos.",
+                )
+            if limpo not in codigos_validados:
+                codigos_validados.append(limpo)
+        if not codigos_validados:
+            raise HTTPException(
+                status_code=422,
+                detail="Informe ao menos um código IBGE válido ou omita `codigos_ibge` para usar o escopo padrão.",
+            )
+
+    escopo_desc = (
+        f"lista dinâmica ({len(codigos_validados)} códigos IBGE)"
+        if codigos_validados is not None
+        else req.escopo_ibge_siconfi
+    )
     job_id = uuid.uuid4().hex
     execucao = ExecucaoEtl(
         job_id=job_id,
         fontes=",".join(req.fontes),
         status="enfileirado",
-        mensagem=f"Execução ETL agendada em segundo plano (escopo IBGE/Siconfi: {req.escopo_ibge_siconfi}).",
+        mensagem=f"Execução ETL agendada em segundo plano (escopo IBGE/Siconfi: {escopo_desc}).",
         iniciado_em=datetime.now(timezone.utc),
     )
     db.add(execucao)
@@ -994,6 +1066,8 @@ def executar_etl(
         ano_datasus_tcesc=req.ano_referencia_datasus_tcesc,
         ano_torre2=req.ano_referencia_torre2,
         escopo_ibge_siconfi=req.escopo_ibge_siconfi,
+        codigos_ibge=codigos_validados,
+        salvar_em_disco=req.salvar_em_disco,
     )
     return execucao
 
