@@ -248,3 +248,109 @@ export async function getGovernancaSecretariaDetalhe(sigla: string): Promise<Api
 export async function getGovernancaPrefeitaOverview(): Promise<ApiGovernancaPrefeitaOverview> {
   return fetchJson<ApiGovernancaPrefeitaOverview>('/api/v1/governanca/prefeita-overview');
 }
+
+// --- OKRs por Secretaria (Joinville 4209102 — Somente Leitura) ---
+
+export type OkrStatusApi = 'PLANEJADO' | 'EM_ANDAMENTO' | 'CONCLUIDO';
+
+export interface ApiOkrKeyResult {
+  id: number;
+  okr_id: number;
+  titulo: string;
+  indicador_codigo: string | null;
+  indicador_nome: string | null;
+  meta_valor: number | null;
+  valor_atual: number | null;
+  unidade: string | null;
+  safra_referencia: string | null;
+  progresso_pct: number | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface ApiOkr {
+  id: number;
+  titulo: string;
+  descricao: string | null;
+  secretaria_id: number;
+  secretaria_sigla: string;
+  secretaria_nome: string;
+  secretaria_tipo: SecretariaTipo | '';
+  ciclo_referencia: string;
+  status: OkrStatusApi;
+  total_key_results: number;
+  key_results: ApiOkrKeyResult[];
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface ApiOkrMatrizSecretaria {
+  id: number;
+  sigla: string;
+  nome: string;
+  tipo: SecretariaTipo;
+  total_okrs: number;
+  total_key_results: number;
+  okrs_por_status: Record<OkrStatusApi, number>;
+  possui_okrs: boolean;
+}
+
+export interface ApiOkrMatriz {
+  municipio_ibge: string;
+  municipio_nome: string;
+  uf: string;
+  ciclo_referencia: string | null;
+  totais: {
+    total_secretarias_ativas: number;
+    direta: number;
+    indireta: number;
+    secretarias_com_okrs: number;
+    secretarias_sem_okrs: number;
+    total_okrs: number;
+    total_key_results: number;
+    cobertura_secretarias_pct: number;
+  };
+  resumo_por_tipo: {
+    DIRETA: {
+      total: number;
+      com_okrs: number;
+      sem_okrs: number;
+      total_okrs: number;
+      total_key_results: number;
+    };
+    INDIRETA: {
+      total: number;
+      com_okrs: number;
+      sem_okrs: number;
+      total_okrs: number;
+      total_key_results: number;
+    };
+  };
+  secretarias: ApiOkrMatrizSecretaria[];
+  secretarias_sem_okrs: Array<{
+    id: number;
+    sigla: string;
+    nome: string;
+    tipo: SecretariaTipo;
+  }>;
+}
+
+export async function getOkrs(filtros?: {
+  sigla?: string;
+  ciclo?: string;
+}): Promise<ApiOkr[]> {
+  const params = new URLSearchParams();
+  if (filtros?.sigla?.trim()) {
+    params.set('sigla', filtros.sigla.trim());
+  }
+  if (filtros?.ciclo?.trim()) {
+    params.set('ciclo', filtros.ciclo.trim());
+  }
+  const query = params.toString();
+  return fetchJson<ApiOkr[]>(`/api/v1/okrs${query ? `?${query}` : ''}`);
+}
+
+export async function getOkrsMatriz(ciclo?: string): Promise<ApiOkrMatriz> {
+  const query = ciclo?.trim() ? `?ciclo=${encodeURIComponent(ciclo.trim())}` : '';
+  return fetchJson<ApiOkrMatriz>(`/api/v1/okrs/matriz${query}`);
+}

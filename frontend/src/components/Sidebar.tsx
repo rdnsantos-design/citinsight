@@ -40,7 +40,7 @@ const NAV_ITEMS: {
   { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
   { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
   { id: 'governanca', label: 'Governança', icon: Building2 },
-  { id: 'okrs', label: 'OKRs Estratégicos', icon: Target },
+  { id: 'okrs', label: 'OKRs', icon: Target },
   { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
 ];
 
