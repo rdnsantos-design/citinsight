@@ -56,12 +56,17 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   }
 }
 
-export async function verificarSaudeApi(): Promise<boolean> {
+export interface ApiHealthStatus {
+  online: boolean;
+  etlTokenRequerido: boolean;
+}
+
+export async function verificarSaudeApi(): Promise<ApiHealthStatus> {
   try {
-    await fetchJson<{ status: string }>('/');
-    return true;
+    const res = await fetchJson<{ status: string; etl_token_requerido?: boolean }>('/');
+    return { online: true, etlTokenRequerido: Boolean(res.etl_token_requerido) };
   } catch {
-    return false;
+    return { online: false, etlTokenRequerido: false };
   }
 }
 
@@ -75,11 +80,23 @@ export async function listarMedicoesApi(codigoIbge?: string): Promise<ApiMedicao
 }
 
 export type EtlFonte = 'ibge_siconfi' | 'snis_inep' | 'datasus_tcesc' | 'anatel_redesim';
+export type EtlEscopoIbge = 'benchmark_5' | 'faixa_500k_1m';
 
-export async function dispararEtlApi(fontes: EtlFonte[]): Promise<ApiExecucaoEtl> {
+export async function dispararEtlApi(
+  fontes: EtlFonte[],
+  options?: { token?: string; escopoIbgeSiconfi?: EtlEscopoIbge }
+): Promise<ApiExecucaoEtl> {
+  const headers: Record<string, string> = {};
+  if (options?.token?.trim()) {
+    headers['X-ETL-Token'] = options.token.trim();
+  }
   return fetchJson<ApiExecucaoEtl>('/api/v1/etl/executar', {
     method: 'POST',
-    body: JSON.stringify({ fontes }),
+    headers,
+    body: JSON.stringify({
+      fontes,
+      escopo_ibge_siconfi: options?.escopoIbgeSiconfi ?? 'benchmark_5',
+    }),
   });
 }
 

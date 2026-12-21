@@ -2,13 +2,22 @@ import React from 'react';
 import {
   LayoutDashboard,
   Scale,
+  TrendingUp,
+  FileText,
   ShieldCheck,
   Target,
   Database,
   X,
 } from 'lucide-react';
 
-export type NavSection = 'overview' | 'benchmarking' | 'auditoria' | 'okrs' | 'etl';
+export type NavSection =
+  | 'overview'
+  | 'benchmarking'
+  | 'series'
+  | 'relatorio'
+  | 'auditoria'
+  | 'okrs'
+  | 'etl';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -25,6 +34,8 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
   { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
+  { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
+  { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
   { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
   { id: 'okrs', label: 'OKRs Estratégicos', icon: Target },
   { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
@@ -99,9 +110,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">{content}</aside>
+      <aside className="hidden lg:block print:hidden w-64 shrink-0 h-screen sticky top-0">
+        {content}
+      </aside>
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden flex">
+        <div className="fixed inset-0 z-40 lg:hidden print:hidden flex">
           <div
             className="fixed inset-0 bg-slate-900/40"
             onClick={onCloseMobile}

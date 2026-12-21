@@ -15,7 +15,7 @@ import {
 } from '../services/api';
 import { gerarAuditoriaOnda1Local } from '../utils/benchmarkStats';
 
-const CACHE_KEY = 'citinsight_joinville_snapshot_v3';
+const CACHE_KEY = 'citinsight_joinville_snapshot_v4';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 
@@ -50,13 +50,14 @@ function loadLocalSnapshot(): CachedSnapshot {
     municipios: MUNICIPIOS_REFERENCIA,
     medicoes: gerarMedicoesCacheLocal(MUNICIPIOS_REFERENCIA),
     syncedAt:
-      'Base aberta consolidada (IBGE 2024 · Siconfi · SNIS · Inep · DataSUS · TCE-SC · Anatel · RedeSIM)',
+      'Base aberta consolidada (32 cidades 500k–1M IBGE 2024 · Siconfi · séries 2019–2024)',
   };
 }
 
 export function useCitinsightData() {
   const initial = loadLocalSnapshot();
   const [mode, setMode] = useState<DataSourceMode>('checking');
+  const [etlTokenRequerido, setEtlTokenRequerido] = useState<boolean>(false);
   const [municipios, setMunicipios] = useState<MunicipioBenchmark[]>(initial.municipios);
   const [medicoes, setMedicoes] = useState<ApiMedicao[]>(initial.medicoes);
   const [auditoriaOnda1, setAuditoriaOnda1] = useState<ApiAuditoriaOnda1>(() =>
@@ -68,8 +69,9 @@ export function useCitinsightData() {
   const syncWithApi = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const online = await verificarSaudeApi();
-      if (!online) {
+      const health = await verificarSaudeApi();
+      setEtlTokenRequerido(health.etlTokenRequerido);
+      if (!health.online) {
         const fallback = loadLocalSnapshot();
         setMunicipios(fallback.municipios);
         setMedicoes(fallback.medicoes);
@@ -136,6 +138,7 @@ export function useCitinsightData() {
 
   return {
     mode,
+    etlTokenRequerido,
     municipios,
     medicoes,
     auditoriaOnda1,

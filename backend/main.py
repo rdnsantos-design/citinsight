@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import logging
 import os
 import uuid
@@ -10,7 +11,7 @@ from datetime import datetime, timezone
 from typing import Any, Literal
 
 import pandas as pd
-from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
@@ -24,7 +25,9 @@ from .services.benchmark import (
     INDICADORES_PUBLICOS_META,
     MUNICIPIOS_PUBLICOS_SEED,
     calcular_benchmark_faixa,
+    calcular_serie_historica,
     classificar_confianca_amostral,
+    gerar_medicoes_historicas_seed,
 )
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
@@ -84,10 +87,32 @@ class ExecutarEtlRequest(BaseModel):
         ],
         description="Lista de coletores ETL a executar.",
     )
+    escopo_ibge_siconfi: Literal["benchmark_5", "faixa_500k_1m"] = Field(
+        default="benchmark_5",
+        description="Escopo da coleta IBGE + Siconfi (5 cidades de referência ou todas as 31 cidades de 500 mil a 1 milhão hab.).",
+    )
     ano_referencia_siconfi: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_snis_inep: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_datasus_tcesc: int = Field(default=2024, ge=2018, le=2030)
     ano_referencia_torre2: int = Field(default=2024, ge=2018, le=2030)
+
+
+def _etl_token_configurado() -> str:
+    return os.getenv("ETL_ADMIN_TOKEN", "").strip()
+
+
+def verificar_token_etl(
+    x_etl_token: str | None = Header(default=None, alias="X-ETL-Token"),
+) -> None:
+    """Protege o disparo de ETL quando ETL_ADMIN_TOKEN está definido no servidor."""
+    token_esperado = _etl_token_configurado()
+    if not token_esperado:
+        return
+    if not x_etl_token or not hmac.compare_digest(x_etl_token.strip(), token_esperado):
+        raise HTTPException(
+            status_code=401,
+            detail="Token de operação ETL inválido ou ausente (envie o cabeçalho X-ETL-Token).",
+        )
 
 
 class ExecucaoEtlOut(BaseModel):
@@ -208,29 +233,31 @@ def seed_municipios(db: Session) -> None:
                 fonte=FONTE_POPULACAO_PADRAO,
             )
 
-        # Popula apenas indicadores ainda inexistentes no banco (não sobrescreve cargas ETL).
-        for ind_codigo, valor in item["medicoes"].items():
-            if valor is None:
-                continue
-            med_existente = (
-                db.query(MedicaoIndicador)
-                .filter(
-                    MedicaoIndicador.codigo_ibge == cod,
-                    MedicaoIndicador.indicador_codigo == ind_codigo,
-                )
-                .first()
+        # Popula séries históricas (2019–2024) apenas para combinações ainda inexistentes no banco.
+        existentes_mun = {
+            (row.indicador_codigo, row.ano_referencia)
+            for row in db.query(
+                MedicaoIndicador.indicador_codigo, MedicaoIndicador.ano_referencia
             )
-            if med_existente is None:
-                meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
-                ano_ref = int(meta.get("ano_competencia_padrao", 2023))
-                _upsert_medicao(
-                    db,
+            .filter(MedicaoIndicador.codigo_ibge == cod)
+            .all()
+        }
+        agora = datetime.now(timezone.utc)
+        for ind_codigo, ano_ref, valor in gerar_medicoes_historicas_seed(item):
+            if (ind_codigo, ano_ref) in existentes_mun:
+                continue
+            meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
+            db.add(
+                MedicaoIndicador(
                     codigo_ibge=cod,
                     indicador_codigo=ind_codigo,
                     ano_referencia=ano_ref,
                     valor=float(valor),
                     fonte=str(meta.get("fonte_padrao", "Dados Abertos Públicos")),
+                    status_workflow="validado",
+                    atualizado_em=agora,
                 )
+            )
 
     db.commit()
 
@@ -378,6 +405,7 @@ def _executar_pipeline_background(
     ano_snis_inep: int,
     ano_datasus_tcesc: int,
     ano_torre2: int,
+    escopo_ibge_siconfi: str = "benchmark_5",
 ) -> None:
     """Executa os coletores selecionados em background e atualiza o status do job."""
     db = SessionLocal()
@@ -393,7 +421,10 @@ def _executar_pipeline_background(
         detalhes: list[str] = []
 
         if "ibge_siconfi" in fontes:
-            res_onda1 = executar_coleta_ibge_siconfi(ano_referencia=ano_siconfi)
+            res_onda1 = executar_coleta_ibge_siconfi(
+                ano_referencia=ano_siconfi,
+                incluir_faixa_500k_1m=(escopo_ibge_siconfi == "faixa_500k_1m"),
+            )
             qtd = _persistir_silver_onda1(db)
             total_medicoes += qtd
             detalhes.append(f"IBGE/Siconfi ({res_onda1['registros']} municípios, {qtd} medições)")
@@ -498,12 +529,13 @@ app.add_middleware(
 
 
 @app.get("/", tags=["Health"])
-def health_check() -> dict[str, str]:
-    """Verifica disponibilidade da API CitInsight."""
+def health_check() -> dict[str, Any]:
+    """Verifica disponibilidade da API CitInsight e status de proteção do ETL."""
     return {
         "status": "ok",
         "servico": "CitInsight API — Hub de Indicadores Municipais (Joinville)",
-        "versao": "0.2.0",
+        "versao": "0.3.0",
+        "etl_token_requerido": bool(_etl_token_configurado()),
     }
 
 
@@ -832,25 +864,103 @@ def auditoria_onda1(
     }
 
 
+@app.get("/api/v1/benchmark/serie-historica", tags=["Benchmarking"])
+def benchmark_serie_historica(
+    indicador_codigo: str = Query(
+        default="RECEITA_ORCAMENTARIA_PER_CAPITA",
+        max_length=80,
+        description="Código do indicador público a acompanhar.",
+    ),
+    codigo_base: str = Query(default="4209102", pattern=r"^\d{7}$"),
+    codigos_pares: list[str] | None = Query(default=None),
+    pop_min: int = Query(default=500000, ge=0),
+    pop_max: int = Query(default=1000000, ge=1),
+    ano_inicio: int = Query(default=2019, ge=2015, le=2030),
+    ano_fim: int = Query(default=2024, ge=2015, le=2030),
+    ano_base: int = Query(default=ANO_BASE_POPULACAO_PADRAO, ge=2015, le=2035),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Retorna série histórica anual (2019–2024) com média/mediana da faixa e amostra exata por ano."""
+    if indicador_codigo not in INDICADORES_PUBLICOS_META:
+        raise HTTPException(status_code=404, detail="Indicador público não encontrado.")
+    if pop_min > pop_max or ano_inicio > ano_fim:
+        raise HTTPException(status_code=422, detail="Parâmetros de faixa ou período inválidos.")
+
+    registros_faixa = (
+        db.query(Municipio, PopulacaoIbge)
+        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
+        .filter(
+            PopulacaoIbge.ano_base == ano_base,
+            PopulacaoIbge.populacao >= pop_min,
+            PopulacaoIbge.populacao <= pop_max,
+        )
+        .order_by(PopulacaoIbge.populacao.desc())
+        .all()
+    )
+    municipios_faixa = [
+        {
+            "codigo_ibge": mun.codigo_ibge,
+            "nome": mun.nome,
+            "uf": mun.uf,
+            "is_principal": mun.is_principal,
+            "populacao_ibge": pop.populacao,
+        }
+        for mun, pop in registros_faixa
+    ]
+
+    pares_limpos = [
+        cod.strip()
+        for cod in (codigos_pares or [])
+        if len(cod.strip()) == 7 and cod.strip().isdigit()
+    ]
+    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {codigo_base} | set(pares_limpos))
+
+    linhas = (
+        db.query(MedicaoIndicador)
+        .filter(
+            MedicaoIndicador.indicador_codigo == indicador_codigo,
+            MedicaoIndicador.codigo_ibge.in_(codigos_consulta),
+            MedicaoIndicador.ano_referencia >= ano_inicio,
+            MedicaoIndicador.ano_referencia <= ano_fim,
+        )
+        .all()
+    )
+
+    medicoes_por_ano: dict[int, dict[str, float | None]] = {}
+    for row in linhas:
+        medicoes_por_ano.setdefault(row.ano_referencia, {})[row.codigo_ibge] = row.valor
+
+    return calcular_serie_historica(
+        municipios_faixa=municipios_faixa,
+        medicoes_por_ano=medicoes_por_ano,
+        indicador_codigo=indicador_codigo,
+        codigo_base=codigo_base,
+        codigos_pares=pares_limpos,
+        ano_inicio=ano_inicio,
+        ano_fim=ano_fim,
+    )
+
+
 @app.post(
     "/api/v1/etl/executar",
     response_model=ExecucaoEtlOut,
     status_code=202,
     tags=["ETL"],
+    dependencies=[Depends(verificar_token_etl)],
 )
 def executar_etl(
     background_tasks: BackgroundTasks,
     payload: ExecutarEtlRequest | None = None,
     db: Session = Depends(get_db),
 ) -> ExecucaoEtl:
-    """Agenda execução assíncrona dos coletores ETL e persistência dos CSVs no banco."""
+    """Agenda execução assíncrona dos coletores ETL (protegido por X-ETL-Token quando configurado)."""
     req = payload or ExecutarEtlRequest()
     job_id = uuid.uuid4().hex
     execucao = ExecucaoEtl(
         job_id=job_id,
         fontes=",".join(req.fontes),
         status="enfileirado",
-        mensagem="Execução ETL agendada em segundo plano.",
+        mensagem=f"Execução ETL agendada em segundo plano (escopo IBGE/Siconfi: {req.escopo_ibge_siconfi}).",
         iniciado_em=datetime.now(timezone.utc),
     )
     db.add(execucao)
@@ -865,6 +975,7 @@ def executar_etl(
         ano_snis_inep=req.ano_referencia_snis_inep,
         ano_datasus_tcesc=req.ano_referencia_datasus_tcesc,
         ano_torre2=req.ano_referencia_torre2,
+        escopo_ibge_siconfi=req.escopo_ibge_siconfi,
     )
     return execucao
 

@@ -235,21 +235,47 @@ def _extrair_subfuncao_126_anexo_ie(items: list[dict[str, Any]]) -> float:
     return 0.0
 
 
-def executar_coleta_ibge_siconfi(ano_referencia: int = 2023) -> dict[str, Any]:
-    """Executa coleta completa IBGE + Siconfi e grava camadas Bronze e Silver."""
-    DADOS_BRUTOS_DIR.mkdir(parents=True, exist_ok=True)
-    codigos = [m["codigo_ibge"] for m in MUNICIPIOS_BENCHMARK]
+def executar_coleta_ibge_siconfi(
+    ano_referencia: int = 2023,
+    incluir_faixa_500k_1m: bool = False,
+) -> dict[str, Any]:
+    """Executa coleta completa IBGE + Siconfi e grava camadas Bronze e Silver.
 
+    Por padrão coleta os 5 municípios de referência; quando `incluir_faixa_500k_1m=True`,
+    expande automaticamente para todos os municípios brasileiros da faixa 500 mil – 1 milhão hab.
+    """
+    DADOS_BRUTOS_DIR.mkdir(parents=True, exist_ok=True)
+    if incluir_faixa_500k_1m:
+        from ..benchmark import MUNICIPIOS_PUBLICOS_SEED
+
+        municipios_alvo = [
+            {
+                "codigo_ibge": m["codigo_ibge"],
+                "nome": m["nome"],
+                "uf": m["uf"],
+                "is_principal": m["is_principal"],
+                "populacao_fallback": m["populacao_2024"],
+            }
+            for m in MUNICIPIOS_PUBLICOS_SEED
+            if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
+        ]
+    else:
+        municipios_alvo = MUNICIPIOS_BENCHMARK
+
+    codigos = [m["codigo_ibge"] for m in municipios_alvo]
     populacoes, bronze_ibge = coletar_populacao_ibge(codigos, ano_referencia=ano_referencia)
 
     bronze_siconfi: dict[str, Any] = {}
     linhas_silver: list[dict[str, Any]] = []
 
-    for municipio in MUNICIPIOS_BENCHMARK:
+    for municipio in municipios_alvo:
         cod = municipio["codigo_ibge"]
         nome = municipio["nome"]
         uf = municipio["uf"]
-        pop = populacoes.get(cod, POPULACAO_FALLBACK.get(cod, 1))
+        pop = populacoes.get(
+            cod,
+            int(municipio.get("populacao_fallback") or POPULACAO_FALLBACK.get(cod, 1)),
+        )
 
         anexo_ic = coletar_siconfi_dca(cod, ano_referencia, "DCA-Anexo I-C")
         anexo_id = coletar_siconfi_dca(cod, ano_referencia, "DCA-Anexo I-D")

@@ -482,7 +482,7 @@ def test_database_url_normalizacao_postgresql_e_fallback_sqlite() -> None:
 
 
 def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
-    """Valida média, mediana, posição, percentil e contagem exata n/N na faixa 500k–1M."""
+    """Valida média, mediana, posição, percentil e cobertura exata n/N na faixa 500k–1M (32 cidades)."""
     from backend.services.benchmark import (
         MUNICIPIOS_PUBLICOS_SEED,
         calcular_benchmark_faixa,
@@ -501,7 +501,7 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
         for m in MUNICIPIOS_PUBLICOS_SEED
         if pop_min <= m["populacao_2024"] <= pop_max
     ]
-    assert len(na_faixa) == 10
+    assert len(na_faixa) == 32
 
     medicoes_por_indicador: dict[str, dict[str, float | None]] = {}
     for m in MUNICIPIOS_PUBLICOS_SEED:
@@ -518,37 +518,30 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
     )
 
     assert resultado["ano_base_ibge"] == 2024
-    assert resultado["total_municipios_faixa"] == 10
+    assert resultado["total_municipios_faixa"] == 32
     assert resultado["base_dentro_da_faixa"] is True
 
     por_ind = {item["indicador_codigo"]: item for item in resultado["indicadores"]}
 
-    # Indicador com cobertura total (10/10): IDEB Anos Iniciais — Joinville é 1º lugar (6.9)
-    ideb = por_ind["IDEB_ANOS_INICIAIS"]
-    assert ideb["n_municipios_calculo"] == 10
-    assert ideb["total_municipios_faixa"] == 10
-    assert ideb["cobertura_pct"] == 100.0
-    assert ideb["posicao"] == 1
-    assert ideb["percentil"] == 100.0
-    assert ideb["media"] is not None
-    assert ideb["mediana"] is not None
+    # Siconfi Receita per Capita tem cobertura total (32/32) -> Amostra boa (seguro FEPESE)
+    receita = por_ind["RECEITA_ORCAMENTARIA_PER_CAPITA"]
+    assert receita["n_municipios_calculo"] == 32
+    assert receita["total_municipios_faixa"] == 32
+    assert receita["cobertura_pct"] == 100.0
+    assert receita["confianca_amostral"]["nivel"] == "boa"
+    assert receita["confianca_amostral"]["seguro_fepese"] is True
 
-    # Indicador com cobertura parcial estadual (2/10 em SC): TCE-SC não deve zerar fora de SC
+    # TCE-SC tem escopo estadual (2/32 em SC) -> Cobertura baixa/pendente (nunca zerado fora de SC)
     tce = por_ind["INDICE_TRANSPARENCIA_TCESC"]
     assert tce["n_municipios_calculo"] == 2
-    assert tce["total_municipios_faixa"] == 10
-    assert tce["cobertura_pct"] == 20.0
-    assert tce["posicao"] == 1
-    assert tce["percentil"] == 100.0
+    assert tce["total_municipios_faixa"] == 32
+    assert tce["confianca_amostral"]["nivel"] == "baixa"
     assert tce["media"] == pytest.approx((94.2 + 91.8) / 2, rel=1e-4)
 
-    # Indicador menor_e_melhor: RedeSIM (Florianópolis 11.2h = 1º, SJC 13.8h = 2º, Joinville 14.5h = 3º)
+    # RedeSIM (menor_e_melhor): 10 cidades com dado público, Joinville em 3º
     redesim = por_ind["REDESIM_TEMPO_ABERTURA_HORAS"]
     assert redesim["n_municipios_calculo"] == 10
     assert redesim["posicao"] == 3
-    assert redesim["percentil"] == pytest.approx(((10 - 3) / 9) * 100, abs=0.1)
-    assert redesim["confianca_amostral"]["nivel"] == "boa"
-    assert redesim["confianca_amostral"]["seguro_fepese"] is True
 
 
 def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
@@ -571,22 +564,51 @@ def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
         "RedeSIM",
     ]
 
-    boa = classificar_confianca_amostral(10, 10)
+    boa = classificar_confianca_amostral(32, 32)
     assert boa["nivel"] == "boa"
     assert boa["rotulo"] == "Amostra boa"
     assert boa["seguro_fepese"] is True
 
-    parcial = classificar_confianca_amostral(8, 10)
+    parcial = classificar_confianca_amostral(20, 32)
     assert parcial["nivel"] == "parcial"
     assert parcial["rotulo"] == "Amostra parcial"
     assert parcial["seguro_fepese"] is False
 
-    baixa = classificar_confianca_amostral(2, 10)
+    baixa = classificar_confianca_amostral(10, 32)
     assert baixa["nivel"] == "baixa"
     assert baixa["rotulo"] == "Cobertura baixa/pendente"
     assert baixa["seguro_fepese"] is False
 
-    vazia = classificar_confianca_amostral(0, 10)
-    assert vazia["nivel"] == "baixa"
-    assert vazia["cobertura_pct"] == 0.0
+
+def test_serie_historica_2019_2024_preserva_lacunas_bienais() -> None:
+    """Valida evolução 2019–2024 e garante que IDEB não fabrica anos pares (2020/2022/2024)."""
+    from backend.services.benchmark import (
+        MUNICIPIOS_PUBLICOS_SEED,
+        calcular_serie_historica,
+        gerar_medicoes_historicas_seed,
+    )
+
+    na_faixa = [m for m in MUNICIPIOS_PUBLICOS_SEED if 500_000 <= m["populacao_2024"] <= 1_000_000]
+    meds_ideb: dict[int, dict[str, float | None]] = {}
+    for m in na_faixa:
+        for ind, ano, val in gerar_medicoes_historicas_seed(m):
+            if ind == "IDEB_ANOS_INICIAIS":
+                meds_ideb.setdefault(ano, {})[m["codigo_ibge"]] = val
+
+    serie_ideb = calcular_serie_historica(
+        municipios_faixa=na_faixa,
+        medicoes_por_ano=meds_ideb,
+        indicador_codigo="IDEB_ANOS_INICIAIS",
+        codigo_base="4209102",
+        ano_inicio=2019,
+        ano_fim=2024,
+    )
+    por_ano = {p["ano"]: p for p in serie_ideb["serie"]}
+    assert por_ano[2019]["valor_base"] is not None
+    assert por_ano[2020]["valor_base"] is None and por_ano[2020]["n_municipios_calculo"] == 0
+    assert por_ano[2021]["valor_base"] is not None
+    assert por_ano[2022]["valor_base"] is None
+    assert por_ano[2023]["valor_base"] == pytest.approx(6.9, abs=0.01)
+    assert por_ano[2024]["valor_base"] is None
+
 

@@ -283,3 +283,99 @@ export function gerarAuditoriaOnda1Local(
     bases,
   };
 }
+
+export interface PontoSerieHistorica {
+  ano: number;
+  valorBase: number | null;
+  mediaFaixa: number | null;
+  medianaFaixa: number | null;
+  posicao: number | null;
+  percentil: number | null;
+  nMunicipiosCalculo: number;
+  totalMunicipiosFaixa: number;
+  confianca: ConfiancaAmostral;
+  valoresPares: Record<string, number | null>;
+}
+
+export function calcularSerieHistoricaLocal(
+  municipiosFaixa: MunicipioBenchmark[],
+  medicoes: ApiMedicao[],
+  meta: IndicadorPublicoMeta,
+  codigoBase: string,
+  codigosPares: string[],
+  anoInicio = 2019,
+  anoFim = 2024
+): PontoSerieHistorica[] {
+  const codigosFaixa = new Set(municipiosFaixa.map((m) => m.codigo_ibge));
+  const totalFaixa = municipiosFaixa.length;
+  const paresUnicos = codigosPares.filter((c) => c !== codigoBase);
+
+  const porAno = new Map<number, Map<string, number>>();
+  for (const med of medicoes) {
+    if (med.indicador_codigo !== meta.codigoApi) continue;
+    if (med.ano_referencia < anoInicio || med.ano_referencia > anoFim) continue;
+    if (!Number.isFinite(med.valor)) continue;
+    let mapaAno = porAno.get(med.ano_referencia);
+    if (!mapaAno) {
+      mapaAno = new Map<string, number>();
+      porAno.set(med.ano_referencia, mapaAno);
+    }
+    mapaAno.set(med.codigo_ibge, med.valor);
+  }
+
+  const pontos: PontoSerieHistorica[] = [];
+  for (let ano = anoInicio; ano <= anoFim; ano += 1) {
+    const mapaAno = porAno.get(ano) ?? new Map<string, number>();
+    const validosFaixa: Array<{ cod: string; valor: number }> = [];
+    for (const cod of codigosFaixa) {
+      const val = mapaAno.get(cod);
+      if (val !== undefined && Number.isFinite(val)) {
+        validosFaixa.push({ cod, valor: val });
+      }
+    }
+
+    const nCalculo = validosFaixa.length;
+    const confianca = classificarConfiancaAmostral(nCalculo, totalFaixa);
+    const valorBase = mapaAno.get(codigoBase) ?? null;
+
+    let mediaFaixa: number | null = null;
+    let medianaFaixa: number | null = null;
+    let posicao: number | null = null;
+    let percentil: number | null = null;
+
+    if (nCalculo > 0) {
+      const nums = validosFaixa.map((v) => v.valor);
+      mediaFaixa = nums.reduce((acc, v) => acc + v, 0) / nCalculo;
+      medianaFaixa = calcularMediana(nums);
+
+      if (codigosFaixa.has(codigoBase) && valorBase !== null) {
+        const melhores = validosFaixa.filter((item) =>
+          meta.menorEMelhor ? item.valor < valorBase : item.valor > valorBase
+        ).length;
+        posicao = melhores + 1;
+        percentil =
+          nCalculo === 1 ? 100 : Math.round(((nCalculo - posicao) / (nCalculo - 1)) * 1000) / 10;
+      }
+    }
+
+    const valoresPares: Record<string, number | null> = {};
+    for (const codPar of paresUnicos) {
+      valoresPares[codPar] = mapaAno.get(codPar) ?? null;
+    }
+
+    pontos.push({
+      ano,
+      valorBase,
+      mediaFaixa,
+      medianaFaixa,
+      posicao,
+      percentil,
+      nMunicipiosCalculo: nCalculo,
+      totalMunicipiosFaixa: totalFaixa,
+      confianca,
+      valoresPares,
+    });
+  }
+
+  return pontos;
+}
