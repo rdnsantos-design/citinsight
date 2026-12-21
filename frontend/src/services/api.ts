@@ -146,3 +146,105 @@ export async function obterAuditoriaOnda1Api(anoBase = 2024): Promise<ApiAuditor
 export async function consultarStatusEtlApi(jobId: string): Promise<ApiExecucaoEtl> {
   return fetchJson<ApiExecucaoEtl>(`/api/v1/etl/status/${encodeURIComponent(jobId)}`);
 }
+
+// --- Governança por Secretarias (Joinville 4209102 — Somente Leitura) ---
+
+export type SecretariaTipo = 'DIRETA' | 'INDIRETA';
+
+export interface ApiSecretariaResumo {
+  id: number;
+  sigla: string;
+  nome: string;
+  tipo: SecretariaTipo;
+  ativa: boolean;
+  created_at: string | null;
+  total_indicadores_responsavel: number;
+  total_indicadores_corresponsavel: number;
+  total_indicadores_vinculados: number;
+}
+
+export interface ApiIndicadorGovernancaVinculo {
+  id: number;
+  indicador_codigo: string;
+  indicador_nome: string;
+  torre: string;
+  fonte_padrao: string;
+  municipio_ibge: string;
+  safra_referencia: string;
+  secretaria_responsavel_id: number;
+  secretaria_responsavel_sigla: string;
+  secretarias_corresponsaveis: string[];
+  observacao_metodologica: string | null;
+  updated_at: string | null;
+  papel: 'responsavel_principal' | 'corresponsavel';
+}
+
+export interface ApiSecretariaDetalhe {
+  secretaria: {
+    id: number;
+    sigla: string;
+    nome: string;
+    tipo: SecretariaTipo;
+    ativa: boolean;
+    created_at: string | null;
+  };
+  municipio_ibge: string;
+  totais: {
+    responsavel_principal: number;
+    corresponsavel: number;
+    total_vinculados: number;
+  };
+  indicadores_responsavel: ApiIndicadorGovernancaVinculo[];
+  indicadores_corresponsavel: ApiIndicadorGovernancaVinculo[];
+  indicadores: ApiIndicadorGovernancaVinculo[];
+}
+
+export interface ApiGovernancaPrefeitaOverview {
+  municipio_ibge: string;
+  municipio_nome: string;
+  uf: string;
+  unidade_referencia_ti: string;
+  safra_referencia: string | null;
+  totais_secretarias: {
+    total_ativas: number;
+    direta: number;
+    indireta: number;
+    com_indicadores_vinculados: number;
+    sem_indicadores_vinculados: number;
+  };
+  totais_indicadores: {
+    total_catalogo_publico: number;
+    total_mapeados_governanca: number;
+    total_registros_governanca: number;
+    total_sem_governanca: number;
+  };
+  cobertura: {
+    secretarias_com_indicadores_pct: number;
+    indicadores_publicos_mapeados_pct: number;
+  };
+  resumo_por_tipo: {
+    DIRETA: { total: number; com_indicadores: number; sem_indicadores: number };
+    INDIRETA: { total: number; com_indicadores: number; sem_indicadores: number };
+  };
+  secretarias_sem_indicadores: Array<{
+    id: number;
+    sigla: string;
+    nome: string;
+    tipo: SecretariaTipo;
+  }>;
+  indicadores_sem_governanca: string[];
+}
+
+export async function getGovernancaSecretarias(): Promise<ApiSecretariaResumo[]> {
+  return fetchJson<ApiSecretariaResumo[]>('/api/v1/governanca/secretarias');
+}
+
+export async function getGovernancaSecretariaDetalhe(sigla: string): Promise<ApiSecretariaDetalhe> {
+  return fetchJson<ApiSecretariaDetalhe>(
+    `/api/v1/governanca/secretarias/${encodeURIComponent(sigla.trim())}`
+  );
+}
+
+export async function getGovernancaPrefeitaOverview(): Promise<ApiGovernancaPrefeitaOverview> {
+  return fetchJson<ApiGovernancaPrefeitaOverview>('/api/v1/governanca/prefeita-overview');
+}

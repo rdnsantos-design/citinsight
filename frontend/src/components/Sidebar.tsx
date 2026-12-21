@@ -5,6 +5,7 @@ import {
   TrendingUp,
   FileText,
   ShieldCheck,
+  Building2,
   Target,
   Database,
   X,
@@ -16,6 +17,7 @@ export type NavSection =
   | 'series'
   | 'relatorio'
   | 'auditoria'
+  | 'governanca'
   | 'okrs'
   | 'etl';
 
@@ -37,6 +39,7 @@ const NAV_ITEMS: {
   { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
   { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
   { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
+  { id: 'governanca', label: 'Governança', icon: Building2 },
   { id: 'okrs', label: 'OKRs Estratégicos', icon: Target },
   { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
 ];

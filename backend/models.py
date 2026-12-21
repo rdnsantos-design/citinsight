@@ -164,6 +164,9 @@ class Secretaria(Base):
     governancas: Mapped[list["IndicadorGovernanca"]] = relationship(
         back_populates="secretaria_responsavel",
     )
+    okrs: Mapped[list["Okr"]] = relationship(
+        back_populates="secretaria",
+    )
 
     __table_args__ = (
         CheckConstraint("tipo IN ('DIRETA', 'INDIRETA')", name="ck_secretarias_tipo"),
@@ -219,3 +222,91 @@ class IndicadorGovernanca(Base):
             unique=True,
         ),
     )
+
+
+class Okr(Base):
+    """Objetivos estratégicos (OKRs) vinculados às secretarias de Joinville."""
+
+    __tablename__ = "okrs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    titulo: Mapped[str] = mapped_column(String(200), nullable=False)
+    descricao: Mapped[str | None] = mapped_column(Text, nullable=True)
+    secretaria_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("secretarias.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    ciclo_referencia: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(
+        String(24),
+        nullable=False,
+        default="PLANEJADO",
+        index=True,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+        onupdate=utc_now,
+    )
+
+    secretaria: Mapped["Secretaria"] = relationship(back_populates="okrs")
+    key_results: Mapped[list["OkrKeyResult"]] = relationship(
+        back_populates="okr",
+        cascade="all, delete-orphan",
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('PLANEJADO', 'EM_ANDAMENTO', 'CONCLUIDO')",
+            name="ck_okrs_status",
+        ),
+    )
+
+
+class OkrKeyResult(Base):
+    """Resultados-chave (Key Results) de um OKR, com vínculo opcional a indicadores públicos."""
+
+    __tablename__ = "okr_key_results"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    okr_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("okrs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    titulo: Mapped[str] = mapped_column(String(200), nullable=False)
+    indicador_codigo: Mapped[str | None] = mapped_column(
+        String(80),
+        nullable=True,
+        index=True,
+    )
+    meta_valor: Mapped[float | None] = mapped_column(Float, nullable=True)
+    valor_atual: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unidade: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    safra_referencia: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True,
+        index=True,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+        onupdate=utc_now,
+    )
+
+    okr: Mapped["Okr"] = relationship(back_populates="key_results")

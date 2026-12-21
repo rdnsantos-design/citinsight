@@ -6,6 +6,7 @@ import { BenchmarkingView } from './components/BenchmarkingView';
 import { SeriesHistoricasView } from './components/SeriesHistoricasView';
 import { RelatorioFepeseView } from './components/RelatorioFepeseView';
 import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
+import { GovernancaView } from './views/GovernancaView';
 import { OkrsView } from './components/OkrsView';
 import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
@@ -16,6 +17,7 @@ const SECTION_LABELS: Record<NavSection, string> = {
   series: 'Séries Históricas (2019–2024)',
   relatorio: 'Relatório FEPESE (PDF)',
   auditoria: 'Auditoria Onda 1',
+  governanca: 'Governança',
   okrs: 'OKRs Estratégicos',
   etl: 'Pipeline ETL e API',
 };
@@ -231,6 +233,7 @@ export function App() {
               onNavigateEtl={() => setActiveSection('etl')}
             />
           )}
+          {activeSection === 'governanca' && <GovernancaView />}
           {activeSection === 'okrs' && <OkrsView municipios={municipios} />}
           {activeSection === 'etl' && (
             <EtlPanelView

@@ -22,6 +22,8 @@ from .models import (
     IndicadorGovernanca,
     MedicaoIndicador,
     Municipio,
+    Okr,
+    OkrKeyResult,
     PopulacaoIbge,
     Secretaria,
 )
@@ -43,6 +45,7 @@ from .services.governanca import (
     montar_prefeita_overview,
 )
 from .services.governanca_seed import seed_secretarias
+from .services.okrs import montar_lista_okrs, montar_matriz_okrs
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
     executar_coleta_anatel_redesim,
@@ -1147,4 +1150,101 @@ def overview_governanca_prefeita(
         governancas=governancas,
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
+    )
+
+
+# --- OKRs por Secretaria (Joinville 4209102 — Somente Leitura) ---
+
+
+def _carregar_dados_okrs(
+    db: Session,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Carrega secretarias, OKRs e Key Results via ORM parametrizado (somente leitura)."""
+    secretarias_rows = db.query(Secretaria).all()
+    okrs_rows = db.query(Okr).all()
+    krs_rows = db.query(OkrKeyResult).all()
+
+    secretarias = [
+        {
+            "id": s.id,
+            "sigla": s.sigla,
+            "nome": s.nome,
+            "tipo": s.tipo,
+            "ativa": s.ativa,
+            "created_at": s.created_at.isoformat() if s.created_at else None,
+        }
+        for s in secretarias_rows
+    ]
+    okrs = [
+        {
+            "id": o.id,
+            "titulo": o.titulo,
+            "descricao": o.descricao,
+            "secretaria_id": o.secretaria_id,
+            "ciclo_referencia": o.ciclo_referencia,
+            "status": o.status,
+            "created_at": o.created_at.isoformat() if o.created_at else None,
+            "updated_at": o.updated_at.isoformat() if o.updated_at else None,
+        }
+        for o in okrs_rows
+    ]
+    key_results = [
+        {
+            "id": kr.id,
+            "okr_id": kr.okr_id,
+            "titulo": kr.titulo,
+            "indicador_codigo": kr.indicador_codigo,
+            "meta_valor": kr.meta_valor,
+            "valor_atual": kr.valor_atual,
+            "unidade": kr.unidade,
+            "safra_referencia": kr.safra_referencia,
+            "created_at": kr.created_at.isoformat() if kr.created_at else None,
+            "updated_at": kr.updated_at.isoformat() if kr.updated_at else None,
+        }
+        for kr in krs_rows
+    ]
+    return secretarias, okrs, key_results
+
+
+@app.get("/api/v1/okrs", tags=["OKRs"])
+def listar_okrs(
+    sigla: str | None = Query(
+        default=None,
+        max_length=20,
+        description="Filtro opcional pela sigla da secretaria (ex.: SITEC).",
+    ),
+    ciclo: str | None = Query(
+        default=None,
+        max_length=32,
+        description="Filtro opcional pelo ciclo de referência (ex.: 2026 ou 2026-Q4).",
+    ),
+    db: Session = Depends(get_db),
+) -> list[dict[str, Any]]:
+    """Lista OKRs cadastrados com seus key_results aninhados (retorna [] quando ainda não há metas)."""
+    secretarias, okrs, key_results = _carregar_dados_okrs(db)
+    return montar_lista_okrs(
+        secretarias=secretarias,
+        okrs=okrs,
+        key_results=key_results,
+        sigla=sigla,
+        ciclo_referencia=ciclo,
+    )
+
+
+@app.get("/api/v1/okrs/matriz", tags=["OKRs"])
+def matriz_okrs_por_secretaria(
+    ciclo: str | None = Query(
+        default=None,
+        max_length=32,
+        description="Filtro opcional pelo ciclo de referência (ex.: 2026 ou 2026-Q4).",
+    ),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Retorna matriz consolidada de OKRs por secretaria (DIRETA e INDIRETA) com transparência de lacunas."""
+    secretarias, okrs, key_results = _carregar_dados_okrs(db)
+    return montar_matriz_okrs(
+        secretarias=secretarias,
+        okrs=okrs,
+        key_results=key_results,
+        ciclo_referencia=ciclo,
     )
