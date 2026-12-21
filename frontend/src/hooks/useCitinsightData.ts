@@ -3,15 +3,16 @@ import {
   MUNICIPIOS_REFERENCIA,
   MunicipioBenchmark,
   gerarMedicoesCacheLocal,
-  mesclarMedicoesApi,
+  mesclarDadosApi,
 } from '../data/citinsightData';
 import {
   ApiMedicao,
   listarMedicoesApi,
+  listarMunicipiosApi,
   verificarSaudeApi,
 } from '../services/api';
 
-const CACHE_KEY = 'citinsight_joinville_snapshot_v1';
+const CACHE_KEY = 'citinsight_joinville_snapshot_v2';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 
@@ -34,18 +35,18 @@ function loadLocalSnapshot(): CachedSnapshot {
         return {
           municipios: parsed.municipios,
           medicoes: parsed.medicoes,
-          syncedAt: parsed.syncedAt || 'Cache local',
+          syncedAt: parsed.syncedAt || 'Cache local (Dados Públicos)',
         };
       }
     }
   } catch {
-    // Ignora falhas de acesso ao localStorage em modos restritos
+    // Ignora falhas de acesso ao localStorage
   }
 
   return {
     municipios: MUNICIPIOS_REFERENCIA,
     medicoes: gerarMedicoesCacheLocal(MUNICIPIOS_REFERENCIA),
-    syncedAt: 'Base consolidada (IBGE · Siconfi · Anatel · RedeSIM)',
+    syncedAt: 'Base aberta consolidada (IBGE 2024 · Siconfi · SNIS · Inep · DataSUS · Anatel · RedeSIM)',
   };
 }
 
@@ -70,8 +71,11 @@ export function useCitinsightData() {
         return false;
       }
 
-      const liveMedicoes = await listarMedicoesApi();
-      const mergedMunicipios = mesclarMedicoesApi(MUNICIPIOS_REFERENCIA, liveMedicoes);
+      const [municipiosApi, liveMedicoes] = await Promise.all([
+        listarMunicipiosApi(2024),
+        listarMedicoesApi(),
+      ]);
+      const mergedMunicipios = mesclarDadosApi(MUNICIPIOS_REFERENCIA, municipiosApi, liveMedicoes);
       const effectiveMedicoes =
         liveMedicoes.length > 0 ? liveMedicoes : gerarMedicoesCacheLocal(mergedMunicipios);
       const syncedAt = new Date().toLocaleTimeString('pt-BR', {

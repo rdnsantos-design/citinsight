@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Play, RefreshCw } from 'lucide-react';
+import { MunicipioBenchmark } from '../data/citinsightData';
 import { DataSourceMode } from '../hooks/useCitinsightData';
 import {
   ApiExecucaoEtl,
   ApiMedicao,
+  EtlFonte,
   consultarStatusEtlApi,
   dispararEtlApi,
   getConfiguredApiBase,
@@ -11,22 +13,23 @@ import {
 
 interface EtlPanelViewProps {
   mode: DataSourceMode;
+  municipios: MunicipioBenchmark[];
   medicoes: ApiMedicao[];
   lastSyncLabel: string;
   isRefreshing: boolean;
   onRefresh: () => Promise<boolean>;
 }
 
-const NOME_MUNICIPIO_POR_IBGE: Record<string, string> = {
-  '4209102': 'Joinville (SC)',
-  '4205407': 'Florianópolis (SC)',
-  '4202404': 'Blumenau (SC)',
-  '4113700': 'Londrina (PR)',
-  '4305108': 'Caxias do Sul (RS)',
-};
+const TODAS_FONTES_PUBLICAS: EtlFonte[] = [
+  'ibge_siconfi',
+  'snis_inep',
+  'datasus_tcesc',
+  'anatel_redesim',
+];
 
 export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
   mode,
+  municipios,
   medicoes,
   lastSyncLabel,
   isRefreshing,
@@ -37,12 +40,30 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
   const [aviso, setAviso] = useState<string | null>(null);
   const [filtroIbge, setFiltroIbge] = useState<string>('4209102');
 
+  const nomePorIbge = useMemo(() => {
+    const mapa: Record<string, string> = {};
+    for (const m of municipios) {
+      mapa[m.codigo_ibge] = `${m.nome} (${m.uf})`;
+    }
+    return mapa;
+  }, [municipios]);
+
+  const municipiosOrdenados = useMemo(
+    () =>
+      [...municipios].sort((a, b) => {
+        if (a.is_principal && !b.is_principal) return -1;
+        if (!a.is_principal && b.is_principal) return 1;
+        return a.nome.localeCompare(b.nome, 'pt-BR');
+      }),
+    [municipios]
+  );
+
   const medicoesFiltradas = useMemo(() => {
     if (!filtroIbge) return medicoes;
     return medicoes.filter((m) => m.codigo_ibge === filtroIbge);
   }, [medicoes, filtroIbge]);
 
-  const handleExecutarEtl = async (fontes: Array<'ibge_siconfi' | 'anatel_redesim'>) => {
+  const handleExecutarEtl = async (fontes: EtlFonte[]) => {
     setExecutando(true);
     setAviso(null);
     try {
@@ -60,7 +81,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
       await onRefresh();
     } catch {
       setAviso(
-        `API FastAPI inacessível em ${getConfiguredApiBase()}. A interface segue operando normalmente com o cache local consolidado.`
+        `API FastAPI inacessível em ${getConfiguredApiBase()}. A interface segue operando normalmente com o cache local consolidado de dados públicos.`
       );
     } finally {
       setExecutando(false);
@@ -75,8 +96,8 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
             Pipeline ETL e Integração FastAPI
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Coleta automatizada das camadas Bronze/Silver com resiliência automática entre API ao
-            vivo e cache local consolidado
+            Ingestão exclusiva de dados públicos/abertos (IBGE, Siconfi, SNIS, Inep, DataSUS,
+            TCE-SC, Anatel e RedeSIM) com fallback resiliente
           </p>
         </div>
 
@@ -104,7 +125,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
                 ? `Conectado à API ao vivo (${lastSyncLabel})`
                 : mode === 'checking'
                 ? 'Verificando disponibilidade...'
-                : `Modo Offline ativo — exibindo ${medicoes.length} registros do cache local`}
+                : `Modo Offline ativo — exibindo ${medicoes.length} registros de dados públicos`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -114,13 +135,13 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               title={
                 mode !== 'live'
                   ? 'Inicie o backend FastAPI para disparar coletas ETL ao vivo'
-                  : 'Executar coletores IBGE/Siconfi e Anatel/RedeSIM'
+                  : 'Executar os 4 coletores de dados públicos'
               }
-              onClick={() => void handleExecutarEtl(['ibge_siconfi', 'anatel_redesim'])}
+              onClick={() => void handleExecutarEtl(TODAS_FONTES_PUBLICAS)}
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 disabled:text-slate-600 rounded-lg whitespace-nowrap shrink-0 transition-colors"
             >
               <Play className="w-3.5 h-3.5" />
-              {executando ? 'Executando ETL...' : 'Executar ETL Completo'}
+              {executando ? 'Executando ETL...' : 'Executar ETL Completo (4 fontes)'}
             </button>
           </div>
         </div>
@@ -143,24 +164,40 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600">
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
-            <p className="font-semibold text-slate-900">Coletor Onda 1 · ibge_siconfi.py</p>
+            <p className="font-semibold text-slate-900">Torre 1 · ibge_siconfi.py</p>
             <p>
-              Coleta população estimada (IBGE Tab. 6579) e DCA Siconfi (Anexos I-C, I-D e I-E),
-              calculando receita/despesa per capita e % da Subfunção 126 (TI).
+              População oficial (IBGE Tab. 6579) e Finanças Públicas (Siconfi DCA Anexos I-C, I-D e
+              I-E, incluindo Subfunção 126 TI).
             </p>
-            <p className="font-mono text-slate-500">
-              Saídas: camada_bronze_ibge_siconfi.json · camada_silver_indicadores_onda1.csv
-            </p>
+            <p className="font-mono text-slate-500">camada_silver_indicadores_onda1.csv</p>
           </div>
 
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
-            <p className="font-semibold text-slate-900">Coletor Torre 2 · anatel_redesim.py</p>
+            <p className="font-semibold text-slate-900">Torre 1 · snis_inep.py</p>
             <p>
-              Coletor híbrido de banda larga fixa (SCM), móvel (SMP) e tempo de abertura de
-              empresas (RedeSIM), cruzado com população por codigo_ibge.
+              Cobertura de esgoto e água potável (SNIS/SINISA) e notas IDEB dos Anos Iniciais e
+              Finais da rede municipal (Inep/MEC).
+            </p>
+            <p className="font-mono text-slate-500">camada_silver_torre1_snis_inep.csv</p>
+          </div>
+
+          <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
+            <p className="font-semibold text-slate-900">Torre 1 · datasus_tcesc.py</p>
+            <p>
+              Atenção Básica e leitos/1.000 hab. (DataSUS) e índice de transparência municipal
+              (TCE-SC, registrado como nulo fora de SC).
+            </p>
+            <p className="font-mono text-slate-500">camada_silver_torre1_datasus_tcesc.csv</p>
+          </div>
+
+          <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
+            <p className="font-semibold text-slate-900">Torre 2 · anatel_redesim.py</p>
+            <p>
+              Acessos de banda larga fixa (SCM) e móvel (SMP) por 100 hab. (Anatel) e tempo médio de
+              abertura de empresas (RedeSIM).
             </p>
             <p className="font-mono text-slate-500">
-              Saída: camada_silver_torre2_conectividade_redesim.csv
+              camada_silver_torre2_conectividade_redesim.csv
             </p>
           </div>
         </div>
@@ -173,12 +210,12 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
             <h2 className="text-base font-semibold text-slate-900">
               {mode === 'live'
                 ? 'Medições Persistidas (GET /api/v1/medicoes)'
-                : 'Medições Consolidadas em Cache Local'}
+                : 'Medições de Dados Públicos em Cache Local'}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               {mode === 'live'
-                ? 'Dados retornados diretamente do banco SQLAlchemy configurado em DATABASE_URL'
-                : 'Fallback automático para apresentações estáticas (Netlify) · compatível com o schema de /api/v1/medicoes'}
+                ? 'Dados retornados do banco SQLAlchemy (Neon PostgreSQL / SQLite) + endpoints /api/v1/benchmark/*'
+                : 'Fallback estático compatível com os endpoints /api/v1/municipios, /api/v1/medicoes e /api/v1/benchmark/faixa-populacional'}
             </p>
           </div>
           <select
@@ -187,12 +224,14 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
             onChange={(e) => setFiltroIbge(e.target.value)}
             className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:border-teal-600"
           >
-            <option value="">Todos os 5 municípios ({medicoes.length})</option>
-            <option value="4209102">Joinville (4209102)</option>
-            <option value="4205407">Florianópolis (4205407)</option>
-            <option value="4202404">Blumenau (4202404)</option>
-            <option value="4113700">Londrina (4113700)</option>
-            <option value="4305108">Caxias do Sul (4305108)</option>
+            <option value="">
+              Todos os {municipios.length} municípios ({medicoes.length})
+            </option>
+            {municipiosOrdenados.map((m) => (
+              <option key={m.codigo_ibge} value={m.codigo_ibge}>
+                {m.nome} ({m.uf}) · {m.codigo_ibge}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -204,15 +243,18 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
                 <th className="py-3 px-4">Indicador</th>
                 <th className="py-3 px-4 text-right">Ano</th>
                 <th className="py-3 px-4 text-right">Valor</th>
-                <th className="py-3 pl-4 pr-6">Fonte</th>
+                <th className="py-3 pl-4 pr-6">Fonte Pública</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
               {medicoesFiltradas.map((m) => (
-                <tr key={`${m.codigo_ibge}-${m.indicador_codigo}-${m.ano_referencia}-${m.id}`} className="hover:bg-slate-50">
+                <tr
+                  key={`${m.codigo_ibge}-${m.indicador_codigo}-${m.ano_referencia}-${m.id}`}
+                  className="hover:bg-slate-50"
+                >
                   <td className="py-3 pl-6 pr-4 whitespace-nowrap">
                     <span className="font-medium text-slate-800">
-                      {NOME_MUNICIPIO_POR_IBGE[m.codigo_ibge] ?? m.codigo_ibge}
+                      {nomePorIbge[m.codigo_ibge] ?? m.codigo_ibge}
                     </span>
                     <span aria-hidden="true" className="mx-1.5 text-slate-300">
                       ·

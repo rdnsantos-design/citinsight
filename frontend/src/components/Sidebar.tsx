@@ -14,6 +14,7 @@ interface SidebarProps {
   onSelectSection: (section: NavSection) => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  totalMunicipios: number;
 }
 
 const NAV_ITEMS: {
@@ -32,6 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectSection,
   mobileOpen,
   onCloseMobile,
+  totalMunicipios,
 }) => {
   const content = (
     <div className="flex h-full flex-col bg-white border-r border-slate-200">
@@ -53,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <p className="text-xs font-medium text-slate-500">Prefeitura de Joinville</p>
         <p className="mt-0.5 text-sm font-semibold text-slate-900">Código IBGE 4209102</p>
         <p className="mt-1 text-xs text-slate-500 tabular-nums">
-          654.888 hab · 5 cidades no benchmark
+          654.888 hab · {totalMunicipios} municípios públicos
         </p>
       </div>
 
@@ -85,9 +87,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       <div className="px-6 py-4 border-t border-slate-200 text-xs text-slate-500 space-y-1">
-        <p className="font-medium text-slate-700">Fontes de Dados Abertos</p>
+        <p className="font-medium text-slate-700">Apenas Dados Públicos/Abertos</p>
         <p className="leading-relaxed">
-          IBGE (Tab. 6579) · Siconfi (DCA) · Anatel (SCM/SMP) · RedeSIM
+          IBGE (Tab. 6579) · Siconfi · SNIS · Inep · DataSUS · TCE-SC · Anatel · RedeSIM
         </p>
       </div>
     </div>

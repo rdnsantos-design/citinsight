@@ -25,10 +25,16 @@ export function App() {
       'codigo_ibge',
       'municipio',
       'uf',
+      'ano_populacao_ibge',
       'populacao_estimada',
       'receita_per_capita',
       'despesa_per_capita',
       'investimento_per_capita',
+      'coleta_esgoto_pct',
+      'ideb_anos_iniciais',
+      'ideb_anos_finais',
+      'cobertura_atencao_basica_pct',
+      'indice_transparencia_tcesc',
       'pct_despesa_ti_126',
       'banda_larga_fixa_scm_100hab',
       'banda_larga_movel_smp_100hab',
@@ -38,14 +44,20 @@ export function App() {
       m.codigo_ibge,
       `"${m.nome}"`,
       m.uf,
+      m.ano_populacao_ibge,
       m.populacao_estimada,
-      m.receita_per_capita,
-      m.despesa_per_capita,
-      m.investimento_per_capita,
-      m.pct_despesa_ti_126,
-      m.banda_larga_fixa_scm_100hab,
-      m.banda_larga_movel_smp_100hab,
-      m.tempo_abertura_empresas_horas,
+      m.receita_per_capita ?? '',
+      m.despesa_per_capita ?? '',
+      m.investimento_per_capita ?? '',
+      m.coleta_esgoto_pct ?? '',
+      m.ideb_anos_iniciais ?? '',
+      m.ideb_anos_finais ?? '',
+      m.cobertura_atencao_basica_pct ?? '',
+      m.indice_transparencia_tcesc ?? '',
+      m.pct_despesa_ti_126 ?? '',
+      m.banda_larga_fixa_scm_100hab ?? '',
+      m.banda_larga_movel_smp_100hab ?? '',
+      m.tempo_abertura_empresas_horas ?? '',
     ]);
     const csv = [header.join(';'), ...rows.map((r) => r.join(';'))].join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
@@ -73,6 +85,7 @@ export function App() {
         onSelectSection={setActiveSection}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
+        totalMunicipios={municipios.length}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -161,6 +174,7 @@ export function App() {
           {activeSection === 'etl' && (
             <EtlPanelView
               mode={mode}
+              municipios={municipios}
               medicoes={medicoes}
               lastSyncLabel={lastSyncLabel}
               isRefreshing={isRefreshing}

@@ -7,7 +7,7 @@ import os
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from typing import Literal
+from typing import Any, Literal
 
 import pandas as pd
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
@@ -16,19 +16,25 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from .database import SessionLocal, get_db, init_db
-from .models import ExecucaoEtl, MedicaoIndicador, Municipio
+from .models import ExecucaoEtl, MedicaoIndicador, Municipio, PopulacaoIbge
+from .services.benchmark import (
+    ANO_BASE_POPULACAO_PADRAO,
+    FONTE_POPULACAO_PADRAO,
+    INDICADORES_PUBLICOS_META,
+    MUNICIPIOS_PUBLICOS_SEED,
+    calcular_benchmark_faixa,
+)
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
     executar_coleta_anatel_redesim,
 )
-from .services.etl.ibge_siconfi import (
-    MUNICIPIOS_BENCHMARK,
-    SILVER_ONDA1_PATH,
-    executar_coleta_ibge_siconfi,
-)
 from .services.etl.datasus_tcesc import (
     SILVER_DATASUS_TCESC_PATH,
     executar_coleta_datasus_tcesc,
+)
+from .services.etl.ibge_siconfi import (
+    SILVER_ONDA1_PATH,
+    executar_coleta_ibge_siconfi,
 )
 from .services.etl.snis_inep import (
     SILVER_SNIS_INEP_PATH,
@@ -48,6 +54,9 @@ class MunicipioOut(BaseModel):
     nome: str
     uf: str
     is_principal: bool
+    populacao_ibge: int | None = None
+    ano_populacao_ibge: int | None = None
+    fonte_populacao_ibge: str | None = None
 
 
 class MedicaoOut(BaseModel):
@@ -90,16 +99,40 @@ class ExecucaoEtlOut(BaseModel):
     finalizado_em: datetime | None
 
 
-# --- Seed e Persistência ---
+# --- Seed Público e Persistência ---
 
 
-def seed_municipios(db: Session) -> None:
-    """Insere os 5 municípios padrão de benchmarking caso ainda não existam."""
-    for item in MUNICIPIOS_BENCHMARK:
-        existente = db.get(Municipio, item["codigo_ibge"])
-        if existente is None:
-            db.add(Municipio(**item))
-    db.commit()
+def _upsert_populacao_ibge(
+    db: Session,
+    codigo_ibge: str,
+    ano_base: int,
+    populacao: int,
+    fonte: str = FONTE_POPULACAO_PADRAO,
+) -> None:
+    """Insere ou atualiza a população IBGE oficial de um município para um ano-base."""
+    existente = (
+        db.query(PopulacaoIbge)
+        .filter(
+            PopulacaoIbge.codigo_ibge == codigo_ibge,
+            PopulacaoIbge.ano_base == ano_base,
+        )
+        .first()
+    )
+    agora = datetime.now(timezone.utc)
+    if existente:
+        existente.populacao = populacao
+        existente.fonte = fonte
+        existente.atualizado_em = agora
+    else:
+        db.add(
+            PopulacaoIbge(
+                codigo_ibge=codigo_ibge,
+                ano_base=ano_base,
+                populacao=populacao,
+                fonte=fonte,
+                atualizado_em=agora,
+            )
+        )
 
 
 def _upsert_medicao(
@@ -140,8 +173,68 @@ def _upsert_medicao(
         )
 
 
+def seed_municipios(db: Session) -> None:
+    """Garante o cadastro idempotente dos municípios públicos, população IBGE e base aberta inicial."""
+    for item in MUNICIPIOS_PUBLICOS_SEED:
+        cod = item["codigo_ibge"]
+        existente = db.get(Municipio, cod)
+        if existente is None:
+            db.add(
+                Municipio(
+                    codigo_ibge=cod,
+                    nome=item["nome"],
+                    uf=item["uf"],
+                    is_principal=item["is_principal"],
+                )
+            )
+            db.flush()
+
+        pop_existente = (
+            db.query(PopulacaoIbge)
+            .filter(
+                PopulacaoIbge.codigo_ibge == cod,
+                PopulacaoIbge.ano_base == ANO_BASE_POPULACAO_PADRAO,
+            )
+            .first()
+        )
+        if pop_existente is None:
+            _upsert_populacao_ibge(
+                db,
+                codigo_ibge=cod,
+                ano_base=ANO_BASE_POPULACAO_PADRAO,
+                populacao=int(item["populacao_2024"]),
+                fonte=FONTE_POPULACAO_PADRAO,
+            )
+
+        # Popula apenas indicadores ainda inexistentes no banco (não sobrescreve cargas ETL).
+        for ind_codigo, valor in item["medicoes"].items():
+            if valor is None:
+                continue
+            med_existente = (
+                db.query(MedicaoIndicador)
+                .filter(
+                    MedicaoIndicador.codigo_ibge == cod,
+                    MedicaoIndicador.indicador_codigo == ind_codigo,
+                )
+                .first()
+            )
+            if med_existente is None:
+                meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
+                ano_ref = 2023 if meta.get("torre") == "torre1" else 2024
+                _upsert_medicao(
+                    db,
+                    codigo_ibge=cod,
+                    indicador_codigo=ind_codigo,
+                    ano_referencia=ano_ref,
+                    valor=float(valor),
+                    fonte=str(meta.get("fonte_padrao", "Dados Abertos Públicos")),
+                )
+
+    db.commit()
+
+
 def _persistir_silver_onda1(db: Session) -> int:
-    """Lê o CSV silver Onda 1 e persiste indicadores no banco relacional."""
+    """Lê o CSV silver Onda 1 e persiste indicadores e população IBGE no banco relacional."""
     if not SILVER_ONDA1_PATH.exists():
         return 0
 
@@ -160,6 +253,11 @@ def _persistir_silver_onda1(db: Session) -> int:
         cod = str(row["codigo_ibge"]).strip()
         ano = int(row["ano_referencia"])
         fonte = str(row.get("fonte", "IBGE + Siconfi"))
+
+        pop_val = pd.to_numeric(row.get("populacao_estimada"), errors="coerce")
+        if pd.notna(pop_val) and int(pop_val) > 0:
+            _upsert_populacao_ibge(db, cod, ANO_BASE_POPULACAO_PADRAO, int(pop_val))
+
         for col_csv, indicador_cod in colunas_metricas:
             val = pd.to_numeric(row.get(col_csv), errors="coerce")
             if pd.notna(val):
@@ -337,12 +435,29 @@ def _executar_pipeline_background(
         db.close()
 
 
+def _carregar_mapa_medicoes_recentes(
+    db: Session,
+    codigos_ibge: list[str] | None = None,
+) -> dict[str, dict[str, float | None]]:
+    """Retorna `{indicador_codigo: {codigo_ibge: valor_mais_recente}}` via ORM parametrizado."""
+    query = db.query(MedicaoIndicador)
+    if codigos_ibge:
+        query = query.filter(MedicaoIndicador.codigo_ibge.in_(codigos_ibge))
+
+    # Ordena por ano crescente para que o valor mais recente prevaleça.
+    medicoes = query.order_by(MedicaoIndicador.ano_referencia.asc()).all()
+    mapa: dict[str, dict[str, float | None]] = {}
+    for med in medicoes:
+        mapa.setdefault(med.indicador_codigo, {})[med.codigo_ibge] = med.valor
+    return mapa
+
+
 # --- Aplicação FastAPI ---
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Inicializa schema do banco e garante o seed dos municípios no startup."""
+    """Inicializa schema do banco e garante o seed dos municípios públicos no startup."""
     init_db()
     db = SessionLocal()
     try:
@@ -355,10 +470,10 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="CitInsight — Hub de Indicadores Municipais (Joinville)",
     description=(
-        "API de gestão estratégica, benchmarking nacional/global e OKRs para a "
+        "API de gestão estratégica e benchmarking com dados públicos/abertos para a "
         "Prefeitura de Joinville (Torre 1: Serviços Urbanos; Torre 2: Tecnologia/Conectividade)."
     ),
-    version="0.1.0",
+    version="0.2.0",
     lifespan=lifespan,
 )
 
@@ -384,18 +499,48 @@ def health_check() -> dict[str, str]:
     return {
         "status": "ok",
         "servico": "CitInsight API — Hub de Indicadores Municipais (Joinville)",
-        "versao": "0.1.0",
+        "versao": "0.2.0",
     }
 
 
 @app.get("/api/v1/municipios", response_model=list[MunicipioOut], tags=["Municípios"])
-def listar_municipios(db: Session = Depends(get_db)) -> list[Municipio]:
-    """Retorna os municípios monitorados (Joinville e pares de benchmarking)."""
-    return (
+def listar_municipios(
+    ano_base: int = Query(
+        default=ANO_BASE_POPULACAO_PADRAO,
+        ge=2015,
+        le=2035,
+        description="Ano-base da população IBGE (Tabela 6579).",
+    ),
+    db: Session = Depends(get_db),
+) -> list[MunicipioOut]:
+    """Retorna todos os municípios públicos disponíveis com sua população IBGE."""
+    municipios = (
         db.query(Municipio)
         .order_by(Municipio.is_principal.desc(), Municipio.nome.asc())
         .all()
     )
+    populacoes = (
+        db.query(PopulacaoIbge)
+        .filter(PopulacaoIbge.ano_base == ano_base)
+        .all()
+    )
+    pop_map = {p.codigo_ibge: p for p in populacoes}
+
+    saida: list[MunicipioOut] = []
+    for mun in municipios:
+        pop = pop_map.get(mun.codigo_ibge)
+        saida.append(
+            MunicipioOut(
+                codigo_ibge=mun.codigo_ibge,
+                nome=mun.nome,
+                uf=mun.uf,
+                is_principal=mun.is_principal,
+                populacao_ibge=pop.populacao if pop else None,
+                ano_populacao_ibge=pop.ano_base if pop else None,
+                fonte_populacao_ibge=pop.fonte if pop else None,
+            )
+        )
+    return saida
 
 
 @app.get("/api/v1/medicoes", response_model=list[MedicaoOut], tags=["Medições"])
@@ -418,7 +563,7 @@ def listar_medicoes(
     ),
     db: Session = Depends(get_db),
 ) -> list[MedicaoIndicador]:
-    """Lista medições de indicadores com filtros opcionais."""
+    """Lista medições de indicadores públicos com filtros opcionais."""
     query = db.query(MedicaoIndicador)
     if codigo_ibge:
         query = query.filter(MedicaoIndicador.codigo_ibge == codigo_ibge)
@@ -434,6 +579,167 @@ def listar_medicoes(
             MedicaoIndicador.indicador_codigo.asc(),
         ).all()
     )
+
+
+@app.get("/api/v1/benchmark/faixa-populacional", tags=["Benchmarking"])
+def benchmark_faixa_populacional(
+    codigo_base: str = Query(
+        default="4209102",
+        pattern=r"^\d{7}$",
+        description="Município de referência para cálculo de posição e percentil.",
+    ),
+    pop_min: int = Query(
+        default=500000,
+        ge=0,
+        description="Limite inferior da faixa populacional IBGE.",
+    ),
+    pop_max: int = Query(
+        default=1000000,
+        ge=1,
+        description="Limite superior da faixa populacional IBGE.",
+    ),
+    ano_base: int = Query(
+        default=ANO_BASE_POPULACAO_PADRAO,
+        ge=2015,
+        le=2035,
+        description="Ano-base da população IBGE (Tabela 6579).",
+    ),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Benchmark automático por faixa populacional IBGE com média, mediana, posição, percentil e cobertura."""
+    if pop_min > pop_max:
+        raise HTTPException(
+            status_code=422,
+            detail="O limite mínimo de população (pop_min) não pode ser maior que pop_max.",
+        )
+
+    mun_base = db.get(Municipio, codigo_base)
+    if mun_base is None:
+        raise HTTPException(status_code=404, detail="Município de referência não encontrado.")
+
+    registros_faixa = (
+        db.query(Municipio, PopulacaoIbge)
+        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
+        .filter(
+            PopulacaoIbge.ano_base == ano_base,
+            PopulacaoIbge.populacao >= pop_min,
+            PopulacaoIbge.populacao <= pop_max,
+        )
+        .order_by(PopulacaoIbge.populacao.desc())
+        .all()
+    )
+
+    municipios_faixa = [
+        {
+            "codigo_ibge": mun.codigo_ibge,
+            "nome": mun.nome,
+            "uf": mun.uf,
+            "is_principal": mun.is_principal,
+            "populacao_ibge": pop.populacao,
+            "ano_base": pop.ano_base,
+        }
+        for mun, pop in registros_faixa
+    ]
+
+    pop_base = (
+        db.query(PopulacaoIbge)
+        .filter(
+            PopulacaoIbge.codigo_ibge == codigo_base,
+            PopulacaoIbge.ano_base == ano_base,
+        )
+        .first()
+    )
+    municipio_base_info = {
+        "codigo_ibge": mun_base.codigo_ibge,
+        "nome": mun_base.nome,
+        "uf": mun_base.uf,
+        "is_principal": mun_base.is_principal,
+        "populacao_ibge": pop_base.populacao if pop_base else None,
+        "ano_base": ano_base,
+    }
+
+    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {codigo_base})
+    mapa_medicoes = _carregar_mapa_medicoes_recentes(db, codigos_ibge=codigos_consulta)
+
+    return calcular_benchmark_faixa(
+        municipios_faixa=municipios_faixa,
+        medicoes_por_indicador=mapa_medicoes,
+        codigo_base=codigo_base,
+        pop_min=pop_min,
+        pop_max=pop_max,
+        ano_base=ano_base,
+        municipio_base_info=municipio_base_info,
+    )
+
+
+@app.get("/api/v1/benchmark/comparar", tags=["Benchmarking"])
+def comparar_municipios(
+    codigo_base: str = Query(
+        default="4209102",
+        pattern=r"^\d{7}$",
+        description="Código IBGE do município base.",
+    ),
+    codigos_pares: list[str] | None = Query(
+        default=None,
+        description="Lista de códigos IBGE de 7 dígitos para comparar com o município base.",
+    ),
+    ano_base: int = Query(default=ANO_BASE_POPULACAO_PADRAO, ge=2015, le=2035),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Compara qualquer município do banco contra qualquer conjunto de outras cidades disponíveis."""
+    mun_base = db.get(Municipio, codigo_base)
+    if mun_base is None:
+        raise HTTPException(status_code=404, detail="Município base não encontrado.")
+
+    codigos_validados: list[str] = [codigo_base]
+    if codigos_pares:
+        for cod in codigos_pares:
+            limpo = cod.strip()
+            if len(limpo) == 7 and limpo.isdigit() and limpo not in codigos_validados:
+                codigos_validados.append(limpo)
+    else:
+        todos = db.query(Municipio.codigo_ibge).all()
+        for (cod,) in todos:
+            if cod not in codigos_validados:
+                codigos_validados.append(cod)
+
+    registros = (
+        db.query(Municipio, PopulacaoIbge)
+        .outerjoin(
+            PopulacaoIbge,
+            (Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
+            & (PopulacaoIbge.ano_base == ano_base),
+        )
+        .filter(Municipio.codigo_ibge.in_(codigos_validados))
+        .all()
+    )
+    mapa_medicoes = _carregar_mapa_medicoes_recentes(db, codigos_ibge=codigos_validados)
+
+    cidades_saida: list[dict[str, Any]] = []
+    for mun, pop in registros:
+        indicadores_cidade = {
+            ind_cod: mapa_medicoes.get(ind_cod, {}).get(mun.codigo_ibge)
+            for ind_cod in INDICADORES_PUBLICOS_META
+        }
+        cidades_saida.append(
+            {
+                "codigo_ibge": mun.codigo_ibge,
+                "nome": mun.nome,
+                "uf": mun.uf,
+                "is_base": mun.codigo_ibge == codigo_base,
+                "populacao_ibge": pop.populacao if pop else None,
+                "ano_base_ibge": ano_base,
+                "indicadores": indicadores_cidade,
+            }
+        )
+
+    cidades_saida.sort(key=lambda c: (not c["is_base"], c["nome"]))
+    return {
+        "codigo_base": codigo_base,
+        "ano_base_ibge": ano_base,
+        "total_cidades": len(cidades_saida),
+        "cidades": cidades_saida,
+    }
 
 
 @app.post(

@@ -479,3 +479,71 @@ def test_database_url_normalizacao_postgresql_e_fallback_sqlite() -> None:
     assert "connect_args" not in pg_kwargs
     assert pg_kwargs["pool_pre_ping"] is True
     assert pg_kwargs["pool_recycle"] == 300
+
+
+def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
+    """Valida média, mediana, posição, percentil e contagem exata n/N na faixa 500k–1M."""
+    from backend.services.benchmark import (
+        MUNICIPIOS_PUBLICOS_SEED,
+        calcular_benchmark_faixa,
+    )
+
+    pop_min, pop_max = 500_000, 1_000_000
+    na_faixa = [
+        {
+            "codigo_ibge": m["codigo_ibge"],
+            "nome": m["nome"],
+            "uf": m["uf"],
+            "is_principal": m["is_principal"],
+            "populacao_ibge": m["populacao_2024"],
+            "ano_base": 2024,
+        }
+        for m in MUNICIPIOS_PUBLICOS_SEED
+        if pop_min <= m["populacao_2024"] <= pop_max
+    ]
+    assert len(na_faixa) == 10
+
+    medicoes_por_indicador: dict[str, dict[str, float | None]] = {}
+    for m in MUNICIPIOS_PUBLICOS_SEED:
+        for ind_cod, val in m["medicoes"].items():
+            medicoes_por_indicador.setdefault(ind_cod, {})[m["codigo_ibge"]] = val
+
+    resultado = calcular_benchmark_faixa(
+        municipios_faixa=na_faixa,
+        medicoes_por_indicador=medicoes_por_indicador,
+        codigo_base="4209102",
+        pop_min=pop_min,
+        pop_max=pop_max,
+        ano_base=2024,
+    )
+
+    assert resultado["ano_base_ibge"] == 2024
+    assert resultado["total_municipios_faixa"] == 10
+    assert resultado["base_dentro_da_faixa"] is True
+
+    por_ind = {item["indicador_codigo"]: item for item in resultado["indicadores"]}
+
+    # Indicador com cobertura total (10/10): IDEB Anos Iniciais — Joinville é 1º lugar (6.9)
+    ideb = por_ind["IDEB_ANOS_INICIAIS"]
+    assert ideb["n_municipios_calculo"] == 10
+    assert ideb["total_municipios_faixa"] == 10
+    assert ideb["cobertura_pct"] == 100.0
+    assert ideb["posicao"] == 1
+    assert ideb["percentil"] == 100.0
+    assert ideb["media"] is not None
+    assert ideb["mediana"] is not None
+
+    # Indicador com cobertura parcial estadual (2/10 em SC): TCE-SC não deve zerar fora de SC
+    tce = por_ind["INDICE_TRANSPARENCIA_TCESC"]
+    assert tce["n_municipios_calculo"] == 2
+    assert tce["total_municipios_faixa"] == 10
+    assert tce["cobertura_pct"] == 20.0
+    assert tce["posicao"] == 1
+    assert tce["percentil"] == 100.0
+    assert tce["media"] == pytest.approx((94.2 + 91.8) / 2, rel=1e-4)
+
+    # Indicador menor_e_melhor: RedeSIM (Florianópolis 11.2h = 1º, SJC 13.8h = 2º, Joinville 14.5h = 3º)
+    redesim = por_ind["REDESIM_TEMPO_ABERTURA_HORAS"]
+    assert redesim["n_municipios_calculo"] == 10
+    assert redesim["posicao"] == 3
+    assert redesim["percentil"] == pytest.approx(((10 - 3) / 9) * 100, abs=0.1)

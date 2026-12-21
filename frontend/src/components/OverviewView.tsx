@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Bar,
   BarChart,
@@ -11,16 +11,27 @@ import {
 } from 'recharts';
 import { ChevronRight } from 'lucide-react';
 import {
+  ANO_BASE_IBGE_PADRAO,
+  BenchmarkMetricKey,
   MunicipioBenchmark,
   TORRE_META,
   formatarMoeda,
 } from '../data/citinsightData';
+import { filtrarPorFaixaPopulacional } from '../utils/benchmarkStats';
 
 interface OverviewViewProps {
   municipios: MunicipioBenchmark[];
   lastSyncLabel: string;
   onNavigateBenchmarking: () => void;
   onNavigateOkrs: () => void;
+}
+
+const POP_MIN_FAIXA = 500_000;
+const POP_MAX_FAIXA = 1_000_000;
+
+function formatOrDash(val: number | null | undefined, formatter: (v: number) => string): string {
+  if (val === null || val === undefined || !Number.isFinite(val)) return '—';
+  return formatter(val);
 }
 
 export const OverviewView: React.FC<OverviewViewProps> = ({
@@ -30,25 +41,58 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   onNavigateOkrs,
 }) => {
   const joinville = municipios.find((m) => m.is_principal) ?? municipios[0];
-  const pares = municipios.filter((m) => !m.is_principal);
+  const faixaPadrao = useMemo(
+    () => filtrarPorFaixaPopulacional(municipios, POP_MIN_FAIXA, POP_MAX_FAIXA),
+    [municipios]
+  );
 
-  const mediaPares = (key: keyof MunicipioBenchmark) => {
-    if (pares.length === 0) return Number(joinville[key]);
-    const valores = pares.map((p) => Number(p[key]));
-    return valores.reduce((a, b) => a + b, 0) / valores.length;
+  const resumoFaixa = (key: BenchmarkMetricKey) => {
+    const validos = faixaPadrao
+      .map((m) => m[key])
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    if (validos.length === 0) return { media: null, n: 0, total: faixaPadrao.length };
+    const media = validos.reduce((a, b) => a + b, 0) / validos.length;
+    return { media, n: validos.length, total: faixaPadrao.length };
   };
 
-  const chartFiscal = municipios.map((m) => ({
-    nome: m.nome,
-    isPrincipal: m.is_principal,
-    receitaPerCapita: m.receita_per_capita,
-  }));
+  const statReceita = resumoFaixa('receita_per_capita');
+  const statInvest = resumoFaixa('investimento_per_capita');
+  const statEsgoto = resumoFaixa('coleta_esgoto_pct');
+  const statIdeb = resumoFaixa('ideb_anos_iniciais');
+  const statTi = resumoFaixa('pct_despesa_ti_126');
+  const statScm = resumoFaixa('banda_larga_fixa_scm_100hab');
+  const statSmp = resumoFaixa('banda_larga_movel_smp_100hab');
+  const statRedesim = resumoFaixa('tempo_abertura_empresas_horas');
 
-  const chartTorre2 = municipios.map((m) => ({
-    nome: m.nome,
-    isPrincipal: m.is_principal,
-    tiPct: m.pct_despesa_ti_126,
-  }));
+  const chartFiscal = useMemo(
+    () =>
+      faixaPadrao
+        .filter((m) => m.receita_per_capita !== null)
+        .sort((a, b) => (b.receita_per_capita ?? 0) - (a.receita_per_capita ?? 0))
+        .map((m) => ({
+          nome: m.nome.length > 14 ? `${m.nome.slice(0, 12)}…` : m.nome,
+          nomeCompleto: `${m.nome} (${m.uf})`,
+          isPrincipal: m.is_principal,
+          receitaPerCapita: m.receita_per_capita as number,
+        })),
+    [faixaPadrao]
+  );
+
+  const chartTorre2 = useMemo(
+    () =>
+      faixaPadrao
+        .filter((m) => m.pct_despesa_ti_126 !== null)
+        .sort((a, b) => (b.pct_despesa_ti_126 ?? 0) - (a.pct_despesa_ti_126 ?? 0))
+        .map((m) => ({
+          nome: m.nome.length > 14 ? `${m.nome.slice(0, 12)}…` : m.nome,
+          nomeCompleto: `${m.nome} (${m.uf})`,
+          isPrincipal: m.is_principal,
+          tiPct: m.pct_despesa_ti_126 as number,
+        })),
+    [faixaPadrao]
+  );
+
+  const anoBase = joinville?.ano_populacao_ibge ?? ANO_BASE_IBGE_PADRAO;
 
   return (
     <div className="space-y-8">
@@ -58,18 +102,28 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             Hub de Indicadores Municipais — Joinville
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Arquitetura de duas torres comparando Joinville ({joinville.codigo_ibge}) aos{' '}
-            {pares.length} pares nacionais · {lastSyncLabel}
+            Dados públicos/abertos · Faixa 500 mil – 1 milhão hab. ({faixaPadrao.length} municípios
+            · IBGE {anoBase}) · {lastSyncLabel}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onNavigateOkrs}
-          className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-900 whitespace-nowrap shrink-0 self-start sm:self-auto"
-        >
-          Acompanhar OKRs estratégicos
-          <ChevronRight className="w-3.5 h-3.5" />
-        </button>
+        <div className="flex items-center gap-4 self-start sm:self-auto shrink-0">
+          <button
+            type="button"
+            onClick={onNavigateBenchmarking}
+            className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-900 whitespace-nowrap"
+          >
+            Abrir faixa populacional
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={onNavigateOkrs}
+            className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap"
+          >
+            OKRs estratégicos
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* Torre 1 KPIs */}
@@ -77,7 +131,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
           <h2 className="text-lg font-semibold text-slate-900">{TORRE_META.torre1.nome}</h2>
           <span className="text-xs text-slate-500">
-            {TORRE_META.torre1.subtitulo} · IBGE + Siconfi
+            {TORRE_META.torre1.subtitulo} · IBGE + Siconfi + SNIS + Inep + DataSUS + TCE-SC
           </span>
         </div>
 
@@ -85,40 +139,49 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Receita Orçamentária per Capita</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {formatarMoeda(joinville.receita_per_capita)}
+              {formatOrDash(joinville.receita_per_capita, formatarMoeda)}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
-              Média pares: {formatarMoeda(mediaPares('receita_per_capita'))}
+              Média 500k–1M: {formatOrDash(statReceita.media, formatarMoeda)} (n={statReceita.n}/
+              {statReceita.total})
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Investimento Empenhado per Capita</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {formatarMoeda(joinville.investimento_per_capita)}
+              {formatOrDash(joinville.investimento_per_capita, formatarMoeda)}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
-              Média pares: {formatarMoeda(mediaPares('investimento_per_capita'))}
+              Média 500k–1M: {formatOrDash(statInvest.media, formatarMoeda)} (n={statInvest.n}/
+              {statInvest.total})
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Cobertura de Esgoto Sanitário</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {joinville.coleta_esgoto_pct.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}%
+              {formatOrDash(
+                joinville.coleta_esgoto_pct,
+                (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}%`
+              )}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-amber-700 font-medium tabular-nums">
-              Atenção · Média pares: {mediaPares('coleta_esgoto_pct').toFixed(1)}%
+              Média 500k–1M: {formatOrDash(statEsgoto.media, (v) => `${v.toFixed(1)}%`)} (n=
+              {statEsgoto.n}/{statEsgoto.total})
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">IDEB — Anos Iniciais (Rede Municipal)</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {joinville.ideb_anos_iniciais.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}
+              {formatOrDash(joinville.ideb_anos_iniciais, (v) =>
+                v.toLocaleString('pt-BR', { minimumFractionDigits: 1 })
+              )}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-emerald-700 font-medium tabular-nums">
-              1º no grupo · Média pares: {mediaPares('ideb_anos_iniciais').toFixed(1)}
+              1º na faixa · Média: {formatOrDash(statIdeb.media, (v) => v.toFixed(1))} (n=
+              {statIdeb.n}/{statIdeb.total})
             </p>
           </div>
         </div>
@@ -137,48 +200,54 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Despesa em TI (Subfunção 126)</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {joinville.pct_despesa_ti_126.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%
+              {formatOrDash(
+                joinville.pct_despesa_ti_126,
+                (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%`
+              )}
             </p>
-            <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
-              {formatarMoeda(joinville.despesa_ti_per_capita)}/hab · Pares:{' '}
-              {mediaPares('pct_despesa_ti_126').toFixed(2)}%
+            <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-amber-700 tabular-nums">
+              Média 500k–1M: {formatOrDash(statTi.media, (v) => `${v.toFixed(2)}%`)} (n={statTi.n}/
+              {statTi.total})
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Banda Larga Fixa (Anatel SCM)</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {joinville.banda_larga_fixa_scm_100hab.toLocaleString('pt-BR', {
-                minimumFractionDigits: 2,
-              })}
+              {formatOrDash(joinville.banda_larga_fixa_scm_100hab, (v) =>
+                v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })
+              )}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
-              acessos / 100 hab · Pares: {mediaPares('banda_larga_fixa_scm_100hab').toFixed(2)}
+              acessos/100 hab · Média: {formatOrDash(statScm.media, (v) => v.toFixed(2))} (n=
+              {statScm.n}/{statScm.total})
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Banda Larga Móvel (Anatel SMP)</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {joinville.banda_larga_movel_smp_100hab.toLocaleString('pt-BR', {
-                minimumFractionDigits: 1,
-              })}
+              {formatOrDash(joinville.banda_larga_movel_smp_100hab, (v) =>
+                v.toLocaleString('pt-BR', { minimumFractionDigits: 1 })
+              )}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
-              acessos / 100 hab · Pares: {mediaPares('banda_larga_movel_smp_100hab').toFixed(1)}
+              acessos/100 hab · Média: {formatOrDash(statSmp.media, (v) => v.toFixed(1))} (n=
+              {statSmp.n}/{statSmp.total})
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs text-slate-500">Abertura de Empresas (RedeSIM)</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-              {joinville.tempo_abertura_empresas_horas.toLocaleString('pt-BR', {
-                minimumFractionDigits: 1,
-              })}{' '}
-              h
+              {formatOrDash(
+                joinville.tempo_abertura_empresas_horas,
+                (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} h`
+              )}
             </p>
             <p className="mt-3 pt-3 border-t border-slate-100 text-xs text-emerald-700 font-medium tabular-nums">
-              Abaixo da média pares ({mediaPares('tempo_abertura_empresas_horas').toFixed(1)} h)
+              Média 500k–1M: {formatOrDash(statRedesim.media, (v) => `${v.toFixed(1)} h`)} (n=
+              {statRedesim.n}/{statRedesim.total})
             </p>
           </div>
         </div>
@@ -190,10 +259,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
               <h3 className="text-base font-semibold text-slate-900">
-                Torre 1 · Receita per Capita (R$/hab)
+                Torre 1 · Receita per Capita (Faixa 500k–1M)
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Benchmarking Siconfi DCA Anexo I-C cruzado com IBGE Tabela 6579
+                Siconfi DCA Anexo I-C + IBGE {anoBase} · Cobertura: {chartFiscal.length} de{' '}
+                {faixaPadrao.length} municípios
               </p>
             </div>
             <button
@@ -206,13 +276,17 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
           <div className="h-64 mt-5">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartFiscal} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+              <BarChart data={chartFiscal} margin={{ top: 8, right: 12, left: 0, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis
                   dataKey="nome"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#334155', fontSize: 12 }}
+                  interval={0}
+                  angle={-25}
+                  textAnchor="end"
+                  height={48}
+                  tick={{ fill: '#334155', fontSize: 10 }}
                 />
                 <YAxis
                   axisLine={false}
@@ -228,12 +302,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     fontSize: '12px',
                     fontFamily: 'IBM Plex Mono',
                   }}
+                  labelFormatter={(_, payload) =>
+                    payload?.[0]?.payload?.nomeCompleto ?? ''
+                  }
                   formatter={(v: number) => [formatarMoeda(v), 'Receita per capita']}
                 />
-                <Bar dataKey="receitaPerCapita" radius={[4, 4, 0, 0]} barSize={32}>
+                <Bar dataKey="receitaPerCapita" radius={[4, 4, 0, 0]} barSize={22}>
                   {chartFiscal.map((entry) => (
                     <Cell
-                      key={entry.nome}
+                      key={entry.nomeCompleto}
                       fill={entry.isPrincipal ? '#0F766E' : '#94A3B8'}
                     />
                   ))}
@@ -247,10 +324,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
               <h3 className="text-base font-semibold text-slate-900">
-                Torre 2 · Participação da Subfunção 126 (TI %)
+                Torre 2 · Subfunção 126 TI % (Faixa 500k–1M)
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Percentual de despesa empenhada em Tecnologia da Informação (DCA Anexo I-E)
+                Siconfi DCA Anexo I-E · Cobertura parcial:{' '}
+                <span className="text-amber-700 font-medium">
+                  {chartTorre2.length} de {faixaPadrao.length} municípios
+                </span>
               </p>
             </div>
             <button
@@ -263,13 +343,17 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
           <div className="h-64 mt-5">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartTorre2} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+              <BarChart data={chartTorre2} margin={{ top: 8, right: 12, left: -12, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis
                   dataKey="nome"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#334155', fontSize: 12 }}
+                  interval={0}
+                  angle={-25}
+                  textAnchor="end"
+                  height={48}
+                  tick={{ fill: '#334155', fontSize: 10 }}
                 />
                 <YAxis
                   axisLine={false}
@@ -286,12 +370,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     fontSize: '12px',
                     fontFamily: 'IBM Plex Mono',
                   }}
+                  labelFormatter={(_, payload) =>
+                    payload?.[0]?.payload?.nomeCompleto ?? ''
+                  }
                   formatter={(v: number) => [`${v.toFixed(2)}%`, 'Subfunção 126 (TI)']}
                 />
-                <Bar dataKey="tiPct" radius={[4, 4, 0, 0]} barSize={32}>
+                <Bar dataKey="tiPct" radius={[4, 4, 0, 0]} barSize={22}>
                   {chartTorre2.map((entry) => (
                     <Cell
-                      key={entry.nome}
+                      key={entry.nomeCompleto}
                       fill={entry.isPrincipal ? '#0F766E' : '#94A3B8'}
                     />
                   ))}

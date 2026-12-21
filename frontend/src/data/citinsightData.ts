@@ -1,7 +1,10 @@
-import type { ApiMedicao } from '../services/api';
+import type { ApiMedicao, ApiMunicipio } from '../services/api';
 
 export type TorreId = 'torre1' | 'torre2';
 export type OkrStatus = 'no_prazo' | 'atencao' | 'critico';
+
+export const ANO_BASE_IBGE_PADRAO = 2024;
+export const FONTE_POPULACAO_IBGE = 'IBGE (Tabela 6579 — Estimativa Populacional)';
 
 export interface MunicipioBenchmark {
   codigo_ibge: string;
@@ -9,16 +12,46 @@ export interface MunicipioBenchmark {
   uf: string;
   is_principal: boolean;
   populacao_estimada: number;
-  receita_per_capita: number;
-  despesa_per_capita: number;
-  investimento_per_capita: number;
-  pct_despesa_ti_126: number;
-  despesa_ti_per_capita: number;
-  banda_larga_fixa_scm_100hab: number;
-  banda_larga_movel_smp_100hab: number;
-  tempo_abertura_empresas_horas: number;
-  coleta_esgoto_pct: number;
-  ideb_anos_iniciais: number;
+  ano_populacao_ibge: number;
+  receita_per_capita: number | null;
+  despesa_per_capita: number | null;
+  investimento_per_capita: number | null;
+  pct_despesa_ti_126: number | null;
+  despesa_ti_per_capita: number | null;
+  banda_larga_fixa_scm_100hab: number | null;
+  banda_larga_movel_smp_100hab: number | null;
+  tempo_abertura_empresas_horas: number | null;
+  coleta_esgoto_pct: number | null;
+  ideb_anos_iniciais: number | null;
+  ideb_anos_finais: number | null;
+  cobertura_atencao_basica_pct: number | null;
+  indice_transparencia_tcesc: number | null;
+}
+
+export type BenchmarkMetricKey =
+  | 'receita_per_capita'
+  | 'despesa_per_capita'
+  | 'investimento_per_capita'
+  | 'coleta_esgoto_pct'
+  | 'ideb_anos_iniciais'
+  | 'ideb_anos_finais'
+  | 'cobertura_atencao_basica_pct'
+  | 'indice_transparencia_tcesc'
+  | 'pct_despesa_ti_126'
+  | 'banda_larga_fixa_scm_100hab'
+  | 'banda_larga_movel_smp_100hab'
+  | 'tempo_abertura_empresas_horas';
+
+export interface IndicadorPublicoMeta {
+  key: BenchmarkMetricKey;
+  codigoApi: string;
+  label: string;
+  shortLabel: string;
+  torre: TorreId;
+  fonte: string;
+  unidade: string;
+  menorEMelhor?: boolean;
+  format: (v: number) => string;
 }
 
 export interface KeyResult {
@@ -46,15 +79,15 @@ export interface ObjetivoEstrategico {
 export const TORRE_META: Record<TorreId, { nome: string; subtitulo: string; resumo: string }> = {
   torre1: {
     nome: 'Torre 1: Serviços Urbanos',
-    subtitulo: 'Finanças Públicas, Saneamento, Educação e Saúde',
+    subtitulo: 'Finanças Públicas, Saneamento, Educação, Saúde e Transparência',
     resumo:
-      'Indicadores estruturais de eficiência fiscal (Siconfi), demografia (IBGE) e entregas urbanas essenciais.',
+      'Indicadores públicos de eficiência fiscal (Siconfi), demografia (IBGE), saneamento (SNIS), educação (Inep), saúde (DataSUS) e controle (TCE-SC).',
   },
   torre2: {
     nome: 'Torre 2: Tecnologia e Conectividade',
     subtitulo: 'Investimento em TI, Banda Larga e Ambiente de Negócios',
     resumo:
-      'Maturidade digital municipal: orçamento da Subfunção 126 (TI), acessos Anatel (SCM/SMP) e agilidade RedeSIM.',
+      'Maturidade digital em dados abertos: orçamento da Subfunção 126 (Siconfi), acessos Anatel (SCM/SMP) e agilidade RedeSIM.',
   },
 };
 
@@ -79,6 +112,141 @@ export const OKR_STATUS_META: Record<
   },
 };
 
+export function formatarMoeda(valor: number): string {
+  return valor.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
+  {
+    key: 'receita_per_capita',
+    codigoApi: 'RECEITA_ORCAMENTARIA_PER_CAPITA',
+    label: 'Receita Orçamentária per Capita',
+    shortLabel: 'Receita/hab',
+    torre: 'torre1',
+    fonte: 'Siconfi (DCA I-C) + IBGE',
+    unidade: 'R$/hab',
+    format: formatarMoeda,
+  },
+  {
+    key: 'despesa_per_capita',
+    codigoApi: 'DESPESA_EMPENHADA_PER_CAPITA',
+    label: 'Despesa Empenhada per Capita',
+    shortLabel: 'Despesa/hab',
+    torre: 'torre1',
+    fonte: 'Siconfi (DCA I-D) + IBGE',
+    unidade: 'R$/hab',
+    format: formatarMoeda,
+  },
+  {
+    key: 'investimento_per_capita',
+    codigoApi: 'INVESTIMENTO_PER_CAPITA',
+    label: 'Investimento Empenhado per Capita',
+    shortLabel: 'Invest./hab',
+    torre: 'torre1',
+    fonte: 'Siconfi (DCA I-D) + IBGE',
+    unidade: 'R$/hab',
+    format: formatarMoeda,
+  },
+  {
+    key: 'coleta_esgoto_pct',
+    codigoApi: 'COLETA_ESGOTO_PCT',
+    label: 'Cobertura de Esgoto Sanitário',
+    shortLabel: 'Esgoto (%)',
+    torre: 'torre1',
+    fonte: 'SNIS / SINISA',
+    unidade: '%',
+    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+  },
+  {
+    key: 'ideb_anos_iniciais',
+    codigoApi: 'IDEB_ANOS_INICIAIS',
+    label: 'IDEB — Anos Iniciais (Rede Municipal)',
+    shortLabel: 'IDEB Iniciais',
+    torre: 'torre1',
+    fonte: 'Inep / MEC',
+    unidade: 'pontos',
+    format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  },
+  {
+    key: 'ideb_anos_finais',
+    codigoApi: 'IDEB_ANOS_FINAIS',
+    label: 'IDEB — Anos Finais (Rede Municipal)',
+    shortLabel: 'IDEB Finais',
+    torre: 'torre1',
+    fonte: 'Inep / MEC',
+    unidade: 'pontos',
+    format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  },
+  {
+    key: 'cobertura_atencao_basica_pct',
+    codigoApi: 'COBERTURA_ATENCAO_BASICA_PCT',
+    label: 'Cobertura da Atenção Básica',
+    shortLabel: 'Atenção Básica',
+    torre: 'torre1',
+    fonte: 'DataSUS / e-Gestor AB',
+    unidade: '%',
+    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+  },
+  {
+    key: 'indice_transparencia_tcesc',
+    codigoApi: 'INDICE_TRANSPARENCIA_TCESC',
+    label: 'Transparência Municipal (TCE-SC)',
+    shortLabel: 'TCE-SC (%)',
+    torre: 'torre1',
+    fonte: 'TCE-SC (escopo SC)',
+    unidade: '%',
+    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+  },
+  {
+    key: 'pct_despesa_ti_126',
+    codigoApi: 'PCT_DESPESA_TI_SUBFUNCAO_126',
+    label: 'Despesa em TI (Subfunção 126)',
+    shortLabel: 'TI 126 (%)',
+    torre: 'torre2',
+    fonte: 'Siconfi (DCA I-E)',
+    unidade: '%',
+    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
+  },
+  {
+    key: 'banda_larga_fixa_scm_100hab',
+    codigoApi: 'ANATEL_SCM_POR_100_HAB',
+    label: 'Banda Larga Fixa (Anatel SCM)',
+    shortLabel: 'SCM/100 hab',
+    torre: 'torre2',
+    fonte: 'Anatel (SCM) + IBGE',
+    unidade: 'acessos/100 hab',
+    format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  },
+  {
+    key: 'banda_larga_movel_smp_100hab',
+    codigoApi: 'ANATEL_SMP_POR_100_HAB',
+    label: 'Banda Larga Móvel (Anatel SMP)',
+    shortLabel: 'SMP/100 hab',
+    torre: 'torre2',
+    fonte: 'Anatel (SMP) + IBGE',
+    unidade: 'acessos/100 hab',
+    format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  },
+  {
+    key: 'tempo_abertura_empresas_horas',
+    codigoApi: 'REDESIM_TEMPO_ABERTURA_HORAS',
+    label: 'Tempo de Abertura de Empresas',
+    shortLabel: 'RedeSIM (h)',
+    torre: 'torre2',
+    fonte: 'RedeSIM / Mapa de Empresas',
+    unidade: 'horas',
+    menorEMelhor: true,
+    format: (v) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h`,
+  },
+];
+
+// Base consolidada exclusivamente com fontes públicas/abertas (IBGE Tabela 6579 ano-base 2024).
+// Campos `null` preservam transparência real quando uma base pública não cobre o município.
 export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
   {
     codigo_ibge: '4209102',
@@ -86,6 +254,7 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     uf: 'SC',
     is_principal: true,
     populacao_estimada: 654888,
+    ano_populacao_ibge: 2024,
     receita_per_capita: 7192.4,
     despesa_per_capita: 6785.1,
     investimento_per_capita: 812.6,
@@ -96,6 +265,9 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     tempo_abertura_empresas_horas: 14.5,
     coleta_esgoto_pct: 50.8,
     ideb_anos_iniciais: 6.9,
+    ideb_anos_finais: 5.9,
+    cobertura_atencao_basica_pct: 76.1,
+    indice_transparencia_tcesc: 94.2,
   },
   {
     codigo_ibge: '4205407',
@@ -103,6 +275,7 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     uf: 'SC',
     is_principal: false,
     populacao_estimada: 576361,
+    ano_populacao_ibge: 2024,
     receita_per_capita: 8045.2,
     despesa_per_capita: 7612.8,
     investimento_per_capita: 894.3,
@@ -113,23 +286,9 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     tempo_abertura_empresas_horas: 11.2,
     coleta_esgoto_pct: 64.2,
     ideb_anos_iniciais: 6.5,
-  },
-  {
-    codigo_ibge: '4202404',
-    nome: 'Blumenau',
-    uf: 'SC',
-    is_principal: false,
-    populacao_estimada: 380597,
-    receita_per_capita: 6814.9,
-    despesa_per_capita: 6490.5,
-    investimento_per_capita: 685.2,
-    pct_despesa_ti_126: 1.32,
-    despesa_ti_per_capita: 85.67,
-    banda_larga_fixa_scm_100hab: 40.15,
-    banda_larga_movel_smp_100hab: 125.3,
-    tempo_abertura_empresas_horas: 16.8,
-    coleta_esgoto_pct: 48.6,
-    ideb_anos_iniciais: 6.8,
+    ideb_anos_finais: 5.4,
+    cobertura_atencao_basica_pct: 89.4,
+    indice_transparencia_tcesc: 91.8,
   },
   {
     codigo_ibge: '4113700',
@@ -137,6 +296,7 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     uf: 'PR',
     is_principal: false,
     populacao_estimada: 577318,
+    ano_populacao_ibge: 2024,
     receita_per_capita: 6190.3,
     despesa_per_capita: 5940.1,
     investimento_per_capita: 618.4,
@@ -147,6 +307,177 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     tempo_abertura_empresas_horas: 19.4,
     coleta_esgoto_pct: 91.4,
     ideb_anos_iniciais: 6.6,
+    ideb_anos_finais: 5.5,
+    cobertura_atencao_basica_pct: 78.5,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '3549904',
+    nome: 'São José dos Campos',
+    uf: 'SP',
+    is_principal: false,
+    populacao_estimada: 724756,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 7890.5,
+    despesa_per_capita: 7410.2,
+    investimento_per_capita: 920.4,
+    pct_despesa_ti_126: 1.82,
+    despesa_ti_per_capita: 134.86,
+    banda_larga_fixa_scm_100hab: 42.1,
+    banda_larga_movel_smp_100hab: 129.4,
+    tempo_abertura_empresas_horas: 13.8,
+    coleta_esgoto_pct: 97.6,
+    ideb_anos_iniciais: 6.7,
+    ideb_anos_finais: 5.7,
+    cobertura_atencao_basica_pct: 74.2,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '3552205',
+    nome: 'Sorocaba',
+    uf: 'SP',
+    is_principal: false,
+    populacao_estimada: 757459,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 6640.8,
+    despesa_per_capita: 6310.4,
+    investimento_per_capita: 745.0,
+    pct_despesa_ti_126: 1.35,
+    despesa_ti_per_capita: 85.19,
+    banda_larga_fixa_scm_100hab: 38.9,
+    banda_larga_movel_smp_100hab: 124.2,
+    tempo_abertura_empresas_horas: 16.2,
+    coleta_esgoto_pct: 98.1,
+    ideb_anos_iniciais: 6.4,
+    ideb_anos_finais: null,
+    cobertura_atencao_basica_pct: 69.8,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '3543402',
+    nome: 'Ribeirão Preto',
+    uf: 'SP',
+    is_principal: false,
+    populacao_estimada: 728400,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 6920.1,
+    despesa_per_capita: 6595.0,
+    investimento_per_capita: 710.2,
+    pct_despesa_ti_126: null,
+    despesa_ti_per_capita: null,
+    banda_larga_fixa_scm_100hab: 41.05,
+    banda_larga_movel_smp_100hab: 131.6,
+    tempo_abertura_empresas_horas: 17.1,
+    coleta_esgoto_pct: 96.4,
+    ideb_anos_iniciais: 6.2,
+    ideb_anos_finais: 5.3,
+    cobertura_atencao_basica_pct: 71.5,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '3170206',
+    nome: 'Uberlândia',
+    uf: 'MG',
+    is_principal: false,
+    populacao_estimada: 754954,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 6410.6,
+    despesa_per_capita: 6120.3,
+    investimento_per_capita: 690.8,
+    pct_despesa_ti_126: 1.29,
+    despesa_ti_per_capita: 78.95,
+    banda_larga_fixa_scm_100hab: 36.4,
+    banda_larga_movel_smp_100hab: 127.1,
+    tempo_abertura_empresas_horas: 15.6,
+    coleta_esgoto_pct: 96.8,
+    ideb_anos_iniciais: 6.6,
+    ideb_anos_finais: 5.6,
+    cobertura_atencao_basica_pct: 80.3,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '3136700',
+    nome: 'Juiz de Fora',
+    uf: 'MG',
+    is_principal: false,
+    populacao_estimada: 565764,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 5980.4,
+    despesa_per_capita: 5740.8,
+    investimento_per_capita: 540.5,
+    pct_despesa_ti_126: 1.04,
+    despesa_ti_per_capita: 59.7,
+    banda_larga_fixa_scm_100hab: 35.8,
+    banda_larga_movel_smp_100hab: 119.5,
+    tempo_abertura_empresas_horas: 21.3,
+    coleta_esgoto_pct: 88.2,
+    ideb_anos_iniciais: 6.1,
+    ideb_anos_finais: 5.1,
+    cobertura_atencao_basica_pct: 77.9,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '5002704',
+    nome: 'Campo Grande',
+    uf: 'MS',
+    is_principal: false,
+    populacao_estimada: 954537,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 6280.9,
+    despesa_per_capita: 6090.2,
+    investimento_per_capita: 585.4,
+    pct_despesa_ti_126: 1.12,
+    despesa_ti_per_capita: 68.21,
+    banda_larga_fixa_scm_100hab: 34.7,
+    banda_larga_movel_smp_100hab: 122.8,
+    tempo_abertura_empresas_horas: 18.4,
+    coleta_esgoto_pct: 82.9,
+    ideb_anos_iniciais: 6.0,
+    ideb_anos_finais: 5.2,
+    cobertura_atencao_basica_pct: 82.4,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '2800308',
+    nome: 'Aracaju',
+    uf: 'SE',
+    is_principal: false,
+    populacao_estimada: 628849,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 5840.2,
+    despesa_per_capita: 5610.5,
+    investimento_per_capita: 612.0,
+    pct_despesa_ti_126: null,
+    despesa_ti_per_capita: null,
+    banda_larga_fixa_scm_100hab: 31.4,
+    banda_larga_movel_smp_100hab: 118.2,
+    tempo_abertura_empresas_horas: 16.9,
+    coleta_esgoto_pct: 63.1,
+    ideb_anos_iniciais: 5.5,
+    ideb_anos_finais: null,
+    cobertura_atencao_basica_pct: 86.2,
+    indice_transparencia_tcesc: null,
+  },
+  {
+    codigo_ibge: '4202404',
+    nome: 'Blumenau',
+    uf: 'SC',
+    is_principal: false,
+    populacao_estimada: 380597,
+    ano_populacao_ibge: 2024,
+    receita_per_capita: 6814.9,
+    despesa_per_capita: 6490.5,
+    investimento_per_capita: 685.2,
+    pct_despesa_ti_126: 1.32,
+    despesa_ti_per_capita: 85.67,
+    banda_larga_fixa_scm_100hab: 40.15,
+    banda_larga_movel_smp_100hab: 125.3,
+    tempo_abertura_empresas_horas: 16.8,
+    coleta_esgoto_pct: 48.6,
+    ideb_anos_iniciais: 6.8,
+    ideb_anos_finais: 5.8,
+    cobertura_atencao_basica_pct: 81.2,
+    indice_transparencia_tcesc: 92.6,
   },
   {
     codigo_ibge: '4305108',
@@ -154,6 +485,7 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     uf: 'RS',
     is_principal: false,
     populacao_estimada: 464215,
+    ano_populacao_ibge: 2024,
     receita_per_capita: 6542.7,
     despesa_per_capita: 6280.4,
     investimento_per_capita: 642.0,
@@ -164,6 +496,9 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     tempo_abertura_empresas_horas: 17.6,
     coleta_esgoto_pct: 53.5,
     ideb_anos_iniciais: 6.4,
+    ideb_anos_finais: 5.3,
+    cobertura_atencao_basica_pct: 74.8,
+    indice_transparencia_tcesc: null,
   },
 ];
 
@@ -277,84 +612,33 @@ export function classificarStatusKr(kr: KeyResult): OkrStatus {
   return 'critico';
 }
 
-export function formatarMoeda(valor: number): string {
-  return valor.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
-
-/**
- * Gera medições consolidadas em formato compatível com GET /api/v1/medicoes
- * para exibição transparente quando a API FastAPI está offline (ex.: Netlify).
- */
 export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMedicao[] {
   const rows: ApiMedicao[] = [];
   const timestamp = '2025-11-15T12:00:00Z';
   let idCounter = 1;
 
   for (const m of municipios) {
-    const entries: Array<{ codigo: string; ano: number; valor: number; fonte: string }> = [
-      {
-        codigo: 'POPULACAO_ESTIMADA',
-        ano: 2024,
-        valor: m.populacao_estimada,
-        fonte: 'IBGE (Tab. 6579) · Cache Consolidado',
-      },
-      {
-        codigo: 'RECEITA_ORCAMENTARIA_PER_CAPITA',
-        ano: 2023,
-        valor: m.receita_per_capita,
-        fonte: 'Siconfi (DCA I-C) · Cache Consolidado',
-      },
-      {
-        codigo: 'DESPESA_EMPENHADA_PER_CAPITA',
-        ano: 2023,
-        valor: m.despesa_per_capita,
-        fonte: 'Siconfi (DCA I-D) · Cache Consolidado',
-      },
-      {
-        codigo: 'INVESTIMENTO_PER_CAPITA',
-        ano: 2023,
-        valor: m.investimento_per_capita,
-        fonte: 'Siconfi (DCA I-D) · Cache Consolidado',
-      },
-      {
-        codigo: 'PCT_DESPESA_TI_SUBFUNCAO_126',
-        ano: 2023,
-        valor: m.pct_despesa_ti_126,
-        fonte: 'Siconfi (DCA I-E) · Cache Consolidado',
-      },
-      {
-        codigo: 'ANATEL_SCM_POR_100_HAB',
-        ano: 2024,
-        valor: m.banda_larga_fixa_scm_100hab,
-        fonte: 'Anatel (SCM) · Cache Consolidado',
-      },
-      {
-        codigo: 'ANATEL_SMP_POR_100_HAB',
-        ano: 2024,
-        valor: m.banda_larga_movel_smp_100hab,
-        fonte: 'Anatel (SMP) · Cache Consolidado',
-      },
-      {
-        codigo: 'REDESIM_TEMPO_ABERTURA_HORAS',
-        ano: 2024,
-        valor: m.tempo_abertura_empresas_horas,
-        fonte: 'RedeSIM / Mapa de Empresas · Cache Consolidado',
-      },
-    ];
+    rows.push({
+      id: idCounter++,
+      codigo_ibge: m.codigo_ibge,
+      indicador_codigo: 'POPULACAO_ESTIMADA',
+      ano_referencia: m.ano_populacao_ibge,
+      valor: m.populacao_estimada,
+      fonte: `${FONTE_POPULACAO_IBGE} · Dados Abertos`,
+      status_workflow: 'consolidado_local',
+      atualizado_em: timestamp,
+    });
 
-    for (const item of entries) {
+    for (const meta of INDICADORES_PUBLICOS) {
+      const val = m[meta.key];
+      if (val === null || !Number.isFinite(val)) continue;
       rows.push({
         id: idCounter++,
         codigo_ibge: m.codigo_ibge,
-        indicador_codigo: item.codigo,
-        ano_referencia: item.ano,
-        valor: item.valor,
-        fonte: item.fonte,
+        indicador_codigo: meta.codigoApi,
+        ano_referencia: meta.torre === 'torre1' ? 2023 : 2024,
+        valor: val,
+        fonte: `${meta.fonte} · Dados Abertos`,
         status_workflow: 'consolidado_local',
         atualizado_em: timestamp,
       });
@@ -363,30 +647,61 @@ export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMe
   return rows;
 }
 
-/**
- * Mescla medições retornadas pela API FastAPI sobre a base de referência,
- * mantendo todos os indicadores intactos mesmo em cargas parciais do ETL.
- */
-export function mesclarMedicoesApi(
+export function mesclarDadosApi(
   base: MunicipioBenchmark[],
+  municipiosApi: ApiMunicipio[],
   medicoes: ApiMedicao[]
 ): MunicipioBenchmark[] {
-  if (!medicoes.length) return base;
-
   const porMunicipio = new Map<string, MunicipioBenchmark>(
     base.map((m) => [m.codigo_ibge, { ...m }])
   );
 
-  // Ordena por ano crescente para que o exercício mais recente prevaleça na projeção atual.
-  const ordenadas = [...medicoes].sort((a, b) => a.ano_referencia - b.ano_referencia);
+  // Incorpora qualquer município adicional cadastrado no banco de dados via API.
+  for (const mun of municipiosApi) {
+    const existente = porMunicipio.get(mun.codigo_ibge);
+    if (existente) {
+      existente.nome = mun.nome;
+      existente.uf = mun.uf;
+      existente.is_principal = mun.is_principal;
+      if (mun.populacao_ibge && mun.populacao_ibge > 0) {
+        existente.populacao_estimada = mun.populacao_ibge;
+      }
+      if (mun.ano_populacao_ibge) {
+        existente.ano_populacao_ibge = mun.ano_populacao_ibge;
+      }
+    } else {
+      porMunicipio.set(mun.codigo_ibge, {
+        codigo_ibge: mun.codigo_ibge,
+        nome: mun.nome,
+        uf: mun.uf,
+        is_principal: mun.is_principal,
+        populacao_estimada: mun.populacao_ibge ?? 0,
+        ano_populacao_ibge: mun.ano_populacao_ibge ?? ANO_BASE_IBGE_PADRAO,
+        receita_per_capita: null,
+        despesa_per_capita: null,
+        investimento_per_capita: null,
+        pct_despesa_ti_126: null,
+        despesa_ti_per_capita: null,
+        banda_larga_fixa_scm_100hab: null,
+        banda_larga_movel_smp_100hab: null,
+        tempo_abertura_empresas_horas: null,
+        coleta_esgoto_pct: null,
+        ideb_anos_iniciais: null,
+        ideb_anos_finais: null,
+        cobertura_atencao_basica_pct: null,
+        indice_transparencia_tcesc: null,
+      });
+    }
+  }
 
+  const ordenadas = [...medicoes].sort((a, b) => a.ano_referencia - b.ano_referencia);
   for (const med of ordenadas) {
     const alvo = porMunicipio.get(med.codigo_ibge);
-    if (!alvo || !Number.isFinite(med.valor) || med.valor <= 0) continue;
+    if (!alvo || !Number.isFinite(med.valor) || med.valor < 0) continue;
 
     switch (med.indicador_codigo) {
       case 'POPULACAO_ESTIMADA':
-        alvo.populacao_estimada = Math.round(med.valor);
+        if (med.valor > 0) alvo.populacao_estimada = Math.round(med.valor);
         break;
       case 'RECEITA_ORCAMENTARIA_PER_CAPITA':
         alvo.receita_per_capita = med.valor;
@@ -417,6 +732,17 @@ export function mesclarMedicoesApi(
         break;
       case 'IDEB_ANOS_INICIAIS':
         alvo.ideb_anos_iniciais = med.valor;
+        break;
+      case 'IDEB_ANOS_FINAIS':
+        alvo.ideb_anos_finais = med.valor;
+        break;
+      case 'COBERTURA_ATENCAO_BASICA_PCT':
+        alvo.cobertura_atencao_basica_pct = med.valor;
+        break;
+      case 'INDICE_TRANSPARENCIA_TCESC':
+        if (alvo.uf === 'SC') {
+          alvo.indice_transparencia_tcesc = med.valor;
+        }
         break;
       default:
         break;

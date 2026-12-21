@@ -24,7 +24,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({ municipios }) => {
 
   // Hidrata os valores atuais dos KRs com os dados mais recentes de Joinville (online ou cache)
   const objetivosHidratados = useMemo(() => {
-    const mapaValores: Record<string, number> = {
+    const mapaValores: Record<string, number | null> = {
       INVESTIMENTO_PER_CAPITA: joinville.investimento_per_capita,
       COLETA_ESGOTO_PCT: joinville.coleta_esgoto_pct,
       IDEB_ANOS_INICIAIS: joinville.ideb_anos_iniciais,

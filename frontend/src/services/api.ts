@@ -3,6 +3,9 @@ export interface ApiMunicipio {
   nome: string;
   uf: string;
   is_principal: boolean;
+  populacao_ibge?: number | null;
+  ano_populacao_ibge?: number | null;
+  fonte_populacao_ibge?: string | null;
 }
 
 export interface ApiMedicao {
@@ -62,8 +65,8 @@ export async function verificarSaudeApi(): Promise<boolean> {
   }
 }
 
-export async function listarMunicipiosApi(): Promise<ApiMunicipio[]> {
-  return fetchJson<ApiMunicipio[]>('/api/v1/municipios');
+export async function listarMunicipiosApi(anoBase = 2024): Promise<ApiMunicipio[]> {
+  return fetchJson<ApiMunicipio[]>(`/api/v1/municipios?ano_base=${anoBase}`);
 }
 
 export async function listarMedicoesApi(codigoIbge?: string): Promise<ApiMedicao[]> {
@@ -71,9 +74,9 @@ export async function listarMedicoesApi(codigoIbge?: string): Promise<ApiMedicao
   return fetchJson<ApiMedicao[]>(`/api/v1/medicoes${query}`);
 }
 
-export async function dispararEtlApi(
-  fontes: Array<'ibge_siconfi' | 'anatel_redesim'>
-): Promise<ApiExecucaoEtl> {
+export type EtlFonte = 'ibge_siconfi' | 'snis_inep' | 'datasus_tcesc' | 'anatel_redesim';
+
+export async function dispararEtlApi(fontes: EtlFonte[]): Promise<ApiExecucaoEtl> {
   return fetchJson<ApiExecucaoEtl>('/api/v1/etl/executar', {
     method: 'POST',
     body: JSON.stringify({ fontes }),
