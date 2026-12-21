@@ -5,5 +5,5 @@ pydantic>=2.9.0
 requests>=2.32.3
 pandas>=2.2.3
 openpyxl>=3.1.5
-psycopg2-binary>=2.9.9
+psycopg[binary]>=3.2.6
 pytest>=8.3.0

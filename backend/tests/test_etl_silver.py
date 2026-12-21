@@ -446,22 +446,36 @@ def test_orquestrador_run_all_isola_falhas_e_grava_log_json(
 
 
 def test_database_url_normalizacao_postgresql_e_fallback_sqlite() -> None:
-    """Valida normalização de URLs PostgreSQL (inclusive postgres://) e fallback SQLite."""
+    """Valida normalização de URLs Neon/PostgreSQL para psycopg v3 e fallback SQLite."""
     assert normalize_database_url(None) == DEFAULT_DATABASE_URL
     assert normalize_database_url("   ") == DEFAULT_DATABASE_URL
     assert (
-        normalize_database_url("postgres://usuario:senha@db.exemplo.com:5432/citinsight")
-        == "postgresql://usuario:senha@db.exemplo.com:5432/citinsight"
+        normalize_database_url("postgres://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require")
+        == "postgresql+psycopg://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
     )
     assert (
-        normalize_database_url("postgresql://usuario:senha@db.exemplo.com:5432/citinsight")
-        == "postgresql://usuario:senha@db.exemplo.com:5432/citinsight"
+        normalize_database_url("postgresql://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require")
+        == "postgresql+psycopg://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
+    )
+    assert (
+        normalize_database_url(
+            "postgresql+psycopg2://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
+        )
+        == "postgresql+psycopg://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
+    )
+    assert (
+        normalize_database_url(
+            "postgresql+psycopg://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
+        )
+        == "postgresql+psycopg://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
     )
 
     sqlite_kwargs = build_engine_kwargs("sqlite:///./joinville_hub.db")
     assert sqlite_kwargs["connect_args"] == {"check_same_thread": False}
 
-    pg_kwargs = build_engine_kwargs("postgresql://usuario:senha@db.exemplo.com:5432/citinsight")
+    pg_kwargs = build_engine_kwargs(
+        "postgresql+psycopg://usuario:senha@ep-demo.neon.tech/neondb?sslmode=require"
+    )
     assert "connect_args" not in pg_kwargs
     assert pg_kwargs["pool_pre_ping"] is True
     assert pg_kwargs["pool_recycle"] == 300

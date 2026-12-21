@@ -13,16 +13,21 @@ DEFAULT_DATABASE_URL = "sqlite:///./joinville_hub.db"
 
 
 def normalize_database_url(raw_url: str | None) -> str:
-    """Normaliza DATABASE_URL para compatibilidade com SQLAlchemy 2.x em produção.
+    """Normaliza DATABASE_URL para SQLAlchemy 2.x + psycopg v3 (Neon / Render / Python 3.14).
 
     - Aplica fallback seguro para SQLite local quando vazia/ausente.
-    - Converte URLs legadas `postgres://...` (Render/Heroku/Railway) para `postgresql://...`.
+    - Converte `postgres://`, `postgresql://` e `postgresql+psycopg2://` para
+      `postgresql+psycopg://`, preservando parâmetros como `?sslmode=require`.
     """
     cleaned = (raw_url or "").strip()
     if not cleaned:
         return DEFAULT_DATABASE_URL
     if cleaned.startswith("postgres://"):
-        return "postgresql://" + cleaned[len("postgres://") :]
+        return "postgresql+psycopg://" + cleaned[len("postgres://") :]
+    if cleaned.startswith("postgresql://"):
+        return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+    if cleaned.startswith("postgresql+psycopg2://"):
+        return "postgresql+psycopg://" + cleaned[len("postgresql+psycopg2://") :]
     return cleaned
 
 
