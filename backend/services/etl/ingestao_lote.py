@@ -23,13 +23,21 @@ from typing import Any, Iterable, Sequence
 
 from .anatel_parser import CHUNK_SIZE_PADRAO, parse_anatel_arquivo
 from .datasus_parser import parse_datasus_arquivo
+from .ibge_localidades import sincronizar_localidades_ibge
 from .inep_ideb_parser import EtapaIdeb, parse_inep_ideb_arquivo
 from .snis_parser import parse_snis_arquivo
 
 logger = logging.getLogger(__name__)
 
 TAMANHO_LOTE_PADRAO = 200
-FONTES_LOTE_SUPORTADAS = ("inep_ideb", "snis_esgoto", "datasus_ab", "anatel_scm", "anatel_smp")
+FONTES_LOTE_SUPORTADAS = (
+    "inep_ideb",
+    "snis_esgoto",
+    "datasus_ab",
+    "anatel_scm",
+    "anatel_smp",
+    "ibge_localidades",
+)
 
 
 def _normalizar_codigo_ibge(codigo: Any) -> str | None:
@@ -336,10 +344,11 @@ def _carregar_populacoes_do_banco(db: Any | None) -> dict[str, int]:
 def executar_ingestao_lote(
     *,
     fonte: str,
-    arquivo: str | Path,
+    arquivo: str | Path | None = None,
     arquivo_finais: str | Path | None = None,
     etapa: EtapaIdeb = "auto",
     codigos_ibge: Sequence[str] | None = None,
+    uf_filtro: str | None = None,
     ano_referencia: int | None = None,
     populacoes_por_ibge: dict[str, int] | None = None,
     chunk_size: int = CHUNK_SIZE_PADRAO,
@@ -347,12 +356,25 @@ def executar_ingestao_lote(
     dry_run: bool = False,
     db: Any | None = None,
 ) -> dict[str, Any]:
-    """Orquestra leitura do arquivo da fonte e upsert em blocos direto no banco."""
+    """Orquestra leitura da fonte (arquivo em lote ou API IBGE Localidades) e upsert em blocos."""
     fonte_norm = fonte.strip().lower()
     if fonte_norm not in FONTES_LOTE_SUPORTADAS:
         raise ValueError(
             f"Fonte '{fonte}' não suportada na ingestão em lote. Opções: {', '.join(FONTES_LOTE_SUPORTADAS)}."
         )
+
+    if fonte_norm == "ibge_localidades":
+        return sincronizar_localidades_ibge(
+            db=db,
+            arquivo_json=arquivo,
+            codigos_ibge=codigos_ibge,
+            uf_filtro=uf_filtro,
+            tamanho_lote=tamanho_lote,
+            dry_run=dry_run,
+        )
+
+    if arquivo is None or not str(arquivo).strip():
+        raise ValueError(f"O argumento --arquivo é obrigatório para a fonte '{fonte_norm}'.")
 
     sessao_propria = False
     sessao = db
@@ -436,12 +458,12 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         "--fonte",
         required=True,
         choices=FONTES_LOTE_SUPORTADAS,
-        help="Fonte oficial a ingerir (inep_ideb, snis_esgoto, datasus_ab, anatel_scm, anatel_smp).",
+        help="Fonte oficial a ingerir (inep_ideb, snis_esgoto, datasus_ab, anatel_scm, anatel_smp, ibge_localidades).",
     )
     parser.add_argument(
         "--arquivo",
-        required=True,
-        help="Caminho do arquivo CSV/TSV oficial (ou arquivo de Anos Iniciais do Inep).",
+        default=None,
+        help="Caminho do arquivo CSV/TSV oficial (obrigatório para fontes em arquivo; opcional JSON para ibge_localidades).",
     )
     parser.add_argument(
         "--arquivo-finais",
@@ -461,9 +483,14 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         help="Ano de referência opcional para arquivos SNIS/DataSUS/Anatel sem coluna de ano/competência.",
     )
     parser.add_argument(
+        "--uf",
+        default=None,
+        help="Filtro opcional de UF (ex.: SC, MG) para sincronização de ibge_localidades.",
+    )
+    parser.add_argument(
         "--codigos-ibge",
         default=None,
-        help="Opcional: lista separada por vírgula (ex.: 4209102,4205407) ou 'faixa_500k_1m'. Quando omitido, processa todos os municípios do arquivo.",
+        help="Opcional: lista separada por vírgula (ex.: 4209102,4205407) ou 'faixa_500k_1m'. Quando omitido, processa todos os municípios.",
     )
     parser.add_argument(
         "--chunk-size",
@@ -475,7 +502,7 @@ def construir_parser_cli() -> argparse.ArgumentParser:
         "--tamanho-lote",
         type=int,
         default=TAMANHO_LOTE_PADRAO,
-        help=f"Quantidade de medições por bloco de commit (padrão: {TAMANHO_LOTE_PADRAO}).",
+        help=f"Quantidade de registros por bloco de commit (padrão: {TAMANHO_LOTE_PADRAO}).",
     )
     parser.add_argument(
         "--dry-run",
@@ -496,6 +523,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         arquivo_finais=args.arquivo_finais,
         etapa=args.etapa,
         codigos_ibge=codigos,
+        uf_filtro=args.uf,
         ano_referencia=args.ano_referencia,
         chunk_size=args.chunk_size,
         tamanho_lote=args.tamanho_lote,

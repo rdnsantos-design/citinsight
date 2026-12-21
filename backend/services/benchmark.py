@@ -367,7 +367,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         },
     },
     {
-        "codigo_ibge": "3136700",
+        "codigo_ibge": "3136702",
         "nome": "Juiz de Fora",
         "uf": "MG",
         "is_principal": False,

@@ -547,7 +547,7 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     indice_transparencia_tcesc: null,
   },
   {
-    codigo_ibge: '3136700',
+    codigo_ibge: '3136702',
     nome: 'Juiz de Fora',
     uf: 'MG',
     is_principal: false,
