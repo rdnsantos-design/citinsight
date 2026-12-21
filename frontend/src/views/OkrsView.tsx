@@ -81,11 +81,11 @@ export const OkrsView: React.FC = () => {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            OKRs por Secretaria
+            OKRs por Pasta
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Acompanhamento somente leitura de objetivos e resultados-chave de Joinville (IBGE
-            4209102), com matriz consolidada e transparência de lacunas
+            Acompanhamento somente leitura de objetivos e resultados-chave por pasta da Prefeitura
+            de Joinville (IBGE 4209102), com matriz consolidada e transparência de lacunas
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export const OkrsView: React.FC = () => {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
           >
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Secretarias Ativas</p>
+              <p className="text-xs font-medium text-slate-500">Pastas Ativas</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
                 {matriz.totais.total_secretarias_ativas}
               </p>
@@ -160,7 +160,7 @@ export const OkrsView: React.FC = () => {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Unidades com OKRs</p>
+              <p className="text-xs font-medium text-slate-500">Pastas com OKRs</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
                 {matriz.totais.secretarias_com_okrs}
                 <span className="text-base font-normal text-slate-400">
@@ -169,7 +169,7 @@ export const OkrsView: React.FC = () => {
                 </span>
               </p>
               <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                {matriz.totais.cobertura_secretarias_pct.toFixed(1)}% das unidades cobertas
+                {matriz.totais.cobertura_secretarias_pct.toFixed(1)}% das pastas cobertas
               </p>
             </div>
 
@@ -185,12 +185,12 @@ export const OkrsView: React.FC = () => {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Sem OKRs Cadastrados</p>
+              <p className="text-xs font-medium text-slate-500">Pastas sem OKRs</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-amber-700">
                 {matriz.totais.secretarias_sem_okrs}
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Lacunas explícitas aguardando metas reais
+                Pastas ainda sem metas cadastradas (lacunas explícitas)
               </p>
             </div>
           </section>
@@ -216,7 +216,7 @@ export const OkrsView: React.FC = () => {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Matriz por Secretaria ({totalSecretarias})
+              Matriz por Pasta ({totalSecretarias})
             </button>
             <button
               type="button"
@@ -235,12 +235,12 @@ export const OkrsView: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <select
-              aria-label="Filtrar por sigla da secretaria"
+              aria-label="Filtrar por sigla da pasta"
               value={siglaFiltro}
               onChange={(e) => setSiglaFiltro(e.target.value)}
               className="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-teal-600"
             >
-              <option value="">Todas as secretarias ({totalSecretarias})</option>
+              <option value="">Todas as pastas ({totalSecretarias})</option>
               {opcoesSiglas.map((sec) => (
                 <option key={sec.id} value={sec.sigla}>
                   {sec.sigla} · {sec.nome}
@@ -289,12 +289,12 @@ export const OkrsView: React.FC = () => {
           <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Matriz Consolidada de OKRs por Secretaria
+                Matriz Consolidada de OKRs por Pasta
               </h2>
               <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
                 {matriz
-                  ? `${matriz.totais.direta} Administração Direta · ${matriz.totais.indireta} Administração Indireta · Clique em uma unidade para ver seus OKRs`
-                  : 'Carregando matriz organizacional...'}
+                  ? `${matriz.totais.direta} Administração Direta · ${matriz.totais.indireta} Administração Indireta · Clique em uma pasta para ver seus OKRs`
+                  : 'Carregando matriz das pastas...'}
               </p>
             </div>
             {cicloFiltro.trim() && (
@@ -324,7 +324,7 @@ export const OkrsView: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                    <th className="py-3 pl-6 pr-4">Sigla e Secretaria</th>
+                    <th className="py-3 pl-6 pr-4">Sigla e Pasta</th>
                     <th className="py-3 px-4">Tipo</th>
                     <th className="py-3 px-4 text-right">OKRs</th>
                     <th className="py-3 px-4 text-right">KRs</th>
@@ -422,7 +422,7 @@ export const OkrsView: React.FC = () => {
                   Nenhum OKR cadastrado ainda para este filtro — aguardando cadastro de metas reais
                 </h2>
                 <p className="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
-                  A base de OKRs é mantida vazia até a inserção de metas oficiais das secretarias de
+                  A base de OKRs é mantida vazia até a inserção de metas oficiais das pastas de
                   Joinville, evitando qualquer dado fictício ou estimativa artificial.
                 </p>
               </div>
@@ -441,7 +441,7 @@ export const OkrsView: React.FC = () => {
                   onClick={() => setAbaAtiva('matriz')}
                   className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
                 >
-                  Ver matriz das {totalSecretarias} secretarias
+                  Ver matriz das {totalSecretarias} pastas
                 </button>
               </div>
             </div>

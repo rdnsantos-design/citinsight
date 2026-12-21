@@ -64,7 +64,7 @@ export const GovernancaView: React.FC = () => {
       const msg = err instanceof Error ? err.message : '';
       setErroDetalhe(
         msg.includes('HTTP 404')
-          ? `Secretaria "${sigla}" não encontrada no cadastro organizacional.`
+          ? `Pasta "${sigla}" não encontrada no cadastro organizacional.`
           : `Não foi possível carregar os detalhes de ${sigla} na API (${getConfiguredApiBase()}).`
       );
     } finally {
@@ -100,11 +100,11 @@ export const GovernancaView: React.FC = () => {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Governança por Secretarias
+            Governança por Pastas
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Estrutura organizacional de Joinville (IBGE 4209102) e atribuição somente leitura de
-            indicadores públicos por unidade responsável e corresponsável
+            Pastas da Prefeitura de Joinville — Administração Direta e Indireta (IBGE 4209102), com
+            atribuição somente leitura de indicadores públicos por pasta responsável e corresponsável
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export const GovernancaView: React.FC = () => {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
           >
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Secretarias Ativas</p>
+              <p className="text-xs font-medium text-slate-500">Pastas Ativas</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
                 {overview.totais_secretarias.total_ativas}
               </p>
@@ -195,7 +195,7 @@ export const GovernancaView: React.FC = () => {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Unidades com Vínculo</p>
+              <p className="text-xs font-medium text-slate-500">Pastas com Vínculo</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
                 {overview.totais_secretarias.com_indicadores_vinculados}
                 <span className="text-base font-normal text-slate-400">
@@ -204,18 +204,18 @@ export const GovernancaView: React.FC = () => {
                 </span>
               </p>
               <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                {overview.cobertura.secretarias_com_indicadores_pct.toFixed(1)}% de cobertura
-                organizacional
+                {overview.cobertura.secretarias_com_indicadores_pct.toFixed(1)}% de cobertura entre
+                as pastas
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Sem Indicadores Vinculados</p>
+              <p className="text-xs font-medium text-slate-500">Pastas sem Indicadores</p>
               <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-amber-700">
                 {overview.totais_secretarias.sem_indicadores_vinculados}
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Lacunas explícitas aguardando atribuição
+                Pastas ainda sem indicadores vinculados (lacunas explícitas)
               </p>
             </div>
           </section>
@@ -272,10 +272,10 @@ export const GovernancaView: React.FC = () => {
             />
             <input
               type="text"
-              aria-label="Buscar secretaria por sigla ou nome"
+              aria-label="Buscar pasta por sigla ou nome"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar por sigla ou nome..."
+              placeholder="Buscar pasta por sigla ou nome..."
               className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600"
             />
             {busca && (
@@ -292,19 +292,19 @@ export const GovernancaView: React.FC = () => {
         </section>
       )}
 
-      {/* Grade principal: Lista das Secretarias + Painel de Detalhe */}
+      {/* Grade principal: Lista das Pastas + Painel de Detalhe */}
       {!erroCarga && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Lista/Tabela de Secretarias */}
+          {/* Lista/Tabela de Pastas */}
           <section className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Unidades Organizacionais de Joinville
+                  Pastas da Prefeitura de Joinville
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                  Exibindo {secretariasFiltradas.length} de {secretarias.length} secretarias ·
-                  Clique em uma unidade para consultar vínculos
+                  Exibindo {secretariasFiltradas.length} de {secretarias.length} pastas · Clique em
+                  uma pasta para consultar vínculos
                 </p>
               </div>
             </div>
@@ -324,7 +324,7 @@ export const GovernancaView: React.FC = () => {
             ) : secretariasFiltradas.length === 0 ? (
               <div className="p-8 text-center space-y-2">
                 <p className="text-sm font-medium text-slate-700">
-                  Nenhuma secretaria encontrada com os filtros atuais.
+                  Nenhuma pasta encontrada com os filtros atuais.
                 </p>
                 <button
                   type="button"
@@ -342,7 +342,7 @@ export const GovernancaView: React.FC = () => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                      <th className="py-3 pl-5 pr-3">Sigla e Unidade</th>
+                      <th className="py-3 pl-5 pr-3">Sigla e Pasta</th>
                       <th className="py-3 px-3">Tipo</th>
                       <th className="py-3 px-3 text-right">Resp.</th>
                       <th className="py-3 pl-3 pr-5 text-right">Corresp.</th>
@@ -408,21 +408,19 @@ export const GovernancaView: React.FC = () => {
             )}
           </section>
 
-          {/* Painel de Detalhe da Secretaria Selecionada */}
+          {/* Painel de Detalhe da Pasta Selecionada */}
           <aside
-            aria-label="Detalhes da secretaria selecionada"
+            aria-label="Detalhes da pasta selecionada"
             className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 lg:sticky lg:top-24 space-y-5"
           >
             {!siglaSelecionada ? (
               <div className="py-8 text-center space-y-3">
                 <Building2 className="w-8 h-8 text-slate-300 mx-auto" />
                 <div className="space-y-1">
-                  <h2 className="text-sm font-semibold text-slate-900">
-                    Selecione uma secretaria
-                  </h2>
+                  <h2 className="text-sm font-semibold text-slate-900">Selecione uma pasta</h2>
                   <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                    Clique em qualquer unidade na lista ao lado para consultar os detalhes
-                    organizacionais e os indicadores vinculados via API.
+                    Clique em qualquer pasta na lista ao lado para consultar os detalhes e os
+                    indicadores vinculados via API.
                   </p>
                 </div>
                 {secretarias.some((s) => s.sigla === 'SITEC') && (
@@ -533,9 +531,8 @@ export const GovernancaView: React.FC = () => {
                           Nenhum indicador vinculado ainda — lacuna mapeada
                         </p>
                         <p className="text-xs text-slate-500 leading-relaxed">
-                          Esta unidade ainda não possui atribuição registrada na tabela de
-                          governança. A ausência é exibida de forma transparente sem preenchimento
-                          artificial.
+                          Esta pasta ainda não possui atribuição registrada na tabela de governança.
+                          A ausência é exibida de forma transparente sem preenchimento artificial.
                         </p>
                       </div>
                     ) : (
@@ -589,7 +586,7 @@ export const GovernancaView: React.FC = () => {
         <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
             <h2 className="text-sm font-semibold text-slate-900">
-              Transparência de lacunas — unidades ainda sem indicadores vinculados (
+              Transparência de lacunas — pastas ainda sem indicadores vinculados (
               {overview.secretarias_sem_indicadores.length})
             </h2>
             <span className="text-xs text-slate-500">

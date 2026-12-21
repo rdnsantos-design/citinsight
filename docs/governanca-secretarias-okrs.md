@@ -1,6 +1,8 @@
-# Governança de Secretarias e OKRs — Prefeitura de Joinville (IBGE 4209102)
+# Governança por Pastas e OKRs — Prefeitura de Joinville (IBGE 4209102)
 
 Este documento define o modelo de governança organizacional, a estrutura não destrutiva de banco de dados e a metodologia de auditoria de despesas de TI adotados no **CitInsight** para Joinville (IBGE `4209102`).
+
+> **Nota de nomenclatura (UX):** O termo oficial adotado na interface do CitInsight é **Pastas**, refletindo o vocabulário interno da Prefeitura de Joinville para o conjunto das 25 estruturas da Administração Direta e Indireta. Os nomes técnicos das tabelas (`secretarias`, `indicador_governanca`) e das rotas da API (`/api/v1/governanca/secretarias`) são mantidos por compatibilidade retroativa.
 
 ---
 
