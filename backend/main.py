@@ -17,7 +17,14 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from .database import SessionLocal, get_db, init_db
-from .models import ExecucaoEtl, MedicaoIndicador, Municipio, PopulacaoIbge
+from .models import (
+    ExecucaoEtl,
+    IndicadorGovernanca,
+    MedicaoIndicador,
+    Municipio,
+    PopulacaoIbge,
+    Secretaria,
+)
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
     BASES_PUBLICAS_ONDA1,
@@ -28,6 +35,12 @@ from .services.benchmark import (
     calcular_serie_historica,
     classificar_confianca_amostral,
     gerar_medicoes_historicas_seed,
+)
+from .services.governanca import (
+    MUNICIPIO_IBGE_JOINVILLE,
+    montar_detalhe_secretaria,
+    montar_lista_secretarias,
+    montar_prefeita_overview,
 )
 from .services.governanca_seed import seed_secretarias
 from .services.etl.anatel_redesim import (
@@ -90,7 +103,7 @@ class ExecutarEtlRequest(BaseModel):
     )
     escopo_ibge_siconfi: Literal["benchmark_5", "faixa_500k_1m"] = Field(
         default="benchmark_5",
-        description="Escopo da coleta IBGE + Siconfi (5 cidades de referência ou todas as 31 cidades de 500 mil a 1 milhão hab.).",
+        description="Escopo da coleta IBGE + Siconfi (5 cidades de referência ou todas as 32 cidades de 500 mil a 1 milhão hab.).",
     )
     ano_referencia_siconfi: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_snis_inep: int = Field(default=2023, ge=2018, le=2030)
@@ -510,7 +523,7 @@ app = FastAPI(
         "API de gestão estratégica e benchmarking com dados públicos/abertos para a "
         "Prefeitura de Joinville (Torre 1: Serviços Urbanos; Torre 2: Tecnologia/Conectividade)."
     ),
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
@@ -996,3 +1009,142 @@ def consultar_status_etl(
     if execucao is None:
         raise HTTPException(status_code=404, detail="Execução ETL não encontrada.")
     return execucao
+
+
+# --- Governança por Secretarias (Joinville 4209102 — Somente Leitura) ---
+
+
+def _carregar_dados_governanca(
+    db: Session,
+    municipio_ibge: str = MUNICIPIO_IBGE_JOINVILLE,
+    safra_referencia: str | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Carrega secretarias e vínculos de governança via ORM parametrizado (somente leitura)."""
+    secretarias_rows = db.query(Secretaria).all()
+    gov_query = db.query(IndicadorGovernanca).filter(
+        IndicadorGovernanca.municipio_ibge == municipio_ibge
+    )
+    if safra_referencia:
+        gov_query = gov_query.filter(
+            IndicadorGovernanca.safra_referencia == safra_referencia.strip()
+        )
+    governancas_rows = gov_query.all()
+
+    secretarias = [
+        {
+            "id": s.id,
+            "sigla": s.sigla,
+            "nome": s.nome,
+            "tipo": s.tipo,
+            "ativa": s.ativa,
+            "created_at": s.created_at.isoformat() if s.created_at else None,
+        }
+        for s in secretarias_rows
+    ]
+    governancas = [
+        {
+            "id": g.id,
+            "indicador_codigo": g.indicador_codigo,
+            "municipio_ibge": g.municipio_ibge,
+            "safra_referencia": g.safra_referencia,
+            "secretaria_responsavel_id": g.secretaria_responsavel_id,
+            "secretarias_corresponsaveis": g.secretarias_corresponsaveis or [],
+            "observacao_metodologica": g.observacao_metodologica,
+            "updated_at": g.updated_at.isoformat() if g.updated_at else None,
+        }
+        for g in governancas_rows
+    ]
+    return secretarias, governancas
+
+
+@app.get("/api/v1/governanca/secretarias", tags=["Governança"])
+def listar_secretarias_governanca(
+    municipio_ibge: str = Query(
+        default=MUNICIPIO_IBGE_JOINVILLE,
+        pattern=r"^\d{7}$",
+        description="Código IBGE do município (padrão Joinville: 4209102).",
+    ),
+    safra_referencia: str | None = Query(
+        default=None,
+        max_length=20,
+        description="Filtro opcional de safra de referência (ex.: 2024).",
+    ),
+    db: Session = Depends(get_db),
+) -> list[dict[str, Any]]:
+    """Lista todas as secretarias ativas ordenadas por tipo (DIRETA, INDIRETA) e sigla com contagens."""
+    secretarias, governancas = _carregar_dados_governanca(
+        db,
+        municipio_ibge=municipio_ibge,
+        safra_referencia=safra_referencia,
+    )
+    return montar_lista_secretarias(secretarias, governancas)
+
+
+@app.get("/api/v1/governanca/secretarias/{sigla}", tags=["Governança"])
+def detalhar_secretaria_governanca(
+    sigla: str,
+    municipio_ibge: str = Query(
+        default=MUNICIPIO_IBGE_JOINVILLE,
+        pattern=r"^\d{7}$",
+        description="Código IBGE do município (padrão Joinville: 4209102).",
+    ),
+    safra_referencia: str | None = Query(
+        default=None,
+        max_length=20,
+        description="Filtro opcional de safra de referência (ex.: 2024).",
+    ),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Retorna os detalhes de uma secretaria (case-insensitive) e seus indicadores vinculados."""
+    sigla_limpa = sigla.strip().upper()
+    if not sigla_limpa or len(sigla_limpa) > 20 or not sigla_limpa.isalnum():
+        raise HTTPException(
+            status_code=404,
+            detail=f"Secretaria '{sigla}' não encontrada no cadastro organizacional de Joinville.",
+        )
+
+    secretarias, governancas = _carregar_dados_governanca(
+        db,
+        municipio_ibge=municipio_ibge,
+        safra_referencia=safra_referencia,
+    )
+    detalhe = montar_detalhe_secretaria(
+        sigla_solicitada=sigla_limpa,
+        secretarias=secretarias,
+        governancas=governancas,
+        municipio_ibge=municipio_ibge,
+    )
+    if detalhe is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Secretaria '{sigla_limpa}' não encontrada no cadastro organizacional de Joinville.",
+        )
+    return detalhe
+
+
+@app.get("/api/v1/governanca/prefeita-overview", tags=["Governança"])
+def overview_governanca_prefeita(
+    municipio_ibge: str = Query(
+        default=MUNICIPIO_IBGE_JOINVILLE,
+        pattern=r"^\d{7}$",
+        description="Código IBGE do município (padrão Joinville: 4209102).",
+    ),
+    safra_referencia: str | None = Query(
+        default=None,
+        max_length=20,
+        description="Filtro opcional de safra de referência (ex.: 2024).",
+    ),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Retorna visão consolidada da Prefeitura com totais, cobertura e lacunas explícitas."""
+    secretarias, governancas = _carregar_dados_governanca(
+        db,
+        municipio_ibge=municipio_ibge,
+        safra_referencia=safra_referencia,
+    )
+    return montar_prefeita_overview(
+        secretarias=secretarias,
+        governancas=governancas,
+        municipio_ibge=municipio_ibge,
+        safra_referencia=safra_referencia,
+    )
