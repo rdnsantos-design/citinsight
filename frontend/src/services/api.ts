@@ -147,6 +147,73 @@ export async function consultarStatusEtlApi(jobId: string): Promise<ApiExecucaoE
   return fetchJson<ApiExecucaoEtl>(`/api/v1/etl/status/${encodeURIComponent(jobId)}`);
 }
 
+// --- Benchmarking por Faixa Populacional (com Gap para o Alvo) ---
+
+export type StatusAlvoGap = 'ACIMA_DO_ALVO' | 'PROXIMO' | 'ABAIXO_DO_ALVO' | 'SEM_DADOS';
+
+export interface ApiBenchmarkIndicador {
+  indicador_codigo: string;
+  nome: string;
+  torre: 'torre1' | 'torre2';
+  base_id: string | null;
+  unidade: string;
+  menor_e_melhor: boolean;
+  fonte: string;
+  ano_competencia: number;
+  valor_base: number | null;
+  media: number | null;
+  mediana: number | null;
+  p80: number | null;
+  gap_para_mediana: number | null;
+  gap_para_p80: number | null;
+  status_alvo: StatusAlvoGap;
+  minimo: number | null;
+  maximo: number | null;
+  posicao: number | null;
+  percentil: number | null;
+  n_municipios_calculo: number;
+  total_municipios_faixa: number;
+  cobertura_pct: number;
+  confianca_amostral: ApiConfiancaAmostral;
+}
+
+export interface ApiBenchmarkFaixaResponse {
+  ano_base_ibge: number;
+  fonte_populacao: string;
+  faixa: {
+    pop_min: number;
+    pop_max: number;
+  };
+  municipio_base: {
+    codigo_ibge: string;
+    nome: string;
+    uf: string;
+    is_principal?: boolean;
+    populacao_ibge: number | null;
+    ano_base: number;
+  } | null;
+  base_dentro_da_faixa: boolean;
+  total_municipios_faixa: number;
+  indicadores: ApiBenchmarkIndicador[];
+}
+
+export async function getBenchmarkFaixaPopulacional(params?: {
+  codigoBase?: string;
+  popMin?: number;
+  popMax?: number;
+  anoBase?: number;
+}): Promise<ApiBenchmarkFaixaResponse> {
+  const query = new URLSearchParams({
+    codigo_base: params?.codigoBase ?? '4209102',
+    pop_min: String(params?.popMin ?? 500000),
+    pop_max: String(params?.popMax ?? 1000000),
+    ano_base: String(params?.anoBase ?? 2024),
+  });
+  return fetchJson<ApiBenchmarkFaixaResponse>(
+    `/api/v1/benchmark/faixa-populacional?${query.toString()}`
+  );
+}
+
 // --- Governança por Secretarias (Joinville 4209102 — Somente Leitura) ---
 
 export type SecretariaTipo = 'DIRETA' | 'INDIRETA';

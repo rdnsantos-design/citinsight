@@ -22,9 +22,11 @@ import {
 } from '../data/citinsightData';
 import { ApiMedicao } from '../services/api';
 import {
+  ROTULO_STATUS_ALVO,
   calcularEstatisticasFaixa,
   classificarConfiancaAmostral,
   filtrarPorFaixaPopulacional,
+  formatarEsforcoAlvo,
   resolverAnosPorIndicador,
 } from '../utils/benchmarkStats';
 import { ConfiancaBadge } from './ConfiancaBadge';
@@ -730,6 +732,64 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                     </div>
                   </div>
 
+                  {/* Gap para o Alvo (Mediana P50 e Top 20% / P80) */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs border border-slate-200 rounded-lg p-3.5 bg-slate-50/60">
+                    <div>
+                      <p className="text-slate-500">Gap para o Alvo · Status</p>
+                      <p
+                        className={`mt-0.5 text-sm font-semibold ${
+                          statAtiva.statusAlvo === 'ACIMA_DO_ALVO'
+                            ? 'text-emerald-700'
+                            : statAtiva.statusAlvo === 'PROXIMO'
+                            ? 'text-amber-700'
+                            : statAtiva.statusAlvo === 'ABAIXO_DO_ALVO'
+                            ? 'text-rose-700'
+                            : 'text-slate-500'
+                        }`}
+                      >
+                        {ROTULO_STATUS_ALVO[statAtiva.statusAlvo]}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-500 font-mono tabular-nums">
+                        Ano {statAtiva.anoCompetencia} · {statAtiva.nMunicipiosCalculo}/
+                        {statAtiva.totalMunicipiosFaixa} cidades
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-slate-500">
+                        Distância até a Mediana (P50:{' '}
+                        <span className="font-mono text-slate-700">
+                          {formatCellValue(statAtiva.mediana, statAtiva.meta.format)}
+                        </span>
+                        )
+                      </p>
+                      <p className="mt-0.5 font-medium text-slate-900 tabular-nums">
+                        {formatarEsforcoAlvo(
+                          statAtiva.gapParaMediana,
+                          'Mediana',
+                          statAtiva.meta.unidade,
+                          statAtiva.meta.menorEMelhor
+                        )}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-slate-500">
+                        Distância até o Top 20% (P80:{' '}
+                        <span className="font-mono text-slate-700">
+                          {formatCellValue(statAtiva.p80, statAtiva.meta.format)}
+                        </span>
+                        )
+                      </p>
+                      <p className="mt-0.5 font-semibold text-slate-900 tabular-nums">
+                        {formatarEsforcoAlvo(
+                          statAtiva.gapParaP80,
+                          'P80',
+                          statAtiva.meta.unidade,
+                          statAtiva.meta.menorEMelhor
+                        )}
+                      </p>
+                    </div>
+                  </div>
+
                   {/* Direct FEPESE citation guidance */}
                   <div
                     className={`text-xs rounded-lg px-3.5 py-2 border ${
@@ -762,6 +822,12 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                           <span className="w-4 border-t-2 border-dotted border-sky-600 inline-block" />
                           Mediana ({formatCellValue(statAtiva.mediana, statAtiva.meta.format)})
                         </span>
+                        {statAtiva.p80 !== null && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="w-4 border-t-2 border-dashed border-amber-600 inline-block" />
+                            Alvo P80 ({formatCellValue(statAtiva.p80, statAtiva.meta.format)})
+                          </span>
+                        )}
                       </div>
 
                       <div style={{ height: `${chartHeightFaixa}px` }}>
@@ -821,6 +887,14 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                                 stroke="#0284C7"
                                 strokeWidth={1.5}
                                 strokeDasharray="2 2"
+                              />
+                            )}
+                            {statAtiva.p80 !== null && (
+                              <ReferenceLine
+                                x={statAtiva.p80}
+                                stroke="#D97706"
+                                strokeWidth={1.5}
+                                strokeDasharray="6 3"
                               />
                             )}
                             <Bar dataKey="valor" radius={[0, 4, 4, 0]} barSize={20}>
@@ -911,7 +985,8 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                           {municipioBase?.nome}
                         </th>
                         <th className="py-3 px-3 text-right whitespace-nowrap">Média</th>
-                        <th className="py-3 px-3 text-right whitespace-nowrap">Mediana</th>
+                        <th className="py-3 px-3 text-right whitespace-nowrap">Mediana · P80</th>
+                        <th className="py-3 px-3 whitespace-nowrap">Gap para o Alvo</th>
                         <th className="py-3 px-3 text-right whitespace-nowrap">
                           Posição · Percentil
                         </th>
@@ -922,6 +997,14 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                     <tbody className="divide-y divide-slate-100 text-sm">
                       {estatisticasFiltradas.map((row) => {
                         const isSelected = row.meta.key === selectedMetricKey;
+                        const statusAlvoCor =
+                          row.statusAlvo === 'ACIMA_DO_ALVO'
+                            ? 'text-emerald-700'
+                            : row.statusAlvo === 'PROXIMO'
+                            ? 'text-amber-700'
+                            : row.statusAlvo === 'ABAIXO_DO_ALVO'
+                            ? 'text-rose-700'
+                            : 'text-slate-400';
 
                         return (
                           <tr
@@ -954,8 +1037,43 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                             <td className="py-3.5 px-3 text-right font-mono tabular-nums text-slate-800 whitespace-nowrap">
                               {formatCellValue(row.media, row.meta.format)}
                             </td>
-                            <td className="py-3.5 px-3 text-right font-mono tabular-nums text-sky-800 whitespace-nowrap">
-                              {formatCellValue(row.mediana, row.meta.format)}
+                            <td className="py-3.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                              <span className="text-sky-800">
+                                {formatCellValue(row.mediana, row.meta.format)}
+                              </span>
+                              <p className="text-[11px] text-amber-700">
+                                P80: {formatCellValue(row.p80, row.meta.format)}
+                              </p>
+                            </td>
+                            <td className="py-3.5 px-3 text-xs tabular-nums">
+                              <p className="font-medium text-slate-900 whitespace-nowrap">
+                                {formatarEsforcoAlvo(
+                                  row.gapParaP80,
+                                  'P80',
+                                  row.meta.unidade,
+                                  row.meta.menorEMelhor
+                                )}
+                              </p>
+                              <p className="text-[11px] text-slate-500 whitespace-nowrap">
+                                <span className={`font-medium ${statusAlvoCor}`}>
+                                  {ROTULO_STATUS_ALVO[row.statusAlvo]}
+                                </span>
+                                {row.gapParaMediana !== null && (
+                                  <>
+                                    <span aria-hidden="true" className="mx-1 text-slate-300">
+                                      ·
+                                    </span>
+                                    <span>
+                                      {formatarEsforcoAlvo(
+                                        row.gapParaMediana,
+                                        'Mediana',
+                                        row.meta.unidade,
+                                        row.meta.menorEMelhor
+                                      )}
+                                    </span>
+                                  </>
+                                )}
+                              </p>
                             </td>
                             <td className="py-3.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                               {row.posicao !== null && row.percentil !== null ? (

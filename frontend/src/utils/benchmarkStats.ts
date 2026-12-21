@@ -10,9 +10,11 @@ import type {
   ApiBaseAuditoria,
   ApiConfiancaAmostral,
   ApiMedicao,
+  StatusAlvoGap,
 } from '../services/api';
 
 export type ConfiancaNivel = 'boa' | 'parcial' | 'baixa';
+export type { StatusAlvoGap };
 
 export interface ConfiancaAmostral extends ApiConfiancaAmostral {
   badgeClass: string;
@@ -25,6 +27,10 @@ export interface EstatisticaFaixaIndicador {
   valorBase: number | null;
   media: number | null;
   mediana: number | null;
+  p80: number | null;
+  gapParaMediana: number | null;
+  gapParaP80: number | null;
+  statusAlvo: StatusAlvoGap;
   minimo: number | null;
   maximo: number | null;
   posicao: number | null;
@@ -41,6 +47,147 @@ export interface EstatisticaFaixaIndicador {
     valor: number;
     isBase: boolean;
   }>;
+}
+
+export const ROTULO_STATUS_ALVO: Record<StatusAlvoGap, string> = {
+  ACIMA_DO_ALVO: 'Acima do alvo (P80)',
+  PROXIMO: 'Próximo do alvo',
+  ABAIXO_DO_ALVO: 'Abaixo do alvo',
+  SEM_DADOS: 'Sem dados',
+};
+
+export function calcularPercentilAlvo(
+  valores: number[],
+  percentil = 80,
+  menorEMelhor = false
+): number | null {
+  if (valores.length < 2) return null;
+  const ordenados = [...valores].sort((a, b) => (menorEMelhor ? b - a : a - b));
+  const frac = Math.max(0, Math.min(100, percentil)) / 100;
+  const pos = frac * (ordenados.length - 1);
+  const idxInf = Math.floor(pos);
+  const idxSup = Math.ceil(pos);
+  if (idxInf === idxSup) {
+    return Math.round(ordenados[idxInf] * 100) / 100;
+  }
+  const peso = pos - idxInf;
+  const val = ordenados[idxInf] + peso * (ordenados[idxSup] - ordenados[idxInf]);
+  return Math.round(val * 100) / 100;
+}
+
+export function calcularGapParaAlvo(
+  valorBase: number | null,
+  mediana: number | null,
+  p80: number | null,
+  menorEMelhor: boolean | undefined,
+  nCalculo: number
+): {
+  p80: number | null;
+  gapParaMediana: number | null;
+  gapParaP80: number | null;
+  statusAlvo: StatusAlvoGap;
+} {
+  const inverso = Boolean(menorEMelhor);
+  if (
+    nCalculo < 2 ||
+    valorBase === null ||
+    mediana === null ||
+    p80 === null ||
+    !Number.isFinite(valorBase) ||
+    !Number.isFinite(mediana) ||
+    !Number.isFinite(p80)
+  ) {
+    return {
+      p80: nCalculo >= 2 ? p80 : null,
+      gapParaMediana: null,
+      gapParaP80: null,
+      statusAlvo: 'SEM_DADOS',
+    };
+  }
+
+  const gapMediana =
+    Math.round((inverso ? mediana - valorBase : valorBase - mediana) * 100) / 100;
+  const gapP80 = Math.round((inverso ? p80 - valorBase : valorBase - p80) * 100) / 100;
+
+  const toleranciaP80 = Math.abs(p80) * 0.05;
+  let statusAlvo: StatusAlvoGap = 'ABAIXO_DO_ALVO';
+  if (gapP80 >= 0) {
+    statusAlvo = 'ACIMA_DO_ALVO';
+  } else if (gapMediana >= 0 || Math.abs(gapP80) <= toleranciaP80) {
+    statusAlvo = 'PROXIMO';
+  }
+
+  return {
+    p80: Math.round(p80 * 100) / 100,
+    gapParaMediana: gapMediana,
+    gapParaP80: gapP80,
+    statusAlvo,
+  };
+}
+
+export function formatarDeltaUnidade(deltaAbs: number, unidade: string): string {
+  if (unidade === 'R$/hab') {
+    const decimals = deltaAbs >= 10 ? 0 : 2;
+    return `R$ ${deltaAbs.toLocaleString('pt-BR', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })}/hab`;
+  }
+  if (unidade === '%') {
+    return `${deltaAbs.toLocaleString('pt-BR', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    })} p.p.`;
+  }
+  if (unidade === 'pontos') {
+    return `${deltaAbs.toLocaleString('pt-BR', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 2,
+    })} pts`;
+  }
+  if (unidade === 'horas') {
+    return `${deltaAbs.toLocaleString('pt-BR', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    })} h`;
+  }
+  if (unidade === 'acessos/100 hab') {
+    return `${deltaAbs.toLocaleString('pt-BR', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    })} ac./100 hab`;
+  }
+  return `${deltaAbs.toLocaleString('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+  })}${unidade ? ` ${unidade}` : ''}`;
+}
+
+export function formatarEsforcoAlvo(
+  gap: number | null,
+  alvo: 'Mediana' | 'P80',
+  unidade: string,
+  menorEMelhor?: boolean
+): string {
+  const inverso = Boolean(menorEMelhor);
+  if (gap === null || !Number.isFinite(gap)) {
+    return 'Sem amostra comparativa';
+  }
+  const artigo = alvo === 'Mediana' ? 'a Mediana' : 'o P80';
+  const prep = alvo === 'Mediana' ? 'da Mediana' : 'do P80';
+  const absGap = Math.abs(gap);
+
+  if (absGap < 0.005) {
+    return `No nível ${prep}`;
+  }
+  if (gap > 0) {
+    return inverso
+      ? `Melhor que ${artigo} em -${formatarDeltaUnidade(absGap, unidade)}`
+      : `Acima ${prep} em +${formatarDeltaUnidade(absGap, unidade)}`;
+  }
+  return inverso
+    ? `Reduzir ${formatarDeltaUnidade(absGap, unidade)} para ${artigo}`
+    : `Faltam +${formatarDeltaUnidade(absGap, unidade)} para ${artigo}`;
 }
 
 export function classificarConfiancaAmostral(
@@ -145,6 +292,10 @@ export function calcularEstatisticasFaixa(
         valorBase: valorBaseRaw,
         media: null,
         mediana: null,
+        p80: null,
+        gapParaMediana: null,
+        gapParaP80: null,
+        statusAlvo: 'SEM_DADOS',
         minimo: null,
         maximo: null,
         posicao: null,
@@ -160,6 +311,7 @@ export function calcularEstatisticasFaixa(
     const nums = validos.map((v) => v.valor);
     const media = nums.reduce((acc, v) => acc + v, 0) / nCalculo;
     const mediana = calcularMediana(nums);
+    const p80Raw = calcularPercentilAlvo(nums, 80, meta.menorEMelhor);
     const minimo = Math.min(...nums);
     const maximo = Math.max(...nums);
 
@@ -181,12 +333,24 @@ export function calcularEstatisticasFaixa(
           : Math.round(((nCalculo - posicao) / (nCalculo - 1)) * 1000) / 10;
     }
 
+    const gapAlvo = calcularGapParaAlvo(
+      valorBaseRaw,
+      mediana,
+      p80Raw,
+      meta.menorEMelhor,
+      nCalculo
+    );
+
     return {
       meta,
       anoCompetencia,
       valorBase: valorBaseRaw,
       media,
       mediana,
+      p80: gapAlvo.p80,
+      gapParaMediana: gapAlvo.gapParaMediana,
+      gapParaP80: gapAlvo.gapParaP80,
+      statusAlvo: gapAlvo.statusAlvo,
       minimo,
       maximo,
       posicao,

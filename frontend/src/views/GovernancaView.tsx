@@ -1,24 +1,30 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Building2, RefreshCw, Search, X } from 'lucide-react';
 import {
+  ApiBenchmarkFaixaResponse,
+  ApiBenchmarkIndicador,
   ApiGovernancaPrefeitaOverview,
   ApiMatrizImpactoResponse,
   ApiSecretariaDetalhe,
   ApiSecretariaResumo,
   NivelImpactoOperacional,
   SecretariaTipo,
+  StatusAlvoGap,
   StatusEsteiraOperacional,
+  getBenchmarkFaixaPopulacional,
   getConfiguredApiBase,
   getGovernancaMatrizImpacto,
   getGovernancaPrefeitaOverview,
   getGovernancaSecretariaDetalhe,
   getGovernancaSecretarias,
 } from '../services/api';
+import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
 type FiltroStatusEsteira = 'TODOS' | StatusEsteiraOperacional;
+type FiltroStatusAlvo = 'TODOS' | StatusAlvoGap;
 
 const ROTULO_NIVEL_IMPACTO: Record<NivelImpactoOperacional, string> = {
   ALTO: 'Alto',
@@ -44,12 +50,14 @@ export const GovernancaView: React.FC = () => {
   const [overview, setOverview] = useState<ApiGovernancaPrefeitaOverview | null>(null);
   const [secretarias, setSecretarias] = useState<ApiSecretariaResumo[]>([]);
   const [matrizImpacto, setMatrizImpacto] = useState<ApiMatrizImpactoResponse | null>(null);
+  const [benchmarkFaixa, setBenchmarkFaixa] = useState<ApiBenchmarkFaixaResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [erroMatriz, setErroMatriz] = useState<string | null>(null);
 
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
   const [busca, setBusca] = useState<string>('');
+  const [filtroStatusAlvo, setFiltroStatusAlvo] = useState<FiltroStatusAlvo>('TODOS');
 
   const [filtroPastaImpacto, setFiltroPastaImpacto] = useState<string>('TODAS');
   const [filtroNivelImpacto, setFiltroNivelImpacto] = useState<FiltroNivelImpacto>('TODOS');
@@ -65,10 +73,11 @@ export const GovernancaView: React.FC = () => {
     setErroCarga(null);
     setErroMatriz(null);
     try {
-      const [overviewRes, secretariasRes, matrizRes] = await Promise.allSettled([
+      const [overviewRes, secretariasRes, matrizRes, benchRes] = await Promise.allSettled([
         getGovernancaPrefeitaOverview(),
         getGovernancaSecretarias(),
         getGovernancaMatrizImpacto(),
+        getBenchmarkFaixaPopulacional(),
       ]);
 
       if (overviewRes.status === 'fulfilled' && secretariasRes.status === 'fulfilled') {
@@ -89,6 +98,12 @@ export const GovernancaView: React.FC = () => {
         setErroMatriz(
           `Não foi possível carregar a Matriz de Impacto em ${getConfiguredApiBase()}/api/v1/governanca/matriz-impacto.`
         );
+      }
+
+      if (benchRes.status === 'fulfilled') {
+        setBenchmarkFaixa(benchRes.value);
+      } else {
+        setBenchmarkFaixa(null);
       }
     } finally {
       setLoading(false);
@@ -168,6 +183,20 @@ export const GovernancaView: React.FC = () => {
   }, [matrizImpacto, filtroPastaImpacto, filtroNivelImpacto, filtroStatusEsteira]);
 
   const pastasImpactoDisponiveis = matrizImpacto?.filtros_disponiveis.pastas ?? [];
+
+  const benchmarkPorIndicador = useMemo(() => {
+    const mapa = new Map<string, ApiBenchmarkIndicador>();
+    for (const ind of benchmarkFaixa?.indicadores ?? []) {
+      mapa.set(ind.indicador_codigo, ind);
+    }
+    return mapa;
+  }, [benchmarkFaixa]);
+
+  const indicadoresGapFiltrados = useMemo(() => {
+    const lista = benchmarkFaixa?.indicadores ?? [];
+    if (filtroStatusAlvo === 'TODOS') return lista;
+    return lista.filter((ind) => ind.status_alvo === filtroStatusAlvo);
+  }, [benchmarkFaixa, filtroStatusAlvo]);
 
   return (
     <div className="space-y-6">
@@ -650,40 +679,59 @@ export const GovernancaView: React.FC = () => {
                       </div>
                     ) : (
                       <ul className="divide-y divide-slate-100 border border-slate-200 rounded-lg">
-                        {detalhe.indicadores.map((ind) => (
-                          <li key={`${ind.id}-${ind.papel}`} className="p-3.5 space-y-1">
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="text-xs font-semibold text-slate-900">
-                                {ind.indicador_nome}
+                        {detalhe.indicadores.map((ind) => {
+                          const benchInd = benchmarkPorIndicador.get(ind.indicador_codigo);
+                          return (
+                            <li key={`${ind.id}-${ind.papel}`} className="p-3.5 space-y-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-xs font-semibold text-slate-900">
+                                  {ind.indicador_nome}
+                                </p>
+                                <span
+                                  className={`text-[11px] font-medium whitespace-nowrap shrink-0 ${
+                                    ind.papel === 'responsavel_principal'
+                                      ? 'text-teal-700'
+                                      : 'text-slate-600'
+                                  }`}
+                                >
+                                  {ind.papel === 'responsavel_principal'
+                                    ? 'Responsável principal'
+                                    : 'Corresponsável'}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 font-mono">
+                                {ind.indicador_codigo} · Safra {ind.safra_referencia}
                               </p>
-                              <span
-                                className={`text-[11px] font-medium whitespace-nowrap shrink-0 ${
-                                  ind.papel === 'responsavel_principal'
-                                    ? 'text-teal-700'
-                                    : 'text-slate-600'
-                                }`}
-                              >
-                                {ind.papel === 'responsavel_principal'
-                                  ? 'Responsável principal'
-                                  : 'Corresponsável'}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-slate-500 font-mono">
-                              {ind.indicador_codigo} · Safra {ind.safra_referencia}
-                            </p>
-                            <p className="text-[11px] text-slate-500">
-                              Titular: {ind.secretaria_responsavel_sigla || '—'}
-                              {ind.secretarias_corresponsaveis.length > 0
-                                ? ` · Corresponsáveis: ${ind.secretarias_corresponsaveis.join(', ')}`
-                                : ''}
-                            </p>
-                            {ind.observacao_metodologica && (
-                              <p className="text-[11px] text-slate-600 pt-1 leading-relaxed">
-                                {ind.observacao_metodologica}
+                              <p className="text-[11px] text-slate-500">
+                                Titular: {ind.secretaria_responsavel_sigla || '—'}
+                                {ind.secretarias_corresponsaveis.length > 0
+                                  ? ` · Corresponsáveis: ${ind.secretarias_corresponsaveis.join(', ')}`
+                                  : ''}
                               </p>
-                            )}
-                          </li>
-                        ))}
+                              {benchInd && (
+                                <p className="text-[11px] text-slate-700 pt-1 tabular-nums">
+                                  <span className="font-semibold">Gap P80:</span>{' '}
+                                  {formatarEsforcoAlvo(
+                                    benchInd.gap_para_p80,
+                                    'P80',
+                                    benchInd.unidade,
+                                    benchInd.menor_e_melhor
+                                  )}
+                                  {' · '}
+                                  <span className="font-mono text-slate-500">
+                                    Ano {benchInd.ano_competencia} ({benchInd.n_municipios_calculo}/
+                                    {benchInd.total_municipios_faixa})
+                                  </span>
+                                </p>
+                              )}
+                              {ind.observacao_metodologica && (
+                                <p className="text-[11px] text-slate-600 pt-1 leading-relaxed">
+                                  {ind.observacao_metodologica}
+                                </p>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                   </div>
@@ -692,6 +740,148 @@ export const GovernancaView: React.FC = () => {
             )}
           </aside>
         </div>
+      )}
+
+      {/* Gap para o Alvo — Gestão de Pastas (Faixa 500k–1M) */}
+      {!loading && benchmarkFaixa && benchmarkFaixa.indicadores.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Gap para o Alvo — Gestão de Pastas (Faixa 500k–1M hab.)
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                Distância real de Joinville até a Mediana (P50) e o Top 20% (P80), preservando o
+                ano-base individual e a cobertura n / N de cada indicador
+              </p>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filtrar indicadores por status do alvo"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto shrink-0"
+            >
+              {(
+                [
+                  ['TODOS', 'Todos'],
+                  ['ABAIXO_DO_ALVO', 'Abaixo do alvo'],
+                  ['PROXIMO', 'Próximo'],
+                  ['ACIMA_DO_ALVO', 'Acima do alvo'],
+                  ['SEM_DADOS', 'Sem dados'],
+                ] as const
+              ).map(([valor, rotulo]) => (
+                <button
+                  key={valor}
+                  type="button"
+                  onClick={() => setFiltroStatusAlvo(valor)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    filtroStatusAlvo === valor
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {rotulo}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {indicadoresGapFiltrados.length === 0 ? (
+            <div className="p-6 text-center space-y-2">
+              <p className="text-xs text-slate-600">
+                Nenhum indicador com o status selecionado na faixa atual.
+              </p>
+              <button
+                type="button"
+                onClick={() => setFiltroStatusAlvo('TODOS')}
+                className="text-xs font-medium text-teal-700 hover:text-teal-800"
+              >
+                Exibir todos os indicadores
+              </button>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                    <th className="py-3 pl-5 pr-3">Indicador Estratégico · Ano-base</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Joinville</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Mediana · P80</th>
+                    <th className="py-3 px-3 whitespace-nowrap">Gap para o Alvo</th>
+                    <th className="py-3 px-3 whitespace-nowrap">Status</th>
+                    <th className="py-3 pl-3 pr-5 text-right whitespace-nowrap">Amostra (n / N)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {indicadoresGapFiltrados.map((ind) => {
+                    const statusCor =
+                      ind.status_alvo === 'ACIMA_DO_ALVO'
+                        ? 'text-emerald-700 font-semibold'
+                        : ind.status_alvo === 'PROXIMO'
+                        ? 'text-amber-700 font-semibold'
+                        : ind.status_alvo === 'ABAIXO_DO_ALVO'
+                        ? 'text-rose-700 font-semibold'
+                        : 'text-slate-500';
+
+                    return (
+                      <tr key={ind.indicador_codigo} className="hover:bg-slate-50 transition-colors">
+                        <td className="py-3 pl-5 pr-3">
+                          <p className="font-semibold text-slate-900 leading-snug">{ind.nome}</p>
+                          <p className="text-[11px] text-slate-500 mt-0.5">
+                            {ind.fonte} · <span className="font-mono">Ano {ind.ano_competencia}</span>
+                            {ind.menor_e_melhor ? ' · menor é melhor' : ''}
+                          </p>
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums text-teal-800 whitespace-nowrap">
+                          {formatarValorIndicador(ind.valor_base, ind.unidade)}
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                          <p className="text-slate-700">
+                            {formatarValorIndicador(ind.mediana, ind.unidade)}
+                          </p>
+                          <p className="text-[11px] text-amber-700">
+                            P80: {formatarValorIndicador(ind.p80, ind.unidade)}
+                          </p>
+                        </td>
+                        <td className="py-3 px-3 tabular-nums">
+                          <p className="font-medium text-slate-900 whitespace-nowrap">
+                            {formatarEsforcoAlvo(
+                              ind.gap_para_p80,
+                              'P80',
+                              ind.unidade,
+                              ind.menor_e_melhor
+                            )}
+                          </p>
+                          <p className="text-[11px] text-slate-500 whitespace-nowrap">
+                            {ind.gap_para_mediana !== null
+                              ? formatarEsforcoAlvo(
+                                  ind.gap_para_mediana,
+                                  'Mediana',
+                                  ind.unidade,
+                                  ind.menor_e_melhor
+                                )
+                              : 'Sem dado comparativo suficiente'}
+                          </p>
+                        </td>
+                        <td className="py-3 px-3 whitespace-nowrap">
+                          <span className={statusCor}>{ROTULO_STATUS_ALVO[ind.status_alvo]}</span>
+                        </td>
+                        <td className="py-3 pl-3 pr-5 text-right font-mono tabular-nums whitespace-nowrap">
+                          <span className="font-semibold text-slate-900">
+                            {ind.n_municipios_calculo} / {ind.total_municipios_faixa}
+                          </span>
+                          <span className="text-slate-400 ml-1">
+                            ({ind.cobertura_pct.toFixed(0)}%)
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       )}
 
       {/* Transparência de lacunas (Prefeita Overview) */}

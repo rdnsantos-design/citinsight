@@ -866,13 +866,109 @@ def classificar_confianca_amostral(
     }
 
 
+STATUS_ALVO_VALIDOS: tuple[str, ...] = (
+    "ACIMA_DO_ALVO",
+    "PROXIMO",
+    "ABAIXO_DO_ALVO",
+    "SEM_DADOS",
+)
+
+
+def calcular_percentil_alvo(
+    valores: list[float],
+    percentil: float = 80.0,
+    menor_e_melhor: bool = False,
+) -> float | None:
+    """Calcula o valor-alvo de um percentil (ex.: P80 = Top 20%) respeitando a direção do indicador.
+
+    Ordena os valores válidos do pior para o melhor (crescente quando maior é melhor;
+    decrescente quando menor é melhor) e aplica interpolação linear padrão.
+    Retorna None quando há menos de 2 municípios válidos na faixa comparativa.
+    """
+    if len(valores) < 2:
+        return None
+
+    ordenados_pior_para_melhor = sorted(valores, reverse=menor_e_melhor)
+    frac = max(0.0, min(100.0, float(percentil))) / 100.0
+    pos = frac * (len(ordenados_pior_para_melhor) - 1)
+    idx_inf = math.floor(pos)
+    idx_sup = math.ceil(pos)
+    if idx_inf == idx_sup:
+        return round(float(ordenados_pior_para_melhor[idx_inf]), 2)
+    peso = pos - idx_inf
+    val = ordenados_pior_para_melhor[idx_inf] + peso * (
+        ordenados_pior_para_melhor[idx_sup] - ordenados_pior_para_melhor[idx_inf]
+    )
+    return round(float(val), 2)
+
+
+def calcular_gap_para_alvo(
+    valor_base: float | None,
+    mediana: float | None,
+    p80: float | None,
+    *,
+    menor_e_melhor: bool = False,
+    n_municipios_calculo: int = 0,
+) -> dict[str, Any]:
+    """Calcula `gap_para_mediana`, `gap_para_p80` e `status_alvo` sem inventar valores.
+
+    Convenção de sinal (sempre consistente nos dois sentidos do indicador):
+    - Valor >= 0: município base está no alvo ou acima dele (desempenho favorável).
+    - Valor < 0: município base está abaixo do alvo (módulo indica o esforço necessário).
+
+    Quando falta dado do município base ou não há faixa comparativa (n < 2), preserva None e
+    retorna `status_alvo = "SEM_DADOS"`.
+    """
+    if (
+        n_municipios_calculo < 2
+        or valor_base is None
+        or mediana is None
+        or p80 is None
+        or math.isnan(float(valor_base))
+        or math.isnan(float(mediana))
+        or math.isnan(float(p80))
+    ):
+        return {
+            "p80": p80 if n_municipios_calculo >= 2 else None,
+            "gap_para_mediana": None,
+            "gap_para_p80": None,
+            "status_alvo": "SEM_DADOS",
+        }
+
+    base_f = float(valor_base)
+    mediana_f = float(mediana)
+    p80_f = float(p80)
+
+    if menor_e_melhor:
+        gap_mediana = round(mediana_f - base_f, 2)
+        gap_p80 = round(p80_f - base_f, 2)
+    else:
+        gap_mediana = round(base_f - mediana_f, 2)
+        gap_p80 = round(base_f - p80_f, 2)
+
+    tolerancia_p80 = abs(p80_f) * 0.05
+    if gap_p80 >= 0:
+        status_alvo = "ACIMA_DO_ALVO"
+    elif gap_mediana >= 0 or abs(gap_p80) <= tolerancia_p80:
+        status_alvo = "PROXIMO"
+    else:
+        status_alvo = "ABAIXO_DO_ALVO"
+
+    return {
+        "p80": round(p80_f, 2),
+        "gap_para_mediana": gap_mediana,
+        "gap_para_p80": gap_p80,
+        "status_alvo": status_alvo,
+    }
+
+
 def calcular_estatisticas_indicador(
     valores_por_municipio: dict[str, float | None],
     codigo_base: str,
     total_municipios_faixa: int,
     menor_e_melhor: bool = False,
 ) -> dict[str, Any]:
-    """Calcula média, mediana, posição, percentil e cobertura amostral exata para um indicador."""
+    """Calcula média, mediana, P80, gaps para o alvo, posição, percentil e cobertura amostral."""
     pares_validos: list[tuple[str, float]] = [
         (cod, float(val))
         for cod, val in valores_por_municipio.items()
@@ -887,6 +983,10 @@ def calcular_estatisticas_indicador(
             "valor_base": None,
             "media": None,
             "mediana": None,
+            "p80": None,
+            "gap_para_mediana": None,
+            "gap_para_p80": None,
+            "status_alvo": "SEM_DADOS",
             "minimo": None,
             "maximo": None,
             "posicao": None,
@@ -900,6 +1000,11 @@ def calcular_estatisticas_indicador(
     valores_lista = [v for _, v in pares_validos]
     media_val = round(sum(valores_lista) / n_validos, 2)
     mediana_val = round(float(median(valores_lista)), 2)
+    p80_val = calcular_percentil_alvo(
+        valores_lista,
+        percentil=80.0,
+        menor_e_melhor=menor_e_melhor,
+    )
 
     ordenados = sorted(
         pares_validos,
@@ -926,10 +1031,22 @@ def calcular_estatisticas_indicador(
     else:
         valor_base_f = None
 
+    gap_alvo = calcular_gap_para_alvo(
+        valor_base=valor_base_f,
+        mediana=mediana_val,
+        p80=p80_val,
+        menor_e_melhor=menor_e_melhor,
+        n_municipios_calculo=n_validos,
+    )
+
     return {
         "valor_base": round(valor_base_f, 2) if valor_base_f is not None else None,
         "media": media_val,
         "mediana": mediana_val,
+        "p80": gap_alvo["p80"],
+        "gap_para_mediana": gap_alvo["gap_para_mediana"],
+        "gap_para_p80": gap_alvo["gap_para_p80"],
+        "status_alvo": gap_alvo["status_alvo"],
         "minimo": round(min(valores_lista), 2),
         "maximo": round(max(valores_lista), 2),
         "posicao": posicao,
@@ -967,7 +1084,18 @@ def calcular_benchmark_faixa(
             menor_e_melhor=bool(meta["menor_e_melhor"]),
         )
         if not dentro_da_faixa and codigo_base in mapa_bruto and mapa_bruto[codigo_base] is not None:
-            stats["valor_base"] = round(float(mapa_bruto[codigo_base]), 2)
+            valor_fora = round(float(mapa_bruto[codigo_base]), 2)
+            stats["valor_base"] = valor_fora
+            gap_fora = calcular_gap_para_alvo(
+                valor_base=valor_fora,
+                mediana=stats["mediana"],
+                p80=stats["p80"],
+                menor_e_melhor=bool(meta["menor_e_melhor"]),
+                n_municipios_calculo=int(stats["n_municipios_calculo"]),
+            )
+            stats["gap_para_mediana"] = gap_fora["gap_para_mediana"]
+            stats["gap_para_p80"] = gap_fora["gap_para_p80"]
+            stats["status_alvo"] = gap_fora["status_alvo"]
 
         ano_comp = (
             anos_por_indicador.get(ind_codigo)
