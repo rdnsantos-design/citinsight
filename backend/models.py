@@ -4,7 +4,18 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -131,4 +142,80 @@ class ExecucaoEtl(Base):
     finalizado_em: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
+    )
+
+
+class Secretaria(Base):
+    """Cadastro organizacional das secretarias e entidades de Joinville (Direta e Indireta)."""
+
+    __tablename__ = "secretarias"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    sigla: Mapped[str] = mapped_column(String(20), nullable=False, unique=True, index=True)
+    nome: Mapped[str] = mapped_column(String(160), nullable=False)
+    tipo: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    ativa: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+
+    governancas: Mapped[list["IndicadorGovernanca"]] = relationship(
+        back_populates="secretaria_responsavel",
+    )
+
+    __table_args__ = (
+        CheckConstraint("tipo IN ('DIRETA', 'INDIRETA')", name="ck_secretarias_tipo"),
+    )
+
+
+class IndicadorGovernanca(Base):
+    """Atribuição de governança por indicador (1 responsável principal + 0..N corresponsáveis)."""
+
+    __tablename__ = "indicador_governanca"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    indicador_codigo: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
+    municipio_ibge: Mapped[str] = mapped_column(
+        String(7),
+        nullable=False,
+        default="4209102",
+        index=True,
+    )
+    safra_referencia: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="2024",
+        index=True,
+    )
+    secretaria_responsavel_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("secretarias.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    secretarias_corresponsaveis: Mapped[list[str]] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+    )
+    observacao_metodologica: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+        onupdate=utc_now,
+    )
+
+    secretaria_responsavel: Mapped["Secretaria"] = relationship(back_populates="governancas")
+
+    __table_args__ = (
+        Index(
+            "ix_indicador_governanca_chave_unica",
+            "indicador_codigo",
+            "municipio_ibge",
+            "safra_referencia",
+            unique=True,
+        ),
     )

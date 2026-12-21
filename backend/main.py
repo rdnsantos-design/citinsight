@@ -29,6 +29,7 @@ from .services.benchmark import (
     classificar_confianca_amostral,
     gerar_medicoes_historicas_seed,
 )
+from .services.governanca_seed import seed_secretarias
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
     executar_coleta_anatel_redesim,
@@ -497,6 +498,7 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         seed_municipios(db)
+        seed_secretarias(db)
     finally:
         db.close()
     yield
