@@ -1218,19 +1218,123 @@ def overview_governanca_prefeita(
         max_length=20,
         description="Filtro opcional de safra de referência (ex.: 2024).",
     ),
+    pop_min: int = Query(
+        default=500000,
+        ge=0,
+        description="Limite inferior da faixa populacional IBGE para Gap para o Alvo.",
+    ),
+    pop_max: int = Query(
+        default=1000000,
+        ge=1,
+        description="Limite superior da faixa populacional IBGE para Gap para o Alvo.",
+    ),
+    ano_base: int = Query(
+        default=ANO_BASE_POPULACAO_PADRAO,
+        ge=2015,
+        le=2035,
+        description="Ano-base da população IBGE (Tabela 6579).",
+    ),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    """Retorna visão consolidada da Prefeitura com totais, cobertura e lacunas explícitas."""
+    """Retorna visão executiva consolidada da Prefeita com semáforo das 25 Pastas e Top 5 Cobranças."""
+    if pop_min > pop_max:
+        raise HTTPException(
+            status_code=422,
+            detail="O limite mínimo de população (pop_min) não pode ser maior que pop_max.",
+        )
+
     secretarias, governancas = _carregar_dados_governanca(
         db,
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
     )
+    _, okrs, key_results = _carregar_dados_okrs(db)
+
+    registros_faixa = (
+        db.query(Municipio, PopulacaoIbge)
+        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
+        .filter(
+            PopulacaoIbge.ano_base == ano_base,
+            PopulacaoIbge.populacao >= pop_min,
+            PopulacaoIbge.populacao <= pop_max,
+        )
+        .order_by(PopulacaoIbge.populacao.desc())
+        .all()
+    )
+    municipios_faixa = [
+        {
+            "codigo_ibge": mun.codigo_ibge,
+            "nome": mun.nome,
+            "uf": mun.uf,
+            "is_principal": mun.is_principal,
+            "populacao_ibge": pop.populacao,
+            "ano_base": pop.ano_base,
+        }
+        for mun, pop in registros_faixa
+    ]
+
+    mun_base = db.get(Municipio, municipio_ibge)
+    pop_base = (
+        db.query(PopulacaoIbge)
+        .filter(
+            PopulacaoIbge.codigo_ibge == municipio_ibge,
+            PopulacaoIbge.ano_base == ano_base,
+        )
+        .first()
+    )
+    municipio_base_info = {
+        "codigo_ibge": municipio_ibge,
+        "nome": mun_base.nome if mun_base else "Joinville",
+        "uf": mun_base.uf if mun_base else "SC",
+        "is_principal": True,
+        "populacao_ibge": pop_base.populacao if pop_base else None,
+        "ano_base": ano_base,
+    }
+
+    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {municipio_ibge})
+    mapa_medicoes, anos_indicadores = _carregar_mapa_medicoes_recentes(
+        db, codigos_ibge=codigos_consulta
+    )
+    benchmark_faixa = calcular_benchmark_faixa(
+        municipios_faixa=municipios_faixa,
+        medicoes_por_indicador=mapa_medicoes,
+        codigo_base=municipio_ibge,
+        pop_min=pop_min,
+        pop_max=pop_max,
+        ano_base=ano_base,
+        municipio_base_info=municipio_base_info,
+        anos_por_indicador=anos_indicadores,
+    )
+
+    vinculos_rows = db.query(VinculoOperacionalEstrategico).all()
+    vinculos = [
+        {
+            "id": v.id,
+            "indicador_operacional": v.indicador_operacional,
+            "origem": v.origem,
+            "pasta_sigla": v.pasta_sigla,
+            "status_esteira": v.status_esteira,
+            "indicador_estrategico_codigo": v.indicador_estrategico_codigo,
+            "nivel_impacto": v.nivel_impacto,
+            "peso_impacto": v.peso_impacto,
+        }
+        for v in vinculos_rows
+    ]
+    matriz_impacto = montar_matriz_impacto(
+        vinculos=vinculos,
+        benchmark_faixa=benchmark_faixa,
+        secretarias=secretarias,
+    )
+
     return montar_prefeita_overview(
         secretarias=secretarias,
         governancas=governancas,
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
+        okrs=okrs,
+        key_results=key_results,
+        benchmark_faixa=benchmark_faixa,
+        matriz_impacto=matriz_impacto,
     )
 
 

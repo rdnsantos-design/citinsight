@@ -6,6 +6,7 @@ import {
   FileText,
   ShieldCheck,
   Building2,
+  ClipboardCheck,
   Target,
   Database,
   X,
@@ -17,6 +18,7 @@ export type NavSection =
   | 'series'
   | 'relatorio'
   | 'auditoria'
+  | 'prefeita'
   | 'governanca'
   | 'okrs'
   | 'etl';
@@ -35,6 +37,7 @@ const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
+  { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
   { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
   { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
   { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },

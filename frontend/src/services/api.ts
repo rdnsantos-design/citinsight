@@ -266,6 +266,94 @@ export interface ApiSecretariaDetalhe {
   indicadores: ApiIndicadorGovernancaVinculo[];
 }
 
+export type SemaforoPastaStatus = 'VERMELHO' | 'AMARELO' | 'VERDE' | 'SEM_DADOS';
+
+export interface ApiPrefeitaResumoExecutivo {
+  total_pastas: number;
+  pastas_com_dados: number;
+  pastas_sem_dados: number;
+  pastas_com_okr: number;
+  total_okrs: number;
+  alavancas_bloqueadas_alto_impacto: number;
+  alavancas_criticas_destravar: number;
+  total_alertas_cobranca: number;
+  semaforo_contagem: Record<SemaforoPastaStatus, number>;
+}
+
+export interface ApiPrefeitaTopCobranca {
+  rank: number;
+  pasta_sigla: string;
+  pasta_nome: string;
+  pasta_tipo: SecretariaTipo;
+  tipo_motivo: 'ALAVANCA_BLOQUEADA' | 'ALAVANCA_BACKLOG' | 'GAP_ABAIXO_DO_ALVO';
+  motivo_label: string;
+  titulo: string;
+  indicador_estrategico_codigo: string;
+  indicador_estrategico_nome: string;
+  unidade: string;
+  menor_e_melhor: boolean;
+  status_esteira: StatusEsteiraOperacional | null;
+  nivel_impacto: NivelImpactoOperacional | null;
+  gap_para_mediana: number | null;
+  gap_para_p80: number | null;
+  status_alvo: StatusAlvoGap;
+  posicao_joinville: number | null;
+  n_municipios_calculo: number;
+  total_municipios_faixa: number;
+  ano_competencia: number | null;
+  prioridade_score: number;
+}
+
+export interface ApiPrefeitaSemaforoPasta {
+  id: number;
+  sigla: string;
+  nome: string;
+  tipo: SecretariaTipo;
+  semaforo_status: SemaforoPastaStatus;
+  semaforo_motivo: string;
+  total_indicadores_governanca: number;
+  total_indicadores_monitorados: number;
+  total_indicadores_abaixo_alvo: number;
+  total_okrs: number;
+  total_alavancas: number;
+  alavancas_bloqueadas_alto_impacto: number;
+  alavancas_backlog_alto_impacto: number;
+  indicadores: Array<{
+    indicador_codigo: string;
+    nome: string;
+    unidade: string;
+    menor_e_melhor: boolean;
+    ano_competencia: number | null;
+    valor_base: number | null;
+    mediana: number | null;
+    p80: number | null;
+    gap_para_mediana: number | null;
+    gap_para_p80: number | null;
+    status_alvo: StatusAlvoGap;
+    posicao: number | null;
+    n_municipios_calculo: number;
+    total_municipios_faixa: number;
+  }>;
+  alavancas: Array<{
+    id: number | null;
+    indicador_operacional: string;
+    origem: string;
+    status_esteira: StatusEsteiraOperacional;
+    nivel_impacto: NivelImpactoOperacional;
+    peso_impacto: number;
+    score_prioridade: number;
+    indicador_estrategico_codigo: string;
+    indicador_estrategico_nome: string;
+  }>;
+  okrs: Array<{
+    id: number;
+    titulo: string;
+    ciclo_referencia: string;
+    status: OkrStatusApi;
+    total_key_results: number;
+  }>;
+}
+
 export interface ApiGovernancaPrefeitaOverview {
   municipio_ibge: string;
   municipio_nome: string;
@@ -300,6 +388,9 @@ export interface ApiGovernancaPrefeitaOverview {
     tipo: SecretariaTipo;
   }>;
   indicadores_sem_governanca: string[];
+  resumo_executivo?: ApiPrefeitaResumoExecutivo;
+  top_5_cobrancas?: ApiPrefeitaTopCobranca[];
+  semaforo_pastas?: ApiPrefeitaSemaforoPasta[];
 }
 
 export async function getGovernancaSecretarias(): Promise<ApiSecretariaResumo[]> {

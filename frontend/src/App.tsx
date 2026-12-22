@@ -7,12 +7,14 @@ import { SeriesHistoricasView } from './components/SeriesHistoricasView';
 import { RelatorioFepeseView } from './components/RelatorioFepeseView';
 import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
 import { GovernancaView } from './views/GovernancaView';
+import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
 import { OkrsView } from './views/OkrsView';
 import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   overview: 'Visão Geral (Duas Torres)',
+  prefeita: 'Visão da Prefeita',
   benchmarking: 'Benchmarking Nacional',
   series: 'Séries Históricas (2019–2024)',
   relatorio: 'Relatório FEPESE (PDF)',
@@ -233,6 +235,7 @@ export function App() {
               onNavigateEtl={() => setActiveSection('etl')}
             />
           )}
+          {activeSection === 'prefeita' && <VisaoPrefeitaView />}
           {activeSection === 'governanca' && <GovernancaView />}
           {activeSection === 'okrs' && <OkrsView />}
           {activeSection === 'etl' && (

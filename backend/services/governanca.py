@@ -156,8 +156,15 @@ def montar_prefeita_overview(
     governancas: list[dict[str, Any]],
     municipio_ibge: str = MUNICIPIO_IBGE_JOINVILLE,
     safra_referencia: str | None = None,
+    *,
+    okrs: list[dict[str, Any]] | None = None,
+    key_results: list[dict[str, Any]] | None = None,
+    benchmark_faixa: dict[str, Any] | None = None,
+    matriz_impacto: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Consolida visão executiva da Prefeitura de Joinville destacando lacunas de governança."""
+    """Consolida visão executiva da Prefeitura de Joinville destacando lacunas, semáforo e Top 5."""
+    from .visao_prefeita import montar_painel_visao_prefeita
+
     lista = montar_lista_secretarias(secretarias, governancas)
     diretas = [s for s in lista if s["tipo"] == "DIRETA"]
     indiretas = [s for s in lista if s["tipo"] == "INDIRETA"]
@@ -187,6 +194,15 @@ def montar_prefeita_overview(
     )
     cobertura_secretarias_pct = (
         round((len(com_vinculo) / len(lista)) * 100.0, 1) if lista else 0.0
+    )
+
+    painel_executivo = montar_painel_visao_prefeita(
+        secretarias=secretarias,
+        governancas=governancas,
+        okrs=okrs,
+        key_results=key_results,
+        benchmark_faixa=benchmark_faixa,
+        matriz_impacto=matriz_impacto,
     )
 
     return {
@@ -230,4 +246,5 @@ def montar_prefeita_overview(
         },
         "secretarias_sem_indicadores": sem_vinculo,
         "indicadores_sem_governanca": indicadores_sem_governanca,
+        **painel_executivo,
     }

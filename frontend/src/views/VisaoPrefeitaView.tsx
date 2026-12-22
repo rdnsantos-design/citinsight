@@ -1,0 +1,719 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, Printer, RefreshCw } from 'lucide-react';
+import {
+  ApiGovernancaPrefeitaOverview,
+  ApiPrefeitaSemaforoPasta,
+  SecretariaTipo,
+  SemaforoPastaStatus,
+  getConfiguredApiBase,
+  getGovernancaPrefeitaOverview,
+} from '../services/api';
+import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
+
+type FiltroTipo = 'TODAS' | SecretariaTipo;
+type FiltroSemaforo = 'TODOS' | SemaforoPastaStatus;
+
+const ROTULO_SEMAFORO: Record<SemaforoPastaStatus, string> = {
+  VERMELHO: 'Vermelho · Atenção imediata',
+  AMARELO: 'Amarelo · Acompanhamento',
+  VERDE: 'Verde · No alvo',
+  SEM_DADOS: 'Sem dados',
+};
+
+const ROTULO_SEMAFORO_CURTO: Record<SemaforoPastaStatus, string> = {
+  VERMELHO: 'Vermelho',
+  AMARELO: 'Amarelo',
+  VERDE: 'Verde',
+  SEM_DADOS: 'Sem dados',
+};
+
+const COR_TEXTO_SEMAFORO: Record<SemaforoPastaStatus, string> = {
+  VERMELHO: 'text-rose-700 font-semibold',
+  AMARELO: 'text-amber-700 font-semibold',
+  VERDE: 'text-emerald-700 font-semibold',
+  SEM_DADOS: 'text-slate-500 font-medium',
+};
+
+const SUPERFICIE_SEMAFORO: Record<SemaforoPastaStatus, string> = {
+  VERMELHO: 'bg-rose-50/40 border-rose-200',
+  AMARELO: 'bg-amber-50/40 border-amber-200',
+  VERDE: 'bg-emerald-50/35 border-emerald-200',
+  SEM_DADOS: 'bg-white border-slate-200',
+};
+
+function formatarValor(valor: number | null, unidade: string): string {
+  if (valor === null || Number.isNaN(valor)) return '—';
+  const formatado = valor.toLocaleString('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+  });
+  if (unidade === 'R$/hab') return `R$ ${formatado}/hab`;
+  if (unidade === '%') return `${formatado}%`;
+  if (unidade) return `${formatado} ${unidade}`;
+  return formatado;
+}
+
+export const VisaoPrefeitaView: React.FC = () => {
+  const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
+
+  const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
+  const [filtroStatus, setFiltroStatus] = useState<FiltroSemaforo>('TODOS');
+
+  const carregarVisao = useCallback(async () => {
+    setLoading(true);
+    setErroCarga(null);
+    try {
+      const res = await getGovernancaPrefeitaOverview();
+      setDados(res);
+    } catch {
+      setDados(null);
+      setErroCarga(
+        `Não foi possível consultar o painel executivo em ${getConfiguredApiBase()}/api/v1/governanca/prefeita-overview. Nenhum dado fictício foi preenchido; verifique se o backend FastAPI está ativo e tente novamente.`
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void carregarVisao();
+  }, [carregarVisao]);
+
+  const dataEmissao = useMemo(
+    () =>
+      new Date().toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      }),
+    []
+  );
+
+  const resumo = dados?.resumo_executivo;
+  const top5 = dados?.top_5_cobrancas ?? [];
+  const semaforoPastas = dados?.semaforo_pastas ?? [];
+
+  const pastasFiltradas = useMemo(() => {
+    return semaforoPastas.filter((pasta) => {
+      if (filtroTipo !== 'TODAS' && pasta.tipo !== filtroTipo) return false;
+      if (filtroStatus !== 'TODOS' && pasta.semaforo_status !== filtroStatus) return false;
+      return true;
+    });
+  }, [semaforoPastas, filtroTipo, filtroStatus]);
+
+  const contagemPorTipo = useMemo(
+    () => ({
+      todas: semaforoPastas.length || dados?.totais_secretarias.total_ativas || 25,
+      direta:
+        semaforoPastas.filter((p) => p.tipo === 'DIRETA').length ||
+        dados?.totais_secretarias.direta ||
+        21,
+      indireta:
+        semaforoPastas.filter((p) => p.tipo === 'INDIRETA').length ||
+        dados?.totais_secretarias.indireta ||
+        4,
+    }),
+    [semaforoPastas, dados]
+  );
+
+  const handleImprimirDespacho = () => {
+    window.print();
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* ==================== VISUALIZAÇÃO EM TELA (OCULTA NA IMPRESSÃO) ==================== */}
+      <div className="space-y-6 print:hidden">
+        {/* Cabeçalho */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              Visão da Prefeita
+            </h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Painel executivo das 25 Pastas da Prefeitura de Joinville (Direta e Indireta · IBGE
+              4209102), consolidando semáforo de desempenho, Gap para o Alvo, OKRs e alavancas
+              críticas
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => void carregarVisao()}
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              {loading ? 'Atualizando...' : 'Atualizar'}
+            </button>
+
+            <button
+              type="button"
+              disabled={loading || pastasFiltradas.length === 0}
+              onClick={handleImprimirDespacho}
+              title="Gera despacho executivo limpo para impressão/PDF com 1 página por Pasta exibida"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              Preparar Despacho (PDF)
+            </button>
+          </div>
+        </div>
+
+        {/* Estado de erro amigável */}
+        {!loading && erroCarga && (
+          <section
+            role="alert"
+            className="bg-white border border-amber-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-start gap-4"
+          >
+            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="space-y-2 flex-1">
+              <h2 className="text-sm font-semibold text-slate-900">
+                Painel executivo indisponível no momento
+              </h2>
+              <p className="text-xs text-slate-600 leading-relaxed">{erroCarga}</p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => void carregarVisao()}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Tentar novamente
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Cards Executivos */}
+        {loading ? (
+          <section
+            aria-label="Carregando indicadores executivos"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {[0, 1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 animate-pulse"
+              >
+                <div className="h-3.5 w-28 bg-slate-200 rounded" />
+                <div className="h-7 w-20 bg-slate-200 rounded" />
+                <div className="h-3 w-40 bg-slate-100 rounded" />
+              </div>
+            ))}
+          </section>
+        ) : (
+          dados && (
+            <section
+              aria-label="Resumo executivo das 25 Pastas"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            >
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Pastas Monitoradas</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                  {resumo?.total_pastas ?? dados.totais_secretarias.total_ativas}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  {dados.totais_secretarias.direta} Direta · {dados.totais_secretarias.indireta}{' '}
+                  Indireta
+                </p>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Pastas com Dados</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
+                  {resumo?.pastas_com_dados ?? 0}
+                  <span className="text-base font-normal text-slate-400">
+                    {' '}
+                    / {resumo?.total_pastas ?? dados.totais_secretarias.total_ativas}
+                  </span>
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  {resumo?.pastas_sem_dados ?? dados.totais_secretarias.total_ativas} Pastas sem
+                  vínculo (Sem dados)
+                </p>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Pastas com OKRs</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                  {resumo?.pastas_com_okr ?? 0}
+                  <span className="text-base font-normal text-slate-400">
+                    {' '}
+                    / {resumo?.total_pastas ?? dados.totais_secretarias.total_ativas}
+                  </span>
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  {resumo?.total_okrs ?? 0} objetivos estratégicos cadastrados
+                </p>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Alertas de Cobrança</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-700">
+                  {resumo?.total_alertas_cobranca ?? top5.length}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  {resumo?.alavancas_bloqueadas_alto_impacto ?? 0} alavancas bloqueadas de alto
+                  impacto
+                </p>
+              </div>
+            </section>
+          )
+        )}
+
+        {/* Bloco Top 5 Cobranças da Semana */}
+        {!loading && dados && (
+          <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Top 5 Cobranças da Semana
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Priorização automática dos itens mais críticos: maiores gaps abaixo do alvo
+                  (P50/P80) e alavancas operacionais bloqueadas ou em backlog de alto impacto
+                </p>
+              </div>
+              <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
+                Faixa 500k–1M hab.
+              </span>
+            </div>
+
+            {top5.length === 0 ? (
+              <div className="p-8 text-center">
+                <p className="text-sm font-medium text-slate-700">
+                  Nenhuma cobrança crítica identificada nos dados atuais.
+                </p>
+                <p className="text-xs text-slate-500 mt-1">
+                  Itens aparecem automaticamente quando há indicadores abaixo do alvo ou alavancas
+                  de alto impacto bloqueadas/em backlog.
+                </p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                      <th className="py-3 pl-5 pr-2 w-12">#</th>
+                      <th className="py-3 px-3">Pasta</th>
+                      <th className="py-3 px-3">Motivo da Cobrança · Alavanca / Indicador</th>
+                      <th className="py-3 px-3">Gap para o Alvo (P80)</th>
+                      <th className="py-3 pl-3 pr-5 text-right whitespace-nowrap">Prioridade</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-xs">
+                    {top5.map((item) => {
+                      const corMotivo =
+                        item.tipo_motivo === 'ALAVANCA_BLOQUEADA'
+                          ? 'text-rose-700 font-semibold'
+                          : item.tipo_motivo === 'GAP_ABAIXO_DO_ALVO'
+                          ? 'text-rose-700 font-semibold'
+                          : 'text-amber-700 font-semibold';
+
+                      return (
+                        <tr
+                          key={`${item.rank}-${item.pasta_sigla}-${item.titulo}`}
+                          className="hover:bg-slate-50 transition-colors"
+                        >
+                          <td className="py-3.5 pl-5 pr-2 align-top font-mono font-bold text-slate-400 tabular-nums">
+                            {String(item.rank).padStart(2, '0')}
+                          </td>
+                          <td className="py-3.5 px-3 align-top whitespace-nowrap">
+                            <p className="font-mono font-bold text-slate-900">{item.pasta_sigla}</p>
+                            <p className="text-[11px] text-slate-500 max-w-[170px] truncate">
+                              {item.pasta_nome}
+                            </p>
+                          </td>
+                          <td className="py-3.5 px-3 align-top">
+                            <p className="font-semibold text-slate-900 leading-snug">
+                              {item.titulo}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-slate-500">
+                              <span className={corMotivo}>{item.motivo_label}</span>
+                              {' · '}
+                              <span>{item.indicador_estrategico_nome}</span>
+                            </p>
+                          </td>
+                          <td className="py-3.5 px-3 align-top tabular-nums">
+                            <p className="font-medium text-slate-900 whitespace-nowrap">
+                              {formatarEsforcoAlvo(
+                                item.gap_para_p80,
+                                'P80',
+                                item.unidade,
+                                item.menor_e_melhor
+                              )}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-slate-500 font-mono whitespace-nowrap">
+                              {item.posicao_joinville !== null
+                                ? `${item.posicao_joinville}º/${item.n_municipios_calculo}`
+                                : 'Sem posição'}
+                              {item.ano_competencia ? ` · Ano ${item.ano_competencia}` : ''}
+                            </p>
+                          </td>
+                          <td className="py-3.5 pl-3 pr-5 align-top text-right whitespace-nowrap">
+                            <p className="font-mono font-bold text-sm text-rose-700 tabular-nums">
+                              {item.prioridade_score.toLocaleString('pt-BR', {
+                                minimumFractionDigits: 1,
+                                maximumFractionDigits: 1,
+                              })}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-slate-500">
+                              {item.status_esteira ?? ROTULO_STATUS_ALVO[item.status_alvo]}
+                            </p>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Bloco Semáforo das 25 Pastas */}
+        {!loading && dados && (
+          <section className="space-y-4">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">Semáforo das 25 Pastas</h2>
+                <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                  Exibindo {pastasFiltradas.length} de {semaforoPastas.length} Pastas · Pastas sem
+                  indicador ou OKR vinculado são exibidas explicitamente como Sem dados
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Filtro Direta / Indireta */}
+                <div
+                  role="group"
+                  aria-label="Filtrar Pastas por tipo de administração"
+                  className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                >
+                  {(
+                    [
+                      ['TODAS', `Todas (${contagemPorTipo.todas})`],
+                      ['DIRETA', `Direta (${contagemPorTipo.direta})`],
+                      ['INDIRETA', `Indireta (${contagemPorTipo.indireta})`],
+                    ] as const
+                  ).map(([valor, rotulo]) => (
+                    <button
+                      key={valor}
+                      type="button"
+                      onClick={() => setFiltroTipo(valor)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                        filtroTipo === valor
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {rotulo}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Filtro Status do Semáforo */}
+                <div
+                  role="group"
+                  aria-label="Filtrar Pastas por status do semáforo"
+                  className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                >
+                  {(
+                    [
+                      ['TODOS', 'Status: Todos'],
+                      [
+                        'VERMELHO',
+                        `Vermelho (${resumo?.semaforo_contagem.VERMELHO ?? 0})`,
+                      ],
+                      [
+                        'AMARELO',
+                        `Amarelo (${resumo?.semaforo_contagem.AMARELO ?? 0})`,
+                      ],
+                      [
+                        'VERDE',
+                        `Verde (${resumo?.semaforo_contagem.VERDE ?? 0})`,
+                      ],
+                      [
+                        'SEM_DADOS',
+                        `Sem dados (${resumo?.semaforo_contagem.SEM_DADOS ?? 0})`,
+                      ],
+                    ] as const
+                  ).map(([valor, rotulo]) => (
+                    <button
+                      key={valor}
+                      type="button"
+                      onClick={() => setFiltroStatus(valor)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                        filtroStatus === valor
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {rotulo}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {pastasFiltradas.length === 0 ? (
+              <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
+                <p className="text-sm font-medium text-slate-700">
+                  Nenhuma Pasta encontrada para os filtros selecionados.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFiltroTipo('TODAS');
+                    setFiltroStatus('TODOS');
+                  }}
+                  className="text-xs font-medium text-teal-700 hover:text-teal-800"
+                >
+                  Limpar filtros
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                {pastasFiltradas.map((pasta) => (
+                  <article
+                    key={pasta.id}
+                    className={`border rounded-xl p-4 space-y-2.5 transition-colors ${
+                      SUPERFICIE_SEMAFORO[pasta.semaforo_status]
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-mono text-sm font-bold text-slate-900">{pasta.sigla}</h3>
+                      <span className="text-[11px] text-slate-500">
+                        {pasta.tipo === 'DIRETA' ? 'Direta' : 'Indireta'}
+                      </span>
+                    </div>
+
+                    <p className="text-xs font-medium text-slate-700 leading-snug line-clamp-2 min-h-[2rem]">
+                      {pasta.nome}
+                    </p>
+
+                    <div className="pt-2 border-t border-slate-200/70 space-y-1">
+                      <p className={`text-xs ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
+                        {ROTULO_SEMAFORO[pasta.semaforo_status]}
+                      </p>
+                      <p className="text-[11px] text-slate-600 leading-snug">
+                        {pasta.semaforo_motivo}
+                      </p>
+                    </div>
+
+                    <p className="text-[11px] text-slate-500 font-mono tabular-nums pt-0.5">
+                      {pasta.total_indicadores_monitorados} ind. · {pasta.total_alavancas} alav. ·{' '}
+                      {pasta.total_okrs} OKRs
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+      </div>
+
+      {/* ==================== LAYOUT DE IMPRESSÃO (1 PÁGINA POR PASTA) ==================== */}
+      {!loading && dados && pastasFiltradas.length > 0 && (
+        <div className="hidden print:block text-slate-900">
+          {pastasFiltradas.map((pasta: ApiPrefeitaSemaforoPasta, idx: number) => {
+            const isLast = idx === pastasFiltradas.length - 1;
+            return (
+              <section
+                key={`print-${pasta.id}`}
+                className={`bg-white p-6 space-y-5 ${isLast ? '' : 'break-after-page'}`}
+              >
+                {/* Cabeçalho institucional do despacho */}
+                <header className="pb-4 border-b border-slate-300 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-medium text-slate-500">
+                      Prefeitura de Joinville (IBGE 4209102) · Despacho Executivo — Visão da
+                      Prefeita
+                    </p>
+                    <h2 className="mt-1 text-xl font-bold text-slate-900">
+                      <span className="font-mono">{pasta.sigla}</span> — {pasta.nome}
+                    </h2>
+                    <p className="mt-1 text-xs text-slate-600">
+                      Administração {pasta.tipo === 'DIRETA' ? 'Direta' : 'Indireta'} · Emitido em{' '}
+                      <span className="font-mono">{dataEmissao}</span>
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-[11px] text-slate-500">Semáforo Executivo</p>
+                    <p className={`text-sm ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
+                      {ROTULO_SEMAFORO_CURTO[pasta.semaforo_status]}
+                    </p>
+                    <p className="text-[11px] text-slate-600 max-w-[200px]">
+                      {pasta.semaforo_motivo}
+                    </p>
+                  </div>
+                </header>
+
+                {/* Resumo numérico da Pasta */}
+                <div className="grid grid-cols-4 gap-3 text-xs">
+                  <div className="border border-slate-200 rounded-lg p-3">
+                    <p className="text-slate-500">Indicadores monitorados</p>
+                    <p className="mt-1 text-lg font-bold font-mono tabular-nums">
+                      {pasta.total_indicadores_monitorados}
+                    </p>
+                  </div>
+                  <div className="border border-slate-200 rounded-lg p-3">
+                    <p className="text-slate-500">Abaixo do alvo</p>
+                    <p className="mt-1 text-lg font-bold font-mono tabular-nums">
+                      {pasta.total_indicadores_abaixo_alvo}
+                    </p>
+                  </div>
+                  <div className="border border-slate-200 rounded-lg p-3">
+                    <p className="text-slate-500">Alavancas bloqueadas (Alto)</p>
+                    <p className="mt-1 text-lg font-bold font-mono tabular-nums">
+                      {pasta.alavancas_bloqueadas_alto_impacto}
+                    </p>
+                  </div>
+                  <div className="border border-slate-200 rounded-lg p-3">
+                    <p className="text-slate-500">OKRs cadastrados</p>
+                    <p className="mt-1 text-lg font-bold font-mono tabular-nums">
+                      {pasta.total_okrs}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Indicadores Estratégicos e Gap para o Alvo */}
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold text-slate-900">
+                    Indicadores Estratégicos e Gap para o Alvo (Faixa 500k–1M hab.)
+                  </h3>
+                  {pasta.indicadores.length === 0 ? (
+                    <p className="text-xs text-slate-600 border border-slate-200 rounded-lg p-3">
+                      Nenhum indicador público vinculado a esta Pasta até o momento (Sem dados —
+                      lacuna registrada sem estimativa).
+                    </p>
+                  ) : (
+                    <table className="w-full text-left border-collapse text-xs border border-slate-200">
+                      <thead>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                          <th className="py-2 px-3">Indicador · Ano</th>
+                          <th className="py-2 px-3 text-right">Joinville</th>
+                          <th className="py-2 px-3 text-right">Mediana / P80</th>
+                          <th className="py-2 px-3">Esforço para o P80</th>
+                          <th className="py-2 px-3 text-right">Amostra</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {pasta.indicadores.map((ind) => (
+                          <tr key={ind.indicador_codigo}>
+                            <td className="py-2 px-3">
+                              <span className="font-medium">{ind.nome}</span>
+                              {ind.ano_competencia ? ` (Ano ${ind.ano_competencia})` : ''}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {formatarValor(ind.valor_base, ind.unidade)}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {formatarValor(ind.mediana, ind.unidade)} /{' '}
+                              {formatarValor(ind.p80, ind.unidade)}
+                            </td>
+                            <td className="py-2 px-3 tabular-nums">
+                              {formatarEsforcoAlvo(
+                                ind.gap_para_p80,
+                                'P80',
+                                ind.unidade,
+                                ind.menor_e_melhor
+                              )}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {ind.n_municipios_calculo}/{ind.total_municipios_faixa}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+
+                {/* Alavancas Operacionais (Joinville 360 / FEPESE) */}
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold text-slate-900">
+                    Alavancas Operacionais (Matriz de Impacto)
+                  </h3>
+                  {pasta.alavancas.length === 0 ? (
+                    <p className="text-xs text-slate-600 border border-slate-200 rounded-lg p-3">
+                      Nenhuma alavanca operacional vinculada a esta Pasta.
+                    </p>
+                  ) : (
+                    <table className="w-full text-left border-collapse text-xs border border-slate-200">
+                      <thead>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                          <th className="py-2 px-3">Alavanca Operacional</th>
+                          <th className="py-2 px-3">Esteira</th>
+                          <th className="py-2 px-3">Impacto</th>
+                          <th className="py-2 px-3 text-right">Score</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {pasta.alavancas.map((alav, aIdx) => (
+                          <tr key={`${alav.id ?? aIdx}`}>
+                            <td className="py-2 px-3 font-medium">
+                              {alav.indicador_operacional}
+                            </td>
+                            <td className="py-2 px-3">{alav.status_esteira}</td>
+                            <td className="py-2 px-3">
+                              {alav.nivel_impacto} (peso {alav.peso_impacto})
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {alav.score_prioridade.toLocaleString('pt-BR', {
+                                minimumFractionDigits: 1,
+                                maximumFractionDigits: 1,
+                              })}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+
+                {/* OKRs da Pasta */}
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold text-slate-900">OKRs da Pasta</h3>
+                  {pasta.okrs.length === 0 ? (
+                    <p className="text-xs text-slate-600 border border-slate-200 rounded-lg p-3">
+                      Nenhum OKR cadastrado para esta Pasta.
+                    </p>
+                  ) : (
+                    <ul className="border border-slate-200 rounded-lg divide-y divide-slate-200 text-xs">
+                      {pasta.okrs.map((okr) => (
+                        <li key={okr.id} className="py-2 px-3 flex justify-between gap-3">
+                          <span className="font-medium">{okr.titulo}</span>
+                          <span className="font-mono text-slate-600 whitespace-nowrap">
+                            {okr.ciclo_referencia} · {okr.status} · {okr.total_key_results} KRs
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Espaço limpo para anotações do despacho */}
+                <div className="pt-2 space-y-3">
+                  <h3 className="text-xs font-semibold text-slate-900">
+                    Encaminhamentos e Decisões do Despacho
+                  </h3>
+                  <div className="space-y-5 pt-2">
+                    <div className="border-b border-slate-300 h-4" />
+                    <div className="border-b border-slate-300 h-4" />
+                    <div className="border-b border-slate-300 h-4" />
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
