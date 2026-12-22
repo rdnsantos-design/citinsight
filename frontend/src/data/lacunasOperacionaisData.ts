@@ -701,6 +701,7 @@ export function calcularLacunasOperacionais(
             grupo: ind.grupo,
             indiceId: idx.id,
             status: ind.status,
+            pastaPrincipal: ind.pastaPrincipal,
           }),
           qtdVinculos: vinculosEncontrados.length,
           vinculos: vinculosEncontrados,
@@ -744,6 +745,7 @@ export function calcularLacunasOperacionais(
           grupo: ind.grupo,
           indiceId: idx.id,
           status,
+          pastaPrincipal: ind.pastaPrincipal,
         }),
         qtdVinculos: vinculosEncontrados.length,
         vinculos: vinculosEncontrados,
@@ -758,6 +760,8 @@ export function calcularLacunasOperacionais(
     if (b.alavancagem.qtdIndicesSobrepostos !== a.alavancagem.qtdIndicesSobrepostos) {
       return b.alavancagem.qtdIndicesSobrepostos - a.alavancagem.qtdIndicesSobrepostos;
     }
+    const diffClp = (b.alavancagem.alertaClp ? 1 : 0) - (a.alavancagem.alertaClp ? 1 : 0);
+    if (diffClp !== 0) return diffClp;
     const diffStatus = ORDEM_STATUS_CEGUEIRA[a.status] - ORDEM_STATUS_CEGUEIRA[b.status];
     if (diffStatus !== 0) return diffStatus;
     return a.nome.localeCompare(b.nome, 'pt-BR');

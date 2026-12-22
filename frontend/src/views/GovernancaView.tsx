@@ -40,6 +40,10 @@ import {
   gerarRascunhoOkrIndicador,
   type FaixaSobreposicao,
 } from '../data/pesosIndicesData';
+import {
+  CLP_2025_JOINVILLE,
+  PILARES_CLP_2025_ABAIXO_100,
+} from '../data/clp2025Data';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
 type ModoListaLacunas = 'ALAVANCAGEM' | 'POR_PASTA';
@@ -69,11 +73,14 @@ function formatarValorIndicador(valor: number | null, unidade: string): string {
 }
 
 function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
+  if (faixa === 'OURO_5') {
+    return 'border-amber-400 bg-amber-100/90 text-amber-950';
+  }
   if (faixa === 'CRITICO_4') {
     return 'border-rose-300 bg-rose-50 text-rose-900';
   }
   if (faixa === 'ALTO_2_3') {
-    return 'border-amber-300 bg-amber-50 text-amber-900';
+    return 'border-amber-200 bg-amber-50/70 text-amber-900';
   }
   return 'border-slate-200 bg-slate-50 text-slate-600';
 }
@@ -102,6 +109,7 @@ export const GovernancaView: React.FC = () => {
   const [filtroIndiceLacuna, setFiltroIndiceLacuna] = useState<FiltroIndiceLacuna>('TODOS');
   const [filtroPastaLacuna, setFiltroPastaLacuna] = useState<string>('TODAS');
   const [modoListaLacunas, setModoListaLacunas] = useState<ModoListaLacunas>('ALAVANCAGEM');
+  const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState<boolean>(false);
   const [filtroCoberturaDetalhePasta, setFiltroCoberturaDetalhePasta] =
     useState<FiltroCoberturaLacuna>('TODOS');
 
@@ -1023,6 +1031,14 @@ export const GovernancaView: React.FC = () => {
                                       >
                                         {top.alavancagem.tagSobreposicao}
                                       </span>
+                                      {top.alavancagem.alertaClp && (
+                                        <span
+                                          title={`CLP 2025: ${top.alavancagem.alertaClp.pilarNome} (${top.alavancagem.alertaClp.colocacao}º · +${top.alavancagem.alertaClp.bonusPontos} pts)`}
+                                          className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
+                                        >
+                                          Alerta CLP
+                                        </span>
+                                      )}
                                       {top.alavancagem.alertaInvestimento && (
                                         <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
                                           {top.alavancagem.alertaInvestimento}
@@ -1103,6 +1119,14 @@ export const GovernancaView: React.FC = () => {
                                     >
                                       {ind.alavancagem.tagSobreposicao}
                                     </span>
+                                    {ind.alavancagem.alertaClp && (
+                                      <span
+                                        title={`CLP 2025: ${ind.alavancagem.alertaClp.pilarNome} (${ind.alavancagem.alertaClp.colocacao}º · +${ind.alavancagem.alertaClp.bonusPontos} pts)`}
+                                        className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
+                                      >
+                                        Alerta CLP
+                                      </span>
+                                    )}
                                     {ind.status === 'PRONTO' ? (
                                       <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800 whitespace-nowrap">
                                         Pronto (FEPESE)
@@ -1635,12 +1659,13 @@ export const GovernancaView: React.FC = () => {
                   {FORMULA_ALAVANCAGEM_RESUMO.titulo}
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Priorização transparente por retorno nos 4 rankings oficiais ativos na v0.1 (
-                  {lacunasOperacionais.totais.totalAnalisado} indicadores).
+                  Priorização transparente por retorno nos 5 índices de referência (4 ativos na
+                  matriz de {lacunasOperacionais.totais.totalAnalisado} indicadores + CLP 2025 — 6ª
+                  Edição).
                 </p>
               </div>
               <span className="inline-flex items-center px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md border border-teal-200 bg-teal-50 text-teal-900 self-start lg:self-auto">
-                Alavancagem = Peso × Sobreposição entre Índices × Status (0–100)
+                {FORMULA_ALAVANCAGEM_RESUMO.formula}
               </span>
             </div>
 
@@ -1656,11 +1681,15 @@ export const GovernancaView: React.FC = () => {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 pt-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2.5 pt-0.5">
               {METODOLOGIA_INDICES_V01.map((idx) => (
                 <div
                   key={idx.id}
-                  className="rounded-lg border border-slate-200/90 bg-white p-2.5 space-y-1"
+                  className={`rounded-lg border p-2.5 space-y-1 ${
+                    idx.id === 'clp-2025'
+                      ? 'border-teal-300 bg-teal-50/40'
+                      : 'border-slate-200/90 bg-white'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="text-xs font-semibold text-slate-900">{idx.nome}</span>
@@ -1670,6 +1699,207 @@ export const GovernancaView: React.FC = () => {
                   <p className="text-[10px] text-slate-500 leading-snug">{idx.metodoCalculo}</p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* ==================== CLP 2025 (6ª EDIÇÃO) — DADOS CONSOLIDADOS DE JOINVILLE ==================== */}
+          <section
+            aria-label="CLP 2025 6ª Edição Dados Consolidados Joinville"
+            className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+          >
+            <div className="px-4 py-3.5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-semibold text-slate-900">
+                    {CLP_2025_JOINVILLE.titulo}
+                  </h2>
+                  <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-semibold rounded border border-teal-200 bg-teal-50 text-teal-900">
+                    5º Índice de Referência · Modelo Joinville ({CLP_2025_JOINVILLE.ibge})
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-0.5 tabular-nums">
+                  {CLP_2025_JOINVILLE.totalIndicadores} indicadores ·{' '}
+                  {CLP_2025_JOINVILLE.totalPilares} pilares · {CLP_2025_JOINVILLE.totalDimensoes}{' '}
+                  dimensões · {CLP_2025_JOINVILLE.totalMunicipios} municípios ·{' '}
+                  <span className="font-semibold text-slate-900">
+                    Ranking Geral: {CLP_2025_JOINVILLE.geral.colocacao}º
+                  </span>{' '}
+                  (nota{' '}
+                  {CLP_2025_JOINVILLE.geral.nota.toLocaleString('pt-BR', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                  , Δ {CLP_2025_JOINVILLE.geral.delta})
+                </p>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filtrar pilares do CLP 2025"
+                className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto"
+              >
+                <button
+                  type="button"
+                  onClick={() => setApenasPilaresClpCriticos(false)}
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    !apenasPilaresClpCriticos
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Todos os 13 pilares
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setApenasPilaresClpCriticos(true)}
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    apenasPilaresClpCriticos
+                      ? 'bg-white text-rose-800 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Abaixo de 100º ({PILARES_CLP_2025_ABAIXO_100.length})
+                </button>
+              </div>
+            </div>
+
+            {/* 3 Dimensões + Faixa de Alerta dos 6 Pilares abaixo de 100º */}
+            <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/50 space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {CLP_2025_JOINVILLE.dimensoes.map((dim) => (
+                  <div
+                    key={dim.nome}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                  >
+                    <div>
+                      <p className="text-[11px] text-slate-500">Dimensão</p>
+                      <p className="font-semibold text-slate-900">{dim.nome}</p>
+                    </div>
+                    <div className="text-right font-mono tabular-nums">
+                      <p className="font-bold text-slate-900">{dim.colocacao}º</p>
+                      <p className="text-[11px] text-slate-600">
+                        {dim.nota.toLocaleString('pt-BR', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}{' '}
+                        <span className="text-rose-700">({dim.delta})</span>
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-lg border border-rose-200 bg-rose-50/60 px-3 py-2 text-[11px] text-rose-950 flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold">
+                  Pilares abaixo da 100ª posição ({PILARES_CLP_2025_ABAIXO_100.length}):
+                </span>
+                {PILARES_CLP_2025_ABAIXO_100.map((p) => (
+                  <span
+                    key={p.id}
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-rose-200 bg-white font-mono text-[10px] text-rose-900"
+                  >
+                    <span className="font-sans font-medium">{p.nome}</span>
+                    <span className="font-bold">{p.colocacao}º</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Tabela compacta dos 13 pilares */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-medium text-slate-500">
+                    <th className="py-2 pl-4 pr-3">Pilar (CLP 2025)</th>
+                    <th className="py-2 px-3 whitespace-nowrap">Dimensão</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">Peso</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">Ind.</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">Nota</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">Posição</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">Delta</th>
+                    <th className="py-2 pl-3 pr-4 whitespace-nowrap">Pasta Principal</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {(apenasPilaresClpCriticos
+                    ? PILARES_CLP_2025_ABAIXO_100
+                    : CLP_2025_JOINVILLE.pilares
+                  ).map((pilar) => {
+                    const ehSitec = pilar.pastaPrincipal.includes('SITEC');
+                    return (
+                      <tr
+                        key={pilar.id}
+                        className={
+                          pilar.abaixoPosicao100
+                            ? 'bg-rose-50/45 hover:bg-rose-50/80'
+                            : 'hover:bg-slate-50'
+                        }
+                      >
+                        <td className="py-2 pl-4 pr-3">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-medium text-slate-900">{pilar.nome}</span>
+                            {pilar.abaixoPosicao100 && (
+                              <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-white text-rose-800 whitespace-nowrap">
+                                &gt; 100º
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-2 px-3 whitespace-nowrap text-slate-600">
+                          {pilar.dimensao}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-700 whitespace-nowrap">
+                          {pilar.pesoPct.toLocaleString('pt-BR', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                          %
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-600">
+                          {pilar.numIndicadores}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-900">
+                          {pilar.nota.toLocaleString('pt-BR', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono font-bold tabular-nums whitespace-nowrap">
+                          <span
+                            className={
+                              pilar.abaixoPosicao100 ? 'text-rose-800' : 'text-slate-900'
+                            }
+                          >
+                            {pilar.colocacao}º
+                          </span>
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono font-semibold tabular-nums whitespace-nowrap">
+                          <span
+                            className={
+                              pilar.delta > 0
+                                ? 'text-emerald-700'
+                                : pilar.delta < 0
+                                  ? 'text-rose-700'
+                                  : 'text-slate-500'
+                            }
+                          >
+                            {pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta}
+                          </span>
+                        </td>
+                        <td className="py-2 pl-3 pr-4 whitespace-nowrap">
+                          <span
+                            className={`font-mono font-bold ${
+                              ehSitec ? 'text-teal-800' : 'text-slate-900'
+                            }`}
+                          >
+                            {pilar.pastaPrincipal}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </section>
 
@@ -2120,13 +2350,23 @@ export const GovernancaView: React.FC = () => {
                               </span>
                             </td>
                             <td className="py-2.5 px-3 align-top whitespace-nowrap">
-                              <span
-                                className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${classeTagSobreposicao(
-                                  item.alavancagem.faixaSobreposicao
-                                )}`}
-                              >
-                                {item.alavancagem.tagSobreposicao}
-                              </span>
+                              <div className="flex flex-col items-start gap-1">
+                                <span
+                                  className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${classeTagSobreposicao(
+                                    item.alavancagem.faixaSobreposicao
+                                  )}`}
+                                >
+                                  {item.alavancagem.tagSobreposicao}
+                                </span>
+                                {item.alavancagem.alertaClp && (
+                                  <span
+                                    title={`CLP 2025: ${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º · +${item.alavancagem.alertaClp.bonusPontos} pts)`}
+                                    className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
+                                  >
+                                    Alerta CLP
+                                  </span>
+                                )}
+                              </div>
                             </td>
                             <td className="py-2.5 px-3 align-top whitespace-nowrap">
                               {item.status === 'PRONTO' ? (
@@ -2158,6 +2398,9 @@ export const GovernancaView: React.FC = () => {
                               <p className="text-[10px] font-mono text-slate-500 mt-0.5">
                                 Peso {item.alavancagem.pesoNivel} ({item.alavancagem.pesoValor}) ×{' '}
                                 {item.alavancagem.qtdIndicesSobrepostos} í. ({item.alavancagem.indicesImpactados.join(', ')})
+                                {item.alavancagem.alertaClp
+                                  ? ` · +${item.alavancagem.bonusClp} pts CLP (${item.alavancagem.alertaClp.pilarNome} ${item.alavancagem.alertaClp.colocacao}º)`
+                                  : ''}
                               </p>
                               <div className="mt-1.5">
                                 <button
@@ -2269,13 +2512,23 @@ export const GovernancaView: React.FC = () => {
                                   )}
                                 </td>
                                 <td className="py-2.5 px-3 align-top whitespace-nowrap w-36">
-                                  <span
-                                    className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${classeTagSobreposicao(
-                                      item.alavancagem.faixaSobreposicao
-                                    )}`}
-                                  >
-                                    {item.alavancagem.tagSobreposicao}
-                                  </span>
+                                  <div className="flex flex-col items-start gap-1">
+                                    <span
+                                      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${classeTagSobreposicao(
+                                        item.alavancagem.faixaSobreposicao
+                                      )}`}
+                                    >
+                                      {item.alavancagem.tagSobreposicao}
+                                    </span>
+                                    {item.alavancagem.alertaClp && (
+                                      <span
+                                        title={`CLP 2025: ${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º · +${item.alavancagem.alertaClp.bonusPontos} pts)`}
+                                        className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
+                                      >
+                                        Alerta CLP
+                                      </span>
+                                    )}
+                                  </div>
                                 </td>
                                 <td className="py-2.5 px-3 align-top whitespace-nowrap w-44">
                                   {item.status === 'PRONTO' ? (
@@ -2757,6 +3010,12 @@ export const GovernancaView: React.FC = () => {
                 >
                   {okrModalItem.alavancagem.tagSobreposicao}
                 </span>
+                {okrModalItem.alavancagem.alertaClp && (
+                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-rose-300 bg-rose-50 text-rose-900">
+                    Alerta CLP · {okrModalItem.alavancagem.alertaClp.pilarNome} (
+                    {okrModalItem.alavancagem.alertaClp.colocacao}º)
+                  </span>
+                )}
                 {okrModalItem.status === 'PRONTO' ? (
                   <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800">
                     PRONTO · Painel entregue FEPESE
@@ -2776,8 +3035,11 @@ export const GovernancaView: React.FC = () => {
                 <span className="font-semibold text-slate-800">Base do cálculo:</span> Peso{' '}
                 {okrModalItem.alavancagem.pesoNivel} ({okrModalItem.alavancagem.pesoValor}) ×{' '}
                 {okrModalItem.alavancagem.qtdIndicesSobrepostos} índice(s) (
-                {okrModalItem.alavancagem.indicesImpactados.join(', ')}) ·{' '}
-                {okrModalItem.notaCobertura}
+                {okrModalItem.alavancagem.indicesImpactados.join(', ')})
+                {okrModalItem.alavancagem.alertaClp
+                  ? ` + Alerta CLP (+${okrModalItem.alavancagem.bonusClp} pts · ${okrModalItem.alavancagem.alertaClp.pilarNome} ${okrModalItem.alavancagem.alertaClp.colocacao}º)`
+                  : ''}{' '}
+                · {okrModalItem.notaCobertura}
               </p>
 
               {/* Campos editáveis do OKR */}

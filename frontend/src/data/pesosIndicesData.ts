@@ -1,10 +1,11 @@
 import type { IndiceLacunaId, StatusCoberturaOperacional } from './lacunasOperacionaisData';
+import { PILARES_CLP_2025_ABAIXO_100 } from './clp2025Data';
 
 export type PesoRelativoNivel = 'ALTO' | 'MEDIO' | 'BAIXO';
-export type FaixaSobreposicao = 'CRITICO_4' | 'ALTO_2_3' | 'PONTUAL_1';
+export type FaixaSobreposicao = 'OURO_5' | 'CRITICO_4' | 'ALTO_2_3' | 'PONTUAL_1';
 
 export interface MetodologiaIndiceResumo {
-  id: IndiceLacunaId;
+  id: IndiceLacunaId | 'clp-2025';
   nome: string;
   organizacao: string;
   estrutura: string;
@@ -50,6 +51,15 @@ export const METODOLOGIA_INDICES_V01: readonly MetodologiaIndiceResumo[] = [
     escala: '0–1',
     totalIndicadores: 15,
   },
+  {
+    id: 'clp-2025',
+    nome: 'CLP 2025 (6ª Ed.)',
+    organizacao: 'CLP — Centro de Liderança Pública',
+    estrutura: '3 dimensões → 13 pilares → 65 indicadores (429 municípios)',
+    metodoCalculo: 'Média ponderada pelos pesos oficiais dos 13 pilares (100%)',
+    escala: '0–100',
+    totalIndicadores: 65,
+  },
 ];
 
 export const PESO_VALOR: Record<PesoRelativoNivel, number> = {
@@ -64,24 +74,33 @@ export const FATOR_STATUS_ALAVANCAGEM: Record<StatusCoberturaOperacional, number
   PRONTO: 0.55,
 };
 
+export const BONUS_ALERTA_CLP_PONTOS = 10;
+
 export const FORMULA_ALAVANCAGEM_RESUMO = {
   titulo: 'Metodologia & Priorização de Investimento',
-  formula: 'Alavancagem (0–100) = (Peso × Sobreposição entre Índices × Status) ÷ 12 × 100',
+  formula: 'Alavancagem (5 índices) = Peso × Sobreposição × Status + Alerta CLP (>100º)',
   fatores: [
     {
       rotulo: 'Peso relativo no índice',
       detalhe: 'ALTO = 3 · MÉDIO = 2 · BAIXO = 1',
     },
     {
-      rotulo: 'Sobreposição entre os 4 índices',
-      detalhe: '4 índices (×4) · 2–3 índices (×2 ou ×3) · 1 índice (×1)',
+      rotulo: 'Sobreposição nos 5 índices',
+      detalhe: 'Ouro · 5 índices (×5) · Crítico · 4 índices (×4) · Alto · 2–3 índices · Pontual · 1 índice',
     },
     {
-      rotulo: 'Prioridade de lacuna (Status FEPESE)',
-      detalhe: 'Cegueira/Inexistente (×1,00) · Backlog FEPESE (×0,85) · Pronto (×0,55)',
+      rotulo: 'Status FEPESE + Alerta CLP (>100º)',
+      detalhe: 'Cegueira (×1,00) · Backlog (×0,85) · Pronto (×0,55) · +10 pts (teto 100) nos 6 pilares > 100º',
     },
   ],
 } as const;
+
+export interface AlertaClpDetalhe {
+  pilarId: string;
+  pilarNome: string;
+  colocacao: number;
+  bonusPontos: number;
+}
 
 export interface CalculoAlavancagemIndicador {
   pesoNivel: PesoRelativoNivel;
@@ -90,7 +109,10 @@ export interface CalculoAlavancagemIndicador {
   indicesImpactados: string[];
   faixaSobreposicao: FaixaSobreposicao;
   tagSobreposicao: string;
+  indicadorOuro: boolean;
   fatorStatus: number;
+  bonusClp: number;
+  alertaClp: AlertaClpDetalhe | null;
   scoreAlavancagem: number;
   alertaInvestimento: string | null;
 }
@@ -99,98 +121,140 @@ interface RegraTemaAlavancagem {
   padrao: RegExp;
   pesoNivel: PesoRelativoNivel;
   indicesImpactados: string[];
+  indicadorOuro?: boolean;
+  pilarClpCriticoId?: string;
 }
 
+const MAPA_PILARES_CLP_CRITICOS = new Map(
+  PILARES_CLP_2025_ABAIXO_100.map((p) => [p.id, p] as const)
+);
+
 const REGRAS_TEMA_ALAVANCAGEM: readonly RegraTemaAlavancagem[] = [
-  // ===== 4 ÍNDICES (IPS + CSC + IEGM + IDGM) — Máxima alavancagem =====
+  // ===== INDICADORES OURO (5 ÍNDICES: IPS + CSC + IEGM + IDGM + CLP) =====
   {
     padrao: /abastecimento de água|acesso.*água|domicílios.*água|rede de água|água potável/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
+    pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /perdas? de água|perda na distribuição|perdas? hídric/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
+    pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /coleta de esgoto|tratamento de esgoto|esgotamento sanit|esgoto tratado|esgoto adequado/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
+    pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /resíduos sólidos|coleta de lixo|coleta seletiva|aterro|i-amb/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
+    pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /mortalidade infantil|mortalidade de crianças/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
-  },
-  {
-    padrao: /ideb|i-educ/i,
-    pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
   },
   {
     padrao: /atenção básica|atenção primária|csap|i-saúde/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
+    pilarClpCriticoId: 'acesso-saude',
+  },
+  {
+    padrao: /ideb|i-educ/i,
+    pesoNivel: 'ALTO',
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
   },
 
-  // ===== 3 ÍNDICES — Alta sobreposição =====
+  // ===== INDICADORES OURO / CRÍTICO (4 ÍNDICES — INCLUINDO CLP 2025) =====
   {
     padrao: /homicíd|assassinat|feminicíd/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
   },
   {
     padrao: /mortes.*trânsito|acidente.*transporte/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024', 'CLP 2025'],
+    indicadorOuro: true,
+  },
+  {
+    padrao: /banda larga|internet móvel|4g|5g|serviços? digita|governo digital|cibersegurança|i-govti|conectividade|fibra|telecom/i,
+    pesoNivel: 'ALTO',
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2025'],
+    pilarClpCriticoId: 'telecomunicacoes',
   },
   {
     padrao: /creche|0–3 anos|0 a 3|educação infantil|pré-escola/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['CSC 2026', 'IEGM', 'IDGM 2024'],
+    indicesImpactados: ['CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    pilarClpCriticoId: 'acesso-educacao',
   },
   {
     padrao: /pré-natal|dcnt|doenças crônicas não transmissíveis/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'IEGM', 'IDGM 2024'],
-  },
-  {
-    padrao: /banda larga|internet móvel|4g|5g|serviços? digita|governo digital|cibersegurança|i-govti|conectividade|fibra/i,
-    pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM'],
+    indicesImpactados: ['IPS 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    pilarClpCriticoId: 'acesso-saude',
   },
   {
     padrao: /vacinal|imunização|polio/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2025'],
+    pilarClpCriticoId: 'acesso-saude',
   },
   {
     padrao: /emissões|gases de efeito estufa|gee|desmatamento|áreas verdes|queimadas|clima|energia renovável/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2025'],
+  },
+
+  // ===== 2–3 ÍNDICES — ALTA SOBREPOSIÇÃO =====
+  {
+    padrao: /capag|receita|orçament|despesas de capital|i-fiscal|i-plan|sustentabilidade fiscal/i,
+    pesoNivel: 'ALTO',
+    indicesImpactados: ['CSC 2026', 'IEGM', 'CLP 2025'],
+    pilarClpCriticoId: 'sustentabilidade-fiscal',
+  },
+  {
+    padrao: /ensino superior|empregados.*superior|qualificação|capital humano|pós-gradua/i,
+    pesoNivel: 'MEDIO',
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    pilarClpCriticoId: 'capital-humano',
+  },
+  {
+    padrao: /abandono|matrícula|idade escolar|dispositivos digitais|escolas.*banda larga/i,
+    pesoNivel: 'MEDIO',
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    pilarClpCriticoId: 'acesso-educacao',
+  },
+  {
+    padrao: /leitos|médicos|enfermagem|prontuário/i,
+    pesoNivel: 'MEDIO',
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    pilarClpCriticoId: 'acesso-saude',
   },
   {
     padrao: /transporte coletivo|mobilidade|ciclov|déficit habitacional|habitação|moradia|favela|i-cidade|alagament|inunda|ameaças naturais|desastres/i,
     pesoNivel: 'ALTO',
     indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM'],
   },
-
-  // ===== 2 ÍNDICES — Sobreposição moderada =====
-  {
-    padrao: /capag|receita|orçament|despesas de capital|i-fiscal|i-plan|sustentabilidade fiscal/i,
-    pesoNivel: 'ALTO',
-    indicesImpactados: ['CSC 2026', 'IEGM'],
-  },
   {
     padrao: /emprego|empresas|renda|pib|produto per capita|abertura de empresas|inovação|economia criativa/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
   },
   {
     padrao: /violência.*mulher|cadúnico|situação de rua|sem-teto|vulnerabilidade|ivcad|serviços sociais/i,
@@ -198,12 +262,7 @@ const REGRAS_TEMA_ALAVANCAGEM: readonly RegraTemaAlavancagem[] = [
     indicesImpactados: ['IPS 2026', 'CSC 2026'],
   },
   {
-    padrao: /suicíd|obesidade|insegurança alimentar|subnutrição|leitos|médicos|enfermagem|prontuário/i,
-    pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026'],
-  },
-  {
-    padrao: /abandono|matrícula|professor|alunos por turma|ensino superior|dispositivos digitais/i,
+    padrao: /suicíd|obesidade|insegurança alimentar|subnutrição|professor|alunos por turma/i,
     pesoNivel: 'MEDIO',
     indicesImpactados: ['IPS 2026', 'CSC 2026'],
   },
@@ -221,12 +280,16 @@ export function calcularAlavancagemIndicador(params: {
   grupo: string;
   indiceId: IndiceLacunaId;
   status: StatusCoberturaOperacional;
+  pastaPrincipal?: string;
 }): CalculoAlavancagemIndicador {
   const texto = `${params.nome} ${params.grupo}`;
   const indiceAtual = INDICE_ROTULO[params.indiceId];
 
-  let pesoNivel: PesoRelativoNivel = params.indiceId === 'iegm-2024' || params.indiceId === 'idgm-2024' ? 'MEDIO' : 'BAIXO';
+  let pesoNivel: PesoRelativoNivel =
+    params.indiceId === 'iegm-2024' || params.indiceId === 'idgm-2024' ? 'MEDIO' : 'BAIXO';
   let indicesImpactados: string[] = [indiceAtual];
+  let indicadorOuro = false;
+  let pilarClpCriticoId: string | undefined;
 
   for (const regra of REGRAS_TEMA_ALAVANCAGEM) {
     if (regra.padrao.test(texto)) {
@@ -234,36 +297,63 @@ export function calcularAlavancagemIndicador(params: {
       indicesImpactados = regra.indicesImpactados.includes(indiceAtual)
         ? [...regra.indicesImpactados]
         : [...regra.indicesImpactados, indiceAtual];
+      indicadorOuro = Boolean(regra.indicadorOuro);
+      pilarClpCriticoId = regra.pilarClpCriticoId;
       break;
     }
   }
 
-  // Limita ao máximo real de 4 índices ativos da v0.1
-  if (indicesImpactados.length > 4) {
-    indicesImpactados = indicesImpactados.slice(0, 4);
+  // Fallback seguro por Pasta para os 6 pilares CLP > 100º quando tema for da mesma Pasta
+  if (!pilarClpCriticoId && params.pastaPrincipal) {
+    if (params.pastaPrincipal === 'SITEC') pilarClpCriticoId = 'telecomunicacoes';
+    else if (params.pastaPrincipal === 'CAJ') pilarClpCriticoId = 'saneamento';
+    else if (params.pastaPrincipal === 'SEFAZ') pilarClpCriticoId = 'sustentabilidade-fiscal';
+  }
+
+  if (pilarClpCriticoId && !indicesImpactados.includes('CLP 2025')) {
+    indicesImpactados = [...indicesImpactados, 'CLP 2025'];
+  }
+
+  // Limita ao máximo real de 5 índices de referência (IPS, CSC, IEGM, IDGM, CLP)
+  if (indicesImpactados.length > 5) {
+    indicesImpactados = indicesImpactados.slice(0, 5);
   }
 
   const qtdIndicesSobrepostos = indicesImpactados.length;
   const pesoValor = PESO_VALOR[pesoNivel];
   const fatorStatus = FATOR_STATUS_ALAVANCAGEM[params.status];
-  const scoreAlavancagem = Math.min(
-    100,
-    Math.round(((pesoValor * qtdIndicesSobrepostos * fatorStatus) / 12) * 100)
-  );
+
+  const pilarClp = pilarClpCriticoId ? MAPA_PILARES_CLP_CRITICOS.get(pilarClpCriticoId) : undefined;
+  const alertaClp: AlertaClpDetalhe | null = pilarClp
+    ? {
+        pilarId: pilarClp.id,
+        pilarNome: pilarClp.nome,
+        colocacao: pilarClp.colocacao,
+        bonusPontos: BONUS_ALERTA_CLP_PONTOS,
+      }
+    : null;
+  const bonusClp = alertaClp ? alertaClp.bonusPontos : 0;
+
+  const scoreBase = Math.round(((pesoValor * qtdIndicesSobrepostos * fatorStatus) / 15) * 100);
+  const scoreAlavancagem = Math.min(100, scoreBase + bonusClp);
 
   const faixaSobreposicao: FaixaSobreposicao =
-    qtdIndicesSobrepostos >= 4
-      ? 'CRITICO_4'
-      : qtdIndicesSobrepostos >= 2
-        ? 'ALTO_2_3'
-        : 'PONTUAL_1';
+    qtdIndicesSobrepostos >= 5
+      ? 'OURO_5'
+      : qtdIndicesSobrepostos === 4
+        ? 'CRITICO_4'
+        : qtdIndicesSobrepostos >= 2
+          ? 'ALTO_2_3'
+          : 'PONTUAL_1';
 
   const tagSobreposicao =
-    qtdIndicesSobrepostos >= 4
-      ? 'Crítico · 4 índices'
-      : qtdIndicesSobrepostos >= 2
-        ? `Alto · ${qtdIndicesSobrepostos} índices`
-        : 'Pontual · 1 índice';
+    qtdIndicesSobrepostos >= 5
+      ? 'Ouro · 5 índices'
+      : qtdIndicesSobrepostos === 4
+        ? 'Crítico · 4 índices'
+        : qtdIndicesSobrepostos >= 2
+          ? `Alto · ${qtdIndicesSobrepostos} índices`
+          : 'Pontual · 1 índice';
 
   let alertaInvestimento: string | null = null;
   if (params.status === 'INEXISTENTE' && (qtdIndicesSobrepostos >= 2 || scoreAlavancagem >= 50)) {
@@ -282,7 +372,10 @@ export function calcularAlavancagemIndicador(params: {
     indicesImpactados,
     faixaSobreposicao,
     tagSobreposicao,
+    indicadorOuro: indicadorOuro || qtdIndicesSobrepostos >= 5,
     fatorStatus,
+    bonusClp,
+    alertaClp,
     scoreAlavancagem,
     alertaInvestimento,
   };
@@ -307,7 +400,11 @@ export function gerarRascunhoOkrIndicador(item: {
       ? `${alavancagem.qtdIndicesSobrepostos} rankings oficiais (${alavancagem.indicesImpactados.join(', ')})`
       : indiceNome;
 
-  const objetivo = `Elevar o desempenho de "${nome}" sob liderança da Pasta ${pastaPrincipal}, gerando alavancagem (${alavancagem.scoreAlavancagem}/100) em ${escopoIndices}.`;
+  const complementoClp = alavancagem.alertaClp
+    ? ` — prioridade CLP 2025 (${alavancagem.alertaClp.pilarNome}, ${alavancagem.alertaClp.colocacao}º)`
+    : '';
+
+  const objetivo = `Elevar o desempenho de "${nome}" sob liderança da Pasta ${pastaPrincipal}, gerando alavancagem (${alavancagem.scoreAlavancagem}/100) em ${escopoIndices}${complementoClp}.`;
 
   let kr1: string;
   if (status === 'INEXISTENTE') {
@@ -322,4 +419,5 @@ export function gerarRascunhoOkrIndicador(item: {
 
   return { objetivo, kr1, kr2 };
 }
+
 
