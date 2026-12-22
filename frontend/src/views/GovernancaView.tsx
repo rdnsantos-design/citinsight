@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Building2, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
 import {
   ApiBenchmarkFaixaResponse,
   ApiBenchmarkIndicador,
@@ -28,6 +28,7 @@ import {
   calcularLacunasOperacionais,
   getIndicadoresCoberturaPorPasta,
   type IndiceLacunaId,
+  type ItemLacunaOperacional,
 } from '../data/lacunasOperacionaisData';
 import {
   getConsultorPasta,
@@ -36,6 +37,7 @@ import {
 import {
   FORMULA_ALAVANCAGEM_RESUMO,
   METODOLOGIA_INDICES_V01,
+  gerarRascunhoOkrIndicador,
   type FaixaSobreposicao,
 } from '../data/pesosIndicesData';
 
@@ -107,6 +109,69 @@ export const GovernancaView: React.FC = () => {
   const [detalhe, setDetalhe] = useState<ApiSecretariaDetalhe | null>(null);
   const [loadingDetalhe, setLoadingDetalhe] = useState<boolean>(false);
   const [erroDetalhe, setErroDetalhe] = useState<string | null>(null);
+
+  const [okrModalItem, setOkrModalItem] = useState<ItemLacunaOperacional | null>(null);
+  const [okrObjetivo, setOkrObjetivo] = useState<string>('');
+  const [okrKr1, setOkrKr1] = useState<string>('');
+  const [okrKr2, setOkrKr2] = useState<string>('');
+  const [okrCopiado, setOkrCopiado] = useState<boolean>(false);
+
+  const abrirModalOkr = useCallback((item: ItemLacunaOperacional) => {
+    const rascunho = gerarRascunhoOkrIndicador(item);
+    setOkrModalItem(item);
+    setOkrObjetivo(rascunho.objetivo);
+    setOkrKr1(rascunho.kr1);
+    setOkrKr2(rascunho.kr2);
+    setOkrCopiado(false);
+  }, []);
+
+  const restaurarSugestaoOkr = useCallback(() => {
+    if (!okrModalItem) return;
+    const rascunho = gerarRascunhoOkrIndicador(okrModalItem);
+    setOkrObjetivo(rascunho.objetivo);
+    setOkrKr1(rascunho.kr1);
+    setOkrKr2(rascunho.kr2);
+    setOkrCopiado(false);
+  }, [okrModalItem]);
+
+  const copiarRascunhoOkr = useCallback(async () => {
+    if (!okrModalItem) return;
+    const texto = [
+      `Indicador: ${okrModalItem.nome} (${okrModalItem.indiceNome})`,
+      `Pasta responsável: ${okrModalItem.pastaPrincipal}`,
+      `Alavancagem: ${okrModalItem.alavancagem.scoreAlavancagem}/100 (${okrModalItem.alavancagem.tagSobreposicao})`,
+      `Status FEPESE: ${okrModalItem.status}`,
+      '',
+      `Objetivo: ${okrObjetivo}`,
+      `KR1: ${okrKr1}`,
+      `KR2: ${okrKr2}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(texto);
+      setOkrCopiado(true);
+      window.setTimeout(() => setOkrCopiado(false), 2000);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = texto;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+      setOkrCopiado(true);
+      window.setTimeout(() => setOkrCopiado(false), 2000);
+    }
+  }, [okrModalItem, okrObjetivo, okrKr1, okrKr2]);
+
+  useEffect(() => {
+    if (!okrModalItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOkrModalItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [okrModalItem]);
 
   const carregarGovernanca = useCallback(async () => {
     setLoading(true);
@@ -963,6 +1028,16 @@ export const GovernancaView: React.FC = () => {
                                           {top.alavancagem.alertaInvestimento}
                                         </span>
                                       )}
+                                    </div>
+                                    <div className="pt-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => abrirModalOkr(top)}
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
+                                      >
+                                        <FileText className="w-3 h-3" />
+                                        Gerar rascunho de OKR
+                                      </button>
                                     </div>
                                   </li>
                                 ))}
@@ -2084,6 +2159,16 @@ export const GovernancaView: React.FC = () => {
                                 Peso {item.alavancagem.pesoNivel} ({item.alavancagem.pesoValor}) ×{' '}
                                 {item.alavancagem.qtdIndicesSobrepostos} í. ({item.alavancagem.indicesImpactados.join(', ')})
                               </p>
+                              <div className="mt-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => abrirModalOkr(item)}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
+                                >
+                                  <FileText className="w-3 h-3" />
+                                  Gerar rascunho de OKR
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -2234,6 +2319,16 @@ export const GovernancaView: React.FC = () => {
                                       ))}
                                     </ul>
                                   )}
+                                  <div className="mt-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => abrirModalOkr(item)}
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
+                                    >
+                                      <FileText className="w-3 h-3" />
+                                      Gerar rascunho de OKR
+                                    </button>
+                                  </div>
                                 </td>
                               </tr>
                             ))}
@@ -2609,7 +2704,160 @@ export const GovernancaView: React.FC = () => {
           )}
         </div>
       )}
+
+      {/* Modal compacto: Rascunho de OKR com Peso e Impacto no Ranking */}
+      {okrModalItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="okr-modal-titulo"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          onClick={() => setOkrModalItem(null)}
+        >
+          <div
+            className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
+                  Rascunho de OKR · Impacto no Ranking
+                </p>
+                <h2 id="okr-modal-titulo" className="text-sm font-bold text-slate-900 leading-snug">
+                  {okrModalItem.nome}
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Pasta responsável:{' '}
+                  <span className="font-mono font-bold text-slate-900">
+                    {okrModalItem.pastaPrincipal}
+                  </span>{' '}
+                  · {okrModalItem.indiceNome} ({okrModalItem.grupo})
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Fechar modal de rascunho de OKR"
+                onClick={() => setOkrModalItem(null)}
+                className="p-1 text-slate-400 hover:text-slate-700 rounded"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              {/* Resumo de Score, Sobreposição e Status FEPESE */}
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-teal-200 bg-teal-50 font-mono font-bold text-teal-900 tabular-nums">
+                  Alavancagem: {okrModalItem.alavancagem.scoreAlavancagem}/100
+                </span>
+                <span
+                  className={`inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border ${classeTagSobreposicao(
+                    okrModalItem.alavancagem.faixaSobreposicao
+                  )}`}
+                >
+                  {okrModalItem.alavancagem.tagSobreposicao}
+                </span>
+                {okrModalItem.status === 'PRONTO' ? (
+                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800">
+                    PRONTO · Painel entregue FEPESE
+                  </span>
+                ) : okrModalItem.status === 'BACKLOG_FEPESE' ? (
+                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-amber-300 bg-amber-50 text-amber-900">
+                    BACKLOG_FEPESE · Mapeado sem painel
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-rose-200 bg-rose-50 text-rose-800">
+                    INEXISTENTE · Cegueira Operacional
+                  </span>
+                )}
+              </div>
+
+              <p className="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 leading-relaxed">
+                <span className="font-semibold text-slate-800">Base do cálculo:</span> Peso{' '}
+                {okrModalItem.alavancagem.pesoNivel} ({okrModalItem.alavancagem.pesoValor}) ×{' '}
+                {okrModalItem.alavancagem.qtdIndicesSobrepostos} índice(s) (
+                {okrModalItem.alavancagem.indicesImpactados.join(', ')}) ·{' '}
+                {okrModalItem.notaCobertura}
+              </p>
+
+              {/* Campos editáveis do OKR */}
+              <div className="space-y-3">
+                <label className="block space-y-1">
+                  <span className="text-xs font-semibold text-slate-800">Objetivo (editável)</span>
+                  <textarea
+                    rows={2}
+                    value={okrObjetivo}
+                    onChange={(e) => setOkrObjetivo(e.target.value)}
+                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 leading-relaxed"
+                  />
+                </label>
+
+                <label className="block space-y-1">
+                  <span className="text-xs font-semibold text-slate-800">
+                    KR1 — Entrega operacional / governança (editável)
+                  </span>
+                  <textarea
+                    rows={2}
+                    value={okrKr1}
+                    onChange={(e) => setOkrKr1(e.target.value)}
+                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 leading-relaxed"
+                  />
+                </label>
+
+                <label className="block space-y-1">
+                  <span className="text-xs font-semibold text-slate-800">
+                    KR2 — Meta / benchmark no ranking (editável)
+                  </span>
+                  <textarea
+                    rows={2}
+                    value={okrKr2}
+                    onChange={(e) => setOkrKr2(e.target.value)}
+                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 leading-relaxed"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={restaurarSugestaoOkr}
+                className="text-xs font-medium text-slate-600 hover:text-slate-900"
+              >
+                Restaurar sugestão padrão
+              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOkrModalItem(null)}
+                  className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
+                >
+                  Fechar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void copiarRascunhoOkr()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
+                >
+                  {okrCopiado ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      Copiado!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      Copiar rascunho
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
+
 
