@@ -8,8 +8,10 @@ import { RelatorioFepeseView } from './components/RelatorioFepeseView';
 import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
 import { GovernancaView } from './views/GovernancaView';
 import { IndicesView, type AbaIndices } from './views/IndicesView';
+import { IndiceDetalheView } from './views/IndiceDetalheView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
 import { OkrsView } from './views/OkrsView';
+import { getIndiceCatalogoById, type IndiceHomeId } from './data/indicesCatalogoHome';
 import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
 
@@ -29,9 +31,16 @@ const SECTION_LABELS: Record<NavSection, string> = {
 export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('prefeita');
   const [indicesTab, setIndicesTab] = useState<AbaIndices>('ips');
+  const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const handleSelectSection = (section: NavSection) => {
+    setSelectedIndiceId(null);
+    setActiveSection(section);
+  };
+
   const handleNavigateIndicesTab = (tab: AbaIndices) => {
+    setSelectedIndiceId(null);
     setIndicesTab(tab);
     setActiveSection('indices');
   };
@@ -102,7 +111,7 @@ export function App() {
     <div className="min-h-screen flex bg-[#F8FAFC] print:bg-white text-slate-900">
       <Sidebar
         activeSection={activeSection}
-        onSelectSection={setActiveSection}
+        onSelectSection={handleSelectSection}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         totalMunicipios={municipios.length}
@@ -124,9 +133,27 @@ export function App() {
               <span aria-hidden="true" className="text-slate-300">
                 /
               </span>
-              <span className="font-semibold text-slate-900 truncate">
-                {SECTION_LABELS[activeSection]}
-              </span>
+              {activeSection === 'prefeita' && selectedIndiceId ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIndiceId(null)}
+                    className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                  >
+                    {SECTION_LABELS.prefeita}
+                  </button>
+                  <span aria-hidden="true" className="text-slate-300">
+                    /
+                  </span>
+                  <span className="font-semibold text-slate-900 truncate">
+                    {getIndiceCatalogoById(selectedIndiceId).nome}
+                  </span>
+                </>
+              ) : (
+                <span className="font-semibold text-slate-900 truncate">
+                  {SECTION_LABELS[activeSection]}
+                </span>
+              )}
             </nav>
           </div>
 
@@ -202,9 +229,19 @@ export function App() {
             />
           )}
           {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}
-          {activeSection === 'prefeita' && (
-            <VisaoPrefeitaView onNavigateIndicesTab={handleNavigateIndicesTab} />
-          )}
+          {activeSection === 'prefeita' &&
+            (selectedIndiceId ? (
+              <IndiceDetalheView
+                indiceId={selectedIndiceId}
+                onVoltar={() => setSelectedIndiceId(null)}
+                onNavigateIndicesTab={handleNavigateIndicesTab}
+              />
+            ) : (
+              <VisaoPrefeitaView
+                onSelectIndice={setSelectedIndiceId}
+                onNavigateIndicesTab={handleNavigateIndicesTab}
+              />
+            ))}
           {activeSection === 'governanca' && <GovernancaView />}
           {activeSection === 'okrs' && <OkrsView />}
           {activeSection === 'etl' && (

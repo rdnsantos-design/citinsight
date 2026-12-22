@@ -2,8 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowUpRight, Printer, RefreshCw } from 'lucide-react';
 import {
   ApiGovernancaPrefeitaOverview,
-  ApiIegmResumoResponse,
-  ApiIpsResumoResponse,
   ApiPrefeitaSemaforoPasta,
   SecretariaTipo,
   SemaforoPastaStatus,
@@ -12,25 +10,26 @@ import {
 } from '../services/api';
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
 import type { AbaIndices } from './IndicesView';
-import planilhasIndicesSnapshot from '../data/planilhasIndicesSnapshot.json';
-import { CSC_JOINVILLE_RESUMO } from '../data/cscRankingData';
+import {
+  INDICES_HOME_CATALOGO,
+  type IndiceHomeId,
+  type IndiceStatusIntegracao,
+} from '../data/indicesCatalogoHome';
 import { MATRIZ_UNIFICADA_RESUMO } from '../data/matrizUnificadaData';
 
-interface SnapshotIndicesResumo {
-  ips: {
-    resumos_por_ano: Record<string, ApiIpsResumoResponse>;
-  };
-  iegm: ApiIegmResumoResponse;
-}
-
-const SNAPSHOT_INDICES = planilhasIndicesSnapshot as unknown as SnapshotIndicesResumo;
-const IPS_2026_RESUMO = SNAPSHOT_INDICES.ips.resumos_por_ano['2026'];
-const IPS_2026_EVOLUCAO = IPS_2026_RESUMO?.evolucao_edicoes.find((e) => e.ano === 2026);
-const IEGM_SC_2024 = SNAPSHOT_INDICES.iegm.sc_evolucao.find((e) => e.exercicio === 2024);
-
 interface VisaoPrefeitaViewProps {
+  onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
 }
+
+const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
+  integrado_simulavel: 'text-teal-800 bg-teal-50 border-teal-200',
+  integrado_sem_nota_municipal: 'text-slate-700 bg-slate-50 border-slate-200',
+  integrado_uf_tribunal: 'text-amber-800 bg-amber-50 border-amber-200',
+  snapshot_oficial: 'text-slate-700 bg-slate-50 border-slate-200',
+  em_integracao: 'text-indigo-800 bg-indigo-50 border-indigo-200',
+  pendente: 'text-slate-600 bg-slate-50 border-slate-200',
+};
 
 type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroSemaforo = 'TODOS' | SemaforoPastaStatus;
@@ -76,6 +75,7 @@ function formatarValor(valor: number | null, unidade: string): string {
 }
 
 export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
+  onSelectIndice,
   onNavigateIndicesTab,
 }) => {
   const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview | null>(null);
@@ -187,31 +187,25 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           </div>
         </div>
 
-        {/* Posicionamento Externo de Joinville nos Índices Oficiais (sempre disponível) */}
+        {/* Nível 1 — Home "Índices-First": Todos os Índices Acompanhados */}
         <section
-          aria-label="Posicionamento externo de Joinville nos índices oficiais"
+          aria-label="Todos os índices acompanhados para Joinville"
           className="space-y-3"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Posicionamento Externo de Joinville (Índices Oficiais)
+                Todos os Índices Acompanhados — Joinville (IBGE 4209102)
               </h2>
               <p className="text-xs text-slate-600">
-                Síntese consolidada das bases oficiais incorporadas (IPS 2026, CSC 2024 &amp; 2026
-                e IEGM TCE-SC) e da matriz unificada por Pasta.
+                Clique em qualquer índice para abrir a página dedicada com indicadores por Pasta,
+                termômetros Porte × Brasil e simulação What-If. Base consolidada com{' '}
+                {MATRIZ_UNIFICADA_RESUMO.totalTemasUnicos} temas únicos ({MATRIZ_UNIFICADA_RESUMO.temasEm2OuMais}{' '}
+                sobrepostos em 2+ índices).
               </p>
             </div>
             {onNavigateIndicesTab && (
               <div className="flex flex-wrap items-center gap-2 print:hidden">
-                <button
-                  type="button"
-                  onClick={() => onNavigateIndicesTab('csc')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-                >
-                  Ranking CSC 2026
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
                 <button
                   type="button"
                   onClick={() => onNavigateIndicesTab('matriz')}
@@ -232,115 +226,72 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigateIndicesTab?.('ips')}
-              className="group text-left bg-white border border-slate-200 hover:border-teal-600 rounded-xl p-4 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500">IPS Brasil 2026</span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0 transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="mt-2 text-2xl font-semibold text-slate-900 tabular-nums">
-                {IPS_2026_RESUMO?.municipio_foco.ips_score !== null &&
-                IPS_2026_RESUMO?.municipio_foco.ips_score !== undefined
-                  ? `${IPS_2026_RESUMO.municipio_foco.ips_score.toFixed(2).replace('.', ',')} pts`
-                  : '—'}
-              </p>
-              <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                {IPS_2026_RESUMO?.municipio_foco.rankings.brasil.posicao ?? '—'}º Brasil ·{' '}
-                {IPS_2026_RESUMO?.municipio_foco.rankings.uf.posicao ?? '—'}º SC
-              </p>
-              <p className="mt-1.5 text-[11px] text-slate-500 tabular-nums">
-                {IPS_2026_EVOLUCAO?.delta_anterior !== null &&
-                IPS_2026_EVOLUCAO?.delta_anterior !== undefined
-                  ? `${IPS_2026_EVOLUCAO.delta_anterior >= 0 ? '+' : ''}${IPS_2026_EVOLUCAO.delta_anterior
-                      .toFixed(2)
-                      .replace('.', ',')} pts vs. 2025 · 57 indicadores`
-                  : '57 indicadores ativos em 2026'}
-              </p>
-            </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {INDICES_HOME_CATALOGO.map((indice) => {
+              const pendenteOuIntegrando =
+                indice.statusIntegracao === 'pendente' ||
+                indice.statusIntegracao === 'em_integracao';
+              return (
+                <button
+                  key={indice.id}
+                  type="button"
+                  onClick={() => onSelectIndice?.(indice.id)}
+                  className="group text-left bg-white border border-slate-200 hover:border-teal-600 rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="block text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors leading-snug">
+                          {indice.nome}
+                        </span>
+                        <span className="block text-[11px] text-slate-500 mt-0.5">
+                          {indice.escopo}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        className="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0 mt-0.5 transition-colors"
+                        aria-hidden="true"
+                      />
+                    </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigateIndicesTab?.('csc')}
-              className="group text-left bg-white border border-slate-200 hover:border-teal-600 rounded-xl p-4 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500">Ranking CSC 2026</span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0 transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="mt-2 text-2xl font-semibold text-slate-900 tabular-nums">
-                {CSC_JOINVILLE_RESUMO.posicao2026}º Brasil
-              </p>
-              <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                {CSC_JOINVILLE_RESUMO.posicaoSc2026}º SC ({CSC_JOINVILLE_RESUMO.totalScTop100_2026}{' '}
-                no Top 100) · #{CSC_JOINVILLE_RESUMO.posicao2024} em 2024
-              </p>
-              <p className="mt-1.5 text-[11px] text-slate-500">
-                Nota individual não publicada no PDF 2026
-              </p>
-            </button>
+                    <p
+                      className={`tabular-nums leading-tight ${
+                        pendenteOuIntegrando
+                          ? 'text-sm font-semibold text-slate-600 pt-1'
+                          : indice.scoreOficial === null
+                            ? 'text-base font-semibold text-slate-800 pt-0.5'
+                            : 'text-2xl font-bold text-slate-900'
+                      }`}
+                    >
+                      {indice.scoreTextoOficial}
+                    </p>
 
-            <button
-              type="button"
-              onClick={() => onNavigateIndicesTab?.('iegm')}
-              className="group text-left bg-white border border-slate-200 hover:border-teal-600 rounded-xl p-4 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500">IEGM TCE-SC (2024)</span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0 transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="mt-2 text-2xl font-semibold text-slate-900 tabular-nums">
-                {IEGM_SC_2024?.iegm_nota !== null && IEGM_SC_2024?.iegm_nota !== undefined
-                  ? `${IEGM_SC_2024.iegm_nota.toFixed(2).replace('.', ',')} · Faixa ${
-                      IEGM_SC_2024.iegm_faixa ?? '—'
-                    }`
-                  : '—'}
-              </p>
-              <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                Média estadual SC ({IEGM_SC_2024?.qtd_municipios ?? '—'} municípios)
-              </p>
-              <p className="mt-1.5 text-[11px] text-slate-500">
-                Escopo UF/Tribunal (sem nota municipal)
-              </p>
-            </button>
+                    <p className="text-xs font-medium text-slate-700 tabular-nums leading-snug">
+                      {indice.posicaoResumo}
+                    </p>
 
-            <button
-              type="button"
-              onClick={() => onNavigateIndicesTab?.('matriz')}
-              className="group text-left bg-white border border-slate-200 hover:border-teal-600 rounded-xl p-4 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500">Matriz Unificada</span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0 transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="mt-2 text-2xl font-semibold text-slate-900 tabular-nums">
-                {MATRIZ_UNIFICADA_RESUMO.totalTemasUnicos} temas únicos
-              </p>
-              <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                De {MATRIZ_UNIFICADA_RESUMO.totalBruto} indicadores (
-                {MATRIZ_UNIFICADA_RESUMO.reducaoColetaPct.toFixed(1).replace('.', ',')}% menos
-                coleta)
-              </p>
-              <p className="mt-1.5 text-[11px] text-slate-500 tabular-nums">
-                {MATRIZ_UNIFICADA_RESUMO.temasEm3Indices} temas presentes nos 3 índices ·{' '}
-                {MATRIZ_UNIFICADA_RESUMO.temasEm2OuMais} em 2+
-              </p>
-            </button>
+                    {indice.destaques[0] && (
+                      <p className="text-[11px] text-slate-500 leading-relaxed">
+                        {indice.destaques[0]}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap truncate ${
+                        COR_STATUS_INDICE[indice.statusIntegracao]
+                      }`}
+                    >
+                      {indice.statusLabel}
+                    </span>
+                    <span className="text-[11px] font-semibold text-teal-800 whitespace-nowrap shrink-0">
+                      {indice.suportaWhatIf ? 'Simular What-If' : 'Abrir painel'}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 

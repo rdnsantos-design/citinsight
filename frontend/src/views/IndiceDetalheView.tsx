@@ -1,0 +1,916 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowUpRight,
+  Info,
+  Layers,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Upload,
+} from 'lucide-react';
+import {
+  type IndiceHomeId,
+  type IndicadorIndiceDetalhe,
+  type TermometroAvaliacao,
+  type TermometroBrasilDados,
+  type TermometroPorteDados,
+  avaliarTermometroBrasil,
+  avaliarTermometroPorte,
+  calcularSimulacaoIps,
+  formatarNumeroPtBr,
+  formatarValorIndicador,
+  getIndicadoresDoIndice,
+  getIndiceCatalogoById,
+} from '../data/indicesCatalogoHome';
+import type { AbaIndices } from './IndicesView';
+
+interface IndiceDetalheViewProps {
+  indiceId: IndiceHomeId;
+  onVoltar: () => void;
+  onNavigateIndicesTab?: (tab: AbaIndices) => void;
+}
+
+const TOM_TEXTO_FAIXA: Record<TermometroAvaliacao['tom'], string> = {
+  emerald: 'text-emerald-700',
+  amber: 'text-amber-700',
+  rose: 'text-rose-700',
+  slate: 'text-slate-600',
+};
+
+const TOM_FUNDO_FAIXA: Record<TermometroAvaliacao['tom'], string> = {
+  emerald: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+  amber: 'bg-amber-50 border-amber-200 text-amber-800',
+  rose: 'bg-rose-50 border-rose-200 text-rose-800',
+  slate: 'bg-slate-50 border-slate-200 text-slate-700',
+};
+
+interface TermometroBarraProps {
+  titulo: string;
+  subtitulo: string;
+  avaliacao: TermometroAvaliacao;
+  detalheReferencia: string;
+  mostrarP80: boolean;
+}
+
+const TermometroBarra: React.FC<TermometroBarraProps> = ({
+  titulo,
+  subtitulo,
+  avaliacao,
+  detalheReferencia,
+  mostrarP80,
+}) => {
+  return (
+    <div className="rounded-lg border border-slate-200/90 bg-slate-50/60 px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-700">
+            {titulo}
+          </span>
+          <span className="ml-1.5 text-[11px] text-slate-500 tabular-nums">{subtitulo}</span>
+        </div>
+        <span
+          className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap shrink-0 ${
+            TOM_FUNDO_FAIXA[avaliacao.tom]
+          }`}
+        >
+          {avaliacao.faixaTexto}
+        </span>
+      </div>
+
+      {/* Trilha horizontal (esquerda = pior desempenho, direita = melhor desempenho) */}
+      <div className="mt-3 mb-2 relative h-5 flex items-center" aria-hidden="true">
+        <div className="w-full h-2 rounded-full bg-gradient-to-r from-rose-200 via-amber-200 to-emerald-200 relative">
+          {/* Marcador da Mediana */}
+          {avaliacao.posMedianaPct !== null && (
+            <div
+              className="absolute -top-1 bottom-[-4px] w-0.5 bg-slate-600"
+              style={{ left: `${avaliacao.posMedianaPct}%` }}
+              title="Mediana"
+            />
+          )}
+
+          {/* Marcador P80 (apenas Porte) */}
+          {mostrarP80 && avaliacao.posP80Pct !== null && (
+            <div
+              className="absolute -top-1 bottom-[-4px] w-0.5 bg-emerald-700"
+              style={{ left: `${avaliacao.posP80Pct}%` }}
+              title="P80"
+            />
+          )}
+
+          {/* Ponto Oficial de Joinville */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-slate-900 border-2 border-white shadow-xs"
+            style={{ left: `${avaliacao.posOficialPct}%` }}
+            title="Joinville (Dado Oficial)"
+          />
+
+          {/* Ponto Simulado What-If (quando alterado) */}
+          {avaliacao.posSimuladoPct !== null && (
+            <div
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-teal-600 border-2 border-white ring-2 ring-teal-300 shadow-xs"
+              style={{ left: `${avaliacao.posSimuladoPct}%` }}
+              title="Joinville (Simulação What-If)"
+            />
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-600 tabular-nums">
+        <span>{detalheReferencia}</span>
+        <span className="text-[10px] text-slate-500">Melhor desempenho →</span>
+      </div>
+    </div>
+  );
+};
+
+interface IndicadorRowProps {
+  ind: IndicadorIndiceDetalhe;
+  valorSimulado: number | undefined;
+  onChangeSimulado: (id: string, valor: number) => void;
+  onResetIndicador: (id: string) => void;
+}
+
+const IndicadorRow: React.FC<IndicadorRowProps> = ({
+  ind,
+  valorSimulado,
+  onChangeSimulado,
+  onResetIndicador,
+}) => {
+  const valorAtual =
+    ind.simulavel && ind.valorOficial !== null
+      ? valorSimulado !== undefined
+        ? valorSimulado
+        : ind.valorOficial
+      : null;
+
+  const alterado =
+    ind.simulavel &&
+    ind.valorOficial !== null &&
+    valorAtual !== null &&
+    Math.abs(valorAtual - ind.valorOficial) > 1e-6;
+
+  const deltaValor =
+    alterado && valorAtual !== null && ind.valorOficial !== null
+      ? valorAtual - ind.valorOficial
+      : 0;
+
+  const melhoraDelta =
+    alterado &&
+    (ind.polaridade === 'menor_melhor' ? deltaValor < 0 : deltaValor > 0);
+
+  const termPorte: TermometroPorteDados | null = ind.termometroPorte ?? null;
+  const termBrasil: TermometroBrasilDados | null = ind.termometroBrasil ?? null;
+
+  const evalPorte = termPorte ? avaliarTermometroPorte(termPorte, valorAtual) : null;
+  const evalBrasil = termBrasil ? avaliarTermometroBrasil(termBrasil, valorAtual) : null;
+
+  const ehSitec =
+    ind.pastaPrincipal === 'SITEC' || ind.pastasCorresponsaveis.includes('SITEC');
+
+  return (
+    <article
+      className={`p-4 sm:p-5 transition-colors ${
+        alterado ? 'bg-teal-50/25' : 'bg-white'
+      }`}
+    >
+      {/* Linha principal: título, metadados e valor */}
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-sm font-semibold text-slate-900 leading-snug">{ind.nome}</h3>
+            {ind.pastaPrincipal === 'SITEC' ? (
+              <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap shrink-0">
+                Pasta: SITEC
+              </span>
+            ) : (
+              <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap shrink-0">
+                Pasta: {ind.pastaPrincipal}
+              </span>
+            )}
+            {ehSitec && ind.pastaPrincipal !== 'SITEC' && (
+              <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap shrink-0">
+                Co-resp.: SITEC
+              </span>
+            )}
+            {ind.sobreposto && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium rounded border border-indigo-200 bg-indigo-50 text-indigo-800 whitespace-nowrap shrink-0">
+                <Layers className="w-3 h-3" aria-hidden="true" />
+                Sobreposto ({ind.indicesSobrepostos.length + 1}+ índices)
+              </span>
+            )}
+            {alterado && (
+              <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded border border-teal-300 bg-teal-100/70 text-teal-900 whitespace-nowrap shrink-0">
+                Simulado
+              </span>
+            )}
+          </div>
+
+          <p className="text-xs text-slate-600 leading-relaxed">
+            <span>{ind.grupo}</span>
+            {ind.subgrupo && <span> · {ind.subgrupo}</span>}
+            <span> · Ano ref.: {ind.anoReferencia}</span>
+            <span> · Fonte: {ind.fonte}</span>
+            {ind.pastasCorresponsaveis.length > 0 && (
+              <span> · Co-responsáveis: {ind.pastasCorresponsaveis.join(', ')}</span>
+            )}
+          </p>
+
+          {ind.sobreposto && ind.indicesSobrepostos.length > 0 && (
+            <p className="text-xs text-indigo-800">
+              Também compõe: <span className="font-medium">{ind.indicesSobrepostos.join(' · ')}</span>
+            </p>
+          )}
+        </div>
+
+        {/* Coluna de valor oficial / simulado */}
+        <div className="flex sm:items-end justify-between lg:flex-col lg:items-end gap-1 shrink-0 lg:min-w-[180px]">
+          <div className="lg:text-right">
+            <span className="block text-[11px] font-medium text-slate-500">
+              {alterado ? 'Simulado (What-If)' : 'Dado Oficial'}
+            </span>
+            <p
+              className={`text-lg font-semibold tabular-nums ${
+                alterado ? 'text-teal-800' : 'text-slate-900'
+              }`}
+            >
+              {alterado && valorAtual !== null
+                ? formatarValorIndicador(valorAtual, ind.unidade)
+                : ind.valorOficialTexto}
+            </p>
+          </div>
+          {alterado && (
+            <div className="text-xs tabular-nums lg:text-right">
+              <span className="text-slate-500">Oficial: {ind.valorOficialTexto}</span>
+              <span
+                className={`ml-2 font-semibold ${
+                  melhoraDelta ? 'text-emerald-700' : 'text-rose-700'
+                }`}
+              >
+                {deltaValor >= 0 ? '+' : ''}
+                {formatarNumeroPtBr(deltaValor, ind.sliderStep && ind.sliderStep < 0.1 ? 2 : 1)}
+              </span>
+            </div>
+          )}
+          {!alterado && ind.referenciaAuxiliar && (
+            <span className="text-[11px] text-slate-500 tabular-nums lg:text-right">
+              {ind.referenciaAuxiliar}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Controle What-If ou aviso de não simulável */}
+      {ind.simulavel &&
+      ind.valorOficial !== null &&
+      valorAtual !== null &&
+      ind.sliderMin !== undefined &&
+      ind.sliderMax !== undefined ? (
+        <div className="mt-3 pt-3 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-slate-700">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-teal-700 shrink-0" aria-hidden="true" />
+              <span className="font-medium">Simular meta (What-If)</span>
+              <span className="text-slate-500">
+                · {ind.polaridade === 'menor_melhor' ? 'Menor é melhor' : 'Maior é melhor'}
+              </span>
+            </div>
+            {alterado && (
+              <button
+                type="button"
+                onClick={() => onResetIndicador(ind.id)}
+                className="inline-flex items-center gap-1 text-xs font-medium text-teal-800 hover:text-teal-950 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+              >
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                Restaurar oficial
+              </button>
+            )}
+          </div>
+
+          <div className="mt-2 flex items-center gap-3">
+            <span className="text-[11px] text-slate-500 tabular-nums shrink-0 w-16">
+              {formatarNumeroPtBr(ind.sliderMin, ind.sliderStep && ind.sliderStep < 0.1 ? 2 : 1)}
+            </span>
+            <input
+              type="range"
+              min={ind.sliderMin}
+              max={ind.sliderMax}
+              step={ind.sliderStep ?? 0.1}
+              value={valorAtual}
+              aria-label={`Simular valor para ${ind.nome}`}
+              onChange={(e) => onChangeSimulado(ind.id, Number(e.target.value))}
+              className="flex-1 h-2 rounded-lg appearance-none bg-slate-200 accent-teal-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-700"
+            />
+            <span className="text-[11px] text-slate-500 tabular-nums text-right shrink-0 w-16">
+              {formatarNumeroPtBr(ind.sliderMax, ind.sliderStep && ind.sliderStep < 0.1 ? 2 : 1)}
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span className="font-medium text-slate-600">Sem dado numérico para simulação</span>
+          {ind.motivoNaoSimulavel && (
+            <span className="text-slate-500">{ind.motivoNaoSimulavel}</span>
+          )}
+        </div>
+      )}
+
+      {/* 2 Termômetros horizontais: Porte (500k–1M) e Brasil */}
+      {(evalPorte || evalBrasil) && (
+        <div className="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-3">
+          {termPorte && evalPorte && (
+            <TermometroBarra
+              titulo="Porte (500k–1M hab.)"
+              subtitulo={
+                termPorte.rank !== null
+                  ? `#${termPorte.rank} de ${termPorte.total}`
+                  : `${termPorte.total} cidades`
+              }
+              avaliacao={evalPorte}
+              mostrarP80
+              detalheReferencia={`Mediana: ${
+                termPorte.mediana !== null
+                  ? formatarValorIndicador(termPorte.mediana, ind.unidade)
+                  : '—'
+              } · P80: ${
+                termPorte.p80 !== null
+                  ? formatarValorIndicador(termPorte.p80, ind.unidade)
+                  : '—'
+              }`}
+            />
+          )}
+
+          {termBrasil && evalBrasil && (
+            <TermometroBarra
+              titulo="Brasil"
+              subtitulo={
+                termBrasil.posicaoGeral !== null
+                  ? `IPS #${termBrasil.posicaoGeral} / ${termBrasil.totalGeral.toLocaleString('pt-BR')}`
+                  : `${termBrasil.totalGeral.toLocaleString('pt-BR')} municípios`
+              }
+              avaliacao={evalBrasil}
+              mostrarP80={false}
+              detalheReferencia={`Mediana BR: ${
+                termBrasil.medianaBrasil !== null
+                  ? formatarValorIndicador(termBrasil.medianaBrasil, ind.unidade)
+                  : '—'
+              }`}
+            />
+          )}
+        </div>
+      )}
+    </article>
+  );
+};
+
+export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
+  indiceId,
+  onVoltar,
+  onNavigateIndicesTab,
+}) => {
+  const indice = useMemo(() => getIndiceCatalogoById(indiceId), [indiceId]);
+  const indicadores = useMemo(() => getIndicadoresDoIndice(indiceId), [indiceId]);
+
+  const [overrides, setOverrides] = useState<Record<string, number>>({});
+  const [busca, setBusca] = useState('');
+  const [filtroPasta, setFiltroPasta] = useState('TODAS');
+  const [filtroGrupo, setFiltroGrupo] = useState('TODOS');
+  const [apenasSitec, setApenasSitec] = useState(false);
+  const [apenasSobrepostos, setApenasSobrepostos] = useState(false);
+  const [apenasAlterados, setApenasAlterados] = useState(false);
+
+  // Reinicia simulação e filtros ao alternar entre índices
+  useEffect(() => {
+    setOverrides({});
+    setBusca('');
+    setFiltroPasta('TODAS');
+    setFiltroGrupo('TODOS');
+    setApenasSitec(false);
+    setApenasSobrepostos(false);
+    setApenasAlterados(false);
+  }, [indiceId]);
+
+  const simulacaoIps = useMemo(() => {
+    if (!indice.suportaWhatIf) return null;
+    return calcularSimulacaoIps(indicadores, overrides);
+  }, [indice.suportaWhatIf, indicadores, overrides]);
+
+  const qtdAlterados = simulacaoIps?.qtdAlterados ?? 0;
+  const isWhatIfAtivo = indice.suportaWhatIf && qtdAlterados > 0;
+
+  const pastasDisponiveis = useMemo(() => {
+    const set = new Set<string>();
+    for (const ind of indicadores) {
+      set.add(ind.pastaPrincipal);
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [indicadores]);
+
+  const gruposDisponiveis = useMemo(() => {
+    const set = new Set<string>();
+    for (const ind of indicadores) {
+      set.add(ind.grupo);
+    }
+    return Array.from(set);
+  }, [indicadores]);
+
+  const contagemSitec = useMemo(
+    () =>
+      indicadores.filter(
+        (ind) =>
+          ind.pastaPrincipal === 'SITEC' || ind.pastasCorresponsaveis.includes('SITEC')
+      ).length,
+    [indicadores]
+  );
+
+  const contagemSobrepostos = useMemo(
+    () => indicadores.filter((ind) => ind.sobreposto).length,
+    [indicadores]
+  );
+
+  const contagemSimulaveis = useMemo(
+    () => indicadores.filter((ind) => ind.simulavel).length,
+    [indicadores]
+  );
+
+  const indicadoresFiltrados = useMemo(() => {
+    const termo = busca.trim().toLowerCase();
+    return indicadores.filter((ind) => {
+      if (filtroPasta !== 'TODAS' && ind.pastaPrincipal !== filtroPasta) return false;
+      if (filtroGrupo !== 'TODOS' && ind.grupo !== filtroGrupo) return false;
+      if (
+        apenasSitec &&
+        ind.pastaPrincipal !== 'SITEC' &&
+        !ind.pastasCorresponsaveis.includes('SITEC')
+      ) {
+        return false;
+      }
+      if (apenasSobrepostos && !ind.sobreposto) return false;
+      if (apenasAlterados) {
+        const vSim = overrides[ind.id];
+        if (
+          vSim === undefined ||
+          ind.valorOficial === null ||
+          Math.abs(vSim - ind.valorOficial) <= 1e-6
+        ) {
+          return false;
+        }
+      }
+      if (termo) {
+        const texto = [
+          ind.nome,
+          ind.codigo,
+          ind.grupo,
+          ind.subgrupo ?? '',
+          ind.pastaPrincipal,
+          ind.pastasCorresponsaveis.join(' '),
+          ind.fonte,
+          ind.indicesSobrepostos.join(' '),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!texto.includes(termo)) return false;
+      }
+      return true;
+    });
+  }, [
+    indicadores,
+    busca,
+    filtroPasta,
+    filtroGrupo,
+    apenasSitec,
+    apenasSobrepostos,
+    apenasAlterados,
+    overrides,
+  ]);
+
+  const handleChangeSimulado = (id: string, valor: number) => {
+    const ind = indicadores.find((item) => item.id === id);
+    if (!ind || ind.valorOficial === null) return;
+    setOverrides((prev) => {
+      if (Math.abs(valor - ind.valorOficial!) <= 1e-6) {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      }
+      return { ...prev, [id]: valor };
+    });
+  };
+
+  const handleResetIndicador = (id: string) => {
+    setOverrides((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  };
+
+  const handleResetarTudo = () => {
+    setOverrides({});
+    setApenasAlterados(false);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Barra de retorno e atalho para comparativo completo */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onVoltar}
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          Voltar para todos os Índices
+        </button>
+
+        {indice.abaIndicesDestino && onNavigateIndicesTab && (
+          <button
+            type="button"
+            onClick={() => onNavigateIndicesTab(indice.abaIndicesDestino!)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+          >
+            {indice.abaIndicesDestino === 'importar'
+              ? 'Ir para Importar CSV'
+              : 'Abrir comparativo completo em Índices'}
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {/* Cabeçalho fixo (sticky) de simulação e score oficial */}
+      <section
+        aria-label="Resumo do índice e simulação What-If"
+        className={`sticky top-16 z-20 rounded-xl border bg-white/95 backdrop-blur-xs shadow-xs p-4 sm:p-5 transition-colors ${
+          isWhatIfAtivo ? 'border-teal-300' : 'border-slate-200'
+        }`}
+      >
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                {indice.nome}
+              </h1>
+              {isWhatIfAtivo ? (
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-teal-300 bg-teal-50 text-teal-900 whitespace-nowrap shrink-0">
+                  Simulação What-If (não grava no banco)
+                </span>
+              ) : (
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap shrink-0">
+                  Dado Oficial
+                </span>
+              )}
+            </div>
+
+            <p className="text-xs text-slate-600">
+              Joinville/SC (IBGE 4209102) · {indice.escopo} · {indice.fonte}
+            </p>
+            <p className="text-xs font-medium text-slate-800 tabular-nums">
+              {indice.posicaoResumo}
+            </p>
+            {indice.suportaWhatIf && !isWhatIfAtivo && (
+              <p className="text-[11px] text-slate-500">
+                Simulação What-If disponível nos sliders abaixo — cálculo local em memória, nunca
+                grava no banco.
+              </p>
+            )}
+          </div>
+
+          {/* Bloco de Score Oficial vs. Simulado */}
+          {indice.suportaWhatIf && simulacaoIps ? (
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
+              <div>
+                <span className="block text-[11px] font-medium text-slate-500">
+                  Score Oficial (Baseline)
+                </span>
+                <p className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">
+                  {formatarNumeroPtBr(simulacaoIps.scoreOficial, 2)} pts
+                </p>
+              </div>
+
+              <div className="h-9 w-px bg-slate-200 hidden sm:block" aria-hidden="true" />
+
+              <div>
+                <span className="block text-[11px] font-medium text-teal-800">
+                  Score Simulado (What-If)
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <p
+                    className={`text-xl sm:text-2xl font-bold tabular-nums ${
+                      isWhatIfAtivo ? 'text-teal-700' : 'text-slate-700'
+                    }`}
+                  >
+                    {formatarNumeroPtBr(simulacaoIps.scoreSimulado, 2)} pts
+                  </p>
+                  <span
+                    className={`text-xs font-semibold tabular-nums ${
+                      simulacaoIps.deltaScore > 0.004
+                        ? 'text-emerald-700'
+                        : simulacaoIps.deltaScore < -0.004
+                          ? 'text-rose-700'
+                          : 'text-slate-500'
+                    }`}
+                  >
+                    {simulacaoIps.deltaScore >= 0 ? '+' : ''}
+                    {formatarNumeroPtBr(simulacaoIps.deltaScore, 2)} pts
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={qtdAlterados === 0}
+                onClick={handleResetarTudo}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 disabled:opacity-45 disabled:hover:border-slate-200 disabled:hover:text-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                Resetar simulação
+                {qtdAlterados > 0 && (
+                  <span className="tabular-nums">({qtdAlterados})</span>
+                )}
+              </button>
+            </div>
+          ) : (
+            <div className="lg:text-right shrink-0">
+              <span className="block text-[11px] font-medium text-slate-500">
+                Score Oficial
+              </span>
+              <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
+                {indice.scoreTextoOficial}
+              </p>
+              <span className="block mt-0.5 text-[11px] text-slate-500">
+                Sem dado numérico municipal para simulação What-If
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Quebra compacta das 3 dimensões do IPS 2026 */}
+        {indice.suportaWhatIf && simulacaoIps && (
+          <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {simulacaoIps.dimensoes.map((dim) => {
+              const mudouDim = Math.abs(dim.delta) > 0.004;
+              return (
+                <div
+                  key={dim.codigo}
+                  className="flex items-center justify-between gap-2 text-xs"
+                >
+                  <span className="text-slate-600 truncate">
+                    <strong className="font-semibold text-slate-800">{dim.sigla}</strong> ·{' '}
+                    {dim.nome}
+                  </span>
+                  <span className="tabular-nums whitespace-nowrap shrink-0">
+                    <span className="font-semibold text-slate-900">
+                      {formatarNumeroPtBr(dim.valorSimulado, 2)}
+                    </span>
+                    {mudouDim && (
+                      <span
+                        className={`ml-1.5 font-semibold ${
+                          dim.delta > 0 ? 'text-emerald-700' : 'text-rose-700'
+                        }`}
+                      >
+                        ({dim.delta >= 0 ? '+' : ''}
+                        {formatarNumeroPtBr(dim.delta, 2)})
+                      </span>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Aviso metodológico / transparência (quando aplicável) */}
+      {indice.avisoMetodologico && (
+        <section
+          aria-label="Aviso metodológico"
+          className="bg-amber-50/60 border border-amber-200 rounded-xl p-4 flex items-start gap-3"
+        >
+          <AlertTriangle
+            className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div className="text-xs text-amber-950 leading-relaxed space-y-1">
+            <p className="font-semibold">Nota de transparência e escopo oficial</p>
+            <p>{indice.avisoMetodologico}</p>
+          </div>
+        </section>
+      )}
+
+      {/* Estado vazio controlado para índices em integração ou pendentes */}
+      {indicadores.length === 0 ? (
+        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
+          <div className="flex items-start gap-3">
+            <Info className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="space-y-1.5">
+              <h2 className="text-base font-semibold text-slate-900">
+                {indice.statusLabel}
+              </h2>
+              <p className="text-sm text-slate-600">
+                Sem dado numérico para simulação. {indice.escalaTexto}.
+              </p>
+            </div>
+          </div>
+
+          <ul className="list-disc pl-8 space-y-1 text-xs text-slate-600">
+            {indice.destaques.map((destaque) => (
+              <li key={destaque}>{destaque}</li>
+            ))}
+          </ul>
+
+          {onNavigateIndicesTab && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => onNavigateIndicesTab('importar')}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                Ir para Importar CSV
+              </button>
+            </div>
+          )}
+        </section>
+      ) : (
+        <>
+          {/* Barra de filtros dos indicadores */}
+          <section
+            aria-label="Filtros dos indicadores do índice"
+            className="bg-white border border-slate-200 rounded-xl p-4 space-y-3"
+          >
+            <div className="flex flex-col md:flex-row gap-3">
+              <div className="relative flex-1 min-w-0">
+                <Search
+                  className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={busca}
+                  onChange={(e) => setBusca(e.target.value)}
+                  placeholder="Buscar indicador, fonte, Pasta ou sobreposição..."
+                  className="w-full pl-9 pr-3 py-2 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filtrar por Pasta responsável"
+                  value={filtroPasta}
+                  onChange={(e) => setFiltroPasta(e.target.value)}
+                  className="px-3 py-2 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none"
+                >
+                  <option value="TODAS">Todas as Pastas ({pastasDisponiveis.length})</option>
+                  {pastasDisponiveis.map((pasta) => (
+                    <option key={pasta} value={pasta}>
+                      {pasta}
+                    </option>
+                  ))}
+                </select>
+
+                {gruposDisponiveis.length > 1 && (
+                  <select
+                    aria-label="Filtrar por dimensão ou eixo"
+                    value={filtroGrupo}
+                    onChange={(e) => setFiltroGrupo(e.target.value)}
+                    className="px-3 py-2 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none max-w-[240px]"
+                  >
+                    <option value="TODOS">Todas as dimensões / eixos</option>
+                    {gruposDisponiveis.map((grupo) => (
+                      <option key={grupo} value={grupo}>
+                        {grupo}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-2">
+                {contagemSitec > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setApenasSitec((v) => !v)}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      apenasSitec
+                        ? 'bg-teal-700 text-white border-teal-700'
+                        : 'bg-teal-50/70 text-teal-800 border-teal-200 hover:bg-teal-100/70'
+                    }`}
+                  >
+                    SITEC ({contagemSitec})
+                  </button>
+                )}
+
+                {contagemSobrepostos > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setApenasSobrepostos((v) => !v)}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      apenasSobrepostos
+                        ? 'bg-indigo-700 text-white border-indigo-700'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-400'
+                    }`}
+                  >
+                    Sobrepostos ({contagemSobrepostos})
+                  </button>
+                )}
+
+                {qtdAlterados > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setApenasAlterados((v) => !v)}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      apenasAlterados
+                        ? 'bg-teal-700 text-white border-teal-700'
+                        : 'bg-white text-teal-800 border-teal-300 hover:bg-teal-50'
+                    }`}
+                  >
+                    Alterados na simulação ({qtdAlterados})
+                  </button>
+                )}
+              </div>
+
+              <p className="text-xs text-slate-500 tabular-nums">
+                Exibindo <strong className="text-slate-800">{indicadoresFiltrados.length}</strong> de{' '}
+                {indicadores.length} indicadores
+                {contagemSimulaveis > 0 ? ` · ${contagemSimulaveis} simuláveis` : ''}
+              </p>
+            </div>
+          </section>
+
+          {/* Legenda compacta dos termômetros (apenas quando há termômetros) */}
+          {indice.suportaWhatIf && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 px-1 text-[11px] text-slate-600">
+              <span className="font-medium text-slate-700">Legenda dos termômetros:</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-900 inline-block" />
+                Joinville (Oficial)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-teal-600 ring-2 ring-teal-200 inline-block" />
+                Joinville (Simulado What-If)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-0.5 h-3 bg-slate-600 inline-block" />
+                Mediana
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-0.5 h-3 bg-emerald-700 inline-block" />
+                P80 (Porte 500k–1M)
+              </span>
+            </div>
+          )}
+
+          {/* Lista de indicadores */}
+          {indicadoresFiltrados.length === 0 ? (
+            <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-slate-800">
+                Nenhum indicador corresponde aos filtros selecionados.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setBusca('');
+                  setFiltroPasta('TODAS');
+                  setFiltroGrupo('TODOS');
+                  setApenasSitec(false);
+                  setApenasSobrepostos(false);
+                  setApenasAlterados(false);
+                }}
+                className="text-xs font-semibold text-teal-700 hover:text-teal-900 underline"
+              >
+                Limpar filtros
+              </button>
+            </section>
+          ) : (
+            <section
+              aria-label="Lista de indicadores do índice"
+              className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200 overflow-hidden"
+            >
+              {indicadoresFiltrados.map((ind) => (
+                <IndicadorRow
+                  key={ind.id}
+                  ind={ind}
+                  valorSimulado={overrides[ind.id]}
+                  onChangeSimulado={handleChangeSimulado}
+                  onResetIndicador={handleResetIndicador}
+                />
+              ))}
+            </section>
+          )}
+
+          {/* Referência rápida de cor acessível (mantém uso de TOM_TEXTO_FAIXA se necessário) */}
+          <p className="text-[11px] text-slate-500 px-1">
+            <span className={TOM_TEXTO_FAIXA.slate}>
+              Todos os valores oficiais são somente leitura. Qualquer ajuste nos sliders acima é
+              temporário e existe apenas na sessão atual do navegador.
+            </span>
+          </p>
+        </>
+      )}
+    </div>
+  );
+};
