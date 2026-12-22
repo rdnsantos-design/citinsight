@@ -661,6 +661,30 @@ export const GovernancaView: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* Índices oficiais influenciados por esta Pasta */}
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-semibold text-slate-700">
+                      Índices oficiais influenciados por esta Pasta (
+                      {detalhe.indices_impactados?.length ?? 0}/7)
+                    </h3>
+                    {detalhe.indices_impactados && detalhe.indices_impactados.length > 0 ? (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {detalhe.indices_impactados.map((codIndice) => (
+                          <span
+                            key={codIndice}
+                            className="px-2 py-0.5 text-[11px] font-mono font-medium rounded-md border border-teal-200 bg-teal-50/70 text-teal-900 whitespace-nowrap"
+                          >
+                            {codIndice}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-slate-500">
+                        Nenhum índice oficial vinculado diretamente aos indicadores desta Pasta.
+                      </p>
+                    )}
+                  </div>
+
                   {/* Lista de indicadores vinculados ou estado de lacuna explícita */}
                   <div className="space-y-3">
                     <h3 className="text-xs font-semibold text-slate-700">
@@ -681,8 +705,9 @@ export const GovernancaView: React.FC = () => {
                       <ul className="divide-y divide-slate-100 border border-slate-200 rounded-lg">
                         {detalhe.indicadores.map((ind) => {
                           const benchInd = benchmarkPorIndicador.get(ind.indicador_codigo);
+                          const indicesInd = ind.indices_impactados ?? [];
                           return (
-                            <li key={`${ind.id}-${ind.papel}`} className="p-3.5 space-y-1">
+                            <li key={`${ind.id}-${ind.papel}`} className="p-3.5 space-y-1.5">
                               <div className="flex items-start justify-between gap-2">
                                 <p className="text-xs font-semibold text-slate-900">
                                   {ind.indicador_nome}
@@ -708,6 +733,21 @@ export const GovernancaView: React.FC = () => {
                                   ? ` · Corresponsáveis: ${ind.secretarias_corresponsaveis.join(', ')}`
                                   : ''}
                               </p>
+                              {indicesInd.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                                  <span className="text-[11px] text-slate-500 mr-0.5">
+                                    Índices:
+                                  </span>
+                                  {indicesInd.map((codIdx) => (
+                                    <span
+                                      key={codIdx}
+                                      className="px-1.5 py-0.5 text-[10px] font-mono font-medium rounded border border-slate-200 bg-slate-50 text-slate-800 whitespace-nowrap"
+                                    >
+                                      {codIdx}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                               {benchInd && (
                                 <p className="text-[11px] text-slate-700 pt-1 tabular-nums">
                                   <span className="font-semibold">Gap P80:</span>{' '}

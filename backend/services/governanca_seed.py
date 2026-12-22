@@ -126,6 +126,251 @@ def seed_secretarias_sqlite(conn: sqlite3.Connection) -> dict[str, int]:
     }
 
 
+# Mapeamento oficial dos 15 indicadores canônicos dos 7 índices às 25 Pastas de Joinville (IBGE 4209102).
+# 1 Pasta responsável principal + 0..N Pastas corresponsáveis (sem inventar scores ou metas numéricas).
+GOVERNANCA_INDICADORES_CANONICOS_SEED: tuple[dict[str, Any], ...] = (
+    # TORRE 1 — Serviços Urbanos & Bem-Estar (7)
+    {
+        "indicador_codigo": "agua_tratada",
+        "pasta_principal_sigla": "CAJ",
+        "pastas_corresponsaveis": ["SAMA", "SEINFRA"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Saneamento).",
+    },
+    {
+        "indicador_codigo": "esgoto_tratado",
+        "pasta_principal_sigla": "CAJ",
+        "pastas_corresponsaveis": ["SAMA", "SEINFRA"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Saneamento).",
+    },
+    {
+        "indicador_codigo": "coleta_seletiva",
+        "pasta_principal_sigla": "SAMA",
+        "pastas_corresponsaveis": ["SEINFRA"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Meio Ambiente).",
+    },
+    {
+        "indicador_codigo": "ideb_iniciais",
+        "pasta_principal_sigla": "SED",
+        "pastas_corresponsaveis": ["SITEC"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Educação).",
+    },
+    {
+        "indicador_codigo": "cobertura_creche",
+        "pasta_principal_sigla": "SED",
+        "pastas_corresponsaveis": ["SEINFRA", "SAS"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Educação).",
+    },
+    {
+        "indicador_codigo": "mortalidade_infantil",
+        "pasta_principal_sigla": "SES",
+        "pastas_corresponsaveis": ["HMSJ"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Saúde).",
+    },
+    {
+        "indicador_codigo": "investimento_pc",
+        "pasta_principal_sigla": "SEFAZ",
+        "pastas_corresponsaveis": ["SEGOV", "GAP"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Gestão Fiscal).",
+    },
+    # TORRE 2 — Tecnologia & Cidades Inteligentes (8)
+    {
+        "indicador_codigo": "servicos_online",
+        "pasta_principal_sigla": "SITEC",
+        "pastas_corresponsaveis": ["SEGOV", "SECOM"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Governança Digital).",
+    },
+    {
+        "indicador_codigo": "protocolos_digitais",
+        "pasta_principal_sigla": "SITEC",
+        "pastas_corresponsaveis": ["SAP", "SEGOV"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Governança Digital).",
+    },
+    {
+        "indicador_codigo": "datasets_abertos",
+        "pasta_principal_sigla": "SITEC",
+        "pastas_corresponsaveis": ["CGM", "SECOM"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Transparência e Dados Abertos).",
+    },
+    {
+        "indicador_codigo": "led_telegestao",
+        "pasta_principal_sigla": "SEINFRA",
+        "pastas_corresponsaveis": ["SITEC", "SEPROT"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Energia e Infraestrutura Inteligente).",
+    },
+    {
+        "indicador_codigo": "banda_larga_5g",
+        "pasta_principal_sigla": "SITEC",
+        "pastas_corresponsaveis": ["SDE", "SEPUR"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Conectividade).",
+    },
+    {
+        "indicador_codigo": "prontuario_eletronico",
+        "pasta_principal_sigla": "SES",
+        "pastas_corresponsaveis": ["SITEC", "HMSJ"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Saúde Digital).",
+    },
+    {
+        "indicador_codigo": "cameras_lpr",
+        "pasta_principal_sigla": "SEPROT",
+        "pastas_corresponsaveis": ["DETRANS", "SITEC"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Segurança Inteligente).",
+    },
+    {
+        "indicador_codigo": "tempo_empresas",
+        "pasta_principal_sigla": "SDE",
+        "pastas_corresponsaveis": ["SITEC", "SEFAZ", "SEPUR"],
+        "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Ambiente de Negócios).",
+    },
+)
+
+
+def seed_governanca_indicadores_canonicos(
+    db: Session,
+    municipio_ibge: str = "4209102",
+    safra_referencia: str = "2024",
+) -> dict[str, int]:
+    """Popula de forma idempotente os 15 vínculos de governança dos indicadores canônicos via ORM."""
+    from ..models import IndicadorGovernanca, Secretaria
+
+    id_por_sigla = {
+        str(sigla).strip().upper(): int(sec_id)
+        for sec_id, sigla in db.query(Secretaria.id, Secretaria.sigla).all()
+    }
+
+    existentes_codigos = {
+        str(cod).strip()
+        for (cod,) in (
+            db.query(IndicadorGovernanca.indicador_codigo)
+            .filter(
+                IndicadorGovernanca.municipio_ibge == municipio_ibge,
+                IndicadorGovernanca.safra_referencia == safra_referencia,
+            )
+            .all()
+        )
+    }
+
+    inseridos = 0
+    agora = datetime.now(timezone.utc)
+    for item in GOVERNANCA_INDICADORES_CANONICOS_SEED:
+        cod = str(item["indicador_codigo"]).strip()
+        if cod in existentes_codigos:
+            continue
+        principal_sigla = str(item["pasta_principal_sigla"]).strip().upper()
+        principal_id = id_por_sigla.get(principal_sigla)
+        if principal_id is None:
+            raise ValueError(
+                f"Pasta principal '{principal_sigla}' não encontrada na tabela secretarias."
+            )
+        corresponsaveis = [str(c).strip().upper() for c in item.get("pastas_corresponsaveis", [])]
+        for corr in corresponsaveis:
+            if corr not in id_por_sigla:
+                raise ValueError(
+                    f"Pasta corresponsável '{corr}' não encontrada na tabela secretarias."
+                )
+
+        db.add(
+            IndicadorGovernanca(
+                indicador_codigo=cod,
+                municipio_ibge=municipio_ibge,
+                safra_referencia=safra_referencia,
+                secretaria_responsavel_id=principal_id,
+                secretarias_corresponsaveis=corresponsaveis,
+                observacao_metodologica=item.get("observacao_metodologica"),
+                updated_at=agora,
+            )
+        )
+        existentes_codigos.add(cod)
+        inseridos += 1
+
+    if inseridos > 0:
+        db.commit()
+
+    total_canonicos = len(GOVERNANCA_INDICADORES_CANONICOS_SEED)
+    return {
+        "total": total_canonicos,
+        "inseridos": inseridos,
+        "existentes": total_canonicos - inseridos,
+    }
+
+
+def seed_governanca_indicadores_canonicos_sqlite(
+    conn: sqlite3.Connection,
+    municipio_ibge: str = "4209102",
+    safra_referencia: str = "2024",
+) -> dict[str, int]:
+    """Versão SQLite pura e idempotente do seed dos 15 vínculos canônicos em indicador_governanca."""
+    import json
+
+    cur = conn.cursor()
+    cur.execute("SELECT id, sigla FROM secretarias")
+    id_por_sigla = {str(row[1]).strip().upper(): int(row[0]) for row in cur.fetchall()}
+
+    cur.execute(
+        """
+        SELECT indicador_codigo
+        FROM indicador_governanca
+        WHERE municipio_ibge = ? AND safra_referencia = ?
+        """,
+        (municipio_ibge, safra_referencia),
+    )
+    existentes_codigos = {str(row[0]).strip() for row in cur.fetchall()}
+
+    inseridos = 0
+    agora = datetime.now(timezone.utc).isoformat()
+    for item in GOVERNANCA_INDICADORES_CANONICOS_SEED:
+        cod = str(item["indicador_codigo"]).strip()
+        if cod in existentes_codigos:
+            continue
+        principal_sigla = str(item["pasta_principal_sigla"]).strip().upper()
+        principal_id = id_por_sigla.get(principal_sigla)
+        if principal_id is None:
+            raise ValueError(
+                f"Pasta principal '{principal_sigla}' não encontrada na tabela secretarias."
+            )
+        corresponsaveis = [str(c).strip().upper() for c in item.get("pastas_corresponsaveis", [])]
+        for corr in corresponsaveis:
+            if corr not in id_por_sigla:
+                raise ValueError(
+                    f"Pasta corresponsável '{corr}' não encontrada na tabela secretarias."
+                )
+
+        cur.execute(
+            """
+            INSERT INTO indicador_governanca (
+                indicador_codigo,
+                municipio_ibge,
+                safra_referencia,
+                secretaria_responsavel_id,
+                secretarias_corresponsaveis,
+                observacao_metodologica,
+                updated_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                cod,
+                municipio_ibge,
+                safra_referencia,
+                principal_id,
+                json.dumps(corresponsaveis),
+                item.get("observacao_metodologica"),
+                agora,
+            ),
+        )
+        existentes_codigos.add(cod)
+        inseridos += 1
+
+    if inseridos > 0:
+        conn.commit()
+
+    total_canonicos = len(GOVERNANCA_INDICADORES_CANONICOS_SEED)
+    return {
+        "total": total_canonicos,
+        "inseridos": inseridos,
+        "existentes": total_canonicos - inseridos,
+    }
+
+
 if __name__ == "__main__":
     from ..database import SessionLocal, init_db
 
@@ -133,9 +378,13 @@ if __name__ == "__main__":
     session = SessionLocal()
     try:
         resultado = seed_secretarias(session)
+        resultado_gov = seed_governanca_indicadores_canonicos(session)
         print(
             f"Seed secretarias concluído: total={resultado['total']} "
-            f"(inseridas={resultado['inseridas']}, existentes={resultado['existentes']})"
+            f"(inseridas={resultado['inseridas']}, existentes={resultado['existentes']}); "
+            f"governanca_canonicos={resultado_gov['total']} "
+            f"(inseridos={resultado_gov['inseridos']}, existentes={resultado_gov['existentes']})"
         )
     finally:
         session.close()
+

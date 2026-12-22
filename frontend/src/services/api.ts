@@ -1,3 +1,5 @@
+import planilhasIndicesSnapshot from '../data/planilhasIndicesSnapshot.json';
+
 export interface ApiMunicipio {
   codigo_ibge: string;
   nome: string;
@@ -244,6 +246,7 @@ export interface ApiIndicadorGovernancaVinculo {
   observacao_metodologica: string | null;
   updated_at: string | null;
   papel: 'responsavel_principal' | 'corresponsavel';
+  indices_impactados?: string[];
 }
 
 export interface ApiSecretariaDetalhe {
@@ -261,6 +264,7 @@ export interface ApiSecretariaDetalhe {
     corresponsavel: number;
     total_vinculados: number;
   };
+  indices_impactados?: string[];
   indicadores_responsavel: ApiIndicadorGovernancaVinculo[];
   indicadores_corresponsavel: ApiIndicadorGovernancaVinculo[];
   indicadores: ApiIndicadorGovernancaVinculo[];
@@ -593,3 +597,600 @@ export async function getOkrsMatriz(ciclo?: string): Promise<ApiOkrMatriz> {
   const query = ciclo?.trim() ? `?ciclo=${encodeURIComponent(ciclo.trim())}` : '';
   return fetchJson<ApiOkrMatriz>(`/api/v1/okrs/matriz${query}`);
 }
+
+// --- Catálogo dos 7 Índices Oficiais e Mapa de Sobreposição (PR F — Somente Leitura) ---
+
+export type IndiceEscopoApi = 'GLOBAL' | 'NACIONAL' | 'ESTADUAL';
+export type IndiceTorreApi = 'TORRE_1' | 'TORRE_2';
+
+export interface ApiIndiceResumo {
+  id: number;
+  codigo: string;
+  nome: string;
+  nome_completo: string;
+  escopo: IndiceEscopoApi;
+  descricao: string | null;
+  total_indicadores: number;
+  total_torre_1: number;
+  total_torre_2: number;
+}
+
+export interface ApiIndiceVinculoDetalhe {
+  indice_codigo: string;
+  indice_nome: string;
+  escopo: IndiceEscopoApi;
+  peso: number | null;
+}
+
+export interface ApiIndicadorSobreposicao {
+  indicador_codigo: string;
+  indicador_nome: string;
+  torre: IndiceTorreApi;
+  eixo: string;
+  fonte_oficial: string;
+  indices: string[];
+  vinculos: ApiIndiceVinculoDetalhe[];
+  qtd_indices: number;
+  sobreposto: boolean;
+  pasta_principal_sigla: string | null;
+  pasta_principal_nome?: string | null;
+  pastas_corresponsaveis: string[];
+}
+
+export interface ApiIndicesCatalogoResponse {
+  municipio_ibge: string;
+  municipio_nome: string;
+  uf: string;
+  filtros: {
+    indice_codigo: string | null;
+    torre: IndiceTorreApi | null;
+    pasta_sigla?: string | null;
+  };
+  total_indices: number;
+  total_vinculos_brutos: number;
+  total_indicadores_unicos: number;
+  total_sobrepostos: number;
+  reducao_coleta_pct: number;
+  resumo_por_torre: Record<
+    IndiceTorreApi,
+    {
+      indicadores_unicos: number;
+      sobrepostos: number;
+      vinculos_brutos: number;
+    }
+  >;
+  pastas_disponiveis?: string[];
+  indices: ApiIndiceResumo[];
+  indicadores: ApiIndicadorSobreposicao[];
+}
+
+export async function getIndicesCatalogo(filtros?: {
+  indice_codigo?: string;
+  torre?: IndiceTorreApi;
+  pasta_sigla?: string;
+}): Promise<ApiIndicesCatalogoResponse> {
+  const params = new URLSearchParams();
+  if (filtros?.indice_codigo?.trim()) {
+    params.set('indice_codigo', filtros.indice_codigo.trim());
+  }
+  if (filtros?.torre) {
+    params.set('torre', filtros.torre);
+  }
+  if (filtros?.pasta_sigla?.trim()) {
+    params.set('pasta_sigla', filtros.pasta_sigla.trim());
+  }
+  const query = params.toString();
+  return fetchJson<ApiIndicesCatalogoResponse>(`/api/v1/indices${query ? `?${query}` : ''}`);
+}
+
+// ---------------------------------------------------------------------------
+// Planilhas Oficiais: IPS Brasil (2024–2026) e IEGM Brasil (2022–2025)
+// ---------------------------------------------------------------------------
+
+async function fetchJsonFast<T>(path: string, timeoutMs = 1800): Promise<T> {
+  const base = getConfiguredApiBase();
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${base}${path}`, {
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return (await res.json()) as T;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+export interface ApiPlanilhaAuditoria {
+  arquivo: string;
+  tipo: string;
+  edicao: number | null;
+  sha256_curto: string;
+  tamanho_bytes: number;
+  linhas?: number;
+  colunas?: number;
+  indicadores_mapeados?: number;
+  possui_sc?: boolean;
+  status: 'incorporado' | 'duplicado_ignorado';
+  motivo: string | null;
+}
+
+export interface ApiIpsMunicipioResumo {
+  municipio: string;
+  uf: string;
+  ips_score: number | null;
+  populacao: number | null;
+  area_km2: number | null;
+  pib_per_capita: number | null;
+  rankings: {
+    brasil: { posicao: number | null; total: number };
+    uf: { uf: string; posicao: number | null; total: number };
+    porte_500k_1m: { posicao: number | null; total: number };
+    porte_500k_mais: { posicao: number | null; total: number };
+  };
+  dimensoes: Array<{ codigo: string; nome: string; valor: number | null }>;
+  componentes: Array<{ codigo: string; nome: string; dimensao: string; valor: number | null }>;
+  ano?: number;
+}
+
+export interface ApiIpsEvolucaoItem extends ApiIpsMunicipioResumo {
+  ano: number;
+  delta_anterior: number | null;
+  delta_desde_primeira: number | null;
+}
+
+export interface ApiIpsDimensao {
+  codigo: string;
+  nome: string;
+  valor_atual: number | null;
+  valores_por_ano: Record<string, number | null>;
+  delta_2024_atual: number | null;
+  mediana_porte_500k_1m: number | null;
+  valor_comparacao: number | null;
+}
+
+export interface ApiIpsComponente {
+  codigo: string;
+  nome: string;
+  dimensao: string;
+  valor_atual: number | null;
+  valores_por_ano: Record<string, number | null>;
+  delta_2024_atual: number | null;
+  mediana_porte_500k_1m: number | null;
+  rank_porte_500k_1m: number | null;
+  total_porte_500k_1m: number;
+  valor_comparacao: number | null;
+}
+
+export interface ApiIpsIndicador {
+  codigo: string;
+  nome: string;
+  dimensao: string;
+  componente: string;
+  polaridade: 'maior_melhor' | 'menor_melhor';
+  unidade: string;
+  pasta_principal: string;
+  pastas_corresponsaveis: string[];
+  sobreposicao_indices: string[];
+  ativo_2026: boolean;
+  edicoes_presentes: number[];
+  valor_atual: number | null;
+  valores_por_ano: Record<string, number | null>;
+  delta_2024_atual: number | null;
+  delta_anterior_atual: number | null;
+  mediana_brasil: number | null;
+  mediana_uf: number | null;
+  mediana_porte_500k_1m: number | null;
+  p80_porte_500k_1m: number | null;
+  rank_porte_500k_1m: number | null;
+  total_porte_500k_1m: number;
+  valor_comparacao: number | null;
+}
+
+export interface ApiIpsResumoResponse {
+  fonte: string;
+  ano_selecionado: number;
+  anos_disponiveis: number[];
+  municipio_foco: ApiIpsMunicipioResumo;
+  comparacao_cidade: ApiIpsMunicipioResumo | null;
+  evolucao_edicoes: ApiIpsEvolucaoItem[];
+  dimensoes: ApiIpsDimensao[];
+  componentes: ApiIpsComponente[];
+  indicadores: ApiIpsIndicador[];
+  resumo_catalogo: {
+    total_ativos_2026: number;
+    total_historicos_descontinuados: number;
+    total_sobrepostos_outros_indices: number;
+    total_exclusivos_ips: number;
+    sobreposicao_por_indice: Array<{ indice: string; quantidade: number }>;
+    distribuicao_por_pasta: Array<{ pasta: string; quantidade: number }>;
+  };
+  auditoria_arquivos: ApiPlanilhaAuditoria[];
+}
+
+export interface ApiIpsRankingItem {
+  posicao_recorte: number;
+  posicao_brasil: number | null;
+  municipio: string;
+  uf: string;
+  ips_score: number | null;
+  populacao: number | null;
+  pib_per_capita: number | null;
+  nhb: number | null;
+  fbe: number | null;
+  opo: number | null;
+  componentes: Record<string, number | null>;
+  eh_joinville: boolean;
+}
+
+export interface ApiIpsRankingResponse {
+  ano: number;
+  anos_disponiveis: number[];
+  filtros: {
+    uf: string | null;
+    pop_min: number | null;
+    pop_max: number | null;
+    busca: string | null;
+  };
+  total_recorte: number;
+  total_brasil: number;
+  itens: ApiIpsRankingItem[];
+}
+
+export interface ApiIegmDimensaoCelula {
+  nota: number | null;
+  faixa: string | null;
+  texto_bruto: string;
+}
+
+export interface ApiIegmTribunal {
+  uf: string;
+  tribunal: string;
+  exercicio: number;
+  qtd_municipios: number | null;
+  iegm_nota: number | null;
+  iegm_faixa: string | null;
+  posicao_nacional: number | null;
+  dimensoes: Record<string, ApiIegmDimensaoCelula>;
+  eh_santa_catarina: boolean;
+}
+
+export interface ApiIegmExercicioDetalhe {
+  exercicio: number;
+  arquivo: string;
+  total_tribunais: number;
+  total_municipios_avaliados: number;
+  media_nacional: number | null;
+  mediana_nacional: number | null;
+  possui_sc: boolean;
+  santa_catarina: ApiIegmTribunal | null;
+  tribunais: ApiIegmTribunal[];
+}
+
+export interface ApiIegmResumoResponse {
+  fonte: string;
+  granularidade: 'UF_TRIBUNAL';
+  possui_dado_municipal_joinville: boolean;
+  aviso_transparencia: string;
+  exercicio_selecionado: number;
+  exercicios_disponiveis: number[];
+  faixas_legenda: Record<string, string>;
+  dimensoes_catalogo: Array<{
+    codigo: string;
+    nome: string;
+    pasta_principal: string;
+    pastas_corresponsaveis: string[];
+  }>;
+  sc_evolucao: Array<{
+    exercicio: number;
+    presente: boolean;
+    tribunal: string;
+    qtd_municipios: number | null;
+    iegm_nota: number | null;
+    iegm_faixa: string | null;
+    posicao_nacional: number | null;
+    total_tribunais: number;
+    media_nacional: number | null;
+    dimensoes: Record<string, ApiIegmDimensaoCelula> | null;
+  }>;
+  sc_dimensoes_2023_2024: Array<{
+    codigo: string;
+    nome: string;
+    pasta_principal: string;
+    pastas_corresponsaveis: string[];
+    nota_2023: number | null;
+    faixa_2023: string | null;
+    nota_2024: number | null;
+    faixa_2024: string | null;
+    delta_2023_2024: number | null;
+  }>;
+  exercicios: Record<string, ApiIegmExercicioDetalhe>;
+  resumo_exercicios: Array<{
+    exercicio: number;
+    total_tribunais: number;
+    total_municipios_avaliados: number;
+    media_nacional: number | null;
+    mediana_nacional: number | null;
+    possui_sc: boolean;
+    sc_iegm_nota: number | null;
+    sc_iegm_faixa: string | null;
+  }>;
+  auditoria_arquivos: ApiPlanilhaAuditoria[];
+}
+
+export type IpsRecorteRanking = 'porte_500k_1m' | 'santa_catarina' | 'top_brasil';
+
+export const IPS_PARES_BENCHMARK: readonly string[] = [
+  'Florianópolis/SC',
+  'Ribeirão Preto/SP',
+  'Curitiba/PR',
+  'Campinas/SP',
+  'Blumenau/SC',
+  'Jaraguá do Sul/SC',
+  'São José dos Campos/SP',
+  'Londrina/PR',
+  'Maringá/PR',
+  'Uberlândia/MG',
+  'Sorocaba/SP',
+  'Caxias do Sul/RS',
+];
+
+interface PlanilhasSnapshotShape {
+  ips: {
+    anos_disponiveis: number[];
+    resumos_por_ano: Record<string, ApiIpsResumoResponse>;
+    rankings_por_ano: Record<string, Record<IpsRecorteRanking, ApiIpsRankingResponse>>;
+    indicadores_pares_por_ano: Record<string, Record<string, Record<string, number | null>>>;
+  };
+  iegm: ApiIegmResumoResponse;
+}
+
+const SNAPSHOT_PLANILHAS = planilhasIndicesSnapshot as unknown as PlanilhasSnapshotShape;
+
+function normalizarBuscaTexto(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function encontrarPeerNoSnapshot(anoStr: string, compararCom: string): ApiIpsRankingItem | null {
+  const rankingsAno = SNAPSHOT_PLANILHAS.ips.rankings_por_ano[anoStr];
+  if (!rankingsAno) return null;
+
+  const alvoNorm = normalizarBuscaTexto(compararCom);
+  const [nomeAlvo, ufAlvo] = alvoNorm.includes('/')
+    ? alvoNorm.split('/').map((s) => s.trim())
+    : [alvoNorm, ''];
+
+  const listas: ApiIpsRankingItem[][] = [
+    rankingsAno.porte_500k_1m?.itens ?? [],
+    rankingsAno.santa_catarina?.itens ?? [],
+    rankingsAno.top_brasil?.itens ?? [],
+  ];
+
+  for (const lista of listas) {
+    for (const item of lista) {
+      const munNorm = normalizarBuscaTexto(item.municipio);
+      const ufNorm = normalizarBuscaTexto(item.uf);
+      if (ufAlvo) {
+        if (munNorm === nomeAlvo && ufNorm === ufAlvo) return item;
+      } else if (munNorm === nomeAlvo) {
+        return item;
+      }
+    }
+  }
+  return null;
+}
+
+export async function getIpsPlanilhaResumo(params?: {
+  ano?: number;
+  compararCom?: string;
+}): Promise<{ data: ApiIpsResumoResponse; origem: 'api' | 'snapshot' }> {
+  const anoAlvo = params?.ano ?? 2026;
+  const compararCom = params?.compararCom?.trim() || '';
+
+  const qs = new URLSearchParams();
+  qs.set('ano', String(anoAlvo));
+  if (compararCom) {
+    qs.set('comparar_com', compararCom);
+  }
+
+  try {
+    const data = await fetchJsonFast<ApiIpsResumoResponse>(
+      `/api/v1/planilhas-indices/ips/resumo?${qs.toString()}`
+    );
+    return { data, origem: 'api' };
+  } catch {
+    const anoStr = String(anoAlvo);
+    const base =
+      SNAPSHOT_PLANILHAS.ips.resumos_por_ano[anoStr] ??
+      SNAPSHOT_PLANILHAS.ips.resumos_por_ano['2026'];
+
+    const clone: ApiIpsResumoResponse = {
+      ...base,
+      comparacao_cidade: null,
+      dimensoes: base.dimensoes.map((d) => ({ ...d, valor_comparacao: null })),
+      componentes: base.componentes.map((c) => ({ ...c, valor_comparacao: null })),
+      indicadores: base.indicadores.map((i) => ({ ...i, valor_comparacao: null })),
+    };
+
+    if (compararCom) {
+      const peerItem = encontrarPeerNoSnapshot(anoStr, compararCom);
+      const paresAno = SNAPSHOT_PLANILHAS.ips.indicadores_pares_por_ano[anoStr] ?? {};
+      const peerKey =
+        Object.keys(paresAno).find(
+          (k) => normalizarBuscaTexto(k) === normalizarBuscaTexto(compararCom)
+        ) ?? (peerItem ? `${peerItem.municipio}/${peerItem.uf}` : '');
+      const indicadoresPeer = peerKey ? paresAno[peerKey] : undefined;
+
+      if (peerItem) {
+        const rankingsAno = SNAPSHOT_PLANILHAS.ips.rankings_por_ano[anoStr];
+        const posPorte = rankingsAno?.porte_500k_1m?.itens.find(
+          (it) => it.municipio === peerItem.municipio && it.uf === peerItem.uf
+        )?.posicao_recorte ?? null;
+        const posSc =
+          peerItem.uf === 'SC'
+            ? rankingsAno?.santa_catarina?.itens.find(
+                (it) => it.municipio === peerItem.municipio && it.uf === peerItem.uf
+              )?.posicao_recorte ?? null
+            : null;
+
+        clone.comparacao_cidade = {
+          municipio: peerItem.municipio,
+          uf: peerItem.uf,
+          ips_score: peerItem.ips_score,
+          populacao: peerItem.populacao,
+          area_km2: null,
+          pib_per_capita: peerItem.pib_per_capita,
+          rankings: {
+            brasil: {
+              posicao: peerItem.posicao_brasil,
+              total: base.municipio_foco.rankings.brasil.total,
+            },
+            uf: {
+              uf: peerItem.uf,
+              posicao: posSc,
+              total: peerItem.uf === 'SC' ? base.municipio_foco.rankings.uf.total : 0,
+            },
+            porte_500k_1m: {
+              posicao: posPorte,
+              total: base.municipio_foco.rankings.porte_500k_1m.total,
+            },
+            porte_500k_mais: {
+              posicao: null,
+              total: base.municipio_foco.rankings.porte_500k_mais.total,
+            },
+          },
+          dimensoes: [
+            { codigo: 'nhb', nome: 'Necessidades Humanas Básicas', valor: peerItem.nhb },
+            { codigo: 'fbe', nome: 'Fundamentos do Bem-estar', valor: peerItem.fbe },
+            { codigo: 'opo', nome: 'Oportunidades', valor: peerItem.opo },
+          ],
+          componentes: base.componentes.map((c) => ({
+            codigo: c.codigo,
+            nome: c.nome,
+            dimensao: c.dimensao,
+            valor: peerItem.componentes[c.codigo] ?? null,
+          })),
+        };
+
+        const dimMap: Record<string, number | null> = {
+          nhb: peerItem.nhb,
+          fbe: peerItem.fbe,
+          opo: peerItem.opo,
+        };
+        clone.dimensoes = clone.dimensoes.map((d) => ({
+          ...d,
+          valor_comparacao: dimMap[d.codigo] ?? null,
+        }));
+        clone.componentes = clone.componentes.map((c) => ({
+          ...c,
+          valor_comparacao: peerItem.componentes[c.codigo] ?? null,
+        }));
+      }
+
+      if (indicadoresPeer) {
+        clone.indicadores = clone.indicadores.map((ind) => ({
+          ...ind,
+          valor_comparacao: indicadoresPeer[ind.codigo] ?? null,
+        }));
+      }
+    }
+
+    return { data: clone, origem: 'snapshot' };
+  }
+}
+
+export async function getIpsPlanilhaRanking(params?: {
+  ano?: number;
+  recorte?: IpsRecorteRanking;
+  busca?: string;
+  limit?: number;
+}): Promise<{ data: ApiIpsRankingResponse; origem: 'api' | 'snapshot' }> {
+  const anoAlvo = params?.ano ?? 2026;
+  const recorte: IpsRecorteRanking = params?.recorte ?? 'porte_500k_1m';
+  const busca = params?.busca?.trim() || '';
+
+  const qs = new URLSearchParams();
+  qs.set('ano', String(anoAlvo));
+  if (recorte === 'porte_500k_1m') {
+    qs.set('pop_min', '500000');
+    qs.set('pop_max', '1000000');
+    qs.set('limit', String(params?.limit ?? 60));
+  } else if (recorte === 'santa_catarina') {
+    qs.set('uf', 'SC');
+    qs.set('limit', String(params?.limit ?? 30));
+  } else {
+    qs.set('limit', String(params?.limit ?? 30));
+  }
+  if (busca) {
+    qs.set('busca', busca);
+  }
+
+  try {
+    const data = await fetchJsonFast<ApiIpsRankingResponse>(
+      `/api/v1/planilhas-indices/ips/ranking?${qs.toString()}`
+    );
+    return { data, origem: 'api' };
+  } catch {
+    const anoStr = String(anoAlvo);
+    const rankingsAno =
+      SNAPSHOT_PLANILHAS.ips.rankings_por_ano[anoStr] ??
+      SNAPSHOT_PLANILHAS.ips.rankings_por_ano['2026'];
+    const base = rankingsAno[recorte];
+
+    if (!busca) {
+      return { data: base, origem: 'snapshot' };
+    }
+    const termo = normalizarBuscaTexto(busca);
+    const itensFiltrados = base.itens.filter((it) =>
+      normalizarBuscaTexto(`${it.municipio} ${it.uf}`).includes(termo)
+    );
+    return {
+      data: {
+        ...base,
+        filtros: { ...base.filtros, busca },
+        total_recorte: itensFiltrados.length,
+        itens: itensFiltrados,
+      },
+      origem: 'snapshot',
+    };
+  }
+}
+
+export async function getIegmPlanilhaResumo(
+  exercicio?: number
+): Promise<{ data: ApiIegmResumoResponse; origem: 'api' | 'snapshot' }> {
+  const qs = exercicio ? `?exercicio=${exercicio}` : '';
+  try {
+    const data = await fetchJsonFast<ApiIegmResumoResponse>(
+      `/api/v1/planilhas-indices/iegm/resumo${qs}`
+    );
+    return { data, origem: 'api' };
+  } catch {
+    const base = SNAPSHOT_PLANILHAS.iegm;
+    const exAlvo =
+      exercicio && base.exercicios_disponiveis.includes(exercicio)
+        ? exercicio
+        : base.exercicios_disponiveis.includes(2024)
+        ? 2024
+        : base.exercicio_selecionado;
+    return {
+      data: {
+        ...base,
+        exercicio_selecionado: exAlvo,
+      },
+      origem: 'snapshot',
+    };
+  }
+}
+
+

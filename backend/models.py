@@ -367,3 +367,74 @@ class VinculoOperacionalEstrategico(Base):
         ),
     )
 
+
+class Indice(Base):
+    """Catálogo dos 7 índices oficiais monitorados pelo CitInsight (Globais, Nacionais e Estaduais)."""
+
+    __tablename__ = "indices"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    codigo: Mapped[str] = mapped_column(String(24), nullable=False, unique=True, index=True)
+    nome: Mapped[str] = mapped_column(String(120), nullable=False)
+    nome_completo: Mapped[str] = mapped_column(String(220), nullable=False)
+    escopo: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    descricao: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+
+    indicadores: Mapped[list["IndiceIndicador"]] = relationship(
+        back_populates="indice",
+        cascade="all, delete-orphan",
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "escopo IN ('GLOBAL', 'NACIONAL', 'ESTADUAL')",
+            name="ck_indices_escopo",
+        ),
+    )
+
+
+class IndiceIndicador(Base):
+    """Vínculo entre um índice oficial e cada indicador canônico que o compõe."""
+
+    __tablename__ = "indice_indicador"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    indice_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("indices.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    indicador_codigo: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
+    indicador_nome: Mapped[str] = mapped_column(String(180), nullable=False)
+    torre: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    eixo: Mapped[str] = mapped_column(String(80), nullable=False)
+    fonte_oficial: Mapped[str] = mapped_column(String(160), nullable=False)
+    peso: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+
+    indice: Mapped["Indice"] = relationship(back_populates="indicadores")
+
+    __table_args__ = (
+        CheckConstraint(
+            "torre IN ('TORRE_1', 'TORRE_2')",
+            name="ck_indice_indicador_torre",
+        ),
+        Index(
+            "ix_indice_indicador_unico",
+            "indice_id",
+            "indicador_codigo",
+            unique=True,
+        ),
+    )
+
+

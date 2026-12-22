@@ -5,8 +5,18 @@ from __future__ import annotations
 from typing import Any
 
 from .benchmark import INDICADORES_PUBLICOS_META
+from .indices import CATALOGO_INDICADORES_CANONICOS, ORDEM_INDICES_OFICIAIS
 
 MUNICIPIO_IBGE_JOINVILLE = "4209102"
+
+_META_CANONICOS_POR_CODIGO: dict[str, dict[str, Any]] = {
+    str(item["indicador_codigo"]).strip(): {
+        "nome": str(item["indicador_nome"]),
+        "torre": "torre1" if str(item["torre"]).upper() == "TORRE_1" else "torre2",
+        "fonte_padrao": str(item["fonte_oficial"]),
+    }
+    for item in CATALOGO_INDICADORES_CANONICOS
+}
 
 
 def _normalizar_corresponsaveis(bruto: Any) -> list[str]:
@@ -27,10 +37,12 @@ def _serializar_vinculo(
     gov: dict[str, Any],
     sigla_por_id: dict[int, str],
     papel: str,
+    indices_por_indicador: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     codigo = str(gov["indicador_codigo"])
-    meta = INDICADORES_PUBLICOS_META.get(codigo, {})
+    meta = INDICADORES_PUBLICOS_META.get(codigo) or _META_CANONICOS_POR_CODIGO.get(codigo, {})
     resp_id = int(gov["secretaria_responsavel_id"])
+    indices_impactados = list((indices_por_indicador or {}).get(codigo, []))
     return {
         "id": int(gov["id"]),
         "indicador_codigo": codigo,
@@ -47,6 +59,7 @@ def _serializar_vinculo(
         "observacao_metodologica": gov.get("observacao_metodologica"),
         "updated_at": gov.get("updated_at"),
         "papel": papel,
+        "indices_impactados": indices_impactados,
     }
 
 
@@ -101,6 +114,8 @@ def montar_detalhe_secretaria(
     secretarias: list[dict[str, Any]],
     governancas: list[dict[str, Any]],
     municipio_ibge: str = MUNICIPIO_IBGE_JOINVILLE,
+    *,
+    indices_por_indicador: dict[str, list[str]] | None = None,
 ) -> dict[str, Any] | None:
     """Retorna os detalhes de uma secretaria (case-insensitive) e seus indicadores vinculados."""
     sigla_alvo = sigla_solicitada.strip().upper()
@@ -126,9 +141,24 @@ def montar_detalhe_secretaria(
         resp_id = int(gov["secretaria_responsavel_id"])
         corresponsaveis = _normalizar_corresponsaveis(gov.get("secretarias_corresponsaveis"))
         if resp_id == alvo_id:
-            ind_responsavel.append(_serializar_vinculo(gov, sigla_por_id, "responsavel_principal"))
+            ind_responsavel.append(
+                _serializar_vinculo(gov, sigla_por_id, "responsavel_principal", indices_por_indicador)
+            )
         elif sigla_alvo in corresponsaveis:
-            ind_corresponsavel.append(_serializar_vinculo(gov, sigla_por_id, "corresponsavel"))
+            ind_corresponsavel.append(
+                _serializar_vinculo(gov, sigla_por_id, "corresponsavel", indices_por_indicador)
+            )
+
+    todos_ind = ind_responsavel + ind_corresponsavel
+    indices_unicos_set = {
+        cod_idx
+        for item in todos_ind
+        for cod_idx in item.get("indices_impactados", [])
+    }
+    indices_pasta_ordenados = sorted(
+        indices_unicos_set,
+        key=lambda c: (ORDEM_INDICES_OFICIAIS.index(c) if c in ORDEM_INDICES_OFICIAIS else 99, c),
+    )
 
     return {
         "secretaria": {
@@ -143,11 +173,12 @@ def montar_detalhe_secretaria(
         "totais": {
             "responsavel_principal": len(ind_responsavel),
             "corresponsavel": len(ind_corresponsavel),
-            "total_vinculados": len(ind_responsavel) + len(ind_corresponsavel),
+            "total_vinculados": len(todos_ind),
         },
+        "indices_impactados": indices_pasta_ordenados,
         "indicadores_responsavel": ind_responsavel,
         "indicadores_corresponsavel": ind_corresponsavel,
-        "indicadores": ind_responsavel + ind_corresponsavel,
+        "indicadores": todos_ind,
     }
 
 

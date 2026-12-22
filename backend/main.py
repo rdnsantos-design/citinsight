@@ -19,6 +19,8 @@ from sqlalchemy.orm import Session
 from .database import SessionLocal, get_db, init_db
 from .models import (
     ExecucaoEtl,
+    Indice,
+    IndiceIndicador,
     IndicadorGovernanca,
     MedicaoIndicador,
     Municipio,
@@ -45,13 +47,26 @@ from .services.governanca import (
     montar_lista_secretarias,
     montar_prefeita_overview,
 )
-from .services.governanca_seed import seed_secretarias
+from .services.governanca_seed import (
+    seed_governanca_indicadores_canonicos,
+    seed_secretarias,
+)
+from .services.indices import (
+    mapear_indices_por_indicador,
+    montar_resumo_indices_sobreposicao,
+    seed_indices,
+)
 from .services.matriz_impacto import (
     montar_matriz_impacto,
     normalizar_nivel_impacto,
     seed_vinculos_operacionais,
 )
 from .services.okrs import montar_lista_okrs, montar_matriz_okrs
+from .services.planilhas_indices import (
+    montar_ranking_ips,
+    montar_resumo_iegm,
+    montar_resumo_ips,
+)
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
     executar_coleta_anatel_redesim,
@@ -570,6 +585,8 @@ async def lifespan(_app: FastAPI):
         seed_municipios(db)
         seed_secretarias(db)
         seed_vinculos_operacionais(db)
+        seed_indices(db)
+        seed_governanca_indicadores_canonicos(db)
     finally:
         db.close()
     yield
@@ -1192,11 +1209,21 @@ def detalhar_secretaria_governanca(
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
     )
+    indices_rows = db.query(Indice).all()
+    vinculos_idx_rows = db.query(IndiceIndicador).all()
+    indices_por_indicador = mapear_indices_por_indicador(
+        indices=[{"id": i.id, "codigo": i.codigo} for i in indices_rows],
+        vinculos=[
+            {"indice_id": v.indice_id, "indicador_codigo": v.indicador_codigo}
+            for v in vinculos_idx_rows
+        ],
+    )
     detalhe = montar_detalhe_secretaria(
         sigla_solicitada=sigla_limpa,
         secretarias=secretarias,
         governancas=governancas,
         municipio_ibge=municipio_ibge,
+        indices_por_indicador=indices_por_indicador,
     )
     if detalhe is None:
         raise HTTPException(
@@ -1566,3 +1593,181 @@ def matriz_okrs_por_secretaria(
         key_results=key_results,
         ciclo_referencia=ciclo,
     )
+
+
+# --- Catálogo dos 7 Índices Oficiais e Mapa de Sobreposição (PR F — Somente Leitura) ---
+
+
+@app.get("/api/v1/indices", tags=["Índices"])
+def listar_indices_e_sobreposicao(
+    indice_codigo: str | None = Query(
+        default=None,
+        max_length=24,
+        description="Filtro opcional pelo código do índice (ex.: IPS, ISO37120, ISO37122, IGMA, CSC, REMF, IEGM).",
+    ),
+    torre: Literal["TORRE_1", "TORRE_2"] | None = Query(
+        default=None,
+        description="Filtro opcional por torre (TORRE_1 ou TORRE_2).",
+    ),
+    pasta_sigla: str | None = Query(
+        default=None,
+        max_length=20,
+        description="Filtro opcional pela sigla da Pasta responsável ou corresponsável (ex.: SITEC, CAJ).",
+    ),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Retorna os 7 índices oficiais, sobreposição e atribuição de Pastas (somente leitura)."""
+    indices_rows = db.query(Indice).all()
+    vinculos_rows = db.query(IndiceIndicador).all()
+    secretarias, governancas = _carregar_dados_governanca(
+        db,
+        municipio_ibge=MUNICIPIO_IBGE_JOINVILLE,
+    )
+
+    indices = [
+        {
+            "id": i.id,
+            "codigo": i.codigo,
+            "nome": i.nome,
+            "nome_completo": i.nome_completo,
+            "escopo": i.escopo,
+            "descricao": i.descricao,
+            "created_at": i.created_at.isoformat() if i.created_at else None,
+        }
+        for i in indices_rows
+    ]
+    vinculos = [
+        {
+            "id": v.id,
+            "indice_id": v.indice_id,
+            "indicador_codigo": v.indicador_codigo,
+            "indicador_nome": v.indicador_nome,
+            "torre": v.torre,
+            "eixo": v.eixo,
+            "fonte_oficial": v.fonte_oficial,
+            "peso": v.peso,
+            "created_at": v.created_at.isoformat() if v.created_at else None,
+        }
+        for v in vinculos_rows
+    ]
+
+    return montar_resumo_indices_sobreposicao(
+        indices=indices,
+        vinculos=vinculos,
+        indice_codigo=indice_codigo,
+        torre=torre,
+        pasta_sigla=pasta_sigla,
+        governancas=governancas,
+        secretarias=secretarias,
+    )
+
+
+# --- Planilhas Oficiais Incorporadas: IPS Brasil (2024–2026) & IEGM Brasil (2022–2025) ---
+
+
+@app.get("/api/v1/planilhas-indices/ips/resumo", tags=["Planilhas Oficiais"])
+def obter_resumo_ips_planilhas(
+    ano: int | None = Query(
+        default=None,
+        ge=2020,
+        le=2035,
+        description="Edição do IPS Brasil (2024, 2025 ou 2026). Padrão: edição mais recente.",
+    ),
+    municipio: str = Query(
+        default="Joinville",
+        min_length=2,
+        max_length=120,
+        description="Nome do município em foco (padrão: Joinville).",
+    ),
+    uf: str = Query(
+        default="SC",
+        min_length=2,
+        max_length=2,
+        description="Sigla da UF do município em foco (padrão: SC).",
+    ),
+    comparar_com: str | None = Query(
+        default=None,
+        max_length=120,
+        description="Município para comparação lado a lado no formato 'Cidade/UF' (ex.: 'Florianópolis/SC').",
+    ),
+) -> dict[str, Any]:
+    """Retorna os resultados oficiais do IPS Brasil (2024–2026) a partir das planilhas incorporadas (somente leitura)."""
+    try:
+        return montar_resumo_ips(
+            ano=ano,
+            municipio=municipio,
+            uf=uf.upper(),
+            comparar_com=comparar_com,
+        )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/planilhas-indices/ips/ranking", tags=["Planilhas Oficiais"])
+def obter_ranking_ips_planilhas(
+    ano: int | None = Query(
+        default=None,
+        ge=2020,
+        le=2035,
+        description="Edição do IPS Brasil (2024, 2025 ou 2026). Padrão: edição mais recente.",
+    ),
+    uf: str | None = Query(
+        default=None,
+        min_length=2,
+        max_length=2,
+        description="Filtro opcional por UF (ex.: SC, PR, SP).",
+    ),
+    pop_min: int | None = Query(
+        default=None,
+        ge=0,
+        description="População mínima do recorte (ex.: 500000).",
+    ),
+    pop_max: int | None = Query(
+        default=None,
+        ge=1,
+        description="População máxima do recorte (ex.: 1000000).",
+    ),
+    busca: str | None = Query(
+        default=None,
+        max_length=120,
+        description="Busca textual por nome do município ou UF.",
+    ),
+    limit: int = Query(
+        default=50,
+        ge=1,
+        le=300,
+        description="Limite de municípios retornados no recorte.",
+    ),
+) -> dict[str, Any]:
+    """Retorna o ranking oficial do IPS Brasil filtrado por UF, faixa populacional ou busca (somente leitura)."""
+    try:
+        return montar_ranking_ips(
+            ano=ano,
+            uf=uf.upper() if uf else None,
+            pop_min=pop_min,
+            pop_max=pop_max,
+            busca=busca,
+            limit=limit,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/planilhas-indices/iegm/resumo", tags=["Planilhas Oficiais"])
+def obter_resumo_iegm_planilhas(
+    exercicio: int | None = Query(
+        default=None,
+        ge=2015,
+        le=2035,
+        description="Exercício do IEGM Brasil (2022, 2023, 2024 ou 2025). Padrão: mais recente.",
+    ),
+) -> dict[str, Any]:
+    """Retorna os resultados oficiais do IEGM Brasil (2022–2025) agregados por UF/Tribunal de Contas (somente leitura)."""
+    try:
+        return montar_resumo_iegm(exercicio=exercicio)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+

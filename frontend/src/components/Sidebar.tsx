@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Building2,
   ClipboardCheck,
+  Layers,
   Target,
   Database,
   X,
@@ -18,6 +19,7 @@ export type NavSection =
   | 'series'
   | 'relatorio'
   | 'auditoria'
+  | 'indices'
   | 'prefeita'
   | 'governanca'
   | 'okrs'
@@ -38,6 +40,7 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
   { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
+  { id: 'indices', label: 'Índices & Sobreposição', icon: Layers },
   { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
   { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
   { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
