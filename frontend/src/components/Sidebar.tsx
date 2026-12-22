@@ -33,21 +33,46 @@ interface SidebarProps {
   totalMunicipios: number;
 }
 
-const NAV_ITEMS: {
-  id: NavSection;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
-  { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
-  { id: 'indices', label: 'Índices & Sobreposição', icon: Layers },
-  { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
-  { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
-  { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
-  { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
-  { id: 'governanca', label: 'Governança', icon: Building2 },
-  { id: 'okrs', label: 'OKRs', icon: Target },
-  { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
+interface NavGroup {
+  title: string;
+  items: {
+    id: NavSection;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: 'Gabinete e Estratégia',
+    items: [
+      { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
+      { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
+    ],
+  },
+  {
+    title: 'Índices e Benchmarking',
+    items: [
+      { id: 'indices', label: 'Índices & Sobreposição', icon: Layers },
+      { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
+      { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
+    ],
+  },
+  {
+    title: 'Governança e Pastas',
+    items: [
+      { id: 'governanca', label: 'Governança', icon: Building2 },
+      { id: 'okrs', label: 'OKRs', icon: Target },
+      { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
+    ],
+  },
+  {
+    title: 'Auditoria e Dados',
+    items: [
+      { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
+      { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
+    ],
+  },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -81,31 +106,40 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </p>
       </div>
 
-      <nav aria-label="Navegação principal" className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeSection === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                onSelectSection(item.id);
-                onCloseMobile();
-              }}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                isActive
-                  ? 'bg-teal-50 text-teal-900'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
-            >
-              <Icon
-                className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`}
-              />
-              <span className="truncate">{item.label}</span>
-            </button>
-          );
-        })}
+      <nav aria-label="Navegação principal" className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title}>
+            <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              {group.title}
+            </p>
+            <div className="space-y-0.5">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectSection(item.id);
+                      onCloseMobile();
+                    }}
+                    className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      isActive
+                        ? 'bg-teal-50 text-teal-900'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
       <div className="px-6 py-4 border-t border-slate-200 text-xs text-slate-500 space-y-1">

@@ -7,7 +7,7 @@ import { SeriesHistoricasView } from './components/SeriesHistoricasView';
 import { RelatorioFepeseView } from './components/RelatorioFepeseView';
 import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
 import { GovernancaView } from './views/GovernancaView';
-import { IndicesView } from './views/IndicesView';
+import { IndicesView, type AbaIndices } from './views/IndicesView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
 import { OkrsView } from './views/OkrsView';
 import { EtlPanelView } from './components/EtlPanelView';
@@ -27,8 +27,14 @@ const SECTION_LABELS: Record<NavSection, string> = {
 };
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<NavSection>('overview');
+  const [activeSection, setActiveSection] = useState<NavSection>('prefeita');
+  const [indicesTab, setIndicesTab] = useState<AbaIndices>('ips');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavigateIndicesTab = (tab: AbaIndices) => {
+    setIndicesTab(tab);
+    setActiveSection('indices');
+  };
   const {
     mode,
     etlTokenRequerido,
@@ -91,12 +97,6 @@ export function App() {
     URL.revokeObjectURL(url);
   };
 
-  const connectionLabel =
-    mode === 'live'
-      ? 'Conectado à API ao vivo'
-      : mode === 'checking'
-      ? 'Verificando API...'
-      : 'Dados Consolidados (Modo Offline)';
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] print:bg-white text-slate-900">
@@ -133,29 +133,6 @@ export function App() {
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => setActiveSection('etl')}
-              title="Ver detalhes da conexão com a API e pipeline ETL"
-              className={`hidden md:inline-flex items-center gap-2 px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
-                mode === 'live'
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100/70'
-                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                  mode === 'live'
-                    ? 'bg-emerald-600'
-                    : mode === 'checking'
-                    ? 'bg-slate-400'
-                    : 'bg-amber-500'
-                }`}
-              />
-              {connectionLabel}
-            </button>
-
-            <button
-              type="button"
               onClick={() => setActiveSection('relatorio')}
               className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
             >
@@ -175,19 +152,6 @@ export function App() {
           </div>
         </header>
 
-        {/* Compact mobile connection banner so mobile presentations also see live vs offline mode */}
-        <div className="md:hidden print:hidden px-4 py-2 bg-white border-b border-slate-200 flex items-center justify-between text-xs">
-          <span className={mode === 'live' ? 'text-emerald-800 font-medium' : 'text-slate-600'}>
-            {connectionLabel}
-          </span>
-          <button
-            type="button"
-            onClick={() => setActiveSection('etl')}
-            className="text-teal-700 font-medium whitespace-nowrap"
-          >
-            Detalhes API
-          </button>
-        </div>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 print:max-w-none print:px-0 print:py-0">
           {activeSection === 'overview' && (
@@ -237,8 +201,10 @@ export function App() {
               onNavigateEtl={() => setActiveSection('etl')}
             />
           )}
-          {activeSection === 'indices' && <IndicesView />}
-          {activeSection === 'prefeita' && <VisaoPrefeitaView />}
+          {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}
+          {activeSection === 'prefeita' && (
+            <VisaoPrefeitaView onNavigateIndicesTab={handleNavigateIndicesTab} />
+          )}
           {activeSection === 'governanca' && <GovernancaView />}
           {activeSection === 'okrs' && <OkrsView />}
           {activeSection === 'etl' && (

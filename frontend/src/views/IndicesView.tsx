@@ -15,8 +15,15 @@ import {
 } from '../services/api';
 import { IpsBrasilPanel } from '../components/indices/IpsBrasilPanel';
 import { IegmBrasilPanel } from '../components/indices/IegmBrasilPanel';
+import { CscRankingPanel } from '../components/indices/CscRankingPanel';
+import { MatrizUnificadaPanel } from '../components/indices/MatrizUnificadaPanel';
+import { ImportadorCsvPanel } from '../components/indices/ImportadorCsvPanel';
 
-type AbaIndices = 'ips' | 'iegm' | 'catalogo';
+export type AbaIndices = 'ips' | 'csc' | 'iegm' | 'matriz' | 'importar';
+
+interface IndicesViewProps {
+  initialTab?: AbaIndices;
+}
 
 const ESCOPO_LABEL: Record<IndiceEscopoApi, string> = {
   GLOBAL: 'Global',
@@ -47,8 +54,9 @@ function estiloSeloIndice(escopo: IndiceEscopoApi, ativo: boolean): string {
   return 'bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-400';
 }
 
-export const IndicesView: React.FC = () => {
-  const [abaAtiva, setAbaAtiva] = useState<AbaIndices>('ips');
+export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) => {
+  const [abaAtiva, setAbaAtiva] = useState<AbaIndices>(initialTab);
+  const [subAbaMatriz, setSubAbaMatriz] = useState<'unificada' | 'catalogo'>('unificada');
   const [data, setData] = useState<ApiIndicesCatalogoResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,10 +82,14 @@ export const IndicesView: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (abaAtiva === 'catalogo' && !data && !error) {
+    setAbaAtiva(initialTab);
+  }, [initialTab]);
+
+  useEffect(() => {
+    if (abaAtiva === 'matriz' && subAbaMatriz === 'catalogo' && !data && !error) {
       void carregarDados();
     }
-  }, [abaAtiva, data, error, carregarDados]);
+  }, [abaAtiva, subAbaMatriz, data, error, carregarDados]);
 
   const contagemEscopos = useMemo(() => {
     const base = { GLOBAL: 0, NACIONAL: 0, ESTADUAL: 0 };
@@ -157,13 +169,14 @@ export const IndicesView: React.FC = () => {
             Índices &amp; Sobreposição
           </h1>
           <p className="text-sm text-slate-600 max-w-3xl">
-            Dados oficiais incorporados das planilhas do IPS Brasil (2024–2026) e do IEGM Brasil
-            (2022–2025), integrados ao catálogo dos 7 índices oficiais e à matriz de sobreposição
-            entre as 25 Pastas de Joinville (IBGE 4209102).
+            Dados oficiais incorporados do IPS Brasil (2024–2026), Ranking Connected Smart Cities
+            (2024 &amp; 2026) e IEGM Brasil (2022–2025), integrados à matriz unificada de
+            sobreposição por fonte e Pasta e ao validador local de CSVs para Joinville (IBGE
+            4209102).
           </p>
         </div>
 
-        {abaAtiva === 'catalogo' && (
+        {abaAtiva === 'matriz' && subAbaMatriz === 'catalogo' && (
           <button
             type="button"
             onClick={() => void carregarDados()}
@@ -186,8 +199,10 @@ export const IndicesView: React.FC = () => {
           {(
             [
               { id: 'ips', label: 'IPS Brasil (2024–2026)' },
+              { id: 'csc', label: 'Ranking CSC (2024 & 2026)' },
               { id: 'iegm', label: 'IEGM Brasil (2022–2025)' },
-              { id: 'catalogo', label: 'Catálogo & Sobreposição (7 Índices)' },
+              { id: 'matriz', label: 'Matriz Unificada' },
+              { id: 'importar', label: 'Importar CSV' },
             ] as const
           ).map((aba) => {
             const ativa = abaAtiva === aba.id;
@@ -212,10 +227,49 @@ export const IndicesView: React.FC = () => {
       </div>
 
       {abaAtiva === 'ips' && <IpsBrasilPanel />}
+      {abaAtiva === 'csc' && <CscRankingPanel />}
       {abaAtiva === 'iegm' && <IegmBrasilPanel />}
+      {abaAtiva === 'importar' && <ImportadorCsvPanel />}
 
-      {abaAtiva === 'catalogo' && (
-        <>
+      {abaAtiva === 'matriz' && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              role="tablist"
+              aria-label="Visões da matriz de sobreposição"
+              className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+            >
+              {(
+                [
+                  { id: 'unificada', label: 'Matriz Unificada (IPS × IEGM × CSC)' },
+                  { id: 'catalogo', label: 'Catálogo Canônico (7 Índices · API)' },
+                ] as const
+              ).map((sub) => {
+                const ativa = subAbaMatriz === sub.id;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={ativa}
+                    onClick={() => setSubAbaMatriz(sub.id)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      ativa
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {subAbaMatriz === 'unificada' && <MatrizUnificadaPanel />}
+
+          {subAbaMatriz === 'catalogo' && (
+            <>
           {/* Estado de carregamento */}
       {loading && !data && (
         <div className="space-y-6" aria-busy="true" aria-label="Carregando catálogo de índices">
@@ -707,7 +761,9 @@ export const IndicesView: React.FC = () => {
           </section>
         </>
       )}
-        </>
+            </>
+          )}
+        </div>
       )}
     </div>
   );

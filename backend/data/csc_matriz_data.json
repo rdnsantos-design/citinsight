@@ -1,0 +1,5468 @@
+{
+  "csc": {
+    "metodologia": {
+      "edicao2024": {
+        "ano": 2024,
+        "realizacao": "Urban Systems / Necta",
+        "universoMunicipios": 656,
+        "criterioUniverso": "Municípios com mais de 50 mil habitantes (Censo IBGE 2022)",
+        "totalEixos": 11,
+        "eixosRanqueados": 10,
+        "totalIndicadores": 74,
+        "escalaMaxima": 67,
+        "liderGeral": "Florianópolis - SC",
+        "notaLiderGeral": 37.525,
+        "arquivoFonte": "Relatorio_Ranking_CSC_2024_.pdf_bf371e98.pdf"
+      },
+      "edicao2026": {
+        "ano": 2026,
+        "realizacao": "Necta / SPIn / Scipopulis",
+        "universoMunicipios": 5571,
+        "criterioUniverso": "Todos os 5.571 municípios brasileiros",
+        "totalEixos": 13,
+        "eixosRanqueados": 7,
+        "totalIndicadores": 75,
+        "indicadoresIso": 59,
+        "percentualIso": 78.7,
+        "escalaMaxima": 100,
+        "liderGeral": "Vitória - ES",
+        "notaLiderGeral": 62.94,
+        "proporcaoAcima50": "Menos de 2% dos municípios atingiram nota superior a 50 pontos",
+        "arquivoFonte": "1796059409768Ranking_CSC_2026_bcd89271.pdf",
+        "avisoNotasIndividuais": "O relatório oficial CSC 2026 publica o Top 100 Geral (posições) e a nota apenas da 1ª colocada (Vitória-ES: 62,94). As notas numéricas individuais dos demais municípios ficam restritas à plataforma MySmartCity; por transparência, o CitInsight não estima nem fabrica a nota numérica de Joinville em 2026.",
+        "avisoComparabilidade2024_2026": "A evolução de #36 (2024) para #28 (2026) envolve mudança estrutural de metodologia: ampliação de 656 para 5.571 municípios, reorganização de 11 para 13 eixos e adoção de 59 indicadores de normas ISO (78,7%) com normalização min-max 0–100 e peso igual (ausência de dado pontuada como zero)."
+      },
+      "composicaoNormativa2026": [
+        {
+          "base": "ABNT NBR ISO 37120:2021",
+          "quantidade": 31,
+          "percentual": 41.3
+        },
+        {
+          "base": "ABNT NBR ISO 37122:2020",
+          "quantidade": 13,
+          "percentual": 17.3
+        },
+        {
+          "base": "ABNT NBR ISO 37123:2021",
+          "quantidade": 13,
+          "percentual": 17.3
+        },
+        {
+          "base": "ISO 37125:2024",
+          "quantidade": 2,
+          "percentual": 2.7
+        },
+        {
+          "base": "Ranking CSC 2014-2024",
+          "quantidade": 10,
+          "percentual": 13.3
+        },
+        {
+          "base": "Selo Caixa Gestão Sustentável",
+          "quantidade": 3,
+          "percentual": 4
+        },
+        {
+          "base": "Outros",
+          "quantidade": 3,
+          "percentual": 4
+        }
+      ]
+    },
+    "joinville_resumo": {
+      "municipio": "Joinville",
+      "uf": "SC",
+      "ibge": "4209102",
+      "posicao2026": 28,
+      "nota2026": null,
+      "posicaoSc2026": 5,
+      "totalScTop100_2026": 11,
+      "posicaoSul2026": 11,
+      "posicao2024": 36,
+      "nota2024": 32.342,
+      "posicaoSc2024": 6,
+      "deltaPosicao2024_2026": 8,
+      "cidadesScAcimaJoinville2026": [
+        {
+          "cidade": "Florianópolis",
+          "posicao2026": 5,
+          "posicao2024": 1
+        },
+        {
+          "cidade": "Criciúma",
+          "posicao2026": 15,
+          "posicao2024": 56
+        },
+        {
+          "cidade": "Blumenau",
+          "posicao2026": 18,
+          "posicao2024": 27
+        },
+        {
+          "cidade": "Chapecó",
+          "posicao2026": 21,
+          "posicao2024": 69
+        }
+      ],
+      "cidadesSulTop10_2026": [
+        {
+          "posicaoSul": 1,
+          "cidade": "Curitiba",
+          "uf": "PR",
+          "posicaoGeral": 4
+        },
+        {
+          "posicaoSul": 2,
+          "cidade": "Florianópolis",
+          "uf": "SC",
+          "posicaoGeral": 5
+        },
+        {
+          "posicaoSul": 3,
+          "cidade": "Porto Alegre",
+          "uf": "RS",
+          "posicaoGeral": 10
+        },
+        {
+          "posicaoSul": 4,
+          "cidade": "Pato Branco",
+          "uf": "PR",
+          "posicaoGeral": 14
+        },
+        {
+          "posicaoSul": 5,
+          "cidade": "Criciúma",
+          "uf": "SC",
+          "posicaoGeral": 15
+        },
+        {
+          "posicaoSul": 6,
+          "cidade": "Londrina",
+          "uf": "PR",
+          "posicaoGeral": 17
+        },
+        {
+          "posicaoSul": 7,
+          "cidade": "Blumenau",
+          "uf": "SC",
+          "posicaoGeral": 18
+        },
+        {
+          "posicaoSul": 8,
+          "cidade": "Maringá",
+          "uf": "PR",
+          "posicaoGeral": 19
+        },
+        {
+          "posicaoSul": 9,
+          "cidade": "Chapecó",
+          "uf": "SC",
+          "posicaoGeral": 21
+        },
+        {
+          "posicaoSul": 10,
+          "cidade": "Caxias do Sul",
+          "uf": "RS",
+          "posicaoGeral": 26
+        }
+      ]
+    },
+    "top100_2026": [
+      {
+        "posicao2026": 1,
+        "cidade": "Vitória",
+        "uf": "ES",
+        "regiao": "Sudeste",
+        "posicao2024": 2,
+        "nota2024": 37.513,
+        "deltaPosicao": 1,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 2,
+        "cidade": "Niterói",
+        "uf": "RJ",
+        "regiao": "Sudeste",
+        "posicao2024": 5,
+        "nota2024": 36.765,
+        "deltaPosicao": 3,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 3,
+        "cidade": "São Paulo",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 3,
+        "nota2024": 36.828,
+        "deltaPosicao": 0,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 4,
+        "cidade": "Curitiba",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 4,
+        "nota2024": 36.808,
+        "deltaPosicao": 0,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 5,
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 1,
+        "nota2024": 37.525,
+        "deltaPosicao": -4,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 6,
+        "cidade": "Recife",
+        "uf": "PE",
+        "regiao": "Nordeste",
+        "posicao2024": 21,
+        "nota2024": 34.017,
+        "deltaPosicao": 15,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 7,
+        "cidade": "Santos",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 14,
+        "nota2024": 34.921,
+        "deltaPosicao": 7,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 8,
+        "cidade": "Salvador",
+        "uf": "BA",
+        "regiao": "Nordeste",
+        "posicao2024": 10,
+        "nota2024": 35.364,
+        "deltaPosicao": 2,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 9,
+        "cidade": "Rio de Janeiro",
+        "uf": "RJ",
+        "regiao": "Sudeste",
+        "posicao2024": 13,
+        "nota2024": 34.988,
+        "deltaPosicao": 4,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 10,
+        "cidade": "Porto Alegre",
+        "uf": "RS",
+        "regiao": "Sul",
+        "posicao2024": 33,
+        "nota2024": 32.553,
+        "deltaPosicao": 23,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 11,
+        "cidade": "Barueri",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 9,
+        "nota2024": 35.579,
+        "deltaPosicao": -2,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 12,
+        "cidade": "Santana de Parnaíba",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 12,
+        "nota2024": 35.04,
+        "deltaPosicao": 0,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 13,
+        "cidade": "Campinas",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 20,
+        "nota2024": 34.052,
+        "deltaPosicao": 7,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 14,
+        "cidade": "Pato Branco",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 26,
+        "nota2024": 33.308,
+        "deltaPosicao": 12,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 15,
+        "cidade": "Criciúma",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 56,
+        "nota2024": 30.805,
+        "deltaPosicao": 41,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 16,
+        "cidade": "São Caetano do Sul",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 7,
+        "nota2024": 36.164,
+        "deltaPosicao": -9,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 17,
+        "cidade": "Londrina",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 24,
+        "nota2024": 33.667,
+        "deltaPosicao": 7,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 18,
+        "cidade": "Blumenau",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 27,
+        "nota2024": 33.216,
+        "deltaPosicao": 9,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 19,
+        "cidade": "Maringá",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 23,
+        "nota2024": 34.004,
+        "deltaPosicao": 4,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 20,
+        "cidade": "Maceió",
+        "uf": "AL",
+        "regiao": "Nordeste",
+        "posicao2024": 60,
+        "nota2024": 30.654,
+        "deltaPosicao": 40,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 21,
+        "cidade": "Chapecó",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 69,
+        "nota2024": 30.117,
+        "deltaPosicao": 48,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 22,
+        "cidade": "Goiânia",
+        "uf": "GO",
+        "regiao": "Centro-Oeste",
+        "posicao2024": 22,
+        "nota2024": 34.011,
+        "deltaPosicao": 0,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 23,
+        "cidade": "São José dos Campos",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 35,
+        "nota2024": 32.407,
+        "deltaPosicao": 12,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 24,
+        "cidade": "Uberlândia",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": 44,
+        "nota2024": 31.759,
+        "deltaPosicao": 20,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 25,
+        "cidade": "Belo Horizonte",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": 8,
+        "nota2024": 35.705,
+        "deltaPosicao": -17,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 26,
+        "cidade": "Caxias do Sul",
+        "uf": "RS",
+        "regiao": "Sul",
+        "posicao2024": 52,
+        "nota2024": 31.205,
+        "deltaPosicao": 26,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 27,
+        "cidade": "Brasília",
+        "uf": "DF",
+        "regiao": "Centro-Oeste",
+        "posicao2024": 18,
+        "nota2024": 34.072,
+        "deltaPosicao": -9,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 28,
+        "cidade": "Joinville",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 36,
+        "nota2024": 32.342,
+        "deltaPosicao": 8,
+        "ehJoinville": true,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 29,
+        "cidade": "Ponta Grossa",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 46,
+        "nota2024": 31.714,
+        "deltaPosicao": 17,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 30,
+        "cidade": "Aracaju",
+        "uf": "SE",
+        "regiao": "Nordeste",
+        "posicao2024": 76,
+        "nota2024": 30.04,
+        "deltaPosicao": 46,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 31,
+        "cidade": "Pindamonhangaba",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 61,
+        "nota2024": 30.582,
+        "deltaPosicao": 30,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 32,
+        "cidade": "Maricá",
+        "uf": "RJ",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 33,
+        "cidade": "Jundiaí",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 17,
+        "nota2024": 34.101,
+        "deltaPosicao": -16,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 34,
+        "cidade": "São Bernardo do Campo",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 47,
+        "nota2024": 31.611,
+        "deltaPosicao": 13,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 35,
+        "cidade": "Sorocaba",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 25,
+        "nota2024": 33.468,
+        "deltaPosicao": -10,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 36,
+        "cidade": "São Luís",
+        "uf": "MA",
+        "regiao": "Nordeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 37,
+        "cidade": "Presidente Prudente",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 89,
+        "nota2024": 29.531,
+        "deltaPosicao": 52,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 38,
+        "cidade": "Guarapuava",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 39,
+        "cidade": "Ribeirão Preto",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 40,
+        "nota2024": 32.102,
+        "deltaPosicao": 1,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 40,
+        "cidade": "Guarulhos",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 41,
+        "cidade": "Itajaí",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 29,
+        "nota2024": 32.923,
+        "deltaPosicao": -12,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 42,
+        "cidade": "Santo André",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 28,
+        "nota2024": 33.142,
+        "deltaPosicao": -14,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 43,
+        "cidade": "Osasco",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 80,
+        "nota2024": 29.843,
+        "deltaPosicao": 37,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 44,
+        "cidade": "São José do Rio Preto",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 85,
+        "nota2024": 29.746,
+        "deltaPosicao": 41,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 45,
+        "cidade": "Vila Velha",
+        "uf": "ES",
+        "regiao": "Sudeste",
+        "posicao2024": 32,
+        "nota2024": 32.619,
+        "deltaPosicao": -13,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 46,
+        "cidade": "São José dos Pinhais",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 47,
+        "cidade": "Balneário Camboriú",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 6,
+        "nota2024": 36.699,
+        "deltaPosicao": -41,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 48,
+        "cidade": "Brusque",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 49,
+        "cidade": "Jaraguá do Sul",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": 19,
+        "nota2024": 34.054,
+        "deltaPosicao": -30,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 50,
+        "cidade": "Colombo",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 51,
+        "cidade": "Praia Grande",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 37,
+        "nota2024": 32.285,
+        "deltaPosicao": -14,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 52,
+        "cidade": "Araucária",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 53,
+        "cidade": "Mogi das Cruzes",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 58,
+        "nota2024": 30.764,
+        "deltaPosicao": 5,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 54,
+        "cidade": "Campo Largo",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 55,
+        "cidade": "Cariacica",
+        "uf": "ES",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 56,
+        "cidade": "Pinhais",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 59,
+        "nota2024": 30.703,
+        "deltaPosicao": 3,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 57,
+        "cidade": "Botucatu",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 58,
+        "cidade": "Novo Hamburgo",
+        "uf": "RS",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 59,
+        "cidade": "Francisco Beltrão",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 60,
+        "cidade": "Natal",
+        "uf": "RN",
+        "regiao": "Nordeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 61,
+        "cidade": "Piracicaba",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 78,
+        "nota2024": 30.034,
+        "deltaPosicao": 17,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 62,
+        "cidade": "Mauá",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 63,
+        "cidade": "Araraquara",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 83,
+        "nota2024": 29.794,
+        "deltaPosicao": 20,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 64,
+        "cidade": "Fortaleza",
+        "uf": "CE",
+        "regiao": "Nordeste",
+        "posicao2024": 16,
+        "nota2024": 34.388,
+        "deltaPosicao": -48,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 65,
+        "cidade": "Palmas",
+        "uf": "TO",
+        "regiao": "Norte",
+        "posicao2024": 31,
+        "nota2024": 32.625,
+        "deltaPosicao": -34,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 66,
+        "cidade": "Assis",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 67,
+        "cidade": "Betim",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": 67,
+        "nota2024": 30.166,
+        "deltaPosicao": 0,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 68,
+        "cidade": "Nova Lima",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 69,
+        "cidade": "Jaú",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 70,
+        "cidade": "Teresina",
+        "uf": "PI",
+        "regiao": "Nordeste",
+        "posicao2024": 66,
+        "nota2024": 30.177,
+        "deltaPosicao": -4,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 71,
+        "cidade": "Atibaia",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 68,
+        "nota2024": 30.126,
+        "deltaPosicao": -3,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 72,
+        "cidade": "Jacareí",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 96,
+        "nota2024": 29.33,
+        "deltaPosicao": 24,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 73,
+        "cidade": "Paranaguá",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 74,
+        "cidade": "Valinhos",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 73,
+        "nota2024": 30.092,
+        "deltaPosicao": -1,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 75,
+        "cidade": "Macaé",
+        "uf": "RJ",
+        "regiao": "Sudeste",
+        "posicao2024": 92,
+        "nota2024": 29.424,
+        "deltaPosicao": 17,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 76,
+        "cidade": "Sertãozinho",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 77,
+        "cidade": "Canoas",
+        "uf": "RS",
+        "regiao": "Sul",
+        "posicao2024": 90,
+        "nota2024": 29.483,
+        "deltaPosicao": 13,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 78,
+        "cidade": "Itu",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 63,
+        "nota2024": 30.465,
+        "deltaPosicao": -15,
+        "ehJoinville": false,
+        "destaque2026": true
+      },
+      {
+        "posicao2026": 79,
+        "cidade": "Manaus",
+        "uf": "AM",
+        "regiao": "Norte",
+        "posicao2024": 88,
+        "nota2024": 29.556,
+        "deltaPosicao": 9,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 80,
+        "cidade": "Umuarama",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 65,
+        "nota2024": 30.279,
+        "deltaPosicao": -15,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 81,
+        "cidade": "Contagem",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": 95,
+        "nota2024": 29.331,
+        "deltaPosicao": 14,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 82,
+        "cidade": "Lucas do Rio Verde",
+        "uf": "MT",
+        "regiao": "Centro-Oeste",
+        "posicao2024": 77,
+        "nota2024": 30.039,
+        "deltaPosicao": -5,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 83,
+        "cidade": "Uberaba",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": 72,
+        "nota2024": 30.095,
+        "deltaPosicao": -11,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 84,
+        "cidade": "Cascavel",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": 50,
+        "nota2024": 31.463,
+        "deltaPosicao": -34,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 85,
+        "cidade": "Taboão da Serra",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 86,
+        "cidade": "Belém",
+        "uf": "PA",
+        "regiao": "Norte",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 87,
+        "cidade": "Cuiabá",
+        "uf": "MT",
+        "regiao": "Centro-Oeste",
+        "posicao2024": 34,
+        "nota2024": 32.414,
+        "deltaPosicao": -53,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 88,
+        "cidade": "Lagoa Santa",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 89,
+        "cidade": "Limeira",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 55,
+        "nota2024": 31.006,
+        "deltaPosicao": -34,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 90,
+        "cidade": "Juiz de Fora",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": 86,
+        "nota2024": 29.678,
+        "deltaPosicao": -4,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 91,
+        "cidade": "Campo Grande",
+        "uf": "MS",
+        "regiao": "Centro-Oeste",
+        "posicao2024": 15,
+        "nota2024": 34.804,
+        "deltaPosicao": -76,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 92,
+        "cidade": "Campina Grande do Sul",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 93,
+        "cidade": "Passo Fundo",
+        "uf": "RS",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 94,
+        "cidade": "São José",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 95,
+        "cidade": "Anápolis",
+        "uf": "GO",
+        "regiao": "Centro-Oeste",
+        "posicao2024": 51,
+        "nota2024": 31.367,
+        "deltaPosicao": -44,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 96,
+        "cidade": "São Carlos",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": 98,
+        "nota2024": 29.205,
+        "deltaPosicao": 2,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 97,
+        "cidade": "Videira",
+        "uf": "SC",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 98,
+        "cidade": "Montes Claros",
+        "uf": "MG",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 99,
+        "cidade": "Toledo",
+        "uf": "PR",
+        "regiao": "Sul",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      },
+      {
+        "posicao2026": 100,
+        "cidade": "Arujá",
+        "uf": "SP",
+        "regiao": "Sudeste",
+        "posicao2024": null,
+        "nota2024": null,
+        "deltaPosicao": null,
+        "ehJoinville": false,
+        "destaque2026": false
+      }
+    ],
+    "eixos_2026": [
+      {
+        "id": "economia_financas",
+        "nome": "Economia e Finanças",
+        "qtdIndicadores": 10,
+        "ranqueado": true,
+        "lider2026": "Niterói",
+        "liderUf": "RJ",
+        "observacao": "1º lugar pelo 2º ano consecutivo; une temas ISO de Economia e Finanças."
+      },
+      {
+        "id": "educacao",
+        "nome": "Educação",
+        "qtdIndicadores": 8,
+        "ranqueado": true,
+        "lider2026": "Criciúma",
+        "liderUf": "SC",
+        "observacao": "Liderança catarinense no recorte 2026 (base Censo Escolar INEP)."
+      },
+      {
+        "id": "habitacao_planejamento",
+        "nome": "Habitação e Planejamento Urbano",
+        "qtdIndicadores": 6,
+        "ranqueado": true,
+        "lider2026": "Santana de Parnaíba",
+        "liderUf": "SP",
+        "observacao": "Combina resiliência a inundações, drenagem, áreas verdes e orçamento urbano."
+      },
+      {
+        "id": "inovacao_empreendedorismo",
+        "nome": "Inovação e Empreendedorismo",
+        "qtdIndicadores": 5,
+        "ranqueado": true,
+        "lider2026": "São Paulo",
+        "liderUf": "SP",
+        "observacao": "Único eixo não originado nas normas ISO; preserva foco em TIC, P&D e startups."
+      },
+      {
+        "id": "populacao_condicoes_sociais",
+        "nome": "População, Condições Sociais",
+        "qtdIndicadores": 6,
+        "ranqueado": true,
+        "lider2026": "Maricá",
+        "liderUf": "RJ",
+        "observacao": "Acessibilidade PcD, exposição a riscos naturais, assistência social e CadÚnico."
+      },
+      {
+        "id": "residuos_esgotos_agua",
+        "nome": "Resíduos Sólidos, Esgotos e Água",
+        "qtdIndicadores": 10,
+        "ranqueado": true,
+        "lider2026": "Curitiba",
+        "liderUf": "PR",
+        "observacao": "1º lugar pelo 2º ano consecutivo; 100% lastreado em indicadores do SINISA."
+      },
+      {
+        "id": "saude_agricultura_alimentar",
+        "nome": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "qtdIndicadores": 10,
+        "ranqueado": true,
+        "lider2026": "Vitória",
+        "liderUf": "ES",
+        "observacao": "Integra oferta SUS/DataSUS, imunização, prontuário eletrônico e segurança alimentar."
+      },
+      {
+        "id": "governanca",
+        "nome": "Governança",
+        "qtdIndicadores": 4,
+        "ranqueado": false,
+        "lider2026": null,
+        "liderUf": null,
+        "observacao": "Compõe a nota geral, mas sem ranking isolado (<5 indicadores no eixo)."
+      },
+      {
+        "id": "telecomunicacoes",
+        "nome": "Telecomunicações",
+        "qtdIndicadores": 4,
+        "ranqueado": false,
+        "lider2026": null,
+        "liderUf": null,
+        "observacao": "Compõe a nota geral, mas sem ranking isolado (<5 indicadores; 100% Anatel)."
+      },
+      {
+        "id": "meio_ambiente_clima",
+        "nome": "Meio Ambiente e Mudanças Climáticas",
+        "qtdIndicadores": 4,
+        "ranqueado": false,
+        "lider2026": null,
+        "liderUf": null,
+        "observacao": "Compõe a nota geral, mas sem ranking isolado (<5 indicadores)."
+      },
+      {
+        "id": "energia",
+        "nome": "Energia",
+        "qtdIndicadores": 3,
+        "ranqueado": false,
+        "lider2026": null,
+        "liderUf": null,
+        "observacao": "Compõe a nota geral, mas sem ranking isolado (<5 indicadores)."
+      },
+      {
+        "id": "mobilidade_urbana",
+        "nome": "Mobilidade Urbana",
+        "qtdIndicadores": 3,
+        "ranqueado": false,
+        "lider2026": null,
+        "liderUf": null,
+        "observacao": "Compõe a nota geral, mas sem ranking isolado (<5 indicadores)."
+      },
+      {
+        "id": "seguranca",
+        "nome": "Segurança",
+        "qtdIndicadores": 2,
+        "ranqueado": false,
+        "lider2026": null,
+        "liderUf": null,
+        "observacao": "Compõe a nota geral, mas sem ranking isolado (<5 indicadores; IPEA/Atlas)."
+      }
+    ],
+    "joinville_eixos_2024": [
+      {
+        "eixo": "Mobilidade",
+        "posicao2024": 7,
+        "nota2024": 4.335,
+        "tetoNota": 8.5,
+        "lider2024": "São Paulo - SP",
+        "notaLider2024": 4.789,
+        "status": "top100",
+        "observacao": "Melhor eixo de Joinville no ciclo 2024 (Top 10 nacional)."
+      },
+      {
+        "eixo": "Economia",
+        "posicao2024": 14,
+        "nota2024": 4.589,
+        "tetoNota": 14,
+        "lider2024": "Barueri - SP",
+        "notaLider2024": 5.737,
+        "status": "top100",
+        "observacao": "Forte competitividade industrial e renda formal (Top 15 Brasil)."
+      },
+      {
+        "eixo": "Empreendedorismo",
+        "posicao2024": 14,
+        "nota2024": 2.182,
+        "tetoNota": 5.5,
+        "lider2024": "Fortaleza - CE",
+        "notaLider2024": 2.616,
+        "status": "top100",
+        "observacao": "Ecossistema de parques tecnológicos, incubadoras e empresas criativas."
+      },
+      {
+        "eixo": "Urbanismo",
+        "posicao2024": 50,
+        "nota2024": 6.795,
+        "tetoNota": 9,
+        "lider2024": "Santos - SP",
+        "notaLider2024": 7.569,
+        "status": "top100",
+        "observacao": "Posição intermediária no Top 50 (corte de saneamento e adensamento)."
+      },
+      {
+        "eixo": "Tecnologia e Inovação",
+        "posicao2024": 51,
+        "nota2024": 4.671,
+        "tetoNota": 9,
+        "lider2024": "Curitiba - PR",
+        "notaLider2024": 6.281,
+        "status": "top100",
+        "observacao": "Logo abaixo do Top 50; depende de cobertura 5G e empregos em TIC."
+      },
+      {
+        "eixo": "Educação",
+        "posicao2024": 58,
+        "nota2024": 5.184,
+        "tetoNota": 12,
+        "lider2024": "São Caetano do Sul - SP",
+        "notaLider2024": 6.682,
+        "status": "top100",
+        "observacao": "Espaço de avanço em dispositivos digitais, creches e ensino médio."
+      },
+      {
+        "eixo": "Saúde",
+        "posicao2024": 86,
+        "nota2024": 4.2,
+        "tetoNota": 8.5,
+        "lider2024": "Vitória - ES",
+        "notaLider2024": 5.67,
+        "status": "top100",
+        "observacao": "Ponto de atenção: oferta de leitos/médicos por habitante e cobertura APS."
+      },
+      {
+        "eixo": "Segurança",
+        "posicao2024": 87,
+        "nota2024": 3.521,
+        "tetoNota": 6,
+        "lider2024": "Santana de Parnaíba - SP",
+        "notaLider2024": 4.913,
+        "status": "top100",
+        "observacao": "Pressionado por despesa per capita municipal em segurança e mortes no trânsito."
+      },
+      {
+        "eixo": "Governança",
+        "posicao2024": 95,
+        "nota2024": 6.764,
+        "tetoNota": 11.5,
+        "lider2024": "Niterói - RJ",
+        "notaLider2024": 8.924,
+        "status": "top100",
+        "observacao": "Recorte influenciado por despesas per capita em educação, saúde e urbanismo."
+      },
+      {
+        "eixo": "Meio Ambiente",
+        "posicao2024": null,
+        "nota2024": null,
+        "tetoNota": 10,
+        "lider2024": "Balneário Camboriú - SC",
+        "notaLider2024": 6.588,
+        "status": "fora_top100",
+        "observacao": "Fora do Top 100 em 2024 (corte #100: Paranavaí-PR com 4,547 pts); gargalo em esgoto e reciclagem."
+      },
+      {
+        "eixo": "Energia",
+        "posicao2024": null,
+        "nota2024": null,
+        "tetoNota": null,
+        "lider2024": null,
+        "notaLider2024": null,
+        "status": "nao_ranqueado",
+        "observacao": "Sem recorte ranqueado desde 2019 (apenas 4 indicadores, 3 de fontes renováveis)."
+      }
+    ],
+    "indicadores_2026": [
+      {
+        "numero": 1,
+        "id": "csc_eco_perdas_desastres_pib",
+        "eixo": "Economia e Finanças",
+        "codigoIso": "ISO 37123 — 5.1",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Perdas históricas por desastres como % do produto da cidade",
+        "fonteOficial": "MDR — Atlas Digital de Desastres do Brasil",
+        "fonteNormalizada": "MDR / Defesa Civil",
+        "periodo": "2019–2023",
+        "unidade": "% PIB",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SDE"
+        ],
+        "temaCanonicoId": "riscos_desastres_naturais"
+      },
+      {
+        "numero": 2,
+        "id": "csc_eco_concentracao_empregos",
+        "eixo": "Economia e Finanças",
+        "codigoIso": "ISO 37123 — 5.5",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Concentração de empregos nos 3 maiores setores",
+        "fonteOficial": "RAIS",
+        "fonteNormalizada": "RAIS / CAGED",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "30,0",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "temaCanonicoId": "mercado_trabalho_diversificacao"
+      },
+      {
+        "numero": 3,
+        "id": "csc_eco_produto_per_capita",
+        "eixo": "Economia e Finanças",
+        "codigoIso": "ISO 37120 — 5.9.3",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Produto da cidade per capita (PIB per capita)",
+        "fonteOficial": "IBGE",
+        "fonteNormalizada": "IBGE",
+        "periodo": "2023",
+        "unidade": "R$ per capita",
+        "valorReferencia": "38.000",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "temaCanonicoId": "pib_per_capita"
+      },
+      {
+        "numero": 4,
+        "id": "csc_eco_despesas_capital",
+        "eixo": "Economia e Finanças",
+        "codigoIso": "ISO 37120 — 9.2",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Despesas de capital como % das despesas totais",
+        "fonteOficial": "Siconfi",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "30,0",
+        "pastaPrincipal": "SEFAZ",
+        "pastasCorresponsaveis": [
+          "SAP",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "gestao_fiscal_investimento_publico"
+      },
+      {
+        "numero": 5,
+        "id": "csc_eco_despesas_emergencias",
+        "eixo": "Economia e Finanças",
+        "codigoIso": "ISO 37123 — 9.5",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
+        "fonteOficial": "Siconfi",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "10,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SAP"
+        ],
+        "temaCanonicoId": "orcamento_defesa_civil_contingencia"
+      },
+      {
+        "numero": 6,
+        "id": "csc_eco_reserva_desastres",
+        "eixo": "Economia e Finanças",
+        "codigoIso": "ISO 37123 — 9.7",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Alocação de fundos de reserva para desastres (% orçamento)",
+        "fonteOficial": "Tesouro Nacional Transparente (RREO)",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2026",
+        "unidade": "%",
+        "valorReferencia": "10,0",
+        "pastaPrincipal": "SEFAZ",
+        "pastasCorresponsaveis": [
+          "SEPROT",
+          "SAP"
+        ],
+        "temaCanonicoId": "orcamento_defesa_civil_contingencia"
+      },
+      {
+        "numero": 7,
+        "id": "csc_eco_capag",
+        "eixo": "Economia e Finanças",
+        "codigoIso": null,
+        "baseNormativa": "Selo Caixa Gestão Sustentável",
+        "nome": "CAPAG — Capacidade de Pagamento",
+        "fonteOficial": "Tesouro Nacional",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "Conceito (A+ a D)",
+        "valorReferencia": "A+",
+        "pastaPrincipal": "SEFAZ",
+        "pastasCorresponsaveis": [
+          "CGM",
+          "SAP"
+        ],
+        "temaCanonicoId": "gestao_fiscal_investimento_publico"
+      },
+      {
+        "numero": 8,
+        "id": "csc_eco_crescimento_empregos",
+        "eixo": "Economia e Finanças",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Crescimento do número de empregos formais",
+        "fonteOficial": "CAGED",
+        "fonteNormalizada": "RAIS / CAGED",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "temaCanonicoId": "emprego_renda_formal"
+      },
+      {
+        "numero": 9,
+        "id": "csc_eco_crescimento_empresas",
+        "eixo": "Economia e Finanças",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Crescimento do número de empresas formais (exceto MEI)",
+        "fonteOficial": "Mapa de Empresas",
+        "fonteNormalizada": "Outros",
+        "periodo": "Jun/2026",
+        "unidade": "%",
+        "valorReferencia": "5,0",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SITEC"
+        ],
+        "temaCanonicoId": "ambiente_negocios_empresas"
+      },
+      {
+        "numero": 10,
+        "id": "csc_eco_renda_media_formal",
+        "eixo": "Economia e Finanças",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Renda média dos trabalhadores formais",
+        "fonteOficial": "RAIS",
+        "fonteNormalizada": "RAIS / CAGED",
+        "periodo": "2025",
+        "unidade": "R$/mês",
+        "valorReferencia": "5.000,00",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "temaCanonicoId": "emprego_renda_formal"
+      },
+      {
+        "numero": 11,
+        "id": "csc_edu_pop_feminina_matriculada",
+        "eixo": "Educação",
+        "codigoIso": "ISO 37120 — 6.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "População feminina em idade escolar matriculada em escolas",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "temaCanonicoId": "acesso_permanencia_educacao_basica"
+      },
+      {
+        "numero": 12,
+        "id": "csc_edu_relacao_aluno_professor",
+        "eixo": "Educação",
+        "codigoIso": "ISO 37120 — 6.4",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Relação estudante/professor no ensino primário",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "estudantes/prof.",
+        "valorReferencia": "4,0",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SGP"
+        ],
+        "temaCanonicoId": "estrutura_docente_turmas"
+      },
+      {
+        "numero": 13,
+        "id": "csc_edu_pop_idade_escolar_matriculada",
+        "eixo": "Educação",
+        "codigoIso": "ISO 37120 — 6.5",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "População em idade escolar matriculada em escolas",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "temaCanonicoId": "acesso_permanencia_educacao_basica"
+      },
+      {
+        "numero": 14,
+        "id": "csc_edu_dispositivos_digitais",
+        "eixo": "Educação",
+        "codigoIso": "ISO 37122 — 6.2",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "dispositivos/1.000",
+        "valorReferencia": "900,0",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SITEC"
+        ],
+        "temaCanonicoId": "conectividade_tecnologia_escolar"
+      },
+      {
+        "numero": 15,
+        "id": "csc_edu_vagas_creche_infantil",
+        "eixo": "Educação",
+        "codigoIso": "ISO 37125 — 7.27",
+        "baseNormativa": "ISO 37125:2024",
+        "nome": "Vagas licenciadas em educação infantil por 1.000 crianças (<4 anos)",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "vagas/1.000 crianças",
+        "valorReferencia": "1.000",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SAS",
+          "SEPUR"
+        ],
+        "temaCanonicoId": "educacao_infantil_creche"
+      },
+      {
+        "numero": 16,
+        "id": "csc_edu_ideb_anos_finais",
+        "eixo": "Educação",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Ideb (Anos Finais) — Rede Pública",
+        "fonteOficial": "Censo Escolar INEP / Saeb",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "Nota 0–10",
+        "valorReferencia": "9,3",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SITEC"
+        ],
+        "temaCanonicoId": "qualidade_educacao_ideb"
+      },
+      {
+        "numero": 17,
+        "id": "csc_edu_media_alunos_turma",
+        "eixo": "Educação",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Média de alunos por turma (9º ano público)",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "alunos/turma",
+        "valorReferencia": "3,0",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "estrutura_docente_turmas"
+      },
+      {
+        "numero": 18,
+        "id": "csc_edu_escolas_banda_larga",
+        "eixo": "Educação",
+        "codigoIso": null,
+        "baseNormativa": "Outros",
+        "nome": "Escolas com acesso à internet banda larga",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SITEC"
+        ],
+        "temaCanonicoId": "conectividade_tecnologia_escolar"
+      },
+      {
+        "numero": 19,
+        "id": "csc_gov_mulheres_eleitas",
+        "eixo": "Governança",
+        "codigoIso": "ISO 37120 — 10.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Mulheres eleitas na gestão da cidade (% total de eleitos)",
+        "fonteOficial": "TSE",
+        "fonteNormalizada": "TSE",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "50",
+        "pastaPrincipal": "SEGOV",
+        "pastasCorresponsaveis": [
+          "GAP"
+        ],
+        "temaCanonicoId": "representatividade_politica_genero"
+      },
+      {
+        "numero": 20,
+        "id": "csc_gov_participacao_eleitores",
+        "eixo": "Governança",
+        "codigoIso": "ISO 37120 — 10.4",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Participação dos eleitores nas últimas eleições municipais",
+        "fonteOficial": "TSE",
+        "fonteNormalizada": "TSE",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "96,0",
+        "pastaPrincipal": "SEGOV",
+        "pastasCorresponsaveis": [
+          "SECOM"
+        ],
+        "temaCanonicoId": "participacao_civica_governanca"
+      },
+      {
+        "numero": 21,
+        "id": "csc_gov_gestao_obras_publicas",
+        "eixo": "Governança",
+        "codigoIso": null,
+        "baseNormativa": "Selo Caixa Gestão Sustentável",
+        "nome": "Desempenho na gestão de obras públicas (OGU/FGTS)",
+        "fonteOficial": "Caixa Econômica Federal",
+        "fonteNormalizada": "Outros",
+        "periodo": "Jun/2026",
+        "unidade": "Pontuação -4 a +6",
+        "valorReferencia": "+6",
+        "pastaPrincipal": "SEINFRA",
+        "pastasCorresponsaveis": [
+          "SAP",
+          "CGM"
+        ],
+        "temaCanonicoId": "planejamento_obras_governanca"
+      },
+      {
+        "numero": 22,
+        "id": "csc_gov_ifdm_firjan",
+        "eixo": "Governança",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "IFDM — Índice Firjan de Desenvolvimento Municipal",
+        "fonteOficial": "Sistema Firjan",
+        "fonteNormalizada": "Outros",
+        "periodo": "2023",
+        "unidade": "Índice 0–1",
+        "valorReferencia": "1,0000",
+        "pastaPrincipal": "SAP",
+        "pastasCorresponsaveis": [
+          "SDE",
+          "SED",
+          "SES"
+        ],
+        "temaCanonicoId": "planejamento_obras_governanca"
+      },
+      {
+        "numero": 23,
+        "id": "csc_ene_consumo_per_capita",
+        "eixo": "Energia",
+        "codigoIso": "ISO 37120 — 7.7",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Consumo final total de energia per capita (GJ/ano)",
+        "fonteOficial": "ANEEL",
+        "fonteNormalizada": "ANEEL",
+        "periodo": "2024",
+        "unidade": "GJ/domicílio.ano",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SEINFRA",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEPUR"
+        ],
+        "temaCanonicoId": "energia_eletrica_eficiencia"
+      },
+      {
+        "numero": 24,
+        "id": "csc_ene_estacoes_ve",
+        "eixo": "Energia",
+        "codigoIso": "ISO 37122 — 7.10",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "Estações de carregamento VE por veículo elétrico registrado",
+        "fonteOficial": "Carregados / Senatran",
+        "fonteNormalizada": "Outros",
+        "periodo": "2026",
+        "unidade": "estações/veículo",
+        "valorReferencia": "4,0",
+        "pastaPrincipal": "SEINFRA",
+        "pastasCorresponsaveis": [
+          "DETRANS",
+          "SITEC"
+        ],
+        "temaCanonicoId": "mobilidade_eletromobilidade_frota"
+      },
+      {
+        "numero": 25,
+        "id": "csc_ene_geracao_descentralizada",
+        "eixo": "Energia",
+        "codigoIso": "ISO 37122 — 7.4",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% de energia elétrica de sistemas descentralizados (solar/GD)",
+        "fonteOficial": "ANEEL",
+        "fonteNormalizada": "ANEEL",
+        "periodo": "Jun/2026",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SDE"
+        ],
+        "temaCanonicoId": "energia_eletrica_eficiencia"
+      },
+      {
+        "numero": 26,
+        "id": "csc_hab_sem_teto",
+        "eixo": "Habitação e Planejamento Urbano",
+        "codigoIso": "ISO 37120 — 12.3",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Pessoas em situação de rua (sem-teto) por 100 mil hab.",
+        "fonteOficial": "OBPopRua / CadÚnico",
+        "fonteNormalizada": "CadÚnico / MDS",
+        "periodo": "2021",
+        "unidade": "pessoas/100 mil hab.",
+        "valorReferencia": "1,0",
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SEHAB"
+        ],
+        "temaCanonicoId": "populacao_situacao_rua"
+      },
+      {
+        "numero": 27,
+        "id": "csc_hab_propriedades_inundadas",
+        "eixo": "Habitação e Planejamento Urbano",
+        "codigoIso": "ISO 37123 — 12.5",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "% anual de propriedades residenciais inundadas",
+        "fonteOficial": "SINISA (Indicador IGR0009)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SEPUR"
+        ],
+        "temaCanonicoId": "drenagem_inundacoes_urbanas"
+      },
+      {
+        "numero": 28,
+        "id": "csc_hab_despesas_servicos_urbanos",
+        "eixo": "Habitação e Planejamento Urbano",
+        "codigoIso": "ISO 37123 — 9.1",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Despesas com ativos de serviços urbanos (% orçamento)",
+        "fonteOficial": "Siconfi",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "45,0",
+        "pastaPrincipal": "SEINFRA",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SEPUR"
+        ],
+        "temaCanonicoId": "infraestrutura_urbana_habitacao"
+      },
+      {
+        "numero": 29,
+        "id": "csc_hab_despesas_aguas_pluviais",
+        "eixo": "Habitação e Planejamento Urbano",
+        "codigoIso": "ISO 37123 — 9.2",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Despesas com infraestrutura de águas pluviais (% orçamento)",
+        "fonteOficial": "SINISA (Indicador IFD0007)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "50,0",
+        "pastaPrincipal": "SEINFRA",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SAMA"
+        ],
+        "temaCanonicoId": "drenagem_inundacoes_urbanas"
+      },
+      {
+        "numero": 30,
+        "id": "csc_hab_areas_verdes",
+        "eixo": "Habitação e Planejamento Urbano",
+        "codigoIso": "ISO 37120 — 21.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Áreas verdes (hectares) por 100 mil habitantes",
+        "fonteOficial": "MapBiomas",
+        "fonteNormalizada": "MapBiomas",
+        "periodo": "2025",
+        "unidade": "ha/100 mil hab.",
+        "valorReferencia": "10.000",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEPUR"
+        ],
+        "temaCanonicoId": "areas_verdes_parques_urbanos"
+      },
+      {
+        "numero": 31,
+        "id": "csc_hab_areas_permeaveis",
+        "eixo": "Habitação e Planejamento Urbano",
+        "codigoIso": "ISO 37123 — 21.2",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Áreas permeáveis e drenantes (% da área territorial)",
+        "fonteOficial": "MapBiomas",
+        "fonteNormalizada": "MapBiomas",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "90,0",
+        "pastaPrincipal": "SEPUR",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "areas_verdes_parques_urbanos"
+      },
+      {
+        "numero": 32,
+        "id": "csc_ino_forca_trabalho_tic",
+        "eixo": "Inovação e Empreendedorismo",
+        "codigoIso": "ISO 37122 — 5.3",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% da força de trabalho empregada no setor de TIC",
+        "fonteOficial": "RAIS",
+        "fonteNormalizada": "RAIS / CAGED",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "10,0",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE"
+        ],
+        "temaCanonicoId": "capital_humano_tic_pd"
+      },
+      {
+        "numero": 33,
+        "id": "csc_ino_forca_trabalho_edu_pd",
+        "eixo": "Inovação e Empreendedorismo",
+        "codigoIso": "ISO 37122 — 5.4",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% da força de trabalho em educação, pesquisa e desenvolvimento",
+        "fonteOficial": "RAIS",
+        "fonteNormalizada": "RAIS / CAGED",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "10,0",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SED",
+          "SDE"
+        ],
+        "temaCanonicoId": "capital_humano_tic_pd"
+      },
+      {
+        "numero": 34,
+        "id": "csc_ino_tempo_abertura_empresas",
+        "eixo": "Inovação e Empreendedorismo",
+        "codigoIso": null,
+        "baseNormativa": "Outros",
+        "nome": "Tempo médio de abertura de empresas",
+        "fonteOficial": "Mapa de Empresas",
+        "fonteNormalizada": "Outros",
+        "periodo": "Jun/2026",
+        "unidade": "Dias",
+        "valorReferencia": "0,2",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SITEC"
+        ],
+        "temaCanonicoId": "ambiente_negocios_empresas"
+      },
+      {
+        "numero": 35,
+        "id": "csc_ino_economia_criativa",
+        "eixo": "Inovação e Empreendedorismo",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Crescimento das empresas de economia criativa",
+        "fonteOficial": "RAIS",
+        "fonteNormalizada": "RAIS / CAGED",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "50,0",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SECULT",
+          "SITEC"
+        ],
+        "temaCanonicoId": "ecossistema_inovacao_startups"
+      },
+      {
+        "numero": 36,
+        "id": "csc_ino_startups",
+        "eixo": "Inovação e Empreendedorismo",
+        "codigoIso": null,
+        "baseNormativa": "Outros",
+        "nome": "Número de startups mapeadas na cidade",
+        "fonteOficial": "ABStartups",
+        "fonteNormalizada": "Outros",
+        "periodo": "2026",
+        "unidade": "startups",
+        "valorReferencia": "600",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE"
+        ],
+        "temaCanonicoId": "ecossistema_inovacao_startups"
+      },
+      {
+        "numero": 37,
+        "id": "csc_mob_veiculos_baixa_emissao",
+        "eixo": "Mobilidade Urbana",
+        "codigoIso": "ISO 37122 — 19.3",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% de veículos registrados de baixa emissão",
+        "fonteOficial": "Senatran",
+        "fonteNormalizada": "Senatran",
+        "periodo": "Jun/2026",
+        "unidade": "%",
+        "valorReferencia": "2,0",
+        "pastaPrincipal": "DETRANS",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "mobilidade_eletromobilidade_frota"
+      },
+      {
+        "numero": 38,
+        "id": "csc_mob_mortes_transito",
+        "eixo": "Mobilidade Urbana",
+        "codigoIso": "ISO 37120 — 19.5",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Mortes no trânsito por 100 mil habitantes",
+        "fonteOficial": "DataSUS (SIM)",
+        "fonteNormalizada": "DataSUS",
+        "periodo": "2025",
+        "unidade": "mortes/100 mil hab.",
+        "valorReferencia": "0,8",
+        "pastaPrincipal": "DETRANS",
+        "pastasCorresponsaveis": [
+          "SEPROT",
+          "SES"
+        ],
+        "temaCanonicoId": "seguranca_viaria_transito"
+      },
+      {
+        "numero": 39,
+        "id": "csc_mob_automoveis_per_capita",
+        "eixo": "Mobilidade Urbana",
+        "codigoIso": "ISO 37120 — 19.8.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Número de automóveis privados per capita",
+        "fonteOficial": "Senatran",
+        "fonteNormalizada": "Senatran",
+        "periodo": "2026",
+        "unidade": "automóveis/hab.",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "DETRANS",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SEPUR"
+        ],
+        "temaCanonicoId": "mobilidade_eletromobilidade_frota"
+      },
+      {
+        "numero": 40,
+        "id": "csc_amb_estacoes_qualidade_ar",
+        "eixo": "Meio Ambiente e Mudanças Climáticas",
+        "codigoIso": "ISO 37122 — 8.2",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "Estações remotas de qualidade do ar em tempo real por km²",
+        "fonteOficial": "MMA",
+        "fonteNormalizada": "Outros",
+        "periodo": "Set/2026",
+        "unidade": "estações/km²",
+        "valorReferencia": "0,08",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SITEC",
+          "SES"
+        ],
+        "temaCanonicoId": "monitoramento_ambiental_clima"
+      },
+      {
+        "numero": 41,
+        "id": "csc_amb_emissao_gee",
+        "eixo": "Meio Ambiente e Mudanças Climáticas",
+        "codigoIso": "ISO 37120 — 8.3",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Emissão de gases de efeito estufa (t CO₂e per capita)",
+        "fonteOficial": "SEEG Municípios",
+        "fonteNormalizada": "SEEG",
+        "periodo": "2024",
+        "unidade": "t CO₂e/hab.",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "DETRANS"
+        ],
+        "temaCanonicoId": "emissoes_gee_clima"
+      },
+      {
+        "numero": 42,
+        "id": "csc_amb_protecao_natural",
+        "eixo": "Meio Ambiente e Mudanças Climáticas",
+        "codigoIso": "ISO 37120 — 8.4",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% de áreas designadas para proteção natural",
+        "fonteOficial": "MapBiomas",
+        "fonteNormalizada": "MapBiomas",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "90,0",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEPUR"
+        ],
+        "temaCanonicoId": "conservacao_vegetacao_protecao"
+      },
+      {
+        "numero": 43,
+        "id": "csc_amb_despesas_verde_azul",
+        "eixo": "Meio Ambiente e Mudanças Climáticas",
+        "codigoIso": "ISO 37123 — 9.4",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Despesas com infraestruturas verde e azul (% orçamento)",
+        "fonteOficial": "Siconfi (Função 18 — Gestão Ambiental)",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "4,0",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "monitoramento_ambiental_clima"
+      },
+      {
+        "numero": 44,
+        "id": "csc_san_coleta_residuos_regular",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 16.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% da população com coleta regular de resíduos sólidos",
+        "fonteOficial": "SINISA (Indicador IRS0001)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "residuos_solidos_coleta_reciclagem"
+      },
+      {
+        "numero": 45,
+        "id": "csc_san_coleta_residuos_per_capita",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 16.2",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
+        "fonteOficial": "SINISA",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "t/hab.",
+        "valorReferencia": "0,02",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "residuos_solidos_coleta_reciclagem"
+      },
+      {
+        "numero": 46,
+        "id": "csc_san_residuos_reciclados",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 16.3",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% de resíduos sólidos urbanos reciclados",
+        "fonteOficial": "SINISA (Indicador IRS3010)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "25,0",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "residuos_solidos_coleta_reciclagem"
+      },
+      {
+        "numero": 47,
+        "id": "csc_san_plasticos_reciclados",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37122 — 16.4",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% da quantidade total de resíduos plásticos reciclados",
+        "fonteOficial": "SINISA",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "25,0",
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "residuos_solidos_coleta_reciclagem"
+      },
+      {
+        "numero": 48,
+        "id": "csc_san_coleta_esgoto",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 22.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% da população atendida por coleta e afastamento de esgoto",
+        "fonteOficial": "SINISA (Indicador IES0001)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "esgotamento_sanitario_tratamento"
+      },
+      {
+        "numero": 49,
+        "id": "csc_san_tratamento_esgoto",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 22.2",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% do esgoto da cidade com tratamento centralizado",
+        "fonteOficial": "SINISA",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "esgotamento_sanitario_tratamento"
+      },
+      {
+        "numero": 50,
+        "id": "csc_san_abastecimento_agua",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 23.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% da população com abastecimento de água potável",
+        "fonteOficial": "SINISA (Indicador IGR0001)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "abastecimento_agua_potavel"
+      },
+      {
+        "numero": 51,
+        "id": "csc_san_consumo_agua_per_capita",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 23.3",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Consumo doméstico de água per capita (L/hab.dia)",
+        "fonteOficial": "SINISA (Indicador IAG2007)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "L/hab.dia",
+        "valorReferencia": "110",
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SAMA"
+        ],
+        "temaCanonicoId": "abastecimento_agua_potavel"
+      },
+      {
+        "numero": 52,
+        "id": "csc_san_perdas_agua",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37120 — 23.7",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "% de perdas de água na distribuição (água não faturada)",
+        "fonteOficial": "SINISA",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "12,0",
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "perdas_agua_distribuicao"
+      },
+      {
+        "numero": 53,
+        "id": "csc_san_separacao_esgoto_pluvial",
+        "eixo": "Resíduos Sólidos, Esgotos e Água",
+        "codigoIso": "ISO 37125 — 6.32",
+        "baseNormativa": "ISO 37125:2024",
+        "nome": "% de separação entre esgoto e drenagem pluvial",
+        "fonteOficial": "SINISA (Indicador GAP0201)",
+        "fonteNormalizada": "SINISA",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SAMA"
+        ],
+        "temaCanonicoId": "esgotamento_sanitario_tratamento"
+      },
+      {
+        "numero": 54,
+        "id": "csc_soc_edificios_acessiveis_pcd",
+        "eixo": "População, Condições Sociais",
+        "codigoIso": "ISO 37122 — 13.1",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% de edifícios públicos acessíveis PcD (escolas)",
+        "fonteOficial": "Censo Escolar INEP",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SAS"
+        ],
+        "temaCanonicoId": "acessibilidade_inclusao_pcd"
+      },
+      {
+        "numero": 55,
+        "id": "csc_soc_orcamento_assistivas_pcd",
+        "eixo": "População, Condições Sociais",
+        "codigoIso": "ISO 37122 — 13.2",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% do orçamento municipal em ações/tecnologias assistivas PcD",
+        "fonteOficial": "Siconfi (Subfunção 08.242)",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "0,5",
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SES"
+        ],
+        "temaCanonicoId": "acessibilidade_inclusao_pcd"
+      },
+      {
+        "numero": 56,
+        "id": "csc_soc_pop_risco_ameacas_naturais",
+        "eixo": "População, Condições Sociais",
+        "codigoIso": "ISO 37123 — 13.3",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "% da população exposta a alto risco de ameaças naturais",
+        "fonteOficial": "Casa Civil — Sec. Esp. Articulação e Monitoramento",
+        "fonteNormalizada": "MDR / Defesa Civil",
+        "periodo": "2022",
+        "unidade": "%",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SEPUR",
+          "SEHAB"
+        ],
+        "temaCanonicoId": "riscos_desastres_naturais"
+      },
+      {
+        "numero": 57,
+        "id": "csc_soc_pop_afetada_ameacas_naturais",
+        "eixo": "População, Condições Sociais",
+        "codigoIso": "ISO 37123 — 13.5",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "% anual da população diretamente afetada por ameaças naturais",
+        "fonteOficial": "MDR — Atlas Digital de Desastres do Brasil",
+        "fonteNormalizada": "MDR / Defesa Civil",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SAS",
+          "SEINFRA"
+        ],
+        "temaCanonicoId": "riscos_desastres_naturais"
+      },
+      {
+        "numero": 58,
+        "id": "csc_soc_despesas_servicos_sociais",
+        "eixo": "População, Condições Sociais",
+        "codigoIso": "ISO 37123 — 9.6",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
+        "fonteOficial": "Siconfi (Função 08 — Assistência Social)",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "10,0",
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "temaCanonicoId": "protecao_social_cadunico"
+      },
+      {
+        "numero": 59,
+        "id": "csc_soc_atualizacao_cadunico",
+        "eixo": "População, Condições Sociais",
+        "codigoIso": null,
+        "baseNormativa": "Selo Caixa Gestão Sustentável",
+        "nome": "Atualização Cadastral — Cadastro Único",
+        "fonteOficial": "Ministério da Cidadania / MDS",
+        "fonteNormalizada": "CadÚnico / MDS",
+        "periodo": "Set/2026",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SITEC"
+        ],
+        "temaCanonicoId": "protecao_social_cadunico"
+      },
+      {
+        "numero": 60,
+        "id": "csc_sau_leitos_hospitalares",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37120 — 11.2",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Leitos hospitalares por 100 mil habitantes",
+        "fonteOficial": "DataSUS (CNES)",
+        "fonteNormalizada": "DataSUS",
+        "periodo": "Jun/2026",
+        "unidade": "leitos/100 mil hab.",
+        "valorReferencia": "500",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ"
+        ],
+        "temaCanonicoId": "capacidade_assistencial_saude"
+      },
+      {
+        "numero": 61,
+        "id": "csc_sau_medicos_100k",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37120 — 11.3",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Médicos por 100 mil habitantes",
+        "fonteOficial": "DataSUS (CNES)",
+        "fonteNormalizada": "DataSUS",
+        "periodo": "Jun/2026",
+        "unidade": "médicos/100 mil hab.",
+        "valorReferencia": "630",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ",
+          "SGP"
+        ],
+        "temaCanonicoId": "capacidade_assistencial_saude"
+      },
+      {
+        "numero": 62,
+        "id": "csc_sau_imunizacao_total",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37123 — 11.3",
+        "baseNormativa": "ABNT NBR ISO 37123:2021",
+        "nome": "% da população totalmente imunizada (calendário vacinal)",
+        "fonteOficial": "Ministério da Saúde (SI-PNI)",
+        "fonteNormalizada": "Ministério da Saúde",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ"
+        ],
+        "temaCanonicoId": "imunizacao_cobertura_vacinal"
+      },
+      {
+        "numero": 63,
+        "id": "csc_sau_mortalidade_menores_5",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37120 — 11.4",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Taxa de mortalidade de crianças <5 anos por 1.000 NV",
+        "fonteOficial": "DataSUS (SIM / SINASC)",
+        "fonteNormalizada": "DataSUS",
+        "periodo": "2025",
+        "unidade": "óbitos/1.000 NV",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ",
+          "CAJ"
+        ],
+        "temaCanonicoId": "mortalidade_infantil_materna"
+      },
+      {
+        "numero": 64,
+        "id": "csc_sau_enfermagem_100k",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37120 — 11.5",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
+        "fonteOficial": "DataSUS (CNES)",
+        "fonteNormalizada": "DataSUS",
+        "periodo": "Jun/2026",
+        "unidade": "profissionais/100 mil hab.",
+        "valorReferencia": "500",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ",
+          "SGP"
+        ],
+        "temaCanonicoId": "capacidade_assistencial_saude"
+      },
+      {
+        "numero": 65,
+        "id": "csc_sau_taxa_suicidio",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37120 — 11.6",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Taxa de suicídio por 100 mil habitantes",
+        "fonteOficial": "DataSUS (SIM)",
+        "fonteNormalizada": "DataSUS",
+        "periodo": "2025",
+        "unidade": "óbitos/100 mil hab.",
+        "valorReferencia": "4,0",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "temaCanonicoId": "saude_mental_suicidio"
+      },
+      {
+        "numero": 66,
+        "id": "csc_sau_orcamento_agricultura_urbana",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37122 — 20.1",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% do orçamento anual em iniciativas de agricultura urbana",
+        "fonteOficial": "Siconfi (Função 20 — Agricultura)",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "periodo": "2025",
+        "unidade": "%",
+        "valorReferencia": "15,0",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEFAZ"
+        ],
+        "temaCanonicoId": "agricultura_urbana_alimentar"
+      },
+      {
+        "numero": 67,
+        "id": "csc_sau_area_agricola_urbana",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37120 — 20.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Total da área agrícola urbana (m²/100 mil hab.)",
+        "fonteOficial": "MapBiomas",
+        "fonteNormalizada": "MapBiomas",
+        "periodo": "2025",
+        "unidade": "m²/100 mil hab.",
+        "valorReferencia": "1.000.000",
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEPUR"
+        ],
+        "temaCanonicoId": "agricultura_urbana_alimentar"
+      },
+      {
+        "numero": 68,
+        "id": "csc_sau_prontuario_eletronico",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": "ISO 37122 — 11.1",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% da população com prontuário eletrônico unificado on-line",
+        "fonteOficial": "Ministério da Saúde (e-SUS)",
+        "fonteNormalizada": "Ministério da Saúde",
+        "periodo": "2024",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SITEC",
+          "HMSJ"
+        ],
+        "temaCanonicoId": "saude_digital_prontuario_ti"
+      },
+      {
+        "numero": 69,
+        "id": "csc_sau_inseguranca_alimentar",
+        "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+        "codigoIso": null,
+        "baseNormativa": "Outros",
+        "nome": "% da população em domicílios em risco de insegurança alimentar",
+        "fonteOficial": "Ministério da Saúde — TRIA",
+        "fonteNormalizada": "Ministério da Saúde",
+        "periodo": "Jun/2026",
+        "unidade": "%",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "temaCanonicoId": "seguranca_alimentar_nutricao"
+      },
+      {
+        "numero": 70,
+        "id": "csc_tel_acessos_internet",
+        "eixo": "Telecomunicações",
+        "codigoIso": "ISO 37120 — 18.1",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Acessos à Internet por 100 mil habitantes",
+        "fonteOficial": "Anatel",
+        "fonteNormalizada": "Anatel",
+        "periodo": "Nov/2025",
+        "unidade": "acessos/100 mil hab.",
+        "valorReferencia": "100.000",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE"
+        ],
+        "temaCanonicoId": "conectividade_banda_larga"
+      },
+      {
+        "numero": 71,
+        "id": "csc_tel_telefonia_movel",
+        "eixo": "Telecomunicações",
+        "codigoIso": "ISO 37120 — 18.2",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Acessos à telefonia móvel por 100 mil habitantes",
+        "fonteOficial": "Anatel",
+        "fonteNormalizada": "Anatel",
+        "periodo": "Nov/2025",
+        "unidade": "acessos/100 mil hab.",
+        "valorReferencia": "100.000",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE"
+        ],
+        "temaCanonicoId": "conectividade_movel_5g"
+      },
+      {
+        "numero": 72,
+        "id": "csc_tel_zona_branca",
+        "eixo": "Telecomunicações",
+        "codigoIso": "ISO 37122 — 18.2",
+        "baseNormativa": "ABNT NBR ISO 37122:2020",
+        "nome": "% de área da cidade sob zona branca / ponto morto",
+        "fonteOficial": "Anatel",
+        "fonteNormalizada": "Anatel",
+        "periodo": "Mar/2026",
+        "unidade": "%",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SEPUR"
+        ],
+        "temaCanonicoId": "conectividade_movel_5g"
+      },
+      {
+        "numero": 73,
+        "id": "csc_tel_cobertura_5g",
+        "eixo": "Telecomunicações",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "% de domicílios cobertos por sinal 5G",
+        "fonteOficial": "Anatel",
+        "fonteNormalizada": "Anatel",
+        "periodo": "Mar/2026",
+        "unidade": "%",
+        "valorReferencia": "100",
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SEPUR",
+          "SDE"
+        ],
+        "temaCanonicoId": "conectividade_movel_5g"
+      },
+      {
+        "numero": 74,
+        "id": "csc_seg_homicidios",
+        "eixo": "Segurança",
+        "codigoIso": "ISO 37120 — 15.5",
+        "baseNormativa": "ABNT NBR ISO 37120:2021",
+        "nome": "Homicídios por 100 mil habitantes",
+        "fonteOficial": "IPEA / Atlas da Violência",
+        "fonteNormalizada": "IPEA / Atlas da Violência",
+        "periodo": "2025",
+        "unidade": "homicídios/100 mil hab.",
+        "valorReferencia": "1,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "temaCanonicoId": "violencia_letal_homicidios"
+      },
+      {
+        "numero": 75,
+        "id": "csc_seg_feminicidios",
+        "eixo": "Segurança",
+        "codigoIso": null,
+        "baseNormativa": "Ranking CSC 2014-2024",
+        "nome": "Feminicídios por 100 mil habitantes",
+        "fonteOficial": "IPEA / Atlas da Violência",
+        "fonteNormalizada": "IPEA / Atlas da Violência",
+        "periodo": "2025",
+        "unidade": "feminicídios/100 mil hab.",
+        "valorReferencia": "0,0",
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "temaCanonicoId": "violencia_genero_feminicidio"
+      }
+    ]
+  },
+  "matriz_unificada": {
+    "totalBruto": 139,
+    "totalIpsAtivos2026": 57,
+    "totalIegmDimensoes": 7,
+    "totalCsc2026": 75,
+    "totalTemasUnicos": 49,
+    "reducaoColetaPct": 64.7,
+    "temasEm3Indices": 12,
+    "temasEm2Indices": 22,
+    "temasEm2OuMais": 34,
+    "temasExclusivos1Indice": 15,
+    "temas": [
+      {
+        "temaId": "acesso_permanencia_educacao_basica",
+        "temaNome": "Matrícula, Abandono, Evasão e Fluxo Escolar",
+        "macroArea": "Educação e Conhecimento",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "ips": [
+          {
+            "codigo": "abandono_ensino_fundamental",
+            "nome": "Abandono no Ensino Fundamental",
+            "componente": "Acesso ao Conhecimento Básico",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 0.22,
+            "unidade": "%"
+          },
+          {
+            "codigo": "abandono_ensino_medio",
+            "nome": "Abandono no Ensino Médio",
+            "componente": "Acesso ao Conhecimento Básico",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 4.46,
+            "unidade": "%"
+          },
+          {
+            "codigo": "distorcao_idade_serie_em",
+            "nome": "Distorção Idade-Série no Ensino Médio",
+            "componente": "Acesso ao Conhecimento Básico",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 20,
+            "unidade": "%"
+          },
+          {
+            "codigo": "evasao_ensino_medio",
+            "nome": "Evasão no Ensino Médio",
+            "componente": "Acesso ao Conhecimento Básico",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 9.22,
+            "unidade": "%"
+          },
+          {
+            "codigo": "reprovacao_ensino_medio",
+            "nome": "Reprovação Escolar no Ensino Médio",
+            "componente": "Acesso ao Conhecimento Básico",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 9.82,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Educ",
+            "nome": "Educação",
+            "notaSc2024": 0.5,
+            "faixaSc2024": "C+"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 11,
+            "id": "csc_edu_pop_feminina_matriculada",
+            "nome": "População feminina em idade escolar matriculada em escolas",
+            "eixo": "Educação",
+            "codigoIso": "ISO 37120 — 6.1",
+            "fonteOficial": "Censo Escolar INEP"
+          },
+          {
+            "numero": 13,
+            "id": "csc_edu_pop_idade_escolar_matriculada",
+            "nome": "População em idade escolar matriculada em escolas",
+            "eixo": "Educação",
+            "codigoIso": "ISO 37120 — 6.5",
+            "fonteOficial": "Censo Escolar INEP"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 8,
+        "alavancagemNota": "Censo Escolar INEP cobre matrícula universal (CSC), abandono/evasão (IPS) e i-Educ."
+      },
+      {
+        "temaId": "conectividade_movel_5g",
+        "temaNome": "Cobertura Móvel (4G/5G), Telefonia e Zonas Brancas",
+        "macroArea": "Conectividade e Inovação",
+        "fonteNormalizada": "Anatel",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SEPUR",
+          "SDE"
+        ],
+        "ips": [
+          {
+            "codigo": "cobertura_internet_movel",
+            "nome": "Cobertura de Internet Móvel (4G/5G)",
+            "componente": "Acesso à Informação e Comunicação",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 99.34,
+            "unidade": "%"
+          },
+          {
+            "codigo": "densidade_telefonia_movel",
+            "nome": "Densidade de Telefonia Móvel",
+            "componente": "Acesso à Informação e Comunicação",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 74.17,
+            "unidade": "acessos/100 hab."
+          },
+          {
+            "codigo": "qualidade_internet_movel",
+            "nome": "Qualidade de Internet Móvel",
+            "componente": "Acesso à Informação e Comunicação",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 98.15,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-GovTI",
+            "nome": "Governança em Tecnologia da Informação",
+            "notaSc2024": 0.37,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 71,
+            "id": "csc_tel_telefonia_movel",
+            "nome": "Acessos à telefonia móvel por 100 mil habitantes",
+            "eixo": "Telecomunicações",
+            "codigoIso": "ISO 37120 — 18.2",
+            "fonteOficial": "Anatel"
+          },
+          {
+            "numero": 72,
+            "id": "csc_tel_zona_branca",
+            "nome": "% de área da cidade sob zona branca / ponto morto",
+            "eixo": "Telecomunicações",
+            "codigoIso": "ISO 37122 — 18.2",
+            "fonteOficial": "Anatel"
+          },
+          {
+            "numero": 73,
+            "id": "csc_tel_cobertura_5g",
+            "nome": "% de domicílios cobertos por sinal 5G",
+            "eixo": "Telecomunicações",
+            "codigoIso": null,
+            "fonteOficial": "Anatel"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 7,
+        "alavancagemNota": "Base única da Anatel cobre 3 indicadores do CSC, 3 do IPS e maturidade digital (i-GovTI)."
+      },
+      {
+        "temaId": "residuos_solidos_coleta_reciclagem",
+        "temaNome": "Coleta Regular, Reciclagem Urbana e Plásticos",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "SINISA",
+        "fontesSecundarias": [
+          "IBGE",
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "ips": [
+          {
+            "codigo": "coleta_residuos_adequada",
+            "nome": "Domicílios com Coleta de Resíduos Adequada",
+            "componente": "Moradia",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 97.29,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Amb",
+            "nome": "Meio Ambiente",
+            "notaSc2024": 0.25,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 44,
+            "id": "csc_san_coleta_residuos_regular",
+            "nome": "% da população com coleta regular de resíduos sólidos",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 16.1",
+            "fonteOficial": "SINISA (Indicador IRS0001)"
+          },
+          {
+            "numero": 45,
+            "id": "csc_san_coleta_residuos_per_capita",
+            "nome": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 16.2",
+            "fonteOficial": "SINISA"
+          },
+          {
+            "numero": 46,
+            "id": "csc_san_residuos_reciclados",
+            "nome": "% de resíduos sólidos urbanos reciclados",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 16.3",
+            "fonteOficial": "SINISA (Indicador IRS3010)"
+          },
+          {
+            "numero": 47,
+            "id": "csc_san_plasticos_reciclados",
+            "nome": "% da quantidade total de resíduos plásticos reciclados",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37122 — 16.4",
+            "fonteOficial": "SINISA"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 6,
+        "alavancagemNota": "4 indicadores do SINISA no CSC + IPS Domicílios com Coleta + eixo i-Amb do IEGM."
+      },
+      {
+        "temaId": "riscos_desastres_naturais",
+        "temaNome": "Exposição, Perdas e Vulnerabilidade a Desastres Naturais",
+        "macroArea": "Resiliência e Defesa Civil",
+        "fonteNormalizada": "MDR / Defesa Civil",
+        "fontesSecundarias": [
+          "Outros",
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA",
+          "SEPUR"
+        ],
+        "ips": [
+          {
+            "codigo": "focos_calor",
+            "nome": "Focos de Calor",
+            "componente": "Qualidade do Meio Ambiente",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 12.74,
+            "unidade": "focos/km²"
+          },
+          {
+            "codigo": "ivcm",
+            "nome": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
+            "componente": "Qualidade do Meio Ambiente",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 12.85,
+            "unidade": "escore"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Cidade",
+            "nome": "Proteção dos Cidadãos (Defesa Civil)",
+            "notaSc2024": 0.3,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 1,
+            "id": "csc_eco_perdas_desastres_pib",
+            "nome": "Perdas históricas por desastres como % do produto da cidade",
+            "eixo": "Economia e Finanças",
+            "codigoIso": "ISO 37123 — 5.1",
+            "fonteOficial": "MDR — Atlas Digital de Desastres do Brasil"
+          },
+          {
+            "numero": 56,
+            "id": "csc_soc_pop_risco_ameacas_naturais",
+            "nome": "% da população exposta a alto risco de ameaças naturais",
+            "eixo": "População, Condições Sociais",
+            "codigoIso": "ISO 37123 — 13.3",
+            "fonteOficial": "Casa Civil — Sec. Esp. Articulação e Monitoramento"
+          },
+          {
+            "numero": 57,
+            "id": "csc_soc_pop_afetada_ameacas_naturais",
+            "nome": "% anual da população diretamente afetada por ameaças naturais",
+            "eixo": "População, Condições Sociais",
+            "codigoIso": "ISO 37123 — 13.5",
+            "fonteOficial": "MDR — Atlas Digital de Desastres do Brasil"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 6,
+        "alavancagemNota": "Conecta Atlas Digital de Desastres (CSC), IVCM/Focos (IPS) e dimensão i-Cidade do IEGM."
+      },
+      {
+        "temaId": "abastecimento_agua_potavel",
+        "temaNome": "Abastecimento de Água Potável e Consumo Doméstico",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "SINISA",
+        "fontesSecundarias": [
+          "IBGE",
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "ips": [
+          {
+            "codigo": "abastecimento_agua_rede",
+            "nome": "Abastecimento de Água via Rede de Distribuição",
+            "componente": "Água e Saneamento",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 95.22,
+            "unidade": "%"
+          },
+          {
+            "codigo": "indice_abastecimento_agua",
+            "nome": "Índice de Abastecimento de Água",
+            "componente": "Água e Saneamento",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 99.4,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Amb",
+            "nome": "Meio Ambiente",
+            "notaSc2024": 0.25,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 50,
+            "id": "csc_san_abastecimento_agua",
+            "nome": "% da população com abastecimento de água potável",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 23.1",
+            "fonteOficial": "SINISA (Indicador IGR0001)"
+          },
+          {
+            "numero": 51,
+            "id": "csc_san_consumo_agua_per_capita",
+            "nome": "Consumo doméstico de água per capita (L/hab.dia)",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 23.3",
+            "fonteOficial": "SINISA (Indicador IAG2007)"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 5,
+        "alavancagemNota": "Uma única extração do SINISA abastece IPS (2 ind.), CSC (2 ind.) e sustenta i-Amb do IEGM."
+      },
+      {
+        "temaId": "areas_verdes_parques_urbanos",
+        "temaNome": "Áreas Verdes Urbanas, Parques e Permeabilidade",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "MapBiomas",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEPUR",
+          "SEINFRA"
+        ],
+        "ips": [
+          {
+            "codigo": "areas_verdes_urbanas",
+            "nome": "Áreas Verdes Urbanas",
+            "componente": "Qualidade do Meio Ambiente",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 1.67,
+            "unidade": "m²/hab."
+          },
+          {
+            "codigo": "pracas_parques_urbanos",
+            "nome": "Praças e Parques em Áreas Urbanas",
+            "componente": "Liberdades Individuais e de Escolha",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 1.02,
+            "unidade": "m²/hab."
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Amb",
+            "nome": "Meio Ambiente",
+            "notaSc2024": 0.25,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 30,
+            "id": "csc_hab_areas_verdes",
+            "nome": "Áreas verdes (hectares) por 100 mil habitantes",
+            "eixo": "Habitação e Planejamento Urbano",
+            "codigoIso": "ISO 37120 — 21.1",
+            "fonteOficial": "MapBiomas"
+          },
+          {
+            "numero": 31,
+            "id": "csc_hab_areas_permeaveis",
+            "nome": "Áreas permeáveis e drenantes (% da área territorial)",
+            "eixo": "Habitação e Planejamento Urbano",
+            "codigoIso": "ISO 37123 — 21.2",
+            "fonteOficial": "MapBiomas"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 5,
+        "alavancagemNota": "MapBiomas alimenta áreas verdes e permeabilidade no CSC e IPS, reforçando i-Amb."
+      },
+      {
+        "temaId": "esgotamento_sanitario_tratamento",
+        "temaNome": "Coleta, Tratamento de Esgoto e Separação Pluvial",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "SINISA",
+        "fontesSecundarias": [
+          "IBGE",
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEINFRA"
+        ],
+        "ips": [
+          {
+            "codigo": "esgotamento_sanitario_adequado",
+            "nome": "Esgotamento Sanitário Adequado",
+            "componente": "Água e Saneamento",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 66.7,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Amb",
+            "nome": "Meio Ambiente",
+            "notaSc2024": 0.25,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 48,
+            "id": "csc_san_coleta_esgoto",
+            "nome": "% da população atendida por coleta e afastamento de esgoto",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 22.1",
+            "fonteOficial": "SINISA (Indicador IES0001)"
+          },
+          {
+            "numero": 49,
+            "id": "csc_san_tratamento_esgoto",
+            "nome": "% do esgoto da cidade com tratamento centralizado",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 22.2",
+            "fonteOficial": "SINISA"
+          },
+          {
+            "numero": 53,
+            "id": "csc_san_separacao_esgoto_pluvial",
+            "nome": "% de separação entre esgoto e drenagem pluvial",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37125 — 6.32",
+            "fonteOficial": "SINISA (Indicador GAP0201)"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 5,
+        "alavancagemNota": "Maior gargalo de Joinville no CSC 2024 (Meio Ambiente) com reflexo simultâneo em IPS e i-Amb."
+      },
+      {
+        "temaId": "mortalidade_infantil_materna",
+        "temaNome": "Mortalidade Infantil (<5 anos) e Atenção Primária",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ",
+          "CAJ"
+        ],
+        "ips": [
+          {
+            "codigo": "hospitalizacoes_csap",
+            "nome": "Hospitalizações por Condições Sensíveis à Atenção Primária",
+            "componente": "Nutrição e Cuidados Médicos Básicos",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 898.41,
+            "unidade": "por 100 mil hab."
+          },
+          {
+            "codigo": "mortalidade_csap",
+            "nome": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
+            "componente": "Nutrição e Cuidados Médicos Básicos",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 117.25,
+            "unidade": "por 100 mil hab."
+          },
+          {
+            "codigo": "mortalidade_infantil_5_anos",
+            "nome": "Mortalidade Infantil até 5 Anos",
+            "componente": "Nutrição e Cuidados Médicos Básicos",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 8.91,
+            "unidade": "por 1.000 NV"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Saúde",
+            "nome": "Saúde",
+            "notaSc2024": 0.61,
+            "faixaSc2024": "B"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 63,
+            "id": "csc_sau_mortalidade_menores_5",
+            "nome": "Taxa de mortalidade de crianças <5 anos por 1.000 NV",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37120 — 11.4",
+            "fonteOficial": "DataSUS (SIM / SINASC)"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 5,
+        "alavancagemNota": "DataSUS (SIM/SINASC/SIH) alimenta mortalidade infantil e CSAP no IPS, CSC e i-Saúde."
+      },
+      {
+        "temaId": "qualidade_educacao_ideb",
+        "temaNome": "Qualidade da Aprendizagem (Ideb e Enem)",
+        "macroArea": "Educação e Conhecimento",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SITEC"
+        ],
+        "ips": [
+          {
+            "codigo": "ideb_ensino_fundamental",
+            "nome": "Ideb Ensino Fundamental",
+            "componente": "Acesso ao Conhecimento Básico",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 6.22,
+            "unidade": "nota (0–10)"
+          },
+          {
+            "codigo": "nota_enem",
+            "nome": "Nota Mediana no Enem",
+            "componente": "Acesso à Educação Superior",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 579.96,
+            "unidade": "pontos"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Educ",
+            "nome": "Educação",
+            "notaSc2024": 0.5,
+            "faixaSc2024": "C+"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 16,
+            "id": "csc_edu_ideb_anos_finais",
+            "nome": "Ideb (Anos Finais) — Rede Pública",
+            "eixo": "Educação",
+            "codigoIso": null,
+            "fonteOficial": "Censo Escolar INEP / Saeb"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 4,
+        "alavancagemNota": "INEP/Saeb sustenta Ideb no IPS e CSC além de compor avaliação pedagógica do i-Educ."
+      },
+      {
+        "temaId": "conectividade_banda_larga",
+        "temaNome": "Acesso e Densidade de Banda Larga Fixa",
+        "macroArea": "Conectividade e Inovação",
+        "fonteNormalizada": "Anatel",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE"
+        ],
+        "ips": [
+          {
+            "codigo": "densidade_banda_larga_fixa",
+            "nome": "Densidade de Internet Banda Larga Fixa",
+            "componente": "Acesso à Informação e Comunicação",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 83.07,
+            "unidade": "acessos/100 dom."
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-GovTI",
+            "nome": "Governança em Tecnologia da Informação",
+            "notaSc2024": 0.37,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 70,
+            "id": "csc_tel_acessos_internet",
+            "nome": "Acessos à Internet por 100 mil habitantes",
+            "eixo": "Telecomunicações",
+            "codigoIso": "ISO 37120 — 18.1",
+            "fonteOficial": "Anatel"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Dados mensais da Anatel servem diretamente IPS, CSC (ISO 37120 18.1) e i-GovTI."
+      },
+      {
+        "temaId": "imunizacao_cobertura_vacinal",
+        "temaNome": "Cobertura Vacinal e Imunização da População",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "Ministério da Saúde",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ"
+        ],
+        "ips": [
+          {
+            "codigo": "cobertura_vacinal_polio",
+            "nome": "Cobertura Vacinal (Poliomielite)",
+            "componente": "Nutrição e Cuidados Médicos Básicos",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 93.52,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Saúde",
+            "nome": "Saúde",
+            "notaSc2024": 0.61,
+            "faixaSc2024": "B"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 62,
+            "id": "csc_sau_imunizacao_total",
+            "nome": "% da população totalmente imunizada (calendário vacinal)",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37123 — 11.3",
+            "fonteOficial": "Ministério da Saúde (SI-PNI)"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Base SI-PNI / Ministério da Saúde impacta IPS, CSC (ISO 37123) e dimensão i-Saúde do IEGM."
+      },
+      {
+        "temaId": "conservacao_vegetacao_protecao",
+        "temaNome": "Proteção Natural e Supressão de Vegetação",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "MapBiomas",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEPUR"
+        ],
+        "ips": [
+          {
+            "codigo": "supressao_vegetacao",
+            "nome": "Supressão da Vegetação Primária e Secundária",
+            "componente": "Qualidade do Meio Ambiente",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 45.57,
+            "unidade": "ha"
+          }
+        ],
+        "iegm": [
+          {
+            "codigo": "i-Amb",
+            "nome": "Meio Ambiente",
+            "notaSc2024": 0.25,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 42,
+            "id": "csc_amb_protecao_natural",
+            "nome": "% de áreas designadas para proteção natural",
+            "eixo": "Meio Ambiente e Mudanças Climáticas",
+            "codigoIso": "ISO 37120 — 8.4",
+            "fonteOficial": "MapBiomas"
+          }
+        ],
+        "qtdIndices": 3,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Monitoramento territorial MapBiomas cruza proteção natural (CSC), supressão (IPS) e i-Amb."
+      },
+      {
+        "temaId": "infraestrutura_urbana_habitacao",
+        "temaNome": "Despesas com Serviços Urbanos e Qualidade Habitacional",
+        "macroArea": "Habitação e Urbanismo",
+        "fonteNormalizada": "IBGE",
+        "fontesSecundarias": [
+          "Siconfi / Tesouro Nacional"
+        ],
+        "pastaPrincipal": "SEHAB",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SEFAZ"
+        ],
+        "ips": [
+          {
+            "codigo": "iluminacao_eletrica_adequada",
+            "nome": "Domicílios com Iluminação Elétrica Adequada",
+            "componente": "Moradia",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 76.14,
+            "unidade": "%"
+          },
+          {
+            "codigo": "paredes_adequadas",
+            "nome": "Domicílios com Paredes Adequadas",
+            "componente": "Moradia",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 94.05,
+            "unidade": "%"
+          },
+          {
+            "codigo": "piso_adequado",
+            "nome": "Domicílios com Pisos Adequados",
+            "componente": "Moradia",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 96.92,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 28,
+            "id": "csc_hab_despesas_servicos_urbanos",
+            "nome": "Despesas com ativos de serviços urbanos (% orçamento)",
+            "eixo": "Habitação e Planejamento Urbano",
+            "codigoIso": "ISO 37123 — 9.1",
+            "fonteOficial": "Siconfi"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 4,
+        "alavancagemNota": "Qualidade de domicílios (Censo IBGE no IPS) e ativos urbanos (Siconfi no CSC)."
+      },
+      {
+        "temaId": "capital_humano_tic_pd",
+        "temaNome": "Empregos Qualificados em TIC, P&D e Ensino Superior",
+        "macroArea": "Economia e Inovação",
+        "fonteNormalizada": "RAIS / CAGED",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE",
+          "SED"
+        ],
+        "ips": [
+          {
+            "codigo": "empregados_ensino_superior",
+            "nome": "Empregados com Ensino Superior",
+            "componente": "Acesso à Educação Superior",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 101.83,
+            "unidade": "por 1.000 hab."
+          },
+          {
+            "codigo": "mulheres_empregadas_ensino_superior",
+            "nome": "Mulheres Empregadas com Ensino Superior",
+            "componente": "Acesso à Educação Superior",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 112.25,
+            "unidade": "por 1.000 hab."
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 32,
+            "id": "csc_ino_forca_trabalho_tic",
+            "nome": "% da força de trabalho empregada no setor de TIC",
+            "eixo": "Inovação e Empreendedorismo",
+            "codigoIso": "ISO 37122 — 5.3",
+            "fonteOficial": "RAIS"
+          },
+          {
+            "numero": 33,
+            "id": "csc_ino_forca_trabalho_edu_pd",
+            "nome": "% da força de trabalho em educação, pesquisa e desenvolvimento",
+            "eixo": "Inovação e Empreendedorismo",
+            "codigoIso": "ISO 37122 — 5.4",
+            "fonteOficial": "RAIS"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 4,
+        "alavancagemNota": "Extração única da RAIS alimenta empregados com superior (IPS) e setores TIC/P&D (CSC)."
+      },
+      {
+        "temaId": "capacidade_assistencial_saude",
+        "temaNome": "Leitos Hospitalares, Médicos e Equipe de Enfermagem",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ",
+          "SGP"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Saúde",
+            "nome": "Saúde",
+            "notaSc2024": 0.61,
+            "faixaSc2024": "B"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 60,
+            "id": "csc_sau_leitos_hospitalares",
+            "nome": "Leitos hospitalares por 100 mil habitantes",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37120 — 11.2",
+            "fonteOficial": "DataSUS (CNES)"
+          },
+          {
+            "numero": 61,
+            "id": "csc_sau_medicos_100k",
+            "nome": "Médicos por 100 mil habitantes",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37120 — 11.3",
+            "fonteOficial": "DataSUS (CNES)"
+          },
+          {
+            "numero": 64,
+            "id": "csc_sau_enfermagem_100k",
+            "nome": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37120 — 11.5",
+            "fonteOficial": "DataSUS (CNES)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 4,
+        "alavancagemNota": "CNES/DataSUS (3 indicadores CSC) diretamente monitorado pela rede SUS no i-Saúde."
+      },
+      {
+        "temaId": "gestao_fiscal_investimento_publico",
+        "temaNome": "Capacidade de Pagamento (CAPAG) e Despesas de Capital",
+        "macroArea": "Governança e Finanças",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SEFAZ",
+        "pastasCorresponsaveis": [
+          "SAP",
+          "CGM"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Fiscal",
+            "nome": "Gestão Fiscal",
+            "notaSc2024": 0.64,
+            "faixaSc2024": "B"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 4,
+            "id": "csc_eco_despesas_capital",
+            "nome": "Despesas de capital como % das despesas totais",
+            "eixo": "Economia e Finanças",
+            "codigoIso": "ISO 37120 — 9.2",
+            "fonteOficial": "Siconfi"
+          },
+          {
+            "numero": 7,
+            "id": "csc_eco_capag",
+            "nome": "CAPAG — Capacidade de Pagamento",
+            "eixo": "Economia e Finanças",
+            "codigoIso": null,
+            "fonteOficial": "Tesouro Nacional"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Tesouro Nacional/Siconfi conecta CAPAG e investimentos (CSC) com a dimensão i-Fiscal (IEGM)."
+      },
+      {
+        "temaId": "conectividade_tecnologia_escolar",
+        "temaNome": "Dispositivos Digitais e Banda Larga nas Escolas",
+        "macroArea": "Educação e Conhecimento",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SITEC"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Educ",
+            "nome": "Educação",
+            "notaSc2024": 0.5,
+            "faixaSc2024": "C+"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 14,
+            "id": "csc_edu_dispositivos_digitais",
+            "nome": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
+            "eixo": "Educação",
+            "codigoIso": "ISO 37122 — 6.2",
+            "fonteOficial": "Censo Escolar INEP"
+          },
+          {
+            "numero": 18,
+            "id": "csc_edu_escolas_banda_larga",
+            "nome": "Escolas com acesso à internet banda larga",
+            "eixo": "Educação",
+            "codigoIso": null,
+            "fonteOficial": "Censo Escolar INEP"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Infraestrutura digital escolar no Censo INEP (CSC) e quesitos de i-Educ / i-GovTI."
+      },
+      {
+        "temaId": "drenagem_inundacoes_urbanas",
+        "temaNome": "Drenagem Pluvial e Propriedades Residenciais Inundadas",
+        "macroArea": "Resiliência e Defesa Civil",
+        "fonteNormalizada": "SINISA",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SEPUR"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Cidade",
+            "nome": "Proteção dos Cidadãos (Defesa Civil)",
+            "notaSc2024": 0.3,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 27,
+            "id": "csc_hab_propriedades_inundadas",
+            "nome": "% anual de propriedades residenciais inundadas",
+            "eixo": "Habitação e Planejamento Urbano",
+            "codigoIso": "ISO 37123 — 12.5",
+            "fonteOficial": "SINISA (Indicador IGR0009)"
+          },
+          {
+            "numero": 29,
+            "id": "csc_hab_despesas_aguas_pluviais",
+            "nome": "Despesas com infraestrutura de águas pluviais (% orçamento)",
+            "eixo": "Habitação e Planejamento Urbano",
+            "codigoIso": "ISO 37123 — 9.2",
+            "fonteOficial": "SINISA (Indicador IFD0007)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "SINISA drenagem (CSC) conecta-se ao gerenciamento de risco urbano do i-Cidade (IEGM)."
+      },
+      {
+        "temaId": "violencia_genero_feminicidio",
+        "temaNome": "Feminicídios e Violência contra Mulheres",
+        "macroArea": "Mobilidade e Segurança",
+        "fonteNormalizada": "IPEA / Atlas da Violência",
+        "fontesSecundarias": [
+          "DataSUS"
+        ],
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "ips": [
+          {
+            "codigo": "assassinatos_mulheres",
+            "nome": "Assassinatos de Mulheres",
+            "componente": "Segurança Pessoal",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 2.11,
+            "unidade": "por 100 mil"
+          },
+          {
+            "codigo": "violencia_mulheres",
+            "nome": "Violência contra Mulheres",
+            "componente": "Inclusão Social",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 429.53,
+            "unidade": "por 100 mil"
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 75,
+            "id": "csc_seg_feminicidios",
+            "nome": "Feminicídios por 100 mil habitantes",
+            "eixo": "Segurança",
+            "codigoIso": null,
+            "fonteOficial": "IPEA / Atlas da Violência"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Cruzamento direto entre IPS (assassinatos/violência contra mulheres) e CSC (feminicídios)."
+      },
+      {
+        "temaId": "orcamento_defesa_civil_contingencia",
+        "temaNome": "Orçamento de Emergências e Fundos de Reserva para Desastres",
+        "macroArea": "Resiliência e Defesa Civil",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SAP"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Cidade",
+            "nome": "Proteção dos Cidadãos (Defesa Civil)",
+            "notaSc2024": 0.3,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 5,
+            "id": "csc_eco_despesas_emergencias",
+            "nome": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
+            "eixo": "Economia e Finanças",
+            "codigoIso": "ISO 37123 — 9.5",
+            "fonteOficial": "Siconfi"
+          },
+          {
+            "numero": 6,
+            "id": "csc_eco_reserva_desastres",
+            "nome": "Alocação de fundos de reserva para desastres (% orçamento)",
+            "eixo": "Economia e Finanças",
+            "codigoIso": "ISO 37123 — 9.7",
+            "fonteOficial": "Tesouro Nacional Transparente (RREO)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Siconfi/RREO (CSC ISO 37123) alinha-se ao planejamento de Defesa Civil do i-Cidade."
+      },
+      {
+        "temaId": "planejamento_obras_governanca",
+        "temaNome": "Planejamento Municipal, Obras Públicas e IFDM",
+        "macroArea": "Governança e Finanças",
+        "fonteNormalizada": "TCE-SC / IRB",
+        "fontesSecundarias": [
+          "Outros"
+        ],
+        "pastaPrincipal": "SAP",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SEPUR",
+          "CGM"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Plan",
+            "nome": "Planejamento",
+            "notaSc2024": 0.31,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 21,
+            "id": "csc_gov_gestao_obras_publicas",
+            "nome": "Desempenho na gestão de obras públicas (OGU/FGTS)",
+            "eixo": "Governança",
+            "codigoIso": null,
+            "fonteOficial": "Caixa Econômica Federal"
+          },
+          {
+            "numero": 22,
+            "id": "csc_gov_ifdm_firjan",
+            "nome": "IFDM — Índice Firjan de Desenvolvimento Municipal",
+            "eixo": "Governança",
+            "codigoIso": null,
+            "fonteOficial": "Sistema Firjan"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Une dimensão i-Plan (IEGM) aos indicadores de obras OGU/FGTS e IFDM do CSC."
+      },
+      {
+        "temaId": "monitoramento_ambiental_clima",
+        "temaNome": "Qualidade do Ar e Orçamento em Infraestrutura Verde/Azul",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "Siconfi / Tesouro Nacional",
+        "fontesSecundarias": [
+          "Outros",
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SITEC"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Amb",
+            "nome": "Meio Ambiente",
+            "notaSc2024": 0.25,
+            "faixaSc2024": "C"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 40,
+            "id": "csc_amb_estacoes_qualidade_ar",
+            "nome": "Estações remotas de qualidade do ar em tempo real por km²",
+            "eixo": "Meio Ambiente e Mudanças Climáticas",
+            "codigoIso": "ISO 37122 — 8.2",
+            "fonteOficial": "MMA"
+          },
+          {
+            "numero": 43,
+            "id": "csc_amb_despesas_verde_azul",
+            "nome": "Despesas com infraestruturas verde e azul (% orçamento)",
+            "eixo": "Meio Ambiente e Mudanças Climáticas",
+            "codigoIso": "ISO 37123 — 9.4",
+            "fonteOficial": "Siconfi (Função 18 — Gestão Ambiental)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Gestão ambiental (CSC) reflete diretamente nos quesitos de i-Amb (IEGM)."
+      },
+      {
+        "temaId": "estrutura_docente_turmas",
+        "temaNome": "Relação Aluno/Professor e Média de Alunos por Turma",
+        "macroArea": "Educação e Conhecimento",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SGP"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Educ",
+            "nome": "Educação",
+            "notaSc2024": 0.5,
+            "faixaSc2024": "C+"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 12,
+            "id": "csc_edu_relacao_aluno_professor",
+            "nome": "Relação estudante/professor no ensino primário",
+            "eixo": "Educação",
+            "codigoIso": "ISO 37120 — 6.4",
+            "fonteOficial": "Censo Escolar INEP"
+          },
+          {
+            "numero": 17,
+            "id": "csc_edu_media_alunos_turma",
+            "nome": "Média de alunos por turma (9º ano público)",
+            "eixo": "Educação",
+            "codigoIso": null,
+            "fonteOficial": "Censo Escolar INEP"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Indicadores de rede no Censo INEP (CSC) alinhados ao acompanhamento do i-Educ."
+      },
+      {
+        "temaId": "violencia_letal_homicidios",
+        "temaNome": "Taxa de Homicídios e Violência Letal",
+        "macroArea": "Mobilidade e Segurança",
+        "fonteNormalizada": "IPEA / Atlas da Violência",
+        "fontesSecundarias": [
+          "DataSUS"
+        ],
+        "pastaPrincipal": "SEPROT",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "ips": [
+          {
+            "codigo": "assassinatos_jovens",
+            "nome": "Assassinatos de Jovens",
+            "componente": "Segurança Pessoal",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 23.3,
+            "unidade": "por 100 mil"
+          },
+          {
+            "codigo": "homicidios",
+            "nome": "Homicídios",
+            "componente": "Segurança Pessoal",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 10.57,
+            "unidade": "por 100 mil hab."
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 74,
+            "id": "csc_seg_homicidios",
+            "nome": "Homicídios por 100 mil habitantes",
+            "eixo": "Segurança",
+            "codigoIso": "ISO 37120 — 15.5",
+            "fonteOficial": "IPEA / Atlas da Violência"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Sobreposição direta entre IPS (homicídios/jovens) e CSC (ISO 37120 15.5)."
+      },
+      {
+        "temaId": "protecao_social_cadunico",
+        "temaNome": "Vulnerabilidade Social, CadÚnico e Orçamento Assistencial",
+        "macroArea": "Inclusão e Assistência Social",
+        "fonteNormalizada": "CadÚnico / MDS",
+        "fontesSecundarias": [
+          "Siconfi / Tesouro Nacional"
+        ],
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SITEC"
+        ],
+        "ips": [
+          {
+            "codigo": "ivcad",
+            "nome": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
+            "componente": "Liberdades Individuais e de Escolha",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 0.27,
+            "unidade": "índice (0–1)"
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 58,
+            "id": "csc_soc_despesas_servicos_sociais",
+            "nome": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
+            "eixo": "População, Condições Sociais",
+            "codigoIso": "ISO 37123 — 9.6",
+            "fonteOficial": "Siconfi (Função 08 — Assistência Social)"
+          },
+          {
+            "numero": 59,
+            "id": "csc_soc_atualizacao_cadunico",
+            "nome": "Atualização Cadastral — Cadastro Único",
+            "eixo": "População, Condições Sociais",
+            "codigoIso": null,
+            "fonteOficial": "Ministério da Cidadania / MDS"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Base CadÚnico/MDS conecta IVCAD (IPS) e Atualização Cadastral + orçamento social (CSC)."
+      },
+      {
+        "temaId": "emissoes_gee_clima",
+        "temaNome": "Emissões de Gases de Efeito Estufa (CO₂e per capita)",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "SEEG",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SAMA",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "DETRANS"
+        ],
+        "ips": [
+          {
+            "codigo": "emissoes_co2e_hab",
+            "nome": "Emissões de CO₂e por Habitante",
+            "componente": "Qualidade do Meio Ambiente",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 0.03,
+            "unidade": "tCO₂e/hab."
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 41,
+            "id": "csc_amb_emissao_gee",
+            "nome": "Emissão de gases de efeito estufa (t CO₂e per capita)",
+            "eixo": "Meio Ambiente e Mudanças Climáticas",
+            "codigoIso": "ISO 37120 — 8.3",
+            "fonteOficial": "SEEG Municípios"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Fonte idêntica (SEEG Municípios) exigida simultaneamente pelo IPS e pelo CSC."
+      },
+      {
+        "temaId": "seguranca_viaria_transito",
+        "temaNome": "Mortes em Acidentes de Transporte / Trânsito",
+        "macroArea": "Mobilidade e Segurança",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "DETRANS",
+        "pastasCorresponsaveis": [
+          "SEPROT",
+          "SES"
+        ],
+        "ips": [
+          {
+            "codigo": "mortes_acidente_transporte",
+            "nome": "Mortes por Acidentes de Transporte",
+            "componente": "Segurança Pessoal",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 13.01,
+            "unidade": "por 100 mil hab."
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 38,
+            "id": "csc_mob_mortes_transito",
+            "nome": "Mortes no trânsito por 100 mil habitantes",
+            "eixo": "Mobilidade Urbana",
+            "codigoIso": "ISO 37120 — 19.5",
+            "fonteOficial": "DataSUS (SIM)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Mesmo recorte DataSUS/SIM utilizado no IPS 2026 e no CSC 2026 (ISO 37120 19.5)."
+      },
+      {
+        "temaId": "representatividade_politica_genero",
+        "temaNome": "Paridade de Gênero na Representação Política Local",
+        "macroArea": "Governança e Cidadania",
+        "fonteNormalizada": "TSE",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SEGOV",
+        "pastasCorresponsaveis": [
+          "GAP"
+        ],
+        "ips": [
+          {
+            "codigo": "paridade_genero_camara",
+            "nome": "Paridade de Gênero na Câmara Municipal",
+            "componente": "Inclusão Social",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 0.42,
+            "unidade": "índice (0–1)"
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 19,
+            "id": "csc_gov_mulheres_eleitas",
+            "nome": "Mulheres eleitas na gestão da cidade (% total de eleitos)",
+            "eixo": "Governança",
+            "codigoIso": "ISO 37120 — 10.1",
+            "fonteOficial": "TSE"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Dados eleitorais do TSE alimentam Paridade na Câmara (IPS) e Mulheres Eleitas (CSC)."
+      },
+      {
+        "temaId": "perdas_agua_distribuicao",
+        "temaNome": "Perdas de Água na Distribuição (Água Não Faturada)",
+        "macroArea": "Saneamento e Meio Ambiente",
+        "fonteNormalizada": "SINISA",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "CAJ",
+        "pastasCorresponsaveis": [
+          "SEINFRA"
+        ],
+        "ips": [
+          {
+            "codigo": "perdas_agua_distribuicao",
+            "nome": "Índice de Perdas de Água na Distribuição",
+            "componente": "Água e Saneamento",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 41.35,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 52,
+            "id": "csc_san_perdas_agua",
+            "nome": "% de perdas de água na distribuição (água não faturada)",
+            "eixo": "Resíduos Sólidos, Esgotos e Água",
+            "codigoIso": "ISO 37120 — 23.7",
+            "fonteOficial": "SINISA"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Indicador idêntico (SINISA) presente no IPS 2026 e no CSC 2026 (ISO 37120 23.7)."
+      },
+      {
+        "temaId": "populacao_situacao_rua",
+        "temaNome": "População e Famílias em Situação de Rua",
+        "macroArea": "Inclusão e Assistência Social",
+        "fonteNormalizada": "CadÚnico / MDS",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SEHAB"
+        ],
+        "ips": [
+          {
+            "codigo": "familias_situacao_rua",
+            "nome": "Famílias em Situação de Rua",
+            "componente": "Inclusão Social",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 207.08,
+            "unidade": "por 100 mil hab."
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 26,
+            "id": "csc_hab_sem_teto",
+            "nome": "Pessoas em situação de rua (sem-teto) por 100 mil hab.",
+            "eixo": "Habitação e Planejamento Urbano",
+            "codigoIso": "ISO 37120 — 12.3",
+            "fonteOficial": "OBPopRua / CadÚnico"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Sobreposição direta entre IPS (famílias em situação de rua) e CSC (ISO 37120 12.3)."
+      },
+      {
+        "temaId": "saude_digital_prontuario_ti",
+        "temaNome": "Prontuário Eletrônico e Transformação Digital em Saúde",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "Ministério da Saúde",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SITEC",
+          "HMSJ"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-GovTI",
+            "nome": "Governança em Tecnologia da Informação",
+            "notaSc2024": 0.37,
+            "faixaSc2024": "C"
+          },
+          {
+            "codigo": "i-Saúde",
+            "nome": "Saúde",
+            "notaSc2024": 0.61,
+            "faixaSc2024": "B"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 68,
+            "id": "csc_sau_prontuario_eletronico",
+            "nome": "% da população com prontuário eletrônico unificado on-line",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37122 — 11.1",
+            "fonteOficial": "Ministério da Saúde (e-SUS)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Prontuário eletrônico (CSC) cruza diretamente com i-Saúde e i-GovTI no IEGM."
+      },
+      {
+        "temaId": "seguranca_alimentar_nutricao",
+        "temaNome": "Subnutrição e Risco de Insegurança Alimentar",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "Ministério da Saúde",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "ips": [
+          {
+            "codigo": "subnutricao",
+            "nome": "Subnutrição",
+            "componente": "Nutrição e Cuidados Médicos Básicos",
+            "dimensao": "Necessidades Humanas Básicas",
+            "valorJoinville2026": 3.19,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 69,
+            "id": "csc_sau_inseguranca_alimentar",
+            "nome": "% da população em domicílios em risco de insegurança alimentar",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": null,
+            "fonteOficial": "Ministério da Saúde — TRIA"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Triagem alimentar (TRIA/SISVAN) conecta subnutrição (IPS) e insegurança alimentar (CSC)."
+      },
+      {
+        "temaId": "saude_mental_suicidio",
+        "temaNome": "Taxa de Suicídio e Saúde Mental",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SAS"
+        ],
+        "ips": [
+          {
+            "codigo": "suicidios",
+            "nome": "Suicídios",
+            "componente": "Saúde e Bem-estar",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 7.85,
+            "unidade": "por 100 mil hab."
+          }
+        ],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 65,
+            "id": "csc_sau_taxa_suicidio",
+            "nome": "Taxa de suicídio por 100 mil habitantes",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37120 — 11.6",
+            "fonteOficial": "DataSUS (SIM)"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Indicador idêntico no DataSUS presente no IPS 2026 e no CSC 2026 (ISO 37120 11.6)."
+      },
+      {
+        "temaId": "educacao_infantil_creche",
+        "temaNome": "Vagas e Cobertura em Educação Infantil / Creches",
+        "macroArea": "Educação e Conhecimento",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "fontesSecundarias": [
+          "TCE-SC / IRB"
+        ],
+        "pastaPrincipal": "SED",
+        "pastasCorresponsaveis": [
+          "SAS",
+          "SEPUR"
+        ],
+        "ips": [],
+        "iegm": [
+          {
+            "codigo": "i-Educ",
+            "nome": "Educação",
+            "notaSc2024": 0.5,
+            "faixaSc2024": "C+"
+          }
+        ],
+        "csc": [
+          {
+            "numero": 15,
+            "id": "csc_edu_vagas_creche_infantil",
+            "nome": "Vagas licenciadas em educação infantil por 1.000 crianças (<4 anos)",
+            "eixo": "Educação",
+            "codigoIso": "ISO 37125 — 7.27",
+            "fonteOficial": "Censo Escolar INEP"
+          }
+        ],
+        "qtdIndices": 2,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Censo Escolar INEP (CSC ISO 37125) e eixo estruturante do i-Educ (IEGM)."
+      },
+      {
+        "temaId": "direitos_justica_processos",
+        "temaNome": "Acesso à Justiça, Processos e Direitos Humanos",
+        "macroArea": "Governança e Cidadania",
+        "fonteNormalizada": "Outros",
+        "fontesSecundarias": [
+          "IBGE"
+        ],
+        "pastaPrincipal": "PGM",
+        "pastasCorresponsaveis": [
+          "SAS",
+          "IPREVILLE"
+        ],
+        "ips": [
+          {
+            "codigo": "acesso_programas_dh",
+            "nome": "Acesso a Programas de Direitos Humanos",
+            "componente": "Direitos Individuais",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 10,
+            "unidade": "escore"
+          },
+          {
+            "codigo": "acoes_direitos_minorias",
+            "nome": "Existência de Ações para Direitos de Minorias",
+            "componente": "Direitos Individuais",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 11,
+            "unidade": "escore"
+          },
+          {
+            "codigo": "atendimento_demanda_justica",
+            "nome": "Índice de Atendimento à Demanda de Justiça",
+            "componente": "Direitos Individuais",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 490.73,
+            "unidade": "%"
+          },
+          {
+            "codigo": "resposta_processos_previdenciarios",
+            "nome": "Resposta a Processos Previdenciários",
+            "componente": "Direitos Individuais",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 273.01,
+            "unidade": "dias"
+          },
+          {
+            "codigo": "resposta_processos_familiares",
+            "nome": "Resposta a Processos Familiares",
+            "componente": "Direitos Individuais",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 48.5,
+            "unidade": "dias"
+          },
+          {
+            "codigo": "congestionamento_processos",
+            "nome": "Taxa de Congestionamento Líquida de Processos",
+            "componente": "Direitos Individuais",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 98.82,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [],
+        "csc": [],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 6,
+        "alavancagemNota": "Indicadores CNJ/MUNIC de direitos individuais exclusivos do IPS Brasil."
+      },
+      {
+        "temaId": "longevidade_doencas_cronicas",
+        "temaNome": "Expectativa de Vida, DCNT, Obesidade e Ultraprocessados",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [
+          "Ministério da Saúde",
+          "IBGE"
+        ],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "HMSJ"
+        ],
+        "ips": [
+          {
+            "codigo": "consumo_ultraprocessados",
+            "nome": "Consumo de Ultraprocessados",
+            "componente": "Saúde e Bem-estar",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 81.28,
+            "unidade": "%"
+          },
+          {
+            "codigo": "expectativa_vida",
+            "nome": "Expectativa de Vida",
+            "componente": "Saúde e Bem-estar",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 78.34,
+            "unidade": "anos"
+          },
+          {
+            "codigo": "mortalidade_15_50",
+            "nome": "Mortalidade entre 15 e 50 anos",
+            "componente": "Saúde e Bem-estar",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 139.86,
+            "unidade": "por 100 mil hab."
+          },
+          {
+            "codigo": "mortalidade_dcnt",
+            "nome": "Mortalidade por Doenças Crônicas Não Transmissíveis",
+            "componente": "Saúde e Bem-estar",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 387.49,
+            "unidade": "por 100 mil hab."
+          },
+          {
+            "codigo": "obesidade",
+            "nome": "Obesidade",
+            "componente": "Saúde e Bem-estar",
+            "dimensao": "Fundamentos do Bem-estar",
+            "valorJoinville2026": 34.27,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [],
+        "csc": [],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 5,
+        "alavancagemNota": "Bloco epidemiológico e nutricional (DataSUS/SISVAN) exclusivo do IPS Brasil."
+      },
+      {
+        "temaId": "inclusao_racial_minorias",
+        "temaNome": "Paridade Racial e Proteção a Negros e Indígenas",
+        "macroArea": "Inclusão e Assistência Social",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [
+          "TSE"
+        ],
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SEGOV"
+        ],
+        "ips": [
+          {
+            "codigo": "paridade_negros_camara",
+            "nome": "Paridade de Negros na Câmara Municipal",
+            "componente": "Inclusão Social",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 0.67,
+            "unidade": "índice (0–1)"
+          },
+          {
+            "codigo": "violencia_indigenas",
+            "nome": "Violência contra Indígenas",
+            "componente": "Inclusão Social",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 51.84,
+            "unidade": "por 100 mil"
+          },
+          {
+            "codigo": "violencia_negros",
+            "nome": "Violência contra Negros",
+            "componente": "Inclusão Social",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 254.58,
+            "unidade": "por 100 mil"
+          }
+        ],
+        "iegm": [],
+        "csc": [],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Bloco de inclusão racial/minorias (SINAN/TSE) exclusivo do IPS Brasil."
+      },
+      {
+        "temaId": "mobilidade_eletromobilidade_frota",
+        "temaNome": "Veículos de Baixa Emissão, Carregadores VE e Frota Privada",
+        "macroArea": "Mobilidade e Segurança",
+        "fonteNormalizada": "Senatran",
+        "fontesSecundarias": [
+          "Outros"
+        ],
+        "pastaPrincipal": "DETRANS",
+        "pastasCorresponsaveis": [
+          "SEINFRA",
+          "SAMA"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 24,
+            "id": "csc_ene_estacoes_ve",
+            "nome": "Estações de carregamento VE por veículo elétrico registrado",
+            "eixo": "Energia",
+            "codigoIso": "ISO 37122 — 7.10",
+            "fonteOficial": "Carregados / Senatran"
+          },
+          {
+            "numero": 37,
+            "id": "csc_mob_veiculos_baixa_emissao",
+            "nome": "% de veículos registrados de baixa emissão",
+            "eixo": "Mobilidade Urbana",
+            "codigoIso": "ISO 37122 — 19.3",
+            "fonteOficial": "Senatran"
+          },
+          {
+            "numero": 39,
+            "id": "csc_mob_automoveis_per_capita",
+            "nome": "Número de automóveis privados per capita",
+            "eixo": "Mobilidade Urbana",
+            "codigoIso": "ISO 37120 — 19.8.1",
+            "fonteOficial": "Senatran"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 3,
+        "alavancagemNota": "Base Senatran/Carregados exclusiva do CSC 2026."
+      },
+      {
+        "temaId": "acessibilidade_inclusao_pcd",
+        "temaNome": "Acessibilidade PcD em Escolas e Tecnologias Assistivas",
+        "macroArea": "Inclusão e Assistência Social",
+        "fonteNormalizada": "Censo Escolar INEP",
+        "fontesSecundarias": [
+          "Siconfi / Tesouro Nacional"
+        ],
+        "pastaPrincipal": "SAS",
+        "pastasCorresponsaveis": [
+          "SED",
+          "SEINFRA"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 54,
+            "id": "csc_soc_edificios_acessiveis_pcd",
+            "nome": "% de edifícios públicos acessíveis PcD (escolas)",
+            "eixo": "População, Condições Sociais",
+            "codigoIso": "ISO 37122 — 13.1",
+            "fonteOficial": "Censo Escolar INEP"
+          },
+          {
+            "numero": 55,
+            "id": "csc_soc_orcamento_assistivas_pcd",
+            "nome": "% do orçamento municipal em ações/tecnologias assistivas PcD",
+            "eixo": "População, Condições Sociais",
+            "codigoIso": "ISO 37122 — 13.2",
+            "fonteOficial": "Siconfi (Subfunção 08.242)"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Exclusivo do eixo População e Condições Sociais (ISO 37122) do CSC 2026."
+      },
+      {
+        "temaId": "agricultura_urbana_alimentar",
+        "temaNome": "Área e Orçamento de Agricultura Local / Urbana",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "MapBiomas",
+        "fontesSecundarias": [
+          "Siconfi / Tesouro Nacional"
+        ],
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SAMA",
+          "SEFAZ"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 66,
+            "id": "csc_sau_orcamento_agricultura_urbana",
+            "nome": "% do orçamento anual em iniciativas de agricultura urbana",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37122 — 20.1",
+            "fonteOficial": "Siconfi (Função 20 — Agricultura)"
+          },
+          {
+            "numero": 67,
+            "id": "csc_sau_area_agricola_urbana",
+            "nome": "Total da área agrícola urbana (m²/100 mil hab.)",
+            "eixo": "Saúde, Agricultura Local/Urbana e Segurança Alimentar",
+            "codigoIso": "ISO 37120 — 20.1",
+            "fonteOficial": "MapBiomas"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Exclusivo do CSC 2026 (MapBiomas + Siconfi Função 20)."
+      },
+      {
+        "temaId": "energia_eletrica_eficiencia",
+        "temaNome": "Consumo Energético per Capita e Geração Descentralizada",
+        "macroArea": "Infraestrutura e Energia",
+        "fonteNormalizada": "ANEEL",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SEINFRA",
+        "pastasCorresponsaveis": [
+          "SAMA"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 23,
+            "id": "csc_ene_consumo_per_capita",
+            "nome": "Consumo final total de energia per capita (GJ/ano)",
+            "eixo": "Energia",
+            "codigoIso": "ISO 37120 — 7.7",
+            "fonteOficial": "ANEEL"
+          },
+          {
+            "numero": 25,
+            "id": "csc_ene_geracao_descentralizada",
+            "nome": "% de energia elétrica de sistemas descentralizados (solar/GD)",
+            "eixo": "Energia",
+            "codigoIso": "ISO 37122 — 7.4",
+            "fonteOficial": "ANEEL"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Base ANEEL exclusiva do eixo Energia do CSC 2026."
+      },
+      {
+        "temaId": "emprego_renda_formal",
+        "temaNome": "Crescimento de Empregos e Renda Média Formal",
+        "macroArea": "Economia e Inovação",
+        "fonteNormalizada": "RAIS / CAGED",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 8,
+            "id": "csc_eco_crescimento_empregos",
+            "nome": "Crescimento do número de empregos formais",
+            "eixo": "Economia e Finanças",
+            "codigoIso": null,
+            "fonteOficial": "CAGED"
+          },
+          {
+            "numero": 10,
+            "id": "csc_eco_renda_media_formal",
+            "nome": "Renda média dos trabalhadores formais",
+            "eixo": "Economia e Finanças",
+            "codigoIso": null,
+            "fonteOficial": "RAIS"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Dinamismo econômico do CSC 2026 (CAGED/RAIS)."
+      },
+      {
+        "temaId": "ambiente_negocios_empresas",
+        "temaNome": "Crescimento Empresarial e Tempo de Abertura de Empresas",
+        "macroArea": "Economia e Inovação",
+        "fonteNormalizada": "Outros",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ",
+          "SITEC"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 9,
+            "id": "csc_eco_crescimento_empresas",
+            "nome": "Crescimento do número de empresas formais (exceto MEI)",
+            "eixo": "Economia e Finanças",
+            "codigoIso": null,
+            "fonteOficial": "Mapa de Empresas"
+          },
+          {
+            "numero": 34,
+            "id": "csc_ino_tempo_abertura_empresas",
+            "nome": "Tempo médio de abertura de empresas",
+            "eixo": "Inovação e Empreendedorismo",
+            "codigoIso": null,
+            "fonteOficial": "Mapa de Empresas"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Mapa de Empresas (RedeSim) — alavanca direta de competitividade no CSC."
+      },
+      {
+        "temaId": "ecossistema_inovacao_startups",
+        "temaNome": "Startups e Crescimento da Economia Criativa",
+        "macroArea": "Economia e Inovação",
+        "fonteNormalizada": "Outros",
+        "fontesSecundarias": [
+          "RAIS / CAGED"
+        ],
+        "pastaPrincipal": "SITEC",
+        "pastasCorresponsaveis": [
+          "SDE",
+          "SECULT"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 35,
+            "id": "csc_ino_economia_criativa",
+            "nome": "Crescimento das empresas de economia criativa",
+            "eixo": "Inovação e Empreendedorismo",
+            "codigoIso": null,
+            "fonteOficial": "RAIS"
+          },
+          {
+            "numero": 36,
+            "id": "csc_ino_startups",
+            "nome": "Número de startups mapeadas na cidade",
+            "eixo": "Inovação e Empreendedorismo",
+            "codigoIso": null,
+            "fonteOficial": "ABStartups"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 2,
+        "alavancagemNota": "Exclusivo do eixo Inovação e Empreendedorismo do CSC 2026."
+      },
+      {
+        "temaId": "cultura_lazer_esporte",
+        "temaNome": "Acesso à Cultura, Lazer e Esporte",
+        "macroArea": "Inclusão e Assistência Social",
+        "fonteNormalizada": "IBGE",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SECULT",
+        "pastasCorresponsaveis": [
+          "SESPORTE"
+        ],
+        "ips": [
+          {
+            "codigo": "acesso_cultura_lazer_esporte",
+            "nome": "Acesso à Cultura, Lazer e Esporte",
+            "componente": "Liberdades Individuais e de Escolha",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 9,
+            "unidade": "escore"
+          }
+        ],
+        "iegm": [],
+        "csc": [],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 1,
+        "alavancagemNota": "Indicador MUNIC/IBGE exclusivo do IPS Brasil."
+      },
+      {
+        "temaId": "mercado_trabalho_diversificacao",
+        "temaNome": "Concentração Setorial de Empregos",
+        "macroArea": "Economia e Inovação",
+        "fonteNormalizada": "RAIS / CAGED",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 2,
+            "id": "csc_eco_concentracao_empregos",
+            "nome": "Concentração de empregos nos 3 maiores setores",
+            "eixo": "Economia e Finanças",
+            "codigoIso": "ISO 37123 — 5.5",
+            "fonteOficial": "RAIS"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 1,
+        "alavancagemNota": "Indicador de resiliência econômica (ISO 37123 5.5) exclusivo do CSC 2026."
+      },
+      {
+        "temaId": "gravidez_adolescencia",
+        "temaNome": "Gravidez na Adolescência (<19 anos)",
+        "macroArea": "Saúde e Bem-Estar",
+        "fonteNormalizada": "DataSUS",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SES",
+        "pastasCorresponsaveis": [
+          "SAS",
+          "SED"
+        ],
+        "ips": [
+          {
+            "codigo": "gravidez_adolescencia",
+            "nome": "Gravidez na Adolescência (<19 anos)",
+            "componente": "Liberdades Individuais e de Escolha",
+            "dimensao": "Oportunidades",
+            "valorJoinville2026": 6.98,
+            "unidade": "%"
+          }
+        ],
+        "iegm": [],
+        "csc": [],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 1,
+        "alavancagemNota": "Base SINASC/DataSUS exclusiva do IPS Brasil."
+      },
+      {
+        "temaId": "participacao_civica_governanca",
+        "temaNome": "Participação Eleitoral nas Eleições Municipais",
+        "macroArea": "Governança e Cidadania",
+        "fonteNormalizada": "TSE",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SEGOV",
+        "pastasCorresponsaveis": [
+          "SECOM"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 20,
+            "id": "csc_gov_participacao_eleitores",
+            "nome": "Participação dos eleitores nas últimas eleições municipais",
+            "eixo": "Governança",
+            "codigoIso": "ISO 37120 — 10.4",
+            "fonteOficial": "TSE"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 1,
+        "alavancagemNota": "Indicador ISO 37120 10.4 (TSE) exclusivo do CSC 2026."
+      },
+      {
+        "temaId": "pib_per_capita",
+        "temaNome": "Produto da Cidade per Capita (PIB Municipal)",
+        "macroArea": "Economia e Inovação",
+        "fonteNormalizada": "IBGE",
+        "fontesSecundarias": [],
+        "pastaPrincipal": "SDE",
+        "pastasCorresponsaveis": [
+          "SEFAZ"
+        ],
+        "ips": [],
+        "iegm": [],
+        "csc": [
+          {
+            "numero": 3,
+            "id": "csc_eco_produto_per_capita",
+            "nome": "Produto da cidade per capita (PIB per capita)",
+            "eixo": "Economia e Finanças",
+            "codigoIso": "ISO 37120 — 5.9.3",
+            "fonteOficial": "IBGE"
+          }
+        ],
+        "qtdIndices": 1,
+        "qtdIndicadoresBrutos": 1,
+        "alavancagemNota": "Exclusivo do CSC 2026 (também exibido como coluna contextual no IPS, fora da nota)."
+      }
+    ],
+    "fontesResumo": [
+      {
+        "fonte": "Censo Escolar INEP",
+        "totalTemas": 6,
+        "temasMultiIndice": 5,
+        "qtdIps": 7,
+        "qtdIegm": 5,
+        "qtdCsc": 10,
+        "totalBruto": 17
+      },
+      {
+        "fonte": "SINISA",
+        "totalTemas": 5,
+        "temasMultiIndice": 5,
+        "qtdIps": 5,
+        "qtdIegm": 4,
+        "qtdCsc": 12,
+        "totalBruto": 17
+      },
+      {
+        "fonte": "DataSUS",
+        "totalTemas": 7,
+        "temasMultiIndice": 4,
+        "qtdIps": 14,
+        "qtdIegm": 2,
+        "qtdCsc": 6,
+        "totalBruto": 20
+      },
+      {
+        "fonte": "Siconfi / Tesouro Nacional",
+        "totalTemas": 3,
+        "temasMultiIndice": 3,
+        "qtdIps": 0,
+        "qtdIegm": 3,
+        "qtdCsc": 6,
+        "totalBruto": 6
+      },
+      {
+        "fonte": "Ministério da Saúde",
+        "totalTemas": 3,
+        "temasMultiIndice": 3,
+        "qtdIps": 2,
+        "qtdIegm": 2,
+        "qtdCsc": 3,
+        "totalBruto": 5
+      },
+      {
+        "fonte": "Anatel",
+        "totalTemas": 2,
+        "temasMultiIndice": 2,
+        "qtdIps": 4,
+        "qtdIegm": 2,
+        "qtdCsc": 4,
+        "totalBruto": 8
+      },
+      {
+        "fonte": "MapBiomas",
+        "totalTemas": 3,
+        "temasMultiIndice": 2,
+        "qtdIps": 3,
+        "qtdIegm": 2,
+        "qtdCsc": 5,
+        "totalBruto": 8
+      },
+      {
+        "fonte": "IPEA / Atlas da Violência",
+        "totalTemas": 2,
+        "temasMultiIndice": 2,
+        "qtdIps": 4,
+        "qtdIegm": 0,
+        "qtdCsc": 2,
+        "totalBruto": 6
+      },
+      {
+        "fonte": "CadÚnico / MDS",
+        "totalTemas": 2,
+        "temasMultiIndice": 2,
+        "qtdIps": 2,
+        "qtdIegm": 0,
+        "qtdCsc": 3,
+        "totalBruto": 5
+      },
+      {
+        "fonte": "RAIS / CAGED",
+        "totalTemas": 3,
+        "temasMultiIndice": 1,
+        "qtdIps": 2,
+        "qtdIegm": 0,
+        "qtdCsc": 5,
+        "totalBruto": 7
+      },
+      {
+        "fonte": "IBGE",
+        "totalTemas": 3,
+        "temasMultiIndice": 1,
+        "qtdIps": 4,
+        "qtdIegm": 0,
+        "qtdCsc": 2,
+        "totalBruto": 6
+      },
+      {
+        "fonte": "MDR / Defesa Civil",
+        "totalTemas": 1,
+        "temasMultiIndice": 1,
+        "qtdIps": 2,
+        "qtdIegm": 1,
+        "qtdCsc": 3,
+        "totalBruto": 5
+      },
+      {
+        "fonte": "TSE",
+        "totalTemas": 2,
+        "temasMultiIndice": 1,
+        "qtdIps": 1,
+        "qtdIegm": 0,
+        "qtdCsc": 2,
+        "totalBruto": 3
+      },
+      {
+        "fonte": "TCE-SC / IRB",
+        "totalTemas": 1,
+        "temasMultiIndice": 1,
+        "qtdIps": 0,
+        "qtdIegm": 1,
+        "qtdCsc": 2,
+        "totalBruto": 2
+      },
+      {
+        "fonte": "SEEG",
+        "totalTemas": 1,
+        "temasMultiIndice": 1,
+        "qtdIps": 1,
+        "qtdIegm": 0,
+        "qtdCsc": 1,
+        "totalBruto": 2
+      },
+      {
+        "fonte": "Outros",
+        "totalTemas": 3,
+        "temasMultiIndice": 0,
+        "qtdIps": 6,
+        "qtdIegm": 0,
+        "qtdCsc": 4,
+        "totalBruto": 10
+      },
+      {
+        "fonte": "Senatran",
+        "totalTemas": 1,
+        "temasMultiIndice": 0,
+        "qtdIps": 0,
+        "qtdIegm": 0,
+        "qtdCsc": 3,
+        "totalBruto": 3
+      },
+      {
+        "fonte": "ANEEL",
+        "totalTemas": 1,
+        "temasMultiIndice": 0,
+        "qtdIps": 0,
+        "qtdIegm": 0,
+        "qtdCsc": 2,
+        "totalBruto": 2
+      }
+    ],
+    "pastasResumo": [
+      {
+        "pasta": "SES",
+        "temasPrincipais": 8,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 6,
+        "totalIndicadoresBrutos": 20
+      },
+      {
+        "pasta": "SED",
+        "temasPrincipais": 5,
+        "temasCorresponsavel": 3,
+        "temasMultiIndice": 5,
+        "totalIndicadoresBrutos": 15
+      },
+      {
+        "pasta": "SAMA",
+        "temasPrincipais": 5,
+        "temasCorresponsavel": 6,
+        "temasMultiIndice": 5,
+        "totalIndicadoresBrutos": 15
+      },
+      {
+        "pasta": "SEPROT",
+        "temasPrincipais": 5,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 5,
+        "totalIndicadoresBrutos": 15
+      },
+      {
+        "pasta": "SITEC",
+        "temasPrincipais": 4,
+        "temasCorresponsavel": 6,
+        "temasMultiIndice": 3,
+        "totalIndicadoresBrutos": 14
+      },
+      {
+        "pasta": "CAJ",
+        "temasPrincipais": 3,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 3,
+        "totalIndicadoresBrutos": 10
+      },
+      {
+        "pasta": "SAS",
+        "temasPrincipais": 4,
+        "temasCorresponsavel": 8,
+        "temasMultiIndice": 2,
+        "totalIndicadoresBrutos": 10
+      },
+      {
+        "pasta": "DETRANS",
+        "temasPrincipais": 2,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 1,
+        "totalIndicadoresBrutos": 5
+      },
+      {
+        "pasta": "SEGOV",
+        "temasPrincipais": 2,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 1,
+        "totalIndicadoresBrutos": 3
+      },
+      {
+        "pasta": "SEHAB",
+        "temasPrincipais": 1,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 1,
+        "totalIndicadoresBrutos": 4
+      },
+      {
+        "pasta": "SEFAZ",
+        "temasPrincipais": 1,
+        "temasCorresponsavel": 9,
+        "temasMultiIndice": 1,
+        "totalIndicadoresBrutos": 2
+      },
+      {
+        "pasta": "SAP",
+        "temasPrincipais": 1,
+        "temasCorresponsavel": 2,
+        "temasMultiIndice": 1,
+        "totalIndicadoresBrutos": 2
+      },
+      {
+        "pasta": "SDE",
+        "temasPrincipais": 5,
+        "temasCorresponsavel": 4,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 8
+      },
+      {
+        "pasta": "SEINFRA",
+        "temasPrincipais": 1,
+        "temasCorresponsavel": 12,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 2
+      },
+      {
+        "pasta": "PGM",
+        "temasPrincipais": 1,
+        "temasCorresponsavel": 0,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 6
+      },
+      {
+        "pasta": "SECULT",
+        "temasPrincipais": 1,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 1
+      },
+      {
+        "pasta": "SEPUR",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 7,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "HMSJ",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 5,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "SGP",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 2,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "CGM",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 2,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "GAP",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "IPREVILLE",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "SESPORTE",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      },
+      {
+        "pasta": "SECOM",
+        "temasPrincipais": 0,
+        "temasCorresponsavel": 1,
+        "temasMultiIndice": 0,
+        "totalIndicadoresBrutos": 0
+      }
+    ]
+  }
+}

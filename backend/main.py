@@ -62,6 +62,10 @@ from .services.matriz_impacto import (
     seed_vinculos_operacionais,
 )
 from .services.okrs import montar_lista_okrs, montar_matriz_okrs
+from .services.csc_matriz import (
+    montar_matriz_unificada,
+    montar_resumo_csc,
+)
 from .services.planilhas_indices import (
     montar_ranking_ips,
     montar_resumo_iegm,
@@ -1769,5 +1773,58 @@ def obter_resumo_iegm_planilhas(
         return montar_resumo_iegm(exercicio=exercicio)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/planilhas-indices/csc", tags=["Planilhas Oficiais"])
+def obter_resumo_csc_planilhas(
+    uf: str | None = Query(
+        default=None,
+        min_length=2,
+        max_length=2,
+        description="Filtro opcional de UF para o Top 100 Geral CSC 2026 (ex.: SC, PR, SP).",
+    ),
+    regiao: str | None = Query(
+        default=None,
+        description="Filtro opcional de região para o Top 100 Geral CSC 2026 (Sul, Sudeste, Nordeste, Centro-Oeste, Norte).",
+    ),
+    eixo: str | None = Query(
+        default=None,
+        description="Filtro opcional de eixo temático para os 75 indicadores do CSC 2026.",
+    ),
+) -> dict[str, Any]:
+    """Retorna os resultados oficiais do Ranking Connected Smart Cities 2024 e 2026 e os 75 indicadores mapeados às 25 Pastas de Joinville."""
+    try:
+        return montar_resumo_csc(uf=uf, regiao=regiao, eixo=eixo)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/planilhas-indices/matriz-unificada", tags=["Planilhas Oficiais"])
+def obter_matriz_unificada_planilhas(
+    fonte: str | None = Query(
+        default=None,
+        description="Filtro opcional por fonte oficial normalizada (ex.: SINISA, DataSUS, Siconfi).",
+    ),
+    pasta: str | None = Query(
+        default=None,
+        description="Filtro opcional por sigla oficial da Pasta de Joinville (ex.: SITEC, SAMA, CAJ, SES).",
+    ),
+    min_indices: int | None = Query(
+        default=None,
+        ge=1,
+        le=3,
+        description="Quantidade mínima de índices cobertos pelo tema canônico (1, 2 ou 3).",
+    ),
+) -> dict[str, Any]:
+    """Retorna a matriz unificada de deduplicação entre IPS Brasil 2026, IEGM Brasil e Ranking CSC 2026 por tema, fonte e Pasta."""
+    try:
+        return montar_matriz_unificada(
+            fonte=fonte,
+            pasta=pasta,
+            min_indices=min_indices,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
 
 
