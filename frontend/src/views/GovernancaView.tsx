@@ -21,9 +21,15 @@ import {
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import {
+  CEGUEIRA_OPERACIONAL_FEPESE,
+  PANORAMA_FEPESE_REAL,
   calcularLacunasOperacionais,
   type IndiceLacunaId,
 } from '../data/lacunasOperacionaisData';
+import {
+  getConsultorPasta,
+  getStatusFepesePasta,
+} from '../data/consultorPastaData';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
@@ -234,6 +240,16 @@ export const GovernancaView: React.FC = () => {
     filtroIndiceLacuna,
     filtroPastaLacuna,
   ]);
+
+  const statusFepeseSelecionada = useMemo(
+    () => (siglaSelecionada ? getStatusFepesePasta(siglaSelecionada) : null),
+    [siglaSelecionada]
+  );
+
+  const consultorSelecionada = useMemo(
+    () => (siglaSelecionada ? getConsultorPasta(siglaSelecionada) : null),
+    [siglaSelecionada]
+  );
 
   return (
     <div className="space-y-6">
@@ -815,6 +831,129 @@ export const GovernancaView: React.FC = () => {
                       </ul>
                     )}
                   </div>
+
+                  {/* Consultor da Pasta — Prioridades & OKRs (MVP) */}
+                  {statusFepeseSelecionada && (
+                    <div className="pt-4 border-t border-slate-200 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-800">
+                          Consultor da Pasta — Prioridades &amp; OKRs
+                        </h3>
+                        {consultorSelecionada && (
+                          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap">
+                            {consultorSelecionada.selo}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Status da Pasta no Panorama FEPESE */}
+                      <div
+                        className={`rounded-lg border p-3 space-y-1 text-xs ${
+                          statusFepeseSelecionada.contemplada
+                            ? 'bg-slate-50 border-slate-200'
+                            : 'bg-rose-50/50 border-rose-200'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="font-semibold text-slate-900">
+                            Status no Panorama FEPESE
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
+                              statusFepeseSelecionada.contemplada
+                                ? 'bg-white border-emerald-200 text-emerald-800'
+                                : 'bg-white border-rose-200 text-rose-800'
+                            }`}
+                          >
+                            {statusFepeseSelecionada.contemplada
+                              ? `${statusFepeseSelecionada.dadosFepese?.total ?? 0} perguntas`
+                              : 'Fora do escopo (0 perguntas)'}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-700 leading-relaxed">
+                          {statusFepeseSelecionada.resumoCurto}
+                        </p>
+                        {statusFepeseSelecionada.cegueiraRelacionada && (
+                          <p className="text-[11px] text-rose-800 leading-relaxed pt-0.5">
+                            <span className="font-semibold">Atenção operacional:</span>{' '}
+                            {statusFepeseSelecionada.cegueiraRelacionada.temasDescobertos}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Template de OKR e Boas Práticas ou aviso transparente */}
+                      {consultorSelecionada ? (
+                        <div className="space-y-3">
+                          <div className="rounded-lg border border-teal-200 bg-teal-50/35 p-3.5 space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                              <span className="text-[11px] font-semibold uppercase tracking-wide text-teal-900">
+                                Template de OKR sugerido
+                              </span>
+                              <span className="text-[10px] text-teal-800 font-medium">
+                                {consultorSelecionada.okr.selo}
+                              </span>
+                            </div>
+                            <p className="text-xs font-semibold text-slate-900 leading-snug">
+                              Objetivo: {consultorSelecionada.okr.objetivo}
+                            </p>
+                            <ul className="space-y-1.5 text-[11px] text-slate-700">
+                              {consultorSelecionada.okr.krs.map((kr, idx) => (
+                                <li key={kr} className="flex items-start gap-1.5 leading-relaxed">
+                                  <span className="font-mono font-bold text-teal-800 shrink-0">
+                                    KR{idx + 1}:
+                                  </span>
+                                  <span>{kr}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="flex flex-wrap items-center gap-1 pt-1">
+                              {consultorSelecionada.okr.indicesFoco.map((idx) => (
+                                <span
+                                  key={idx}
+                                  className="px-1.5 py-0.5 text-[10px] font-mono rounded border border-teal-200 bg-white text-teal-900"
+                                >
+                                  {idx}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                              Boas práticas municipais aplicáveis
+                            </p>
+                            {consultorSelecionada.boasPraticas.map((bp) => (
+                              <div
+                                key={bp.titulo}
+                                className="rounded-lg border border-slate-200 bg-white p-3 space-y-1"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-1">
+                                  <p className="text-xs font-semibold text-slate-900">
+                                    {bp.titulo}
+                                  </p>
+                                  <span className="text-[10px] text-slate-500">{bp.selo}</span>
+                                </div>
+                                <p className="text-[11px] text-slate-600 leading-relaxed">
+                                  {bp.descricao}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
+                          <p className="text-xs font-semibold text-slate-800">
+                            Template consultivo ainda não cadastrado para {detalhe.secretaria.sigla}
+                          </p>
+                          <p className="text-[11px] text-slate-600 leading-relaxed">
+                            O catálogo MVP prioriza inicialmente as Pastas ligadas às principais
+                            lacunas dos índices oficiais (SITEC, CAJ, SAMA, SEPUR, SEHAB, SEINFRA,
+                            SES, SED e SEFAZ). Nenhum OKR genérico foi gerado artificialmente.
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )
             )}
@@ -984,6 +1123,210 @@ export const GovernancaView: React.FC = () => {
         </>
       ) : (
         <div className="space-y-6">
+          {/* ==================== PANORAMA REAL DA FEPESE (417 PERGUNTAS) ==================== */}
+          <section
+            aria-label="Panorama Real da FEPESE Joinville 360"
+            className="space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  {PANORAMA_FEPESE_REAL.titulo}
+                </h2>
+                <p className="text-xs text-slate-600 mt-0.5 tabular-nums">
+                  {PANORAMA_FEPESE_REAL.pastasContempladas} Pastas contempladas de{' '}
+                  {PANORAMA_FEPESE_REAL.totalPastas} · {PANORAMA_FEPESE_REAL.diretorias} diretorias
+                  · {PANORAMA_FEPESE_REAL.totalPerguntas} perguntas mapeadas
+                </p>
+              </div>
+              <span className="text-xs font-medium text-rose-800 bg-rose-50 border border-rose-200 rounded-md px-2.5 py-1 self-start sm:self-auto whitespace-nowrap">
+                {PANORAMA_FEPESE_REAL.pastasForaEscopo} de {PANORAMA_FEPESE_REAL.totalPastas} Pastas
+                fora do escopo FEPESE
+              </span>
+            </div>
+
+            {/* 4 KPIs do Escopo Real FEPESE */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <p className="text-xs font-medium text-slate-500">Escopo FEPESE (Total)</p>
+                <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                  {PANORAMA_FEPESE_REAL.totalPerguntas}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+                  {PANORAMA_FEPESE_REAL.pastasContempladas} de {PANORAMA_FEPESE_REAL.totalPastas}{' '}
+                  Pastas · {PANORAMA_FEPESE_REAL.diretorias} diretorias
+                </p>
+              </div>
+
+              <div className="bg-white border border-emerald-200 rounded-xl p-4">
+                <p className="text-xs font-medium text-emerald-800">Prontas no Dashboard</p>
+                <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-emerald-700">
+                  {PANORAMA_FEPESE_REAL.prontas}{' '}
+                  <span className="text-sm font-semibold text-emerald-600">
+                    ({PANORAMA_FEPESE_REAL.prontasPct.toLocaleString('pt-BR')}%)
+                  </span>
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">Publicadas no Joinville 360</p>
+              </div>
+
+              <div className="bg-white border border-amber-200 rounded-xl p-4">
+                <p className="text-xs font-medium text-amber-800">Disponíveis no Banco</p>
+                <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-amber-700">
+                  {PANORAMA_FEPESE_REAL.banco}{' '}
+                  <span className="text-sm font-semibold text-amber-600">
+                    ({PANORAMA_FEPESE_REAL.bancoPct.toLocaleString('pt-BR')}%)
+                  </span>
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Dados prontos aguardando painel
+                </p>
+              </div>
+
+              <div className="bg-white border border-rose-200 rounded-xl p-4">
+                <p className="text-xs font-medium text-rose-800">Em Backlog</p>
+                <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-rose-700">
+                  {PANORAMA_FEPESE_REAL.backlog}{' '}
+                  <span className="text-sm font-semibold text-rose-600">
+                    ({PANORAMA_FEPESE_REAL.backlogPct.toLocaleString('pt-BR')}%)
+                  </span>
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Pendentes de extração / modelagem
+                </p>
+              </div>
+            </div>
+
+            {/* 9 Pastas Contempladas × Card de Cegueira Operacional (16 Pastas fora do escopo) */}
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+              {/* Tabela das 9 Pastas contempladas */}
+              <div className="xl:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700">
+                    Perguntas FEPESE por Pasta Contemplada (9 de 25 Pastas)
+                  </h3>
+                  <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+                    417 perguntas
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-medium text-slate-500">
+                        <th className="py-2 pl-4 pr-2">Pasta</th>
+                        <th className="py-2 px-2 text-right whitespace-nowrap">Total</th>
+                        <th className="py-2 px-2 text-right whitespace-nowrap">Prontas</th>
+                        <th className="py-2 px-2 text-right whitespace-nowrap">Banco</th>
+                        <th className="py-2 px-2 text-right whitespace-nowrap">Backlog</th>
+                        <th className="py-2 pl-2 pr-4 w-28">Avanço</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-xs">
+                      {PANORAMA_FEPESE_REAL.porPasta.map((pasta) => {
+                        const prontasPct = (pasta.prontas / pasta.total) * 100;
+                        const bancoPct = (pasta.banco / pasta.total) * 100;
+                        return (
+                          <tr key={pasta.sigla} className="hover:bg-slate-50">
+                            <td className="py-2 pl-4 pr-2">
+                              <span className="font-mono font-bold text-slate-900">
+                                {pasta.sigla}
+                              </span>{' '}
+                              <span className="text-slate-600">{pasta.nome}</span>
+                              {pasta.observacao && (
+                                <span className="block text-[11px] text-slate-500">
+                                  {pasta.observacao}
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono font-semibold tabular-nums text-slate-900">
+                              {pasta.total}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                              {pasta.prontas}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono tabular-nums text-amber-700">
+                              {pasta.banco}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono tabular-nums text-rose-700">
+                              {pasta.backlog}
+                            </td>
+                            <td className="py-2 pl-2 pr-4">
+                              <div className="h-2 w-full rounded-full bg-rose-100 overflow-hidden flex">
+                                <div
+                                  className="h-full bg-emerald-600"
+                                  style={{ width: `${prontasPct}%` }}
+                                  title={`Prontas: ${pasta.prontas}`}
+                                />
+                                <div
+                                  className="h-full bg-amber-500"
+                                  style={{ width: `${bancoPct}%` }}
+                                  title={`Banco: ${pasta.banco}`}
+                                />
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Card de Destaque: Cegueira Operacional (16 Pastas fora do escopo FEPESE) */}
+              <div className="xl:col-span-5 bg-rose-50/40 border border-rose-200 rounded-xl p-4 flex flex-col justify-between gap-3">
+                <div className="space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-sm font-semibold text-rose-950">
+                        Cegueira Operacional ({PANORAMA_FEPESE_REAL.pastasForaEscopo} Pastas fora
+                        do escopo FEPESE)
+                      </h3>
+                      <p className="text-[11px] text-rose-900/80 mt-0.5">
+                        Áreas críticas nos índices oficiais (IPS, CSC, IEGM e IDGM) sem perguntas
+                        operacionais ou sem indicadores de resultado no escopo atual da FEPESE.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {CEGUEIRA_OPERACIONAL_FEPESE.map((item) => (
+                      <div
+                        key={item.id}
+                        className={`rounded-lg border p-3 ${
+                          item.destaqueSitec
+                            ? 'bg-teal-50/80 border-teal-300'
+                            : 'bg-white border-rose-200/80'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span
+                            className={`text-xs font-mono font-bold ${
+                              item.destaqueSitec ? 'text-teal-950' : 'text-slate-900'
+                            }`}
+                          >
+                            {item.pastas}
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
+                              item.destaqueSitec
+                                ? 'bg-white border-teal-300 text-teal-800'
+                                : 'bg-rose-50 border-rose-200 text-rose-800'
+                            }`}
+                          >
+                            {item.statusTag}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-xs text-slate-700 leading-relaxed">
+                          {item.temasDescobertos}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES) ==================== */}
           <section
             aria-label="Lacunas Operacionais FEPESE versus Índices"

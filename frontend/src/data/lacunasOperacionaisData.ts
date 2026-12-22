@@ -322,3 +322,144 @@ export function calcularLacunasOperacionais(
     pastasDisponiveis,
   };
 }
+
+export interface PastaEscopoFepese {
+  sigla: string;
+  nome: string;
+  total: number;
+  prontas: number;
+  banco: number;
+  backlog: number;
+  observacao?: string;
+}
+
+export interface ItemCegueiraOperacional {
+  id: string;
+  pastas: string;
+  statusTag: string;
+  temasDescobertos: string;
+  destaqueSitec?: boolean;
+}
+
+export const PANORAMA_FEPESE_REAL = {
+  titulo: 'Panorama Real da FEPESE (Joinville 360 — PDF 22/12/2026)',
+  pastasContempladas: 9,
+  totalPastas: 25,
+  pastasForaEscopo: 16,
+  diretorias: 25,
+  totalPerguntas: 417,
+  prontas: 141,
+  prontasPct: 33.8,
+  banco: 11,
+  bancoPct: 2.6,
+  backlog: 265,
+  backlogPct: 63.5,
+  porPasta: [
+    {
+      sigla: 'SDE',
+      nome: 'Desenv. Econômico e Inovação',
+      total: 92,
+      prontas: 55,
+      banco: 0,
+      backlog: 37,
+    },
+    {
+      sigla: 'SED',
+      nome: 'Educação',
+      total: 91,
+      prontas: 45,
+      banco: 4,
+      backlog: 42,
+    },
+    {
+      sigla: 'SEFAZ',
+      nome: 'Fazenda',
+      total: 58,
+      prontas: 0,
+      banco: 5,
+      backlog: 53,
+    },
+    {
+      sigla: 'SEPROT',
+      nome: 'Segurança / Defesa Civil',
+      total: 34,
+      prontas: 23,
+      banco: 0,
+      backlog: 11,
+    },
+    {
+      sigla: 'SEGOV',
+      nome: 'Governo',
+      total: 34,
+      prontas: 0,
+      banco: 0,
+      backlog: 34,
+    },
+    {
+      sigla: 'SES',
+      nome: 'Saúde',
+      total: 34,
+      prontas: 3,
+      banco: 0,
+      backlog: 31,
+    },
+    {
+      sigla: 'SGP',
+      nome: 'Gestão de Pessoas',
+      total: 29,
+      prontas: 11,
+      banco: 2,
+      backlog: 16,
+    },
+    {
+      sigla: 'DETRANS',
+      nome: 'Trânsito',
+      total: 23,
+      prontas: 4,
+      banco: 0,
+      backlog: 19,
+    },
+    {
+      sigla: 'SAS',
+      nome: 'Assistência Social',
+      total: 22,
+      prontas: 0,
+      banco: 0,
+      backlog: 22,
+      observacao: 'foco em violência contra a mulher',
+    },
+  ] as readonly PastaEscopoFepese[],
+} as const;
+
+export const CEGUEIRA_OPERACIONAL_FEPESE: readonly ItemCegueiraOperacional[] = [
+  {
+    id: 'caj-sama',
+    pastas: 'CAJ / SAMA',
+    statusTag: '0 perguntas',
+    temasDescobertos:
+      'Água, Perdas de água, Coleta/tratamento de esgoto, Resíduos sólidos, Emissões GEE e i-Amb (IEGM).',
+  },
+  {
+    id: 'sitec',
+    pastas: 'SITEC',
+    statusTag: '0 perguntas',
+    temasDescobertos:
+      'Banda larga fixa, Internet móvel (4G/5G), serviços digitais, cibersegurança e i-GovTI (IEGM).',
+    destaqueSitec: true,
+  },
+  {
+    id: 'sepur-sehab-seinfra',
+    pastas: 'SEPUR / SEHAB / SEINFRA',
+    statusTag: '0 perguntas diretas',
+    temasDescobertos:
+      'Transporte coletivo, mobilidade ativa, déficit habitacional detalhado e i-Cidade (IEGM).',
+  },
+  {
+    id: 'ses-resultado',
+    pastas: 'SES',
+    statusTag: 'Lacunas de resultado',
+    temasDescobertos:
+      'Mortalidade infantil, Pré-natal (7+ consultas) e Mortalidade prematura por DCNT.',
+  },
+];
+
