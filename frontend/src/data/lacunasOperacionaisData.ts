@@ -2,6 +2,10 @@ import {
   getIndicadoresDoIndice,
   type IndiceHomeId,
 } from './indicesCatalogoHome';
+import {
+  calcularAlavancagemIndicador,
+  type CalculoAlavancagemIndicador,
+} from './pesosIndicesData';
 import type {
   ApiVinculoMatrizImpacto,
   NivelImpactoOperacional,
@@ -31,6 +35,7 @@ export interface ItemLacunaOperacional {
   pastasCorresponsaveis: string[];
   status: StatusCoberturaOperacional;
   notaCobertura: string;
+  alavancagem: CalculoAlavancagemIndicador;
   qtdVinculos: number;
   vinculos: VinculoOperacionalRef[];
 }
@@ -159,6 +164,185 @@ const INDICES_ANALISADOS: ReadonlyArray<{ id: IndiceLacunaId; nome: string }> = 
   { id: 'csc-2026', nome: 'CSC 2026' },
   { id: 'iegm-2024', nome: 'IEGM' },
   { id: 'idgm-2024', nome: 'IDGM 2024' },
+];
+
+interface IndicadorOficialIdgm2024 {
+  id: string;
+  codigo: string;
+  nome: string;
+  grupo: string;
+  pastaPrincipal: string;
+  pastasCorresponsaveis: string[];
+  status: StatusCoberturaOperacional;
+  nota: string;
+  codigosVinculo?: readonly string[];
+}
+
+/**
+ * 15 indicadores oficiais do IDGM 2024 (Macroplan), substituindo as 4 áreas macro
+ * para apuração fiel de cobertura operacional FEPESE por Pasta (total: 154 indicadores nos 4 índices).
+ */
+export const INDICADORES_OFICIAIS_IDGM_2024: readonly IndicadorOficialIdgm2024[] = [
+  // Educação (4 — SED)
+  {
+    id: 'idgm-edu-creche-0-3',
+    codigo: 'IDGM_EDU_CRECHE_0_3',
+    nome: 'Creche (0–3 anos)',
+    grupo: 'Educação',
+    pastaPrincipal: 'SED',
+    pastasCorresponsaveis: [],
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog na FEPESE (fila de creche 0–3 anos e vagas em CEIs)',
+  },
+  {
+    id: 'idgm-edu-pre-escola-4-5',
+    codigo: 'IDGM_EDU_PRE_ESCOLA_4_5',
+    nome: 'Pré-escola (4–5 anos)',
+    grupo: 'Educação',
+    pastaPrincipal: 'SED',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'SED · Sem pergunta ou painel planejado pela FEPESE — precisa ser construído (Pré-escola 4–5 anos).',
+  },
+  {
+    id: 'idgm-edu-ideb-iniciais',
+    codigo: 'IDGM_EDU_IDEB_INICIAIS',
+    nome: 'IDEB Anos Iniciais',
+    grupo: 'Educação',
+    pastaPrincipal: 'SED',
+    pastasCorresponsaveis: [],
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (alfabetização, fluxo e desempenho — Anos Iniciais)',
+    codigosVinculo: ['IDEB_ANOS_INICIAIS'],
+  },
+  {
+    id: 'idgm-edu-ideb-finais',
+    codigo: 'IDGM_EDU_IDEB_FINAIS',
+    nome: 'IDEB Anos Finais',
+    grupo: 'Educação',
+    pastaPrincipal: 'SED',
+    pastasCorresponsaveis: [],
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (desempenho e fluxo escolar — Anos Finais)',
+    codigosVinculo: ['IDEB_ANOS_FINAIS'],
+  },
+
+  // Saúde (4 — SES)
+  {
+    id: 'idgm-sau-atencao-basica',
+    codigo: 'IDGM_SAU_ATENCAO_BASICA',
+    nome: 'Cobertura de Atenção Básica',
+    grupo: 'Saúde',
+    pastaPrincipal: 'SES',
+    pastasCorresponsaveis: [],
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Perguntas mapeadas em backlog na FEPESE (cobertura APS, equipes ESF e filas em UBSFs)',
+    codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
+  },
+  {
+    id: 'idgm-sau-pre-natal-7',
+    codigo: 'IDGM_SAU_PRE_NATAL_7',
+    nome: 'Pré-natal (7+ consultas)',
+    grupo: 'Saúde',
+    pastaPrincipal: 'SES',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'SES (lacuna de resultado fora do escopo FEPESE) — precisa ser construído (Pré-natal 7+ consultas).',
+  },
+  {
+    id: 'idgm-sau-mortalidade-infantil',
+    codigo: 'IDGM_SAU_MORTALIDADE_INFANTIL',
+    nome: 'Mortalidade infantil',
+    grupo: 'Saúde',
+    pastaPrincipal: 'SES',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'SES (lacuna de resultado fora do escopo FEPESE) — precisa ser construído (Mortalidade infantil).',
+  },
+  {
+    id: 'idgm-sau-mortalidade-dcnt',
+    codigo: 'IDGM_SAU_MORTALIDADE_DCNT',
+    nome: 'Mortalidade prematura por DCNT (30–69 anos)',
+    grupo: 'Saúde',
+    pastaPrincipal: 'SES',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'SES (lacuna de resultado fora do escopo FEPESE) — precisa ser construído (DCNT 30–69 anos).',
+  },
+
+  // Segurança (2 — SEPROT / DETRANS)
+  {
+    id: 'idgm-seg-homicidios',
+    codigo: 'IDGM_SEG_HOMICIDIOS',
+    nome: 'Homicídios',
+    grupo: 'Segurança',
+    pastaPrincipal: 'SEPROT',
+    pastasCorresponsaveis: [],
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (ocorrências de segurança e violência letal)',
+  },
+  {
+    id: 'idgm-seg-mortes-transito',
+    codigo: 'IDGM_SEG_MORTES_TRANSITO',
+    nome: 'Mortes no trânsito',
+    grupo: 'Segurança',
+    pastaPrincipal: 'DETRANS',
+    pastasCorresponsaveis: [],
+    status: 'PRONTO',
+    nota: 'DETRANS · Painel entregue no Joinville 360 (segurança viária e óbitos no trânsito)',
+  },
+
+  // Saneamento e Sustentabilidade (5 — CAJ / SAMA)
+  {
+    id: 'idgm-san-abastecimento-agua',
+    codigo: 'IDGM_SAN_ABASTECIMENTO_AGUA',
+    nome: 'Abastecimento de água',
+    grupo: 'Saneamento e Sustentabilidade',
+    pastaPrincipal: 'CAJ',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'CAJ fora do escopo FEPESE (0 perguntas) — precisa ser construído (abastecimento de água).',
+  },
+  {
+    id: 'idgm-san-perdas-agua',
+    codigo: 'IDGM_SAN_PERDAS_AGUA',
+    nome: 'Perdas de água',
+    grupo: 'Saneamento e Sustentabilidade',
+    pastaPrincipal: 'CAJ',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'CAJ fora do escopo FEPESE (0 perguntas) — precisa ser construído (perdas de água).',
+  },
+  {
+    id: 'idgm-san-coleta-esgoto',
+    codigo: 'IDGM_SAN_COLETA_ESGOTO',
+    nome: 'Coleta de esgoto',
+    grupo: 'Saneamento e Sustentabilidade',
+    pastaPrincipal: 'CAJ',
+    pastasCorresponsaveis: ['SEINFRA', 'SAMA'],
+    status: 'INEXISTENTE',
+    nota: 'CAJ fora do escopo FEPESE (0 perguntas) — precisa ser construído (coleta de esgoto).',
+  },
+  {
+    id: 'idgm-san-tratamento-esgoto',
+    codigo: 'IDGM_SAN_TRATAMENTO_ESGOTO',
+    nome: 'Tratamento de esgoto',
+    grupo: 'Saneamento e Sustentabilidade',
+    pastaPrincipal: 'CAJ',
+    pastasCorresponsaveis: ['SAMA'],
+    status: 'INEXISTENTE',
+    nota: 'CAJ fora do escopo FEPESE (0 perguntas) — precisa ser construído (tratamento de esgoto).',
+  },
+  {
+    id: 'idgm-san-residuos-solidos',
+    codigo: 'IDGM_SAN_RESIDUOS_SOLIDOS',
+    nome: 'Coleta de resíduos sólidos',
+    grupo: 'Saneamento e Sustentabilidade',
+    pastaPrincipal: 'SAMA',
+    pastasCorresponsaveis: [],
+    status: 'INEXISTENTE',
+    nota: 'SAMA fora do escopo FEPESE (0 perguntas) — precisa ser construído (coleta de resíduos sólidos).',
+  },
 ];
 
 interface ClassificacaoFepeseIndicador {
@@ -293,11 +477,6 @@ const CLASSIFICACAO_FEPESE_POR_INDICADOR: Readonly<
     nota: 'SED · Pergunta mapeada em backlog (frequência e avaliação diagnóstica — Anos Finais)',
     codigosVinculo: ['IDEB_ANOS_FINAIS'],
   },
-  'idgm-educacao': {
-    status: 'BACKLOG_FEPESE',
-    nota: 'SED · Pergunta mapeada em backlog (desempenho IDEB EF II e fluxo escolar)',
-    codigosVinculo: ['IDEB_ANOS_FINAIS'],
-  },
   'csc-csc_edu_dispositivos_digitais': {
     status: 'BACKLOG_FEPESE',
     nota: 'SED · Pergunta mapeada em backlog (infraestrutura digital nas escolas)',
@@ -345,11 +524,6 @@ const CLASSIFICACAO_FEPESE_POR_INDICADOR: Readonly<
   'iegm-i-Saúde': {
     status: 'BACKLOG_FEPESE',
     nota: 'SES · 31 perguntas em backlog (cobertura vacinal, APS, dengue e filas)',
-    codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
-  },
-  'idgm-saude': {
-    status: 'BACKLOG_FEPESE',
-    nota: 'SES · 31 perguntas em backlog (cobertura vacinal, APS e gestão de filas)',
     codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
   },
 
@@ -497,6 +671,44 @@ export function calcularLacunasOperacionais(
 
   const itens: ItemLacunaOperacional[] = [];
   for (const idx of INDICES_ANALISADOS) {
+    if (idx.id === 'idgm-2024') {
+      for (const ind of INDICADORES_OFICIAIS_IDGM_2024) {
+        const vinculosEncontrados: VinculoOperacionalRef[] = [];
+        const vistos = new Set<string>();
+        for (const cod of ind.codigosVinculo ?? []) {
+          for (const v of vinculosPorCodigo.get(cod) ?? []) {
+            const chave = `${v.pasta_sigla}|${v.indicador_operacional}`;
+            if (!vistos.has(chave)) {
+              vistos.add(chave);
+              vinculosEncontrados.push(v);
+            }
+          }
+        }
+
+        itens.push({
+          id: ind.id,
+          indiceId: idx.id,
+          indiceNome: idx.nome,
+          codigo: ind.codigo,
+          nome: ind.nome,
+          grupo: ind.grupo,
+          pastaPrincipal: ind.pastaPrincipal,
+          pastasCorresponsaveis: ind.pastasCorresponsaveis,
+          status: ind.status,
+          notaCobertura: ind.nota,
+          alavancagem: calcularAlavancagemIndicador({
+            nome: ind.nome,
+            grupo: ind.grupo,
+            indiceId: idx.id,
+            status: ind.status,
+          }),
+          qtdVinculos: vinculosEncontrados.length,
+          vinculos: vinculosEncontrados,
+        });
+      }
+      continue;
+    }
+
     const listaInd = getIndicadoresDoIndice(idx.id as IndiceHomeId);
     for (const ind of listaInd) {
       const classificacao = CLASSIFICACAO_FEPESE_POR_INDICADOR[ind.id];
@@ -527,11 +739,29 @@ export function calcularLacunasOperacionais(
         pastasCorresponsaveis: ind.pastasCorresponsaveis,
         status,
         notaCobertura,
+        alavancagem: calcularAlavancagemIndicador({
+          nome: ind.nome,
+          grupo: ind.grupo,
+          indiceId: idx.id,
+          status,
+        }),
         qtdVinculos: vinculosEncontrados.length,
         vinculos: vinculosEncontrados,
       });
     }
   }
+
+  itens.sort((a, b) => {
+    if (b.alavancagem.scoreAlavancagem !== a.alavancagem.scoreAlavancagem) {
+      return b.alavancagem.scoreAlavancagem - a.alavancagem.scoreAlavancagem;
+    }
+    if (b.alavancagem.qtdIndicesSobrepostos !== a.alavancagem.qtdIndicesSobrepostos) {
+      return b.alavancagem.qtdIndicesSobrepostos - a.alavancagem.qtdIndicesSobrepostos;
+    }
+    const diffStatus = ORDEM_STATUS_CEGUEIRA[a.status] - ORDEM_STATUS_CEGUEIRA[b.status];
+    if (diffStatus !== 0) return diffStatus;
+    return a.nome.localeCompare(b.nome, 'pt-BR');
+  });
 
   const totalAnalisado = itens.length;
   const prontos = itens.filter((i) => i.status === 'PRONTO').length;
@@ -787,6 +1017,7 @@ export interface GrupoIndicadoresPasta {
   prontos: number;
   backlogFepese: number;
   inexistentes: number;
+  maiorAlavancagem: number;
   itens: ItemLacunaOperacional[];
 }
 
@@ -803,6 +1034,9 @@ export function agruparIndicadoresPorPasta(
   return Array.from(mapa.entries())
     .map(([pasta, lista]) => {
       const ordenados = [...lista].sort((a, b) => {
+        if (b.alavancagem.scoreAlavancagem !== a.alavancagem.scoreAlavancagem) {
+          return b.alavancagem.scoreAlavancagem - a.alavancagem.scoreAlavancagem;
+        }
         const diffStatus = ORDEM_STATUS_CEGUEIRA[a.status] - ORDEM_STATUS_CEGUEIRA[b.status];
         if (diffStatus !== 0) return diffStatus;
         if (a.indiceNome !== b.indiceNome) return a.indiceNome.localeCompare(b.indiceNome, 'pt-BR');
@@ -811,6 +1045,7 @@ export function agruparIndicadoresPorPasta(
       const prontos = ordenados.filter((i) => i.status === 'PRONTO').length;
       const backlogFepese = ordenados.filter((i) => i.status === 'BACKLOG_FEPESE').length;
       const inexistentes = ordenados.length - prontos - backlogFepese;
+      const maiorAlavancagem = ordenados[0]?.alavancagem.scoreAlavancagem ?? 0;
       return {
         pasta,
         destaqueCegueira: SET_PASTAS_DESTAQUE.has(pasta),
@@ -819,20 +1054,18 @@ export function agruparIndicadoresPorPasta(
         prontos,
         backlogFepese,
         inexistentes,
+        maiorAlavancagem,
         itens: ordenados,
       };
     })
     .sort((a, b) => {
+      if (b.maiorAlavancagem !== a.maiorAlavancagem) {
+        return b.maiorAlavancagem - a.maiorAlavancagem;
+      }
       const aPrioridade = a.destaqueCegueira && a.inexistentes > 0;
       const bPrioridade = b.destaqueCegueira && b.inexistentes > 0;
       if (aPrioridade && !bPrioridade) return -1;
       if (!aPrioridade && bPrioridade) return 1;
-      if (aPrioridade && bPrioridade) {
-        return (
-          PASTAS_DESTAQUE_CEGUEIRA.indexOf(a.pasta as (typeof PASTAS_DESTAQUE_CEGUEIRA)[number]) -
-          PASTAS_DESTAQUE_CEGUEIRA.indexOf(b.pasta as (typeof PASTAS_DESTAQUE_CEGUEIRA)[number])
-        );
-      }
       if (b.inexistentes !== a.inexistentes) return b.inexistentes - a.inexistentes;
       if (b.backlogFepese !== a.backlogFepese) return b.backlogFepese - a.backlogFepese;
       return a.pasta.localeCompare(b.pasta, 'pt-BR');
@@ -850,6 +1083,7 @@ export interface CoberturaIndicadoresDaPasta {
   prontos: number;
   backlogFepese: number;
   inexistentes: number;
+  top3MaiorImpacto: ItemCoberturaPastaDetalhe[];
   itens: ItemCoberturaPastaDetalhe[];
 }
 
@@ -869,9 +1103,12 @@ export function getIndicadoresCoberturaPorPasta(
   }
 
   encontrados.sort((a, b) => {
+    if (b.alavancagem.scoreAlavancagem !== a.alavancagem.scoreAlavancagem) {
+      return b.alavancagem.scoreAlavancagem - a.alavancagem.scoreAlavancagem;
+    }
+    if (a.papelNaPasta !== b.papelNaPasta) return a.papelNaPasta === 'Titular' ? -1 : 1;
     const diffStatus = ORDEM_STATUS_CEGUEIRA[a.status] - ORDEM_STATUS_CEGUEIRA[b.status];
     if (diffStatus !== 0) return diffStatus;
-    if (a.papelNaPasta !== b.papelNaPasta) return a.papelNaPasta === 'Titular' ? -1 : 1;
     if (a.indiceNome !== b.indiceNome) return a.indiceNome.localeCompare(b.indiceNome, 'pt-BR');
     return a.nome.localeCompare(b.nome, 'pt-BR');
   });
@@ -887,7 +1124,9 @@ export function getIndicadoresCoberturaPorPasta(
     prontos,
     backlogFepese,
     inexistentes,
+    top3MaiorImpacto: encontrados.slice(0, 3),
     itens: encontrados,
   };
 }
+
 

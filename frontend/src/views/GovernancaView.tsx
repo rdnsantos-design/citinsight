@@ -33,8 +33,14 @@ import {
   getConsultorPasta,
   getStatusFepesePasta,
 } from '../data/consultorPastaData';
+import {
+  FORMULA_ALAVANCAGEM_RESUMO,
+  METODOLOGIA_INDICES_V01,
+  type FaixaSobreposicao,
+} from '../data/pesosIndicesData';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
+type ModoListaLacunas = 'ALAVANCAGEM' | 'POR_PASTA';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
 type FiltroStatusEsteira = 'TODOS' | StatusEsteiraOperacional;
@@ -60,6 +66,16 @@ function formatarValorIndicador(valor: number | null, unidade: string): string {
   return formatado;
 }
 
+function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
+  if (faixa === 'CRITICO_4') {
+    return 'border-rose-300 bg-rose-50 text-rose-900';
+  }
+  if (faixa === 'ALTO_2_3') {
+    return 'border-amber-300 bg-amber-50 text-amber-900';
+  }
+  return 'border-slate-200 bg-slate-50 text-slate-600';
+}
+
 export const GovernancaView: React.FC = () => {
   const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
 
@@ -83,6 +99,7 @@ export const GovernancaView: React.FC = () => {
     useState<FiltroCoberturaLacuna>('TODOS');
   const [filtroIndiceLacuna, setFiltroIndiceLacuna] = useState<FiltroIndiceLacuna>('TODOS');
   const [filtroPastaLacuna, setFiltroPastaLacuna] = useState<string>('TODAS');
+  const [modoListaLacunas, setModoListaLacunas] = useState<ModoListaLacunas>('ALAVANCAGEM');
   const [filtroCoberturaDetalhePasta, setFiltroCoberturaDetalhePasta] =
     useState<FiltroCoberturaLacuna>('TODOS');
 
@@ -902,6 +919,57 @@ export const GovernancaView: React.FC = () => {
                             </div>
                           </div>
 
+                          {/* Top 3 Indicadores de Maior Impacto desta Pasta */}
+                          {coberturaPastaSelecionada.top3MaiorImpacto.length > 0 && (
+                            <div className="rounded-lg border border-teal-200 bg-teal-50/35 p-3 space-y-2">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-950">
+                                  Top 3 Indicadores de Maior Impacto
+                                </p>
+                                <span className="text-[10px] font-mono text-teal-800">
+                                  Alavancagem 0–100
+                                </span>
+                              </div>
+                              <ol className="space-y-2">
+                                {coberturaPastaSelecionada.top3MaiorImpacto.map((top, idx) => (
+                                  <li
+                                    key={`top3-${top.id}-${top.papelNaPasta}`}
+                                    className="rounded-md border border-teal-200/80 bg-white p-2 space-y-1 text-xs"
+                                  >
+                                    <div className="flex items-start justify-between gap-2">
+                                      <p className="font-semibold text-slate-900 leading-snug">
+                                        <span className="font-mono text-teal-800 mr-1">
+                                          #{idx + 1}
+                                        </span>
+                                        {top.nome}
+                                      </p>
+                                      <span className="shrink-0 font-mono font-bold text-xs text-teal-900 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5 tabular-nums">
+                                        {top.alavancagem.scoreAlavancagem}
+                                      </span>
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                                      <span className="font-mono font-semibold text-slate-700">
+                                        {top.indiceNome}
+                                      </span>
+                                      <span
+                                        className={`inline-flex items-center px-1.5 py-0.5 font-semibold rounded border ${classeTagSobreposicao(
+                                          top.alavancagem.faixaSobreposicao
+                                        )}`}
+                                      >
+                                        {top.alavancagem.tagSobreposicao}
+                                      </span>
+                                      {top.alavancagem.alertaInvestimento && (
+                                        <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
+                                          {top.alavancagem.alertaInvestimento}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+
                           <div
                             role="group"
                             aria-label="Filtrar indicadores desta pasta por estado FEPESE"
@@ -945,28 +1013,34 @@ export const GovernancaView: React.FC = () => {
                                     <p className="font-medium text-slate-900 leading-snug">
                                       {ind.nome}
                                     </p>
-                                    {ind.status === 'PRONTO' ? (
-                                      <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800 whitespace-nowrap">
-                                        Pronto (FEPESE)
-                                      </span>
-                                    ) : ind.status === 'BACKLOG_FEPESE' ? (
-                                      <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
-                                        Mapeado · Backlog FEPESE
-                                      </span>
-                                    ) : (
-                                      <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800 whitespace-nowrap">
-                                        Cegueira · Precisa construir
-                                      </span>
-                                    )}
+                                    <span className="shrink-0 font-mono text-[11px] font-bold text-slate-900 bg-slate-100 rounded px-1.5 py-0.5 tabular-nums">
+                                      {ind.alavancagem.scoreAlavancagem}
+                                    </span>
                                   </div>
-                                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+                                  <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                                     <span className="font-mono font-semibold text-slate-700">
                                       {ind.indiceNome}
                                     </span>
-                                    <span>·</span>
-                                    <span>{ind.papelNaPasta}</span>
-                                    <span>·</span>
-                                    <span>{ind.grupo}</span>
+                                    <span
+                                      className={`inline-flex items-center px-1.5 py-0.5 font-semibold rounded border ${classeTagSobreposicao(
+                                        ind.alavancagem.faixaSobreposicao
+                                      )}`}
+                                    >
+                                      {ind.alavancagem.tagSobreposicao}
+                                    </span>
+                                    {ind.status === 'PRONTO' ? (
+                                      <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800 whitespace-nowrap">
+                                        Pronto (FEPESE)
+                                      </span>
+                                    ) : ind.status === 'BACKLOG_FEPESE' ? (
+                                      <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
+                                        Mapeado · Backlog FEPESE
+                                      </span>
+                                    ) : (
+                                      <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800 whitespace-nowrap">
+                                        Cegueira · Precisa construir
+                                      </span>
+                                    )}
                                   </div>
                                   <p className="text-[11px] text-slate-600 leading-relaxed">
                                     {ind.notaCobertura}
@@ -1475,19 +1549,68 @@ export const GovernancaView: React.FC = () => {
             </div>
           </section>
 
-          {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES — 3 ESTADOS POR PASTA) ==================== */}
+          {/* ==================== METODOLOGIA & PRIORIZAÇÃO DE INVESTIMENTO ==================== */}
           <section
-            aria-label="Lacunas Operacionais FEPESE versus Índices por Pasta"
+            aria-label="Metodologia e Priorização de Investimento"
+            className="bg-white border border-slate-200 rounded-xl p-4 space-y-3"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900">
+                  {FORMULA_ALAVANCAGEM_RESUMO.titulo}
+                </h2>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Priorização transparente por retorno nos 4 rankings oficiais ativos na v0.1 (
+                  {lacunasOperacionais.totais.totalAnalisado} indicadores).
+                </p>
+              </div>
+              <span className="inline-flex items-center px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md border border-teal-200 bg-teal-50 text-teal-900 self-start lg:self-auto">
+                Alavancagem = Peso × Sobreposição entre Índices × Status (0–100)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {FORMULA_ALAVANCAGEM_RESUMO.fatores.map((fator) => (
+                <div
+                  key={fator.rotulo}
+                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2"
+                >
+                  <p className="text-[11px] font-semibold text-slate-800">{fator.rotulo}</p>
+                  <p className="text-[11px] text-slate-600 mt-0.5">{fator.detalhe}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 pt-0.5">
+              {METODOLOGIA_INDICES_V01.map((idx) => (
+                <div
+                  key={idx.id}
+                  className="rounded-lg border border-slate-200/90 bg-white p-2.5 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-semibold text-slate-900">{idx.nome}</span>
+                    <span className="text-[10px] font-mono text-slate-500">{idx.escala}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-700 leading-snug">{idx.estrutura}</p>
+                  <p className="text-[10px] text-slate-500 leading-snug">{idx.metodoCalculo}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES — 3 ESTADOS & ALAVANCAGEM) ==================== */}
+          <section
+            aria-label="Lacunas Operacionais FEPESE versus Índices por Alavancagem"
             className="space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Indicadores em Cegueira Operacional por Pasta (3 Estados FEPESE)
+                  Priorização por Alavancagem &amp; Cegueira Operacional (3 Estados FEPESE)
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Classificação dos {lacunasOperacionais.totais.totalAnalisado} indicadores de IPS
-                  2026, CSC 2026, IEGM e IDGM 2024 agrupados por Pasta contra o escopo real FEPESE ·{' '}
+                  {lacunasOperacionais.totais.totalAnalisado} indicadores de IPS 2026, CSC 2026,
+                  IEGM e IDGM 2024 ordenados por maior retorno nos rankings ·{' '}
                   {lacunasOperacionais.fonteVinculos}
                 </p>
               </div>
@@ -1783,11 +1906,41 @@ export const GovernancaView: React.FC = () => {
                     </select>
                   </div>
 
-                  <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
-                    Exibindo {itensLacunaFiltrados.length} de{' '}
-                    {lacunasOperacionais.totais.totalAnalisado} indicadores em{' '}
-                    {gruposLacunasPorPasta.length} Pastas
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      role="group"
+                      aria-label="Modo de exibição da lista de indicadores"
+                      className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setModoListaLacunas('ALAVANCAGEM')}
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                          modoListaLacunas === 'ALAVANCAGEM'
+                            ? 'bg-white text-slate-900 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        Maior Alavancagem
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setModoListaLacunas('POR_PASTA')}
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                          modoListaLacunas === 'POR_PASTA'
+                            ? 'bg-white text-slate-900 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        Agrupado por Pasta
+                      </button>
+                    </div>
+
+                    <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
+                      Exibindo {itensLacunaFiltrados.length} de{' '}
+                      {lacunasOperacionais.totais.totalAnalisado}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Atalhos rápidos para Pastas prioritárias em Cegueira Operacional */}
@@ -1823,9 +1976,120 @@ export const GovernancaView: React.FC = () => {
                 </div>
               </div>
 
-              {gruposLacunasPorPasta.length === 0 ? (
+              {itensLacunaFiltrados.length === 0 ? (
                 <div className="p-6 text-center text-xs text-slate-600">
                   Nenhum indicador encontrado para os filtros selecionados.
+                </div>
+              ) : modoListaLacunas === 'ALAVANCAGEM' ? (
+                <div className="max-h-[560px] overflow-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-200">
+                      <tr className="text-xs font-medium text-slate-500">
+                        <th className="py-2.5 pl-4 pr-2 whitespace-nowrap text-right">Score</th>
+                        <th className="py-2.5 px-3">Indicador / Tema</th>
+                        <th className="py-2.5 px-3 whitespace-nowrap">Pasta</th>
+                        <th className="py-2.5 px-3 whitespace-nowrap">Sobreposição</th>
+                        <th className="py-2.5 px-3 whitespace-nowrap">Estado FEPESE</th>
+                        <th className="py-2.5 pl-3 pr-4">Contexto &amp; Retorno</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-xs">
+                      {itensLacunaFiltrados.map((item) => {
+                        const ehSitec = item.pastaPrincipal === 'SITEC';
+                        return (
+                          <tr
+                            key={item.id}
+                            className={
+                              ehSitec
+                                ? 'bg-teal-50/30 hover:bg-teal-50/60'
+                                : item.status === 'INEXISTENTE' &&
+                                    item.alavancagem.scoreAlavancagem >= 75
+                                  ? 'bg-rose-50/20 hover:bg-rose-50/45'
+                                  : 'hover:bg-slate-50'
+                            }
+                          >
+                            <td className="py-2.5 pl-4 pr-2 align-top text-right whitespace-nowrap">
+                              <span
+                                className={`inline-flex items-center justify-center min-w-[2.25rem] px-1.5 py-0.5 rounded font-mono font-bold tabular-nums text-xs border ${
+                                  item.alavancagem.scoreAlavancagem >= 75
+                                    ? 'bg-rose-50 border-rose-200 text-rose-900'
+                                    : item.alavancagem.scoreAlavancagem >= 50
+                                      ? 'bg-amber-50 border-amber-200 text-amber-900'
+                                      : 'bg-slate-50 border-slate-200 text-slate-700'
+                                }`}
+                              >
+                                {item.alavancagem.scoreAlavancagem}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-3 align-top">
+                              <p className="font-medium text-slate-900 leading-snug">{item.nome}</p>
+                              <p className="text-[11px] text-slate-500 mt-0.5">
+                                <span className="font-mono font-semibold text-slate-700">
+                                  {item.indiceNome}
+                                </span>{' '}
+                                · {item.grupo}
+                              </p>
+                              {item.alavancagem.alertaInvestimento && (
+                                <span className="mt-1 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
+                                  {item.alavancagem.alertaInvestimento}
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                              <span
+                                className={`font-mono font-bold ${
+                                  ehSitec ? 'text-teal-800' : 'text-slate-900'
+                                }`}
+                              >
+                                {item.pastaPrincipal}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                              <span
+                                className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${classeTagSobreposicao(
+                                  item.alavancagem.faixaSobreposicao
+                                )}`}
+                              >
+                                {item.alavancagem.tagSobreposicao}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                              {item.status === 'PRONTO' ? (
+                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800">
+                                  Pronto (FEPESE)
+                                </span>
+                              ) : item.status === 'BACKLOG_FEPESE' ? (
+                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
+                                  Mapeado · Backlog FEPESE
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
+                                  Cegueira · Precisa construir
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2.5 pl-3 pr-4 align-top">
+                              <p
+                                className={`text-[11px] leading-relaxed ${
+                                  item.status === 'BACKLOG_FEPESE'
+                                    ? 'text-amber-900'
+                                    : item.status === 'PRONTO'
+                                      ? 'text-slate-700'
+                                      : 'text-rose-900/80'
+                                }`}
+                              >
+                                {item.notaCobertura}
+                              </p>
+                              <p className="text-[10px] font-mono text-slate-500 mt-0.5">
+                                Peso {item.alavancagem.pesoNivel} ({item.alavancagem.pesoValor}) ×{' '}
+                                {item.alavancagem.qtdIndicesSobrepostos} í. ({item.alavancagem.indicesImpactados.join(', ')})
+                              </p>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
               ) : (
                 <div className="max-h-[560px] overflow-y-auto divide-y divide-slate-200">
@@ -1848,6 +2112,9 @@ export const GovernancaView: React.FC = () => {
                             }`}
                           >
                             Pasta {grupo.pasta}
+                          </span>
+                          <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border border-slate-200 bg-white text-slate-700">
+                            Máx. alavancagem: {grupo.maiorAlavancagem}
                           </span>
                           {grupo.ehSitec ? (
                             <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-teal-300 bg-white text-teal-800">
@@ -1882,7 +2149,7 @@ export const GovernancaView: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Indicadores da Pasta */}
+                      {/* Indicadores da Pasta (ordenados por maior alavancagem) */}
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                           <tbody className="divide-y divide-slate-100 text-xs">
@@ -1895,16 +2162,37 @@ export const GovernancaView: React.FC = () => {
                                     : 'hover:bg-slate-50'
                                 }
                               >
-                                <td className="py-2.5 pl-4 pr-3 align-top w-5/12">
+                                <td className="py-2.5 pl-4 pr-2 align-top text-right whitespace-nowrap w-14">
+                                  <span className="inline-flex items-center justify-center min-w-[2.1rem] px-1.5 py-0.5 rounded font-mono font-bold tabular-nums text-[11px] border border-slate-200 bg-slate-50 text-slate-900">
+                                    {item.alavancagem.scoreAlavancagem}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 align-top w-4/12">
                                   <p className="font-medium text-slate-900 leading-snug">
                                     {item.nome}
                                   </p>
-                                  <p className="text-[11px] text-slate-500 mt-0.5">{item.grupo}</p>
+                                  <p className="text-[11px] text-slate-500 mt-0.5">
+                                    <span className="font-mono font-semibold text-slate-700">
+                                      {item.indiceNome}
+                                    </span>{' '}
+                                    · {item.grupo}
+                                  </p>
+                                  {item.alavancagem.alertaInvestimento && (
+                                    <span className="mt-1 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
+                                      {item.alavancagem.alertaInvestimento}
+                                    </span>
+                                  )}
                                 </td>
-                                <td className="py-2.5 px-3 align-top whitespace-nowrap font-medium text-slate-700 w-24">
-                                  {item.indiceNome}
+                                <td className="py-2.5 px-3 align-top whitespace-nowrap w-36">
+                                  <span
+                                    className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${classeTagSobreposicao(
+                                      item.alavancagem.faixaSobreposicao
+                                    )}`}
+                                  >
+                                    {item.alavancagem.tagSobreposicao}
+                                  </span>
                                 </td>
-                                <td className="py-2.5 px-3 align-top whitespace-nowrap w-48">
+                                <td className="py-2.5 px-3 align-top whitespace-nowrap w-44">
                                   {item.status === 'PRONTO' ? (
                                     <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800">
                                       Pronto (FEPESE)
