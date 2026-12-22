@@ -5,6 +5,8 @@ import {
   CSC_METODOLOGIA,
 } from './cscRankingData';
 import { MATRIZ_UNIFICADA_RESUMO } from './matrizUnificadaData';
+import { CLP_2025_JOINVILLE } from './clp2025Data';
+import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
   CidadeReferencia,
   JOINVILLE_PADRAO,
@@ -295,6 +297,11 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
 
 function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
   if (cidade.ehJoinville) {
+    const notaFmt = formatarNumeroPtBr(CSC_2026_JOINVILLE.notaOficial, 3);
+    const resumoIso = CSC_2026_JOINVILLE.alinhamentoIsoAbnt.normas
+      .map((n) => `${n.codigo}: ${n.quantidade}`)
+      .join(' · ');
+
     return {
       id: 'csc-2026',
       nome: 'Ranking CSC 2026',
@@ -302,22 +309,18 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       edicao: '2026',
       fonte: 'Necta / SPIn / Scipopulis (PDFs 2024 & 2026)',
       escopo: 'Nacional',
-      statusIntegracao: 'integrado_sem_nota_municipal',
-      statusLabel: 'Integrado · Nota municipal restrita',
-      posicaoResumo: `#${CSC_JOINVILLE_RESUMO.posicao2026} BR · ${CSC_JOINVILLE_RESUMO.posicaoSc2026}º SC · +${CSC_JOINVILLE_RESUMO.deltaPosicao2024_2026} pos. vs 2024`,
-      scoreOficial: null,
-      scoreTextoOficial: 'Restrita / PDF sem nota',
-      escalaTexto: `Escala 0 a 100 · ${CSC_METODOLOGIA.edicao2026.totalIndicadores} indicadores / ${CSC_METODOLOGIA.edicao2026.totalEixos} eixos`,
+      statusIntegracao: 'snapshot_oficial',
+      statusLabel: `Top 100 oficial · ${CSC_2026_JOINVILLE.posicaoTop100}º lugar`,
+      posicaoResumo: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota ${notaFmt} (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024: ${CSC_2026_JOINVILLE.posicao2024}º)`,
+      scoreOficial: CSC_2026_JOINVILLE.notaOficial,
+      scoreTextoOficial: `${notaFmt} (Δ +${CSC_2026_JOINVILLE.deltaPosicao})`,
+      escalaTexto: `${CSC_2026_JOINVILLE.totalIndicadores} indicadores em ${CSC_2026_JOINVILLE.totalEixos} eixos temáticos · ${CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados} (${formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%) alinhados ISO/ABNT`,
       destaques: [
-        `#${CSC_JOINVILLE_RESUMO.posicao2024} em 2024 (${formatarNumeroPtBr(
-          CSC_JOINVILLE_RESUMO.nota2024,
-          3
-        )} pts na escala antiga)`,
-        `${CSC_JOINVILLE_RESUMO.totalScTop100_2026} municípios de SC no Top 100 nacional`,
-        '75 fichas técnicas ISO/ABNT mapeadas por Pasta',
+        `Evolução de +${CSC_2026_JOINVILLE.deltaPosicao} posições: ${CSC_2026_JOINVILLE.posicao2024}º no CSC 2024 → ${CSC_2026_JOINVILLE.posicaoTop100}º no CSC 2026 (nota ${notaFmt})`,
+        `Alinhamento ISO/ABNT (${CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados}/${CSC_2026_JOINVILLE.totalIndicadores} · ${formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%): ${resumoIso}`,
+        `${CSC_JOINVILLE_RESUMO.totalScTop100_2026} municípios de SC no Top 100 nacional · 75 fichas mapeadas por Pasta`,
       ],
-      avisoMetodologico:
-        'O relatório oficial do Ranking CSC 2026 divulga apenas a classificação Top 100 (Joinville #28 BR) e as 75 fichas metodológicas, sem publicar as notas individuais por município ou indicador no PDF. Nenhuma nota foi estimada ou inventada.',
+      avisoMetodologico: CSC_2026_JOINVILLE.notaMetodologicaTop100,
       abaIndicesDestino: 'csc',
       suportaWhatIf: false,
       totalIndicadoresMapeados: CSC_INDICADORES_2026.length,
@@ -512,30 +515,61 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
   };
 }
 
-const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
-  {
+function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
+  const { geral, dimensoes } = CLP_2025_JOINVILLE;
+  const resumoDimensoes = dimensoes
+    .map((d) => `${d.nome} ${d.colocacao}º`)
+    .join(' · ');
+
+  if (cidade.ehJoinville) {
+    return {
+      id: 'clp-2025',
+      nome: 'CLP 2025 (Competitividade)',
+      sigla: 'CLP',
+      edicao: '6ª Edição (2025)',
+      fonte: 'Centro de Liderança Pública (Ranking de Competitividade dos Municípios)',
+      escopo: 'Nacional',
+      statusIntegracao: 'snapshot_oficial',
+      statusLabel: 'Consolidado · 6ª Edição (2025)',
+      posicaoResumo: `${geral.colocacao}º lugar geral · Nota ${formatarNumeroPtBr(geral.nota, 2)} (Δ ${geral.delta}) · ${resumoDimensoes}`,
+      scoreOficial: geral.nota,
+      scoreTextoOficial: `${formatarNumeroPtBr(geral.nota, 2)} (Δ ${geral.delta})`,
+      escalaTexto: `${CLP_2025_JOINVILLE.totalIndicadores} indicadores · ${CLP_2025_JOINVILLE.totalPilares} pilares · ${CLP_2025_JOINVILLE.totalDimensoes} dimensões · ${CLP_2025_JOINVILLE.totalMunicipios} municípios`,
+      destaques: [
+        'Dimensões: Instituições 80º (59,65 · Δ -14) · Sociedade 75º (66,24 · Δ -12) · Economia 55º (40,23 · Δ -9)',
+        '6 pilares abaixo da 100ª posição: Telecomunicações (277º), Acesso à educação (241º), Saneamento (234º), Acesso à saúde (198º), Capital humano (158º) e Sustentabilidade fiscal (128º)',
+        'Melhores posições: Qualidade da saúde (15º) e Qualidade da educação (37º · Δ +85)',
+      ],
+      avisoMetodologico: null,
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: CLP_2025_JOINVILLE.totalIndicadores,
+    };
+  }
+
+  return {
     id: 'clp-2025',
     nome: 'CLP 2025 (Competitividade)',
     sigla: 'CLP',
-    edicao: '2025',
-    fonte: 'Centro de Liderança Pública (Ranking de Competitividade)',
+    edicao: '6ª Edição (2025)',
+    fonte: 'Centro de Liderança Pública (Ranking de Competitividade dos Municípios)',
     escopo: 'Nacional',
-    statusIntegracao: 'em_integracao',
-    statusLabel: 'Base recebida / em integração',
-    posicaoResumo: 'Base recebida / em integração',
+    statusIntegracao: 'sem_dado_cidade',
+    statusLabel: SEM_DADO_OFICIAL_INDICE,
+    posicaoResumo: SEM_DADO_OFICIAL_INDICE,
     scoreOficial: null,
-    scoreTextoOficial: 'Base recebida / em integração',
-    escalaTexto: '65 indicadores em 13 pilares temáticos',
+    scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
+    escalaTexto: `${CLP_2025_JOINVILLE.totalIndicadores} indicadores · ${CLP_2025_JOINVILLE.totalPilares} pilares · ${CLP_2025_JOINVILLE.totalDimensoes} dimensões · ${CLP_2025_JOINVILLE.totalMunicipios} municípios`,
     destaques: [
-      'Arquivo oficial recebido e em etapa de validação/mapeamento de colunas',
-      'Nenhuma nota ou posição fictícia exibida antes da auditoria final',
+      `Base consolidada do CLP 2025 carregada para o modelo-referência Joinville/SC (44º geral · nota 55,04)`,
+      `Microdados específicos de ${cidade.nome}/${cidade.uf} ainda não carregados neste recorte`,
     ],
-    avisoMetodologico:
-      'A base oficial do Ranking de Competitividade dos Municípios (CLP 2025) foi recebida e encontra-se em integração. Nenhum valor numérico ou posição foi preenchido provisoriamente.',
-    abaIndicesDestino: 'importar',
+    avisoMetodologico: null,
     suportaWhatIf: false,
-    totalIndicadoresMapeados: 0,
-  },
+    totalIndicadoresMapeados: CLP_2025_JOINVILLE.totalIndicadores,
+  };
+}
+
+const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
   {
     id: 'igma',
     nome: 'IGMA (Instituto Aquila)',
@@ -593,6 +627,7 @@ export function getIndicesCatalogoParaCidade(
     buildCscCatalogoItem(cidade),
     buildIegmCatalogoItem(cidade),
     buildIdgmCatalogoItem(cidade),
+    buildClpCatalogoItem(cidade),
     ...INDICES_PENDENTES_CATALOGO,
   ];
 }

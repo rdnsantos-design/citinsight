@@ -17,6 +17,8 @@ import {
   CSC_TOP100_2026,
   type RegiaoBrasil,
 } from '../../data/cscRankingData';
+import { CSC_2026_JOINVILLE } from '../../data/csc2026Data';
+import { AvisoModeloReferenciaBanner } from '../SeletorCidade';
 
 type CscSubTab = 'top100' | 'eixos' | 'catalogo';
 type RecorteRapido = 'todos' | 'sc' | 'sul' | 'destaques';
@@ -108,24 +110,25 @@ export const CscRankingPanel: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <AvisoModeloReferenciaBanner />
+
       {/* KPIs Executivos — Joinville no Ranking CSC 2024 & 2026 */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-            <span>Ranking CSC 2026 · Geral Brasil</span>
+            <span>Ranking CSC 2026 · Top 100 Brasil</span>
             <Award className="w-4 h-4 text-blue-600" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-slate-900 tabular-nums">
-              {CSC_JOINVILLE_RESUMO.posicao2026}º
+              {CSC_2026_JOINVILLE.posicaoTop100}º
             </span>
-            <span className="text-xs text-slate-500 tabular-nums">
-              de {CSC_METODOLOGIA.edicao2026.universoMunicipios.toLocaleString('pt-BR')} municípios
+            <span className="text-xs font-semibold text-teal-800 tabular-nums">
+              Nota {CSC_2026_JOINVILLE.notaOficial.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-            Nota individual não publicada no PDF oficial (restrita ao MySmartCity; 1º lugar: Vitória-ES com{' '}
-            <span className="font-semibold tabular-nums">62,94</span> pts).
+            Posição oficial de Joinville (IBGE {CSC_2026_JOINVILLE.ibge}) no Top 100 nacional divulgado pelo Connected Smart Cities.
           </p>
         </div>
 
@@ -155,15 +158,18 @@ export const CscRankingPanel: React.FC = () => {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-emerald-700 tabular-nums">
-              +{CSC_JOINVILLE_RESUMO.deltaPosicao2024_2026} pos.
+              +{CSC_2026_JOINVILLE.deltaPosicao} pos.
             </span>
             <span className="text-xs text-slate-500 tabular-nums">
-              #{CSC_JOINVILLE_RESUMO.posicao2024} → #{CSC_JOINVILLE_RESUMO.posicao2026}
+              {CSC_2026_JOINVILLE.posicao2024}º → {CSC_2026_JOINVILLE.posicaoTop100}º
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-            Em 2024 (Urban Systems): <span className="font-semibold tabular-nums">32,342</span> pts de 67,0 (6º SC,
-            universo de 656 cidades &gt;50 mil hab.).
+            Avanço de +{CSC_2026_JOINVILLE.deltaPosicao} posições frente ao {CSC_2026_JOINVILLE.posicao2024}º lugar no CSC 2024 (nota oficial{' '}
+            <span className="font-semibold tabular-nums">
+              {CSC_2026_JOINVILLE.notaOficial.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
+            </span>
+            ).
           </p>
         </div>
 
@@ -174,17 +180,26 @@ export const CscRankingPanel: React.FC = () => {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-slate-900 tabular-nums">
-              {CSC_METODOLOGIA.edicao2026.totalIndicadores}
+              {CSC_2026_JOINVILLE.totalIndicadores}
             </span>
             <span className="text-xs text-slate-500">
-              indicadores · {CSC_METODOLOGIA.edicao2026.totalEixos} eixos
+              indicadores · {CSC_2026_JOINVILLE.totalEixos} eixos
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">
             <span className="font-semibold tabular-nums">
-              {CSC_METODOLOGIA.edicao2026.indicadoresIso} ({CSC_METODOLOGIA.edicao2026.percentualIso.toFixed(1).replace('.', ',')}%)
+              {CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados} (
+              {CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados.toLocaleString('pt-BR', {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1,
+              })}
+              %)
             </span>{' '}
-            alinhados às normas ABNT NBR ISO 37120, 37122, 37123 e ISO 37125.
+            ISO/ABNT:{' '}
+            {CSC_2026_JOINVILLE.alinhamentoIsoAbnt.normas
+              .map((n) => `${n.codigo}: ${n.quantidade}`)
+              .join(' · ')}
+            .
           </p>
         </div>
       </div>
@@ -194,8 +209,8 @@ export const CscRankingPanel: React.FC = () => {
         <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
         <div className="text-xs text-slate-700 leading-relaxed space-y-1">
           <p>
-            <span className="font-semibold text-slate-900">Transparência metodológica (PDFs oficiais 2024 e 2026):</span>{' '}
-            {CSC_METODOLOGIA.edicao2026.avisoNotasIndividuais}
+            <span className="font-semibold text-slate-900">Transparência metodológica (Top 100 nacional):</span>{' '}
+            {CSC_2026_JOINVILLE.notaMetodologicaTop100}
           </p>
           <p className="text-slate-600">{CSC_METODOLOGIA.edicao2026.avisoComparabilidade2024_2026}</p>
         </div>

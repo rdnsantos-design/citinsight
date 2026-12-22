@@ -27,6 +27,8 @@ import {
 import type { AbaIndices } from './IndicesView';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
+import { CLP_2025_JOINVILLE, PILARES_CLP_2025_ABAIXO_100 } from '../data/clp2025Data';
+import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 
 interface IndiceDetalheViewProps {
   indiceId: IndiceHomeId;
@@ -395,6 +397,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   const [apenasSitec, setApenasSitec] = useState(false);
   const [apenasSobrepostos, setApenasSobrepostos] = useState(false);
   const [apenasAlterados, setApenasAlterados] = useState(false);
+  const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState(false);
 
   // Reinicia simulação e filtros ao alternar entre índices ou cidade referência
   useEffect(() => {
@@ -405,6 +408,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     setApenasSitec(false);
     setApenasSobrepostos(false);
     setApenasAlterados(false);
+    setApenasPilaresClpCriticos(false);
   }, [indiceId, cidadeAtiva.chave]);
 
   const simulacaoIps = useMemo(() => {
@@ -656,6 +660,46 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 )}
               </button>
             </div>
+          ) : indice.id === 'clp-2025' ? (
+            <div className="lg:text-right shrink-0">
+              <span className="block text-[11px] font-medium text-slate-500">
+                {cidadeAtiva.ehJoinville
+                  ? `Resultado Oficial · Joinville (IBGE ${CLP_2025_JOINVILLE.ibge})`
+                  : `Referência Joinville/SC (IBGE ${CLP_2025_JOINVILLE.ibge})`}
+              </span>
+              <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
+                <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
+                  {CLP_2025_JOINVILLE.geral.colocacao}º lugar geral · Nota{' '}
+                  {formatarNumeroPtBr(CLP_2025_JOINVILLE.geral.nota, 2)}
+                </p>
+                <span className="text-xs font-semibold text-rose-700 tabular-nums">
+                  (Δ {CLP_2025_JOINVILLE.geral.delta})
+                </span>
+              </div>
+              <span className="block mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {CLP_2025_JOINVILLE.totalIndicadores} indicadores · {CLP_2025_JOINVILLE.totalPilares}{' '}
+                pilares · {CLP_2025_JOINVILLE.totalMunicipios} municípios
+              </span>
+            </div>
+          ) : indice.id === 'csc-2026' && cidadeAtiva.ehJoinville ? (
+            <div className="lg:text-right shrink-0">
+              <span className="block text-[11px] font-medium text-slate-500">
+                Resultado Oficial · Joinville (IBGE {CSC_2026_JOINVILLE.ibge})
+              </span>
+              <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
+                <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
+                  {CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota{' '}
+                  {formatarNumeroPtBr(CSC_2026_JOINVILLE.notaOficial, 3)}
+                </p>
+                <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                  (Δ +{CSC_2026_JOINVILLE.deltaPosicao} vs 2024: {CSC_2026_JOINVILLE.posicao2024}º)
+                </span>
+              </div>
+              <span className="block mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {CSC_2026_JOINVILLE.totalIndicadores} indicadores · {CSC_2026_JOINVILLE.totalEixos}{' '}
+                eixos temáticos · Top 100 nacional
+              </span>
+            </div>
           ) : (
             <div className="lg:text-right shrink-0">
               <span className="block text-[11px] font-medium text-slate-500">
@@ -705,6 +749,69 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
             })}
           </div>
         )}
+
+        {/* Quebra compacta das 3 dimensões do CLP 2025 */}
+        {indice.id === 'clp-2025' && (
+          <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {CLP_2025_JOINVILLE.dimensoes.map((dim) => (
+              <div
+                key={dim.nome}
+                className="flex items-center justify-between gap-2 text-xs rounded-lg bg-slate-50/80 border border-slate-200/80 px-3 py-2"
+              >
+                <span className="font-semibold text-slate-800 truncate">{dim.nome}</span>
+                <span className="tabular-nums whitespace-nowrap shrink-0">
+                  <span className="font-bold text-slate-900">{dim.colocacao}º</span>
+                  <span className="mx-1 text-slate-400">·</span>
+                  <span className="font-medium text-slate-700">
+                    {formatarNumeroPtBr(dim.nota, 2)}
+                  </span>
+                  <span
+                    className={`ml-1.5 font-semibold ${
+                      dim.delta >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                    }`}
+                  >
+                    ({dim.delta >= 0 ? '+' : ''}
+                    {dim.delta})
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Resumo estrutural e alinhamento ISO/ABNT do CSC 2026 */}
+        {indice.id === 'csc-2026' && (
+          <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div className="flex items-center justify-between gap-2 text-xs rounded-lg bg-slate-50/80 border border-slate-200/80 px-3 py-2">
+              <span className="font-semibold text-slate-700">Estrutura CSC 2026</span>
+              <span className="font-bold text-slate-900 tabular-nums whitespace-nowrap">
+                {CSC_2026_JOINVILLE.totalIndicadores} indicadores · {CSC_2026_JOINVILLE.totalEixos}{' '}
+                eixos
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 text-xs rounded-lg bg-teal-50/60 border border-teal-200/80 px-3 py-2">
+              <span className="font-semibold text-teal-900">Alinhamento ISO/ABNT</span>
+              <span className="font-bold text-teal-900 tabular-nums whitespace-nowrap">
+                {CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados} /{' '}
+                {CSC_2026_JOINVILLE.totalIndicadores} (
+                {formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%)
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] rounded-lg bg-slate-50/80 border border-slate-200/80 px-3 py-2">
+              {CSC_2026_JOINVILLE.alinhamentoIsoAbnt.normas.map((norma) => (
+                <span
+                  key={norma.codigo}
+                  className="inline-flex items-center gap-1 font-medium text-slate-700 tabular-nums whitespace-nowrap"
+                >
+                  <span className="text-slate-500">{norma.codigo}:</span>
+                  <strong className="font-bold text-slate-900">{norma.quantidade}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Aviso discreto de modelo-referência de 25 Pastas quando cidade ativa não for Joinville */}
@@ -727,8 +834,170 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         </section>
       )}
 
-      {/* Estado vazio controlado para índices sem dado oficial na cidade, em integração ou pendentes */}
-      {indicadores.length === 0 ? (
+      {/* Tabela consolidada dos 13 pilares do CLP 2025 */}
+      {indice.id === 'clp-2025' ? (
+        <section
+          aria-label="13 pilares do CLP 2025"
+          className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="space-y-0.5">
+              <h2 className="text-base font-semibold text-slate-900">
+                13 Pilares do CLP 2025 ({CLP_2025_JOINVILLE.edicao})
+              </h2>
+              <p className="text-xs text-slate-600 tabular-nums">
+                Joinville/SC (IBGE {CLP_2025_JOINVILLE.ibge}) ·{' '}
+                {CLP_2025_JOINVILLE.totalIndicadores} indicadores ·{' '}
+                {CLP_2025_JOINVILLE.totalDimensoes} dimensões ·{' '}
+                {CLP_2025_JOINVILLE.totalMunicipios} municípios avaliados
+              </p>
+            </div>
+
+            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setApenasPilaresClpCriticos(false)}
+                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                  !apenasPilaresClpCriticos
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Todos ({CLP_2025_JOINVILLE.pilares.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setApenasPilaresClpCriticos(true)}
+                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                  apenasPilaresClpCriticos
+                    ? 'bg-rose-600 text-white shadow-xs'
+                    : 'text-rose-700 hover:text-rose-900'
+                }`}
+              >
+                Abaixo da 100ª ({PILARES_CLP_2025_ABAIXO_100.length})
+              </button>
+            </div>
+          </div>
+
+          {/* Faixa de alerta dos 6 pilares abaixo da 100ª posição */}
+          <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-900">
+              <AlertTriangle className="w-3.5 h-3.5 text-rose-700 shrink-0" aria-hidden="true" />
+              <span>
+                {PILARES_CLP_2025_ABAIXO_100.length} pilares abaixo da 100ª posição (prioridade
+                estratégica)
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {PILARES_CLP_2025_ABAIXO_100.map((pilar) => (
+                <span
+                  key={pilar.id}
+                  className="inline-flex items-center gap-1 rounded border border-rose-200/90 bg-white px-2 py-0.5 text-[11px] font-medium text-rose-900 tabular-nums"
+                >
+                  <span>{pilar.nome}</span>
+                  <strong className="font-bold text-rose-700">{pilar.colocacao}º</strong>
+                  <span className="text-slate-400">·</span>
+                  <span className="text-slate-600">{pilar.pastaPrincipal}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="overflow-x-auto border border-slate-200 rounded-lg">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                  <th className="py-2.5 px-3">Pilar</th>
+                  <th className="py-2.5 px-3">Dimensão</th>
+                  <th className="py-2.5 px-3 text-right">Peso</th>
+                  <th className="py-2.5 px-3 text-right">Ind.</th>
+                  <th className="py-2.5 px-3 text-right">Nota</th>
+                  <th className="py-2.5 px-3 text-right">Colocação</th>
+                  <th className="py-2.5 px-3 text-right">Delta</th>
+                  <th className="py-2.5 px-3">Pasta principal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {(apenasPilaresClpCriticos
+                  ? PILARES_CLP_2025_ABAIXO_100
+                  : CLP_2025_JOINVILLE.pilares
+                ).map((pilar) => {
+                  const ehSitec = pilar.pastaPrincipal.includes('SITEC');
+                  const critico = pilar.abaixoPosicao100;
+                  return (
+                    <tr
+                      key={pilar.id}
+                      className={
+                        critico
+                          ? 'bg-rose-50/45 hover:bg-rose-50/80 transition-colors'
+                          : 'bg-white hover:bg-slate-50/80 transition-colors'
+                      }
+                    >
+                      <td className="py-2.5 px-3 font-medium text-slate-900">
+                        <div className="flex items-center gap-2">
+                          <span>{pilar.nome}</span>
+                          {critico && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
+                              &gt; 100ª
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">
+                        {pilar.dimensao}
+                      </td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
+                        {formatarNumeroPtBr(pilar.pesoPct, 2)}%
+                      </td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
+                        {pilar.numIndicadores}
+                      </td>
+                      <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900">
+                        {formatarNumeroPtBr(pilar.nota, 2)}
+                      </td>
+                      <td className="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded font-bold border ${
+                            critico
+                              ? 'bg-rose-100 border-rose-300 text-rose-800'
+                              : pilar.colocacao <= 50
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                                : 'bg-slate-100 border-slate-200 text-slate-800'
+                          }`}
+                        >
+                          {pilar.colocacao}º
+                        </span>
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 text-right tabular-nums font-semibold whitespace-nowrap ${
+                          pilar.delta > 0
+                            ? 'text-emerald-700'
+                            : pilar.delta < 0
+                              ? 'text-rose-700'
+                              : 'text-slate-500'
+                        }`}
+                      >
+                        {pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta}
+                      </td>
+                      <td className="py-2.5 px-3 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${
+                            ehSitec
+                              ? 'bg-teal-50 border-teal-200 text-teal-800'
+                              : 'bg-slate-50 border-slate-200 text-slate-700'
+                          }`}
+                        >
+                          {pilar.pastaPrincipal}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : indicadores.length === 0 ? (
         <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" aria-hidden="true" />
