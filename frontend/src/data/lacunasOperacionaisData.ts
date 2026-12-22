@@ -760,3 +760,134 @@ export const CEGUEIRA_OPERACIONAL_FEPESE: readonly ItemCegueiraOperacional[] = [
       'Mortalidade infantil, Pré-natal (7+ consultas) e Mortalidade prematura por DCNT.',
   },
 ];
+
+export const PASTAS_DESTAQUE_CEGUEIRA = [
+  'CAJ',
+  'SAMA',
+  'SITEC',
+  'SEPUR',
+  'SEHAB',
+  'SEINFRA',
+  'SES',
+] as const;
+
+const ORDEM_STATUS_CEGUEIRA: Record<StatusCoberturaOperacional, number> = {
+  INEXISTENTE: 0,
+  BACKLOG_FEPESE: 1,
+  PRONTO: 2,
+};
+
+const SET_PASTAS_DESTAQUE = new Set<string>(PASTAS_DESTAQUE_CEGUEIRA);
+
+export interface GrupoIndicadoresPasta {
+  pasta: string;
+  destaqueCegueira: boolean;
+  ehSitec: boolean;
+  total: number;
+  prontos: number;
+  backlogFepese: number;
+  inexistentes: number;
+  itens: ItemLacunaOperacional[];
+}
+
+export function agruparIndicadoresPorPasta(
+  itens: readonly ItemLacunaOperacional[]
+): GrupoIndicadoresPasta[] {
+  const mapa = new Map<string, ItemLacunaOperacional[]>();
+  for (const item of itens) {
+    const lista = mapa.get(item.pastaPrincipal) ?? [];
+    lista.push(item);
+    mapa.set(item.pastaPrincipal, lista);
+  }
+
+  return Array.from(mapa.entries())
+    .map(([pasta, lista]) => {
+      const ordenados = [...lista].sort((a, b) => {
+        const diffStatus = ORDEM_STATUS_CEGUEIRA[a.status] - ORDEM_STATUS_CEGUEIRA[b.status];
+        if (diffStatus !== 0) return diffStatus;
+        if (a.indiceNome !== b.indiceNome) return a.indiceNome.localeCompare(b.indiceNome, 'pt-BR');
+        return a.nome.localeCompare(b.nome, 'pt-BR');
+      });
+      const prontos = ordenados.filter((i) => i.status === 'PRONTO').length;
+      const backlogFepese = ordenados.filter((i) => i.status === 'BACKLOG_FEPESE').length;
+      const inexistentes = ordenados.length - prontos - backlogFepese;
+      return {
+        pasta,
+        destaqueCegueira: SET_PASTAS_DESTAQUE.has(pasta),
+        ehSitec: pasta === 'SITEC',
+        total: ordenados.length,
+        prontos,
+        backlogFepese,
+        inexistentes,
+        itens: ordenados,
+      };
+    })
+    .sort((a, b) => {
+      const aPrioridade = a.destaqueCegueira && a.inexistentes > 0;
+      const bPrioridade = b.destaqueCegueira && b.inexistentes > 0;
+      if (aPrioridade && !bPrioridade) return -1;
+      if (!aPrioridade && bPrioridade) return 1;
+      if (aPrioridade && bPrioridade) {
+        return (
+          PASTAS_DESTAQUE_CEGUEIRA.indexOf(a.pasta as (typeof PASTAS_DESTAQUE_CEGUEIRA)[number]) -
+          PASTAS_DESTAQUE_CEGUEIRA.indexOf(b.pasta as (typeof PASTAS_DESTAQUE_CEGUEIRA)[number])
+        );
+      }
+      if (b.inexistentes !== a.inexistentes) return b.inexistentes - a.inexistentes;
+      if (b.backlogFepese !== a.backlogFepese) return b.backlogFepese - a.backlogFepese;
+      return a.pasta.localeCompare(b.pasta, 'pt-BR');
+    });
+}
+
+export interface ItemCoberturaPastaDetalhe extends ItemLacunaOperacional {
+  papelNaPasta: 'Titular' | 'Corresponsável';
+}
+
+export interface CoberturaIndicadoresDaPasta {
+  sigla: string;
+  destaqueCegueira: boolean;
+  total: number;
+  prontos: number;
+  backlogFepese: number;
+  inexistentes: number;
+  itens: ItemCoberturaPastaDetalhe[];
+}
+
+export function getIndicadoresCoberturaPorPasta(
+  resultado: ResultadoLacunasOperacionais,
+  sigla: string
+): CoberturaIndicadoresDaPasta {
+  const siglaNorm = sigla.trim().toUpperCase();
+  const encontrados: ItemCoberturaPastaDetalhe[] = [];
+
+  for (const item of resultado.itens) {
+    if (item.pastaPrincipal === siglaNorm) {
+      encontrados.push({ ...item, papelNaPasta: 'Titular' });
+    } else if (item.pastasCorresponsaveis.includes(siglaNorm)) {
+      encontrados.push({ ...item, papelNaPasta: 'Corresponsável' });
+    }
+  }
+
+  encontrados.sort((a, b) => {
+    const diffStatus = ORDEM_STATUS_CEGUEIRA[a.status] - ORDEM_STATUS_CEGUEIRA[b.status];
+    if (diffStatus !== 0) return diffStatus;
+    if (a.papelNaPasta !== b.papelNaPasta) return a.papelNaPasta === 'Titular' ? -1 : 1;
+    if (a.indiceNome !== b.indiceNome) return a.indiceNome.localeCompare(b.indiceNome, 'pt-BR');
+    return a.nome.localeCompare(b.nome, 'pt-BR');
+  });
+
+  const prontos = encontrados.filter((i) => i.status === 'PRONTO').length;
+  const backlogFepese = encontrados.filter((i) => i.status === 'BACKLOG_FEPESE').length;
+  const inexistentes = encontrados.length - prontos - backlogFepese;
+
+  return {
+    sigla: siglaNorm,
+    destaqueCegueira: SET_PASTAS_DESTAQUE.has(siglaNorm),
+    total: encontrados.length,
+    prontos,
+    backlogFepese,
+    inexistentes,
+    itens: encontrados,
+  };
+}
+

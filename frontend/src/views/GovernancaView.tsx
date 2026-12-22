@@ -23,7 +23,10 @@ import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import {
   CEGUEIRA_OPERACIONAL_FEPESE,
   PANORAMA_FEPESE_REAL,
+  PASTAS_DESTAQUE_CEGUEIRA,
+  agruparIndicadoresPorPasta,
   calcularLacunasOperacionais,
+  getIndicadoresCoberturaPorPasta,
   type IndiceLacunaId,
 } from '../data/lacunasOperacionaisData';
 import {
@@ -80,6 +83,8 @@ export const GovernancaView: React.FC = () => {
     useState<FiltroCoberturaLacuna>('TODOS');
   const [filtroIndiceLacuna, setFiltroIndiceLacuna] = useState<FiltroIndiceLacuna>('TODOS');
   const [filtroPastaLacuna, setFiltroPastaLacuna] = useState<string>('TODAS');
+  const [filtroCoberturaDetalhePasta, setFiltroCoberturaDetalhePasta] =
+    useState<FiltroCoberturaLacuna>('TODOS');
 
   const [siglaSelecionada, setSiglaSelecionada] = useState<string | null>(null);
   const [detalhe, setDetalhe] = useState<ApiSecretariaDetalhe | null>(null);
@@ -134,6 +139,7 @@ export const GovernancaView: React.FC = () => {
 
   const selecionarSecretaria = useCallback(async (sigla: string) => {
     setSiglaSelecionada(sigla);
+    setFiltroCoberturaDetalhePasta('TODOS');
     setLoadingDetalhe(true);
     setErroDetalhe(null);
     setDetalhe(null);
@@ -240,6 +246,27 @@ export const GovernancaView: React.FC = () => {
     filtroIndiceLacuna,
     filtroPastaLacuna,
   ]);
+
+  const gruposLacunasPorPasta = useMemo(
+    () => agruparIndicadoresPorPasta(itensLacunaFiltrados),
+    [itensLacunaFiltrados]
+  );
+
+  const coberturaPastaSelecionada = useMemo(
+    () =>
+      siglaSelecionada
+        ? getIndicadoresCoberturaPorPasta(lacunasOperacionais, siglaSelecionada)
+        : null,
+    [lacunasOperacionais, siglaSelecionada]
+  );
+
+  const itensCoberturaPastaFiltrados = useMemo(() => {
+    if (!coberturaPastaSelecionada) return [];
+    if (filtroCoberturaDetalhePasta === 'TODOS') return coberturaPastaSelecionada.itens;
+    return coberturaPastaSelecionada.itens.filter(
+      (item) => item.status === filtroCoberturaDetalhePasta
+    );
+  }, [coberturaPastaSelecionada, filtroCoberturaDetalhePasta]);
 
   const statusFepeseSelecionada = useMemo(
     () => (siglaSelecionada ? getStatusFepesePasta(siglaSelecionada) : null),
@@ -832,6 +859,127 @@ export const GovernancaView: React.FC = () => {
                     )}
                   </div>
 
+                  {/* Cobertura FEPESE dos 4 Índices nesta Pasta (3 Estados) */}
+                  {coberturaPastaSelecionada && (
+                    <div className="pt-4 border-t border-slate-200 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-800">
+                          Indicadores nos 4 Índices — Cobertura FEPESE ({coberturaPastaSelecionada.total})
+                        </h3>
+                        {coberturaPastaSelecionada.destaqueCegueira &&
+                          coberturaPastaSelecionada.inexistentes > 0 && (
+                            <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800 whitespace-nowrap">
+                              Pasta em Cegueira Operacional
+                            </span>
+                          )}
+                      </div>
+
+                      {coberturaPastaSelecionada.total === 0 ? (
+                        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600 leading-relaxed">
+                          Nenhum indicador dos 4 índices oficiais (IPS 2026, CSC 2026, IEGM e IDGM
+                          2024) atribuído diretamente a {coberturaPastaSelecionada.sigla}.
+                        </div>
+                      ) : (
+                        <>
+                          <div className="grid grid-cols-3 gap-2 text-center">
+                            <div className="rounded-lg border border-rose-200 bg-rose-50/50 p-2">
+                              <p className="text-[10px] font-medium text-rose-800">Cegueira</p>
+                              <p className="text-base font-bold font-mono tabular-nums text-rose-700">
+                                {coberturaPastaSelecionada.inexistentes}
+                              </p>
+                            </div>
+                            <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-2">
+                              <p className="text-[10px] font-medium text-amber-800">Backlog</p>
+                              <p className="text-base font-bold font-mono tabular-nums text-amber-700">
+                                {coberturaPastaSelecionada.backlogFepese}
+                              </p>
+                            </div>
+                            <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-2">
+                              <p className="text-[10px] font-medium text-emerald-800">Prontos</p>
+                              <p className="text-base font-bold font-mono tabular-nums text-emerald-700">
+                                {coberturaPastaSelecionada.prontos}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div
+                            role="group"
+                            aria-label="Filtrar indicadores desta pasta por estado FEPESE"
+                            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                          >
+                            {(
+                              [
+                                ['TODOS', `Todos (${coberturaPastaSelecionada.total})`],
+                                ['INEXISTENTE', `Cegueira (${coberturaPastaSelecionada.inexistentes})`],
+                                ['BACKLOG_FEPESE', `Backlog (${coberturaPastaSelecionada.backlogFepese})`],
+                                ['PRONTO', `Prontos (${coberturaPastaSelecionada.prontos})`],
+                              ] as const
+                            ).map(([valor, rotulo]) => (
+                              <button
+                                key={valor}
+                                type="button"
+                                onClick={() => setFiltroCoberturaDetalhePasta(valor)}
+                                className={`px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                                  filtroCoberturaDetalhePasta === valor
+                                    ? 'bg-white text-slate-900 shadow-xs'
+                                    : 'text-slate-600 hover:text-slate-900'
+                                }`}
+                              >
+                                {rotulo}
+                              </button>
+                            ))}
+                          </div>
+
+                          {itensCoberturaPastaFiltrados.length === 0 ? (
+                            <p className="text-[11px] text-slate-500">
+                              Nenhum indicador desta Pasta neste estado.
+                            </p>
+                          ) : (
+                            <ul className="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
+                              {itensCoberturaPastaFiltrados.map((ind) => (
+                                <li
+                                  key={`${ind.id}-${ind.papelNaPasta}`}
+                                  className="p-2.5 space-y-1 text-xs"
+                                >
+                                  <div className="flex items-start justify-between gap-2">
+                                    <p className="font-medium text-slate-900 leading-snug">
+                                      {ind.nome}
+                                    </p>
+                                    {ind.status === 'PRONTO' ? (
+                                      <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800 whitespace-nowrap">
+                                        Pronto (FEPESE)
+                                      </span>
+                                    ) : ind.status === 'BACKLOG_FEPESE' ? (
+                                      <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
+                                        Mapeado · Backlog FEPESE
+                                      </span>
+                                    ) : (
+                                      <span className="shrink-0 inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800 whitespace-nowrap">
+                                        Cegueira · Precisa construir
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+                                    <span className="font-mono font-semibold text-slate-700">
+                                      {ind.indiceNome}
+                                    </span>
+                                    <span>·</span>
+                                    <span>{ind.papelNaPasta}</span>
+                                    <span>·</span>
+                                    <span>{ind.grupo}</span>
+                                  </div>
+                                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                                    {ind.notaCobertura}
+                                  </p>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+
                   {/* Consultor da Pasta — Prioridades & OKRs (MVP) */}
                   {statusFepeseSelecionada && (
                     <div className="pt-4 border-t border-slate-200 space-y-3">
@@ -1327,20 +1475,20 @@ export const GovernancaView: React.FC = () => {
             </div>
           </section>
 
-          {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES — 3 ESTADOS) ==================== */}
+          {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES — 3 ESTADOS POR PASTA) ==================== */}
           <section
-            aria-label="Lacunas Operacionais FEPESE versus Índices"
+            aria-label="Lacunas Operacionais FEPESE versus Índices por Pasta"
             className="space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Cobertura dos Índices na FEPESE (3 Estados: Pronto · Backlog · Inexistente)
+                  Indicadores em Cegueira Operacional por Pasta (3 Estados FEPESE)
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
                   Classificação dos {lacunasOperacionais.totais.totalAnalisado} indicadores de IPS
-                  2026, CSC 2026, IEGM e IDGM 2024 contra o escopo real FEPESE (141 prontas · 276 em
-                  banco/backlog) · {lacunasOperacionais.fonteVinculos}
+                  2026, CSC 2026, IEGM e IDGM 2024 agrupados por Pasta contra o escopo real FEPESE ·{' '}
+                  {lacunasOperacionais.fonteVinculos}
                 </p>
               </div>
               {(filtroCoberturaLacuna !== 'TODOS' ||
@@ -1373,7 +1521,7 @@ export const GovernancaView: React.FC = () => {
               </div>
 
               <div className="bg-white border border-emerald-200 rounded-xl p-4">
-                <p className="text-xs font-medium text-emerald-800">Implementados (PRONTO)</p>
+                <p className="text-xs font-medium text-emerald-800">Prontos</p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-emerald-700">
                   {lacunasOperacionais.totais.prontos}{' '}
                   <span className="text-sm font-semibold text-emerald-600">
@@ -1381,13 +1529,13 @@ export const GovernancaView: React.FC = () => {
                   </span>
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Painel operacional já entregue pela FEPESE
+                  Painel já entregue na FEPESE (Joinville 360)
                 </p>
               </div>
 
               <div className="bg-white border border-amber-200 rounded-xl p-4">
                 <p className="text-xs font-medium text-amber-800">
-                  Mapeados em Backlog (BACKLOG_FEPESE)
+                  Mapeados em Backlog (FEPESE)
                 </p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-amber-700">
                   {lacunasOperacionais.totais.backlogFepese}{' '}
@@ -1402,7 +1550,7 @@ export const GovernancaView: React.FC = () => {
 
               <div className="bg-white border border-rose-200 rounded-xl p-4">
                 <p className="text-xs font-medium text-rose-800">
-                  Inexistentes (INEXISTENTE)
+                  Cegueira Operacional (Construir)
                 </p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-rose-700">
                   {lacunasOperacionais.totais.inexistentes}{' '}
@@ -1411,7 +1559,7 @@ export const GovernancaView: React.FC = () => {
                   </span>
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Precisa ser construído · SITEC:{' '}
+                  Sem pergunta/painel na FEPESE · SITEC:{' '}
                   {lacunasOperacionais.sitecResumo?.inexistentes ?? 0}/
                   {lacunasOperacionais.sitecResumo?.total ?? 0}
                 </p>
@@ -1454,16 +1602,16 @@ export const GovernancaView: React.FC = () => {
                             </span>
                           </span>
                           <span className="font-mono tabular-nums text-[11px]">
-                            <span className="font-semibold text-emerald-700">
-                              {grupo.prontos} pr.
+                            <span className="font-semibold text-rose-700">
+                              {grupo.inexistentes} ceg.
                             </span>
                             <span className="text-slate-300 mx-1">·</span>
                             <span className="font-semibold text-amber-700">
                               {grupo.backlogFepese} bkl.
                             </span>
                             <span className="text-slate-300 mx-1">·</span>
-                            <span className="font-semibold text-rose-700">
-                              {grupo.inexistentes} inx.
+                            <span className="font-semibold text-emerald-700">
+                              {grupo.prontos} pr.
                             </span>
                           </span>
                         </div>
@@ -1483,17 +1631,20 @@ export const GovernancaView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Por Pasta (destaque SITEC) */}
+              {/* Por Pasta (destaque SITEC e Pastas em Cegueira) */}
               <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700">
                     3 Estados por Pasta ({lacunasOperacionais.porPasta.length} Pastas)
                   </h3>
-                  <span className="text-[11px] text-teal-800 font-medium">SITEC em destaque</span>
+                  <span className="text-[11px] text-teal-800 font-medium">Clique para filtrar</span>
                 </div>
                 <div className="max-h-56 overflow-y-auto pr-1 space-y-1.5">
                   {lacunasOperacionais.porPasta.map((pasta) => {
                     const ativa = filtroPastaLacuna === pasta.chave;
+                    const focoCegueira =
+                      (PASTAS_DESTAQUE_CEGUEIRA as readonly string[]).includes(pasta.chave) &&
+                      pasta.inexistentes > 0;
                     return (
                       <button
                         key={pasta.chave}
@@ -1504,7 +1655,9 @@ export const GovernancaView: React.FC = () => {
                             ? 'border-teal-600 bg-teal-50/70'
                             : pasta.ehSitec
                               ? 'border-teal-300 bg-teal-50/40 hover:bg-teal-50'
-                              : 'border-slate-100 hover:border-slate-300 bg-white'
+                              : focoCegueira
+                                ? 'border-rose-200/80 bg-rose-50/20 hover:bg-rose-50/50'
+                                : 'border-slate-100 hover:border-slate-300 bg-white'
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
@@ -1515,10 +1668,16 @@ export const GovernancaView: React.FC = () => {
                           >
                             {pasta.rotulo}
                           </span>
-                          {pasta.ehSitec && (
+                          {pasta.ehSitec ? (
                             <span className="rounded border border-teal-300 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
                               Destaque
                             </span>
+                          ) : (
+                            focoCegueira && (
+                              <span className="rounded border border-rose-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-rose-800">
+                                Foco cegueira
+                              </span>
+                            )
                           )}
                           <span className="text-[11px] text-slate-400 font-mono">
                             ({pasta.total})
@@ -1527,12 +1686,12 @@ export const GovernancaView: React.FC = () => {
                         <span className="font-mono tabular-nums text-[11px] whitespace-nowrap shrink-0">
                           <span
                             className={
-                              pasta.prontos > 0
-                                ? 'font-semibold text-emerald-700'
+                              pasta.inexistentes > 0
+                                ? 'font-semibold text-rose-700'
                                 : 'text-slate-400'
                             }
                           >
-                            {pasta.prontos} pr.
+                            {pasta.inexistentes} ceg.
                           </span>
                           <span className="text-slate-300 mx-1">·</span>
                           <span
@@ -1547,12 +1706,12 @@ export const GovernancaView: React.FC = () => {
                           <span className="text-slate-300 mx-1">·</span>
                           <span
                             className={
-                              pasta.inexistentes > 0
-                                ? 'font-semibold text-rose-700'
+                              pasta.prontos > 0
+                                ? 'font-semibold text-emerald-700'
                                 : 'text-slate-400'
                             }
                           >
-                            {pasta.inexistentes} inx.
+                            {pasta.prontos} pr.
                           </span>
                         </span>
                       </button>
@@ -1562,163 +1721,239 @@ export const GovernancaView: React.FC = () => {
               </div>
             </div>
 
-            {/* Filtros simples (4 opções + Índice + Pasta) + Tabela */}
+            {/* Filtros simples + Atalhos Pastas Prioritárias + Lista Agrupada por Pasta */}
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <div
-                    role="group"
-                    aria-label="Filtrar por estado de cobertura FEPESE"
-                    className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
-                  >
-                    {(
-                      [
-                        ['TODOS', 'Todos'],
-                        ['PRONTO', 'Prontos'],
-                        ['BACKLOG_FEPESE', 'Em Backlog (FEPESE)'],
-                        ['INEXISTENTE', 'Inexistentes (Construir)'],
-                      ] as const
-                    ).map(([valor, rotulo]) => (
-                      <button
-                        key={valor}
-                        type="button"
-                        onClick={() => setFiltroCoberturaLacuna(valor)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                          filtroCoberturaLacuna === valor
-                            ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        {rotulo}
-                      </button>
-                    ))}
+              <div className="px-4 py-3 border-b border-slate-200 space-y-2.5">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      role="group"
+                      aria-label="Filtrar por estado de cobertura FEPESE"
+                      className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                    >
+                      {(
+                        [
+                          ['TODOS', 'Todos'],
+                          ['INEXISTENTE', 'Cegueira (Construir)'],
+                          ['BACKLOG_FEPESE', 'Em Backlog (FEPESE)'],
+                          ['PRONTO', 'Prontos'],
+                        ] as const
+                      ).map(([valor, rotulo]) => (
+                        <button
+                          key={valor}
+                          type="button"
+                          onClick={() => setFiltroCoberturaLacuna(valor)}
+                          className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                            filtroCoberturaLacuna === valor
+                              ? 'bg-white text-slate-900 shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          {rotulo}
+                        </button>
+                      ))}
+                    </div>
+
+                    <select
+                      aria-label="Filtrar lacunas por índice"
+                      value={filtroIndiceLacuna}
+                      onChange={(e) => setFiltroIndiceLacuna(e.target.value as FiltroIndiceLacuna)}
+                      className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
+                    >
+                      <option value="TODOS">Todos os índices</option>
+                      {lacunasOperacionais.porIndice.map((idx) => (
+                        <option key={idx.chave} value={idx.chave}>
+                          {idx.rotulo} ({idx.total})
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      aria-label="Filtrar lacunas por pasta"
+                      value={filtroPastaLacuna}
+                      onChange={(e) => setFiltroPastaLacuna(e.target.value)}
+                      className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
+                    >
+                      <option value="TODAS">Todas as Pastas</option>
+                      {lacunasOperacionais.pastasDisponiveis.map((sigla) => (
+                        <option key={sigla} value={sigla}>
+                          {sigla}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
-                  <select
-                    aria-label="Filtrar lacunas por índice"
-                    value={filtroIndiceLacuna}
-                    onChange={(e) => setFiltroIndiceLacuna(e.target.value as FiltroIndiceLacuna)}
-                    className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
-                  >
-                    <option value="TODOS">Todos os índices</option>
-                    {lacunasOperacionais.porIndice.map((idx) => (
-                      <option key={idx.chave} value={idx.chave}>
-                        {idx.rotulo} ({idx.total})
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    aria-label="Filtrar lacunas por pasta"
-                    value={filtroPastaLacuna}
-                    onChange={(e) => setFiltroPastaLacuna(e.target.value)}
-                    className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
-                  >
-                    <option value="TODAS">Todas as Pastas</option>
-                    {lacunasOperacionais.pastasDisponiveis.map((sigla) => (
-                      <option key={sigla} value={sigla}>
-                        {sigla}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
+                    Exibindo {itensLacunaFiltrados.length} de{' '}
+                    {lacunasOperacionais.totais.totalAnalisado} indicadores em{' '}
+                    {gruposLacunasPorPasta.length} Pastas
+                  </span>
                 </div>
 
-                <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
-                  Exibindo {itensLacunaFiltrados.length} de{' '}
-                  {lacunasOperacionais.totais.totalAnalisado} indicadores
-                </span>
+                {/* Atalhos rápidos para Pastas prioritárias em Cegueira Operacional */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[11px] font-medium text-slate-500 mr-1">
+                    Atalho Pastas críticas:
+                  </span>
+                  {PASTAS_DESTAQUE_CEGUEIRA.map((sigla) => {
+                    const stats = lacunasOperacionais.porPasta.find((p) => p.chave === sigla);
+                    const ativa = filtroPastaLacuna === sigla;
+                    return (
+                      <button
+                        key={sigla}
+                        type="button"
+                        onClick={() => setFiltroPastaLacuna(ativa ? 'TODAS' : sigla)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono rounded-md border transition-colors ${
+                          ativa
+                            ? 'border-teal-600 bg-teal-700 text-white font-semibold'
+                            : sigla === 'SITEC'
+                              ? 'border-teal-300 bg-teal-50 text-teal-900 hover:bg-teal-100'
+                              : 'border-rose-200 bg-rose-50/60 text-rose-900 hover:bg-rose-100/70'
+                        }`}
+                      >
+                        <span className="font-bold">{sigla}</span>
+                        {stats && (
+                          <span className={ativa ? 'text-teal-100' : 'text-rose-700'}>
+                            {stats.inexistentes}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {itensLacunaFiltrados.length === 0 ? (
+              {gruposLacunasPorPasta.length === 0 ? (
                 <div className="p-6 text-center text-xs text-slate-600">
                   Nenhum indicador encontrado para os filtros selecionados.
                 </div>
               ) : (
-                <div className="max-h-[420px] overflow-auto">
-                  <table className="w-full text-left border-collapse">
-                    <thead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-200">
-                      <tr className="text-xs font-medium text-slate-500">
-                        <th className="py-2.5 pl-4 pr-3">Indicador / Tema</th>
-                        <th className="py-2.5 px-3 whitespace-nowrap">Índice</th>
-                        <th className="py-2.5 px-3 whitespace-nowrap">Pasta</th>
-                        <th className="py-2.5 px-3 whitespace-nowrap">Estado FEPESE</th>
-                        <th className="py-2.5 pl-3 pr-4">Contexto / Pergunta Estratégica</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 text-xs">
-                      {itensLacunaFiltrados.map((item) => {
-                        const ehSitec = item.pastaPrincipal === 'SITEC';
-                        return (
-                          <tr
-                            key={item.id}
-                            className={
-                              ehSitec ? 'bg-teal-50/30 hover:bg-teal-50/60' : 'hover:bg-slate-50'
-                            }
+                <div className="max-h-[560px] overflow-y-auto divide-y divide-slate-200">
+                  {gruposLacunasPorPasta.map((grupo) => (
+                    <div key={grupo.pasta} className="bg-white">
+                      {/* Cabeçalho da Pasta */}
+                      <div
+                        className={`sticky top-0 z-10 px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 ${
+                          grupo.ehSitec
+                            ? 'bg-teal-50 border-teal-200'
+                            : grupo.destaqueCegueira && grupo.inexistentes > 0
+                              ? 'bg-rose-50/70 border-rose-200/80'
+                              : 'bg-slate-50 border-slate-200'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`text-xs font-mono font-bold ${
+                              grupo.ehSitec ? 'text-teal-950' : 'text-slate-900'
+                            }`}
                           >
-                            <td className="py-2.5 pl-4 pr-3 align-top">
-                              <p className="font-medium text-slate-900 leading-snug">{item.nome}</p>
-                              <p className="text-[11px] text-slate-500 mt-0.5">{item.grupo}</p>
-                            </td>
-                            <td className="py-2.5 px-3 align-top whitespace-nowrap font-medium text-slate-700">
-                              {item.indiceNome}
-                            </td>
-                            <td className="py-2.5 px-3 align-top whitespace-nowrap">
-                              <span
-                                className={`font-mono font-bold ${
-                                  ehSitec ? 'text-teal-800' : 'text-slate-900'
-                                }`}
-                              >
-                                {item.pastaPrincipal}
+                            Pasta {grupo.pasta}
+                          </span>
+                          {grupo.ehSitec ? (
+                            <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-teal-300 bg-white text-teal-800">
+                              Destaque · 0 perguntas FEPESE
+                            </span>
+                          ) : grupo.pasta === 'SES' && grupo.inexistentes > 0 ? (
+                            <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-white text-rose-800">
+                              Lacunas de resultado (Mortalidade, Pré-natal, DCNT)
+                            </span>
+                          ) : (
+                            grupo.destaqueCegueira &&
+                            grupo.inexistentes > 0 && (
+                              <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-white text-rose-800">
+                                Cegueira prioritária
                               </span>
-                            </td>
-                            <td className="py-2.5 px-3 align-top whitespace-nowrap">
-                              {item.status === 'PRONTO' ? (
-                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800">
-                                  Pronto (FEPESE)
-                                </span>
-                              ) : item.status === 'BACKLOG_FEPESE' ? (
-                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
-                                  Mapeado · Backlog FEPESE
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
-                                  Precisa ser construído
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-2.5 pl-3 pr-4 align-top">
-                              <p
-                                className={`text-[11px] leading-relaxed ${
-                                  item.status === 'BACKLOG_FEPESE'
-                                    ? 'text-amber-900'
-                                    : item.status === 'PRONTO'
-                                      ? 'text-slate-700'
-                                      : 'text-slate-500'
-                                }`}
+                            )
+                          )}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums">
+                          <span className="font-semibold text-rose-700">
+                            {grupo.inexistentes} cegueira
+                          </span>
+                          <span className="text-slate-300">·</span>
+                          <span className="font-semibold text-amber-700">
+                            {grupo.backlogFepese} backlog
+                          </span>
+                          <span className="text-slate-300">·</span>
+                          <span className="font-semibold text-emerald-700">
+                            {grupo.prontos} prontos
+                          </span>
+                          <span className="text-slate-400">({grupo.total})</span>
+                        </div>
+                      </div>
+
+                      {/* Indicadores da Pasta */}
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse">
+                          <tbody className="divide-y divide-slate-100 text-xs">
+                            {grupo.itens.map((item) => (
+                              <tr
+                                key={item.id}
+                                className={
+                                  item.status === 'INEXISTENTE'
+                                    ? 'bg-rose-50/15 hover:bg-rose-50/40'
+                                    : 'hover:bg-slate-50'
+                                }
                               >
-                                {item.notaCobertura}
-                              </p>
-                              {item.vinculos.length > 0 && (
-                                <ul className="mt-1 space-y-0.5">
-                                  {item.vinculos.map((v) => (
-                                    <li
-                                      key={`${v.pasta_sigla}-${v.indicador_operacional}`}
-                                      className="text-[10px] text-slate-500"
-                                    >
-                                      <span className="font-mono font-semibold text-slate-700">
-                                        {v.pasta_sigla}
-                                      </span>{' '}
-                                      · {v.indicador_operacional} ({v.status_esteira})
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
+                                <td className="py-2.5 pl-4 pr-3 align-top w-5/12">
+                                  <p className="font-medium text-slate-900 leading-snug">
+                                    {item.nome}
+                                  </p>
+                                  <p className="text-[11px] text-slate-500 mt-0.5">{item.grupo}</p>
+                                </td>
+                                <td className="py-2.5 px-3 align-top whitespace-nowrap font-medium text-slate-700 w-24">
+                                  {item.indiceNome}
+                                </td>
+                                <td className="py-2.5 px-3 align-top whitespace-nowrap w-48">
+                                  {item.status === 'PRONTO' ? (
+                                    <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800">
+                                      Pronto (FEPESE)
+                                    </span>
+                                  ) : item.status === 'BACKLOG_FEPESE' ? (
+                                    <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
+                                      Mapeado · Backlog FEPESE
+                                    </span>
+                                  ) : (
+                                    <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
+                                      Cegueira · Precisa construir
+                                    </span>
+                                  )}
+                                </td>
+                                <td className="py-2.5 pl-3 pr-4 align-top">
+                                  <p
+                                    className={`text-[11px] leading-relaxed ${
+                                      item.status === 'BACKLOG_FEPESE'
+                                        ? 'text-amber-900'
+                                        : item.status === 'PRONTO'
+                                          ? 'text-slate-700'
+                                          : 'text-rose-900/80'
+                                    }`}
+                                  >
+                                    {item.notaCobertura}
+                                  </p>
+                                  {item.vinculos.length > 0 && (
+                                    <ul className="mt-1 space-y-0.5">
+                                      {item.vinculos.map((v) => (
+                                        <li
+                                          key={`${v.pasta_sigla}-${v.indicador_operacional}`}
+                                          className="text-[10px] text-slate-500"
+                                        >
+                                          <span className="font-mono font-semibold text-slate-700">
+                                            {v.pasta_sigla}
+                                          </span>{' '}
+                                          · {v.indicador_operacional} ({v.status_esteira})
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
