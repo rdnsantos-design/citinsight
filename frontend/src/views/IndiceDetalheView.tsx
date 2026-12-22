@@ -21,10 +21,12 @@ import {
   calcularSimulacaoIps,
   formatarNumeroPtBr,
   formatarValorIndicador,
-  getIndicadoresDoIndice,
-  getIndiceCatalogoById,
+  getIndicadoresDoIndiceParaCidade,
+  getIndiceCatalogoParaCidade,
 } from '../data/indicesCatalogoHome';
 import type { AbaIndices } from './IndicesView';
+import { useCidadeAtiva } from '../context/CidadeContext';
+import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 
 interface IndiceDetalheViewProps {
   indiceId: IndiceHomeId;
@@ -52,6 +54,7 @@ interface TermometroBarraProps {
   avaliacao: TermometroAvaliacao;
   detalheReferencia: string;
   mostrarP80: boolean;
+  nomeCidade: string;
 }
 
 const TermometroBarra: React.FC<TermometroBarraProps> = ({
@@ -60,6 +63,7 @@ const TermometroBarra: React.FC<TermometroBarraProps> = ({
   avaliacao,
   detalheReferencia,
   mostrarP80,
+  nomeCidade,
 }) => {
   return (
     <div className="rounded-lg border border-slate-200/90 bg-slate-50/60 px-3.5 py-2.5">
@@ -100,11 +104,11 @@ const TermometroBarra: React.FC<TermometroBarraProps> = ({
             />
           )}
 
-          {/* Ponto Oficial de Joinville */}
+          {/* Ponto Oficial da cidade referência */}
           <div
             className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-slate-900 border-2 border-white shadow-xs"
             style={{ left: `${avaliacao.posOficialPct}%` }}
-            title="Joinville (Dado Oficial)"
+            title={`${nomeCidade} (Dado Oficial)`}
           />
 
           {/* Ponto Simulado What-If (quando alterado) */}
@@ -112,7 +116,7 @@ const TermometroBarra: React.FC<TermometroBarraProps> = ({
             <div
               className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-teal-600 border-2 border-white ring-2 ring-teal-300 shadow-xs"
               style={{ left: `${avaliacao.posSimuladoPct}%` }}
-              title="Joinville (Simulação What-If)"
+              title={`${nomeCidade} (Simulação What-If)`}
             />
           )}
         </div>
@@ -128,6 +132,7 @@ const TermometroBarra: React.FC<TermometroBarraProps> = ({
 
 interface IndicadorRowProps {
   ind: IndicadorIndiceDetalhe;
+  nomeCidade: string;
   valorSimulado: number | undefined;
   onChangeSimulado: (id: string, valor: number) => void;
   onResetIndicador: (id: string) => void;
@@ -135,6 +140,7 @@ interface IndicadorRowProps {
 
 const IndicadorRow: React.FC<IndicadorRowProps> = ({
   ind,
+  nomeCidade,
   valorSimulado,
   onChangeSimulado,
   onResetIndicador,
@@ -330,6 +336,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               }
               avaliacao={evalPorte}
               mostrarP80
+              nomeCidade={nomeCidade}
               detalheReferencia={`Mediana: ${
                 termPorte.mediana !== null
                   ? formatarValorIndicador(termPorte.mediana, ind.unidade)
@@ -352,6 +359,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               }
               avaliacao={evalBrasil}
               mostrarP80={false}
+              nomeCidade={nomeCidade}
               detalheReferencia={`Mediana BR: ${
                 termBrasil.medianaBrasil !== null
                   ? formatarValorIndicador(termBrasil.medianaBrasil, ind.unidade)
@@ -370,8 +378,15 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   onVoltar,
   onNavigateIndicesTab,
 }) => {
-  const indice = useMemo(() => getIndiceCatalogoById(indiceId), [indiceId]);
-  const indicadores = useMemo(() => getIndicadoresDoIndice(indiceId), [indiceId]);
+  const { cidadeAtiva } = useCidadeAtiva();
+  const indice = useMemo(
+    () => getIndiceCatalogoParaCidade(indiceId, cidadeAtiva),
+    [indiceId, cidadeAtiva]
+  );
+  const indicadores = useMemo(
+    () => getIndicadoresDoIndiceParaCidade(indiceId, cidadeAtiva),
+    [indiceId, cidadeAtiva]
+  );
 
   const [overrides, setOverrides] = useState<Record<string, number>>({});
   const [busca, setBusca] = useState('');
@@ -381,7 +396,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   const [apenasSobrepostos, setApenasSobrepostos] = useState(false);
   const [apenasAlterados, setApenasAlterados] = useState(false);
 
-  // Reinicia simulação e filtros ao alternar entre índices
+  // Reinicia simulação e filtros ao alternar entre índices ou cidade referência
   useEffect(() => {
     setOverrides({});
     setBusca('');
@@ -390,12 +405,12 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     setApenasSitec(false);
     setApenasSobrepostos(false);
     setApenasAlterados(false);
-  }, [indiceId]);
+  }, [indiceId, cidadeAtiva.chave]);
 
   const simulacaoIps = useMemo(() => {
     if (!indice.suportaWhatIf) return null;
-    return calcularSimulacaoIps(indicadores, overrides);
-  }, [indice.suportaWhatIf, indicadores, overrides]);
+    return calcularSimulacaoIps(indicadores, overrides, cidadeAtiva);
+  }, [indice.suportaWhatIf, indicadores, overrides, cidadeAtiva]);
 
   const qtdAlterados = simulacaoIps?.qtdAlterados ?? 0;
   const isWhatIfAtivo = indice.suportaWhatIf && qtdAlterados > 0;
@@ -514,7 +529,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Barra de retorno e atalho para comparativo completo */}
+      {/* Barra de retorno, seletor de Cidade Referência e atalho para comparativo completo */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -525,18 +540,22 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
           Voltar para todos os Índices
         </button>
 
-        {indice.abaIndicesDestino && onNavigateIndicesTab && (
-          <button
-            type="button"
-            onClick={() => onNavigateIndicesTab(indice.abaIndicesDestino!)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-          >
-            {indice.abaIndicesDestino === 'importar'
-              ? 'Ir para Importar CSV'
-              : 'Abrir comparativo completo em Índices'}
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <SeletorCidade variant="compact" />
+
+          {indice.abaIndicesDestino && onNavigateIndicesTab && (
+            <button
+              type="button"
+              onClick={() => onNavigateIndicesTab(indice.abaIndicesDestino!)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+            >
+              {indice.abaIndicesDestino === 'importar'
+                ? 'Ir para Importar CSV'
+                : 'Abrir comparativo completo em Índices'}
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Cabeçalho fixo (sticky) de simulação e score oficial */}
@@ -556,6 +575,10 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-teal-300 bg-teal-50 text-teal-900 whitespace-nowrap shrink-0">
                   Simulação What-If (não grava no banco)
                 </span>
+              ) : indice.statusIntegracao === 'sem_dado_cidade' ? (
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-slate-200 bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">
+                  Sem dado oficial neste índice
+                </span>
               ) : (
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap shrink-0">
                   Dado Oficial
@@ -564,7 +587,9 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
             </div>
 
             <p className="text-xs text-slate-600">
-              Joinville/SC (IBGE 4209102) · {indice.escopo} · {indice.fonte}
+              {cidadeAtiva.nome}/{cidadeAtiva.uf}
+              {cidadeAtiva.codigoIbge ? ` (IBGE ${cidadeAtiva.codigoIbge})` : ''} · {indice.escopo} ·{' '}
+              {indice.fonte}
             </p>
             <p className="text-xs font-medium text-slate-800 tabular-nums">
               {indice.posicaoResumo}
@@ -682,6 +707,9 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         )}
       </section>
 
+      {/* Aviso discreto de modelo-referência de 25 Pastas quando cidade ativa não for Joinville */}
+      <AvisoModeloReferenciaBanner />
+
       {/* Aviso metodológico / transparência (quando aplicável) */}
       {indice.avisoMetodologico && (
         <section
@@ -699,7 +727,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         </section>
       )}
 
-      {/* Estado vazio controlado para índices em integração ou pendentes */}
+      {/* Estado vazio controlado para índices sem dado oficial na cidade, em integração ou pendentes */}
       {indicadores.length === 0 ? (
         <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
           <div className="flex items-start gap-3">
@@ -709,7 +737,9 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 {indice.statusLabel}
               </h2>
               <p className="text-sm text-slate-600">
-                Sem dado numérico para simulação. {indice.escalaTexto}.
+                {indice.statusIntegracao === 'sem_dado_cidade'
+                  ? `Sem dado oficial neste índice para ${cidadeAtiva.nome}/${cidadeAtiva.uf}. ${indice.escalaTexto}.`
+                  : `Sem dado numérico para simulação. ${indice.escalaTexto}.`}
               </p>
             </div>
           </div>
@@ -847,11 +877,11 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               <span className="font-medium text-slate-700">Legenda dos termômetros:</span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-900 inline-block" />
-                Joinville (Oficial)
+                {cidadeAtiva.nome} (Oficial)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-600 ring-2 ring-teal-200 inline-block" />
-                Joinville (Simulado What-If)
+                {cidadeAtiva.nome} (Simulado What-If)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-0.5 h-3 bg-slate-600 inline-block" />
@@ -894,6 +924,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 <IndicadorRow
                   key={ind.id}
                   ind={ind}
+                  nomeCidade={cidadeAtiva.nome}
                   valorSimulado={overrides[ind.id]}
                   onChangeSimulado={handleChangeSimulado}
                   onResetIndicador={handleResetIndicador}

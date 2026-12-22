@@ -11,11 +11,13 @@ import {
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
 import type { AbaIndices } from './IndicesView';
 import {
-  INDICES_HOME_CATALOGO,
+  getIndicesCatalogoParaCidade,
   type IndiceHomeId,
   type IndiceStatusIntegracao,
 } from '../data/indicesCatalogoHome';
 import { MATRIZ_UNIFICADA_RESUMO } from '../data/matrizUnificadaData';
+import { useCidadeAtiva } from '../context/CidadeContext';
+import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 
 interface VisaoPrefeitaViewProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
@@ -27,6 +29,7 @@ const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
   integrado_sem_nota_municipal: 'text-slate-700 bg-slate-50 border-slate-200',
   integrado_uf_tribunal: 'text-amber-800 bg-amber-50 border-amber-200',
   snapshot_oficial: 'text-slate-700 bg-slate-50 border-slate-200',
+  sem_dado_cidade: 'text-slate-600 bg-slate-100 border-slate-200',
   em_integracao: 'text-indigo-800 bg-indigo-50 border-indigo-200',
   pendente: 'text-slate-600 bg-slate-50 border-slate-200',
 };
@@ -78,6 +81,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onSelectIndice,
   onNavigateIndicesTab,
 }) => {
+  const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
+  const indicesCatalogo = useMemo(
+    () => getIndicesCatalogoParaCidade(cidadeAtiva),
+    [cidadeAtiva]
+  );
+
   const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [erroCarga, setErroCarga] = useState<string | null>(null);
@@ -151,19 +160,23 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
       {/* ==================== VISUALIZAÇÃO EM TELA (OCULTA NA IMPRESSÃO) ==================== */}
       <div className="space-y-6 print:hidden">
         {/* Cabeçalho */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               Visão da Prefeita
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Painel executivo das 25 Pastas da Prefeitura de Joinville (Direta e Indireta · IBGE
-              4209102), consolidando semáforo de desempenho, Gap para o Alvo, OKRs e alavancas
-              críticas
+              {ehJoinville
+                ? 'Painel executivo das 25 Pastas da Prefeitura de Joinville (Direta e Indireta · IBGE 4209102), consolidando índices oficiais, semáforo de desempenho, Gap para o Alvo e OKRs'
+                : `Painel executivo com índices oficiais de ${cidadeAtiva.nome}/${cidadeAtiva.uf}${
+                    cidadeAtiva.codigoIbge ? ` (IBGE ${cidadeAtiva.codigoIbge})` : ''
+                  } e camada de governança em modelo-referência`}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto shrink-0">
+            <SeletorCidade />
+
             <button
               type="button"
               disabled={loading}
@@ -189,13 +202,14 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
         {/* Nível 1 — Home "Índices-First": Todos os Índices Acompanhados */}
         <section
-          aria-label="Todos os índices acompanhados para Joinville"
+          aria-label={`Todos os índices acompanhados para ${cidadeAtiva.nome}`}
           className="space-y-3"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Todos os Índices Acompanhados — Joinville (IBGE 4209102)
+                Todos os Índices Acompanhados — {cidadeAtiva.nome}/{cidadeAtiva.uf}
+                {cidadeAtiva.codigoIbge ? ` (IBGE ${cidadeAtiva.codigoIbge})` : ''}
               </h2>
               <p className="text-xs text-slate-600">
                 Clique em qualquer índice para abrir a página dedicada com indicadores por Pasta,
@@ -227,16 +241,21 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {INDICES_HOME_CATALOGO.map((indice) => {
-              const pendenteOuIntegrando =
+            {indicesCatalogo.map((indice) => {
+              const semDadoOuPendente =
                 indice.statusIntegracao === 'pendente' ||
-                indice.statusIntegracao === 'em_integracao';
+                indice.statusIntegracao === 'em_integracao' ||
+                indice.statusIntegracao === 'sem_dado_cidade';
               return (
                 <button
                   key={indice.id}
                   type="button"
                   onClick={() => onSelectIndice?.(indice.id)}
-                  className="group text-left bg-white border border-slate-200 hover:border-teal-600 rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+                  className={`group text-left border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                    indice.statusIntegracao === 'sem_dado_cidade'
+                      ? 'bg-slate-50/70 border-slate-200 hover:border-slate-400'
+                      : 'bg-white border-slate-200 hover:border-teal-600'
+                  }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
@@ -256,7 +275,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
                     <p
                       className={`tabular-nums leading-tight ${
-                        pendenteOuIntegrando
+                        semDadoOuPendente
                           ? 'text-sm font-semibold text-slate-600 pt-1'
                           : indice.scoreOficial === null
                             ? 'text-base font-semibold text-slate-800 pt-0.5'
@@ -266,9 +285,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                       {indice.scoreTextoOficial}
                     </p>
 
-                    <p className="text-xs font-medium text-slate-700 tabular-nums leading-snug">
-                      {indice.posicaoResumo}
-                    </p>
+                    {indice.posicaoResumo !== indice.scoreTextoOficial && (
+                      <p className="text-xs font-medium text-slate-700 tabular-nums leading-snug">
+                        {indice.posicaoResumo}
+                      </p>
+                    )}
 
                     {indice.destaques[0] && (
                       <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -294,6 +315,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             })}
           </div>
         </section>
+
+        {/* Aviso discreto quando cidade ativa não for Joinville (camada de 25 Pastas / FEPESE) */}
+        <AvisoModeloReferenciaBanner />
 
         {/* Estado de erro amigável */}
         {!loading && erroCarga && (

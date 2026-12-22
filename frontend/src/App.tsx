@@ -11,9 +11,13 @@ import { IndicesView, type AbaIndices } from './views/IndicesView';
 import { IndiceDetalheView } from './views/IndiceDetalheView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
 import { OkrsView } from './views/OkrsView';
-import { getIndiceCatalogoById, type IndiceHomeId } from './data/indicesCatalogoHome';
+import {
+  getIndiceCatalogoParaCidade,
+  type IndiceHomeId,
+} from './data/indicesCatalogoHome';
 import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
+import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   overview: 'Visão Geral (Duas Torres)',
@@ -28,7 +32,8 @@ const SECTION_LABELS: Record<NavSection, string> = {
   etl: 'Pipeline ETL e API',
 };
 
-export function App() {
+function AppShell() {
+  const { cidadeAtiva } = useCidadeAtiva();
   const [activeSection, setActiveSection] = useState<NavSection>('prefeita');
   const [indicesTab, setIndicesTab] = useState<AbaIndices>('ips');
   const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
@@ -129,7 +134,9 @@ export function App() {
               <Menu className="w-5 h-5" />
             </button>
             <nav aria-label="Caminho de navegação" className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-500 whitespace-nowrap shrink-0">Joinville</span>
+              <span className="text-slate-500 whitespace-nowrap shrink-0">
+                {cidadeAtiva.nome}
+              </span>
               <span aria-hidden="true" className="text-slate-300">
                 /
               </span>
@@ -146,7 +153,7 @@ export function App() {
                     /
                   </span>
                   <span className="font-semibold text-slate-900 truncate">
-                    {getIndiceCatalogoById(selectedIndiceId).nome}
+                    {getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome}
                   </span>
                 </>
               ) : (
@@ -258,6 +265,14 @@ export function App() {
         </main>
       </div>
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <CidadeProvider>
+      <AppShell />
+    </CidadeProvider>
   );
 }
 

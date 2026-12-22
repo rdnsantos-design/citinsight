@@ -19,6 +19,7 @@ import {
   getGovernancaSecretarias,
 } from '../services/api';
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
+import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
@@ -223,6 +224,9 @@ export const GovernancaView: React.FC = () => {
           {loading ? 'Atualizando...' : 'Atualizar dados'}
         </button>
       </div>
+
+      {/* Aviso discreto quando cidade ativa não for Joinville */}
+      <AvisoModeloReferenciaBanner />
 
       {/* Navegação interna entre Pastas e Matriz de Impacto */}
       <div

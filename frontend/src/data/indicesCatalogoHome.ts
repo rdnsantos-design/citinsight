@@ -5,12 +5,20 @@ import {
   CSC_METODOLOGIA,
 } from './cscRankingData';
 import { MATRIZ_UNIFICADA_RESUMO } from './matrizUnificadaData';
+import {
+  CidadeReferencia,
+  JOINVILLE_PADRAO,
+  getMicrodadosIps2026Cidade,
+  getTribunalIegmUf,
+} from './cidadesCatalogo';
 import type {
   ApiIegmResumoResponse,
   ApiIpsIndicador,
   ApiIpsResumoResponse,
 } from '../services/api';
 import type { AbaIndices } from '../views/IndicesView';
+
+export const SEM_DADO_OFICIAL_INDICE = 'Sem dado oficial neste índice';
 
 export type IndiceHomeId =
   | 'ips-2026'
@@ -26,6 +34,7 @@ export type IndiceStatusIntegracao =
   | 'integrado_sem_nota_municipal'
   | 'integrado_uf_tribunal'
   | 'snapshot_oficial'
+  | 'sem_dado_cidade'
   | 'em_integracao'
   | 'pendente';
 
@@ -35,7 +44,7 @@ export interface IndiceHomeCatalogoItem {
   sigla: string;
   edicao: string;
   fonte: string;
-  escopo: 'Nacional' | 'Nacional / Global' | 'Estadual (SC · UF_TRIBUNAL)';
+  escopo: 'Nacional' | 'Nacional / Global' | 'Estadual (SC · UF_TRIBUNAL)' | 'Estadual (UF_TRIBUNAL)';
   statusIntegracao: IndiceStatusIntegracao;
   statusLabel: string;
   posicaoResumo: string;
@@ -184,113 +193,326 @@ export function formatarValorIndicador(valor: number | null, unidade: string): s
   return `${num} ${unidade}`;
 }
 
-export const INDICES_HOME_CATALOGO: IndiceHomeCatalogoItem[] = [
-  {
+function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
+  if (cidade.ehJoinville) {
+    return {
+      id: 'ips-2026',
+      nome: 'IPS Brasil 2026',
+      sigla: 'IPS',
+      edicao: '2026',
+      fonte: 'Imazon / IPS Brasil (2024–2026)',
+      escopo: 'Nacional / Global',
+      statusIntegracao: 'integrado_simulavel',
+      statusLabel: 'Integrado · Simulação What-If ativa',
+      posicaoResumo: `#${IPS_RANK_BR} BR · #${IPS_RANK_SC} SC · #${IPS_RANK_PORTE} Porte 500k–1M`,
+      scoreOficial: IPS_SCORE_OFICIAL_2026,
+      scoreTextoOficial: `${formatarNumeroPtBr(IPS_SCORE_OFICIAL_2026, 2)} pts`,
+      escalaTexto: 'Escala 0 a 100',
+      destaques: [
+        `${IPS_INDICADORES_ATIVOS.length} indicadores oficiais ativos em 2026`,
+        IPS_EVOLUCAO_2026?.delta_anterior !== null && IPS_EVOLUCAO_2026?.delta_anterior !== undefined
+          ? `${IPS_EVOLUCAO_2026.delta_anterior >= 0 ? '+' : ''}${formatarNumeroPtBr(
+              IPS_EVOLUCAO_2026.delta_anterior,
+              2
+            )} pts vs. 2025`
+          : 'Série 2024–2026 auditada',
+        `#${IPS_RANK_PORTE} de ${IPS_TOTAL_PORTE} cidades (500k–1M hab.)`,
+      ],
+      avisoMetodologico: null,
+      abaIndicesDestino: 'ips',
+      suportaWhatIf: true,
+      totalIndicadoresMapeados: IPS_INDICADORES_ATIVOS.length,
+    };
+  }
+
+  const ips = cidade.ips2026;
+  if (!ips) {
+    return {
+      id: 'ips-2026',
+      nome: 'IPS Brasil 2026',
+      sigla: 'IPS',
+      edicao: '2026',
+      fonte: 'Imazon / IPS Brasil (2024–2026)',
+      escopo: 'Nacional / Global',
+      statusIntegracao: 'sem_dado_cidade',
+      statusLabel: SEM_DADO_OFICIAL_INDICE,
+      posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+      scoreOficial: null,
+      scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
+      escalaTexto: 'Escala 0 a 100',
+      destaques: [
+        `${cidade.nome}/${cidade.uf} não consta nos recortes carregados (Top 30 BR, Top 30 SC e Porte 500k–1M)`,
+        'Nenhum valor ou posição foi estimado',
+      ],
+      avisoMetodologico: `${cidade.nome}/${cidade.uf} não está presente nos recortes oficiais carregados do IPS Brasil 2026 (Top 30 Brasil, Top 30 Santa Catarina e faixa Porte 500k–1M). Por rigor metodológico, o CitInsight exibe explicitamente "${SEM_DADO_OFICIAL_INDICE}" sem inventar pontuação.`,
+      abaIndicesDestino: 'ips',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: 0,
+    };
+  }
+
+  const partesPosicao = [`#${ips.posicaoBrasil} BR`];
+  if (ips.posicaoUf !== null) {
+    partesPosicao.push(`#${ips.posicaoUf} ${cidade.uf}`);
+  }
+  if (ips.posicaoPorte500k1m !== null) {
+    partesPosicao.push(`#${ips.posicaoPorte500k1m} Porte 500k–1M`);
+  }
+
+  const temMicrodados = cidade.temMicrodadosIps2026;
+  const totalComponentes = Object.keys(ips.componentes).length;
+
+  return {
     id: 'ips-2026',
     nome: 'IPS Brasil 2026',
     sigla: 'IPS',
     edicao: '2026',
     fonte: 'Imazon / IPS Brasil (2024–2026)',
     escopo: 'Nacional / Global',
-    statusIntegracao: 'integrado_simulavel',
-    statusLabel: 'Integrado · Simulação What-If ativa',
-    posicaoResumo: `#${IPS_RANK_BR} BR · #${IPS_RANK_SC} SC · #${IPS_RANK_PORTE} Porte 500k–1M`,
-    scoreOficial: IPS_SCORE_OFICIAL_2026,
-    scoreTextoOficial: `${formatarNumeroPtBr(IPS_SCORE_OFICIAL_2026, 2)} pts`,
+    statusIntegracao: temMicrodados ? 'integrado_simulavel' : 'snapshot_oficial',
+    statusLabel: temMicrodados
+      ? 'Integrado · Simulação What-If ativa'
+      : 'Integrado · Score e 12 componentes oficiais',
+    posicaoResumo: partesPosicao.join(' · '),
+    scoreOficial: ips.ipsScore,
+    scoreTextoOficial: `${formatarNumeroPtBr(ips.ipsScore, 2)} pts`,
     escalaTexto: 'Escala 0 a 100',
     destaques: [
-      `${IPS_INDICADORES_ATIVOS.length} indicadores oficiais ativos em 2026`,
-      IPS_EVOLUCAO_2026?.delta_anterior !== null && IPS_EVOLUCAO_2026?.delta_anterior !== undefined
-        ? `${IPS_EVOLUCAO_2026.delta_anterior >= 0 ? '+' : ''}${formatarNumeroPtBr(
-            IPS_EVOLUCAO_2026.delta_anterior,
-            2
-          )} pts vs. 2025`
-        : 'Série 2024–2026 auditada',
-      `#${IPS_RANK_PORTE} de ${IPS_TOTAL_PORTE} cidades (500k–1M hab.)`,
+      `NHB ${formatarNumeroPtBr(ips.nhb, 2)} · FBE ${formatarNumeroPtBr(ips.fbe, 2)} · OPO ${formatarNumeroPtBr(ips.opo, 2)}`,
+      temMicrodados
+        ? `${IPS_INDICADORES_ATIVOS.length} indicadores oficiais carregados para simulação What-If`
+        : `${totalComponentes} componentes oficiais auditados (microdados por indicador disponíveis para Joinville e 12 pares)`,
+      `#${ips.posicaoBrasil} de ${ips.totalBrasil.toLocaleString('pt-BR')} municípios brasileiros`,
     ],
-    avisoMetodologico: null,
+    avisoMetodologico: temMicrodados
+      ? null
+      : `Exibindo a pontuação oficial, as 3 dimensões e os ${totalComponentes} componentes oficiais de ${cidade.nome}/${cidade.uf} no IPS Brasil 2026. Os 57 microdados individuais para simulação What-If estão carregados no snapshot para Joinville e os 12 municípios-par de referência.`,
     abaIndicesDestino: 'ips',
-    suportaWhatIf: true,
-    totalIndicadoresMapeados: IPS_INDICADORES_ATIVOS.length,
-  },
-  {
+    suportaWhatIf: temMicrodados,
+    totalIndicadoresMapeados: temMicrodados ? IPS_INDICADORES_ATIVOS.length : totalComponentes,
+  };
+}
+
+function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
+  if (cidade.ehJoinville) {
+    return {
+      id: 'csc-2026',
+      nome: 'Ranking CSC 2026',
+      sigla: 'CSC',
+      edicao: '2026',
+      fonte: 'Necta / SPIn / Scipopulis (PDFs 2024 & 2026)',
+      escopo: 'Nacional',
+      statusIntegracao: 'integrado_sem_nota_municipal',
+      statusLabel: 'Integrado · Nota municipal restrita',
+      posicaoResumo: `#${CSC_JOINVILLE_RESUMO.posicao2026} BR · ${CSC_JOINVILLE_RESUMO.posicaoSc2026}º SC · +${CSC_JOINVILLE_RESUMO.deltaPosicao2024_2026} pos. vs 2024`,
+      scoreOficial: null,
+      scoreTextoOficial: 'Restrita / PDF sem nota',
+      escalaTexto: `Escala 0 a 100 · ${CSC_METODOLOGIA.edicao2026.totalIndicadores} indicadores / ${CSC_METODOLOGIA.edicao2026.totalEixos} eixos`,
+      destaques: [
+        `#${CSC_JOINVILLE_RESUMO.posicao2024} em 2024 (${formatarNumeroPtBr(
+          CSC_JOINVILLE_RESUMO.nota2024,
+          3
+        )} pts na escala antiga)`,
+        `${CSC_JOINVILLE_RESUMO.totalScTop100_2026} municípios de SC no Top 100 nacional`,
+        '75 fichas técnicas ISO/ABNT mapeadas por Pasta',
+      ],
+      avisoMetodologico:
+        'O relatório oficial do Ranking CSC 2026 divulga apenas a classificação Top 100 (Joinville #28 BR) e as 75 fichas metodológicas, sem publicar as notas individuais por município ou indicador no PDF. Nenhuma nota foi estimada ou inventada.',
+      abaIndicesDestino: 'csc',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: CSC_INDICADORES_2026.length,
+    };
+  }
+
+  const csc = cidade.csc2026;
+  if (!csc) {
+    return {
+      id: 'csc-2026',
+      nome: 'Ranking CSC 2026',
+      sigla: 'CSC',
+      edicao: '2026',
+      fonte: 'Necta / SPIn / Scipopulis (PDFs 2024 & 2026)',
+      escopo: 'Nacional',
+      statusIntegracao: 'sem_dado_cidade',
+      statusLabel: SEM_DADO_OFICIAL_INDICE,
+      posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+      scoreOficial: null,
+      scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
+      escalaTexto: `Escala 0 a 100 · ${CSC_METODOLOGIA.edicao2026.totalIndicadores} indicadores / ${CSC_METODOLOGIA.edicao2026.totalEixos} eixos`,
+      destaques: [
+        `${cidade.nome}/${cidade.uf} não figura no Top 100 Geral publicado no PDF oficial CSC 2026`,
+        'Nenhuma posição ou nota foi estimada',
+      ],
+      avisoMetodologico: `O relatório oficial do Ranking CSC 2026 publica apenas o Top 100 Geral entre os 5.571 municípios brasileiros. Como ${cidade.nome}/${cidade.uf} não consta nessa tabela oficial, exibe-se "${SEM_DADO_OFICIAL_INDICE}".`,
+      abaIndicesDestino: 'csc',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: 0,
+    };
+  }
+
+  const deltaTexto =
+    csc.deltaPosicao !== null
+      ? csc.deltaPosicao > 0
+        ? `+${csc.deltaPosicao} pos. vs 2024`
+        : csc.deltaPosicao < 0
+          ? `${csc.deltaPosicao} pos. vs 2024`
+          : 'Estável vs 2024'
+      : 'Entrada no Top 100 em 2026';
+
+  const temNota2026 = csc.nota2026 !== null;
+  const destaques: string[] = [];
+  if (csc.posicao2024 !== null && csc.nota2024 !== null) {
+    destaques.push(
+      `#${csc.posicao2024} em 2024 (${formatarNumeroPtBr(csc.nota2024, 3)} pts na escala antiga)`
+    );
+  } else {
+    destaques.push('Sem registro no Top 100 do PDF oficial CSC 2024');
+  }
+  destaques.push(
+    `${csc.totalUfTop100_2026} ${csc.totalUfTop100_2026 === 1 ? 'município' : 'municípios'} de ${cidade.uf} no Top 100 nacional`
+  );
+  destaques.push('75 fichas técnicas ISO/ABNT mapeadas no modelo-referência');
+
+  return {
     id: 'csc-2026',
     nome: 'Ranking CSC 2026',
     sigla: 'CSC',
     edicao: '2026',
     fonte: 'Necta / SPIn / Scipopulis (PDFs 2024 & 2026)',
     escopo: 'Nacional',
-    statusIntegracao: 'integrado_sem_nota_municipal',
-    statusLabel: 'Integrado · Nota municipal restrita',
-    posicaoResumo: `#${CSC_JOINVILLE_RESUMO.posicao2026} BR · ${CSC_JOINVILLE_RESUMO.posicaoSc2026}º SC · +${CSC_JOINVILLE_RESUMO.deltaPosicao2024_2026} pos. vs 2024`,
-    scoreOficial: null,
-    scoreTextoOficial: 'Restrita / PDF sem nota',
+    statusIntegracao: temNota2026 ? 'snapshot_oficial' : 'integrado_sem_nota_municipal',
+    statusLabel: temNota2026
+      ? 'Integrado · Nota oficial publicada (#1 BR)'
+      : 'Integrado · Nota municipal restrita',
+    posicaoResumo: `#${csc.posicao2026} BR · ${csc.posicaoUf2026}º ${cidade.uf} · ${deltaTexto}`,
+    scoreOficial: csc.nota2026,
+    scoreTextoOficial: temNota2026
+      ? `${formatarNumeroPtBr(csc.nota2026, 2)} pts`
+      : 'Restrita / PDF sem nota',
     escalaTexto: `Escala 0 a 100 · ${CSC_METODOLOGIA.edicao2026.totalIndicadores} indicadores / ${CSC_METODOLOGIA.edicao2026.totalEixos} eixos`,
-    destaques: [
-      `#${CSC_JOINVILLE_RESUMO.posicao2024} em 2024 (${formatarNumeroPtBr(
-        CSC_JOINVILLE_RESUMO.nota2024,
-        3
-      )} pts na escala antiga)`,
-      `${CSC_JOINVILLE_RESUMO.totalScTop100_2026} municípios de SC no Top 100 nacional`,
-      '75 fichas técnicas ISO/ABNT mapeadas por Pasta',
-    ],
-    avisoMetodologico:
-      'O relatório oficial do Ranking CSC 2026 divulga apenas a classificação Top 100 (Joinville #28 BR) e as 75 fichas metodológicas, sem publicar as notas individuais por município ou indicador no PDF. Nenhuma nota foi estimada ou inventada.',
+    destaques,
+    avisoMetodologico: temNota2026
+      ? `O relatório oficial do Ranking CSC 2026 divulga a nota geral de ${cidade.nome}/${cidade.uf} (${formatarNumeroPtBr(csc.nota2026, 2)} pts, 1º lugar nacional), mas não publica as notas individuais por indicador no PDF.`
+      : `O relatório oficial do Ranking CSC 2026 divulga a posição oficial de ${cidade.nome}/${cidade.uf} (#${csc.posicao2026} BR) e as 75 fichas metodológicas, sem publicar a nota numérica individual (apenas a 1ª colocada tem nota publicada no PDF). Nenhuma nota foi estimada ou inventada.`,
     abaIndicesDestino: 'csc',
     suportaWhatIf: false,
     totalIndicadoresMapeados: CSC_INDICADORES_2026.length,
-  },
-  {
+  };
+}
+
+function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
+  if (cidade.ehJoinville) {
+    return {
+      id: 'iegm-2024',
+      nome: 'IEGM / TCE-SC 2024',
+      sigla: 'IEGM',
+      edicao: '2024',
+      fonte: 'TCE-SC / IRB (CSV Brasil 2021–2024)',
+      escopo: 'Estadual (SC · UF_TRIBUNAL)',
+      statusIntegracao: 'integrado_uf_tribunal',
+      statusLabel: 'Integrado · Escopo UF_TRIBUNAL',
+      posicaoResumo: `#${IEGM_SC_2024?.posicao_nacional ?? 4} nacional (de ${
+        IEGM_SC_2024?.total_tribunais ?? 19
+      } tribunais) · Faixa ${IEGM_SC_2024?.iegm_faixa ?? 'C'}`,
+      scoreOficial: IEGM_SC_2024?.iegm_nota ?? 0.47,
+      scoreTextoOficial: `${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota ?? 0.47, 2)} · Faixa ${
+        IEGM_SC_2024?.iegm_faixa ?? 'C'
+      }`,
+      escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
+      destaques: [
+        `Aviso UF_TRIBUNAL: média estadual TCE-SC (${IEGM_SC_2024?.qtd_municipios ?? 295} municípios)`,
+        'Sem desagregação municipal individual de Joinville nos CSVs oficiais',
+        '7 dimensões vinculadas às Pastas de Joinville (inclui i-GovTI · SITEC)',
+      ],
+      avisoMetodologico: IEGM.aviso_transparencia,
+      abaIndicesDestino: 'iegm',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: IEGM.sc_dimensoes_2023_2024.length,
+    };
+  }
+
+  const tribunalUf = getTribunalIegmUf(cidade.uf);
+  const destaques = [
+    `Base IEGM Brasil carregada com granularidade UF_TRIBUNAL (sem boletim municipal de ${cidade.nome}/${cidade.uf})`,
+    tribunalUf
+      ? `Recorte estadual disponível apenas agregado em ${tribunalUf.tribunal} (${tribunalUf.exercicio} · ${tribunalUf.qtdMunicipios} município(s) no tribunal)`
+      : `Sem registro nominal de ${cidade.uf} nos CSVs IEGM Brasil carregados`,
+  ];
+
+  return {
     id: 'iegm-2024',
     nome: 'IEGM / TCE-SC 2024',
     sigla: 'IEGM',
     edicao: '2024',
-    fonte: 'TCE-SC / IRB (CSV Brasil 2021–2024)',
-    escopo: 'Estadual (SC · UF_TRIBUNAL)',
-    statusIntegracao: 'integrado_uf_tribunal',
-    statusLabel: 'Integrado · Escopo UF_TRIBUNAL',
-    posicaoResumo: `#${IEGM_SC_2024?.posicao_nacional ?? 4} nacional (de ${
-      IEGM_SC_2024?.total_tribunais ?? 19
-    } tribunais) · Faixa ${IEGM_SC_2024?.iegm_faixa ?? 'C'}`,
-    scoreOficial: IEGM_SC_2024?.iegm_nota ?? 0.47,
-    scoreTextoOficial: `${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota ?? 0.47, 2)} · Faixa ${
-      IEGM_SC_2024?.iegm_faixa ?? 'C'
-    }`,
+    fonte: 'IRB / Tribunais de Contas (CSV Brasil 2022–2025)',
+    escopo: 'Estadual (UF_TRIBUNAL)',
+    statusIntegracao: 'sem_dado_cidade',
+    statusLabel: SEM_DADO_OFICIAL_INDICE,
+    posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+    scoreOficial: null,
+    scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
-    destaques: [
-      `Aviso UF_TRIBUNAL: média estadual TCE-SC (${IEGM_SC_2024?.qtd_municipios ?? 295} municípios)`,
-      'Sem desagregação municipal individual de Joinville nos CSVs oficiais',
-      '7 dimensões vinculadas às Pastas de Joinville (inclui i-GovTI · SITEC)',
-    ],
-    avisoMetodologico: IEGM.aviso_transparencia,
+    destaques,
+    avisoMetodologico: `As planilhas oficiais do IEGM Brasil anexadas possuem granularidade UF_TRIBUNAL (agregadas por Tribunal de Contas/Estado) e não trazem boletim municipal individual para ${cidade.nome}/${cidade.uf}. Por rigor metodológico, exibe-se "${SEM_DADO_OFICIAL_INDICE}" sem atribuir médias estaduais como nota do município.`,
     abaIndicesDestino: 'iegm',
     suportaWhatIf: false,
-    totalIndicadoresMapeados: IEGM.sc_dimensoes_2023_2024.length,
-  },
-  {
+    totalIndicadoresMapeados: 0,
+  };
+}
+
+function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
+  if (cidade.ehJoinville) {
+    return {
+      id: 'idgm-2024',
+      nome: 'IDGM 2024 (Macroplan)',
+      sigla: 'IDGM',
+      edicao: '2024',
+      fonte: 'Macroplan — Desafios da Gestão Municipal (DGM 2024)',
+      escopo: 'Nacional',
+      statusIntegracao: 'snapshot_oficial',
+      statusLabel: 'Snapshot oficial resumido',
+      posicaoResumo: '#22 BR · 2º em Saúde · 1º em IDEB EF II',
+      scoreOficial: 0.681,
+      scoreTextoOficial: '0,681',
+      escalaTexto: 'Escala 0,000 a 1,000 · 100 maiores municípios brasileiros',
+      destaques: [
+        '2º lugar nacional em Saúde (DGM 2024)',
+        '1º lugar nacional no IDEB Anos Finais (EF II)',
+        'Microdados completos por indicador pendentes de importação CSV',
+      ],
+      avisoMetodologico:
+        'Exibindo exclusivamente o snapshot oficial auditado do relatório DGM 2024 (Macroplan) para Joinville (#22 BR · nota 0,681 · 2º em Saúde · 1º em IDEB EF II). A base tabular completa dos 15 indicadores do DGM ainda não foi importada; nenhum valor municipal adicional foi inventado.',
+      abaIndicesDestino: 'importar',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: 4,
+    };
+  }
+
+  return {
     id: 'idgm-2024',
     nome: 'IDGM 2024 (Macroplan)',
     sigla: 'IDGM',
     edicao: '2024',
     fonte: 'Macroplan — Desafios da Gestão Municipal (DGM 2024)',
     escopo: 'Nacional',
-    statusIntegracao: 'snapshot_oficial',
-    statusLabel: 'Snapshot oficial resumido',
-    posicaoResumo: '#22 BR · 2º em Saúde · 1º em IDEB EF II',
-    scoreOficial: 0.681,
-    scoreTextoOficial: '0,681',
+    statusIntegracao: 'sem_dado_cidade',
+    statusLabel: SEM_DADO_OFICIAL_INDICE,
+    posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+    scoreOficial: null,
+    scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,000 a 1,000 · 100 maiores municípios brasileiros',
     destaques: [
-      '2º lugar nacional em Saúde (DGM 2024)',
-      '1º lugar nacional no IDEB Anos Finais (EF II)',
-      'Microdados completos por indicador pendentes de importação CSV',
+      `Base tabular completa do Top 100 DGM 2024 ainda não importada para ${cidade.nome}/${cidade.uf}`,
+      'Apenas o snapshot auditado de Joinville está carregado no momento',
     ],
-    avisoMetodologico:
-      'Exibindo exclusivamente o snapshot oficial auditado do relatório DGM 2024 (Macroplan) para Joinville (#22 BR · nota 0,681 · 2º em Saúde · 1º em IDEB EF II). A base tabular completa dos 15 indicadores do DGM ainda não foi importada; nenhum valor municipal adicional foi inventado.',
+    avisoMetodologico: `Atualmente o CitInsight possui carregado apenas o snapshot oficial auditado de Joinville no relatório DGM 2024 (Macroplan). Para ${cidade.nome}/${cidade.uf}, exibe-se explicitamente "${SEM_DADO_OFICIAL_INDICE}" até a importação da planilha oficial do Top 100 DGM.`,
     abaIndicesDestino: 'importar',
     suportaWhatIf: false,
-    totalIndicadoresMapeados: 4,
-  },
+    totalIndicadoresMapeados: 0,
+  };
+}
+
+const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
   {
     id: 'clp-2025',
     nome: 'CLP 2025 (Competitividade)',
@@ -326,7 +548,8 @@ export const INDICES_HOME_CATALOGO: IndiceHomeCatalogoItem[] = [
     posicaoResumo: 'Pendente de carga oficial',
     scoreOficial: null,
     scoreTextoOficial: 'Pendente de carga oficial',
-    escalaTexto: '6 pilares (Governança, Educação, Saúde, Infraestrutura, Sustentabilidade, Desenvolvimento)',
+    escalaTexto:
+      '6 pilares (Governança, Educação, Saúde, Infraestrutura, Sustentabilidade, Desenvolvimento)',
     destaques: [
       'Aguardando carga da planilha/extrato oficial do portal IGMA',
       'Zero dados sintéticos exibidos em produção',
@@ -362,13 +585,37 @@ export const INDICES_HOME_CATALOGO: IndiceHomeCatalogoItem[] = [
   },
 ];
 
-export function getIndiceCatalogoById(id: IndiceHomeId): IndiceHomeCatalogoItem {
-  return (
-    INDICES_HOME_CATALOGO.find((item) => item.id === id) ?? INDICES_HOME_CATALOGO[0]
-  );
+export function getIndicesCatalogoParaCidade(
+  cidade: CidadeReferencia = JOINVILLE_PADRAO
+): IndiceHomeCatalogoItem[] {
+  return [
+    buildIpsCatalogoItem(cidade),
+    buildCscCatalogoItem(cidade),
+    buildIegmCatalogoItem(cidade),
+    buildIdgmCatalogoItem(cidade),
+    ...INDICES_PENDENTES_CATALOGO,
+  ];
 }
 
-function calcularBoundsIndicadorIps(ind: ApiIpsIndicador): {
+export const INDICES_HOME_CATALOGO: IndiceHomeCatalogoItem[] =
+  getIndicesCatalogoParaCidade(JOINVILLE_PADRAO);
+
+export function getIndiceCatalogoParaCidade(
+  id: IndiceHomeId,
+  cidade: CidadeReferencia = JOINVILLE_PADRAO
+): IndiceHomeCatalogoItem {
+  const lista = getIndicesCatalogoParaCidade(cidade);
+  return lista.find((item) => item.id === id) ?? lista[0];
+}
+
+export function getIndiceCatalogoById(id: IndiceHomeId): IndiceHomeCatalogoItem {
+  return getIndiceCatalogoParaCidade(id, JOINVILLE_PADRAO);
+}
+
+function calcularBoundsIndicadorIps(
+  ind: ApiIpsIndicador,
+  valorExtra?: number | null
+): {
   min: number;
   max: number;
   step: number;
@@ -376,6 +623,7 @@ function calcularBoundsIndicadorIps(ind: ApiIpsIndicador): {
   const observados: number[] = [];
   const candidatos = [
     ind.valor_atual,
+    valorExtra ?? null,
     ind.mediana_brasil,
     ind.mediana_uf,
     ind.mediana_porte_500k_1m,
@@ -430,75 +678,199 @@ function calcularBoundsIndicadorIps(ind: ApiIpsIndicador): {
   return { min: roundedMin, max: roundedMax, step };
 }
 
-function buildIpsIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
-  return IPS_INDICADORES_ATIVOS.map((ind) => {
-    const tema = TEMA_POR_IPS_CODIGO.get(ind.codigo);
-    const sobrepostosSet = new Set<string>(ind.sobreposicao_indices ?? []);
-    if (tema) {
-      if (tema.csc.length > 0) sobrepostosSet.add('CSC 2026');
-      if (tema.iegm.length > 0) sobrepostosSet.add('IEGM TCE-SC');
-    }
-    const indicesSobrepostos = Array.from(sobrepostosSet);
-    const valorOficial = ind.valor_atual;
-    const { min, max, step } = calcularBoundsIndicadorIps(ind);
-    const simulavel = valorOficial !== null && Number.isFinite(valorOficial);
+const COMPONENTES_IPS_META: ReadonlyArray<{
+  codigo: string;
+  nome: string;
+  dimensao: string;
+  pastaPrincipal: string;
+}> = [
+  {
+    codigo: 'nutricao',
+    nome: 'Nutrição e Cuidados Médicos Básicos',
+    dimensao: 'Necessidades Humanas Básicas',
+    pastaPrincipal: 'SES',
+  },
+  {
+    codigo: 'agua_saneamento',
+    nome: 'Água e Saneamento',
+    dimensao: 'Necessidades Humanas Básicas',
+    pastaPrincipal: 'CAJ',
+  },
+  {
+    codigo: 'moradia',
+    nome: 'Moradia',
+    dimensao: 'Necessidades Humanas Básicas',
+    pastaPrincipal: 'SEHAB',
+  },
+  {
+    codigo: 'seguranca_pessoal',
+    nome: 'Segurança Pessoal',
+    dimensao: 'Necessidades Humanas Básicas',
+    pastaPrincipal: 'SEPROT',
+  },
+  {
+    codigo: 'conhecimento_basico',
+    nome: 'Acesso ao Conhecimento Básico',
+    dimensao: 'Fundamentos do Bem-estar',
+    pastaPrincipal: 'SED',
+  },
+  {
+    codigo: 'info_comunicacao',
+    nome: 'Acesso à Informação e Comunicação',
+    dimensao: 'Fundamentos do Bem-estar',
+    pastaPrincipal: 'SITEC',
+  },
+  {
+    codigo: 'saude_bem_estar',
+    nome: 'Saúde e Bem-estar',
+    dimensao: 'Fundamentos do Bem-estar',
+    pastaPrincipal: 'SES',
+  },
+  {
+    codigo: 'meio_ambiente',
+    nome: 'Qualidade do Meio Ambiente',
+    dimensao: 'Fundamentos do Bem-estar',
+    pastaPrincipal: 'SAMA',
+  },
+  {
+    codigo: 'direitos_individuais',
+    nome: 'Direitos Individuais',
+    dimensao: 'Oportunidades',
+    pastaPrincipal: 'SAS',
+  },
+  {
+    codigo: 'liberdades_individuais',
+    nome: 'Liberdades Individuais e de Escolha',
+    dimensao: 'Oportunidades',
+    pastaPrincipal: 'SEGOV',
+  },
+  {
+    codigo: 'inclusao_social',
+    nome: 'Inclusão Social',
+    dimensao: 'Oportunidades',
+    pastaPrincipal: 'SAS',
+  },
+  {
+    codigo: 'educacao_superior',
+    nome: 'Acesso à Educação Superior',
+    dimensao: 'Oportunidades',
+    pastaPrincipal: 'SED',
+  },
+];
 
-    return {
-      id: `ips-${ind.codigo}`,
-      codigo: ind.codigo,
-      nome: ind.nome,
-      grupo: ind.dimensao,
-      subgrupo: ind.componente,
-      pastaPrincipal: ind.pasta_principal,
-      pastasCorresponsaveis: ind.pastas_corresponsaveis ?? [],
-      fonte: tema ? `IPS Brasil 2026 · ${tema.fonteNormalizada}` : 'IPS Brasil 2026 (Imazon)',
-      anoReferencia: '2026',
-      unidade: ind.unidade,
-      polaridade: ind.polaridade,
-      sobreposto: indicesSobrepostos.length > 0,
-      indicesSobrepostos,
-      simulavel,
-      motivoNaoSimulavel: simulavel ? undefined : 'Sem dado numérico para simulação',
-      valorOficial,
-      valorOficialTexto: formatarValorIndicador(valorOficial, ind.unidade),
-      referenciaAuxiliar:
-        ind.delta_2024_atual !== null
-          ? `Δ 2024→2026: ${ind.delta_2024_atual >= 0 ? '+' : ''}${formatarNumeroPtBr(
-              ind.delta_2024_atual,
-              2
-            )}`
+function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
+  if (!cidade.ips2026) return [];
+
+  // Joinville ou qualquer um dos 12 pares com os 57 microdados oficiais no snapshot
+  const microdadosPar = cidade.ehJoinville ? null : getMicrodadosIps2026Cidade(cidade);
+  if (cidade.ehJoinville || microdadosPar) {
+    return IPS_INDICADORES_ATIVOS.map((ind) => {
+      const tema = TEMA_POR_IPS_CODIGO.get(ind.codigo);
+      const sobrepostosSet = new Set<string>(ind.sobreposicao_indices ?? []);
+      if (tema) {
+        if (tema.csc.length > 0) sobrepostosSet.add('CSC 2026');
+        if (tema.iegm.length > 0) sobrepostosSet.add('IEGM TCE-SC');
+      }
+      const indicesSobrepostos = Array.from(sobrepostosSet);
+      const valorOficial = cidade.ehJoinville
+        ? ind.valor_atual
+        : (microdadosPar?.[ind.codigo] ?? null);
+      const { min, max, step } = calcularBoundsIndicadorIps(ind, valorOficial);
+      const simulavel = valorOficial !== null && Number.isFinite(valorOficial);
+
+      return {
+        id: `ips-${ind.codigo}`,
+        codigo: ind.codigo,
+        nome: ind.nome,
+        grupo: ind.dimensao,
+        subgrupo: ind.componente,
+        pastaPrincipal: ind.pasta_principal,
+        pastasCorresponsaveis: ind.pastas_corresponsaveis ?? [],
+        fonte: tema ? `IPS Brasil 2026 · ${tema.fonteNormalizada}` : 'IPS Brasil 2026 (Imazon)',
+        anoReferencia: '2026',
+        unidade: ind.unidade,
+        polaridade: ind.polaridade,
+        sobreposto: indicesSobrepostos.length > 0,
+        indicesSobrepostos,
+        simulavel,
+        motivoNaoSimulavel: simulavel ? undefined : 'Sem dado numérico para simulação',
+        valorOficial,
+        valorOficialTexto: formatarValorIndicador(valorOficial, ind.unidade),
+        referenciaAuxiliar: cidade.ehJoinville
+          ? ind.delta_2024_atual !== null
+            ? `Δ 2024→2026: ${ind.delta_2024_atual >= 0 ? '+' : ''}${formatarNumeroPtBr(
+                ind.delta_2024_atual,
+                2
+              )}`
+            : null
+          : `Ref. Joinville/SC: ${formatarValorIndicador(ind.valor_atual, ind.unidade)}`,
+        sliderMin: min,
+        sliderMax: max,
+        sliderStep: step,
+        termometroPorte: simulavel
+          ? {
+              valorOficial: valorOficial as number,
+              mediana: ind.mediana_porte_500k_1m,
+              p80: ind.p80_porte_500k_1m,
+              rank: cidade.ehJoinville ? ind.rank_porte_500k_1m : null,
+              total: ind.total_porte_500k_1m || IPS_TOTAL_PORTE,
+              minEscala: min,
+              maxEscala: max,
+              polaridade: ind.polaridade,
+            }
           : null,
-      sliderMin: min,
-      sliderMax: max,
-      sliderStep: step,
-      termometroPorte: simulavel
-        ? {
-            valorOficial: valorOficial as number,
-            mediana: ind.mediana_porte_500k_1m,
-            p80: ind.p80_porte_500k_1m,
-            rank: ind.rank_porte_500k_1m,
-            total: ind.total_porte_500k_1m || IPS_TOTAL_PORTE,
-            minEscala: min,
-            maxEscala: max,
-            polaridade: ind.polaridade,
-          }
-        : null,
-      termometroBrasil: simulavel
-        ? {
-            valorOficial: valorOficial as number,
-            medianaBrasil: ind.mediana_brasil,
-            posicaoGeral: IPS_RANK_BR,
-            totalGeral: IPS_TOTAL_BR,
-            minEscala: min,
-            maxEscala: max,
-            polaridade: ind.polaridade,
-          }
-        : null,
+        termometroBrasil: simulavel
+          ? {
+              valorOficial: valorOficial as number,
+              medianaBrasil: ind.mediana_brasil,
+              posicaoGeral: cidade.ips2026?.posicaoBrasil ?? null,
+              totalGeral: cidade.ips2026?.totalBrasil ?? IPS_TOTAL_BR,
+              minEscala: min,
+              maxEscala: max,
+              polaridade: ind.polaridade,
+            }
+          : null,
+      };
+    });
+  }
+
+  // Cidade presente no ranking oficial IPS 2026 (com 12 componentes oficiais), mas sem os 57 microdados individuais
+  const compValores = cidade.ips2026.componentes;
+  return COMPONENTES_IPS_META.map((comp) => {
+    const val = compValores[comp.codigo] ?? null;
+    const valJoinville =
+      IPS_2026?.municipio_foco.componentes.find((c) => c.codigo === comp.codigo)?.valor ?? null;
+    return {
+      id: `ips-comp-${comp.codigo}`,
+      codigo: comp.codigo.toUpperCase(),
+      nome: comp.nome,
+      grupo: comp.dimensao,
+      subgrupo: 'Componente oficial IPS 2026 (0–100)',
+      pastaPrincipal: comp.pastaPrincipal,
+      pastasCorresponsaveis: [],
+      fonte: 'IPS Brasil 2026 (Imazon)',
+      anoReferencia: '2026',
+      unidade: 'nota',
+      polaridade: 'maior_melhor',
+      sobreposto: false,
+      indicesSobrepostos: [],
+      simulavel: false,
+      motivoNaoSimulavel: `Microdados individuais para simulação What-If estão carregados para Joinville e os 12 pares de referência; exibindo o componente oficial de ${cidade.nome}/${cidade.uf}.`,
+      valorOficial: val,
+      valorOficialTexto: val !== null ? `${formatarNumeroPtBr(val, 2)} pts` : '—',
+      referenciaAuxiliar:
+        valJoinville !== null
+          ? `Joinville/SC: ${formatarNumeroPtBr(valJoinville, 2)} pts`
+          : null,
+      termometroPorte: null,
+      termometroBrasil: null,
     };
   });
 }
 
-function buildCscIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
+function buildCscIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
+  if (!cidade.csc2026) return [];
+
   return CSC_INDICADORES_2026.map((ind) => {
     const tema = TEMA_POR_CSC_ID.get(ind.id);
     const sobrepostos: string[] = [];
@@ -522,8 +894,7 @@ function buildCscIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
       sobreposto: sobrepostos.length > 0,
       indicesSobrepostos: sobrepostos,
       simulavel: false,
-      motivoNaoSimulavel:
-        'Sem dado numérico para simulação — o PDF oficial CSC 2026 não publica valores municipais individuais por indicador.',
+      motivoNaoSimulavel: `Sem dado numérico para simulação — o PDF oficial CSC 2026 não publica valores individuais por indicador para ${cidade.nome}/${cidade.uf}.`,
       valorOficial: null,
       valorOficialTexto: 'Restrita / PDF sem nota',
       referenciaAuxiliar: ind.valorReferencia
@@ -535,7 +906,9 @@ function buildCscIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
   });
 }
 
-function buildIegmIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
+function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
+  if (!cidade.ehJoinville) return [];
+
   return IEGM.sc_dimensoes_2023_2024.map((dim) => {
     const temasLigados = MATRIZ_UNIFICADA_RESUMO.temas.filter((t) =>
       t.iegm.some((item) => item.codigo === dim.codigo)
@@ -580,7 +953,9 @@ function buildIegmIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
   });
 }
 
-function buildIdgmIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
+function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
+  if (!cidade.ehJoinville) return [];
+
   return [
     {
       id: 'idgm-geral',
@@ -677,25 +1052,29 @@ function buildIdgmIndicadoresDetalhe(): IndicadorIndiceDetalhe[] {
   ];
 }
 
-const CACHE_INDICADORES: Partial<Record<IndiceHomeId, IndicadorIndiceDetalhe[]>> = {};
+const CACHE_INDICADORES = new Map<string, IndicadorIndiceDetalhe[]>();
 
-export function getIndicadoresDoIndice(indiceId: IndiceHomeId): IndicadorIndiceDetalhe[] {
-  if (CACHE_INDICADORES[indiceId]) {
-    return CACHE_INDICADORES[indiceId]!;
-  }
+export function getIndicadoresDoIndiceParaCidade(
+  indiceId: IndiceHomeId,
+  cidade: CidadeReferencia = JOINVILLE_PADRAO
+): IndicadorIndiceDetalhe[] {
+  const cacheKey = `${cidade.chave}::${indiceId}`;
+  const cached = CACHE_INDICADORES.get(cacheKey);
+  if (cached) return cached;
+
   let lista: IndicadorIndiceDetalhe[] = [];
   switch (indiceId) {
     case 'ips-2026':
-      lista = buildIpsIndicadoresDetalhe();
+      lista = buildIpsIndicadoresDetalhe(cidade);
       break;
     case 'csc-2026':
-      lista = buildCscIndicadoresDetalhe();
+      lista = buildCscIndicadoresDetalhe(cidade);
       break;
     case 'iegm-2024':
-      lista = buildIegmIndicadoresDetalhe();
+      lista = buildIegmIndicadoresDetalhe(cidade);
       break;
     case 'idgm-2024':
-      lista = buildIdgmIndicadoresDetalhe();
+      lista = buildIdgmIndicadoresDetalhe(cidade);
       break;
     case 'clp-2025':
     case 'igma':
@@ -703,8 +1082,12 @@ export function getIndicadoresDoIndice(indiceId: IndiceHomeId): IndicadorIndiceD
       lista = [];
       break;
   }
-  CACHE_INDICADORES[indiceId] = lista;
+  CACHE_INDICADORES.set(cacheKey, lista);
   return lista;
+}
+
+export function getIndicadoresDoIndice(indiceId: IndiceHomeId): IndicadorIndiceDetalhe[] {
+  return getIndicadoresDoIndiceParaCidade(indiceId, JOINVILLE_PADRAO);
 }
 
 function normalizarValorIps(
@@ -721,22 +1104,24 @@ function normalizarValorIps(
   return Math.max(0, Math.min(100, raw));
 }
 
-const DIMENSOES_IPS_META: Array<{ codigo: string; nome: string; sigla: string }> = [
+const DIMENSOES_IPS_META: Array<{ codigo: 'nhb' | 'fbe' | 'opo'; nome: string; sigla: string }> = [
   { codigo: 'nhb', nome: 'Necessidades Humanas Básicas', sigla: 'NHB' },
-  { codigo: 'fbe', nome: 'Fundamentos para o Bem-estar', sigla: 'FBE' },
+  { codigo: 'fbe', nome: 'Fundamentos do Bem-estar', sigla: 'FBE' },
   { codigo: 'opo', nome: 'Oportunidades', sigla: 'OPO' },
 ];
 
 export function calcularSimulacaoIps(
   indicadores: IndicadorIndiceDetalhe[],
-  overrides: Record<string, number>
+  overrides: Record<string, number>,
+  cidade: CidadeReferencia = JOINVILLE_PADRAO
 ): SimulacaoIpsResultado {
-  const dimBaselineMap = new Map<string, number>();
-  for (const dim of IPS_2026?.municipio_foco.dimensoes ?? []) {
-    if (dim.valor !== null && dim.valor !== undefined) {
-      dimBaselineMap.set(dim.nome, dim.valor);
-    }
-  }
+  const ipsResumo = cidade.ips2026;
+  const scoreBase = ipsResumo?.ipsScore ?? IPS_SCORE_OFICIAL_2026;
+  const dimBaselineByCodigo: Record<'nhb' | 'fbe' | 'opo', number> = {
+    nhb: ipsResumo?.nhb ?? 81.38,
+    fbe: ipsResumo?.fbe ?? 75.93,
+    opo: ipsResumo?.opo ?? 52.48,
+  };
 
   let qtdAlterados = 0;
 
@@ -766,7 +1151,7 @@ export function calcularSimulacaoIps(
   }
 
   const dimensoes: SimulacaoIpsDimensao[] = DIMENSOES_IPS_META.map((meta) => {
-    const valorOficial = dimBaselineMap.get(meta.nome) ?? 0;
+    const valorOficial = dimBaselineByCodigo[meta.codigo];
     const compMap = porDimensao.get(meta.nome);
     let deltaDim = 0;
     if (compMap && compMap.size > 0) {
@@ -795,13 +1180,13 @@ export function calcularSimulacaoIps(
 
   const scoreSimulado =
     qtdAlterados === 0
-      ? IPS_SCORE_OFICIAL_2026
-      : Math.max(0, Math.min(100, IPS_SCORE_OFICIAL_2026 + deltaTotal));
+      ? scoreBase
+      : Math.max(0, Math.min(100, scoreBase + deltaTotal));
 
   return {
-    scoreOficial: IPS_SCORE_OFICIAL_2026,
+    scoreOficial: scoreBase,
     scoreSimulado,
-    deltaScore: scoreSimulado - IPS_SCORE_OFICIAL_2026,
+    deltaScore: scoreSimulado - scoreBase,
     qtdAlterados,
     dimensoes,
   };

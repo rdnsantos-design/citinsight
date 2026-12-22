@@ -17,6 +17,7 @@ import {
   resolverAnosPorIndicador,
 } from '../utils/benchmarkStats';
 import { ConfiancaBadge } from './ConfiancaBadge';
+import { AvisoModeloReferenciaBanner } from './SeletorCidade';
 
 interface RelatorioFepeseViewProps {
   mode: DataSourceMode;
@@ -176,6 +177,9 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
           Imprimir / Salvar PDF (FEPESE)
         </button>
       </div>
+
+      {/* Aviso discreto quando cidade ativa não for Joinville */}
+      <AvisoModeloReferenciaBanner />
 
       {/* Documento Executivo Imprimível */}
       <article className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 print:border-0 print:p-0 print:rounded-none space-y-8">
