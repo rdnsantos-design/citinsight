@@ -36,7 +36,7 @@ type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
 type FiltroStatusEsteira = 'TODOS' | StatusEsteiraOperacional;
 type FiltroStatusAlvo = 'TODOS' | StatusAlvoGap;
-type FiltroCoberturaLacuna = 'TODOS' | 'LACUNA' | 'COBERTO';
+type FiltroCoberturaLacuna = 'TODOS' | 'PRONTO' | 'BACKLOG_FEPESE' | 'INEXISTENTE';
 type FiltroIndiceLacuna = 'TODOS' | IndiceLacunaId;
 
 const ROTULO_NIVEL_IMPACTO: Record<NivelImpactoOperacional, string> = {
@@ -1327,7 +1327,7 @@ export const GovernancaView: React.FC = () => {
             </div>
           </section>
 
-          {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES) ==================== */}
+          {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES — 3 ESTADOS) ==================== */}
           <section
             aria-label="Lacunas Operacionais FEPESE versus Índices"
             className="space-y-4"
@@ -1335,13 +1335,12 @@ export const GovernancaView: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Lacunas Operacionais (FEPESE / Joinville 360 × Índices Oficiais)
+                  Cobertura dos Índices na FEPESE (3 Estados: Pronto · Backlog · Inexistente)
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Cruzamento dos 4 índices carregados (IPS 2026, CSC 2026, IEGM e IDGM 2024) com os{' '}
-                  {lacunasOperacionais.totais.totalVinculosBase} vínculos reais de{' '}
-                  <span className="font-mono">vinculo_operacional_estrategico</span> ·{' '}
-                  {lacunasOperacionais.fonteVinculos}
+                  Classificação dos {lacunasOperacionais.totais.totalAnalisado} indicadores de IPS
+                  2026, CSC 2026, IEGM e IDGM 2024 contra o escopo real FEPESE (141 prontas · 276 em
+                  banco/backlog) · {lacunasOperacionais.fonteVinculos}
                 </p>
               </div>
               {(filtroCoberturaLacuna !== 'TODOS' ||
@@ -1361,7 +1360,7 @@ export const GovernancaView: React.FC = () => {
               )}
             </div>
 
-            {/* KPIs Totais Reais */}
+            {/* KPIs dos 3 Estados Reais */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white border border-slate-200 rounded-xl p-4">
                 <p className="text-xs font-medium text-slate-500">Total Analisado</p>
@@ -1374,60 +1373,58 @@ export const GovernancaView: React.FC = () => {
               </div>
 
               <div className="bg-white border border-emerald-200 rounded-xl p-4">
-                <p className="text-xs font-medium text-emerald-800">
-                  Cobertos (≥ 1 vínculo FEPESE)
-                </p>
+                <p className="text-xs font-medium text-emerald-800">Implementados (PRONTO)</p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-emerald-700">
-                  {lacunasOperacionais.totais.cobertos}{' '}
+                  {lacunasOperacionais.totais.prontos}{' '}
                   <span className="text-sm font-semibold text-emerald-600">
-                    ({lacunasOperacionais.totais.cobertosPct.toLocaleString('pt-BR')}%)
+                    ({lacunasOperacionais.totais.prontosPct.toLocaleString('pt-BR')}%)
                   </span>
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Indicadores com painel operacional vinculado
+                  Painel operacional já entregue pela FEPESE
+                </p>
+              </div>
+
+              <div className="bg-white border border-amber-200 rounded-xl p-4">
+                <p className="text-xs font-medium text-amber-800">
+                  Mapeados em Backlog (BACKLOG_FEPESE)
+                </p>
+                <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-amber-700">
+                  {lacunasOperacionais.totais.backlogFepese}{' '}
+                  <span className="text-sm font-semibold text-amber-600">
+                    ({lacunasOperacionais.totais.backlogFepesePct.toLocaleString('pt-BR')}%)
+                  </span>
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Pergunta mapeada (banco/backlog), sem painel ainda
                 </p>
               </div>
 
               <div className="bg-white border border-rose-200 rounded-xl p-4">
                 <p className="text-xs font-medium text-rose-800">
-                  Lacunas Operacionais (0 vínculos)
+                  Inexistentes (INEXISTENTE)
                 </p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-rose-700">
-                  {lacunasOperacionais.totais.lacunas}{' '}
+                  {lacunasOperacionais.totais.inexistentes}{' '}
                   <span className="text-sm font-semibold text-rose-600">
-                    ({lacunasOperacionais.totais.lacunasPct.toLocaleString('pt-BR')}%)
+                    ({lacunasOperacionais.totais.inexistentesPct.toLocaleString('pt-BR')}%)
                   </span>
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Sem painel FEPESE / Joinville 360 vinculado
-                </p>
-              </div>
-
-              <div className="bg-teal-50/60 border border-teal-200 rounded-xl p-4">
-                <p className="text-xs font-semibold text-teal-900">
-                  Destaque SITEC (Pasta Principal)
-                </p>
-                <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-teal-900">
-                  {lacunasOperacionais.sitecResumo?.cobertos ?? 0} /{' '}
-                  {lacunasOperacionais.sitecResumo?.total ?? 0}{' '}
-                  <span className="text-sm font-semibold text-teal-700">
-                    (
-                    {(lacunasOperacionais.sitecResumo?.cobertosPct ?? 0).toLocaleString('pt-BR')}%)
-                  </span>
-                </p>
-                <p className="mt-1 text-[11px] text-teal-800">
-                  {lacunasOperacionais.sitecResumo?.lacunas ?? 0} lacunas operacionais em SITEC
+                  Precisa ser construído · SITEC:{' '}
+                  {lacunasOperacionais.sitecResumo?.inexistentes ?? 0}/
+                  {lacunasOperacionais.sitecResumo?.total ?? 0}
                 </p>
               </div>
             </div>
 
-            {/* Resumo por Índice e por Pasta */}
+            {/* Resumo por Índice e por Pasta (3 Estados) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Por Índice */}
               <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-                    Cobertos vs. Lacunas por Índice
+                    3 Estados por Índice
                   </h3>
                   <span className="text-[11px] text-slate-500">Clique para filtrar</span>
                 </div>
@@ -1449,22 +1446,35 @@ export const GovernancaView: React.FC = () => {
                             : 'border-slate-200 hover:border-slate-300 bg-white'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-slate-900">{grupo.rotulo}</span>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="font-semibold text-slate-900">
+                            {grupo.rotulo}{' '}
+                            <span className="font-mono text-[11px] font-normal text-slate-400">
+                              ({grupo.total})
+                            </span>
+                          </span>
                           <span className="font-mono tabular-nums text-[11px]">
                             <span className="font-semibold text-emerald-700">
-                              {grupo.cobertos} cob. ({grupo.cobertosPct.toLocaleString('pt-BR')}%)
+                              {grupo.prontos} pr.
                             </span>
-                            <span className="text-slate-300 mx-1.5">·</span>
+                            <span className="text-slate-300 mx-1">·</span>
+                            <span className="font-semibold text-amber-700">
+                              {grupo.backlogFepese} bkl.
+                            </span>
+                            <span className="text-slate-300 mx-1">·</span>
                             <span className="font-semibold text-rose-700">
-                              {grupo.lacunas} lac. ({grupo.lacunasPct.toLocaleString('pt-BR')}%)
+                              {grupo.inexistentes} inx.
                             </span>
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full rounded-full bg-rose-100 overflow-hidden">
+                        <div className="mt-1.5 h-1.5 w-full rounded-full bg-rose-100 overflow-hidden flex">
                           <div
-                            className="h-full bg-emerald-600 rounded-full"
-                            style={{ width: `${grupo.cobertosPct}%` }}
+                            className="h-full bg-emerald-600"
+                            style={{ width: `${grupo.prontosPct}%` }}
+                          />
+                          <div
+                            className="h-full bg-amber-500"
+                            style={{ width: `${grupo.backlogFepesePct}%` }}
                           />
                         </div>
                       </button>
@@ -1477,7 +1487,7 @@ export const GovernancaView: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-                    Cobertos vs. Lacunas por Pasta ({lacunasOperacionais.porPasta.length} Pastas)
+                    3 Estados por Pasta ({lacunasOperacionais.porPasta.length} Pastas)
                   </h3>
                   <span className="text-[11px] text-teal-800 font-medium">SITEC em destaque</span>
                 </div>
@@ -1515,18 +1525,34 @@ export const GovernancaView: React.FC = () => {
                           </span>
                         </div>
                         <span className="font-mono tabular-nums text-[11px] whitespace-nowrap shrink-0">
-                          <span className="font-semibold text-emerald-700">
-                            {pasta.cobertos} cob.
-                          </span>
-                          <span className="text-slate-300 mx-1.5">·</span>
                           <span
                             className={
-                              pasta.lacunas > 0
+                              pasta.prontos > 0
+                                ? 'font-semibold text-emerald-700'
+                                : 'text-slate-400'
+                            }
+                          >
+                            {pasta.prontos} pr.
+                          </span>
+                          <span className="text-slate-300 mx-1">·</span>
+                          <span
+                            className={
+                              pasta.backlogFepese > 0
+                                ? 'font-semibold text-amber-700'
+                                : 'text-slate-400'
+                            }
+                          >
+                            {pasta.backlogFepese} bkl.
+                          </span>
+                          <span className="text-slate-300 mx-1">·</span>
+                          <span
+                            className={
+                              pasta.inexistentes > 0
                                 ? 'font-semibold text-rose-700'
                                 : 'text-slate-400'
                             }
                           >
-                            {pasta.lacunas} lac.
+                            {pasta.inexistentes} inx.
                           </span>
                         </span>
                       </button>
@@ -1536,20 +1562,21 @@ export const GovernancaView: React.FC = () => {
               </div>
             </div>
 
-            {/* Filtros simples + Tabela de Lacunas Operacionais */}
+            {/* Filtros simples (4 opções + Índice + Pasta) + Tabela */}
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <div
                     role="group"
-                    aria-label="Filtrar por cobertura operacional"
-                    className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                    aria-label="Filtrar por estado de cobertura FEPESE"
+                    className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
                   >
                     {(
                       [
                         ['TODOS', 'Todos'],
-                        ['LACUNA', 'Apenas Lacunas'],
-                        ['COBERTO', 'Apenas Cobertos'],
+                        ['PRONTO', 'Prontos'],
+                        ['BACKLOG_FEPESE', 'Em Backlog (FEPESE)'],
+                        ['INEXISTENTE', 'Inexistentes (Construir)'],
                       ] as const
                     ).map(([valor, rotulo]) => (
                       <button
@@ -1614,8 +1641,8 @@ export const GovernancaView: React.FC = () => {
                         <th className="py-2.5 pl-4 pr-3">Indicador / Tema</th>
                         <th className="py-2.5 px-3 whitespace-nowrap">Índice</th>
                         <th className="py-2.5 px-3 whitespace-nowrap">Pasta</th>
-                        <th className="py-2.5 px-3 whitespace-nowrap">Classificação</th>
-                        <th className="py-2.5 pl-3 pr-4">Vínculos FEPESE / Joinville 360</th>
+                        <th className="py-2.5 px-3 whitespace-nowrap">Estado FEPESE</th>
+                        <th className="py-2.5 pl-3 pr-4">Contexto / Pergunta Estratégica</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-xs">
@@ -1645,36 +1672,46 @@ export const GovernancaView: React.FC = () => {
                               </span>
                             </td>
                             <td className="py-2.5 px-3 align-top whitespace-nowrap">
-                              {item.status === 'COBERTO' ? (
+                              {item.status === 'PRONTO' ? (
                                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800">
-                                  Coberto ({item.qtdVinculos})
+                                  Pronto (FEPESE)
+                                </span>
+                              ) : item.status === 'BACKLOG_FEPESE' ? (
+                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
+                                  Mapeado · Backlog FEPESE
                                 </span>
                               ) : (
                                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
-                                  Lacuna Operacional
+                                  Precisa ser construído
                                 </span>
                               )}
                             </td>
                             <td className="py-2.5 pl-3 pr-4 align-top">
-                              {item.vinculos.length > 0 ? (
-                                <ul className="space-y-1">
+                              <p
+                                className={`text-[11px] leading-relaxed ${
+                                  item.status === 'BACKLOG_FEPESE'
+                                    ? 'text-amber-900'
+                                    : item.status === 'PRONTO'
+                                      ? 'text-slate-700'
+                                      : 'text-slate-500'
+                                }`}
+                              >
+                                {item.notaCobertura}
+                              </p>
+                              {item.vinculos.length > 0 && (
+                                <ul className="mt-1 space-y-0.5">
                                   {item.vinculos.map((v) => (
                                     <li
                                       key={`${v.pasta_sigla}-${v.indicador_operacional}`}
-                                      className="text-[11px] text-slate-700"
+                                      className="text-[10px] text-slate-500"
                                     >
-                                      <span className="font-mono font-semibold text-slate-900">
+                                      <span className="font-mono font-semibold text-slate-700">
                                         {v.pasta_sigla}
                                       </span>{' '}
-                                      · {v.indicador_operacional}{' '}
-                                      <span className="text-slate-400">({v.status_esteira})</span>
+                                      · {v.indicador_operacional} ({v.status_esteira})
                                     </li>
                                   ))}
                                 </ul>
-                              ) : (
-                                <span className="text-[11px] text-slate-400">
-                                  0 vínculos cadastrados em vinculo_operacional_estrategico
-                                </span>
                               )}
                             </td>
                           </tr>

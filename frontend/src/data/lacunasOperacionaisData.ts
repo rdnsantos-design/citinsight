@@ -9,7 +9,7 @@ import type {
 } from '../services/api';
 
 export type IndiceLacunaId = 'ips-2026' | 'csc-2026' | 'iegm-2024' | 'idgm-2024';
-export type StatusCoberturaOperacional = 'COBERTO' | 'LACUNA';
+export type StatusCoberturaOperacional = 'PRONTO' | 'BACKLOG_FEPESE' | 'INEXISTENTE';
 
 export interface VinculoOperacionalRef {
   indicador_operacional: string;
@@ -30,6 +30,7 @@ export interface ItemLacunaOperacional {
   pastaPrincipal: string;
   pastasCorresponsaveis: string[];
   status: StatusCoberturaOperacional;
+  notaCobertura: string;
   qtdVinculos: number;
   vinculos: VinculoOperacionalRef[];
 }
@@ -38,21 +39,25 @@ export interface ResumoCoberturaGrupo {
   chave: string;
   rotulo: string;
   total: number;
-  cobertos: number;
-  cobertosPct: number;
-  lacunas: number;
-  lacunasPct: number;
+  prontos: number;
+  prontosPct: number;
+  backlogFepese: number;
+  backlogFepesePct: number;
+  inexistentes: number;
+  inexistentesPct: number;
   ehSitec?: boolean;
 }
 
 export interface ResultadoLacunasOperacionais {
-  fonteVinculos: 'API ao vivo' | 'Catálogo estrutural (offline)';
+  fonteVinculos: 'API ao vivo' | 'Escopo real FEPESE (PDF 22/12/2026)';
   totais: {
     totalAnalisado: number;
-    cobertos: number;
-    cobertosPct: number;
-    lacunas: number;
-    lacunasPct: number;
+    prontos: number;
+    prontosPct: number;
+    backlogFepese: number;
+    backlogFepesePct: number;
+    inexistentes: number;
+    inexistentesPct: number;
     totalVinculosBase: number;
   };
   porIndice: ResumoCoberturaGrupo[];
@@ -65,7 +70,6 @@ export interface ResultadoLacunasOperacionais {
 /**
  * Cópia fiel das 10 linhas estruturais de `vinculo_operacional_estrategico`
  * (backend/services/matriz_impacto.py::CATALOGO_VINCULOS_OPERACIONAIS_SEED).
- * Usada apenas como fallback quando a API FastAPI não está acessível; nenhum painel FEPESE é inventado.
  */
 export const VINCULOS_OPERACIONAIS_SNAPSHOT: readonly VinculoOperacionalRef[] = [
   {
@@ -157,43 +161,315 @@ const INDICES_ANALISADOS: ReadonlyArray<{ id: IndiceLacunaId; nome: string }> = 
   { id: 'idgm-2024', nome: 'IDGM 2024' },
 ];
 
+interface ClassificacaoFepeseIndicador {
+  status: Exclude<StatusCoberturaOperacional, 'INEXISTENTE'>;
+  nota: string;
+  codigosVinculo?: readonly string[];
+}
+
 /**
- * Equivalência estrita entre IDs dos indicadores/dimensões oficiais carregados
- * e os códigos estratégicos de `vinculo_operacional_estrategico`.
- * Apenas vínculos diretos e auditáveis são relacionados; indicadores fora desta tabela
- * permanecem classificados como Lacuna Operacional (0 vínculos).
+ * Classificação auditável dos indicadores oficiais contra o escopo real da FEPESE
+ * (Joinville 360 — PDF 22/12/2026: 141 perguntas prontas, 11 no banco e 265 em backlog em 9 Pastas).
+ * Indicadores fora desta tabela (incluindo todas as 16 Pastas fora do escopo como CAJ, SAMA, SITEC,
+ * SEPUR, SEHAB, SEINFRA e as lacunas de resultado de SES) recebem explicitamente status INEXISTENTE.
  */
-const INDICADOR_PARA_CODIGOS_ESTRATEGICOS: Readonly<Record<string, readonly string[]>> = {
-  // IPS 2026
-  'ips-esgotamento_sanitario_adequado': ['COLETA_ESGOTO_PCT'],
-  'ips-hospitalizacoes_csap': ['COBERTURA_ATENCAO_BASICA_PCT'],
-  'ips-mortalidade_csap': ['COBERTURA_ATENCAO_BASICA_PCT'],
-  'ips-ideb_ensino_fundamental': ['IDEB_ANOS_FINAIS', 'IDEB_ANOS_INICIAIS'],
+const CLASSIFICACAO_FEPESE_POR_INDICADOR: Readonly<
+  Record<string, ClassificacaoFepeseIndicador>
+> = {
+  // ===== PRONTO (Entregue no dashboard FEPESE — 141 perguntas prontas em SDE, SED, SEPROT, DETRANS, SES, SGP) =====
+  // SDE (55 prontas)
+  'csc-csc_eco_crescimento_empregos': {
+    status: 'PRONTO',
+    nota: 'SDE · Painel entregue no Joinville 360 (empregos formais e mercado de trabalho)',
+  },
+  'csc-csc_eco_crescimento_empresas': {
+    status: 'PRONTO',
+    nota: 'SDE · Painel entregue no Joinville 360 (abertura e estoque de empresas)',
+  },
+  'csc-csc_eco_renda_media_formal': {
+    status: 'PRONTO',
+    nota: 'SDE · Painel entregue no Joinville 360 (renda e massa salarial formal)',
+  },
+  'csc-csc_ino_tempo_abertura_empresas': {
+    status: 'PRONTO',
+    nota: 'SDE · Painel entregue no Joinville 360 (viabilidade e tempo de abertura — Alvará Fácil)',
+    codigosVinculo: ['REDESIM_TEMPO_ABERTURA_HORAS'],
+  },
+  'ips-empregados_ensino_superior': {
+    status: 'PRONTO',
+    nota: 'SDE · Painel entregue no Joinville 360 (emprego formal por escolaridade)',
+  },
+  'ips-mulheres_empregadas_ensino_superior': {
+    status: 'PRONTO',
+    nota: 'SDE · Painel entregue no Joinville 360 (emprego formal qualificado por gênero)',
+  },
 
-  // CSC 2026
-  'csc-csc_san_coleta_esgoto': ['COLETA_ESGOTO_PCT'],
-  'csc-csc_san_tratamento_esgoto': ['COLETA_ESGOTO_PCT'],
-  'csc-csc_san_separacao_esgoto_pluvial': ['COLETA_ESGOTO_PCT'],
-  'csc-csc_edu_ideb_anos_finais': ['IDEB_ANOS_FINAIS'],
-  'csc-csc_ino_tempo_abertura_empresas': ['REDESIM_TEMPO_ABERTURA_HORAS'],
-  'csc-csc_eco_capag': ['RECEITA_ORCAMENTARIA_PER_CAPITA'],
+  // SED (45 prontas)
+  'ips-ideb_ensino_fundamental': {
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (alfabetização, fluxo e desempenho EF)',
+    codigosVinculo: ['IDEB_ANOS_INICIAIS', 'IDEB_ANOS_FINAIS'],
+  },
+  'ips-abandono_ensino_fundamental': {
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (frequência e abandono no Ensino Fundamental)',
+  },
+  'csc-csc_edu_pop_idade_escolar_matriculada': {
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (matrículas na rede municipal)',
+  },
+  'csc-csc_edu_pop_feminina_matriculada': {
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (matrículas escolares por gênero)',
+  },
+  'csc-csc_edu_relacao_aluno_professor': {
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (quadro docente e relação estudante/professor)',
+  },
+  'csc-csc_edu_media_alunos_turma': {
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (enturmação e média de alunos por turma)',
+  },
+  'iegm-i-Educ': {
+    status: 'PRONTO',
+    nota: 'SED · 45 perguntas prontas no Joinville 360 sustentando a dimensão i-Educ',
+    codigosVinculo: ['IDEB_ANOS_INICIAIS', 'IDEB_ANOS_FINAIS'],
+  },
 
-  // IEGM TCE-SC
-  'iegm-i-Amb': ['COLETA_ESGOTO_PCT'],
-  'iegm-i-Saúde': ['COBERTURA_ATENCAO_BASICA_PCT'],
-  'iegm-i-Educ': ['IDEB_ANOS_FINAIS', 'IDEB_ANOS_INICIAIS'],
-  'iegm-i-Fiscal': ['RECEITA_ORCAMENTARIA_PER_CAPITA'],
-  'iegm-i-GovTI': ['PCT_DESPESA_TI_SUBFUNCAO_126'],
+  // SEPROT (23 prontas)
+  'ips-homicidios': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (ocorrências de segurança e violência letal)',
+  },
+  'ips-assassinatos_jovens': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (monitoramento de ocorrências letais)',
+  },
+  'ips-assassinatos_mulheres': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (ocorrências de segurança e violência)',
+  },
+  'csc-csc_seg_homicidios': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (indicadores de homicídios e segurança)',
+  },
+  'csc-csc_seg_feminicidios': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (ocorrências de violência contra a mulher)',
+  },
+  'csc-csc_soc_pop_risco_ameacas_naturais': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (Defesa Civil e áreas de risco)',
+  },
+  'csc-csc_soc_pop_afetada_ameacas_naturais': {
+    status: 'PRONTO',
+    nota: 'SEPROT · Painel entregue no Joinville 360 (ocorrências e população afetada — Defesa Civil)',
+  },
 
-  // IDGM 2024 (snapshot oficial)
-  'idgm-saude': ['COBERTURA_ATENCAO_BASICA_PCT'],
-  'idgm-educacao': ['IDEB_ANOS_FINAIS'],
-  'idgm-demais-areas': ['COLETA_ESGOTO_PCT'],
+  // DETRANS (4 prontas)
+  'ips-mortes_acidente_transporte': {
+    status: 'PRONTO',
+    nota: 'DETRANS · Painel entregue no Joinville 360 (sinistros e óbitos no trânsito)',
+  },
+  'csc-csc_mob_mortes_transito': {
+    status: 'PRONTO',
+    nota: 'DETRANS · Painel entregue no Joinville 360 (segurança viária e mortes no trânsito)',
+  },
+
+  // SES (3 prontas)
+  'csc-csc_sau_prontuario_eletronico': {
+    status: 'PRONTO',
+    nota: 'SES · Painel entregue no Joinville 360 (atendimentos e prontuário eletrônico na rede)',
+  },
+
+  // ===== BACKLOG_FEPESE (Mapeado no banco ou em backlog pela FEPESE — ainda não entregue no painel) =====
+  // SED (4 banco · 42 backlog)
+  'csc-csc_edu_vagas_creche_infantil': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog (fila de creche 0–3 anos e vagas em CEIs)',
+  },
+  'csc-csc_edu_ideb_anos_finais': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog (frequência e avaliação diagnóstica — Anos Finais)',
+    codigosVinculo: ['IDEB_ANOS_FINAIS'],
+  },
+  'idgm-educacao': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog (desempenho IDEB EF II e fluxo escolar)',
+    codigosVinculo: ['IDEB_ANOS_FINAIS'],
+  },
+  'csc-csc_edu_dispositivos_digitais': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog (infraestrutura digital nas escolas)',
+  },
+  'csc-csc_edu_escolas_banda_larga': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog (conectividade nas unidades escolares)',
+  },
+  'csc-csc_soc_edificios_acessiveis_pcd': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SED · Pergunta mapeada em backlog (acessibilidade e estrutura física escolar)',
+  },
+
+  // SES (0 banco · 31 backlog — vacinação, APS, dengue e filas; exclui mortalidade infantil/pré-natal/DCNT)
+  'ips-cobertura_vacinal_polio': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (cobertura vacinal e imunização)',
+  },
+  'csc-csc_sau_imunizacao_total': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (cobertura vacinal / calendário completo)',
+  },
+  'ips-hospitalizacoes_csap': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (cobertura APS, equipes ESF e filas em UBSFs)',
+    codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
+  },
+  'ips-mortalidade_csap': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (atenção primária, dengue e filas assistenciais)',
+    codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
+  },
+  'csc-csc_sau_leitos_hospitalares': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (filas, regulação e capacidade de leitos)',
+  },
+  'csc-csc_sau_medicos_100k': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (equipes médicas e atendimento na APS)',
+  },
+  'csc-csc_sau_enfermagem_100k': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · Pergunta mapeada em backlog (equipes de enfermagem e atenção primária)',
+  },
+  'iegm-i-Saúde': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · 31 perguntas em backlog (cobertura vacinal, APS, dengue e filas)',
+    codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
+  },
+  'idgm-saude': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SES · 31 perguntas em backlog (cobertura vacinal, APS e gestão de filas)',
+    codigosVinculo: ['COBERTURA_ATENCAO_BASICA_PCT'],
+  },
+
+  // SEFAZ (5 banco · 53 backlog · 0 prontas)
+  'csc-csc_eco_capag': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEFAZ · Perguntas no banco/backlog (receitas próprias, LRF e capacidade de pagamento)',
+    codigosVinculo: ['RECEITA_ORCAMENTARIA_PER_CAPITA'],
+  },
+  'csc-csc_eco_despesas_capital': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEFAZ · Perguntas no banco/backlog (execução orçamentária e despesas de capital)',
+  },
+  'csc-csc_eco_reserva_desastres': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEFAZ · Perguntas em backlog (execução orçamentária e reservas fiscais)',
+  },
+  'iegm-i-Fiscal': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEFAZ · 5 perguntas no banco e 53 em backlog (receitas próprias, LRF e execução orçamentária)',
+    codigosVinculo: ['RECEITA_ORCAMENTARIA_PER_CAPITA'],
+  },
+
+  // DETRANS (0 banco · 19 backlog)
+  'csc-csc_mob_automoveis_per_capita': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'DETRANS · Perguntas em backlog (fluidez viária e volume de veículos)',
+  },
+  'csc-csc_mob_veiculos_baixa_emissao': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'DETRANS · Perguntas em backlog (fluidez viária e monitoramento de frota)',
+  },
+
+  // SAS (0 banco · 22 backlog · foco violência contra a mulher / vulnerabilidade)
+  'ips-violencia_mulheres': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SAS · 22 perguntas em backlog (foco em violência contra a mulher e rede de proteção)',
+  },
+  'ips-ivcad': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SAS · Perguntas em backlog (vulnerabilidade socioeconômica e famílias CadÚnico)',
+  },
+  'csc-csc_soc_atualizacao_cadunico': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SAS · Perguntas em backlog (vulnerabilidade social e base CadÚnico)',
+  },
+  'ips-familias_situacao_rua': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SAS · Perguntas em backlog (vulnerabilidade e atendimento socioassistencial)',
+  },
+  'csc-csc_hab_sem_teto': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SAS · Perguntas em backlog (população em situação de rua e vulnerabilidade)',
+  },
+  'csc-csc_soc_despesas_servicos_sociais': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SAS · Perguntas em backlog (proteção social e atendimento à vulnerabilidade)',
+  },
+
+  // SDE (0 banco · 37 backlog)
+  'csc-csc_eco_concentracao_empregos': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SDE · Perguntas em backlog (diversificação setorial da economia local)',
+  },
+  'csc-csc_eco_produto_per_capita': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SDE · Perguntas em backlog (desempenho econômico e PIB municipal)',
+  },
+  'csc-csc_ino_economia_criativa': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SDE · Perguntas em backlog (empreendedorismo, inovação e economia criativa)',
+  },
+
+  // SEPROT (0 banco · 11 backlog)
+  'csc-csc_eco_perdas_desastres_pib': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEPROT · Perguntas em backlog (histórico de impactos e desastres — Defesa Civil)',
+  },
+  'csc-csc_eco_despesas_emergencias': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEPROT · Perguntas em backlog (planejamento e resposta a emergências)',
+  },
+  'csc-csc_hab_propriedades_inundadas': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEPROT · Perguntas em backlog (ocorrências de alagamentos e Defesa Civil)',
+  },
+
+  // SEGOV (0 banco · 34 backlog)
+  'csc-csc_gov_participacao_eleitores': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEGOV · 34 perguntas em backlog (governança institucional e participação cidadã)',
+  },
+  'csc-csc_gov_mulheres_eleitas': {
+    status: 'BACKLOG_FEPESE',
+    nota: 'SEGOV · 34 perguntas em backlog (governança e representatividade)',
+  },
 };
 
 function calcularPct(parte: number, total: number): number {
   if (total <= 0) return 0;
   return Number(((parte / total) * 100).toFixed(1));
+}
+
+function notaInexistenteParaPasta(pasta: string, indiceId: IndiceLacunaId, id: string): string {
+  if (pasta === 'CAJ' || pasta === 'SAMA') {
+    return `${pasta} fora do escopo FEPESE (0 perguntas) — precisa ser construído (água, esgoto, perdas, resíduos, GEE / i-Amb).`;
+  }
+  if (pasta === 'SITEC') {
+    return 'SITEC fora do escopo FEPESE (0 perguntas) — precisa ser construído (banda larga, 4G/5G, serviços digitais / i-GovTI).';
+  }
+  if (pasta === 'SEPUR' || pasta === 'SEHAB' || pasta === 'SEINFRA' || id === 'iegm-i-Cidade') {
+    return `${pasta} sem cobertura operacional FEPESE — precisa ser construído (mobilidade, habitação, obras / i-Cidade).`;
+  }
+  if (pasta === 'SES') {
+    return 'SES (lacuna de resultado fora do escopo FEPESE) — precisa ser construído (mortalidade infantil, pré-natal ou DCNT).';
+  }
+  if (indiceId === 'idgm-2024') {
+    return 'Sem painel integrador planejado na FEPESE — precisa ser construído.';
+  }
+  return `Pasta ${pasta} sem pergunta ou painel planejado pela FEPESE — precisa ser construído.`;
 }
 
 export function calcularLacunasOperacionais(
@@ -223,10 +499,14 @@ export function calcularLacunasOperacionais(
   for (const idx of INDICES_ANALISADOS) {
     const listaInd = getIndicadoresDoIndice(idx.id as IndiceHomeId);
     for (const ind of listaInd) {
-      const codigosMatch = INDICADOR_PARA_CODIGOS_ESTRATEGICOS[ind.id] ?? [];
+      const classificacao = CLASSIFICACAO_FEPESE_POR_INDICADOR[ind.id];
+      const status: StatusCoberturaOperacional = classificacao?.status ?? 'INEXISTENTE';
+      const notaCobertura =
+        classificacao?.nota ?? notaInexistenteParaPasta(ind.pastaPrincipal, idx.id, ind.id);
+
       const vinculosEncontrados: VinculoOperacionalRef[] = [];
       const vistos = new Set<string>();
-      for (const cod of codigosMatch) {
+      for (const cod of classificacao?.codigosVinculo ?? []) {
         for (const v of vinculosPorCodigo.get(cod) ?? []) {
           const chave = `${v.pasta_sigla}|${v.indicador_operacional}`;
           if (!vistos.has(chave)) {
@@ -245,7 +525,8 @@ export function calcularLacunasOperacionais(
         grupo: ind.grupo,
         pastaPrincipal: ind.pastaPrincipal,
         pastasCorresponsaveis: ind.pastasCorresponsaveis,
-        status: vinculosEncontrados.length >= 1 ? 'COBERTO' : 'LACUNA',
+        status,
+        notaCobertura,
         qtdVinculos: vinculosEncontrados.length,
         vinculos: vinculosEncontrados,
       });
@@ -253,50 +534,65 @@ export function calcularLacunasOperacionais(
   }
 
   const totalAnalisado = itens.length;
-  const cobertos = itens.filter((i) => i.status === 'COBERTO').length;
-  const lacunas = totalAnalisado - cobertos;
+  const prontos = itens.filter((i) => i.status === 'PRONTO').length;
+  const backlogFepese = itens.filter((i) => i.status === 'BACKLOG_FEPESE').length;
+  const inexistentes = totalAnalisado - prontos - backlogFepese;
 
   const porIndice: ResumoCoberturaGrupo[] = INDICES_ANALISADOS.map((idx) => {
     const sub = itens.filter((i) => i.indiceId === idx.id);
-    const cob = sub.filter((i) => i.status === 'COBERTO').length;
-    const lac = sub.length - cob;
+    const pr = sub.filter((i) => i.status === 'PRONTO').length;
+    const bk = sub.filter((i) => i.status === 'BACKLOG_FEPESE').length;
+    const inx = sub.length - pr - bk;
     return {
       chave: idx.id,
       rotulo: idx.nome,
       total: sub.length,
-      cobertos: cob,
-      cobertosPct: calcularPct(cob, sub.length),
-      lacunas: lac,
-      lacunasPct: calcularPct(lac, sub.length),
+      prontos: pr,
+      prontosPct: calcularPct(pr, sub.length),
+      backlogFepese: bk,
+      backlogFepesePct: calcularPct(bk, sub.length),
+      inexistentes: inx,
+      inexistentesPct: calcularPct(inx, sub.length),
     };
   });
 
-  const pastaMap = new Map<string, { total: number; cobertos: number }>();
+  const pastaMap = new Map<
+    string,
+    { total: number; prontos: number; backlogFepese: number }
+  >();
   for (const item of itens) {
-    const prev = pastaMap.get(item.pastaPrincipal) ?? { total: 0, cobertos: 0 };
+    const prev = pastaMap.get(item.pastaPrincipal) ?? {
+      total: 0,
+      prontos: 0,
+      backlogFepese: 0,
+    };
     prev.total += 1;
-    if (item.status === 'COBERTO') prev.cobertos += 1;
+    if (item.status === 'PRONTO') prev.prontos += 1;
+    else if (item.status === 'BACKLOG_FEPESE') prev.backlogFepese += 1;
     pastaMap.set(item.pastaPrincipal, prev);
   }
 
   const porPasta: ResumoCoberturaGrupo[] = Array.from(pastaMap.entries())
     .map(([pasta, stats]) => {
-      const lac = stats.total - stats.cobertos;
+      const inx = stats.total - stats.prontos - stats.backlogFepese;
       return {
         chave: pasta,
         rotulo: pasta,
         total: stats.total,
-        cobertos: stats.cobertos,
-        cobertosPct: calcularPct(stats.cobertos, stats.total),
-        lacunas: lac,
-        lacunasPct: calcularPct(lac, stats.total),
+        prontos: stats.prontos,
+        prontosPct: calcularPct(stats.prontos, stats.total),
+        backlogFepese: stats.backlogFepese,
+        backlogFepesePct: calcularPct(stats.backlogFepese, stats.total),
+        inexistentes: inx,
+        inexistentesPct: calcularPct(inx, stats.total),
         ehSitec: pasta === 'SITEC',
       };
     })
     .sort((a, b) => {
       if (a.ehSitec && !b.ehSitec) return -1;
       if (!a.ehSitec && b.ehSitec) return 1;
-      if (b.lacunas !== a.lacunas) return b.lacunas - a.lacunas;
+      if (b.inexistentes !== a.inexistentes) return b.inexistentes - a.inexistentes;
+      if (b.backlogFepese !== a.backlogFepese) return b.backlogFepese - a.backlogFepese;
       return a.rotulo.localeCompare(b.rotulo, 'pt-BR');
     });
 
@@ -306,13 +602,15 @@ export function calcularLacunasOperacionais(
   );
 
   return {
-    fonteVinculos: usaApi ? 'API ao vivo' : 'Catálogo estrutural (offline)',
+    fonteVinculos: usaApi ? 'API ao vivo' : 'Escopo real FEPESE (PDF 22/12/2026)',
     totais: {
       totalAnalisado,
-      cobertos,
-      cobertosPct: calcularPct(cobertos, totalAnalisado),
-      lacunas,
-      lacunasPct: calcularPct(lacunas, totalAnalisado),
+      prontos,
+      prontosPct: calcularPct(prontos, totalAnalisado),
+      backlogFepese,
+      backlogFepesePct: calcularPct(backlogFepese, totalAnalisado),
+      inexistentes,
+      inexistentesPct: calcularPct(inexistentes, totalAnalisado),
       totalVinculosBase: baseVinculos.length,
     },
     porIndice,
@@ -462,4 +760,3 @@ export const CEGUEIRA_OPERACIONAL_FEPESE: readonly ItemCegueiraOperacional[] = [
       'Mortalidade infantil, Pré-natal (7+ consultas) e Mortalidade prematura por DCNT.',
   },
 ];
-
