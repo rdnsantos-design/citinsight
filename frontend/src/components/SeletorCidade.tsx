@@ -256,7 +256,7 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0">
                       {cidade.temMicrodadosIps2026 && cidade.ips2026 && (
                         <span className="rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
-                          What-If
+                          Simular metas
                         </span>
                       )}
                       {selecionada && <Check className="h-4 w-4 text-blue-600" />}

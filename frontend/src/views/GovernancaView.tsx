@@ -365,7 +365,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Governança por Pastas
+            Todas as Pastas (25)
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Pastas da Prefeitura de Joinville — Administração Direta e Indireta (IBGE 4209102), com
@@ -1167,7 +1167,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                     <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
                     <div>
                       <h3 className="text-sm font-semibold text-rose-950">
-                        Cegueira Operacional ({PANORAMA_FEPESE_REAL.pastasForaEscopo} Pastas fora
+                        Sem painel de acompanhamento ({PANORAMA_FEPESE_REAL.pastasForaEscopo} Pastas fora
                         do escopo FEPESE)
                       </h3>
                       <p className="text-[11px] text-rose-900/80 mt-0.5">
@@ -1479,7 +1479,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Priorização por Alavancagem &amp; Cegueira Operacional (3 Estados FEPESE)
+                  Priorização por Alavancagem &amp; Itens sem painel de acompanhamento
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
                   {lacunasOperacionais.totais.totalAnalisado} indicadores de IPS 2026, CSC 2026,
@@ -1546,7 +1546,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
 
               <div className="bg-white border border-rose-200 rounded-xl p-4">
                 <p className="text-xs font-medium text-rose-800">
-                  Cegueira Operacional (Construir)
+                  Sem painel de acompanhamento
                 </p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-rose-700">
                   {lacunasOperacionais.totais.inexistentes}{' '}
@@ -1730,7 +1730,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                       {(
                         [
                           ['TODOS', 'Todos'],
-                          ['INEXISTENTE', 'Cegueira (Construir)'],
+                          ['INEXISTENTE', 'Sem painel (Construir)'],
                           ['BACKLOG_FEPESE', 'Em Backlog (FEPESE)'],
                           ['PRONTO', 'Prontos'],
                         ] as const
@@ -1946,8 +1946,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                                   Mapeado · Backlog FEPESE
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
-                                  Cegueira · Precisa construir
+                                <span
+                                  title="Sem painel de acompanhamento (valor operacional null)"
+                                  className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800"
+                                >
+                                  Sem painel · Precisa construir
                                 </span>
                               )}
                             </td>
@@ -2024,14 +2027,17 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                             grupo.destaqueCegueira &&
                             grupo.inexistentes > 0 && (
                               <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-white text-rose-800">
-                                Cegueira prioritária
+                                Prioritária sem painel
                               </span>
                             )
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums">
-                          <span className="font-semibold text-rose-700">
-                            {grupo.inexistentes} cegueira
+                          <span
+                            title="Indicadores sem painel de acompanhamento (null)"
+                            className="font-semibold text-rose-700"
+                          >
+                            {grupo.inexistentes} sem painel
                           </span>
                           <span className="text-slate-300">·</span>
                           <span className="font-semibold text-amber-700">
@@ -2108,8 +2114,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                                       Mapeado · Backlog FEPESE
                                     </span>
                                   ) : (
-                                    <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
-                                      Cegueira · Precisa construir
+                                    <span
+                                      title="Sem painel de acompanhamento (valor operacional null)"
+                                      className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800"
+                                    >
+                                      Sem painel · Precisa construir
                                     </span>
                                   )}
                                 </td>
@@ -2593,8 +2602,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                     BACKLOG_FEPESE · Mapeado sem painel
                   </span>
                 ) : (
-                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-rose-200 bg-rose-50 text-rose-800">
-                    INEXISTENTE · Cegueira Operacional
+                  <span
+                    title="Status técnico: INEXISTENTE (painel operacional = null)"
+                    className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-rose-200 bg-rose-50 text-rose-800"
+                  >
+                    Sem painel de acompanhamento
                   </span>
                 )}
               </div>

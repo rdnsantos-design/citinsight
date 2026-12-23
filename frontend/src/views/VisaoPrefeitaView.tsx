@@ -39,6 +39,7 @@ interface VisaoPrefeitaViewProps {
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
   onExportBenchmarkCsv?: () => void;
   onNavigateRelatorioFepese?: () => void;
+  onNavigateOuvidoria?: () => void;
 }
 
 const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
@@ -58,13 +59,13 @@ function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem, ehJoinville: boolea
   }
   switch (indice.id) {
     case 'ips-2026':
-      return indice.suportaWhatIf ? 'Oficial · What-If' : 'Oficial IPS';
+      return indice.suportaWhatIf ? 'Oficial · Simular metas' : 'Oficial IPS';
     case 'csc-2026':
       return ehJoinville ? 'Top 100 · 28º' : 'Top 100 Oficial';
     case 'iegm-2024':
-      return 'Escopo UF (SC)';
+      return 'Média de SC (TCE-SC)';
     case 'idgm-2024':
-      return 'Snapshot Oficial';
+      return 'Resumo oficial';
     case 'clp-2025':
       return '6ª Ed. 2025';
     default:
@@ -121,6 +122,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onNavigateIndicesTab,
   onExportBenchmarkCsv,
   onNavigateRelatorioFepese,
+  onNavigateOuvidoria,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const indicesCatalogo = useMemo(
@@ -233,11 +235,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   return (
     <div className="space-y-6">
       {/* ==================== VISUALIZAÇÃO EM TELA (OCULTA NA IMPRESSÃO) ==================== */}
-      <div className="space-y-6 print:hidden">
+      <div className="space-y-6 pt-2 sm:pt-3 print:hidden">
         {/* Cabeçalho */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <div className="pt-0.5">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
               Visão da Prefeita
             </h1>
             <p className="mt-1 text-sm text-slate-600">
@@ -369,6 +371,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         <LowPolyAssistant
           onSelectIndice={onSelectIndice}
           onSelectPasta={onSelectPasta}
+          onNavigateOuvidoria={onNavigateOuvidoria}
         />
 
         {/* Nível 1 — Home "Índices-First": Todos os Índices Acompanhados */}
@@ -383,10 +386,10 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                 {cidadeAtiva.codigoIbge ? ` (IBGE ${cidadeAtiva.codigoIbge})` : ''}
               </h2>
               <p className="text-xs text-slate-600">
-                Clique em qualquer índice para abrir a página dedicada com indicadores agrupados por
-                Pasta, termômetros Porte × Brasil e simulação What-If. Base consolidada com{' '}
+                Clique em qualquer ranking para abrir a página dedicada com indicadores agrupados por
+                Pasta, comparativo Porte × Brasil e simulação de metas. Base consolidada com{' '}
                 {MATRIZ_UNIFICADA_RESUMO.totalTemasUnicos} temas únicos ({MATRIZ_UNIFICADA_RESUMO.temasEm2OuMais}{' '}
-                sobrepostos em 2+ índices).
+                em comum em 2+ rankings).
               </p>
             </div>
             <span className="text-[11px] font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0">
@@ -407,113 +410,122 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                 ).length;
                 const partes = [`${comDado} com dado oficial`];
                 if (semDadoCidade > 0) partes.push(`${semDadoCidade} sem dado municipal`);
-                if (pendentes > 0) partes.push(`${pendentes} pendentes`);
+                if (pendentes > 0) partes.push(`${pendentes} aguardando base`);
                 return partes.join(' · ');
               })()}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {indicesCatalogo.map((indice) => {
-              const ehPendente =
-                indice.statusIntegracao === 'pendente' ||
-                indice.statusIntegracao === 'em_integracao';
-              const semDadoOuPendente =
-                ehPendente || indice.statusIntegracao === 'sem_dado_cidade';
-              const badgeCurto = getBadgeCurtoIndice(indice, ehJoinville);
+          {(() => {
+            const indicesAtivos = indicesCatalogo.filter(
+              (i) => i.statusIntegracao !== 'pendente' && i.statusIntegracao !== 'em_integracao'
+            );
+            const indicesPendentes = indicesCatalogo.filter(
+              (i) => i.statusIntegracao === 'pendente' || i.statusIntegracao === 'em_integracao'
+            );
 
-              return (
-                <button
-                  key={indice.id}
-                  type="button"
-                  onClick={() => onSelectIndice?.(indice.id)}
-                  className={`group text-left border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                    ehPendente
-                      ? 'border-dashed border-slate-300 bg-slate-50/60 hover:border-slate-400'
-                      : indice.statusIntegracao === 'sem_dado_cidade'
-                        ? 'bg-slate-50/70 border-slate-200 hover:border-slate-400'
-                        : 'bg-white border-slate-200 hover:border-teal-600 shadow-2xs'
-                  }`}
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <span
-                          className={`block text-sm font-semibold transition-colors leading-snug ${
-                            ehPendente
-                              ? 'text-slate-700 group-hover:text-slate-900'
-                              : 'text-slate-900 group-hover:text-teal-800'
-                          }`}
-                        >
-                          {indice.nome}
-                        </span>
-                        <span className="block text-[11px] text-slate-500 mt-0.5">
-                          {indice.escopo}
-                        </span>
-                      </div>
-                      <ArrowUpRight
-                        className={`w-4 h-4 shrink-0 mt-0.5 transition-colors ${
-                          ehPendente
-                            ? 'text-slate-400 group-hover:text-slate-600'
-                            : 'text-slate-400 group-hover:text-teal-700'
+            return (
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {indicesAtivos.map((indice) => {
+                    const semDadoCidade = indice.statusIntegracao === 'sem_dado_cidade';
+                    const badgeCurto = getBadgeCurtoIndice(indice, ehJoinville);
+
+                    return (
+                      <button
+                        key={indice.id}
+                        type="button"
+                        onClick={() => onSelectIndice?.(indice.id)}
+                        className={`group text-left border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                          semDadoCidade
+                            ? 'bg-slate-50/70 border-slate-200 hover:border-slate-400'
+                            : 'bg-white border-slate-200 hover:border-teal-600 shadow-2xs'
                         }`}
-                        aria-hidden="true"
-                      />
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <span className="block text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors leading-snug">
+                                {indice.nome}
+                              </span>
+                              <span className="block text-[11px] text-slate-500 mt-0.5">
+                                {indice.escopo}
+                              </span>
+                            </div>
+                            <ArrowUpRight
+                              className="w-4 h-4 shrink-0 mt-0.5 text-slate-400 group-hover:text-teal-700 transition-colors"
+                              aria-hidden="true"
+                            />
+                          </div>
+
+                          <p
+                            className={`tabular-nums leading-tight ${
+                              semDadoCidade
+                                ? 'text-sm font-semibold text-slate-500 pt-1'
+                                : indice.scoreOficial === null
+                                  ? 'text-base font-semibold text-slate-800 pt-0.5'
+                                  : 'text-2xl font-bold text-slate-900'
+                            }`}
+                          >
+                            {indice.scoreTextoOficial}
+                          </p>
+
+                          {indice.posicaoResumo !== indice.scoreTextoOficial && (
+                            <p className="text-xs font-medium text-slate-700 tabular-nums leading-snug">
+                              {indice.posicaoResumo}
+                            </p>
+                          )}
+
+                          {indice.destaques[0] && (
+                            <p className="text-[11px] text-slate-500 leading-relaxed">
+                              {indice.destaques[0]}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap shrink-0 ${
+                              COR_STATUS_INDICE[indice.statusIntegracao]
+                            }`}
+                          >
+                            {badgeCurto}
+                          </span>
+                          <span className="text-[11px] font-semibold text-teal-800 whitespace-nowrap shrink-0">
+                            {indice.suportaWhatIf ? 'Simular metas' : 'Abrir painel'}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Linha discreta para rankings ainda aguardando carga oficial (IGMA e REM-F) */}
+                {indicesPendentes.length > 0 && (
+                  <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-slate-500">
+                      Aguardando base oficial:
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {indicesPendentes.map((indice) => (
+                        <button
+                          key={indice.id}
+                          type="button"
+                          onClick={() => onSelectIndice?.(indice.id)}
+                          title="Sem dados oficiais carregados ainda (valor = null). Clique para ver detalhes ou importar base."
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-slate-600 bg-white border border-slate-200 hover:border-slate-400 hover:text-slate-900 rounded-md transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
+                        >
+                          <span>{indice.nome}</span>
+                          <span className="text-slate-400">·</span>
+                          <span className="text-slate-500">Importar base</span>
+                        </button>
+                      ))}
                     </div>
-
-                    <p
-                      className={`tabular-nums leading-tight ${
-                        semDadoOuPendente
-                          ? 'text-sm font-semibold text-slate-500 pt-1'
-                          : indice.scoreOficial === null
-                            ? 'text-base font-semibold text-slate-800 pt-0.5'
-                            : 'text-2xl font-bold text-slate-900'
-                      }`}
-                    >
-                      {indice.scoreTextoOficial}
-                    </p>
-
-                    {indice.posicaoResumo !== indice.scoreTextoOficial && (
-                      <p className="text-xs font-medium text-slate-700 tabular-nums leading-snug">
-                        {indice.posicaoResumo}
-                      </p>
-                    )}
-
-                    {indice.destaques[0] && (
-                      <p className="text-[11px] text-slate-500 leading-relaxed">
-                        {indice.destaques[0]}
-                      </p>
-                    )}
                   </div>
-
-                  <div
-                    className={`pt-2 border-t flex items-center justify-between gap-2 ${
-                      ehPendente ? 'border-slate-200/70' : 'border-slate-100'
-                    }`}
-                  >
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap shrink-0 ${
-                        COR_STATUS_INDICE[indice.statusIntegracao]
-                      }`}
-                    >
-                      {badgeCurto}
-                    </span>
-                    <span
-                      className={`text-[11px] font-semibold whitespace-nowrap shrink-0 ${
-                        ehPendente ? 'text-slate-500 group-hover:text-slate-700' : 'text-teal-800'
-                      }`}
-                    >
-                      {indice.suportaWhatIf
-                        ? 'Simular What-If'
-                        : ehPendente
-                          ? 'Importar base'
-                          : 'Abrir painel'}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                )}
+              </div>
+            );
+          })()}
         </section>
 
         {/* Aviso discreto quando cidade ativa não for Joinville (camada de 25 Pastas / FEPESE) */}

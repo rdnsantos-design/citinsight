@@ -1,12 +1,16 @@
 import type { IpaItem, PastaConsultorData } from '../../types/pastaConsultor';
 import { samaConsultorData } from './samaConsultorData';
 import { sedConsultorData } from './sedConsultorData';
+import { seinfraConsultorData } from './seinfraConsultorData';
 import { sesConsultorData } from './sesConsultorData';
+import { sitecConsultorData } from './sitecConsultorData';
 
 export const CONSULTORES_POR_PASTA: Record<string, PastaConsultorData> = {
   SAMA: samaConsultorData,
   SES: sesConsultorData,
   SED: sedConsultorData,
+  SEINFRA: seinfraConsultorData,
+  SITEC: sitecConsultorData,
 };
 
 export const PASTAS_COM_CONSULTOR = Object.keys(CONSULTORES_POR_PASTA);
@@ -93,6 +97,36 @@ const REGRAS_CORRESPONDENCIA_IPA: Record<string, Record<string, string[]>> = {
     'sed-conectividade-escolas': ['internet banda larga', 'dispositivos digitais'],
     'sed-pre-escola-4-5': ['pre-escola'],
     'sed-ieduc-iegm': ['i-educ', 'iegm'],
+  },
+  SEINFRA: {
+    'seinfra-iluminacao-publica': ['iluminacao', 'lampada', 'led', 'energia'],
+    'seinfra-asfalto-pavimentacao': ['asfalto', 'paviment', 'infraestrutura', 'vias', 'calcada'],
+    'seinfra-drenagem-boca-lobo': ['drenagem', 'boca de lobo', 'erosao', 'alagamento', 'macrodrenagem'],
+    'seinfra-patrolamento-saibramento': ['patrolamento', 'saibramento', 'zeladoria'],
+  },
+  SITEC: {
+    'sitec-telecomunicacoes-conectividade': [
+      'telecomunicacoes',
+      'banda larga',
+      '5g',
+      '4g',
+      'fibra',
+      'conectividade',
+      'internet',
+      'anatel',
+      'scm',
+      'smp',
+    ],
+    'sitec-servicos-publicos-digitais': [
+      'servicos publicos digitais',
+      'governo digital',
+      'protocolo',
+      'digitaliz',
+      'transformacao digital',
+      'dados abertos',
+      'cidades inteligentes',
+    ],
+    'sitec-governanca-ti-igovti': ['i-govti', 'governanca de ti', 'iegm', 'seguranca da informacao'],
   },
 };
 

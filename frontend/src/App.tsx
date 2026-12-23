@@ -13,6 +13,7 @@ import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
 import { VisaoSecretarioView } from './views/VisaoSecretarioView';
 import { PastaDetailView } from './views/PastaDetailView';
 import { OkrsView } from './views/OkrsView';
+import { OuvidoriaView } from './views/OuvidoriaView';
 import {
   getIndiceCatalogoParaCidade,
   type IndiceHomeId,
@@ -27,11 +28,12 @@ type TecnicoSubTab = 'relatorio' | 'auditoria' | 'etl';
 const SECTION_LABELS: Record<NavSection, string> = {
   prefeita: 'Visão da Prefeita',
   secretario: 'Visão do Secretário',
-  indices: 'Índices & Sobreposição',
-  governanca: 'Governança & Alavancas',
-  okrs: 'OKRs por Pasta',
-  benchmarking: 'Benchmarking & Séries',
-  tecnico: 'Central Técnica & Auditoria',
+  indices: 'Rankings e Temas em Comum',
+  governanca: 'Todas as Pastas (25)',
+  okrs: 'Metas e Projetos',
+  ouvidoria: 'Ouvidoria (Voz do Cidadão)',
+  benchmarking: 'Comparar Cidades',
+  tecnico: 'Configurações e Dados',
 };
 
 function AppShell() {
@@ -240,6 +242,22 @@ function AppShell() {
                     {selectedPastaSigla}
                   </span>
                 </>
+              ) : activeSection === 'ouvidoria' && selectedPastaSigla ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPastaSigla(null)}
+                    className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                  >
+                    {SECTION_LABELS.ouvidoria}
+                  </button>
+                  <span aria-hidden="true" className="text-slate-300">
+                    /
+                  </span>
+                  <span className="font-mono font-semibold text-slate-900 truncate">
+                    {selectedPastaSigla}
+                  </span>
+                </>
               ) : (
                 <span className="font-semibold text-slate-900 truncate">
                   {SECTION_LABELS[activeSection]}
@@ -272,7 +290,7 @@ function AppShell() {
           )}
         </header>
 
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 print:max-w-none print:px-0 print:py-0">
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
           {activeSection === 'prefeita' &&
             (selectedPastaSigla ? (
               <PastaDetailView
@@ -284,6 +302,7 @@ function AppShell() {
                 }
                 onVoltar={() => setSelectedPastaSigla(null)}
                 onNavigateOkrs={handleNavigateOkrs}
+                onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
               />
             ) : selectedIndiceId ? (
               <IndiceDetalheView
@@ -299,6 +318,7 @@ function AppShell() {
                 onNavigateIndicesTab={handleNavigateIndicesTab}
                 onExportBenchmarkCsv={handleExportBenchmarkCsv}
                 onNavigateRelatorioFepese={() => handleNavigateTecnico('relatorio')}
+                onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
               />
             ))}
 
@@ -309,9 +329,23 @@ function AppShell() {
                 breadcrumbPrefix="Visão do Secretário / Pastas"
                 onVoltar={() => setSelectedPastaSigla(null)}
                 onNavigateOkrs={handleNavigateOkrs}
+                onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
               />
             ) : (
               <VisaoSecretarioView onSelectPasta={handleOpenPastaFromPrefeita} />
+            ))}
+
+          {activeSection === 'ouvidoria' &&
+            (selectedPastaSigla ? (
+              <PastaDetailView
+                pastaSigla={selectedPastaSigla}
+                breadcrumbPrefix="Ouvidoria (Voz do Cidadão) / Pastas"
+                onVoltar={() => setSelectedPastaSigla(null)}
+                onNavigateOkrs={handleNavigateOkrs}
+                onNavigateOuvidoria={() => setSelectedPastaSigla(null)}
+              />
+            ) : (
+              <OuvidoriaView onSelectPasta={handleOpenPastaFromPrefeita} />
             ))}
 
           {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}

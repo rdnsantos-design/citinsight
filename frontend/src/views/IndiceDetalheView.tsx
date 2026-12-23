@@ -138,7 +138,7 @@ const TermometroBarra: React.FC<TermometroBarraProps> = ({
             <div
               className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-teal-600 border-2 border-white ring-2 ring-teal-300 shadow-xs"
               style={{ left: `${avaliacao.posSimuladoPct}%` }}
-              title={`${nomeCidade} (Simulação What-If)`}
+              title={`${nomeCidade} (Simulação de metas)`}
             />
           )}
         </div>
@@ -299,7 +299,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
         <div className="flex sm:items-end justify-between lg:flex-col lg:items-end gap-1 shrink-0 lg:min-w-[180px]">
           <div className="lg:text-right">
             <span className="block text-[11px] font-medium text-slate-500">
-              {alterado ? 'Simulado (What-If)' : 'Dado Oficial'}
+              {alterado ? 'Simulação de meta' : 'Dado Oficial'}
             </span>
             <p
               className={`text-lg font-semibold tabular-nums ${
@@ -342,7 +342,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 text-slate-700">
               <SlidersHorizontal className="w-3.5 h-3.5 text-teal-700 shrink-0" aria-hidden="true" />
-              <span className="font-medium">Simular meta (What-If)</span>
+              <span className="font-medium">Simular metas</span>
               <span className="text-slate-500">
                 · {ind.polaridade === 'menor_melhor' ? 'Menor é melhor' : 'Maior é melhor'}
               </span>
@@ -754,7 +754,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
 
       {/* Cabeçalho fixo (sticky) de simulação e score oficial */}
       <section
-        aria-label="Resumo do índice e simulação What-If"
+        aria-label="Resumo do ranking e simulação de metas"
         className={`sticky top-16 z-20 rounded-xl border bg-white/95 backdrop-blur-xs shadow-xs p-4 sm:p-5 transition-colors ${
           isWhatIfAtivo ? 'border-teal-300' : 'border-slate-200'
         }`}
@@ -767,15 +767,15 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </h1>
               {isWhatIfAtivo ? (
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-teal-300 bg-teal-50 text-teal-900 whitespace-nowrap shrink-0">
-                  Simulação What-If (não grava no banco)
+                  Simulação de metas (não grava no banco)
                 </span>
               ) : indice.statusIntegracao === 'sem_dado_cidade' ? (
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-slate-200 bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">
-                  Sem dado oficial neste índice
+                  Sem dado oficial neste ranking
                 </span>
               ) : (
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap shrink-0">
-                  Dado Oficial
+                  Dados oficiais
                 </span>
               )}
             </div>
@@ -790,8 +790,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
             </p>
             {indice.suportaWhatIf && !isWhatIfAtivo && (
               <p className="text-[11px] text-slate-500">
-                Simulação What-If disponível nos sliders abaixo — cálculo local em memória, nunca
-                grava no banco.
+                Simulação de metas disponível nos controles abaixo — cálculo local em memória, nunca
+                altera os dados oficiais.
               </p>
             )}
           </div>
@@ -812,7 +812,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
 
               <div>
                 <span className="block text-[11px] font-medium text-teal-800">
-                  Score Simulado (What-If)
+                  Nota Simulada (Metas)
                 </span>
                 <div className="flex items-baseline gap-2">
                   <p
@@ -876,7 +876,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                   <div className="h-9 w-px bg-slate-200 hidden sm:block" aria-hidden="true" />
                   <div className="lg:text-right">
                     <span className="block text-[11px] font-medium text-teal-800">
-                      Projeção What-If ({simulacaoClp.qtdPilaresSimulados} pilar
+                      Projeção de metas ({simulacaoClp.qtdPilaresSimulados} pilar
                       {simulacaoClp.qtdPilaresSimulados === 1 ? '' : 'es'})
                     </span>
                     <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
@@ -923,7 +923,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 {indice.scoreTextoOficial}
               </p>
               <span className="block mt-0.5 text-[11px] text-slate-500">
-                Sem dado numérico municipal para simulação What-If
+                Sem dado numérico municipal para simulação de metas
               </span>
             </div>
           )}
@@ -1073,7 +1073,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         <div className="space-y-5">
           {/* Simulador What-If dos 6 Pilares Críticos do CLP 2025 */}
           <section
-            aria-label="Simulador What-If dos 6 pilares críticos do CLP 2025"
+            aria-label="Simulador de metas dos 6 pilares críticos do CLP 2025"
             className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1081,7 +1081,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-teal-700 shrink-0" />
                   <h2 className="text-base font-semibold text-slate-900">
-                    Simulador What-If · 6 Pilares Críticos (&gt; 100ª posição)
+                    Simular metas · 6 Pilares Críticos (&gt; 100ª posição)
                   </h2>
                 </div>
                 <p className="text-xs text-slate-600">
@@ -1624,7 +1624,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-600 ring-2 ring-teal-200 inline-block" />
-                {cidadeAtiva.nome} (Simulado What-If)
+                {cidadeAtiva.nome} (Meta simulada)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-0.5 h-3 bg-slate-600 inline-block" />

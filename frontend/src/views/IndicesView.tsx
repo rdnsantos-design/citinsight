@@ -166,7 +166,7 @@ export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
-            Índices &amp; Sobreposição
+            Rankings e Temas em Comum
           </h1>
           <p className="text-sm text-slate-600 max-w-3xl">
             Dados oficiais incorporados do IPS Brasil (2024–2026), Ranking Connected Smart Cities

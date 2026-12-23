@@ -18,7 +18,7 @@ export const samaConsultorData: PastaConsultorData = {
   },
   diagnostico: [
     {
-      label: 'Cegueira Operacional FEPESE',
+      label: 'Sem painel de acompanhamento',
       valor: '17 / 17',
       referencia: 'FEPESE · Joinville 360',
       status: 'critico',
@@ -41,7 +41,7 @@ export const samaConsultorData: PastaConsultorData = {
     {
       label: 'IEGM (TCE-SC) · i-Amb',
       valor: null,
-      referencia: 'TCE-SC · UF_TRIBUNAL SC',
+      referencia: 'Média de SC (TCE-SC)',
       status: 'sem_dado',
       nota: 'Sem dado municipal individual na base pública atual (apenas média estadual SC).',
     },

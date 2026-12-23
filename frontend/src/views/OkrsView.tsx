@@ -339,11 +339,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            OKRs por Pasta
+            Metas e Projetos
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Gestão interativa de objetivos e resultados-chave por Pasta (salvos localmente no navegador),
-            integrada aos rascunhos de alavancagem da aba Governança.
+            Gestão de metas, resultados-chave (OKRs) e vínculos de projetos por Pasta (salvos
+            localmente no navegador).
           </p>
         </div>
 

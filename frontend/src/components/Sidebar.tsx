@@ -4,6 +4,7 @@ import {
   Building2,
   ClipboardCheck,
   Layers,
+  MessageSquareText,
   Scale,
   ShieldCheck,
   Target,
@@ -16,6 +17,7 @@ export type NavSection =
   | 'indices'
   | 'governanca'
   | 'okrs'
+  | 'ouvidoria'
   | 'benchmarking'
   | 'tecnico';
 
@@ -38,20 +40,20 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Gestão Executiva',
+    title: 'Gestão da Cidade',
     items: [
       { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
       { id: 'secretario', label: 'Visão do Secretário', icon: Briefcase },
-      { id: 'indices', label: 'Índices & Sobreposição', icon: Layers },
-      { id: 'governanca', label: 'Governança & Alavancas', icon: Building2 },
-      { id: 'okrs', label: 'OKRs por Pasta', icon: Target },
+      { id: 'indices', label: 'Rankings e Temas em Comum', icon: Layers },
+      { id: 'okrs', label: 'Metas e Projetos', icon: Target },
     ],
   },
   {
-    title: 'Análise e Base Técnica',
+    title: 'Consultas',
     items: [
-      { id: 'benchmarking', label: 'Benchmarking & Séries', icon: Scale },
-      { id: 'tecnico', label: 'Central Técnica & Auditoria', icon: ShieldCheck },
+      { id: 'governanca', label: 'Todas as Pastas (25)', icon: Building2 },
+      { id: 'ouvidoria', label: 'Ouvidoria (Voz do Cidadão)', icon: MessageSquareText },
+      { id: 'benchmarking', label: 'Comparar Cidades', icon: Scale },
     ],
   },
 ];
@@ -63,6 +65,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
   totalMunicipios,
 }) => {
+  const isTecnicoActive = activeSection === 'tecnico';
+
   const content = (
     <div className="flex h-full flex-col bg-white border-r border-slate-200">
       <div className="flex items-center justify-between h-16 px-6 border-b border-slate-200">
@@ -123,11 +127,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ))}
       </nav>
 
-      <div className="px-6 py-4 border-t border-slate-200 text-xs text-slate-500 space-y-1">
-        <p className="font-medium text-slate-700">Apenas Dados Públicos/Abertos</p>
-        <p className="leading-relaxed">
-          IBGE (Tab. 6579) · Siconfi · SNIS · Inep · DataSUS · TCE-SC · Anatel · RedeSIM
-        </p>
+      {/* Rodapé discreto: Configurações e Dados + transparência de fontes */}
+      <div className="border-t border-slate-200 px-3 pt-2.5 pb-4 space-y-3">
+        <button
+          type="button"
+          onClick={() => {
+            onSelectSection('tecnico');
+            onCloseMobile();
+          }}
+          className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
+            isTecnicoActive
+              ? 'bg-slate-100 text-slate-900'
+              : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+          }`}
+        >
+          <ShieldCheck
+            className={`w-3.5 h-3.5 shrink-0 ${isTecnicoActive ? 'text-teal-700' : 'text-slate-400'}`}
+          />
+          <span className="truncate">Configurações e Dados</span>
+        </button>
+
+        <div className="px-3 text-[11px] text-slate-500 space-y-0.5">
+          <p className="font-medium text-slate-600">Apenas Dados Públicos/Abertos</p>
+          <p className="leading-relaxed">
+            IBGE (Tab. 6579) · Siconfi · SNIS · Inep · DataSUS · TCE-SC · Anatel · RedeSIM
+          </p>
+        </div>
       </div>
     </div>
   );

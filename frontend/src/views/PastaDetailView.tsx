@@ -16,6 +16,7 @@ import {
   GitBranch,
   Landmark,
   Link2,
+  MessageSquareText,
   Plus,
   Search,
   Share2,
@@ -58,6 +59,10 @@ import {
 } from '../data/okrsLocalStore';
 import { resolverPerformanceComparativaJoinville } from '../data/performanceComparativa';
 import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
+import {
+  OUVIDORIA_2025_RESUMO,
+  getResumoOuvidoriaPorPasta,
+} from '../data/ouvidoria2025Data';
 import type {
   CongressLink,
   IpaQuadrant,
@@ -70,6 +75,7 @@ export interface PastaDetailViewProps {
   pastaSigla: string;
   onVoltar: () => void;
   onNavigateOkrs?: (pastaSigla?: string) => void;
+  onNavigateOuvidoria?: () => void;
   breadcrumbPrefix?: string;
 }
 
@@ -111,12 +117,14 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   pastaSigla,
   onVoltar,
   onNavigateOkrs,
+  onNavigateOuvidoria,
   breadcrumbPrefix = 'Governança / Pastas',
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const siglaNorm = pastaSigla.trim().toUpperCase();
   const pastaInfo = useMemo(() => getPastaPorSigla(siglaNorm), [siglaNorm]);
   const consultorData = CONSULTORES_POR_PASTA[siglaNorm] ?? null;
+  const ouvidoriaPasta = useMemo(() => getResumoOuvidoriaPorPasta(siglaNorm), [siglaNorm]);
 
   const [abaAtiva, setAbaAtiva] = useState<AbaDetalhePasta>('ARVORE');
   const [todosOkrs, setTodosOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
@@ -563,15 +571,18 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             </p>
           </div>
 
-          <div className="rounded-lg border border-rose-200 bg-rose-50/50 p-3.5">
+          <div
+            title="Indicadores sem painel operacional entregue na FEPESE (valor técnico: null)"
+            className="rounded-lg border border-rose-200 bg-rose-50/50 p-3.5"
+          >
             <p className="text-[11px] font-medium text-rose-800">
-              Cegueira / Sem Dado FEPESE
+              Sem painel de acompanhamento
             </p>
             <p className="mt-1 text-xl font-bold text-rose-900 tabular-nums">
               {totalSemDadoFepese} / {totalIndicadoresExibido}
             </p>
             <p className="mt-0.5 text-[11px] text-rose-800/90">
-              Sem painel operacional entregue
+              Aguardando painel na FEPESE
             </p>
           </div>
 
@@ -593,6 +604,56 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             <p className="mt-0.5 text-[11px] text-slate-500">
               Projetos com ID Congress ativo
             </p>
+          </div>
+        </div>
+        {/* Card compacto: Voz do Cidadão (Ouvidoria 2025) */}
+        <div className="pt-1">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex items-start gap-3 min-w-0">
+              <MessageSquareText
+                className="w-4 h-4 text-teal-700 shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-xs font-semibold text-slate-900">
+                  Voz do Cidadão (Ouvidoria 2025)
+                </p>
+                {ouvidoriaPasta.volumePrimeiroDespacho !== null ? (
+                  <p className="text-xs text-slate-600 tabular-nums">
+                    <strong className="font-semibold text-slate-900">
+                      {ouvidoriaPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} manifestações
+                    </strong>{' '}
+                    no 1º despacho (
+                    {formatarNumeroPtBr(ouvidoriaPasta.percentualTotal, 2)}% das{' '}
+                    {OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} da prefeitura ·{' '}
+                    {ouvidoriaPasta.posicaoRankingPastas}º maior volume entre as Pastas)
+                    {ouvidoriaPasta.elogios !== null
+                      ? ` · ${ouvidoriaPasta.elogios.toLocaleString('pt-BR')} elogios (${formatarNumeroPtBr(ouvidoriaPasta.elogiosPct, 2)}%)`
+                      : ''}
+                    .
+                  </p>
+                ) : (
+                  <p
+                    title="Sem registro nominal separado no consolidado oficial da Ouvidoria 2025 (valor técnico: null)"
+                    className="text-xs text-slate-600"
+                  >
+                    Sem registro nominal separado no relatório da Ouvidoria 2025 (
+                    <code className="font-mono text-[11px]">null</code> — consolidado anual de{' '}
+                    {OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} manifestações).
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {onNavigateOuvidoria && (
+              <button
+                type="button"
+                onClick={onNavigateOuvidoria}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-white border border-teal-200 hover:bg-teal-50 hover:border-teal-400 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <span>Ver análise da Ouvidoria →</span>
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -696,9 +757,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   }
                   className="px-2.5 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none"
                 >
-                  <option value="TODOS">FEPESE: Todos</option>
-                  <option value="INEXISTENTE">Cegueira (null)</option>
-                  <option value="BACKLOG_FEPESE">Backlog FEPESE</option>
+                  <option value="TODOS">Painéis: Todos</option>
+                  <option value="INEXISTENTE">Sem painel de acompanhamento</option>
+                  <option value="BACKLOG_FEPESE">Em fila (FEPESE)</option>
                   <option value="PRONTO">Prontos / Entregues</option>
                 </select>
 
@@ -714,7 +775,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   <option value="Q1">Q1 · Concentrar</option>
                   <option value="Q2">Q2 · Manter</option>
                   <option value="Q3">Q3 · Baixa Prio.</option>
-                  <option value="CEGUEIRA">Cegueira (X: n/d)</option>
+                  <option value="CEGUEIRA">Sem painel / Sem dado</option>
                   <option value="PENDENTE">IPA pendente</option>
                 </select>
 
@@ -786,8 +847,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                     <span className="px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-900 font-medium">
                       Backlog: {grupo.backlog}
                     </span>
-                    <span className="px-2 py-0.5 rounded border border-rose-200 bg-rose-50 text-rose-800 font-medium">
-                      Cegueira (null): {grupo.cegueira}
+                    <span
+                      title="Sem painel operacional entregue (status técnico: null)"
+                      className="px-2 py-0.5 rounded border border-rose-200 bg-rose-50 text-rose-800 font-medium"
+                    >
+                      Sem painel: {grupo.cegueira}
                     </span>
                   </div>
                 </div>
@@ -864,10 +928,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                               <p className="text-[11px] text-slate-500">
                                 {item.grupo} · Papel: {item.papelNaPasta} ·{' '}
                                 {item.status === 'PRONTO'
-                                  ? 'FEPESE: Entregue'
+                                  ? 'Painel FEPESE: Entregue'
                                   : item.status === 'BACKLOG_FEPESE'
-                                    ? 'FEPESE: Backlog (painel null)'
-                                    : 'FEPESE: null (Cegueira Operacional)'}
+                                    ? 'Painel FEPESE: Em fila'
+                                    : 'Sem painel de acompanhamento'}
                                 {operacionaisDoNo.length > 0
                                   ? ` · ${operacionaisDoNo.length} operacional(is) da Pasta`
                                   : ''}
@@ -1005,12 +1069,21 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                     )}
                                     Esteira FEPESE (Joinville 360)
                                   </span>
-                                  <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded border bg-white border-slate-200 text-slate-700">
+                                  <span
+                                    title={
+                                      item.status === 'INEXISTENTE'
+                                        ? 'Status técnico: INEXISTENTE (operacional = null)'
+                                        : item.status === 'BACKLOG_FEPESE'
+                                          ? 'Status técnico: BACKLOG_FEPESE (painel = null)'
+                                          : 'Status técnico: PRONTO'
+                                    }
+                                    className="font-mono text-[10px] font-bold px-2 py-0.5 rounded border bg-white border-slate-200 text-slate-700"
+                                  >
                                     {item.status === 'PRONTO'
-                                      ? 'PRONTO · Entregue'
+                                      ? 'Painel entregue'
                                       : item.status === 'BACKLOG_FEPESE'
-                                        ? 'BACKLOG_FEPESE · painel: null'
-                                        : 'INEXISTENTE / Cegueira · operacional: null'}
+                                        ? 'Em fila FEPESE'
+                                        : 'Sem painel de acompanhamento'}
                                   </span>
                                 </div>
                                 <p className="text-[11px] text-slate-700 leading-relaxed">
@@ -1141,7 +1214,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                       {coberturaPasta.itensExternos.length})
                     </span>
                     <span className="text-[11px] text-slate-600 block">
-                      Separados dos contadores de Cegueira FEPESE da Pasta {siglaNorm} — a gestão
+                      Separados dos indicadores sem painel de acompanhamento da Pasta {siglaNorm} — a gestão
                       direta compete ao órgão/poder externo indicado abaixo.
                     </span>
                   </div>
@@ -1530,9 +1603,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   {drawerContexto.statusFepese && (
                     <p className="text-[11px] text-teal-900">
                       Esteira FEPESE:{' '}
-                      <span className="font-mono font-bold">
+                      <span
+                        title={
+                          drawerContexto.statusFepese === 'INEXISTENTE'
+                            ? 'Valor técnico: null (sem painel operacional)'
+                            : undefined
+                        }
+                        className="font-mono font-bold"
+                      >
                         {drawerContexto.statusFepese === 'INEXISTENTE'
-                          ? 'null (Cegueira Operacional)'
+                          ? 'Sem painel de acompanhamento'
                           : drawerContexto.statusFepese}
                       </span>
                     </p>

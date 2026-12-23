@@ -218,10 +218,10 @@ export function resolverPerformanceComparativaJoinville(
     const indIegm = buscarIndicadorPorNome(getIndicadoresIegm(), item.nome);
     return {
       fonteIndice: 'IEGM / TCE-SC 2024',
-      posicaoOficial: '#4 nacional (19 tribunais) · UF_TRIBUNAL SC',
+      posicaoOficial: '#4 nacional (19 tribunais) · Média de SC (TCE-SC)',
       deltaEdicaoAnterior: indIegm?.referenciaAuxiliar ?? null,
       notaScoreOficial: indIegm?.valorOficialTexto ?? '0,47 · Faixa C (Média SC)',
-      faixaEscopo: 'UF_TRIBUNAL SC (dado estadual — sem recorte municipal isolado)',
+      faixaEscopo: 'Média de SC (TCE-SC — dado estadual sem recorte municipal isolado)',
       gapReferencia: null,
       clpVinculado,
     };

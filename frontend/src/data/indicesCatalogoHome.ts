@@ -51,7 +51,7 @@ export interface IndiceHomeCatalogoItem {
   sigla: string;
   edicao: string;
   fonte: string;
-  escopo: 'Nacional' | 'Nacional / Global' | 'Estadual (SC · UF_TRIBUNAL)' | 'Estadual (UF_TRIBUNAL)';
+  escopo: 'Nacional' | 'Nacional / Global' | 'Média de SC (TCE-SC)' | 'Média estadual (TCE)';
   statusIntegracao: IndiceStatusIntegracao;
   statusLabel: string;
   posicaoResumo: string;
@@ -212,7 +212,7 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       fonte: 'Imazon / IPS Brasil (2024–2026)',
       escopo: 'Nacional / Global',
       statusIntegracao: 'integrado_simulavel',
-      statusLabel: 'Integrado · Simulação What-If ativa',
+      statusLabel: 'Integrado · Simular metas',
       posicaoResumo: `#${IPS_RANK_BR} BR · #${IPS_RANK_SC} SC · #${IPS_RANK_PORTE} Porte 500k–1M`,
       scoreOficial: IPS_SCORE_OFICIAL_2026,
       scoreTextoOficial: `${formatarNumeroPtBr(IPS_SCORE_OFICIAL_2026, 2)} pts`,
@@ -280,7 +280,7 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
     escopo: 'Nacional / Global',
     statusIntegracao: temMicrodados ? 'integrado_simulavel' : 'snapshot_oficial',
     statusLabel: temMicrodados
-      ? 'Integrado · Simulação What-If ativa'
+      ? 'Integrado · Simular metas'
       : 'Integrado · Score e 12 componentes oficiais',
     posicaoResumo: partesPosicao.join(' · '),
     scoreOficial: ips.ipsScore,
@@ -289,13 +289,13 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
     destaques: [
       `NHB ${formatarNumeroPtBr(ips.nhb, 2)} · FBE ${formatarNumeroPtBr(ips.fbe, 2)} · OPO ${formatarNumeroPtBr(ips.opo, 2)}`,
       temMicrodados
-        ? `${IPS_INDICADORES_ATIVOS.length} indicadores oficiais carregados para simulação What-If`
+        ? `${IPS_INDICADORES_ATIVOS.length} indicadores oficiais carregados para simular metas`
         : `${totalComponentes} componentes oficiais auditados (microdados por indicador disponíveis para Joinville e 12 pares)`,
       `#${ips.posicaoBrasil} de ${ips.totalBrasil.toLocaleString('pt-BR')} municípios brasileiros`,
     ],
     avisoMetodologico: temMicrodados
       ? null
-      : `Exibindo a pontuação oficial, as 3 dimensões e os ${totalComponentes} componentes oficiais de ${cidade.nome}/${cidade.uf} no IPS Brasil 2026. Os 57 microdados individuais para simulação What-If estão carregados no snapshot para Joinville e os 12 municípios-par de referência.`,
+      : `Exibindo a pontuação oficial, as 3 dimensões e os ${totalComponentes} componentes oficiais de ${cidade.nome}/${cidade.uf} no IPS Brasil 2026. Os 57 microdados individuais para simulação de metas estão carregados para Joinville e os 12 municípios-par de referência.`,
     abaIndicesDestino: 'ips',
     suportaWhatIf: temMicrodados,
     totalIndicadoresMapeados: temMicrodados ? IPS_INDICADORES_ATIVOS.length : totalComponentes,
@@ -418,9 +418,9 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
       sigla: 'IEGM',
       edicao: '2024',
       fonte: 'TCE-SC / IRB (CSV Brasil 2021–2024)',
-      escopo: 'Estadual (SC · UF_TRIBUNAL)',
+      escopo: 'Média de SC (TCE-SC)',
       statusIntegracao: 'integrado_uf_tribunal',
-      statusLabel: 'Integrado · Escopo UF_TRIBUNAL',
+      statusLabel: 'Integrado · Média de SC (TCE-SC)',
       posicaoResumo: `#${IEGM_SC_2024?.posicao_nacional ?? 4} nacional (de ${
         IEGM_SC_2024?.total_tribunais ?? 19
       } tribunais) · Faixa ${IEGM_SC_2024?.iegm_faixa ?? 'C'}`,
@@ -430,7 +430,7 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
       }`,
       escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
       destaques: [
-        `Aviso UF_TRIBUNAL: média estadual TCE-SC (${IEGM_SC_2024?.qtd_municipios ?? 295} municípios)`,
+        `Média de SC (TCE-SC): agregado de ${IEGM_SC_2024?.qtd_municipios ?? 295} municípios`,
         'Sem desagregação municipal individual de Joinville nos CSVs oficiais',
         '7 dimensões vinculadas às Pastas de Joinville (inclui i-GovTI · SITEC)',
       ],
@@ -443,7 +443,7 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
 
   const tribunalUf = getTribunalIegmUf(cidade.uf);
   const destaques = [
-    `Base IEGM Brasil carregada com granularidade UF_TRIBUNAL (sem boletim municipal de ${cidade.nome}/${cidade.uf})`,
+    `Base IEGM Brasil carregada apenas por média estadual do Tribunal de Contas (sem boletim municipal de ${cidade.nome}/${cidade.uf})`,
     tribunalUf
       ? `Recorte estadual disponível apenas agregado em ${tribunalUf.tribunal} (${tribunalUf.exercicio} · ${tribunalUf.qtdMunicipios} município(s) no tribunal)`
       : `Sem registro nominal de ${cidade.uf} nos CSVs IEGM Brasil carregados`,
@@ -455,7 +455,7 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
     sigla: 'IEGM',
     edicao: '2024',
     fonte: 'IRB / Tribunais de Contas (CSV Brasil 2022–2025)',
-    escopo: 'Estadual (UF_TRIBUNAL)',
+    escopo: 'Média estadual (TCE)',
     statusIntegracao: 'sem_dado_cidade',
     statusLabel: SEM_DADO_OFICIAL_INDICE,
     posicaoResumo: SEM_DADO_OFICIAL_INDICE,
@@ -463,7 +463,7 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
     destaques,
-    avisoMetodologico: `As planilhas oficiais do IEGM Brasil anexadas possuem granularidade UF_TRIBUNAL (agregadas por Tribunal de Contas/Estado) e não trazem boletim municipal individual para ${cidade.nome}/${cidade.uf}. Por rigor metodológico, exibe-se "${SEM_DADO_OFICIAL_INDICE}" sem atribuir médias estaduais como nota do município.`,
+    avisoMetodologico: `As planilhas oficiais do IEGM Brasil anexadas são agregadas por Tribunal de Contas/Estado e não trazem boletim municipal individual para ${cidade.nome}/${cidade.uf}. Por rigor metodológico, exibe-se "${SEM_DADO_OFICIAL_INDICE}" sem atribuir médias estaduais como nota do município.`,
     abaIndicesDestino: 'iegm',
     suportaWhatIf: false,
     totalIndicadoresMapeados: 0,
@@ -480,7 +480,7 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
       fonte: 'Macroplan — Desafios da Gestão Municipal (DGM 2024)',
       escopo: 'Nacional',
       statusIntegracao: 'snapshot_oficial',
-      statusLabel: 'Snapshot oficial resumido',
+      statusLabel: 'Resumo oficial',
       posicaoResumo: '#22 BR · 2º em Saúde · 1º em IDEB EF II',
       scoreOficial: 0.681,
       scoreTextoOficial: '0,681',
@@ -491,7 +491,7 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
         'Microdados completos por indicador pendentes de importação CSV',
       ],
       avisoMetodologico:
-        'Exibindo exclusivamente o snapshot oficial auditado do relatório DGM 2024 (Macroplan) para Joinville (#22 BR · nota 0,681 · 2º em Saúde · 1º em IDEB EF II). A base tabular completa dos 15 indicadores do DGM ainda não foi importada; nenhum valor municipal adicional foi inventado.',
+        'Exibindo exclusivamente o resumo oficial auditado do relatório DGM 2024 (Macroplan) para Joinville (#22 BR · nota 0,681 · 2º em Saúde · 1º em IDEB EF II). A base tabular completa dos 15 indicadores do DGM ainda não foi importada; nenhum valor municipal adicional foi inventado.',
       abaIndicesDestino: 'importar',
       suportaWhatIf: false,
       totalIndicadoresMapeados: 4,
@@ -992,7 +992,7 @@ function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       id: `iegm-${dim.codigo}`,
       codigo: dim.codigo,
       nome: `${dim.codigo} — ${dim.nome}`,
-      grupo: 'Dimensões IEGM (TCE-SC · UF_TRIBUNAL)',
+      grupo: 'Dimensões IEGM (Média de SC · TCE-SC)',
       subgrupo: 'Agregado estadual SC (295 municípios)',
       pastaPrincipal: dim.pasta_principal,
       pastasCorresponsaveis: dim.pastas_corresponsaveis,
@@ -1006,7 +1006,7 @@ function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       indicesSobrepostos,
       simulavel: false,
       motivoNaoSimulavel:
-        'Sem dado numérico para simulação — base oficial em escopo UF_TRIBUNAL (TCE-SC), sem nota individual municipal de Joinville.',
+        'Sem dado numérico para simulação — base oficial com Média de SC (TCE-SC), sem nota individual municipal de Joinville.',
       valorOficial: null,
       valorOficialTexto: notaTexto,
       referenciaAuxiliar:

@@ -29,10 +29,15 @@ import {
   carregarOkrsLocais,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
+import { OUVIDORIA_2025_RESUMO } from '../../data/ouvidoria2025Data';
+
+const AVATAR_IA_IMAGE_URL =
+  '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
 
 export interface LowPolyAssistantProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
+  onNavigateOuvidoria?: () => void;
 }
 
 type TopicoAssistenteId = 'resumo_dia' | 'cegueira_fepese' | 'onde_focar' | 'escopo_iegm';
@@ -56,87 +61,66 @@ interface RespostaEstruturada {
 }
 
 /**
- * Avatar geométrico facetado (low poly) em SVG puro nas cores do CitInsight:
- * azul-ardósia (#0f172a / #1e293b / #334155), verde-petróleo/esmeralda (#0f766e / #14b8a6 / #10b981)
- * e ciano (#06b6d4 / #22d3ee / #67e8f9).
+ * Rosto temporário da IA CitInsight (retrato low-poly anexo) com fallback geométrico SVG
+ * caso a imagem não carregue.
  */
-const LowPolyAvatarSvg: React.FC<{ ativo: boolean }> = ({ ativo }) => (
-  <div
-    className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 flex items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 border border-slate-700/80 shadow-xs overflow-hidden"
-    aria-hidden="true"
-  >
-    {/* Aura suave de fundo */}
+const LowPolyAvatar: React.FC<{ ativo: boolean }> = ({ ativo }) => {
+  const [imgErro, setImgErro] = useState(false);
+
+  return (
     <div
-      className={`absolute inset-1 rounded-xl bg-radial from-cyan-400/20 via-teal-500/10 to-transparent transition-opacity duration-500 ${
-        ativo ? 'opacity-100' : 'opacity-70'
-      }`}
-    />
-    <svg
-      viewBox="0 0 88 88"
-      className="relative w-14 h-14 sm:w-16 sm:h-16 animate-lowpoly-breathe"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      className={`relative w-16 h-20 sm:w-[76px] sm:h-[94px] shrink-0 flex items-center justify-center rounded-2xl overflow-hidden border transition-all duration-300 ${
+        ativo
+          ? 'border-teal-500 ring-2 ring-teal-500/20 shadow-sm'
+          : 'border-slate-200/90 shadow-2xs'
+      } ${imgErro ? 'bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950' : 'bg-[#f4f5f0]'}`}
     >
-      {/* Coroa superior — facetas ciano e teal */}
-      <polygon points="44,8 25,22 44,26" fill="#22d3ee" />
-      <polygon points="44,8 63,22 44,26" fill="#06b6d4" />
-      <polygon points="25,22 14,38 30,36" fill="#1e293b" />
-      <polygon points="63,22 74,38 58,36" fill="#0f172a" />
-
-      {/* Testa / núcleo prismático */}
-      <polygon points="25,22 44,26 30,36" fill="#0f766e" />
-      <polygon points="63,22 44,26 58,36" fill="#14b8a6" />
-      <polygon points="44,26 30,36 44,44" fill="#0d9488" />
-      <polygon points="44,26 58,36 44,44" fill="#10b981" />
-
-      {/* Facetas laterais (face esquerda e direita) */}
-      <polygon points="14,38 30,36 22,56" fill="#334155" />
-      <polygon points="74,38 58,36 66,56" fill="#1e293b" />
-      <polygon points="30,36 44,44 32,58" fill="#0f172a" />
-      <polygon points="58,36 44,44 56,58" fill="#1e293b" />
-
-      {/* Olhos / sensores luminosos geométricos */}
-      <polygon points="31,42 38,44 34,47" fill="#67e8f9" />
-      <polygon points="57,42 50,44 54,47" fill="#67e8f9" />
-
-      {/* Facetas inferiores / queixo cristalino */}
-      <polygon points="30,36 22,56 32,58" fill="#0f766e" />
-      <polygon points="58,36 66,56 56,58" fill="#0d9488" />
-      <polygon points="44,44 32,58 44,64" fill="#14b8a6" />
-      <polygon points="44,44 56,58 44,64" fill="#06b6d4" />
-
-      {/* Base do cristal */}
-      <polygon points="22,56 32,58 44,78" fill="#1e293b" />
-      <polygon points="66,56 56,58 44,78" fill="#0f172a" />
-      <polygon points="32,58 44,64 44,78" fill="#0f766e" />
-      <polygon points="56,58 44,64 44,78" fill="#0e7490" />
-
-      {/* Arestas sutis de lapidação */}
-      <polyline
-        points="44,8 25,22 14,38 22,56 44,78 66,56 74,38 63,22 44,8"
-        stroke="#67e8f9"
-        strokeOpacity="0.45"
-        strokeWidth="0.9"
-        strokeLinejoin="round"
-      />
-      <line x1="44" y1="8" x2="44" y2="78" stroke="#a5f3fc" strokeOpacity="0.22" strokeWidth="0.7" />
-    </svg>
-  </div>
-);
+      {!imgErro ? (
+        <img
+          src={AVATAR_IA_IMAGE_URL}
+          alt="Assistente Executiva CitInsight"
+          referrerPolicy="no-referrer"
+          onError={() => setImgErro(true)}
+          className="w-full h-full object-cover object-top select-none"
+        />
+      ) : (
+        <svg
+          viewBox="0 0 88 88"
+          className="relative w-14 h-14 animate-lowpoly-breathe"
+          fill="none"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <polygon points="44,8 25,22 44,26" fill="#22d3ee" />
+          <polygon points="44,8 63,22 44,26" fill="#06b6d4" />
+          <polygon points="25,22 44,26 30,36" fill="#0f766e" />
+          <polygon points="63,22 44,26 58,36" fill="#14b8a6" />
+          <polygon points="44,26 30,36 44,44" fill="#0d9488" />
+          <polygon points="44,26 58,36 44,44" fill="#10b981" />
+          <polygon points="44,44 32,58 44,64" fill="#14b8a6" />
+          <polygon points="44,44 56,58 44,64" fill="#06b6d4" />
+          <polygon points="32,58 44,64 44,78" fill="#0f766e" />
+          <polygon points="56,58 44,64 44,78" fill="#0e7490" />
+        </svg>
+      )}
+    </div>
+  );
+};
 
 const CHIPS_PRINCIPAIS: Array<{
   id: TopicoAssistenteId;
   label: string;
   icone: React.FC<{ className?: string }>;
 }> = [
-  { id: 'resumo_dia', label: 'Resumo do dia', icone: Sparkles },
-  { id: 'cegueira_fepese', label: 'Pendências e cegueira FEPESE', icone: EyeOff },
-  { id: 'onde_focar', label: 'Onde focar primeiro', icone: Target },
+  { id: 'resumo_dia', label: 'Como está a cidade hoje?', icone: Sparkles },
+  { id: 'cegueira_fepese', label: 'O que precisa de atenção?', icone: EyeOff },
+  { id: 'onde_focar', label: 'Por onde começar?', icone: Target },
 ];
 
 export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   onSelectIndice,
   onSelectPasta,
+  onNavigateOuvidoria,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const [topicoAtivo, setTopicoAtivo] = useState<TopicoAssistenteId | null>(null);
@@ -243,87 +227,103 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             },
             {
               label: 'IEGM 2024 (TCE-SC)',
-              valor: `${dadosReais.iegm?.scoreTextoOficial ?? '—'} · Escopo UF_TRIBUNAL (SC) — dado municipal individual = null`,
+              valor: `${dadosReais.iegm?.scoreTextoOficial ?? '—'} · Média de SC (TCE-SC) — sem nota individual da cidade`,
               destaque: 'aviso',
             },
             {
-              label: 'OKRs ativos (modelo Joinville)',
-              valor: `${dadosReais.totalOkrs} OKRs salvos · ${dadosReais.okrsVinculadosCongress} vinculados ao Congress (${dadosReais.totalOkrs - dadosReais.okrsVinculadosCongress} sem vínculo / null)`,
+              label: 'Metas e Projetos ativos (Joinville)',
+              valor: `${dadosReais.totalOkrs} metas salvas · ${dadosReais.okrsVinculadosCongress} vinculadas ao Congress (${dadosReais.totalOkrs - dadosReais.okrsVinculadosCongress} sem vínculo)`,
               destaque: 'neutro',
             },
           ]
         : [
             {
-              label: `Índices com dado oficial (${cidadeAtiva.nome}/${cidadeAtiva.uf})`,
-              valor: `${dadosReais.comDadoCidade.length} de ${indicesCidade.length} índices com registro oficial carregado`,
+              label: `Rankings com dado oficial (${cidadeAtiva.nome}/${cidadeAtiva.uf})`,
+              valor: `${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com registro oficial carregado`,
               destaque: 'neutro',
             },
             {
               label: 'IPS Brasil 2026',
-              valor: `${dadosReais.ips?.scoreTextoOficial ?? 'Sem dado oficial'} · ${dadosReais.ips?.posicaoResumo ?? 'null'}`,
+              valor: `${dadosReais.ips?.scoreTextoOficial ?? 'Sem dado oficial'} · ${dadosReais.ips?.posicaoResumo ?? 'sem dado'}`,
               destaque: dadosReais.ips?.scoreOficial !== null ? 'positivo' : 'aviso',
             },
             {
               label: 'CSC 2026 (Top 100)',
-              valor: dadosReais.csc?.scoreTextoOficial ?? 'Sem dado oficial neste índice',
+              valor: dadosReais.csc?.scoreTextoOficial ?? 'Sem dado oficial neste ranking',
               destaque: dadosReais.csc?.statusIntegracao === 'sem_dado_cidade' ? 'aviso' : 'positivo',
             },
             {
-              label: 'Referência Joinville (CLP 2025 & OKRs)',
-              valor: `Joinville #${CLP_2025_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.totalOkrs} OKRs no modelo-referência`,
+              label: 'Referência Joinville (CLP 2025 & Metas)',
+              valor: `Joinville #${CLP_2025_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.totalOkrs} metas no modelo-referência`,
               destaque: 'neutro',
             },
           ];
 
       return {
         titulo: ehJoinville
-          ? 'Resumo executivo do dia — Joinville/SC (IBGE 4209102)'
-          : `Resumo executivo do dia — ${cidadeAtiva.nome}/${cidadeAtiva.uf}`,
+          ? 'Como está Joinville/SC hoje (IBGE 4209102)'
+          : `Como está ${cidadeAtiva.nome}/${cidadeAtiva.uf} hoje`,
         subtitulo:
-          'Leitura determinística dos 5 índices integrados, alertas > 100ª posição e carteira de OKRs.',
+          'Dados oficiais dos 5 rankings integrados, alertas abaixo da 100ª posição e carteira de metas.',
         linhas,
-        notaTransparencia: `IGMA e REM-F seguem pendentes de carga oficial (valor = null). O IEGM 2024 está em escopo UF_TRIBUNAL (média estadual SC, sem nota municipal individual).${avisoMultiCidade}`,
+        notaTransparencia: `IGMA e REM-F seguem aguardando base oficial (valor técnico: null). O IEGM 2024 mostra a Média de SC (TCE-SC), sem nota municipal individual.${avisoMultiCidade}`,
         atalhos: atalhosBase,
       };
     }
 
     if (topicoAtivo === 'cegueira_fepese') {
       const samaCob = dadosReais.sama?.coberturaFepese;
+      const atalhosAtencao = [
+        ...(onNavigateOuvidoria
+          ? [
+              {
+                label: 'Ver Ouvidoria 2025',
+                acao: onNavigateOuvidoria,
+                primario: true,
+              },
+            ]
+          : []),
+        ...atalhosBase.map((a) => ({
+          ...a,
+          primario: onNavigateOuvidoria ? false : a.primario,
+        })),
+      ];
       return {
-        titulo: 'Pendências oficiais e cegueira operacional FEPESE',
+        titulo: 'O que precisa de atenção — Ouvidoria 2025 e itens sem painel',
         subtitulo:
-          'Lacunas auditadas no relatório Joinville 360 (FEPESE · 22/12/2026) e índices sem carga municipal.',
+          'Pressão cidadã no relatório da Ouvidoria 2025, lacunas do Joinville 360 (FEPESE) e rankings pendentes.',
         linhas: [
           {
-            label: 'Cobertura FEPESE nas 25 Pastas',
-            valor: `${PANORAMA_FEPESE_REAL.pastasForaEscopo} de ${PANORAMA_FEPESE_REAL.totalPastas} Pastas fora do escopo inicial · ${PANORAMA_FEPESE_REAL.prontas}/${PANORAMA_FEPESE_REAL.totalPerguntas} perguntas prontas (${formatarNumeroPtBr(PANORAMA_FEPESE_REAL.prontasPct, 1)}%) e ${PANORAMA_FEPESE_REAL.backlog} em backlog (${formatarNumeroPtBr(PANORAMA_FEPESE_REAL.backlogPct, 1)}%)`,
+            label: 'Ouvidoria 2025 (Voz do Cidadão)',
+            valor: `SEINFRA, SAMA e SES concentram 65,9% das ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} manifestações da Ouvidoria 2025 (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos no 1º despacho)`,
             destaque: 'critico',
           },
           {
-            label: 'Pasta SAMA (Consultor PoC)',
+            label: 'Painéis de acompanhamento nas 25 Pastas',
+            valor: `${PANORAMA_FEPESE_REAL.pastasForaEscopo} de ${PANORAMA_FEPESE_REAL.totalPastas} Pastas fora do escopo inicial · ${PANORAMA_FEPESE_REAL.prontas}/${PANORAMA_FEPESE_REAL.totalPerguntas} perguntas prontas (${formatarNumeroPtBr(PANORAMA_FEPESE_REAL.prontasPct, 1)}%) e ${PANORAMA_FEPESE_REAL.backlog} em fila (${formatarNumeroPtBr(PANORAMA_FEPESE_REAL.backlogPct, 1)}%)`,
+            destaque: 'critico',
+          },
+          {
+            label: 'Pasta SAMA (Referência)',
             valor: samaCob
-              ? `${samaCob.semDado} / ${samaCob.totalIndicadores} indicadores sem painel operacional entregue · i-Amb (IEGM) = null (escopo UF_TRIBUNAL SC)`
+              ? `${samaCob.semDado} / ${samaCob.totalIndicadores} indicadores sem painel de acompanhamento · i-Amb (IEGM) sem recorte municipal (Média de SC / TCE-SC)`
               : 'Sem dados calibrados',
-            destaque: 'critico',
-          },
-          {
-            label: 'Pastas com 0 perguntas no relatório FEPESE',
-            valor: CEGUEIRA_OPERACIONAL_FEPESE.slice(0, 3)
-              .map((item) => `${item.pastas} (${item.statusTag})`)
-              .join(' · '),
             destaque: 'aviso',
           },
           {
-            label: 'Índices pendentes de carga oficial',
-            valor:
+            label: 'Pastas com 0 perguntas no relatório FEPESE e pendentes',
+            valor: `${CEGUEIRA_OPERACIONAL_FEPESE.slice(0, 2)
+              .map((item) => `${item.pastas} (${item.statusTag})`)
+              .join(' · ')} · ${
               dadosReais.pendentes.length > 0
-                ? `${dadosReais.pendentes.map((p) => p.nome).join(' e ')} (sem estimativa; valor = null)`
-                : 'Nenhum pendente',
+                ? `${dadosReais.pendentes.map((p) => p.sigla).join(' e ')} aguardando base oficial (null)`
+                : 'Sem índices pendentes'
+            }`,
             destaque: 'neutro',
           },
         ],
-        notaTransparencia: `Lacunas permanecem explicitamente como null até publicação ou entrega de painel operacional — nenhuma estimativa foi gerada.${avisoMultiCidade}`,
-        atalhos: atalhosBase,
+        notaTransparencia: `Lacunas permanecem explicitamente como null até entrega de painel operacional; relatório da Ouvidoria 2025 sem recorte por bairro (recortePorBairro: null).${avisoMultiCidade}`,
+        atalhos: atalhosAtencao,
       };
     }
 
@@ -334,9 +334,9 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       const q1Sama = dadosReais.sama?.matrizIpa.filter((m) => m.quadrante === 'Q1') ?? [];
 
       return {
-        titulo: 'Onde focar primeiro — Prioridades objetivas de alavancagem',
+        titulo: 'Por onde começar — Prioridades de maior impacto',
         subtitulo:
-          'Pilares do CLP 2025 abaixo da 100ª posição e indicadores Q1 (Alta Importância · Baixo Desempenho).',
+          'Pilares do CLP 2025 abaixo da 100ª posição e indicadores prioritários (Alta Importância · Baixo Desempenho).',
         linhas: [
           ...topPilaresCriticos.slice(0, 4).map((pilar) => ({
             label: `CLP 2025 · ${pilar.nome} (${pilar.pastaPrincipal})`,
@@ -352,44 +352,44 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             destaque: 'aviso',
           },
           {
-            label: 'Foco imediato na Pasta SAMA (IPA Q1)',
+            label: 'Foco imediato na Pasta SAMA',
             valor:
               q1Sama.length > 0
                 ? q1Sama.map((q) => q.indicador).join(' · ')
-                : 'Sem itens Q1 calibrados',
+                : 'Sem itens prioritários calibrados',
             destaque: 'neutro',
           },
         ],
-        notaTransparencia: `Critério estritamente objetivo: 6 pilares do CLP 2025 com colocação > 100ª e matriz IPA auditada da Pasta SAMA (percepção cidadã pendente de calibração com Ouvidoria 156).${avisoMultiCidade}`,
+        notaTransparencia: `Critério objetivo: 6 pilares do CLP 2025 com colocação > 100ª e priorização da Pasta SAMA (percepção cidadã pendente de calibração com Ouvidoria 156).${avisoMultiCidade}`,
         atalhos: atalhosBase,
       };
     }
 
     // escopo_iegm
     return {
-      titulo: 'Escopo oficial do IEGM 2024 (TCE-SC)',
-      subtitulo: 'Transparência metodológica sobre a granularidade estadual disponível na base.',
+      titulo: 'Como funciona a nota do IEGM 2024 (TCE-SC)',
+      subtitulo: 'Transparência sobre a Média de SC (TCE-SC) disponível na base oficial.',
       linhas: [
         {
           label: 'Agregado publicado na base atual',
-          valor: `${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'} (média estadual de Santa Catarina)`,
+          valor: `${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'} (Média de SC — TCE-SC)`,
           destaque: 'aviso',
         },
         {
-          label: 'Granularidade',
-          valor: 'UF_TRIBUNAL (SC) — nota municipal individual de Joinville = null',
+          label: 'Recorte disponível',
+          valor: 'Média de SC (TCE-SC) — sem nota individual de Joinville na base atual (null)',
           destaque: 'critico',
         },
         {
           label: 'Impacto na Pasta SAMA (i-Amb)',
-          valor: 'i-Amb mantido como null até importação do microdado municipal do TCE-SC',
+          valor: 'i-Amb mantido sem dado municipal (null) até importação do boletim individual do TCE-SC',
           destaque: 'neutro',
         },
       ],
-      notaTransparencia: `O CitInsight não substitui a média estadual UF_TRIBUNAL (SC) por nota municipal estimada.${avisoMultiCidade}`,
+      notaTransparencia: `O CitInsight não substitui a Média de SC (TCE-SC) por nota municipal estimada.${avisoMultiCidade}`,
       atalhos: atalhosBase,
     };
-  }, [topicoAtivo, ehJoinville, cidadeAtiva, dadosReais, indicesCidade.length, onSelectIndice, onSelectPasta]);
+  }, [topicoAtivo, ehJoinville, cidadeAtiva, dadosReais, indicesCidade.length, onSelectIndice, onSelectPasta, onNavigateOuvidoria]);
 
   const corValorDestaque = (destaque?: LinhaResposta['destaque']) => {
     switch (destaque) {
@@ -412,7 +412,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       {/* Hero horizontal compacto */}
       <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4">
         <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
-          <LowPolyAvatarSvg ativo={topicoAtivo !== null} />
+          <LowPolyAvatar ativo={topicoAtivo !== null} />
 
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -420,7 +420,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                 Assistente Executivo CitInsight
               </h2>
               <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap">
-                Leitura determinística
+                Dados oficiais
               </span>
               {!ehJoinville && (
                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">

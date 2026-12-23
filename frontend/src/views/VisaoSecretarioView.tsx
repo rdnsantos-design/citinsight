@@ -235,8 +235,11 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
                       ind.
                     </span>
                     {pasta.totalCegueira > 0 && (
-                      <span className="text-rose-700">
-                        <strong className="font-semibold">{pasta.totalCegueira}</strong> cegueira
+                      <span
+                        title="Indicadores sem painel de acompanhamento na FEPESE (valor técnico: null)"
+                        className="text-rose-700"
+                      >
+                        <strong className="font-semibold">{pasta.totalCegueira}</strong> sem painel
                       </span>
                     )}
                     <span>

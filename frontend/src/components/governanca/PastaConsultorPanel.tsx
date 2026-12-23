@@ -231,8 +231,11 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700">
                 Matriz IPA + Teoria dos 3 Fatores + OKRs
               </span>
-              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-mono rounded border border-slate-200 bg-white text-slate-600 tabular-nums">
-                Cegueira FEPESE: {data.coberturaFepese.semDado}/
+              <span
+                title="Indicadores sem painel operacional entregue na FEPESE (valor técnico: null)"
+                className="inline-flex items-center px-2 py-0.5 text-[11px] font-mono rounded border border-slate-200 bg-white text-slate-600 tabular-nums"
+              >
+                Sem painel: {data.coberturaFepese.semDado}/
                 {data.coberturaFepese.totalIndicadores}
               </span>
             </div>
@@ -305,7 +308,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             </div>
             <p className="text-xs text-slate-600">
               Itens com importância ou desempenho igual a <code className="font-mono">null</code>{' '}
-              são alocados automaticamente na faixa Cegueira / Sem Dados.
+              são alocados automaticamente na faixa Sem painel de acompanhamento / Sem dados.
             </p>
           </div>
 
@@ -395,7 +398,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             {q3Itens.length === 0 ? (
               <div className="rounded-lg border border-dashed border-slate-300 bg-white/70 p-3.5 text-xs text-slate-500">
                 Nenhum indicador com dados numéricos completos em Q3 (itens sem dado seguem na faixa
-                Cegueira / Sem Dados abaixo).
+                Sem painel de acompanhamento / Sem dados abaixo).
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -435,18 +438,18 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
           </div>
         </div>
 
-        {/* Faixa Cegueira Operacional / Sem Dados */}
+        {/* Faixa Sem Painel de Acompanhamento / Sem Dados */}
         <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-amber-950">
-                  Faixa Cegueira Operacional / Sem Dados
+                  Sem painel de acompanhamento / Sem dados
                 </p>
                 <p className="text-[11px] text-amber-900">
-                  Indicadores com importância ou desempenho nulo (<code className="font-mono">null</code>)
-                  retidos fora de Q3/Q4 até a instrumentação operacional
+                  Indicadores sem medição disponível (<code className="font-mono">null</code>)
+                  retidos fora de Q3/Q4 até a implantação do painel operacional
                 </p>
               </div>
             </div>

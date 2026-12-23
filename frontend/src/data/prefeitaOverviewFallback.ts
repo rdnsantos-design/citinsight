@@ -158,7 +158,7 @@ export function buildPrefeitaOverviewLocalFallback(
         pasta_tipo: pasta.tipo,
         tipo_motivo: bloqueada ? 'ALAVANCA_BLOQUEADA' : 'ALAVANCA_BACKLOG',
         motivo_label: bloqueada
-          ? `Cegueira Operacional · ${item.alavancagem.tagSobreposicao}`
+          ? `Sem painel de acompanhamento · ${item.alavancagem.tagSobreposicao}`
           : `Backlog FEPESE · ${item.alavancagem.tagSobreposicao}`,
         titulo: item.nome,
         indicador_estrategico_codigo: item.id,
