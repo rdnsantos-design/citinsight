@@ -8,18 +8,27 @@ import {
   ChevronRight,
   Compass,
   Copy,
+  Edit3,
   ExternalLink,
   EyeOff,
   GitBranch,
   Link2,
   Plus,
+  Search,
   Target,
   X,
 } from 'lucide-react';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { PastaConsultorPanel } from '../components/governanca/PastaConsultorPanel';
-import { CONSULTORES_POR_PASTA } from '../data/consultores';
+import {
+  IpaPendenteBadge,
+  IpaScoreBadge,
+} from '../components/governanca/IpaScoreBadge';
+import {
+  CONSULTORES_POR_PASTA,
+  encontrarIpaItemParaIndicador,
+} from '../data/consultores';
 import {
   calcularLacunasOperacionais,
   getIndicadoresCoberturaPorPasta,
@@ -28,6 +37,7 @@ import {
 import { gerarRascunhoOkrIndicador } from '../data/pesosIndicesData';
 import {
   OKRS_UPDATED_EVENT,
+  atualizarOkrLocal,
   calcularProgressoOkr,
   carregarOkrsLocais,
   criarCongressLinkVazio,
@@ -66,63 +76,16 @@ interface KrDraft {
   baseline: string;
 }
 
-function resolverQuadranteIpaNo(
+function resolverQuadranteIpaCalibrado(
   item: ItemCoberturaPastaDetalhe,
   siglaPasta: string
-): IpaQuadrant {
-  const consultor = CONSULTORES_POR_PASTA[siglaPasta];
-  if (consultor) {
-    const nomeNorm = item.nome.toLowerCase();
-    const encontrado = consultor.matrizIpa.find((ipa) => {
-      const ipaNorm = ipa.indicador.toLowerCase();
-      return (
-        ipaNorm.includes(nomeNorm.slice(0, 14)) ||
-        nomeNorm.includes(ipaNorm.slice(0, 14))
-      );
-    });
-    if (encontrado) {
-      if (encontrado.importancia === null || encontrado.desempenho === null) {
-        return 'CEGUEIRA';
-      }
-      return encontrado.quadrante;
-    }
+): IpaQuadrant | 'PENDENTE' {
+  const encontrado = encontrarIpaItemParaIndicador(siglaPasta, item.nome);
+  if (!encontrado) return 'PENDENTE';
+  if (encontrado.desempenho === null || encontrado.quadrante === 'CEGUEIRA') {
+    return 'CEGUEIRA';
   }
-  if (item.status === 'INEXISTENTE') return 'CEGUEIRA';
-  if (item.alavancagem.alertaClp || item.alavancagem.scoreAlavancagem >= 75) {
-    return 'Q1';
-  }
-  if (item.status === 'PRONTO') return 'Q2';
-  return 'Q3';
-}
-
-function estiloBadgeQuadrante(q: IpaQuadrant): { label: string; className: string } {
-  switch (q) {
-    case 'Q1':
-      return {
-        label: 'Q1 · Concentrar',
-        className: 'border-rose-200 bg-rose-50 text-rose-800',
-      };
-    case 'Q2':
-      return {
-        label: 'Q2 · Manter',
-        className: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-      };
-    case 'Q3':
-      return {
-        label: 'Q3 · Baixa Prio.',
-        className: 'border-slate-200 bg-slate-50 text-slate-700',
-      };
-    case 'Q4':
-      return {
-        label: 'Q4 · Excesso',
-        className: 'border-slate-200 bg-slate-50 text-slate-600',
-      };
-    default:
-      return {
-        label: 'Cegueira',
-        className: 'border-amber-300 bg-amber-50 text-amber-900',
-      };
-  }
+  return encontrado.quadrante;
 }
 
 function isUrlSegura(url: string | null): boolean {
@@ -145,6 +108,18 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [todosOkrs, setTodosOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
   const [nosAbertos, setNosAbertos] = useState<Record<string, boolean>>({});
   const [fichaCopiadaId, setFichaCopiadaId] = useState<string | null>(null);
+
+  // Filtros da Árvore Estratégica
+  const [buscaArvore, setBuscaArvore] = useState('');
+  const [filtroFepeseArvore, setFiltroFepeseArvore] = useState<
+    'TODOS' | ItemCoberturaPastaDetalhe['status']
+  >('TODOS');
+  const [filtroIpaArvore, setFiltroIpaArvore] = useState<'TODOS' | IpaQuadrant | 'PENDENTE'>('TODOS');
+
+  // Edição inline do vínculo Congress na aba 3
+  const [editandoCongressOkrId, setEditandoCongressOkrId] = useState<string | null>(null);
+  const [editCongressId, setEditCongressId] = useState('');
+  const [editCongressUrl, setEditCongressUrl] = useState('');
 
   // Estado da Gaveta lateral (+ Criar OKR)
   const [drawerAberto, setDrawerAberto] = useState(false);
@@ -172,6 +147,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setAbaAtiva('ARVORE');
     setDrawerAberto(false);
     setNosAbertos({});
+    setBuscaArvore('');
+    setFiltroFepeseArvore('TODOS');
+    setFiltroIpaArvore('TODOS');
+    setEditandoCongressOkrId(null);
   }, [siglaNorm]);
 
   useEffect(() => {
@@ -205,10 +184,28 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     [okrsDaPasta]
   );
 
+  const itensArvoreFiltrados = useMemo(() => {
+    const termo = buscaArvore.trim().toLowerCase();
+    return coberturaPasta.itens.filter((item) => {
+      if (filtroFepeseArvore !== 'TODOS' && item.status !== filtroFepeseArvore) {
+        return false;
+      }
+      if (filtroIpaArvore !== 'TODOS') {
+        const quadrante = resolverQuadranteIpaCalibrado(item, siglaNorm);
+        if (quadrante !== filtroIpaArvore) return false;
+      }
+      if (termo) {
+        const texto = `${item.nome} ${item.grupo} ${item.indiceNome} ${item.notaCobertura}`.toLowerCase();
+        if (!texto.includes(termo)) return false;
+      }
+      return true;
+    });
+  }, [coberturaPasta.itens, buscaArvore, filtroFepeseArvore, filtroIpaArvore, siglaNorm]);
+
   // Agrupamento da árvore de 2 níveis por Índice -> Indicadores Estratégicos
   const gruposPorIndice = useMemo(() => {
     const mapa = new Map<string, ItemCoberturaPastaDetalhe[]>();
-    for (const item of coberturaPasta.itens) {
+    for (const item of itensArvoreFiltrados) {
       const lista = mapa.get(item.indiceNome) ?? [];
       lista.push(item);
       mapa.set(item.indiceNome, lista);
@@ -220,7 +217,45 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       backlog: itens.filter((i) => i.status === 'BACKLOG_FEPESE').length,
       prontos: itens.filter((i) => i.status === 'PRONTO').length,
     }));
-  }, [coberturaPasta.itens]);
+  }, [itensArvoreFiltrados]);
+
+  const abrirEdicaoCongressInline = (okr: OkrSalvoPasta) => {
+    setEditandoCongressOkrId(okr.id);
+    setEditCongressId(okr.congressLink?.congressProjetoId ?? '');
+    setEditCongressUrl(okr.congressLink?.congressUrl ?? '');
+  };
+
+  const salvarEdicaoCongressInline = (okr: OkrSalvoPasta) => {
+    const idLimpo = editCongressId.trim();
+    const urlLimpa = editCongressUrl.trim();
+    const temVinculo = idLimpo.length > 0 || urlLimpa.length > 0;
+
+    const novoLink: CongressLink = temVinculo
+      ? {
+          congressProjetoId: idLimpo.length > 0 ? idLimpo : null,
+          congressUrl: urlLimpa.length > 0 ? urlLimpa : null,
+          statusSincronizacao: idLimpo.length > 0 ? 'vinculado' : 'pendente_envio',
+          ultimoSyncEm: okr.congressLink?.ultimoSyncEm ?? null,
+          percentualExecucaoCongress: okr.congressLink?.percentualExecucaoCongress ?? null,
+        }
+      : criarCongressLinkVazio();
+
+    const atualizada = atualizarOkrLocal(okr.id, { congressLink: novoLink });
+    setTodosOkrs(atualizada);
+    setEditandoCongressOkrId(null);
+  };
+
+  const expandirOuRecolherTodos = () => {
+    const todosIds = itensArvoreFiltrados.map((i) => i.id);
+    const algumFechado = todosIds.some((id) => !nosAbertos[id]);
+    if (algumFechado) {
+      const next: Record<string, boolean> = {};
+      for (const id of todosIds) next[id] = true;
+      setNosAbertos(next);
+    } else {
+      setNosAbertos({});
+    }
+  };
 
   const abrirDrawerParaIndicador = (item: ItemCoberturaPastaDetalhe) => {
     const rascunho = gerarRascunhoOkrIndicador(item);
@@ -520,7 +555,70 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       {/* ABA 1: ÁRVORE ESTRATÉGICA (2 níveis) */}
       {abaAtiva === 'ARVORE' && (
         <section className="space-y-4">
-          {gruposPorIndice.length === 0 ? (
+          {coberturaPasta.itens.length > 0 && (
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col lg:flex-row lg:items-center gap-2.5">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={buscaArvore}
+                  onChange={(e) => setBuscaArvore(e.target.value)}
+                  placeholder="Buscar indicador, eixo ou índice na árvore..."
+                  className="w-full pl-8 pr-3 py-1.5 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filtrar por cobertura FEPESE"
+                  value={filtroFepeseArvore}
+                  onChange={(e) =>
+                    setFiltroFepeseArvore(
+                      e.target.value as 'TODOS' | ItemCoberturaPastaDetalhe['status']
+                    )
+                  }
+                  className="px-2.5 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none"
+                >
+                  <option value="TODOS">FEPESE: Todos</option>
+                  <option value="INEXISTENTE">Cegueira (null)</option>
+                  <option value="BACKLOG_FEPESE">Backlog FEPESE</option>
+                  <option value="PRONTO">Prontos / Entregues</option>
+                </select>
+
+                <select
+                  aria-label="Filtrar por quadrante IPA"
+                  value={filtroIpaArvore}
+                  onChange={(e) =>
+                    setFiltroIpaArvore(e.target.value as 'TODOS' | IpaQuadrant | 'PENDENTE')
+                  }
+                  className="px-2.5 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none"
+                >
+                  <option value="TODOS">IPA: Todos</option>
+                  <option value="Q1">Q1 · Concentrar</option>
+                  <option value="Q2">Q2 · Manter</option>
+                  <option value="Q3">Q3 · Baixa Prio.</option>
+                  <option value="CEGUEIRA">Cegueira (X: n/d)</option>
+                  <option value="PENDENTE">IPA pendente</option>
+                </select>
+
+                <button
+                  type="button"
+                  onClick={expandirOuRecolherTodos}
+                  className="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  {itensArvoreFiltrados.some((i) => !nosAbertos[i.id])
+                    ? 'Expandir todos'
+                    : 'Recolher todos'}
+                </button>
+
+                <span className="text-[11px] text-slate-500 tabular-nums whitespace-nowrap">
+                  {itensArvoreFiltrados.length}/{coberturaPasta.itens.length}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {coberturaPasta.itens.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
               <Building2 className="w-8 h-8 text-slate-300 mx-auto" />
               <h2 className="text-sm font-semibold text-slate-900">
@@ -530,6 +628,23 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 Nenhum valor numérico foi estimado. Você ainda pode pactuar OKRs estruturantes ou
                 internos clicando em <span className="font-semibold">+ Criar OKR da Pasta</span>.
               </p>
+            </div>
+          ) : gruposPorIndice.length === 0 ? (
+            <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-slate-800">
+                Nenhum indicador corresponde aos filtros aplicados na árvore.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setBuscaArvore('');
+                  setFiltroFepeseArvore('TODOS');
+                  setFiltroIpaArvore('TODOS');
+                }}
+                className="text-xs font-semibold text-teal-700 hover:text-teal-900 underline"
+              >
+                Limpar filtros
+              </button>
             </div>
           ) : (
             gruposPorIndice.map((grupo) => (
@@ -562,8 +677,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 <div className="divide-y divide-slate-100">
                   {grupo.itens.map((item) => {
                     const aberto = Boolean(nosAbertos[item.id]);
-                    const quadrante = resolverQuadranteIpaNo(item, siglaNorm);
-                    const badgeIpa = estiloBadgeQuadrante(quadrante);
+                    const ipaItem = encontrarIpaItemParaIndicador(siglaNorm, item.nome);
                     const okrsDoIndicador = okrsDaPasta.filter(
                       (o) =>
                         o.indicadorOrigem &&
@@ -594,11 +708,15 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                 <span className="text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-teal-900">
                                   {item.nome}
                                 </span>
-                                <span
-                                  className={`inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border whitespace-nowrap ${badgeIpa.className}`}
-                                >
-                                  {badgeIpa.label}
-                                </span>
+                                {ipaItem ? (
+                                  <IpaScoreBadge
+                                    importancia={ipaItem.importancia}
+                                    desempenho={ipaItem.desempenho}
+                                    quadrante={ipaItem.quadrante}
+                                  />
+                                ) : (
+                                  <IpaPendenteBadge />
+                                )}
                                 <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-bold rounded border border-teal-200 bg-teal-50 text-teal-900 tabular-nums">
                                   Alavancagem {item.alavancagem.scoreAlavancagem}/100
                                 </span>
@@ -721,6 +839,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           <PastaConsultorPanel
             data={consultorData}
             municipioReferencia={cidadeAtiva.nome}
+            ocultarAvisoCidadeReferencia
             onNavigateOkrs={onNavigateOkrs}
             onSaveOkr={(okr: OkrSugerido) => {
               salvarOkrLocal({
@@ -874,24 +993,99 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => void copiarFichaCongress(okr)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start"
-                      >
-                        {copiada ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-emerald-700" />
-                            Ficha copiada!
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            Copiar Ficha para o Congress
-                          </>
-                        )}
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            editandoCongressOkrId === okr.id
+                              ? setEditandoCongressOkrId(null)
+                              : abrirEdicaoCongressInline(okr)
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-900 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-lg transition-colors whitespace-nowrap"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          {vinculado ? 'Editar Congress' : 'Vincular Congress'}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => void copiarFichaCongress(okr)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
+                        >
+                          {copiada ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-emerald-700" />
+                              Ficha copiada!
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              Copiar Ficha para o Congress
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
+
+                    {editandoCongressOkrId === okr.id && (
+                      <div className="rounded-lg border border-indigo-200 bg-indigo-50/45 p-3.5 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-semibold text-indigo-950">
+                            Vínculo Congress (Fase 1) — vazio salva <code className="font-mono">null</code>
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => setEditandoCongressOkrId(null)}
+                            className="text-slate-400 hover:text-slate-700"
+                            aria-label="Cancelar edição do vínculo Congress"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <label className="block space-y-1">
+                            <span className="text-[11px] font-semibold text-slate-700">
+                              ID do Projeto no Congress
+                            </span>
+                            <input
+                              type="text"
+                              value={editCongressId}
+                              onChange={(e) => setEditCongressId(e.target.value)}
+                              placeholder="Ex: PRJ-2026-042"
+                              className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                            />
+                          </label>
+                          <label className="block space-y-1">
+                            <span className="text-[11px] font-semibold text-slate-700">
+                              Link do Projeto (URL)
+                            </span>
+                            <input
+                              type="url"
+                              value={editCongressUrl}
+                              onChange={(e) => setEditCongressUrl(e.target.value)}
+                              placeholder="https://congress..."
+                              className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                            />
+                          </label>
+                        </div>
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditandoCongressOkrId(null)}
+                            className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md"
+                          >
+                            Cancelar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => salvarEdicaoCongressInline(okr)}
+                            className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 rounded-md"
+                          >
+                            Salvar vínculo
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-xs">

@@ -1,11 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowUpRight, BookmarkPlus, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ArrowUpRight, BookmarkPlus, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
 import {
   ApiBenchmarkFaixaResponse,
-  ApiBenchmarkIndicador,
   ApiGovernancaPrefeitaOverview,
   ApiMatrizImpactoResponse,
-  ApiSecretariaDetalhe,
   ApiSecretariaResumo,
   NivelImpactoOperacional,
   SecretariaTipo,
@@ -14,7 +12,6 @@ import {
   getBenchmarkFaixaPopulacional,
   getGovernancaMatrizImpacto,
   getGovernancaPrefeitaOverview,
-  getGovernancaSecretariaDetalhe,
   getGovernancaSecretarias,
 } from '../services/api';
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
@@ -25,14 +22,9 @@ import {
   PASTAS_DESTAQUE_CEGUEIRA,
   agruparIndicadoresPorPasta,
   calcularLacunasOperacionais,
-  getIndicadoresCoberturaPorPasta,
   type IndiceLacunaId,
   type ItemLacunaOperacional,
 } from '../data/lacunasOperacionaisData';
-import {
-  getConsultorPasta,
-  getStatusFepesePasta,
-} from '../data/consultorPastaData';
 import {
   FORMULA_ALAVANCAGEM_RESUMO,
   METODOLOGIA_INDICES_V01,
@@ -46,7 +38,6 @@ import {
 import { salvarOkrLocal } from '../data/okrsLocalStore';
 import {
   buildPrefeitaOverviewLocalFallback,
-  buildSecretariaDetalheLocalFallback,
   buildSecretariasResumoLocalFallback,
 } from '../data/prefeitaOverviewFallback';
 import { PastaConsultorPanel } from '../components/governanca/PastaConsultorPanel';
@@ -132,14 +123,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   const [filtroPastaLacuna, setFiltroPastaLacuna] = useState<string>('TODAS');
   const [modoListaLacunas, setModoListaLacunas] = useState<ModoListaLacunas>('ALAVANCAGEM');
   const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState<boolean>(false);
-  const [filtroCoberturaDetalhePasta, setFiltroCoberturaDetalhePasta] =
-    useState<FiltroCoberturaLacuna>('TODOS');
-
   const [pastaDetalheSigla, setPastaDetalheSigla] = useState<string | null>(null);
-  const [siglaSelecionada, setSiglaSelecionada] = useState<string | null>(null);
-  const [detalhe, setDetalhe] = useState<ApiSecretariaDetalhe | null>(null);
-  const [loadingDetalhe, setLoadingDetalhe] = useState<boolean>(false);
-  const [erroDetalhe, setErroDetalhe] = useState<string | null>(null);
 
   const [okrModalItem, setOkrModalItem] = useState<ItemLacunaOperacional | null>(null);
   const [okrObjetivo, setOkrObjetivo] = useState<string>('');
@@ -147,7 +131,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   const [okrKr2, setOkrKr2] = useState<string>('');
   const [okrCopiado, setOkrCopiado] = useState<boolean>(false);
   const [okrSalvoSucesso, setOkrSalvoSucesso] = useState<boolean>(false);
-  const [consultorSalvoSigla, setConsultorSalvoSigla] = useState<string | null>(null);
 
   const abrirModalOkr = useCallback((item: ItemLacunaOperacional) => {
     const rascunho = gerarRascunhoOkrIndicador(item);
@@ -273,30 +256,10 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
     void carregarGovernanca();
   }, [carregarGovernanca]);
 
-  const selecionarSecretaria = useCallback(async (sigla: string) => {
+  const abrirPastaDetalhe = useCallback((sigla: string) => {
     setPastaDetalheSigla(sigla);
-    setSiglaSelecionada(sigla);
-    setFiltroCoberturaDetalhePasta('TODOS');
-    setConsultorSalvoSigla(null);
-    setLoadingDetalhe(true);
-    setErroDetalhe(null);
-    setDetalhe(null);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    try {
-      const res = await getGovernancaSecretariaDetalhe(sigla);
-      setDetalhe(res);
-    } catch {
-      const fallback = buildSecretariaDetalheLocalFallback(sigla);
-      if (fallback) {
-        setDetalhe(fallback);
-        setErroDetalhe(null);
-      } else {
-        setErroDetalhe(`Pasta "${sigla}" não encontrada no cadastro organizacional.`);
-      }
-    } finally {
-      setLoadingDetalhe(false);
     }
   }, []);
 
@@ -350,14 +313,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
 
   const pastasImpactoDisponiveis = matrizImpacto?.filtros_disponiveis.pastas ?? [];
 
-  const benchmarkPorIndicador = useMemo(() => {
-    const mapa = new Map<string, ApiBenchmarkIndicador>();
-    for (const ind of benchmarkFaixa?.indicadores ?? []) {
-      mapa.set(ind.indicador_codigo, ind);
-    }
-    return mapa;
-  }, [benchmarkFaixa]);
-
   const indicadoresGapFiltrados = useMemo(() => {
     const lista = benchmarkFaixa?.indicadores ?? [];
     if (filtroStatusAlvo === 'TODOS') return lista;
@@ -392,32 +347,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   const gruposLacunasPorPasta = useMemo(
     () => agruparIndicadoresPorPasta(itensLacunaFiltrados),
     [itensLacunaFiltrados]
-  );
-
-  const coberturaPastaSelecionada = useMemo(
-    () =>
-      siglaSelecionada
-        ? getIndicadoresCoberturaPorPasta(lacunasOperacionais, siglaSelecionada)
-        : null,
-    [lacunasOperacionais, siglaSelecionada]
-  );
-
-  const itensCoberturaPastaFiltrados = useMemo(() => {
-    if (!coberturaPastaSelecionada) return [];
-    if (filtroCoberturaDetalhePasta === 'TODOS') return coberturaPastaSelecionada.itens;
-    return coberturaPastaSelecionada.itens.filter(
-      (item) => item.status === filtroCoberturaDetalhePasta
-    );
-  }, [coberturaPastaSelecionada, filtroCoberturaDetalhePasta]);
-
-  const statusFepeseSelecionada = useMemo(
-    () => (siglaSelecionada ? getStatusFepesePasta(siglaSelecionada) : null),
-    [siglaSelecionada]
-  );
-
-  const consultorSelecionada = useMemo(
-    () => (siglaSelecionada ? getConsultorPasta(siglaSelecionada) : null),
-    [siglaSelecionada]
   );
 
   if (pastaDetalheSigla) {
@@ -683,726 +612,147 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
         </section>
       )}
 
-      {/* Grade principal: Lista das Pastas + Painel de Detalhe */}
+      {/* Lista/Tabela de Pastas em largura total */}
       {!erroCarga && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Lista/Tabela de Pastas */}
-          <section className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">
-                  Pastas da Prefeitura de Joinville
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                  Exibindo {secretariasFiltradas.length} de {secretarias.length} pastas · Clique em
-                  qualquer pasta para abrir a página dedicada (Árvore Estratégica, Consultor IPA e
-                  OKRs / Congress)
-                </p>
-              </div>
+        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Pastas da Prefeitura de Joinville
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                Exibindo {secretariasFiltradas.length} de {secretarias.length} pastas · Clique em
+                qualquer pasta para abrir a página dedicada (Árvore Estratégica, Consultor IPA e
+                OKRs / Congress)
+              </p>
             </div>
-
-            {loading ? (
-              <div className="divide-y divide-slate-100">
-                {[0, 1, 2, 3, 4, 5].map((idx) => (
-                  <div key={idx} className="px-5 py-3.5 flex items-center justify-between animate-pulse">
-                    <div className="space-y-1.5">
-                      <div className="h-3.5 w-24 bg-slate-200 rounded" />
-                      <div className="h-3 w-52 bg-slate-100 rounded" />
-                    </div>
-                    <div className="h-4 w-16 bg-slate-100 rounded" />
-                  </div>
-                ))}
-              </div>
-            ) : secretariasFiltradas.length === 0 ? (
-              <div className="p-8 text-center space-y-2">
-                <p className="text-sm font-medium text-slate-700">
-                  Nenhuma pasta encontrada com os filtros atuais.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFiltroTipo('TODAS');
-                    setBusca('');
-                  }}
-                  className="text-xs font-medium text-teal-700 hover:text-teal-800"
-                >
-                  Limpar filtros
-                </button>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                      <th className="py-3 pl-5 pr-3">Sigla e Pasta</th>
-                      <th className="py-3 px-3">Tipo</th>
-                      <th className="py-3 px-3 text-right">Resp.</th>
-                      <th className="py-3 pl-3 pr-5 text-right">Corresp.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 text-xs">
-                    {secretariasFiltradas.map((sec) => {
-                      const isSitec = sec.sigla === 'SITEC';
-                      const isSelected = siglaSelecionada === sec.sigla;
-                      return (
-                        <tr
-                          key={sec.id}
-                          onClick={() => void selecionarSecretaria(sec.sigla)}
-                          className={`cursor-pointer transition-colors ${
-                            isSelected
-                              ? 'bg-teal-50/80'
-                              : isSitec
-                              ? 'bg-teal-50/35 hover:bg-teal-50/70'
-                              : 'hover:bg-slate-50'
-                          }`}
-                        >
-                          <td className="py-3 pl-5 pr-3">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                void selecionarSecretaria(sec.sigla);
-                              }}
-                              className="text-left w-full focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
-                            >
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span
-                                  className={`font-mono font-bold ${
-                                    isSitec ? 'text-teal-800' : 'text-slate-900'
-                                  }`}
-                                >
-                                  {sec.sigla}
-                                </span>
-                                {isSitec && (
-                                  <span className="text-[11px] font-medium text-teal-700">
-                                    · Unidade de referência
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-slate-600 mt-0.5 leading-snug">{sec.nome}</p>
-                            </button>
-                          </td>
-                          <td className="py-3 px-3 whitespace-nowrap text-slate-600">
-                            {sec.tipo === 'DIRETA' ? 'Direta' : 'Indireta'}
-                          </td>
-                          <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums text-slate-900">
-                            {sec.total_indicadores_responsavel}
-                          </td>
-                          <td className="py-3 pl-3 pr-5 text-right font-mono tabular-nums text-slate-600">
-                            {sec.total_indicadores_corresponsavel}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+            {secretarias.some((s) => s.sigla === 'SITEC') && (
+              <button
+                type="button"
+                onClick={() => abrirPastaDetalhe('SITEC')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100/70 rounded-lg transition-colors whitespace-nowrap"
+              >
+                Abrir SITEC (referência TI)
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             )}
-          </section>
+          </div>
 
-          {/* Painel de Detalhe da Pasta Selecionada */}
-          <aside
-            aria-label="Detalhes da pasta selecionada"
-            className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 lg:sticky lg:top-24 space-y-5"
-          >
-            {!siglaSelecionada ? (
-              <div className="py-8 text-center space-y-3">
-                <Building2 className="w-8 h-8 text-slate-300 mx-auto" />
-                <div className="space-y-1">
-                  <h2 className="text-sm font-semibold text-slate-900">Selecione uma pasta</h2>
-                  <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                    Clique em qualquer uma das 25 pastas na lista ao lado para abrir a página
-                    dedicada com Árvore Estratégica, Consultor IPA & Benchmarking e OKRs / Congress.
-                  </p>
+          {loading ? (
+            <div className="divide-y divide-slate-100">
+              {[0, 1, 2, 3, 4, 5].map((idx) => (
+                <div key={idx} className="px-5 py-3.5 flex items-center justify-between animate-pulse">
+                  <div className="space-y-1.5">
+                    <div className="h-3.5 w-24 bg-slate-200 rounded" />
+                    <div className="h-3 w-52 bg-slate-100 rounded" />
+                  </div>
+                  <div className="h-4 w-16 bg-slate-100 rounded" />
                 </div>
-                {secretarias.some((s) => s.sigla === 'SITEC') && (
-                  <button
-                    type="button"
-                    onClick={() => void selecionarSecretaria('SITEC')}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100/70 rounded-lg transition-colors whitespace-nowrap"
-                  >
-                    Abrir SITEC (unidade de referência)
-                  </button>
-                )}
-              </div>
-            ) : loadingDetalhe ? (
-              <div className="space-y-4 animate-pulse">
-                <div className="h-5 w-28 bg-slate-200 rounded" />
-                <div className="h-4 w-64 bg-slate-100 rounded" />
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="h-16 bg-slate-100 rounded-lg" />
-                  <div className="h-16 bg-slate-100 rounded-lg" />
-                </div>
-                <div className="h-24 bg-slate-100 rounded-lg" />
-              </div>
-            ) : erroDetalhe ? (
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-slate-900">{siglaSelecionada}</h2>
-                  <button
-                    type="button"
-                    onClick={() => setSiglaSelecionada(null)}
-                    aria-label="Fechar detalhe"
-                    className="text-slate-400 hover:text-slate-700"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <p className="text-xs text-rose-700 leading-relaxed">{erroDetalhe}</p>
-                <button
-                  type="button"
-                  onClick={() => void selecionarSecretaria(siglaSelecionada)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 hover:bg-slate-100 rounded-lg"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  Tentar novamente
-                </button>
-              </div>
-            ) : (
-              detalhe && (
-                <div className="space-y-5">
-                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="text-lg font-bold font-mono text-slate-900">
-                          {detalhe.secretaria.sigla}
-                        </h2>
-                        {detalhe.secretaria.sigla === 'SITEC' && (
-                          <span className="text-xs font-medium text-teal-700">
-                            · Unidade de referência TI
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm font-medium text-slate-700 mt-0.5">
-                        {detalhe.secretaria.nome}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-1">
-                        Administração{' '}
-                        {detalhe.secretaria.tipo === 'DIRETA' ? 'Direta' : 'Indireta'} · IBGE{' '}
-                        <span className="font-mono">{detalhe.municipio_ibge}</span>
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSiglaSelecionada(null);
-                        setDetalhe(null);
-                      }}
-                      aria-label="Fechar painel de detalhe"
-                      className="p-1 text-slate-400 hover:text-slate-700 rounded"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* Contadores da unidade */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80">
-                      <p className="text-xs text-slate-500">Responsável principal</p>
-                      <p className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900">
-                        {detalhe.totais.responsavel_principal}
-                      </p>
-                    </div>
-                    <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80">
-                      <p className="text-xs text-slate-500">Corresponsável</p>
-                      <p className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900">
-                        {detalhe.totais.corresponsavel}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Índices oficiais influenciados por esta Pasta */}
-                  <div className="space-y-2">
-                    <h3 className="text-xs font-semibold text-slate-700">
-                      Índices oficiais influenciados por esta Pasta (
-                      {detalhe.indices_impactados?.length ?? 0}/7)
-                    </h3>
-                    {detalhe.indices_impactados && detalhe.indices_impactados.length > 0 ? (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {detalhe.indices_impactados.map((codIndice) => (
-                          <span
-                            key={codIndice}
-                            className="px-2 py-0.5 text-[11px] font-mono font-medium rounded-md border border-teal-200 bg-teal-50/70 text-teal-900 whitespace-nowrap"
-                          >
-                            {codIndice}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-500">
-                        Nenhum índice oficial vinculado diretamente aos indicadores desta Pasta.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Lista de indicadores vinculados ou estado de lacuna explícita */}
-                  <div className="space-y-3">
-                    <h3 className="text-xs font-semibold text-slate-700">
-                      Indicadores vinculados ({detalhe.totais.total_vinculados})
-                    </h3>
-
-                    {detalhe.indicadores.length === 0 ? (
-                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
-                        <p className="text-xs font-semibold text-slate-800">
-                          Nenhum indicador vinculado ainda — lacuna mapeada
-                        </p>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                          Esta pasta ainda não possui atribuição registrada na tabela de governança.
-                          A ausência é exibida de forma transparente sem preenchimento artificial.
-                        </p>
-                      </div>
-                    ) : (
-                      <ul className="divide-y divide-slate-100 border border-slate-200 rounded-lg">
-                        {detalhe.indicadores.map((ind) => {
-                          const benchInd = benchmarkPorIndicador.get(ind.indicador_codigo);
-                          const indicesInd = ind.indices_impactados ?? [];
-                          return (
-                            <li key={`${ind.id}-${ind.papel}`} className="p-3.5 space-y-1.5">
-                              <div className="flex items-start justify-between gap-2">
-                                <p className="text-xs font-semibold text-slate-900">
-                                  {ind.indicador_nome}
-                                </p>
-                                <span
-                                  className={`text-[11px] font-medium whitespace-nowrap shrink-0 ${
-                                    ind.papel === 'responsavel_principal'
-                                      ? 'text-teal-700'
-                                      : 'text-slate-600'
-                                  }`}
-                                >
-                                  {ind.papel === 'responsavel_principal'
-                                    ? 'Responsável principal'
-                                    : 'Corresponsável'}
-                                </span>
-                              </div>
-                              <p className="text-[11px] text-slate-500 font-mono">
-                                {ind.indicador_codigo} · Safra {ind.safra_referencia}
-                              </p>
-                              <p className="text-[11px] text-slate-500">
-                                Titular: {ind.secretaria_responsavel_sigla || '—'}
-                                {ind.secretarias_corresponsaveis.length > 0
-                                  ? ` · Corresponsáveis: ${ind.secretarias_corresponsaveis.join(', ')}`
-                                  : ''}
-                              </p>
-                              {indicesInd.length > 0 && (
-                                <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                                  <span className="text-[11px] text-slate-500 mr-0.5">
-                                    Índices:
-                                  </span>
-                                  {indicesInd.map((codIdx) => (
-                                    <span
-                                      key={codIdx}
-                                      className="px-1.5 py-0.5 text-[10px] font-mono font-medium rounded border border-slate-200 bg-slate-50 text-slate-800 whitespace-nowrap"
-                                    >
-                                      {codIdx}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-                              {benchInd && (
-                                <p className="text-[11px] text-slate-700 pt-1 tabular-nums">
-                                  <span className="font-semibold">Gap P80:</span>{' '}
-                                  {formatarEsforcoAlvo(
-                                    benchInd.gap_para_p80,
-                                    'P80',
-                                    benchInd.unidade,
-                                    benchInd.menor_e_melhor
-                                  )}
-                                  {' · '}
-                                  <span className="font-mono text-slate-500">
-                                    Ano {benchInd.ano_competencia} ({benchInd.n_municipios_calculo}/
-                                    {benchInd.total_municipios_faixa})
-                                  </span>
-                                </p>
-                              )}
-                              {ind.observacao_metodologica && (
-                                <p className="text-[11px] text-slate-600 pt-1 leading-relaxed">
-                                  {ind.observacao_metodologica}
-                                </p>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </div>
-
-                  {/* Cobertura FEPESE dos 4 Índices nesta Pasta (3 Estados) */}
-                  {coberturaPastaSelecionada && (
-                    <div className="pt-4 border-t border-slate-200 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-800">
-                          Indicadores nos 4 Índices — Cobertura FEPESE ({coberturaPastaSelecionada.total})
-                        </h3>
-                        {coberturaPastaSelecionada.destaqueCegueira &&
-                          coberturaPastaSelecionada.inexistentes > 0 && (
-                            <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800 whitespace-nowrap">
-                              Pasta em Cegueira Operacional
-                            </span>
-                          )}
-                      </div>
-
-                      {coberturaPastaSelecionada.total === 0 ? (
-                        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600 leading-relaxed">
-                          Nenhum indicador dos 4 índices oficiais (IPS 2026, CSC 2026, IEGM e IDGM
-                          2024) atribuído diretamente a {coberturaPastaSelecionada.sigla}.
-                        </div>
-                      ) : (
-                        <>
-                          <div className="grid grid-cols-3 gap-2 text-center">
-                            <div className="rounded-lg border border-rose-200 bg-rose-50/50 p-2">
-                              <p className="text-[10px] font-medium text-rose-800">Cegueira</p>
-                              <p className="text-base font-bold font-mono tabular-nums text-rose-700">
-                                {coberturaPastaSelecionada.inexistentes}
-                              </p>
-                            </div>
-                            <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-2">
-                              <p className="text-[10px] font-medium text-amber-800">Backlog</p>
-                              <p className="text-base font-bold font-mono tabular-nums text-amber-700">
-                                {coberturaPastaSelecionada.backlogFepese}
-                              </p>
-                            </div>
-                            <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-2">
-                              <p className="text-[10px] font-medium text-emerald-800">Prontos</p>
-                              <p className="text-base font-bold font-mono tabular-nums text-emerald-700">
-                                {coberturaPastaSelecionada.prontos}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Top 3 Indicadores de Maior Impacto desta Pasta */}
-                          {coberturaPastaSelecionada.top3MaiorImpacto.length > 0 && (
-                            <div className="rounded-lg border border-teal-200 bg-teal-50/35 p-3 space-y-2">
-                              <div className="flex items-center justify-between gap-2">
-                                <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-950">
-                                  Top 3 Indicadores de Maior Impacto
-                                </p>
-                                <span className="text-[10px] font-mono text-teal-800">
-                                  Alavancagem 0–100
-                                </span>
-                              </div>
-                              <ol className="space-y-2">
-                                {coberturaPastaSelecionada.top3MaiorImpacto.map((top, idx) => (
-                                  <li
-                                    key={`top3-${top.id}-${top.papelNaPasta}`}
-                                    className="rounded-md border border-teal-200/80 bg-white p-2 space-y-1 text-xs"
-                                  >
-                                    <div className="flex items-start justify-between gap-2">
-                                      <p className="font-semibold text-slate-900 leading-snug">
-                                        <span className="font-mono text-teal-800 mr-1">
-                                          #{idx + 1}
-                                        </span>
-                                        {top.nome}
-                                      </p>
-                                      <span className="shrink-0 font-mono font-bold text-xs text-teal-900 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5 tabular-nums">
-                                        {top.alavancagem.scoreAlavancagem}
-                                      </span>
-                                    </div>
-                                    <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                                      <span className="font-mono font-semibold text-slate-700">
-                                        {top.indiceNome}
-                                      </span>
-                                      <span
-                                        className={`inline-flex items-center px-1.5 py-0.5 font-semibold rounded border ${classeTagSobreposicao(
-                                          top.alavancagem.faixaSobreposicao
-                                        )}`}
-                                      >
-                                        {top.alavancagem.tagSobreposicao}
-                                      </span>
-                                      {top.alavancagem.alertaClp && (
-                                        <span
-                                          title={`CLP 2025: ${top.alavancagem.alertaClp.pilarNome} (${top.alavancagem.alertaClp.colocacao}º · +${top.alavancagem.alertaClp.bonusPontos} pts)`}
-                                          className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
-                                        >
-                                          Alerta CLP
-                                        </span>
-                                      )}
-                                      {top.alavancagem.alertaInvestimento && (
-                                        <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800">
-                                          {top.alavancagem.alertaInvestimento}
-                                        </span>
-                                      )}
-                                    </div>
-                                    <div className="pt-1">
-                                      <button
-                                        type="button"
-                                        onClick={() => abrirModalOkr(top)}
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
-                                      >
-                                        <FileText className="w-3 h-3" />
-                                        Gerar rascunho de OKR
-                                      </button>
-                                    </div>
-                                  </li>
-                                ))}
-                              </ol>
-                            </div>
-                          )}
-
-                          <div
-                            role="group"
-                            aria-label="Filtrar indicadores desta pasta por estado FEPESE"
-                            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
-                          >
-                            {(
-                              [
-                                ['TODOS', `Todos (${coberturaPastaSelecionada.total})`],
-                                ['INEXISTENTE', `Cegueira (${coberturaPastaSelecionada.inexistentes})`],
-                                ['BACKLOG_FEPESE', `Backlog (${coberturaPastaSelecionada.backlogFepese})`],
-                                ['PRONTO', `Prontos (${coberturaPastaSelecionada.prontos})`],
-                              ] as const
-                            ).map(([valor, rotulo]) => (
-                              <button
-                                key={valor}
-                                type="button"
-                                onClick={() => setFiltroCoberturaDetalhePasta(valor)}
-                                className={`px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
-                                  filtroCoberturaDetalhePasta === valor
-                                    ? 'bg-white text-slate-900 shadow-xs'
-                                    : 'text-slate-600 hover:text-slate-900'
-                                }`}
-                              >
-                                {rotulo}
-                              </button>
-                            ))}
-                          </div>
-
-                          {itensCoberturaPastaFiltrados.length === 0 ? (
-                            <p className="text-[11px] text-slate-500">
-                              Nenhum indicador desta Pasta neste estado.
-                            </p>
-                          ) : (
-                            <ul className="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
-                              {itensCoberturaPastaFiltrados.map((ind) => (
-                                <li
-                                  key={`${ind.id}-${ind.papelNaPasta}`}
-                                  className="p-2.5 space-y-1 text-xs"
-                                >
-                                  <div className="flex items-start justify-between gap-2">
-                                    <p className="font-medium text-slate-900 leading-snug">
-                                      {ind.nome}
-                                    </p>
-                                    <span className="shrink-0 font-mono text-[11px] font-bold text-slate-900 bg-slate-100 rounded px-1.5 py-0.5 tabular-nums">
-                                      {ind.alavancagem.scoreAlavancagem}
-                                    </span>
-                                  </div>
-                                  <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                                    <span className="font-mono font-semibold text-slate-700">
-                                      {ind.indiceNome}
-                                    </span>
-                                    <span
-                                      className={`inline-flex items-center px-1.5 py-0.5 font-semibold rounded border ${classeTagSobreposicao(
-                                        ind.alavancagem.faixaSobreposicao
-                                      )}`}
-                                    >
-                                      {ind.alavancagem.tagSobreposicao}
-                                    </span>
-                                    {ind.alavancagem.alertaClp && (
-                                      <span
-                                        title={`CLP 2025: ${ind.alavancagem.alertaClp.pilarNome} (${ind.alavancagem.alertaClp.colocacao}º · +${ind.alavancagem.alertaClp.bonusPontos} pts)`}
-                                        className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
-                                      >
-                                        Alerta CLP
-                                      </span>
-                                    )}
-                                    {ind.status === 'PRONTO' ? (
-                                      <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-emerald-200 bg-emerald-50 text-emerald-800 whitespace-nowrap">
-                                        Pronto (FEPESE)
-                                      </span>
-                                    ) : ind.status === 'BACKLOG_FEPESE' ? (
-                                      <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
-                                        Mapeado · Backlog FEPESE
-                                      </span>
-                                    ) : (
-                                      <span className="inline-flex items-center px-1.5 py-0.5 font-semibold rounded border border-rose-200 bg-rose-50 text-rose-800 whitespace-nowrap">
-                                        Cegueira · Precisa construir
-                                      </span>
-                                    )}
-                                  </div>
-                                  <p className="text-[11px] text-slate-600 leading-relaxed">
-                                    {ind.notaCobertura}
-                                  </p>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Consultor da Pasta — Prioridades & OKRs (MVP) */}
-                  {statusFepeseSelecionada && (
-                    <div className="pt-4 border-t border-slate-200 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-800">
-                          Consultor da Pasta — Prioridades &amp; OKRs
-                        </h3>
-                        {consultorSelecionada && (
-                          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap">
-                            {consultorSelecionada.selo}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Status da Pasta no Panorama FEPESE */}
-                      <div
-                        className={`rounded-lg border p-3 space-y-1 text-xs ${
-                          statusFepeseSelecionada.contemplada
-                            ? 'bg-slate-50 border-slate-200'
-                            : 'bg-rose-50/50 border-rose-200'
+              ))}
+            </div>
+          ) : secretariasFiltradas.length === 0 ? (
+            <div className="p-8 text-center space-y-2">
+              <p className="text-sm font-medium text-slate-700">
+                Nenhuma pasta encontrada com os filtros atuais.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setFiltroTipo('TODAS');
+                  setBusca('');
+                }}
+                className="text-xs font-medium text-teal-700 hover:text-teal-800"
+              >
+                Limpar filtros
+              </button>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                    <th className="py-3 pl-5 pr-3">Sigla e Pasta</th>
+                    <th className="py-3 px-3">Tipo</th>
+                    <th className="py-3 px-3 text-right">Resp.</th>
+                    <th className="py-3 px-3 text-right">Corresp.</th>
+                    <th className="py-3 pl-3 pr-5 text-right">Página da Pasta</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {secretariasFiltradas.map((sec) => {
+                    const isSitec = sec.sigla === 'SITEC';
+                    const temConsultorCalibrado = Boolean(CONSULTORES_POR_PASTA[sec.sigla]);
+                    return (
+                      <tr
+                        key={sec.id}
+                        onClick={() => abrirPastaDetalhe(sec.sigla)}
+                        className={`cursor-pointer transition-colors ${
+                          isSitec
+                            ? 'bg-teal-50/35 hover:bg-teal-50/70'
+                            : 'hover:bg-slate-50'
                         }`}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className="font-semibold text-slate-900">
-                            Status no Panorama FEPESE
-                          </span>
-                          <span
-                            className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
-                              statusFepeseSelecionada.contemplada
-                                ? 'bg-white border-emerald-200 text-emerald-800'
-                                : 'bg-white border-rose-200 text-rose-800'
-                            }`}
+                        <td className="py-3 pl-5 pr-3">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              abrirPastaDetalhe(sec.sigla);
+                            }}
+                            className="text-left w-full focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
                           >
-                            {statusFepeseSelecionada.contemplada
-                              ? `${statusFepeseSelecionada.dadosFepese?.total ?? 0} perguntas`
-                              : 'Fora do escopo (0 perguntas)'}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-700 leading-relaxed">
-                          {statusFepeseSelecionada.resumoCurto}
-                        </p>
-                        {statusFepeseSelecionada.cegueiraRelacionada && (
-                          <p className="text-[11px] text-rose-800 leading-relaxed pt-0.5">
-                            <span className="font-semibold">Atenção operacional:</span>{' '}
-                            {statusFepeseSelecionada.cegueiraRelacionada.temasDescobertos}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Template de OKR e Boas Práticas ou aviso transparente */}
-                      {consultorSelecionada ? (
-                        <div className="space-y-3">
-                          <div className="rounded-lg border border-teal-200 bg-teal-50/35 p-3.5 space-y-2">
-                            <div className="flex flex-wrap items-center justify-between gap-1.5">
-                              <span className="text-[11px] font-semibold uppercase tracking-wide text-teal-900">
-                                Template de OKR sugerido
-                              </span>
-                              <span className="text-[10px] text-teal-800 font-medium">
-                                {consultorSelecionada.okr.selo}
-                              </span>
-                            </div>
-                            <p className="text-xs font-semibold text-slate-900 leading-snug">
-                              Objetivo: {consultorSelecionada.okr.objetivo}
-                            </p>
-                            <ul className="space-y-1.5 text-[11px] text-slate-700">
-                              {consultorSelecionada.okr.krs.map((kr, idx) => (
-                                <li key={kr} className="flex items-start gap-1.5 leading-relaxed">
-                                  <span className="font-mono font-bold text-teal-800 shrink-0">
-                                    KR{idx + 1}:
-                                  </span>
-                                  <span>{kr}</span>
-                                </li>
-                              ))}
-                            </ul>
-                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-teal-200/70">
-                              <div className="flex flex-wrap items-center gap-1">
-                                {consultorSelecionada.okr.indicesFoco.map((idx) => (
-                                  <span
-                                    key={idx}
-                                    className="px-1.5 py-0.5 text-[10px] font-mono rounded border border-teal-200 bg-white text-teal-900"
-                                  >
-                                    {idx}
-                                  </span>
-                                ))}
-                              </div>
-                              <div className="flex items-center gap-2">
-                                {consultorSalvoSigla === detalhe.secretaria.sigla ? (
-                                  <>
-                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-                                      <Check className="w-3.5 h-3.5" />
-                                      Salvo em OKRs
-                                    </span>
-                                    {onNavigateOkrs && (
-                                      <button
-                                        type="button"
-                                        onClick={() => onNavigateOkrs(detalhe.secretaria.sigla)}
-                                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-teal-800 bg-white border border-teal-300 hover:bg-teal-50 rounded-md transition-colors"
-                                      >
-                                        Abrir OKRs
-                                        <ArrowUpRight className="w-3 h-3" />
-                                      </button>
-                                    )}
-                                  </>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      salvarOkrLocal({
-                                        pastaSigla: detalhe.secretaria.sigla,
-                                        objetivo: consultorSelecionada.okr.objetivo,
-                                        cicloReferencia: '2026-Q1/Q2',
-                                        status: 'PLANEJADO',
-                                        origem: 'CONSULTOR_PASTA',
-                                        indicadorOrigem: `Consultor da Pasta (${detalhe.secretaria.sigla})`,
-                                        indicesImpactados: [...consultorSelecionada.okr.indicesFoco],
-                                        krs: consultorSelecionada.okr.krs.map((kr) => ({
-                                          descricao: kr,
-                                          progressoPct: 0,
-                                        })),
-                                      });
-                                      setConsultorSalvoSigla(detalhe.secretaria.sigla);
-                                    }}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-md transition-colors whitespace-nowrap"
-                                  >
-                                    <BookmarkPlus className="w-3.5 h-3.5" />
-                                    Salvar na aba OKRs
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="space-y-2">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">
-                              Boas práticas municipais aplicáveis
-                            </p>
-                            {consultorSelecionada.boasPraticas.map((bp) => (
-                              <div
-                                key={bp.titulo}
-                                className="rounded-lg border border-slate-200 bg-white p-3 space-y-1"
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span
+                                className={`font-mono font-bold ${
+                                  isSitec ? 'text-teal-800' : 'text-slate-900'
+                                }`}
                               >
-                                <div className="flex flex-wrap items-center justify-between gap-1">
-                                  <p className="text-xs font-semibold text-slate-900">
-                                    {bp.titulo}
-                                  </p>
-                                  <span className="text-[10px] text-slate-500">{bp.selo}</span>
-                                </div>
-                                <p className="text-[11px] text-slate-600 leading-relaxed">
-                                  {bp.descricao}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
-                          <p className="text-xs font-semibold text-slate-800">
-                            Template consultivo ainda não cadastrado para {detalhe.secretaria.sigla}
-                          </p>
-                          <p className="text-[11px] text-slate-600 leading-relaxed">
-                            O catálogo MVP prioriza inicialmente as Pastas ligadas às principais
-                            lacunas dos índices oficiais (SITEC, CAJ, SAMA, SEPUR, SEHAB, SEINFRA,
-                            SES, SED e SEFAZ). Nenhum OKR genérico foi gerado artificialmente.
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )
-            )}
-          </aside>
-        </div>
+                                {sec.sigla}
+                              </span>
+                              {isSitec && (
+                                <span className="text-[11px] font-medium text-teal-700">
+                                  · Unidade de referência
+                                </span>
+                              )}
+                              {temConsultorCalibrado && (
+                                <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800">
+                                  Consultor IPA
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-slate-600 mt-0.5 leading-snug">{sec.nome}</p>
+                          </button>
+                        </td>
+                        <td className="py-3 px-3 whitespace-nowrap text-slate-600">
+                          {sec.tipo === 'DIRETA' ? 'Direta' : 'Indireta'}
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums text-slate-900">
+                          {sec.total_indicadores_responsavel}
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-600">
+                          {sec.total_indicadores_corresponsavel}
+                        </td>
+                        <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              abrirPastaDetalhe(sec.sigla);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded-md transition-colors"
+                          >
+                            Abrir Pasta
+                            <ArrowRight className="w-3 h-3" />
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       )}
 
       {/* Gap para o Alvo — Gestão de Pastas (Faixa 500k–1M) */}

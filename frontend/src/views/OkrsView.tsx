@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Edit3,
+  ExternalLink,
+  Link2,
   Plus,
   RotateCcw,
   Search,
@@ -10,12 +12,14 @@ import {
   X,
 } from 'lucide-react';
 import type { OkrStatusApi } from '../services/api';
+import type { CongressLink } from '../types/pastaConsultor';
 import {
   OKRS_UPDATED_EVENT,
   PASTAS_JOINVILLE_CATALOGO,
   atualizarOkrLocal,
   calcularProgressoOkr,
   carregarOkrsLocais,
+  criarCongressLinkVazio,
   excluirOkrLocal,
   restaurarOkrsPadrao,
   salvarOkrLocal,
@@ -62,7 +66,14 @@ interface OkrFormState {
   objetivo: string;
   cicloReferencia: string;
   status: OkrStatusApi;
-  krs: Array<{ id: string; descricao: string; progressoPct: number }>;
+  congressProjetoId: string;
+  congressUrl: string;
+  krs: Array<{
+    id: string;
+    descricao: string;
+    progressoPct: number;
+    baselineTexto: string;
+  }>;
 }
 
 const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
@@ -71,11 +82,18 @@ const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
   objetivo: '',
   cicloReferencia: '2026-Q1/Q2',
   status: 'PLANEJADO',
+  congressProjetoId: '',
+  congressUrl: '',
   krs: [
-    { id: 'kr-new-1', descricao: '', progressoPct: 0 },
-    { id: 'kr-new-2', descricao: '', progressoPct: 0 },
+    { id: 'kr-new-1', descricao: '', progressoPct: 0, baselineTexto: '' },
+    { id: 'kr-new-2', descricao: '', progressoPct: 0, baselineTexto: '' },
   ],
 });
+
+function isUrlSeguraCongress(url: string | null): boolean {
+  if (!url) return false;
+  return /^https?:\/\//i.test(url.trim());
+}
 
 export const OkrsView: React.FC<OkrsViewProps> = ({
   pastaInicialSigla,
@@ -195,14 +213,17 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
       objetivo: okr.objetivo,
       cicloReferencia: okr.cicloReferencia,
       status: okr.status,
+      congressProjetoId: okr.congressLink?.congressProjetoId ?? '',
+      congressUrl: okr.congressLink?.congressUrl ?? '',
       krs:
         okr.krs.length > 0
           ? okr.krs.map((kr) => ({
               id: kr.id,
               descricao: kr.descricao,
               progressoPct: kr.progressoPct,
+              baselineTexto: kr.baselineTexto ?? '',
             }))
-          : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0 }],
+          : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0, baselineTexto: '' }],
     });
     setModalAberto(true);
   };
@@ -212,30 +233,59 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
     if (!form.objetivo.trim()) return;
 
     const krsValidos = form.krs.filter((kr) => kr.descricao.trim().length > 0);
+    const idCongressLimpo = form.congressProjetoId.trim();
+    const urlCongressLimpa = form.congressUrl.trim();
+    const temVinculoCongress = idCongressLimpo.length > 0 || urlCongressLimpa.length > 0;
 
     if (form.idEdicao) {
+      const okrAnterior = okrs.find((item) => item.id === form.idEdicao);
+      const congressLink: CongressLink = temVinculoCongress
+        ? {
+            congressProjetoId: idCongressLimpo.length > 0 ? idCongressLimpo : null,
+            congressUrl: urlCongressLimpa.length > 0 ? urlCongressLimpa : null,
+            statusSincronizacao: idCongressLimpo.length > 0 ? 'vinculado' : 'pendente_envio',
+            ultimoSyncEm: okrAnterior?.congressLink?.ultimoSyncEm ?? null,
+            percentualExecucaoCongress:
+              okrAnterior?.congressLink?.percentualExecucaoCongress ?? null,
+          }
+        : criarCongressLinkVazio();
+
       const atualizada = atualizarOkrLocal(form.idEdicao, {
         pastaSigla: form.pastaSigla,
         objetivo: form.objetivo.trim(),
         cicloReferencia: form.cicloReferencia.trim() || '2026-Q1/Q2',
         status: form.status,
+        congressLink,
         krs: krsValidos.map((kr) => ({
           id: kr.id,
           descricao: kr.descricao.trim(),
           progressoPct: kr.progressoPct,
+          baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
         })),
       });
       setOkrs(atualizada);
     } else {
+      const congressLink: CongressLink = temVinculoCongress
+        ? {
+            congressProjetoId: idCongressLimpo.length > 0 ? idCongressLimpo : null,
+            congressUrl: urlCongressLimpa.length > 0 ? urlCongressLimpa : null,
+            statusSincronizacao: idCongressLimpo.length > 0 ? 'vinculado' : 'pendente_envio',
+            ultimoSyncEm: null,
+            percentualExecucaoCongress: null,
+          }
+        : criarCongressLinkVazio();
+
       salvarOkrLocal({
         pastaSigla: form.pastaSigla,
         objetivo: form.objetivo.trim(),
         cicloReferencia: form.cicloReferencia.trim() || '2026-Q1/Q2',
         status: form.status,
         origem: 'MANUAL',
+        congressLink,
         krs: krsValidos.map((kr) => ({
           descricao: kr.descricao.trim(),
           progressoPct: kr.progressoPct,
+          baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
         })),
       });
       setOkrs(carregarOkrsLocais());
@@ -635,6 +685,36 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                             CLP: {okr.alertaClpPilar}
                           </span>
                         )}
+                        {(() => {
+                          const congress = okr.congressLink ?? criarCongressLinkVazio();
+                          const vinculado =
+                            congress.statusSincronizacao === 'vinculado' &&
+                            congress.congressProjetoId !== null;
+                          if (vinculado) {
+                            return isUrlSeguraCongress(congress.congressUrl) ? (
+                              <a
+                                href={congress.congressUrl!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-900 hover:bg-indigo-100"
+                              >
+                                <Link2 className="w-3 h-3" />
+                                Congress #{congress.congressProjetoId}
+                                <ExternalLink className="w-2.5 h-2.5" />
+                              </a>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-900">
+                                <Link2 className="w-3 h-3" />
+                                Congress #{congress.congressProjetoId}
+                              </span>
+                            );
+                          }
+                          return (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-slate-600">
+                              Congress: Não vinculado
+                            </span>
+                          );
+                        })()}
                       </div>
 
                       <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
@@ -746,12 +826,19 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         className="rounded-lg border border-slate-200/80 bg-slate-50/70 p-3 space-y-2"
                       >
                         <div className="flex items-start justify-between gap-3 text-xs">
-                          <p className="text-slate-800 leading-relaxed">
-                            <span className="font-mono font-bold text-teal-800 mr-1.5">
-                              KR{idx + 1}:
-                            </span>
-                            {kr.descricao}
-                          </p>
+                          <div className="space-y-0.5">
+                            <p className="text-slate-800 leading-relaxed">
+                              <span className="font-mono font-bold text-teal-800 mr-1.5">
+                                KR{idx + 1}:
+                              </span>
+                              {kr.descricao}
+                            </p>
+                            {kr.baselineTexto !== undefined && (
+                              <p className="text-[11px] font-mono text-slate-500">
+                                Baseline: {kr.baselineTexto ?? 'null'}
+                              </p>
+                            )}
+                          </div>
                           <span className="font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
                             {kr.progressoPct}%
                           </span>
@@ -889,6 +976,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                             id: `kr-new-${Date.now()}`,
                             descricao: '',
                             progressoPct: 0,
+                            baselineTexto: '',
                           },
                         ],
                       }))
@@ -901,43 +989,101 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 </div>
 
                 {form.krs.map((kr, idx) => (
-                  <div key={kr.id} className="flex items-start gap-2">
-                    <span className="pt-2 font-mono text-xs font-bold text-teal-800 shrink-0">
-                      KR{idx + 1}
-                    </span>
+                  <div
+                    key={kr.id}
+                    className="rounded-lg border border-slate-200 bg-slate-50/60 p-2.5 space-y-2"
+                  >
+                    <div className="flex items-start gap-2">
+                      <span className="pt-2 font-mono text-xs font-bold text-teal-800 shrink-0">
+                        KR{idx + 1}
+                      </span>
+                      <input
+                        type="text"
+                        value={kr.descricao}
+                        onChange={(e) =>
+                          setForm((prev) => ({
+                            ...prev,
+                            krs: prev.krs.map((item) =>
+                              item.id === kr.id
+                                ? { ...item, descricao: e.target.value }
+                                : item
+                            ),
+                          }))
+                        }
+                        placeholder="Resultado-chave mensurável..."
+                        className="flex-1 px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                      />
+                      {form.krs.length > 1 && (
+                        <button
+                          type="button"
+                          aria-label="Remover KR"
+                          onClick={() =>
+                            setForm((prev) => ({
+                              ...prev,
+                              krs: prev.krs.filter((item) => item.id !== kr.id),
+                            }))
+                          }
+                          className="p-2 text-slate-400 hover:text-rose-700"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
                     <input
                       type="text"
-                      value={kr.descricao}
+                      value={kr.baselineTexto}
                       onChange={(e) =>
                         setForm((prev) => ({
                           ...prev,
                           krs: prev.krs.map((item) =>
                             item.id === kr.id
-                              ? { ...item, descricao: e.target.value }
+                              ? { ...item, baselineTexto: e.target.value }
                               : item
                           ),
                         }))
                       }
-                      placeholder="Resultado-chave mensurável..."
-                      className="flex-1 px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                      placeholder="Baseline atual (opcional — vazio salva null)"
+                      className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
                     />
-                    {form.krs.length > 1 && (
-                      <button
-                        type="button"
-                        aria-label="Remover KR"
-                        onClick={() =>
-                          setForm((prev) => ({
-                            ...prev,
-                            krs: prev.krs.filter((item) => item.id !== kr.id),
-                          }))
-                        }
-                        className="p-2 text-slate-400 hover:text-rose-700"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    )}
                   </div>
                 ))}
+              </div>
+
+              {/* Vínculo Congress (Opcional — Fase 1) */}
+              <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3 space-y-2.5">
+                <p className="text-xs font-semibold text-indigo-950">
+                  Vínculo Congress (Opcional — vazio mantém <code className="font-mono">null</code>)
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">
+                      ID do Projeto no Congress
+                    </span>
+                    <input
+                      type="text"
+                      value={form.congressProjetoId}
+                      onChange={(e) =>
+                        setForm((prev) => ({ ...prev, congressProjetoId: e.target.value }))
+                      }
+                      placeholder="Ex: PRJ-2026-042"
+                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                    />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">
+                      Link do Projeto (URL)
+                    </span>
+                    <input
+                      type="url"
+                      value={form.congressUrl}
+                      onChange={(e) =>
+                        setForm((prev) => ({ ...prev, congressUrl: e.target.value }))
+                      }
+                      placeholder="https://congress..."
+                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                    />
+                  </label>
+                </div>
               </div>
             </div>
 

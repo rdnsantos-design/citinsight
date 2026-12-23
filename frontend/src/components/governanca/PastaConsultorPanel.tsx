@@ -24,6 +24,7 @@ export interface PastaConsultorPanelProps {
   data: PastaConsultorData;
   onSaveOkr: (okr: OkrSugerido) => void;
   municipioReferencia?: string; // Ex: "Joinville" — exibe aviso discreto se trocar de cidade
+  ocultarAvisoCidadeReferencia?: boolean;
   onNavigateOkrs?: (pastaSigla?: string) => void;
 }
 
@@ -131,6 +132,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
   data,
   onSaveOkr,
   municipioReferencia = 'Joinville',
+  ocultarAvisoCidadeReferencia = false,
   onNavigateOkrs,
 }) => {
   const [okrsCopiados, setOkrsCopiados] = useState(false);
@@ -158,6 +160,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
   );
 
   const exibirAvisoCidadeReferencia =
+    !ocultarAvisoCidadeReferencia &&
     municipioReferencia.trim().toLowerCase() !== 'joinville';
 
   const copiarTodosOkrs = async () => {

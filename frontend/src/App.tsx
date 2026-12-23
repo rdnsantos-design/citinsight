@@ -230,26 +230,28 @@ function AppShell() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleNavigateTecnico('relatorio')}
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <FileText className="w-3.5 h-3.5 text-teal-700" />
-              Relatório FEPESE
-            </button>
+          {!(activeSection === 'prefeita' && !selectedIndiceId && !selectedPastaSigla) && (
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleNavigateTecnico('relatorio')}
+                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <FileText className="w-3.5 h-3.5 text-teal-700" />
+                Relatório FEPESE
+              </button>
 
-            <button
-              type="button"
-              onClick={handleExportBenchmarkCsv}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Exportar Benchmark CSV</span>
-              <span className="sm:hidden">CSV</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={handleExportBenchmarkCsv}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <Download className="w-3.5 h-3.5 text-teal-700" />
+                <span className="hidden sm:inline">Exportar CSV</span>
+                <span className="sm:hidden">CSV</span>
+              </button>
+            </div>
+          )}
         </header>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 print:max-w-none print:px-0 print:py-0">
@@ -277,6 +279,8 @@ function AppShell() {
                 onSelectIndice={handleSelectIndice}
                 onSelectPasta={handleOpenPastaFromPrefeita}
                 onNavigateIndicesTab={handleNavigateIndicesTab}
+                onExportBenchmarkCsv={handleExportBenchmarkCsv}
+                onNavigateRelatorioFepese={() => handleNavigateTecnico('relatorio')}
               />
             ))}
 

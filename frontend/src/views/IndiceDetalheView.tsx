@@ -35,6 +35,11 @@ import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/Seleto
 import { CLP_2025_JOINVILLE, PILARES_CLP_2025_ABAIXO_100 } from '../data/clp2025Data';
 import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 import { getPastaPorSigla } from '../data/okrsLocalStore';
+import {
+  IpaPendenteBadge,
+  IpaScoreBadge,
+} from '../components/governanca/IpaScoreBadge';
+import { encontrarIpaItemParaIndicador } from '../data/consultores';
 
 type ModoVisualizacaoIndice = 'AGRUPADO' | 'LISTA';
 
@@ -195,6 +200,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
   const ehSitec =
     ind.pastaPrincipal === 'SITEC' || ind.pastasCorresponsaveis.includes('SITEC');
   const siglaPastaPrincipal = extrairSiglaPrincipalPasta(ind.pastaPrincipal);
+  const ipaItem = encontrarIpaItemParaIndicador(ind.pastaPrincipal, ind.nome);
 
   return (
     <article
@@ -207,6 +213,15 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold text-slate-900 leading-snug">{ind.nome}</h3>
+            {ipaItem ? (
+              <IpaScoreBadge
+                importancia={ipaItem.importancia}
+                desempenho={ipaItem.desempenho}
+                quadrante={ipaItem.quadrante}
+              />
+            ) : (
+              <IpaPendenteBadge />
+            )}
             {!ocultarBadgePastaPrincipal &&
               (onOpenPasta ? (
                 <button
@@ -457,7 +472,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   }, [indice.suportaWhatIf, indicadores, overrides, cidadeAtiva]);
 
   const simulacaoClp = useMemo(() => {
-    if (indice.id !== 'clp-2025') return null;
+    if (indice.id !== 'clp-2025' || !cidadeAtiva.ehJoinville) return null;
 
     let deltaGeral = 0;
     let qtdPilaresSimulados = 0;
@@ -506,7 +521,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
       colocacaoEstimada,
       dimensoes,
     };
-  }, [indice.id, clpSimulacaoDeltas]);
+  }, [indice.id, cidadeAtiva.ehJoinville, clpSimulacaoDeltas]);
 
   const qtdAlterados = simulacaoIps?.qtdAlterados ?? 0;
   const isWhatIfAtivo =
@@ -813,13 +828,11 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 )}
               </button>
             </div>
-          ) : indice.id === 'clp-2025' ? (
+          ) : indice.id === 'clp-2025' && cidadeAtiva.ehJoinville ? (
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
               <div className="lg:text-right">
                 <span className="block text-[11px] font-medium text-slate-500">
-                  {cidadeAtiva.ehJoinville
-                    ? `Resultado Oficial · Joinville (IBGE ${CLP_2025_JOINVILLE.ibge})`
-                    : `Referência Joinville/SC (IBGE ${CLP_2025_JOINVILLE.ibge})`}
+                  Resultado Oficial · Joinville (IBGE {CLP_2025_JOINVILLE.ibge})
                 </span>
                 <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
                   <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
@@ -930,7 +943,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         )}
 
         {/* Quebra compacta das 3 dimensões do CLP 2025 */}
-        {indice.id === 'clp-2025' && (
+        {indice.id === 'clp-2025' && cidadeAtiva.ehJoinville && (
           <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
             {(simulacaoClp?.dimensoes ??
               CLP_2025_JOINVILLE.dimensoes.map((d) => ({
@@ -1034,7 +1047,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
       )}
 
       {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2025 */}
-      {indice.id === 'clp-2025' ? (
+      {indice.id === 'clp-2025' && cidadeAtiva.ehJoinville ? (
         <div className="space-y-5">
           {/* Simulador What-If dos 6 Pilares Críticos do CLP 2025 */}
           <section
@@ -1111,6 +1124,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 const maxGanho = Math.min(35, Math.floor(100 - pilar.nota));
                 const notaSim = Math.min(100, pilar.nota + delta);
                 const impactoGeral = delta * (pilar.pesoPct / 100);
+                const ipaPilar = encontrarIpaItemParaIndicador(pilar.pastaPrincipal, pilar.nome);
                 return (
                   <div
                     key={pilar.id}
@@ -1121,7 +1135,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
+                      <div className="min-w-0 space-y-1">
                         <p className="text-xs font-semibold text-slate-900 leading-snug">
                           {pilar.nome}
                         </p>
@@ -1129,6 +1143,17 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                           {pilar.pastaPrincipal} · Peso {formatarNumeroPtBr(pilar.pesoPct, 2)}% ·{' '}
                           <span className="font-semibold text-rose-700">{pilar.colocacao}º</span>
                         </p>
+                        <div>
+                          {ipaPilar ? (
+                            <IpaScoreBadge
+                              importancia={ipaPilar.importancia}
+                              desempenho={ipaPilar.desempenho}
+                              quadrante={ipaPilar.quadrante}
+                            />
+                          ) : (
+                            <IpaPendenteBadge />
+                          )}
+                        </div>
                       </div>
                       <span className="text-xs font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
                         {formatarNumeroPtBr(notaSim, 2)}
@@ -1248,6 +1273,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
                     <th className="py-2.5 px-3">Pilar</th>
+                    <th className="py-2.5 px-3">Enquadramento IPA</th>
                     <th className="py-2.5 px-3">Dimensão</th>
                     <th className="py-2.5 px-3 text-right">Peso</th>
                     <th className="py-2.5 px-3 text-right">Ind.</th>
@@ -1266,6 +1292,10 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                     const critico = pilar.abaixoPosicao100;
                     const deltaSim = clpSimulacaoDeltas[pilar.id] ?? 0;
                     const notaExibida = Math.min(100, pilar.nota + deltaSim);
+                    const ipaPilar = encontrarIpaItemParaIndicador(
+                      pilar.pastaPrincipal,
+                      pilar.nome
+                    );
                     return (
                       <tr
                         key={pilar.id}
@@ -1286,6 +1316,17 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                               </span>
                             )}
                           </div>
+                        </td>
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          {ipaPilar ? (
+                            <IpaScoreBadge
+                              importancia={ipaPilar.importancia}
+                              desempenho={ipaPilar.desempenho}
+                              quadrante={ipaPilar.quadrante}
+                            />
+                          ) : (
+                            <IpaPendenteBadge />
+                          )}
                         </td>
                         <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">
                           {pilar.dimensao}

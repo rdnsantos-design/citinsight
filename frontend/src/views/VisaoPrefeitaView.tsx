@@ -1,5 +1,16 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, ArrowUpRight, Printer, RefreshCw } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  FileText,
+  Layers,
+  Printer,
+  RefreshCw,
+  Upload,
+} from 'lucide-react';
 import {
   ApiGovernancaPrefeitaOverview,
   ApiPrefeitaSemaforoPasta,
@@ -11,6 +22,7 @@ import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats
 import type { AbaIndices } from './IndicesView';
 import {
   getIndicesCatalogoParaCidade,
+  type IndiceHomeCatalogoItem,
   type IndiceHomeId,
   type IndiceStatusIntegracao,
 } from '../data/indicesCatalogoHome';
@@ -19,11 +31,14 @@ import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
 import { OKRS_UPDATED_EVENT } from '../data/okrsLocalStore';
+import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 
 interface VisaoPrefeitaViewProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
+  onExportBenchmarkCsv?: () => void;
+  onNavigateRelatorioFepese?: () => void;
 }
 
 const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
@@ -32,9 +47,30 @@ const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
   integrado_uf_tribunal: 'text-amber-800 bg-amber-50 border-amber-200',
   snapshot_oficial: 'text-slate-700 bg-slate-50 border-slate-200',
   sem_dado_cidade: 'text-slate-600 bg-slate-100 border-slate-200',
-  em_integracao: 'text-indigo-800 bg-indigo-50 border-indigo-200',
-  pendente: 'text-slate-600 bg-slate-50 border-slate-200',
+  em_integracao: 'text-slate-600 bg-white border-slate-300',
+  pendente: 'text-slate-600 bg-white border-slate-300',
 };
+
+function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem, ehJoinville: boolean): string {
+  if (indice.statusIntegracao === 'sem_dado_cidade') return 'Sem dado oficial';
+  if (indice.statusIntegracao === 'pendente' || indice.statusIntegracao === 'em_integracao') {
+    return 'Pendente';
+  }
+  switch (indice.id) {
+    case 'ips-2026':
+      return indice.suportaWhatIf ? 'Oficial · What-If' : 'Oficial IPS';
+    case 'csc-2026':
+      return ehJoinville ? 'Top 100 · 28º' : 'Top 100 Oficial';
+    case 'iegm-2024':
+      return 'Escopo UF (SC)';
+    case 'idgm-2024':
+      return 'Snapshot Oficial';
+    case 'clp-2025':
+      return '6ª Ed. 2025';
+    default:
+      return indice.statusLabel;
+  }
+}
 
 type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroSemaforo = 'TODOS' | SemaforoPastaStatus;
@@ -83,6 +119,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onSelectIndice,
   onSelectPasta,
   onNavigateIndicesTab,
+  onExportBenchmarkCsv,
+  onNavigateRelatorioFepese,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const indicesCatalogo = useMemo(
@@ -96,9 +134,29 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   const [loading, setLoading] = useState<boolean>(false);
   const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [usandoFallbackLocal, setUsandoFallbackLocal] = useState<boolean>(true);
+  const [menuAcoesAberto, setMenuAcoesAberto] = useState<boolean>(false);
+  const menuAcoesRef = useRef<HTMLDivElement | null>(null);
 
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
   const [filtroStatus, setFiltroStatus] = useState<FiltroSemaforo>('TODOS');
+
+  useEffect(() => {
+    if (!menuAcoesAberto) return;
+    const handleClickFora = (e: MouseEvent) => {
+      if (menuAcoesRef.current && !menuAcoesRef.current.contains(e.target as Node)) {
+        setMenuAcoesAberto(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuAcoesAberto(false);
+    };
+    document.addEventListener('mousedown', handleClickFora);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickFora);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuAcoesAberto]);
 
   const carregarVisao = useCallback(async () => {
     setLoading(true);
@@ -196,88 +254,197 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
             <button
               type="button"
-              disabled={loading}
-              onClick={() => void carregarVisao()}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              {loading ? 'Atualizando...' : 'Atualizar'}
-            </button>
-
-            <button
-              type="button"
               disabled={loading || pastasFiltradas.length === 0}
               onClick={handleImprimirDespacho}
               title="Gera despacho executivo limpo para impressão/PDF com 1 página por Pasta exibida"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 shadow-2xs"
             >
               <Printer className="w-3.5 h-3.5" />
               Preparar Despacho (PDF)
             </button>
+
+            <div ref={menuAcoesRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={menuAcoesAberto}
+                aria-haspopup="menu"
+                onClick={() => setMenuAcoesAberto((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <span>Mais ações</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-slate-500 transition-transform ${
+                    menuAcoesAberto ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {menuAcoesAberto && (
+                <div
+                  role="menu"
+                  aria-label="Ações secundárias da Visão da Prefeita"
+                  className="absolute right-0 mt-1.5 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-40"
+                >
+                  {onNavigateIndicesTab && (
+                    <>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenuAcoesAberto(false);
+                          onNavigateIndicesTab('matriz');
+                        }}
+                        className="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-800 flex items-center gap-2.5"
+                      >
+                        <Layers className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                        Matriz Unificada
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenuAcoesAberto(false);
+                          onNavigateIndicesTab('importar');
+                        }}
+                        className="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-800 flex items-center gap-2.5"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                        Importar CSV
+                      </button>
+                    </>
+                  )}
+                  {onNavigateRelatorioFepese && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuAcoesAberto(false);
+                        onNavigateRelatorioFepese();
+                      }}
+                      className="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-800 flex items-center gap-2.5"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                      Relatório FEPESE
+                    </button>
+                  )}
+                  {onExportBenchmarkCsv && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuAcoesAberto(false);
+                        onExportBenchmarkCsv();
+                      }}
+                      className="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-800 flex items-center gap-2.5"
+                    >
+                      <Download className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                      Exportar CSV
+                    </button>
+                  )}
+                  <div className="my-1 border-t border-slate-100" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={loading}
+                    onClick={() => {
+                      setMenuAcoesAberto(false);
+                      void carregarVisao();
+                    }}
+                    className="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-800 disabled:opacity-60 flex items-center gap-2.5"
+                  >
+                    <RefreshCw
+                      className={`w-3.5 h-3.5 text-slate-400 ${loading ? 'animate-spin' : ''}`}
+                      aria-hidden="true"
+                    />
+                    {loading ? 'Atualizando...' : 'Atualizar dados'}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
+
+        {/* Assistente Executivo Low Poly (Fase 1 Determinística) */}
+        <LowPolyAssistant
+          onSelectIndice={onSelectIndice}
+          onSelectPasta={onSelectPasta}
+        />
 
         {/* Nível 1 — Home "Índices-First": Todos os Índices Acompanhados */}
         <section
           aria-label={`Todos os índices acompanhados para ${cidadeAtiva.nome}`}
           className="space-y-3"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
                 Todos os Índices Acompanhados — {cidadeAtiva.nome}/{cidadeAtiva.uf}
                 {cidadeAtiva.codigoIbge ? ` (IBGE ${cidadeAtiva.codigoIbge})` : ''}
               </h2>
               <p className="text-xs text-slate-600">
-                Clique em qualquer índice para abrir a página dedicada com indicadores por Pasta,
-                termômetros Porte × Brasil e simulação What-If. Base consolidada com{' '}
+                Clique em qualquer índice para abrir a página dedicada com indicadores agrupados por
+                Pasta, termômetros Porte × Brasil e simulação What-If. Base consolidada com{' '}
                 {MATRIZ_UNIFICADA_RESUMO.totalTemasUnicos} temas únicos ({MATRIZ_UNIFICADA_RESUMO.temasEm2OuMais}{' '}
                 sobrepostos em 2+ índices).
               </p>
             </div>
-            {onNavigateIndicesTab && (
-              <div className="flex flex-wrap items-center gap-2 print:hidden">
-                <button
-                  type="button"
-                  onClick={() => onNavigateIndicesTab('matriz')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-                >
-                  Matriz Unificada
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateIndicesTab('importar')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100/70 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-                >
-                  Importar CSV
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            )}
+            <span className="text-[11px] font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+              {(() => {
+                const comDado = indicesCatalogo.filter(
+                  (i) =>
+                    i.statusIntegracao !== 'pendente' &&
+                    i.statusIntegracao !== 'em_integracao' &&
+                    i.statusIntegracao !== 'sem_dado_cidade'
+                ).length;
+                const semDadoCidade = indicesCatalogo.filter(
+                  (i) => i.statusIntegracao === 'sem_dado_cidade'
+                ).length;
+                const pendentes = indicesCatalogo.filter(
+                  (i) =>
+                    i.statusIntegracao === 'pendente' ||
+                    i.statusIntegracao === 'em_integracao'
+                ).length;
+                const partes = [`${comDado} com dado oficial`];
+                if (semDadoCidade > 0) partes.push(`${semDadoCidade} sem dado municipal`);
+                if (pendentes > 0) partes.push(`${pendentes} pendentes`);
+                return partes.join(' · ');
+              })()}
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {indicesCatalogo.map((indice) => {
-              const semDadoOuPendente =
+              const ehPendente =
                 indice.statusIntegracao === 'pendente' ||
-                indice.statusIntegracao === 'em_integracao' ||
-                indice.statusIntegracao === 'sem_dado_cidade';
+                indice.statusIntegracao === 'em_integracao';
+              const semDadoOuPendente =
+                ehPendente || indice.statusIntegracao === 'sem_dado_cidade';
+              const badgeCurto = getBadgeCurtoIndice(indice, ehJoinville);
+
               return (
                 <button
                   key={indice.id}
                   type="button"
                   onClick={() => onSelectIndice?.(indice.id)}
                   className={`group text-left border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                    indice.statusIntegracao === 'sem_dado_cidade'
-                      ? 'bg-slate-50/70 border-slate-200 hover:border-slate-400'
-                      : 'bg-white border-slate-200 hover:border-teal-600'
+                    ehPendente
+                      ? 'border-dashed border-slate-300 bg-slate-50/60 hover:border-slate-400'
+                      : indice.statusIntegracao === 'sem_dado_cidade'
+                        ? 'bg-slate-50/70 border-slate-200 hover:border-slate-400'
+                        : 'bg-white border-slate-200 hover:border-teal-600 shadow-2xs'
                   }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors leading-snug">
+                        <span
+                          className={`block text-sm font-semibold transition-colors leading-snug ${
+                            ehPendente
+                              ? 'text-slate-700 group-hover:text-slate-900'
+                              : 'text-slate-900 group-hover:text-teal-800'
+                          }`}
+                        >
                           {indice.nome}
                         </span>
                         <span className="block text-[11px] text-slate-500 mt-0.5">
@@ -285,7 +452,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                         </span>
                       </div>
                       <ArrowUpRight
-                        className="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0 mt-0.5 transition-colors"
+                        className={`w-4 h-4 shrink-0 mt-0.5 transition-colors ${
+                          ehPendente
+                            ? 'text-slate-400 group-hover:text-slate-600'
+                            : 'text-slate-400 group-hover:text-teal-700'
+                        }`}
                         aria-hidden="true"
                       />
                     </div>
@@ -293,7 +464,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                     <p
                       className={`tabular-nums leading-tight ${
                         semDadoOuPendente
-                          ? 'text-sm font-semibold text-slate-600 pt-1'
+                          ? 'text-sm font-semibold text-slate-500 pt-1'
                           : indice.scoreOficial === null
                             ? 'text-base font-semibold text-slate-800 pt-0.5'
                             : 'text-2xl font-bold text-slate-900'
@@ -315,16 +486,28 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div
+                    className={`pt-2 border-t flex items-center justify-between gap-2 ${
+                      ehPendente ? 'border-slate-200/70' : 'border-slate-100'
+                    }`}
+                  >
                     <span
-                      className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap truncate ${
+                      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap shrink-0 ${
                         COR_STATUS_INDICE[indice.statusIntegracao]
                       }`}
                     >
-                      {indice.statusLabel}
+                      {badgeCurto}
                     </span>
-                    <span className="text-[11px] font-semibold text-teal-800 whitespace-nowrap shrink-0">
-                      {indice.suportaWhatIf ? 'Simular What-If' : 'Abrir painel'}
+                    <span
+                      className={`text-[11px] font-semibold whitespace-nowrap shrink-0 ${
+                        ehPendente ? 'text-slate-500 group-hover:text-slate-700' : 'text-teal-800'
+                      }`}
+                    >
+                      {indice.suportaWhatIf
+                        ? 'Simular What-If'
+                        : ehPendente
+                          ? 'Importar base'
+                          : 'Abrir painel'}
                     </span>
                   </div>
                 </button>
