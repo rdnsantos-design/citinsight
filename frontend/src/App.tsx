@@ -10,6 +10,7 @@ import { GovernancaView } from './views/GovernancaView';
 import { IndicesView, type AbaIndices } from './views/IndicesView';
 import { IndiceDetalheView } from './views/IndiceDetalheView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
+import { PastaDetailView } from './views/PastaDetailView';
 import { OkrsView } from './views/OkrsView';
 import {
   getIndiceCatalogoParaCidade,
@@ -38,22 +39,41 @@ function AppShell() {
   const [benchmarkSubTab, setBenchmarkSubTab] = useState<BenchmarkSubTab>('nacional');
   const [tecnicoSubTab, setTecnicoSubTab] = useState<TecnicoSubTab>('relatorio');
   const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
+  const [selectedPastaSigla, setSelectedPastaSigla] = useState<string | null>(null);
   const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSelectSection = (section: NavSection) => {
     setSelectedIndiceId(null);
+    setSelectedPastaSigla(null);
     setActiveSection(section);
   };
 
+  const handleSelectIndice = useCallback((indiceId: IndiceHomeId) => {
+    setSelectedPastaSigla(null);
+    setSelectedIndiceId(indiceId);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleOpenPastaFromPrefeita = useCallback((pastaSigla: string) => {
+    setSelectedPastaSigla(pastaSigla);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   const handleNavigateIndicesTab = (tab: AbaIndices) => {
     setSelectedIndiceId(null);
+    setSelectedPastaSigla(null);
     setIndicesTab(tab);
     setActiveSection('indices');
   };
 
   const handleNavigateOkrs = useCallback((pastaSigla?: string) => {
     setSelectedIndiceId(null);
+    setSelectedPastaSigla(null);
     setPastaOkrInicial(pastaSigla ?? null);
     setActiveSection('okrs');
   }, []);
@@ -64,6 +84,7 @@ function AppShell() {
 
   const handleNavigateTecnico = (subTab: TecnicoSubTab) => {
     setSelectedIndiceId(null);
+    setSelectedPastaSigla(null);
     setTecnicoSubTab(subTab);
     setActiveSection('tecnico');
   };
@@ -158,21 +179,48 @@ function AppShell() {
               <span aria-hidden="true" className="text-slate-300">
                 /
               </span>
-              {activeSection === 'prefeita' && selectedIndiceId ? (
+              {activeSection === 'prefeita' && (selectedIndiceId || selectedPastaSigla) ? (
                 <>
                   <button
                     type="button"
-                    onClick={() => setSelectedIndiceId(null)}
+                    onClick={() => {
+                      setSelectedPastaSigla(null);
+                      setSelectedIndiceId(null);
+                    }}
                     className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
                   >
                     {SECTION_LABELS.prefeita}
                   </button>
-                  <span aria-hidden="true" className="text-slate-300">
-                    /
-                  </span>
-                  <span className="font-semibold text-slate-900 truncate">
-                    {getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome}
-                  </span>
+                  {selectedIndiceId && (
+                    <>
+                      <span aria-hidden="true" className="text-slate-300">
+                        /
+                      </span>
+                      {selectedPastaSigla ? (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPastaSigla(null)}
+                          className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded truncate max-w-[200px]"
+                        >
+                          {getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome}
+                        </button>
+                      ) : (
+                        <span className="font-semibold text-slate-900 truncate">
+                          {getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome}
+                        </span>
+                      )}
+                    </>
+                  )}
+                  {selectedPastaSigla && (
+                    <>
+                      <span aria-hidden="true" className="text-slate-300">
+                        /
+                      </span>
+                      <span className="font-mono font-semibold text-slate-900 truncate">
+                        {selectedPastaSigla}
+                      </span>
+                    </>
+                  )}
                 </>
               ) : (
                 <span className="font-semibold text-slate-900 truncate">
@@ -206,15 +254,28 @@ function AppShell() {
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 print:max-w-none print:px-0 print:py-0">
           {activeSection === 'prefeita' &&
-            (selectedIndiceId ? (
+            (selectedPastaSigla ? (
+              <PastaDetailView
+                pastaSigla={selectedPastaSigla}
+                breadcrumbPrefix={
+                  selectedIndiceId
+                    ? `${getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome} / Pastas`
+                    : 'Visão da Prefeita / Pastas'
+                }
+                onVoltar={() => setSelectedPastaSigla(null)}
+                onNavigateOkrs={handleNavigateOkrs}
+              />
+            ) : selectedIndiceId ? (
               <IndiceDetalheView
                 indiceId={selectedIndiceId}
                 onVoltar={() => setSelectedIndiceId(null)}
                 onNavigateIndicesTab={handleNavigateIndicesTab}
+                onOpenPasta={handleOpenPastaFromPrefeita}
               />
             ) : (
               <VisaoPrefeitaView
-                onSelectIndice={setSelectedIndiceId}
+                onSelectIndice={handleSelectIndice}
+                onSelectPasta={handleOpenPastaFromPrefeita}
                 onNavigateIndicesTab={handleNavigateIndicesTab}
               />
             ))}

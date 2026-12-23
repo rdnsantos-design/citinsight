@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowUpRight, Printer, RefreshCw } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ArrowUpRight, Printer, RefreshCw } from 'lucide-react';
 import {
   ApiGovernancaPrefeitaOverview,
   ApiPrefeitaSemaforoPasta,
@@ -22,6 +22,7 @@ import { OKRS_UPDATED_EVENT } from '../data/okrsLocalStore';
 
 interface VisaoPrefeitaViewProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
+  onSelectPasta?: (pastaSigla: string) => void;
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
 }
 
@@ -80,6 +81,7 @@ function formatarValor(valor: number | null, unidade: string): string {
 
 export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onSelectIndice,
+  onSelectPasta,
   onNavigateIndicesTab,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
@@ -495,10 +497,33 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                             {String(item.rank).padStart(2, '0')}
                           </td>
                           <td className="py-3.5 px-3 align-top whitespace-nowrap">
-                            <p className="font-mono font-bold text-slate-900">{item.pasta_sigla}</p>
-                            <p className="text-[11px] text-slate-500 max-w-[170px] truncate">
-                              {item.pasta_nome}
-                            </p>
+                            {onSelectPasta ? (
+                              <button
+                                type="button"
+                                onClick={() => onSelectPasta(item.pasta_sigla)}
+                                className="group text-left focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                              >
+                                <span className="inline-flex items-center gap-1 font-mono font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
+                                  {item.pasta_sigla}
+                                  <ArrowRight
+                                    className="w-3 h-3 text-slate-400 group-hover:text-teal-700 transition-colors"
+                                    aria-hidden="true"
+                                  />
+                                </span>
+                                <p className="text-[11px] text-slate-500 max-w-[170px] truncate">
+                                  {item.pasta_nome}
+                                </p>
+                              </button>
+                            ) : (
+                              <>
+                                <p className="font-mono font-bold text-slate-900">
+                                  {item.pasta_sigla}
+                                </p>
+                                <p className="text-[11px] text-slate-500 max-w-[170px] truncate">
+                                  {item.pasta_nome}
+                                </p>
+                              </>
+                            )}
                           </td>
                           <td className="py-3.5 px-3 align-top">
                             <p className="font-semibold text-slate-900 leading-snug">
@@ -651,37 +676,51 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
                 {pastasFiltradas.map((pasta) => (
-                  <article
+                  <button
                     key={pasta.id}
-                    className={`border rounded-xl p-4 space-y-2.5 transition-colors ${
+                    type="button"
+                    onClick={() => onSelectPasta?.(pasta.sigla)}
+                    className={`group text-left border rounded-xl p-4 flex flex-col justify-between gap-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
                       SUPERFICIE_SEMAFORO[pasta.semaforo_status]
-                    }`}
+                    } ${onSelectPasta ? 'hover:border-teal-600 cursor-pointer' : ''}`}
                   >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-mono text-sm font-bold text-slate-900">{pasta.sigla}</h3>
-                      <span className="text-[11px] text-slate-500">
-                        {pasta.tipo === 'DIRETA' ? 'Direta' : 'Indireta'}
-                      </span>
+                    <div className="space-y-2.5 w-full">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="font-mono text-sm font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
+                          {pasta.sigla}
+                        </h3>
+                        <span className="text-[11px] text-slate-500">
+                          {pasta.tipo === 'DIRETA' ? 'Direta' : 'Indireta'}
+                        </span>
+                      </div>
+
+                      <p className="text-xs font-medium text-slate-700 leading-snug line-clamp-2 min-h-[2rem]">
+                        {pasta.nome}
+                      </p>
+
+                      <div className="pt-2 border-t border-slate-200/70 space-y-1">
+                        <p className={`text-xs ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
+                          {ROTULO_SEMAFORO[pasta.semaforo_status]}
+                        </p>
+                        <p className="text-[11px] text-slate-600 leading-snug">
+                          {pasta.semaforo_motivo}
+                        </p>
+                      </div>
                     </div>
 
-                    <p className="text-xs font-medium text-slate-700 leading-snug line-clamp-2 min-h-[2rem]">
-                      {pasta.nome}
-                    </p>
-
-                    <div className="pt-2 border-t border-slate-200/70 space-y-1">
-                      <p className={`text-xs ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
-                        {ROTULO_SEMAFORO[pasta.semaforo_status]}
+                    <div className="pt-1.5 border-t border-slate-200/60 w-full flex items-center justify-between gap-2">
+                      <p className="text-[11px] text-slate-500 font-mono tabular-nums">
+                        {pasta.total_indicadores_monitorados} ind. · {pasta.total_alavancas} alav. ·{' '}
+                        {pasta.total_okrs} OKRs
                       </p>
-                      <p className="text-[11px] text-slate-600 leading-snug">
-                        {pasta.semaforo_motivo}
-                      </p>
+                      {onSelectPasta && (
+                        <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-teal-800 whitespace-nowrap shrink-0">
+                          Abrir
+                          <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                        </span>
+                      )}
                     </div>
-
-                    <p className="text-[11px] text-slate-500 font-mono tabular-nums pt-0.5">
-                      {pasta.total_indicadores_monitorados} ind. · {pasta.total_alavancas} alav. ·{' '}
-                      {pasta.total_okrs} OKRs
-                    </p>
-                  </article>
+                  </button>
                 ))}
               </div>
             )}

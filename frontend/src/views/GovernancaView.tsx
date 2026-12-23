@@ -49,9 +49,17 @@ import {
   buildSecretariaDetalheLocalFallback,
   buildSecretariasResumoLocalFallback,
 } from '../data/prefeitaOverviewFallback';
-import { SamaConsultorPanel } from '../components/governanca/SamaConsultorPanel';
+import { PastaConsultorPanel } from '../components/governanca/PastaConsultorPanel';
+import {
+  CONSULTORES_POR_PASTA,
+  PASTAS_COM_CONSULTOR,
+} from '../data/consultores';
+import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
+import { useCidadeAtiva } from '../context/CidadeContext';
+import type { OkrSugerido } from '../types/pastaConsultor';
+import { PastaDetailView } from './PastaDetailView';
 
-type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO' | 'CONSULTOR_SAMA';
+type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO' | 'CONSULTOR_PASTA';
 type ModoListaLacunas = 'ALAVANCAGEM' | 'POR_PASTA';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
@@ -96,7 +104,11 @@ interface GovernancaViewProps {
 }
 
 export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }) => {
+  const { cidadeAtiva } = useCidadeAtiva();
   const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
+  const [pastaConsultorAtiva, setPastaConsultorAtiva] = useState<string>(
+    PASTAS_COM_CONSULTOR[0] ?? 'SAMA'
+  );
 
   const [overview, setOverview] = useState<ApiGovernancaPrefeitaOverview | null>(null);
   const [secretarias, setSecretarias] = useState<ApiSecretariaResumo[]>([]);
@@ -123,6 +135,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   const [filtroCoberturaDetalhePasta, setFiltroCoberturaDetalhePasta] =
     useState<FiltroCoberturaLacuna>('TODOS');
 
+  const [pastaDetalheSigla, setPastaDetalheSigla] = useState<string | null>(null);
   const [siglaSelecionada, setSiglaSelecionada] = useState<string | null>(null);
   const [detalhe, setDetalhe] = useState<ApiSecretariaDetalhe | null>(null);
   const [loadingDetalhe, setLoadingDetalhe] = useState<boolean>(false);
@@ -261,12 +274,16 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   }, [carregarGovernanca]);
 
   const selecionarSecretaria = useCallback(async (sigla: string) => {
+    setPastaDetalheSigla(sigla);
     setSiglaSelecionada(sigla);
     setFiltroCoberturaDetalhePasta('TODOS');
     setConsultorSalvoSigla(null);
     setLoadingDetalhe(true);
     setErroDetalhe(null);
     setDetalhe(null);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     try {
       const res = await getGovernancaSecretariaDetalhe(sigla);
       setDetalhe(res);
@@ -403,6 +420,16 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
     [siglaSelecionada]
   );
 
+  if (pastaDetalheSigla) {
+    return (
+      <PastaDetailView
+        pastaSigla={pastaDetalheSigla}
+        onVoltar={() => setPastaDetalheSigla(null)}
+        onNavigateOkrs={onNavigateOkrs}
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Cabeçalho */}
@@ -468,15 +495,16 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
         <button
           type="button"
           role="tab"
-          aria-selected={abaAtiva === 'CONSULTOR_SAMA'}
-          onClick={() => setAbaAtiva('CONSULTOR_SAMA')}
+          aria-selected={abaAtiva === 'CONSULTOR_PASTA'}
+          onClick={() => setAbaAtiva('CONSULTOR_PASTA')}
           className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            abaAtiva === 'CONSULTOR_SAMA'
+            abaAtiva === 'CONSULTOR_PASTA'
               ? 'bg-white text-teal-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Consultor da Pasta (PoC: SAMA)
+          Consultor por Pasta ({PASTAS_COM_CONSULTOR.length} calibrada
+          {PASTAS_COM_CONSULTOR.length === 1 ? '' : 's'})
         </button>
       </div>
 
@@ -667,7 +695,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
                   Exibindo {secretariasFiltradas.length} de {secretarias.length} pastas · Clique em
-                  uma pasta para consultar vínculos
+                  qualquer pasta para abrir a página dedicada (Árvore Estratégica, Consultor IPA e
+                  OKRs / Congress)
                 </p>
               </div>
             </div>
@@ -782,8 +811,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                 <div className="space-y-1">
                   <h2 className="text-sm font-semibold text-slate-900">Selecione uma pasta</h2>
                   <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                    Clique em qualquer pasta na lista ao lado para consultar os detalhes e os
-                    indicadores vinculados via API.
+                    Clique em qualquer uma das 25 pastas na lista ao lado para abrir a página
+                    dedicada com Árvore Estratégica, Consultor IPA & Benchmarking e OKRs / Congress.
                   </p>
                 </div>
                 {secretarias.some((s) => s.sigla === 'SITEC') && (
@@ -1536,8 +1565,101 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
         </section>
       )}
         </>
-      ) : abaAtiva === 'CONSULTOR_SAMA' ? (
-        <SamaConsultorPanel onNavigateOkrs={onNavigateOkrs} />
+      ) : abaAtiva === 'CONSULTOR_PASTA' ? (
+        <div className="space-y-5">
+          {/* Seletor de Pasta do Consultor */}
+          <section className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <p className="text-xs font-semibold text-slate-900">
+                Selecionar Pasta para análise do Consultor
+              </p>
+              <p className="text-[11px] text-slate-600">
+                Pastas calibradas disponíveis: {PASTAS_COM_CONSULTOR.join(', ')} (novas Pastas
+                entram no registro central sem alterar componentes).
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {PASTAS_COM_CONSULTOR.map((sigla) => (
+                <button
+                  key={sigla}
+                  type="button"
+                  onClick={() => setPastaConsultorAtiva(sigla)}
+                  className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg border transition-colors ${
+                    pastaConsultorAtiva === sigla
+                      ? 'border-teal-600 bg-teal-50 text-teal-900'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {sigla}
+                </button>
+              ))}
+
+              <select
+                aria-label="Escolher qualquer Pasta municipal"
+                value={pastaConsultorAtiva}
+                onChange={(e) => setPastaConsultorAtiva(e.target.value)}
+                className="px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
+              >
+                {PASTAS_JOINVILLE_CATALOGO.map((pasta) => {
+                  const calibrada = Boolean(CONSULTORES_POR_PASTA[pasta.sigla]);
+                  return (
+                    <option key={pasta.sigla} value={pasta.sigla}>
+                      {pasta.sigla} — {pasta.nome}
+                      {calibrada ? ' (Calibrada)' : ''}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          </section>
+
+          {CONSULTORES_POR_PASTA[pastaConsultorAtiva] ? (
+            <PastaConsultorPanel
+              data={CONSULTORES_POR_PASTA[pastaConsultorAtiva]}
+              municipioReferencia={cidadeAtiva.nome}
+              onNavigateOkrs={onNavigateOkrs}
+              onSaveOkr={(okr: OkrSugerido) => {
+                salvarOkrLocal({
+                  pastaSigla: okr.pastaSigla,
+                  objetivo: okr.objetivo,
+                  cicloReferencia: '2026-Q1/Q2',
+                  status: 'PLANEJADO',
+                  origem: 'CONSULTOR_PASTA',
+                  indicadorOrigem: `Consultor da Pasta ${okr.pastaSigla} (${okr.quadranteOrigem})`,
+                  krs: okr.keyResults.map((kr) => ({
+                    descricao: kr,
+                    progressoPct: 0,
+                  })),
+                });
+              }}
+            />
+          ) : (
+            <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
+              <Building2 className="w-8 h-8 text-slate-300 mx-auto" />
+              <div className="space-y-1 max-w-md mx-auto">
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Consultor ainda não calibrado para esta Pasta ({pastaConsultorAtiva})
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Nenhum diagnóstico genérico foi inventado. Para habilitar esta Pasta, basta
+                  adicionar seu arquivo de dados seguindo o contrato{' '}
+                  <code className="font-mono text-slate-800">PastaConsultorData</code> e
+                  registrá-lo em <code className="font-mono text-slate-800">consultores/index.ts</code>.
+                </p>
+              </div>
+              {PASTAS_COM_CONSULTOR[0] && (
+                <button
+                  type="button"
+                  onClick={() => setPastaConsultorAtiva(PASTAS_COM_CONSULTOR[0])}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
+                >
+                  Voltar para Pasta calibrada ({PASTAS_COM_CONSULTOR[0]})
+                </button>
+              )}
+            </section>
+          )}
+        </div>
       ) : (
         <div className="space-y-6">
           {/* ==================== PANORAMA REAL DA FEPESE (417 PERGUNTAS) ==================== */}

@@ -1,5 +1,6 @@
 import type { SecretariaTipo, OkrStatusApi } from '../services/api';
 import type { StatusCoberturaOperacional } from './lacunasOperacionaisData';
+import type { CongressLink } from '../types/pastaConsultor';
 
 export interface PastaCatalogoItem {
   id: number;
@@ -54,6 +55,7 @@ export interface KeyResultSalvo {
   descricao: string;
   progressoPct: number; // 0 a 100
   metaTexto?: string;
+  baselineTexto?: string | null; // Preserva null explícito quando sem baseline
 }
 
 export interface OkrSalvoPasta {
@@ -65,14 +67,26 @@ export interface OkrSalvoPasta {
   cicloReferencia: string;
   status: OkrStatusApi;
   origem: OkrOrigemLocal;
+  indiceOrigem?: string | null;
   indicadorOrigem?: string;
   scoreAlavancagem?: number;
   statusFepese?: StatusCoberturaOperacional;
   indicesImpactados?: string[];
   alertaClpPilar?: string;
+  congressLink?: CongressLink;
   krs: KeyResultSalvo[];
   criadoEm: string;
   atualizadoEm: string;
+}
+
+export function criarCongressLinkVazio(): CongressLink {
+  return {
+    congressProjetoId: null,
+    congressUrl: null,
+    statusSincronizacao: 'nao_vinculado',
+    ultimoSyncEm: null,
+    percentualExecucaoCongress: null,
+  };
 }
 
 export const OKRS_LOCAL_STORAGE_KEY = 'citinsight_okrs_pastas_v1';
@@ -312,12 +326,19 @@ export interface NovoOkrInput {
   cicloReferencia?: string;
   status?: OkrStatusApi;
   origem: OkrOrigemLocal;
+  indiceOrigem?: string | null;
   indicadorOrigem?: string;
   scoreAlavancagem?: number;
   statusFepese?: StatusCoberturaOperacional;
   indicesImpactados?: string[];
   alertaClpPilar?: string;
-  krs: Array<{ descricao: string; progressoPct?: number; metaTexto?: string }>;
+  congressLink?: CongressLink;
+  krs: Array<{
+    descricao: string;
+    progressoPct?: number;
+    metaTexto?: string;
+    baselineTexto?: string | null;
+  }>;
 }
 
 export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
@@ -333,11 +354,13 @@ export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
     cicloReferencia: input.cicloReferencia?.trim() || '2026-Q1/Q2',
     status: input.status ?? 'PLANEJADO',
     origem: input.origem,
+    indiceOrigem: input.indiceOrigem ?? null,
     indicadorOrigem: input.indicadorOrigem,
     scoreAlavancagem: input.scoreAlavancagem,
     statusFepese: input.statusFepese,
     indicesImpactados: input.indicesImpactados,
     alertaClpPilar: input.alertaClpPilar,
+    congressLink: input.congressLink ?? criarCongressLinkVazio(),
     krs: input.krs
       .filter((kr) => kr.descricao.trim().length > 0)
       .map((kr, idx) => ({
@@ -345,6 +368,10 @@ export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
         descricao: kr.descricao.trim(),
         progressoPct: Math.max(0, Math.min(100, kr.progressoPct ?? 0)),
         metaTexto: kr.metaTexto?.trim() || undefined,
+        baselineTexto:
+          kr.baselineTexto && kr.baselineTexto.trim().length > 0
+            ? kr.baselineTexto.trim()
+            : null,
       })),
     criadoEm: agora,
     atualizadoEm: agora,

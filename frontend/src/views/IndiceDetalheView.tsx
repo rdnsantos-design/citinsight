@@ -2,9 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
+  Building2,
+  ChevronDown,
+  ChevronRight,
   Info,
   Layers,
+  LayoutList,
   RotateCcw,
   Search,
   SlidersHorizontal,
@@ -29,11 +34,19 @@ import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 import { CLP_2025_JOINVILLE, PILARES_CLP_2025_ABAIXO_100 } from '../data/clp2025Data';
 import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
+import { getPastaPorSigla } from '../data/okrsLocalStore';
+
+type ModoVisualizacaoIndice = 'AGRUPADO' | 'LISTA';
+
+function extrairSiglaPrincipalPasta(raw: string): string {
+  return raw.split('/')[0]?.trim().toUpperCase() ?? raw.trim().toUpperCase();
+}
 
 interface IndiceDetalheViewProps {
   indiceId: IndiceHomeId;
   onVoltar: () => void;
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
+  onOpenPasta?: (pastaSigla: string) => void;
 }
 
 const TOM_TEXTO_FAIXA: Record<TermometroAvaliacao['tom'], string> = {
@@ -138,6 +151,8 @@ interface IndicadorRowProps {
   valorSimulado: number | undefined;
   onChangeSimulado: (id: string, valor: number) => void;
   onResetIndicador: (id: string) => void;
+  onOpenPasta?: (pastaSigla: string) => void;
+  ocultarBadgePastaPrincipal?: boolean;
 }
 
 const IndicadorRow: React.FC<IndicadorRowProps> = ({
@@ -146,6 +161,8 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
   valorSimulado,
   onChangeSimulado,
   onResetIndicador,
+  onOpenPasta,
+  ocultarBadgePastaPrincipal = false,
 }) => {
   const valorAtual =
     ind.simulavel && ind.valorOficial !== null
@@ -177,6 +194,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
 
   const ehSitec =
     ind.pastaPrincipal === 'SITEC' || ind.pastasCorresponsaveis.includes('SITEC');
+  const siglaPastaPrincipal = extrairSiglaPrincipalPasta(ind.pastaPrincipal);
 
   return (
     <article
@@ -189,15 +207,30 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold text-slate-900 leading-snug">{ind.nome}</h3>
-            {ind.pastaPrincipal === 'SITEC' ? (
-              <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap shrink-0">
-                Pasta: SITEC
-              </span>
-            ) : (
-              <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap shrink-0">
-                Pasta: {ind.pastaPrincipal}
-              </span>
-            )}
+            {!ocultarBadgePastaPrincipal &&
+              (onOpenPasta ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenPasta(siglaPastaPrincipal)}
+                  title={`Abrir página da Pasta ${siglaPastaPrincipal}`}
+                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-semibold rounded border whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                    ind.pastaPrincipal === 'SITEC'
+                      ? 'border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-500 hover:text-teal-800'
+                  }`}
+                >
+                  <span>Pasta: {ind.pastaPrincipal}</span>
+                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                </button>
+              ) : ind.pastaPrincipal === 'SITEC' ? (
+                <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap shrink-0">
+                  Pasta: SITEC
+                </span>
+              ) : (
+                <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap shrink-0">
+                  Pasta: {ind.pastaPrincipal}
+                </span>
+              ))}
             {ehSitec && ind.pastaPrincipal !== 'SITEC' && (
               <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap shrink-0">
                 Co-resp.: SITEC
@@ -379,6 +412,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   indiceId,
   onVoltar,
   onNavigateIndicesTab,
+  onOpenPasta,
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const indice = useMemo(
@@ -399,6 +433,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   const [apenasAlterados, setApenasAlterados] = useState(false);
   const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState(false);
   const [clpSimulacaoDeltas, setClpSimulacaoDeltas] = useState<Record<string, number>>({});
+  const [modoVisualizacao, setModoVisualizacao] = useState<ModoVisualizacaoIndice>('AGRUPADO');
+  const [pastasExpandidas, setPastasExpandidas] = useState<Record<string, boolean>>({});
 
   // Reinicia simulação e filtros ao alternar entre índices ou cidade referência
   useEffect(() => {
@@ -411,6 +447,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     setApenasAlterados(false);
     setApenasPilaresClpCriticos(false);
     setClpSimulacaoDeltas({});
+    setModoVisualizacao('AGRUPADO');
+    setPastasExpandidas({});
   }, [indiceId, cidadeAtiva.chave]);
 
   const simulacaoIps = useMemo(() => {
@@ -559,6 +597,66 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     apenasAlterados,
     overrides,
   ]);
+
+  const gruposPorPasta = useMemo(() => {
+    const mapa = new Map<string, IndicadorIndiceDetalhe[]>();
+    for (const ind of indicadoresFiltrados) {
+      const chave = ind.pastaPrincipal;
+      const lista = mapa.get(chave) ?? [];
+      lista.push(ind);
+      mapa.set(chave, lista);
+    }
+
+    return Array.from(mapa.entries())
+      .map(([pastaChave, itens]) => {
+        const siglaPrincipal = extrairSiglaPrincipalPasta(pastaChave);
+        const info = getPastaPorSigla(siglaPrincipal);
+        const simuladosNoGrupo = itens.filter((ind) => {
+          const vSim = overrides[ind.id];
+          return (
+            vSim !== undefined &&
+            ind.valorOficial !== null &&
+            Math.abs(vSim - ind.valorOficial) > 1e-6
+          );
+        }).length;
+        return {
+          pastaChave,
+          siglaPrincipal,
+          pastaNome: info.nome,
+          itens,
+          simuladosNoGrupo,
+          temSobrepostos: itens.filter((i) => i.sobreposto).length,
+        };
+      })
+      .sort((a, b) => {
+        if (b.itens.length !== a.itens.length) return b.itens.length - a.itens.length;
+        return a.siglaPrincipal.localeCompare(b.siglaPrincipal, 'pt-BR');
+      });
+  }, [indicadoresFiltrados, overrides]);
+
+  const temFiltroRestritivoAtivo =
+    busca.trim().length > 0 ||
+    filtroPasta !== 'TODAS' ||
+    filtroGrupo !== 'TODOS' ||
+    apenasSitec ||
+    apenasSobrepostos ||
+    apenasAlterados;
+
+  const isPastaExpandida = (pastaChave: string, idx: number): boolean => {
+    if (pastaChave in pastasExpandidas) {
+      return pastasExpandidas[pastaChave];
+    }
+    if (temFiltroRestritivoAtivo) return true;
+    return idx < 2;
+  };
+
+  const togglePastaExpandida = (pastaChave: string, idx: number) => {
+    const atual = isPastaExpandida(pastaChave, idx);
+    setPastasExpandidas((prev) => ({
+      ...prev,
+      [pastaChave]: !atual,
+    }));
+  };
 
   const handleChangeSimulado = (id: string, valor: number) => {
     const ind = indicadores.find((item) => item.id === id);
@@ -1231,15 +1329,40 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                           {pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
-                          <span
-                            className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${
-                              ehSitec
-                                ? 'bg-teal-50 border-teal-200 text-teal-800'
-                                : 'bg-slate-50 border-slate-200 text-slate-700'
-                            }`}
-                          >
-                            {pilar.pastaPrincipal}
-                          </span>
+                          {onOpenPasta ? (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {pilar.pastaPrincipal.split('/').map((parte) => {
+                                const sigla = parte.trim().toUpperCase();
+                                const ehSitecParte = sigla === 'SITEC';
+                                return (
+                                  <button
+                                    key={sigla}
+                                    type="button"
+                                    onClick={() => onOpenPasta(sigla)}
+                                    title={`Abrir página da Pasta ${sigla}`}
+                                    className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded border transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                                      ehSitecParte
+                                        ? 'bg-teal-50 border-teal-200 text-teal-800 hover:bg-teal-100'
+                                        : 'bg-white border-slate-200 text-slate-700 hover:border-teal-600 hover:text-teal-800'
+                                    }`}
+                                  >
+                                    <span>{sigla}</span>
+                                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${
+                                ehSitec
+                                  ? 'bg-teal-50 border-teal-200 text-teal-800'
+                                  : 'bg-slate-50 border-slate-200 text-slate-700'
+                              }`}
+                            >
+                              {pilar.pastaPrincipal}
+                            </span>
+                          )}
                         </td>
                       </tr>
                     );
@@ -1384,11 +1507,47 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 )}
               </div>
 
-              <p className="text-xs text-slate-500 tabular-nums">
-                Exibindo <strong className="text-slate-800">{indicadoresFiltrados.length}</strong> de{' '}
-                {indicadores.length} indicadores
-                {contagemSimulaveis > 0 ? ` · ${contagemSimulaveis} simuláveis` : ''}
-              </p>
+              <div className="flex flex-wrap items-center gap-3 ml-auto">
+                <div
+                  role="group"
+                  aria-label="Modo de visualização dos indicadores"
+                  className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setModoVisualizacao('AGRUPADO')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      modoVisualizacao === 'AGRUPADO'
+                        ? 'bg-white text-teal-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    Agrupado por Pasta
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModoVisualizacao('LISTA')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                      modoVisualizacao === 'LISTA'
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <LayoutList className="w-3.5 h-3.5" aria-hidden="true" />
+                    Lista
+                  </button>
+                </div>
+
+                <p className="text-xs text-slate-500 tabular-nums">
+                  Exibindo <strong className="text-slate-800">{indicadoresFiltrados.length}</strong> de{' '}
+                  {indicadores.length} indicadores
+                  {modoVisualizacao === 'AGRUPADO'
+                    ? ` · ${gruposPorPasta.length} ${gruposPorPasta.length === 1 ? 'Pasta' : 'Pastas'}`
+                    : ''}
+                  {contagemSimulaveis > 0 ? ` · ${contagemSimulaveis} simuláveis` : ''}
+                </p>
+              </div>
             </div>
           </section>
 
@@ -1436,6 +1595,99 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 Limpar filtros
               </button>
             </section>
+          ) : modoVisualizacao === 'AGRUPADO' ? (
+            <section
+              aria-label="Indicadores do índice agrupados por Pasta"
+              className="space-y-3"
+            >
+              {gruposPorPasta.map((grupo, idx) => {
+                const expandido = isPastaExpandida(grupo.pastaChave, idx);
+                const ehSitecGrupo = grupo.siglaPrincipal === 'SITEC';
+
+                return (
+                  <div
+                    key={grupo.pastaChave}
+                    className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+                  >
+                    <div
+                      className={`px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                        expandido ? 'bg-slate-50/80 border-b border-slate-200' : 'bg-white hover:bg-slate-50/60'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={expandido}
+                        onClick={() => togglePastaExpandida(grupo.pastaChave, idx)}
+                        className="flex items-start sm:items-center gap-3 text-left min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                      >
+                        <span className="mt-0.5 sm:mt-0 text-slate-500 shrink-0">
+                          {expandido ? (
+                            <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                          ) : (
+                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                          )}
+                        </span>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`font-mono text-xs font-bold px-2 py-0.5 rounded border whitespace-nowrap shrink-0 ${
+                                ehSitecGrupo
+                                  ? 'border-teal-300 bg-teal-50 text-teal-900'
+                                  : 'border-slate-200 bg-slate-100 text-slate-900'
+                              }`}
+                            >
+                              {grupo.pastaChave}
+                            </span>
+                            <span className="text-sm font-semibold text-slate-900 truncate">
+                              {grupo.pastaNome}
+                            </span>
+                            <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-200 bg-white text-slate-700 tabular-nums whitespace-nowrap shrink-0">
+                              {grupo.itens.length}{' '}
+                              {grupo.itens.length === 1 ? 'indicador' : 'indicadores'}
+                            </span>
+                            {grupo.simuladosNoGrupo > 0 && (
+                              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-teal-300 bg-teal-50 text-teal-900 tabular-nums whitespace-nowrap shrink-0">
+                                {grupo.simuladosNoGrupo} simulado
+                                {grupo.simuladosNoGrupo === 1 ? '' : 's'}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </button>
+
+                      {onOpenPasta && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenPasta(grupo.siglaPrincipal)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 hover:border-teal-400 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-teal-700"
+                        >
+                          <span>Abrir Pasta</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+
+                    {expandido && (
+                      <div className="divide-y divide-slate-200">
+                        {grupo.itens.map((ind) => (
+                          <IndicadorRow
+                            key={ind.id}
+                            ind={ind}
+                            nomeCidade={cidadeAtiva.nome}
+                            valorSimulado={overrides[ind.id]}
+                            onChangeSimulado={handleChangeSimulado}
+                            onResetIndicador={handleResetIndicador}
+                            onOpenPasta={onOpenPasta}
+                            ocultarBadgePastaPrincipal
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </section>
           ) : (
             <section
               aria-label="Lista de indicadores do índice"
@@ -1449,6 +1701,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                   valorSimulado={overrides[ind.id]}
                   onChangeSimulado={handleChangeSimulado}
                   onResetIndicador={handleResetIndicador}
+                  onOpenPasta={onOpenPasta}
                 />
               ))}
             </section>
