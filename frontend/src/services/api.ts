@@ -1193,4 +1193,47 @@ export async function getIegmPlanilhaResumo(
   }
 }
 
+export type AssistantChatModo = 'LLM' | 'FALLBACK_DETERMINISTICO';
+
+export interface AssistantChatPayload {
+  cidade_ibge: string;
+  pasta_sigla?: string | null;
+  pergunta: string;
+}
+
+export interface AssistantChatResponse {
+  resposta: string;
+  modo: AssistantChatModo;
+  fontes_usadas: string[];
+}
+
+export async function enviarPerguntaAssistente(
+  payload: AssistantChatPayload
+): Promise<AssistantChatResponse> {
+  const base = getConfiguredApiBase();
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 14000);
+  try {
+    const res = await fetch(`${base}/api/v1/assistant/chat`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        cidade_ibge: payload.cidade_ibge,
+        pasta_sigla: payload.pasta_sigla ?? null,
+        pergunta: payload.pergunta,
+      }),
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return (await res.json()) as AssistantChatResponse;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+
 

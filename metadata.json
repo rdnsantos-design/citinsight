@@ -1,5 +1,8 @@
 {
   "name": "CitInsight — Joinville",
   "description": "Hub de indicadores municipais de Joinville (SC) para acompanhamento de economia, educação, saúde, infraestrutura, finanças públicas e bairros.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

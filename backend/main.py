@@ -71,6 +71,7 @@ from .services.planilhas_indices import (
     montar_resumo_iegm,
     montar_resumo_ips,
 )
+from .services.assistant import responder_pergunta_assistente
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
     executar_coleta_anatel_redesim,
@@ -1825,6 +1826,50 @@ def obter_matriz_unificada_planilhas(
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class AssistantChatRequest(BaseModel):
+    cidade_ibge: str = Field(
+        default=MUNICIPIO_IBGE_JOINVILLE,
+        min_length=1,
+        max_length=20,
+        description="Código IBGE do município consultado (padrão Joinville: 4209102).",
+    )
+    pasta_sigla: str | None = Field(
+        default=None,
+        max_length=24,
+        description="Sigla opcional da Pasta em foco (ex.: SEINFRA, SAMA, SES, SED, SITEC).",
+    )
+    pergunta: str = Field(
+        ...,
+        min_length=2,
+        max_length=1000,
+        description="Pergunta livre do gestor público.",
+    )
+
+
+class AssistantChatResponse(BaseModel):
+    resposta: str
+    modo: Literal["LLM", "FALLBACK_DETERMINISTICO"]
+    fontes_usadas: list[str]
+
+
+@app.post(
+    "/api/v1/assistant/chat",
+    response_model=AssistantChatResponse,
+    tags=["Assistente"],
+)
+def conversar_assistente(payload: AssistantChatRequest) -> dict[str, Any]:
+    """Responde perguntas livres contextualizadas por cidade/Pasta com LLM ou fallback determinístico."""
+    try:
+        return responder_pergunta_assistente(
+            cidade_ibge=payload.cidade_ibge,
+            pasta_sigla=payload.pasta_sigla,
+            pergunta=payload.pergunta,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
 
 
 

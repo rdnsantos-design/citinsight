@@ -5,6 +5,8 @@ import {
   ChevronUp,
   Compass,
   EyeOff,
+  Loader2,
+  Send,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -29,7 +31,14 @@ import {
   carregarOkrsLocais,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
-import { OUVIDORIA_2025_RESUMO } from '../../data/ouvidoria2025Data';
+import {
+  OUVIDORIA_2025_RESUMO,
+  getResumoOuvidoriaPorPasta,
+} from '../../data/ouvidoria2025Data';
+import {
+  enviarPerguntaAssistente,
+  type AssistantChatModo,
+} from '../../services/api';
 
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
@@ -38,6 +47,14 @@ export interface LowPolyAssistantProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
   onNavigateOuvidoria?: () => void;
+  pastaSigla?: string | null;
+}
+
+interface RespostaPerguntaLivre {
+  pergunta: string;
+  resposta: string;
+  modo: AssistantChatModo;
+  fontesUsadas: string[];
 }
 
 type TopicoAssistenteId = 'resumo_dia' | 'cegueira_fepese' | 'onde_focar' | 'escopo_iegm';
@@ -121,9 +138,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   onSelectIndice,
   onSelectPasta,
   onNavigateOuvidoria,
+  pastaSigla = null,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const [topicoAtivo, setTopicoAtivo] = useState<TopicoAssistenteId | null>(null);
+  const [perguntaInput, setPerguntaInput] = useState('');
+  const [enviandoPergunta, setEnviandoPergunta] = useState(false);
+  const [respostaLivre, setRespostaLivre] = useState<RespostaPerguntaLivre | null>(null);
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
 
   useEffect(() => {
@@ -391,6 +412,134 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     };
   }, [topicoAtivo, ehJoinville, cidadeAtiva, dadosReais, indicesCidade.length, onSelectIndice, onSelectPasta, onNavigateOuvidoria]);
 
+  const gerarFallbackLocal = (pergunta: string): RespostaPerguntaLivre => {
+    const norm = pergunta
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    if (!ehJoinville) {
+      return {
+        pergunta,
+        modo: 'FALLBACK_DETERMINISTICO',
+        resposta: `Para ${cidadeAtiva.nome}/${cidadeAtiva.uf}, o CitInsight exibe ${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com dados oficiais carregados. O diagnóstico detalhado de 25 Pastas, cobertura FEPESE e Ouvidoria 2025 pertence ao modelo-referência de Joinville/SC (IBGE 4209102); demais dados municipais permanecem como null.`,
+        fontesUsadas: ['Catálogo Multi-Cidade CitInsight (dados oficiais)'],
+      };
+    }
+
+    const siglaDetectada =
+      pastaSigla?.trim().toUpperCase() ||
+      Object.keys(CONSULTORES_POR_PASTA).find((sigla) =>
+        new RegExp(`\\b${sigla.toLowerCase()}\\b`).test(norm)
+      ) ||
+      null;
+
+    if (siglaDetectada && CONSULTORES_POR_PASTA[siglaDetectada]) {
+      const consultor = CONSULTORES_POR_PASTA[siglaDetectada];
+      const ouvPasta = getResumoOuvidoriaPorPasta(siglaDetectada);
+      const linhasDiag = consultor.diagnostico
+        .slice(0, 3)
+        .map((d) => `• ${d.label}: ${d.valor !== null ? d.valor : 'sem dado municipal (null)'}`);
+      const linhaOuv =
+        ouvPasta.volumePrimeiroDespacho !== null
+          ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · sem recorte por bairro: null).`
+          : '• Ouvidoria 2025: sem registro nominal separado no consolidado (null).';
+      return {
+        pergunta,
+        modo: 'FALLBACK_DETERMINISTICO',
+        resposta: [
+          `Resumo oficial da Pasta ${consultor.pastaSigla} (${consultor.pastaNome}):`,
+          ...linhasDiag,
+          linhaOuv,
+        ].join('\n'),
+        fontesUsadas: [`Consultor IPA ${consultor.pastaSigla}`, 'Ouvidoria 2025 (Joinville)'],
+      };
+    }
+
+    if (
+      norm.includes('ouvidoria') ||
+      norm.includes('reclamac') ||
+      norm.includes('denuncia') ||
+      norm.includes('bairro') ||
+      norm.includes('lampada') ||
+      norm.includes('asfalto')
+    ) {
+      return {
+        pergunta,
+        modo: 'FALLBACK_DETERMINISTICO',
+        resposta: `A Ouvidoria 2025 de Joinville registrou ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(OUVIDORIA_2025_RESUMO.respondidosPct, 2)}% respondidos), sendo 31.113 reclamações e 12.495 denúncias.\nSEINFRA, SAMA e SES concentram 65,9% (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos) no 1º despacho. O relatório anual não traz recorte por bairro (recortePorBairro: null).`,
+        fontesUsadas: ['Ouvidoria 2025 (Joinville)'],
+      };
+    }
+
+    if (norm.includes('iegm') || norm.includes('tce')) {
+      return {
+        pergunta,
+        modo: 'FALLBACK_DETERMINISTICO',
+        resposta: `No IEGM 2024, a base oficial traz apenas a Média de SC (TCE-SC): ${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'}. Não há nota municipal individual de Joinville disponível na base atual (null).`,
+        fontesUsadas: ['IEGM 2024 (Média de SC · TCE-SC)'],
+      };
+    }
+
+    if (
+      norm.includes('focar') ||
+      norm.includes('priorid') ||
+      norm.includes('clp') ||
+      norm.includes('pilar') ||
+      norm.includes('comecar')
+    ) {
+      const pilares = [...PILARES_CLP_2025_ABAIXO_100]
+        .sort((a, b) => b.colocacao - a.colocacao)
+        .map((p) => `• ${p.nome} (${p.colocacao}º · Pasta ${p.pastaPrincipal})`)
+        .join('\n');
+      return {
+        pergunta,
+        modo: 'FALLBACK_DETERMINISTICO',
+        resposta: `Prioridades objetivas no CLP 2025 (${CLP_2025_JOINVILLE.geral.colocacao}º geral · ${dadosReais.totalPilaresCriticosClp} pilares abaixo da 100ª posição):\n${pilares}`,
+        fontesUsadas: ['CLP 2025 (6ª Edição)'],
+      };
+    }
+
+    return {
+      pergunta,
+      modo: 'FALLBACK_DETERMINISTICO',
+      resposta: [
+        `Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2025 em #${CLP_2025_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
+        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) e há ${dadosReais.totalOkrs} metas ativas. IGMA, REM-F e nota municipal do IEGM seguem indisponíveis (null).`,
+      ].join('\n'),
+      fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2025', 'Ouvidoria 2025 (Joinville)'],
+    };
+  };
+
+  const handleEnviarPergunta = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const textoLimpo = perguntaInput.trim();
+    if (textoLimpo.length < 2 || enviandoPergunta) return;
+
+    setTopicoAtivo(null);
+    setEnviandoPergunta(true);
+
+    try {
+      const resp = await enviarPerguntaAssistente({
+        cidade_ibge: cidadeAtiva.codigoIbge || '4209102',
+        pasta_sigla: pastaSigla ?? null,
+        pergunta: textoLimpo,
+      });
+      setRespostaLivre({
+        pergunta: textoLimpo,
+        resposta: resp.resposta,
+        modo: resp.modo,
+        fontesUsadas: resp.fontes_usadas,
+      });
+      setPerguntaInput('');
+    } catch {
+      setRespostaLivre(gerarFallbackLocal(textoLimpo));
+      setPerguntaInput('');
+    } finally {
+      setEnviandoPergunta(false);
+    }
+  };
+
   const corValorDestaque = (destaque?: LinhaResposta['destaque']) => {
     switch (destaque) {
       case 'critico':
@@ -404,6 +553,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     }
   };
 
+  const modoHeaderLlm = respostaLivre?.modo === 'LLM';
+
   return (
     <section
       aria-label="Assistente Executivo CitInsight"
@@ -412,15 +563,21 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       {/* Hero horizontal compacto */}
       <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4">
         <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
-          <LowPolyAvatar ativo={topicoAtivo !== null} />
+          <LowPolyAvatar ativo={topicoAtivo !== null || respostaLivre !== null || enviandoPergunta} />
 
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight">
                 Assistente Executivo CitInsight
               </h2>
-              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-teal-200 bg-teal-50 text-teal-800 whitespace-nowrap">
-                Dados oficiais
+              <span
+                className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
+                  modoHeaderLlm
+                    ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
+                    : 'border-teal-200 bg-teal-50 text-teal-800'
+                }`}
+              >
+                {modoHeaderLlm ? 'Consultor IA' : 'Dados oficiais'}
               </span>
               {!ehJoinville && (
                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">
@@ -473,9 +630,10 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                     key={chip.id}
                     type="button"
                     aria-expanded={selecionado}
-                    onClick={() =>
-                      setTopicoAtivo((atual) => (atual === chip.id ? null : chip.id))
-                    }
+                    onClick={() => {
+                      setRespostaLivre(null);
+                      setTopicoAtivo((atual) => (atual === chip.id ? null : chip.id));
+                    }}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
                       selecionado
                         ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
@@ -488,9 +646,92 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                 );
               })}
             </div>
+
+            {/* Campo discreto de pergunta livre (Fase 2.1 com fallback automático) */}
+            <form
+              onSubmit={(e) => void handleEnviarPergunta(e)}
+              className="pt-1.5 flex items-center gap-2 max-w-2xl"
+            >
+              <input
+                type="text"
+                value={perguntaInput}
+                onChange={(e) => setPerguntaInput(e.target.value)}
+                maxLength={500}
+                disabled={enviandoPergunta}
+                aria-label="Pergunte sobre a cidade ou esta Pasta"
+                placeholder="Pergunte sobre a cidade ou esta Pasta..."
+                className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600 transition-colors"
+              />
+              <button
+                type="submit"
+                disabled={enviandoPergunta || perguntaInput.trim().length < 2}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                {enviandoPergunta ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                    <span>Consultando...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Enviar</span>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </div>
       </div>
+
+      {/* Painel de resposta da pergunta livre */}
+      {respostaLivre && (
+        <div className="border-t border-slate-200 bg-slate-50/70 px-4 sm:px-5 py-4 space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
+                    respostaLivre.modo === 'LLM'
+                      ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
+                      : 'border-teal-200 bg-teal-50 text-teal-800'
+                  }`}
+                >
+                  {respostaLivre.modo === 'LLM' ? 'Consultor IA' : 'Dados oficiais'}
+                </span>
+                <p className="text-xs font-medium text-slate-500 truncate">
+                  Pergunta: <span className="text-slate-800">{respostaLivre.pergunta}</span>
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRespostaLivre(null)}
+              aria-label="Recolher resposta"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+            >
+              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+              Recolher
+            </button>
+          </div>
+
+          <div className="bg-white border border-slate-200/90 rounded-lg px-4 py-3 space-y-1.5 text-xs text-slate-800 leading-relaxed">
+            {respostaLivre.resposta
+              .split('\n')
+              .filter((linha) => linha.trim().length > 0)
+              .map((linha, idx) => (
+                <p key={idx}>{linha}</p>
+              ))}
+          </div>
+
+          {respostaLivre.fontesUsadas.length > 0 && (
+            <p className="text-[11px] text-slate-500">
+              <strong className="font-medium text-slate-600">Fontes consultadas:</strong>{' '}
+              {respostaLivre.fontesUsadas.join(' · ')}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Painel de conversa guiada (expansível sob demanda) */}
       {respostaAtiva && (

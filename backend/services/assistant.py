@@ -1,0 +1,612 @@
+"""Serviço do Assistente Executivo CitInsight (Fase 2.2) — Especialistas por Pasta + Orquestrador da Prefeita."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+from pathlib import Path
+import re
+import unicodedata
+import urllib.error
+import urllib.request
+from typing import Any, Literal
+
+logger = logging.getLogger(__name__)
+
+MUNICIPIO_IBGE_JOINVILLE = "4209102"
+GEMINI_DEFAULT_MODEL = "gemini-helium"
+GEMINI_INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+KNOWLEDGE_DIR = Path(__file__).resolve().parents[2] / "docs" / "knowledge"
+_PASTA_SIGLA_REGEX = re.compile(r"^[A-Z0-9_-]{1,24}$")
+
+ModoResposta = Literal["LLM", "FALLBACK_DETERMINISTICO"]
+
+SYSTEM_PROMPT = """Você é o Assistente Executivo do CitInsight para a Prefeitura de Joinville/SC.
+Regras obrigatórias de governança e comunicação:
+1. Responda sempre em português claro, objetivo e humano, voltado a gestores públicos (Prefeita e titulares das Pastas). Evite jargões de TI ou estatística.
+2. Use SEMPRE o termo "Pastas" para se referir aos órgãos da administração municipal. NUNCA use o termo "Secretarias" como termo genérico.
+3. Baseie-se EXCLUSIVAMENTE nos dados reais e nos playbooks documentais fornecidos no contexto abaixo.
+4. Nunca invente números, metas, séries históricas, projeções ou recorte por bairro.
+5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, nota municipal individual do IEGM/TCE-SC, IGMA, REM-F ou painéis ainda não entregues), declare explicitamente que o dado não está disponível na base atual (null).
+6. Mantenha a resposta concisa (1 a 3 parágrafos curtos ou lista objetiva de até 4 pontos)."""
+
+PROMPT_MODO_ESPECIALISTA = (
+    "\n\nPapel ativo: AGENTE ESPECIALISTA DA PASTA. "
+    "Domine os dados oficiais desta Pasta e seu playbook técnico em docs/knowledge/ (quando disponível), "
+    "entregando recomendações práticas, benchmarking auditado e ações de curto prazo para o titular da Pasta."
+)
+
+PROMPT_MODO_ORQUESTRADOR = (
+    "\n\nPapel ativo: AGENTE ORQUESTRADOR DA PREFEITA. "
+    "Integre a visão consolidada das Pastas piloto (docs/knowledge/) com os rankings oficiais e a Ouvidoria 2025 "
+    "(SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null) para responder perguntas intersetoriais "
+    "e recomendar o melhor caminho executivo para a Prefeita."
+)
+
+CONTEXTO_JOINVILLE: dict[str, Any] = {
+    "cidade_nome": "Joinville",
+    "uf": "SC",
+    "codigo_ibge": MUNICIPIO_IBGE_JOINVILLE,
+    "populacao_ibge": 654888,
+    "rankings_ativos": {
+        "ips_2026": {
+            "posicao_br": 35,
+            "posicao_sc": 2,
+            "posicao_porte": 2,
+            "nota": 69.93,
+            "total_indicadores": 57,
+        },
+        "csc_2026": {
+            "posicao_top100": 28,
+            "nota": 45.303,
+            "posicao_2024": 38,
+            "delta_posicao": "+10",
+            "total_indicadores": 75,
+        },
+        "clp_2025": {
+            "posicao_geral": 44,
+            "nota_geral": 56.50,
+            "delta_geral": -3,
+            "pilares_abaixo_100": [
+                {"pilar": "Telecomunicações", "colocacao": 277, "nota": 60.95, "delta": "+36", "pasta": "SITEC"},
+                {"pilar": "Acesso à educação", "colocacao": 241, "nota": 37.90, "delta": "-47", "pasta": "SED"},
+                {"pilar": "Saneamento", "colocacao": 234, "nota": 68.31, "delta": "+7", "pasta": "CAJ/SAMA"},
+                {"pilar": "Acesso à saúde", "colocacao": 198, "nota": 51.86, "delta": "-178", "pasta": "SES"},
+                {"pilar": "Capital humano", "colocacao": 158, "nota": 28.70, "delta": "-13", "pasta": "SED/SDE"},
+                {"pilar": "Sustentabilidade fiscal", "colocacao": 128, "nota": 64.96, "delta": "+101", "pasta": "SEFAZ"},
+            ],
+        },
+        "idgm_2024": {
+            "posicao_br": 22,
+            "nota": 0.681,
+            "destaques": ["2º BR em Saúde", "1º BR no IDEB Anos Finais (EF II)"],
+        },
+        "iegm_2024": {
+            "escopo": "Média de SC (TCE-SC)",
+            "nota_estadual_sc": 0.47,
+            "faixa_estadual_sc": "C",
+            "nota_municipal_joinville": None,
+        },
+    },
+    "rankings_pendentes": {
+        "igma": None,
+        "remf": None,
+    },
+    "fepese_joinville_360": {
+        "total_pastas": 25,
+        "pastas_fora_escopo_inicial": 16,
+        "perguntas_prontas": 22,
+        "perguntas_backlog": 146,
+        "total_perguntas": 168,
+    },
+    "ouvidoria_2025": {
+        "total_processos": 75577,
+        "respondidos": 71958,
+        "respondidos_pct": 95.21,
+        "em_aberto": 3619,
+        "data_corte": "20/01",
+        "reclamacoes": 31113,
+        "denuncias": 12495,
+        "elogios": 1332,
+        "recorte_por_bairro": None,
+        "concentracao_top3_pastas": {
+            "pastas": ["SEINFRA", "SAMA", "SES"],
+            "total": 49791,
+            "percentual": 65.9,
+        },
+    },
+}
+
+CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
+    "SEINFRA": {
+        "nome": "Infraestrutura Urbana",
+        "ouvidoria_2025": "21.871 processos (28,94% — 1º lugar da Prefeitura); principais reclamações: Troca de lâmpada (7.803), Manutenção em asfalto (2.991), Boca de lobo (2.413), Patrolamento/saibramento (1.768) e Erosão (902); 93 elogios (6,98%); recorte por bairro: null.",
+        "fepese": "0 perguntas diretas (sem painel de acompanhamento).",
+        "desempenho_comparativo": None,
+        "prioridades": "Iluminação Pública (LED/troca de lâmpada), Asfalto/Pavimentação, Drenagem (boca de lobo/erosão) e Patrolamento.",
+        "fontes": ["Ouvidoria 2025 (Joinville)", "Joinville 360 (FEPESE)", "Consultor IPA SEINFRA"],
+    },
+    "SAMA": {
+        "nome": "Meio Ambiente",
+        "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
+        "fepese": "17 de 17 indicadores sem painel de acompanhamento.",
+        "rankings": "CLP 2025 Meio Ambiente em 45º (nota 74,01 · Δ -6); Saneamento em 234º (compartilhado com CAJ); i-Amb (IEGM) sem nota municipal individual (Média de SC / TCE-SC: null).",
+        "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IEGM/TCE-SC", "Consultor IPA SAMA"],
+    },
+    "SES": {
+        "nome": "Saúde",
+        "ouvidoria_2025": "10.428 processos (13,80% — 3º lugar entre as Pastas); Qualidade do serviço SES (1.459 reclamações) e Demora em consulta especializada (1.269 reclamações); 775 elogios (58,18% — 1º lugar em elogios); recorte por bairro: null.",
+        "fepese": "3 perguntas prontas e 31 em fila de espera; desfechos clínicos (mortalidade infantil, pré-natal 7+ e DCNT) sem painel entregue (null).",
+        "rankings": "IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2025 Qualidade da Saúde em 15º (89,25 · Δ -9); alerta em Acesso à Saúde em 198º (51,86 · Δ -178).",
+        "prioridades": "Recuperar Acesso à Saúde (Atenção Primária, consultas especializadas e vacinação) e proteger a excelência assistencial.",
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IDGM 2024", "Consultor IPA SES"],
+    },
+    "SED": {
+        "nome": "Educação",
+        "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
+        "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
+        "rankings": "IDGM 2024: 1º lugar no Brasil no IDEB Anos Finais (EF II); CLP 2025 Qualidade da Educação em 37º; alertas em Acesso à Educação (241º · Δ -47) e Capital Humano (158º).",
+        "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IDGM 2024", "Consultor IPA SED"],
+    },
+    "SITEC": {
+        "nome": "Inovação e Tecnologia",
+        "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
+        "fepese": "0 perguntas (sem painel de acompanhamento).",
+        "rankings": "CLP 2025 Telecomunicações em 277º lugar (nota 60,95 · Δ +36 · peso 8,47% — compartilhado com Anatel e operadoras); Inovação e Dinamismo Econômico em 46º (compartilhado com SDE); i-GovTI (IEGM/TCE-SC) apenas em Média de SC (null municipal).",
+        "prioridades": "Acompanhar dados abertos da Anatel (4G/5G, banda larga SCM/SMP), agilizar licenciamento de antenas e criar painel de serviços públicos digitais e i-GovTI.",
+        "fontes": ["CLP 2025", "IEGM/TCE-SC", "Joinville 360 (FEPESE)", "Consultor IPA SITEC"],
+    },
+    "DETRANS": {
+        "nome": "Departamento de Trânsito",
+        "ouvidoria_2025": "4.280 processos (5,71%); 653 reclamações de sinalização/placas e 672 denúncias de infração de trânsito; 20 elogios (1,50%); recorte por bairro: null.",
+        "fepese": "Acompanhamento vinculado aos indicadores de segurança viária e mortalidade no trânsito (IPS/CSC).",
+        "fontes": ["Ouvidoria 2025 (Joinville)", "IPS Brasil 2026", "CSC 2026"],
+    },
+    "CAJ": {
+        "nome": "Companhia Águas de Joinville",
+        "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
+        "rankings": "CLP 2025 Saneamento em 234º (nota 68,31 · Δ +7 · peso 7,63%); tema com impacto simultâneo nos 5 rankings ativos.",
+        "fontes": ["CLP 2025", "IPS Brasil 2026", "CSC 2026", "IDGM 2024"],
+    },
+    "SEFAZ": {
+        "nome": "Fazenda",
+        "ouvidoria_2025": "1.558 processos (2,06%); 31 elogios (2,33%); recorte por bairro: null.",
+        "rankings": "CLP 2025 Sustentabilidade fiscal em 128º (nota 64,96 · avanço de +101 posições).",
+        "fontes": ["CLP 2025", "Ouvidoria 2025 (Joinville)", "IEGM/TCE-SC"],
+    },
+}
+
+
+def _normalizar_texto(valor: str) -> str:
+    sem_acento = unicodedata.normalize("NFD", valor)
+    limpo = "".join(ch for ch in sem_acento if unicodedata.category(ch) != "Mn")
+    return limpo.lower().strip()
+
+
+def _sanitizar_pasta_sigla(pasta_sigla: str | None) -> str | None:
+    if not pasta_sigla:
+        return None
+    bruta = pasta_sigla.strip().upper()
+    if not _PASTA_SIGLA_REGEX.fullmatch(bruta):
+        return None
+    return bruta
+
+
+def _sanitizar_cidade_ibge(cidade_ibge: str) -> str:
+    limpa = re.sub(r"[^0-9]", "", cidade_ibge.strip())
+    return limpa[:7] if limpa else MUNICIPIO_IBGE_JOINVILLE
+
+
+def _anexar_fontes_unicas(destino: list[str], novas: list[str]) -> list[str]:
+    for fonte in novas:
+        if fonte and fonte not in destino:
+            destino.append(fonte)
+    return destino
+
+
+def _carregar_documento_pasta(pasta_sigla: str) -> tuple[str | None, str | None]:
+    """Carrega com segurança docs/knowledge/{pasta_sigla.lower()}.md quando existir."""
+    if not _PASTA_SIGLA_REGEX.fullmatch(pasta_sigla):
+        return None, None
+    try:
+        base_dir = KNOWLEDGE_DIR.resolve()
+        candidato = (base_dir / f"{pasta_sigla.lower()}.md").resolve()
+        if not candidato.is_relative_to(base_dir) or not candidato.is_file():
+            return None, None
+        conteudo = candidato.read_text(encoding="utf-8").strip()
+        if not conteudo:
+            return None, None
+        return f"docs/knowledge/{candidato.name}", conteudo
+    except OSError as exc:
+        logger.warning("Não foi possível ler documento da Pasta %s (%s).", pasta_sigla, type(exc).__name__)
+        return None, None
+
+
+def _resumir_documento_markdown(conteudo: str, max_itens: int = 5) -> str:
+    """Extrai título e principais tópicos auditados de um documento Markdown sem alterar números."""
+    linhas_uteis: list[str] = []
+    for linha in conteudo.splitlines():
+        limpa = linha.strip()
+        if not limpa:
+            continue
+        if limpa.startswith("# "):
+            linhas_uteis.append(limpa.lstrip("# ").strip())
+        elif limpa.startswith("- "):
+            linhas_uteis.append(limpa)
+            if len(linhas_uteis) >= max_itens + 1:
+                break
+    return "\n".join(linhas_uteis)
+
+
+def _extrair_destaques_playbook(conteudo: str, max_itens: int = 2) -> list[str]:
+    """Extrai recomendações de playbook ou benchmarking diretamente do documento carregado."""
+    destaques: list[str] = []
+    em_secao_alvo = False
+    for linha in conteudo.splitlines():
+        limpa = linha.strip()
+        if limpa.startswith("## "):
+            titulo_norm = _normalizar_texto(limpa)
+            em_secao_alvo = any(k in titulo_norm for k in ("playbook", "benchmarking", "matriz ipa"))
+            continue
+        if em_secao_alvo and limpa.startswith("- "):
+            texto_sem_md = limpa[2:].replace("**", "").replace("*", "").replace("`", "").strip()
+            if texto_sem_md:
+                destaques.append(texto_sem_md)
+            if len(destaques) >= max_itens:
+                break
+    return destaques
+
+
+def _carregar_base_consolidada_knowledge() -> tuple[list[dict[str, str]], list[str]]:
+    """Carrega todos os arquivos curados em docs/knowledge/*.md para o Orquestrador da Prefeita."""
+    resumos: list[dict[str, str]] = []
+    arquivos: list[str] = []
+    try:
+        base_dir = KNOWLEDGE_DIR.resolve()
+        if not base_dir.is_dir():
+            return resumos, arquivos
+        for caminho in sorted(base_dir.glob("*.md")):
+            resolvido = caminho.resolve()
+            if not resolvido.is_relative_to(base_dir) or not resolvido.is_file():
+                continue
+            conteudo = resolvido.read_text(encoding="utf-8").strip()
+            if not conteudo:
+                continue
+            rel_path = f"docs/knowledge/{resolvido.name}"
+            arquivos.append(rel_path)
+            resumos.append(
+                {
+                    "pasta_sigla": resolvido.stem.upper(),
+                    "arquivo": rel_path,
+                    "resumo": _resumir_documento_markdown(conteudo),
+                }
+            )
+    except OSError as exc:
+        logger.warning("Falha ao listar docs/knowledge (%s).", type(exc).__name__)
+    return resumos, arquivos
+
+
+def _montar_system_prompt(pasta_sigla: str | None) -> str:
+    if pasta_sigla:
+        return SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
+    return SYSTEM_PROMPT + PROMPT_MODO_ORQUESTRADOR
+
+
+def _montar_contexto_e_fontes(
+    cidade_ibge: str,
+    pasta_sigla: str | None,
+) -> tuple[dict[str, Any], list[str]]:
+    eh_joinville = cidade_ibge == MUNICIPIO_IBGE_JOINVILLE
+    if not eh_joinville:
+        contexto = {
+            "cidade_ibge": cidade_ibge,
+            "eh_modelo_referencia_joinville": False,
+            "aviso": (
+                "Os dados detalhados de 25 Pastas, painéis FEPESE, OKRs e Ouvidoria 2025 "
+                "pertencem exclusivamente ao modelo-referência de Joinville/SC (IBGE 4209102). "
+                "Para outros municípios, qualquer dado não carregado oficialmente deve ser informado como indisponível (null)."
+            ),
+            "pasta_solicitada": pasta_sigla,
+        }
+        return contexto, ["Catálogo Multi-Cidade CitInsight (somente dados oficiais)"]
+
+    fontes = [
+        "IPS Brasil 2026",
+        "Ranking CSC 2026",
+        "CLP 2025 (6ª Edição)",
+        "IDGM 2024 (Macroplan)",
+        "IEGM 2024 (Média de SC · TCE-SC)",
+        "Joinville 360 (FEPESE)",
+        "Ouvidoria 2025 (Joinville)",
+    ]
+    contexto: dict[str, Any] = {"cidade": CONTEXTO_JOINVILLE}
+
+    if pasta_sigla:
+        contexto["modo_agente"] = "AGENTE_ESPECIALISTA_PASTA"
+        pasta_ctx = CONTEXTO_PASTAS.get(pasta_sigla)
+        if pasta_ctx:
+            contexto["pasta_foco"] = {"sigla": pasta_sigla, **pasta_ctx}
+            _anexar_fontes_unicas(fontes, list(pasta_ctx.get("fontes", [])))
+        else:
+            contexto["pasta_foco"] = {
+                "sigla": pasta_sigla,
+                "status_calibracao": "Pasta ainda sem calibração dedicada no Consultor IPA (null).",
+            }
+
+        arquivo_doc, conteudo_doc = _carregar_documento_pasta(pasta_sigla)
+        if arquivo_doc and conteudo_doc:
+            contexto["playbook_documental"] = {
+                "arquivo": arquivo_doc,
+                "conteudo_markdown": conteudo_doc,
+            }
+            _anexar_fontes_unicas(fontes, [arquivo_doc])
+        else:
+            contexto["playbook_documental"] = None
+    else:
+        contexto["modo_agente"] = "AGENTE_ORQUESTRADOR_PREFEITA"
+        resumos_knowledge, arquivos_knowledge = _carregar_base_consolidada_knowledge()
+        contexto["orquestrador_prefeita"] = {
+            "papel": "Agente Orquestrador da Prefeita",
+            "ouvidoria_2025_resumo": {
+                "total_processos": 75577,
+                "concentracao_top3_pastas": ["SEINFRA", "SAMA", "SES"],
+                "concentracao_top3_total": 49791,
+                "concentracao_top3_percentual": 65.9,
+                "recortePorBairro": None,
+            },
+            "base_documental_pastas_piloto": resumos_knowledge,
+        }
+        _anexar_fontes_unicas(fontes, arquivos_knowledge)
+
+    return contexto, fontes
+
+
+def _obter_chave_llm() -> str:
+    return (os.getenv("GEMINI_API_KEY") or os.getenv("LLM_API_KEY") or "").strip()
+
+
+def _extrair_texto_interacao(payload: dict[str, Any]) -> str | None:
+    output_text = payload.get("output_text")
+    if isinstance(output_text, str) and output_text.strip():
+        return output_text.strip()
+
+    for chave in ("outputs", "steps"):
+        blocos = payload.get(chave)
+        if not isinstance(blocos, list):
+            continue
+        partes: list[str] = []
+        for bloco in blocos:
+            if not isinstance(bloco, dict):
+                continue
+            if bloco.get("type") == "text" and isinstance(bloco.get("text"), str):
+                partes.append(bloco["text"])
+            conteudo = bloco.get("content")
+            if isinstance(conteudo, list):
+                for item in conteudo:
+                    if isinstance(item, dict) and item.get("type") == "text" and isinstance(item.get("text"), str):
+                        partes.append(item["text"])
+        texto_junto = "\n".join(p.strip() for p in partes if p and p.strip()).strip()
+        if texto_junto:
+            return texto_junto
+
+    return None
+
+
+def _chamar_gemini(
+    pergunta: str,
+    contexto: dict[str, Any],
+    api_key: str,
+    pasta_sigla: str | None = None,
+) -> str | None:
+    modelo = (os.getenv("GEMINI_MODEL") or GEMINI_DEFAULT_MODEL).strip() or GEMINI_DEFAULT_MODEL
+    prompt_usuario = (
+        f"Contexto oficial verificado (JSON):\n{json.dumps(contexto, ensure_ascii=False)}\n\n"
+        f"Pergunta do gestor público:\n{pergunta}"
+    )
+
+    body = json.dumps(
+        {
+            "model": modelo,
+            "system_instruction": _montar_system_prompt(pasta_sigla),
+            "input": prompt_usuario,
+            "store": False,
+        }
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        GEMINI_INTERACTIONS_URL,
+        data=body,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+            "User-Agent": "aistudio-build",
+        },
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            raw = resp.read().decode("utf-8")
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                return _extrair_texto_interacao(parsed)
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, OSError) as exc:
+        logger.warning("Falha na chamada ao provedor LLM; acionando fallback determinístico (%s).", type(exc).__name__)
+    return None
+
+
+def _gerar_resposta_deterministica(
+    cidade_ibge: str,
+    pasta_sigla: str | None,
+    pergunta: str,
+) -> tuple[str, list[str]]:
+    if cidade_ibge != MUNICIPIO_IBGE_JOINVILLE:
+        return (
+            f"O código IBGE {cidade_ibge} não possui diagnóstico completo de 25 Pastas, painéis FEPESE ou Ouvidoria 2025 carregados nesta base (dados indisponíveis: null). "
+            "Para acompanhar metas por Pasta, indicadores operacionais e manifestações da Ouvidoria, selecione o modelo-referência de Joinville/SC (IBGE 4209102).",
+            ["Catálogo Multi-Cidade CitInsight (dados oficiais)"],
+        )
+
+    texto = _normalizar_texto(pergunta)
+
+    # MODO 1: Agente Especialista da Pasta (quando pasta_sigla é informada)
+    if pasta_sigla:
+        arquivo_doc, conteudo_doc = _carregar_documento_pasta(pasta_sigla)
+        info = CONTEXTO_PASTAS.get(pasta_sigla)
+        if info:
+            partes = [f"Agente Especialista · Pasta {pasta_sigla} ({info['nome']}):"]
+            if "rankings" in info:
+                partes.append(f"• Rankings: {info['rankings']}")
+            if "ouvidoria_2025" in info:
+                partes.append(f"• Ouvidoria 2025: {info['ouvidoria_2025']}")
+            if "fepese" in info:
+                partes.append(f"• Acompanhamento operacional: {info['fepese']}")
+            if "prioridades" in info:
+                partes.append(f"• Onde focar: {info['prioridades']}")
+            if conteudo_doc:
+                destaques = _extrair_destaques_playbook(conteudo_doc, max_itens=2)
+                if destaques:
+                    partes.append(f"• Playbook técnico ({arquivo_doc}): {' | '.join(destaques)}")
+            fontes = list(info.get("fontes", ["Dados oficiais CitInsight"]))
+            if arquivo_doc:
+                _anexar_fontes_unicas(fontes, [arquivo_doc])
+            return "\n".join(partes), fontes
+
+        fontes_pasta = ["Dados oficiais CitInsight"]
+        if arquivo_doc:
+            _anexar_fontes_unicas(fontes_pasta, [arquivo_doc])
+        return (
+            f"Agente Especialista · Pasta {pasta_sigla}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental carregado na base atual (status: null). "
+            "Nenhum dado municipal é estimado sem fonte oficial verificada.",
+            fontes_pasta,
+        )
+
+    # MODO 2: Agente Orquestrador da Prefeita (quando pasta_sigla é omitida / null)
+    resumos_knowledge, arquivos_knowledge = _carregar_base_consolidada_knowledge()
+    pastas_piloto = ", ".join(item["pasta_sigla"] for item in resumos_knowledge) if resumos_knowledge else "nenhuma"
+
+    # 2a. Perguntas sobre Ouvidoria / reclamações / denúncias / bairros
+    if any(k in texto for k in ("ouvidoria", "reclamac", "denuncia", "elogio", "bairro", "lampada", "asfalto", "boca de lobo")):
+        fontes = ["Ouvidoria 2025 (Joinville)"]
+        _anexar_fontes_unicas(fontes, arquivos_knowledge)
+        return (
+            "Agente Orquestrador da Prefeita · Leitura consolidada da Ouvidoria 2025:\n"
+            "• Total oficial: 75.577 processos (95,21% respondidos e 3.619 em aberto até o corte de 20/01), sendo 31.113 reclamações (41,17%), 12.495 denúncias (16,53%) e 1.332 elogios.\n"
+            "• Concentração executiva: as Pastas SEINFRA (21.871 · 28,94%), SAMA (17.492 · 23,14%) e SES (10.428 · 13,80%) concentram 65,9% dos 75.577 processos.\n"
+            f"• Integração com Pastas piloto ({pastas_piloto}): priorizar zeladoria preventiva em LED/drenagem (SEINFRA) e gestão de resíduos/fiscalização (SAMA). Transparência: recortePorBairro: null.",
+            fontes,
+        )
+
+    # 2b. Perguntas sobre IEGM / TCE-SC
+    if any(k in texto for k in ("iegm", "tce", "i-govti", "i-amb", "i-saude", "i-educ")):
+        fontes = ["IEGM 2024 (Média de SC · TCE-SC)"]
+        _anexar_fontes_unicas(fontes, arquivos_knowledge)
+        return (
+            "Agente Orquestrador da Prefeita · Leitura do IEGM 2024 (TCE-SC):\n"
+            "• A base oficial carregada traz exclusivamente a Média de SC (TCE-SC): nota 0,47 · Faixa C (4º lugar entre 19 tribunais avaliados).\n"
+            "• Nota municipal individual de Joinville (incluindo i-Amb na Pasta SAMA e i-GovTI na Pasta SITEC) segue indisponível (null), sem estimativas.\n"
+            "• Caminho executivo: manter checklists documentais trimestrais em SAMA e SITEC antes da próxima janela oficial do TCE-SC.",
+            fontes,
+        )
+
+    # 2c. Perguntas sobre FEPESE / painéis / lacunas / atenção
+    if any(k in texto for k in ("fepese", "painel", "cegueira", "lacuna", "pendenc", "atencao", "igma", "rem-f", "remf")):
+        fontes = ["Joinville 360 (FEPESE)", "Ouvidoria 2025 (Joinville)", "Catálogo de Rankings CitInsight"]
+        _anexar_fontes_unicas(fontes, arquivos_knowledge)
+        return (
+            "Agente Orquestrador da Prefeita · Pontos de atenção intersetoriais:\n"
+            "• Painéis operacionais (FEPESE): 16 de 25 Pastas seguem fora do escopo inicial (22 perguntas prontas e 146 em fila); nas Pastas piloto, SAMA (17/17), SEINFRA (0 perguntas) e SITEC (0 perguntas) estão sem painel entregue.\n"
+            "• Ouvidoria 2025: SEINFRA, SAMA e SES concentram 65,9% dos 75.577 processos (recortePorBairro: null).\n"
+            "• Rankings pendentes: IGMA e REM-F aguardam base oficial (null).",
+            fontes,
+        )
+
+    # 2d. Perguntas sobre prioridades / CLP / intersetorial / caminho executivo
+    if any(
+        k in texto
+        for k in (
+            "focar",
+            "priorid",
+            "clp",
+            "pilar",
+            "critico",
+            "alerta",
+            "comecar",
+            "intersetor",
+            "caminho",
+            "executivo",
+            "orquestr",
+            "prefeita",
+            "piloto",
+        )
+    ):
+        fontes = ["CLP 2025 (6ª Edição)", "Ouvidoria 2025 (Joinville)", "Consultores IPA das Pastas"]
+        _anexar_fontes_unicas(fontes, arquivos_knowledge)
+        return (
+            f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
+            "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 234º).\n"
+            "• Destravar gargalos estruturais do CLP 2025 (44º geral): Telecomunicações em 277º na Pasta SITEC (Δ +36 · compartilhado Anatel/Operadoras), Acesso à educação em 241º (Pasta SED) e Acesso à saúde em 198º (Pasta SES · Δ -178).\n"
+            "• Governança de dados: eliminar o vazio de painéis em SAMA (17/17), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IEGM municipal, IGMA, REM-F e recortePorBairro).",
+            fontes,
+        )
+
+    # 2e. Síntese executiva geral do Orquestrador da Prefeita
+    fontes_geral = [
+        "IPS Brasil 2026",
+        "Ranking CSC 2026",
+        "CLP 2025 (6ª Edição)",
+        "IDGM 2024 (Macroplan)",
+        "IEGM 2024 (Média de SC · TCE-SC)",
+        "Ouvidoria 2025 (Joinville)",
+    ]
+    _anexar_fontes_unicas(fontes_geral, arquivos_knowledge)
+    return (
+        f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):\n"
+        "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 (Δ +10), "
+        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).\n"
+        "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).\n"
+        "• Frentes integradas nas Pastas piloto: LED/drenagem preventiva (SEINFRA), resíduos/compostagem e proteção de Meio Ambiente 45º Δ -6 (SAMA), e conectividade 277º + serviços digitais ISO 37122 (SITEC). "
+        "Transparência: IEGM municipal, IGMA e REM-F permanecem como null.",
+        fontes_geral,
+    )
+
+
+def responder_pergunta_assistente(
+    cidade_ibge: str,
+    pergunta: str,
+    pasta_sigla: str | None = None,
+) -> dict[str, Any]:
+    """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
+    pergunta_limpa = pergunta.strip()
+    if len(pergunta_limpa) < 2:
+        raise ValueError("A pergunta deve conter ao menos 2 caracteres.")
+    if len(pergunta_limpa) > 1000:
+        pergunta_limpa = pergunta_limpa[:1000]
+
+    ibge_limpo = _sanitizar_cidade_ibge(cidade_ibge)
+    pasta_limpa = _sanitizar_pasta_sigla(pasta_sigla)
+    contexto, fontes_contexto = _montar_contexto_e_fontes(ibge_limpo, pasta_limpa)
+
+    api_key = _obter_chave_llm()
+    if api_key:
+        texto_llm = _chamar_gemini(pergunta_limpa, contexto, api_key, pasta_sigla=pasta_limpa)
+        if texto_llm:
+            return {
+                "resposta": texto_llm,
+                "modo": "LLM",
+                "fontes_usadas": fontes_contexto,
+            }
+
+    resposta_det, fontes_det = _gerar_resposta_deterministica(
+        ibge_limpo,
+        pasta_limpa,
+        pergunta_limpa,
+    )
+    return {
+        "resposta": resposta_det,
+        "modo": "FALLBACK_DETERMINISTICO",
+        "fontes_usadas": fontes_det,
+    }
