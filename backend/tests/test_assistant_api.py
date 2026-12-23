@@ -104,6 +104,87 @@ class TestAssistantServiceFallback(unittest.TestCase):
         conteudo = main_path.read_text(encoding="utf-8")
         self.assertIn('"/api/v1/assistant/chat"', conteudo)
 
+    def test_gemini_generate_content_usa_modelo_padrao_e_retorna_modo_llm(self) -> None:
+        import io
+        import json
+
+        chamada_capturada: dict[str, object] = {}
+
+        class _FakeResp:
+            def __enter__(self) -> "_FakeResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+            def read(self) -> bytes:
+                return json.dumps(
+                    {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "parts": [
+                                        {"text": "Síntese oficial das Pastas piloto para Joinville."}
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ).encode("utf-8")
+
+        def _fake_urlopen(req: object, timeout: int = 12) -> _FakeResp:
+            chamada_capturada["url"] = getattr(req, "full_url", "")
+            chamada_capturada["body"] = json.loads(getattr(req, "data", b"{}").decode("utf-8"))
+            chamada_capturada["timeout"] = timeout
+            return _FakeResp()
+
+        env_com_chave = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "chave-teste-local"}
+        with mock.patch.dict(os.environ, env_com_chave, clear=True):
+            with mock.patch("backend.services.assistant.urllib.request.urlopen", side_effect=_fake_urlopen):
+                resultado = responder_pergunta_assistente(
+                    cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                    pasta_sigla="SAMA",
+                    pergunta="Qual a prioridade imediata da Pasta SAMA?",
+                )
+
+        self.assertEqual(resultado["modo"], "LLM")
+        self.assertEqual(resultado["resposta"], "Síntese oficial das Pastas piloto para Joinville.")
+        self.assertIn("docs/knowledge/sama.md", resultado["fontes_usadas"])
+        self.assertIn(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=chave-teste-local",
+            str(chamada_capturada["url"]),
+        )
+        body = chamada_capturada["body"]
+        assert isinstance(body, dict)
+        self.assertIn("contents", body)
+        self.assertIn("parts", body["contents"][0])
+        self.assertIn("text", body["contents"][0]["parts"][0])
+        _ = io.BytesIO()
+
+    def test_gemini_erro_http_loga_warning_e_aciona_fallback(self) -> None:
+        import io
+        import urllib.error
+
+        erro_http = urllib.error.HTTPError(
+            url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=segredo",
+            code=404,
+            msg="Not Found",
+            hdrs=None,
+            fp=io.BytesIO(b'{"error":{"message":"model not found"}}'),
+        )
+        env_com_chave = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "segredo"}
+        with mock.patch.dict(os.environ, env_com_chave, clear=True):
+            with mock.patch("backend.services.assistant.urllib.request.urlopen", side_effect=erro_http):
+                with self.assertLogs("backend.services.assistant", level="WARNING") as logs:
+                    resultado = responder_pergunta_assistente(
+                        cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                        pasta_sigla="SITEC",
+                        pergunta="Como está a Pasta SITEC?",
+                    )
+
+        self.assertEqual(resultado["modo"], "FALLBACK_DETERMINISTICO")
+        self.assertTrue(any("Erro HTTP 404" in msg and "segredo" not in msg for msg in logs.output))
+
 
 @unittest.skipUnless(HAS_FASTAPI_STACK, "FastAPI/TestClient não instalado neste ambiente")
 class TestAssistantApiEndpoint(unittest.TestCase):

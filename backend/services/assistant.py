@@ -9,16 +9,20 @@ from pathlib import Path
 import re
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any, Literal
 
 logger = logging.getLogger(__name__)
 
 MUNICIPIO_IBGE_JOINVILLE = "4209102"
-GEMINI_DEFAULT_MODEL = "gemini-helium"
-GEMINI_INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+GEMINI_DEFAULT_MODEL = "gemini-2.5-flash"
+GEMINI_GENERATE_CONTENT_URL_TEMPLATE = (
+    "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+)
 KNOWLEDGE_DIR = Path(__file__).resolve().parents[2] / "docs" / "knowledge"
 _PASTA_SIGLA_REGEX = re.compile(r"^[A-Z0-9_-]{1,24}$")
+_GEMINI_MODEL_REGEX = re.compile(r"^[a-zA-Z0-9._-]{1,80}$")
 
 ModoResposta = Literal["LLM", "FALLBACK_DETERMINISTICO"]
 
@@ -368,30 +372,35 @@ def _obter_chave_llm() -> str:
     return (os.getenv("GEMINI_API_KEY") or os.getenv("LLM_API_KEY") or "").strip()
 
 
-def _extrair_texto_interacao(payload: dict[str, Any]) -> str | None:
-    output_text = payload.get("output_text")
-    if isinstance(output_text, str) and output_text.strip():
-        return output_text.strip()
+def _sanitizar_modelo_gemini(valor: str | None) -> str:
+    bruto = (valor or "").strip()
+    if bruto.startswith("models/"):
+        bruto = bruto[len("models/") :]
+    if bruto and _GEMINI_MODEL_REGEX.fullmatch(bruto):
+        return bruto
+    return GEMINI_DEFAULT_MODEL
 
-    for chave in ("outputs", "steps"):
-        blocos = payload.get(chave)
-        if not isinstance(blocos, list):
+
+def _extrair_texto_generate_content(payload: dict[str, Any]) -> str | None:
+    candidates = payload.get("candidates")
+    if not isinstance(candidates, list):
+        return None
+    for candidate in candidates:
+        if not isinstance(candidate, dict):
             continue
-        partes: list[str] = []
-        for bloco in blocos:
-            if not isinstance(bloco, dict):
-                continue
-            if bloco.get("type") == "text" and isinstance(bloco.get("text"), str):
-                partes.append(bloco["text"])
-            conteudo = bloco.get("content")
-            if isinstance(conteudo, list):
-                for item in conteudo:
-                    if isinstance(item, dict) and item.get("type") == "text" and isinstance(item.get("text"), str):
-                        partes.append(item["text"])
-        texto_junto = "\n".join(p.strip() for p in partes if p and p.strip()).strip()
-        if texto_junto:
-            return texto_junto
-
+        content = candidate.get("content")
+        if not isinstance(content, dict):
+            continue
+        parts = content.get("parts")
+        if not isinstance(parts, list):
+            continue
+        textos = [
+            part["text"].strip()
+            for part in parts
+            if isinstance(part, dict) and isinstance(part.get("text"), str) and part["text"].strip()
+        ]
+        if textos:
+            return "\n".join(textos)
     return None
 
 
@@ -401,7 +410,7 @@ def _chamar_gemini(
     api_key: str,
     pasta_sigla: str | None = None,
 ) -> str | None:
-    modelo = (os.getenv("GEMINI_MODEL") or GEMINI_DEFAULT_MODEL).strip() or GEMINI_DEFAULT_MODEL
+    modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
         f"Contexto oficial verificado (JSON):\n{json.dumps(contexto, ensure_ascii=False)}\n\n"
         f"Pergunta do gestor público:\n{pergunta}"
@@ -409,21 +418,27 @@ def _chamar_gemini(
 
     body = json.dumps(
         {
-            "model": modelo,
-            "system_instruction": _montar_system_prompt(pasta_sigla),
-            "input": prompt_usuario,
-            "store": False,
+            "system_instruction": {
+                "parts": [{"text": _montar_system_prompt(pasta_sigla)}],
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [{"text": prompt_usuario}],
+                }
+            ],
         }
     ).encode("utf-8")
 
+    endpoint_base = GEMINI_GENERATE_CONTENT_URL_TEMPLATE.format(model=modelo)
+    url = f"{endpoint_base}?key={urllib.parse.quote(api_key, safe='')}"
+
     req = urllib.request.Request(
-        GEMINI_INTERACTIONS_URL,
+        url,
         data=body,
         method="POST",
         headers={
             "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-            "User-Agent": "aistudio-build",
         },
     )
 
@@ -432,9 +447,38 @@ def _chamar_gemini(
             raw = resp.read().decode("utf-8")
             parsed = json.loads(raw)
             if isinstance(parsed, dict):
-                return _extrair_texto_interacao(parsed)
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, OSError) as exc:
-        logger.warning("Falha na chamada ao provedor LLM; acionando fallback determinístico (%s).", type(exc).__name__)
+                texto = _extrair_texto_generate_content(parsed)
+                if texto:
+                    return texto
+            logger.warning(
+                "Resposta do Gemini sem texto extraível (modelo=%s). Acionando fallback determinístico.",
+                modelo,
+            )
+    except urllib.error.HTTPError as exc:
+        detalhe = ""
+        try:
+            corpo_erro = exc.read().decode("utf-8", errors="replace").strip()
+            detalhe = corpo_erro.replace(api_key, "[REDACTED]")[:300]
+        except OSError:
+            detalhe = str(exc.reason)
+        logger.warning(
+            "Erro HTTP %s ao chamar Gemini (modelo=%s): %s. Acionando fallback determinístico.",
+            exc.code,
+            modelo,
+            detalhe or exc.reason,
+        )
+    except urllib.error.URLError as exc:
+        logger.warning(
+            "Erro de conexão/timeout ao chamar Gemini (modelo=%s): %s. Acionando fallback determinístico.",
+            modelo,
+            exc.reason,
+        )
+    except (TimeoutError, ValueError, OSError) as exc:
+        logger.warning(
+            "Falha inesperada ao chamar Gemini (modelo=%s, erro=%s). Acionando fallback determinístico.",
+            modelo,
+            type(exc).__name__,
+        )
     return None
 
 
