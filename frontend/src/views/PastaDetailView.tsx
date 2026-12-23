@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Activity,
   ArrowLeft,
   ArrowUpRight,
+  BarChart3,
   Building2,
   Check,
   ChevronDown,
@@ -12,10 +14,13 @@ import {
   ExternalLink,
   EyeOff,
   GitBranch,
+  Landmark,
   Link2,
   Plus,
   Search,
+  Share2,
   Target,
+  Trash2,
   X,
 } from 'lucide-react';
 import { useCidadeAtiva } from '../context/CidadeContext';
@@ -37,14 +42,22 @@ import {
 import { gerarRascunhoOkrIndicador } from '../data/pesosIndicesData';
 import {
   OKRS_UPDATED_EVENT,
+  OPERACIONAIS_UPDATED_EVENT,
   atualizarOkrLocal,
   calcularProgressoOkr,
   carregarOkrsLocais,
+  carregarOperacionaisDerivados,
   criarCongressLinkVazio,
+  excluirOperacionalDerivado,
   getPastaPorSigla,
   salvarOkrLocal,
+  salvarOperacionalDerivado,
+  type IndicadorOperacionalDerivado,
   type OkrSalvoPasta,
+  type PeriodicidadeOperacional,
 } from '../data/okrsLocalStore';
+import { resolverPerformanceComparativaJoinville } from '../data/performanceComparativa';
+import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
 import type {
   CongressLink,
   IpaQuadrant,
@@ -61,6 +74,7 @@ export interface PastaDetailViewProps {
 }
 
 interface DrawerContextoOkr {
+  indicadorId: string | null;
   indiceNome: string;
   indicadorNome: string;
   statusFepese: ItemCoberturaPastaDetalhe['status'] | null;
@@ -106,24 +120,37 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   const [abaAtiva, setAbaAtiva] = useState<AbaDetalhePasta>('ARVORE');
   const [todosOkrs, setTodosOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const [operacionaisDerivados, setOperacionaisDerivados] = useState<
+    IndicadorOperacionalDerivado[]
+  >(() => carregarOperacionaisDerivados());
   const [nosAbertos, setNosAbertos] = useState<Record<string, boolean>>({});
   const [fichaCopiadaId, setFichaCopiadaId] = useState<string | null>(null);
 
   // Filtros da Árvore Estratégica
   const [buscaArvore, setBuscaArvore] = useState('');
+  const [filtroPapelArvore, setFiltroPapelArvore] = useState<'TODOS' | 'Titular' | 'Corresponsável'>(
+    'TODOS'
+  );
   const [filtroFepeseArvore, setFiltroFepeseArvore] = useState<
     'TODOS' | ItemCoberturaPastaDetalhe['status']
   >('TODOS');
   const [filtroIpaArvore, setFiltroIpaArvore] = useState<'TODOS' | IpaQuadrant | 'PENDENTE'>('TODOS');
+  const [externosAberto, setExternosAberto] = useState(true);
 
   // Edição inline do vínculo Congress na aba 3
   const [editandoCongressOkrId, setEditandoCongressOkrId] = useState<string | null>(null);
   const [editCongressId, setEditCongressId] = useState('');
   const [editCongressUrl, setEditCongressUrl] = useState('');
 
-  // Estado da Gaveta lateral (+ Criar OKR)
+  // Estado da Gaveta lateral (+ Derivar Indicador Operacional / OKR)
   const [drawerAberto, setDrawerAberto] = useState(false);
   const [drawerContexto, setDrawerContexto] = useState<DrawerContextoOkr | null>(null);
+  const [nomeOperacionalInput, setNomeOperacionalInput] = useState('');
+  const [unidadeOperacionalInput, setUnidadeOperacionalInput] = useState('%');
+  const [periodicidadeOperacionalInput, setPeriodicidadeOperacionalInput] =
+    useState<PeriodicidadeOperacional>('Mensal');
+  const [baselineOperacionalInput, setBaselineOperacionalInput] = useState('');
+  const [metaOperacionalInput, setMetaOperacionalInput] = useState('');
   const [objetivoInput, setObjetivoInput] = useState('');
   const [cicloInput, setCicloInput] = useState('2026-Q1/Q2');
   const [krsInput, setKrsInput] = useState<KrDraft[]>([
@@ -134,12 +161,17 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [congressUrlInput, setCongressUrlInput] = useState('');
 
   useEffect(() => {
-    const sync = () => setTodosOkrs(carregarOkrsLocais());
-    window.addEventListener(OKRS_UPDATED_EVENT, sync);
-    window.addEventListener('storage', sync);
+    const syncOkrs = () => setTodosOkrs(carregarOkrsLocais());
+    const syncOps = () => setOperacionaisDerivados(carregarOperacionaisDerivados());
+    window.addEventListener(OKRS_UPDATED_EVENT, syncOkrs);
+    window.addEventListener(OPERACIONAIS_UPDATED_EVENT, syncOps);
+    window.addEventListener('storage', syncOkrs);
+    window.addEventListener('storage', syncOps);
     return () => {
-      window.removeEventListener(OKRS_UPDATED_EVENT, sync);
-      window.removeEventListener('storage', sync);
+      window.removeEventListener(OKRS_UPDATED_EVENT, syncOkrs);
+      window.removeEventListener(OPERACIONAIS_UPDATED_EVENT, syncOps);
+      window.removeEventListener('storage', syncOkrs);
+      window.removeEventListener('storage', syncOps);
     };
   }, []);
 
@@ -148,8 +180,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setDrawerAberto(false);
     setNosAbertos({});
     setBuscaArvore('');
+    setFiltroPapelArvore('TODOS');
     setFiltroFepeseArvore('TODOS');
     setFiltroIpaArvore('TODOS');
+    setExternosAberto(true);
     setEditandoCongressOkrId(null);
   }, [siglaNorm]);
 
@@ -187,6 +221,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const itensArvoreFiltrados = useMemo(() => {
     const termo = buscaArvore.trim().toLowerCase();
     return coberturaPasta.itens.filter((item) => {
+      if (filtroPapelArvore !== 'TODOS' && item.papelNaPasta !== filtroPapelArvore) {
+        return false;
+      }
       if (filtroFepeseArvore !== 'TODOS' && item.status !== filtroFepeseArvore) {
         return false;
       }
@@ -195,12 +232,20 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         if (quadrante !== filtroIpaArvore) return false;
       }
       if (termo) {
-        const texto = `${item.nome} ${item.grupo} ${item.indiceNome} ${item.notaCobertura}`.toLowerCase();
+        const texto =
+          `${item.nome} ${item.grupo} ${item.indiceNome} ${item.notaCobertura} ${item.orgaoExterno ?? ''}`.toLowerCase();
         if (!texto.includes(termo)) return false;
       }
       return true;
     });
-  }, [coberturaPasta.itens, buscaArvore, filtroFepeseArvore, filtroIpaArvore, siglaNorm]);
+  }, [
+    coberturaPasta.itens,
+    buscaArvore,
+    filtroPapelArvore,
+    filtroFepeseArvore,
+    filtroIpaArvore,
+    siglaNorm,
+  ]);
 
   // Agrupamento da árvore de 2 níveis por Índice -> Indicadores Estratégicos
   const gruposPorIndice = useMemo(() => {
@@ -260,6 +305,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const abrirDrawerParaIndicador = (item: ItemCoberturaPastaDetalhe) => {
     const rascunho = gerarRascunhoOkrIndicador(item);
     setDrawerContexto({
+      indicadorId: item.id,
       indiceNome: item.indiceNome,
       indicadorNome: item.nome,
       statusFepese: item.status,
@@ -270,6 +316,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         ? `${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º)`
         : undefined,
     });
+    setNomeOperacionalInput('');
+    setUnidadeOperacionalInput('%');
+    setPeriodicidadeOperacionalInput('Mensal');
+    setBaselineOperacionalInput('');
+    setMetaOperacionalInput('');
     setObjetivoInput(rascunho.objetivo);
     setCicloInput('2026-Q1/Q2');
     setKrsInput([
@@ -283,11 +334,17 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   const abrirDrawerNovoManual = () => {
     setDrawerContexto({
+      indicadorId: null,
       indiceNome: 'Multi-índices',
       indicadorNome: `Iniciativa estratégica da Pasta ${siglaNorm}`,
       statusFepese: null,
       notaOperacional: null,
     });
+    setNomeOperacionalInput('');
+    setUnidadeOperacionalInput('%');
+    setPeriodicidadeOperacionalInput('Mensal');
+    setBaselineOperacionalInput('');
+    setMetaOperacionalInput('');
     setObjetivoInput('');
     setCicloInput('2026-Q1/Q2');
     setKrsInput([
@@ -301,7 +358,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   const handleSalvarOkrDrawer = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!objetivoInput.trim()) return;
+    const temObjetivo = objetivoInput.trim().length > 0;
+    const temOperacional = nomeOperacionalInput.trim().length > 0;
+    if (!temObjetivo && !temOperacional) return;
 
     const idLimpo = congressProjetoIdInput.trim();
     const urlLimpa = congressUrlInput.trim();
@@ -317,32 +376,68 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         }
       : criarCongressLinkVazio();
 
-    salvarOkrLocal({
-      pastaSigla: siglaNorm,
-      objetivo: objetivoInput.trim(),
-      cicloReferencia: cicloInput.trim() || '2026-Q1/Q2',
-      status: 'PLANEJADO',
-      origem: drawerContexto?.statusFepese ? 'ALAVANCA_RANKING' : 'MANUAL',
-      indiceOrigem: drawerContexto?.indiceNome ?? null,
-      indicadorOrigem: drawerContexto?.indicadorNome,
-      scoreAlavancagem: drawerContexto?.scoreAlavancagem,
-      statusFepese: drawerContexto?.statusFepese ?? undefined,
-      indicesImpactados: drawerContexto?.indicesImpactados,
-      alertaClpPilar: drawerContexto?.alertaClpPilar,
-      congressLink,
-      krs: krsInput
-        .filter((kr) => kr.descricao.trim().length > 0)
-        .slice(0, 3)
-        .map((kr) => ({
-          descricao: kr.descricao.trim(),
-          progressoPct: 0,
-          baselineTexto: kr.baseline.trim().length > 0 ? kr.baseline.trim() : null,
-        })),
-    });
+    let okrCriadoId: string | null = null;
 
-    setTodosOkrs(carregarOkrsLocais());
+    if (temObjetivo) {
+      const novoOkr = salvarOkrLocal({
+        pastaSigla: siglaNorm,
+        objetivo: objetivoInput.trim(),
+        cicloReferencia: cicloInput.trim() || '2026-Q1/Q2',
+        status: 'PLANEJADO',
+        origem: drawerContexto?.statusFepese ? 'ALAVANCA_RANKING' : 'MANUAL',
+        indiceOrigem: drawerContexto?.indiceNome ?? null,
+        indicadorOrigem: drawerContexto?.indicadorNome,
+        indicadorEstrategicoId: drawerContexto?.indicadorId ?? null,
+        indicadorOperacionalNome: temOperacional ? nomeOperacionalInput.trim() : null,
+        scoreAlavancagem: drawerContexto?.scoreAlavancagem,
+        statusFepese: drawerContexto?.statusFepese ?? undefined,
+        indicesImpactados: drawerContexto?.indicesImpactados,
+        alertaClpPilar: drawerContexto?.alertaClpPilar,
+        congressLink,
+        krs: krsInput
+          .filter((kr) => kr.descricao.trim().length > 0)
+          .slice(0, 3)
+          .map((kr) => ({
+            descricao: kr.descricao.trim(),
+            progressoPct: 0,
+            baselineTexto: kr.baseline.trim().length > 0 ? kr.baseline.trim() : null,
+          })),
+      });
+      okrCriadoId = novoOkr.id;
+      setTodosOkrs(carregarOkrsLocais());
+    }
+
+    if (temOperacional && drawerContexto) {
+      const indicadorKey = drawerContexto.indicadorId ?? `manual-${siglaNorm}`;
+      salvarOperacionalDerivado({
+        indicadorEstrategicoId: indicadorKey,
+        indicadorEstrategicoNome: drawerContexto.indicadorNome,
+        indiceOrigem: drawerContexto.indiceNome,
+        pastaSigla: siglaNorm,
+        nome: nomeOperacionalInput.trim(),
+        unidade: unidadeOperacionalInput.trim() || 'unid.',
+        periodicidade: periodicidadeOperacionalInput,
+        baseline:
+          baselineOperacionalInput.trim().length > 0
+            ? baselineOperacionalInput.trim()
+            : null,
+        meta: metaOperacionalInput.trim().length > 0 ? metaOperacionalInput.trim() : null,
+        okrIdVinculado: okrCriadoId,
+      });
+      setOperacionaisDerivados(carregarOperacionaisDerivados());
+      if (drawerContexto.indicadorId) {
+        setNosAbertos((prev) => ({ ...prev, [drawerContexto.indicadorId!]: true }));
+      }
+    }
+
     setDrawerAberto(false);
-    setAbaAtiva('OKRS_CONGRESS');
+    if (!temOperacional && temObjetivo) {
+      setAbaAtiva('OKRS_CONGRESS');
+    } else if (drawerContexto?.indicadorId) {
+      setAbaAtiva('ARVORE');
+    } else {
+      setAbaAtiva('OKRS_CONGRESS');
+    }
   };
 
   const copiarFichaCongress = async (okr: OkrSalvoPasta) => {
@@ -454,12 +549,17 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         {/* 4 Contadores Rápidos */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
-            <p className="text-[11px] font-medium text-slate-500">Total de Indicadores</p>
+            <p className="text-[11px] font-medium text-slate-500">
+              Indicadores sob Gestão da Pasta
+            </p>
             <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
               {totalIndicadoresExibido}
             </p>
             <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-              {coberturaPasta.prontos} prontos · {coberturaPasta.backlogFepese} backlog FEPESE
+              {coberturaPasta.qtdTitular} titular · {coberturaPasta.qtdCorresponsavel} corresp.
+              {coberturaPasta.itensExternos.length > 0
+                ? ` · ${coberturaPasta.itensExternos.length} externo(s) separado(s)`
+                : ''}
             </p>
           </div>
 
@@ -570,6 +670,23 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
               <div className="flex flex-wrap items-center gap-2">
                 <select
+                  aria-label="Filtrar por papel da Pasta"
+                  value={filtroPapelArvore}
+                  onChange={(e) =>
+                    setFiltroPapelArvore(
+                      e.target.value as 'TODOS' | 'Titular' | 'Corresponsável'
+                    )
+                  }
+                  className="px-2.5 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none"
+                >
+                  <option value="TODOS">Papel: Todos</option>
+                  <option value="Titular">Titular ({coberturaPasta.qtdTitular})</option>
+                  <option value="Corresponsável">
+                    Corresponsável ({coberturaPasta.qtdCorresponsavel})
+                  </option>
+                </select>
+
+                <select
                   aria-label="Filtrar por cobertura FEPESE"
                   value={filtroFepeseArvore}
                   onChange={(e) =>
@@ -638,6 +755,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 type="button"
                 onClick={() => {
                   setBuscaArvore('');
+                  setFiltroPapelArvore('TODOS');
                   setFiltroFepeseArvore('TODOS');
                   setFiltroIpaArvore('TODOS');
                 }}
@@ -678,17 +796,25 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   {grupo.itens.map((item) => {
                     const aberto = Boolean(nosAbertos[item.id]);
                     const ipaItem = encontrarIpaItemParaIndicador(siglaNorm, item.nome);
+                    const performance = aberto
+                      ? resolverPerformanceComparativaJoinville(item, siglaNorm)
+                      : null;
+                    const operacionaisDoNo = operacionaisDerivados.filter(
+                      (op) =>
+                        op.pastaSigla === siglaNorm && op.indicadorEstrategicoId === item.id
+                    );
                     const okrsDoIndicador = okrsDaPasta.filter(
                       (o) =>
-                        o.indicadorOrigem &&
-                        o.indicadorOrigem
-                          .toLowerCase()
-                          .includes(item.nome.toLowerCase().slice(0, 14))
+                        o.indicadorEstrategicoId === item.id ||
+                        (o.indicadorOrigem &&
+                          o.indicadorOrigem
+                            .toLowerCase()
+                            .includes(item.nome.toLowerCase().slice(0, 14)))
                     );
 
                     return (
                       <div key={item.id} className="p-4 space-y-3">
-                        {/* Nível 1: Indicador Estratégico */}
+                        {/* Nível 1: Cabeçalho do Indicador Estratégico */}
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                           <button
                             type="button"
@@ -725,16 +851,28 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                     CLP {item.alavancagem.alertaClp.colocacao}º
                                   </span>
                                 )}
+                                {item.escopoCompetencia === 'COMPARTILHADA' && item.orgaoExterno && (
+                                  <span
+                                    title={`Indicador compartilhado com órgão externo: ${item.orgaoExterno}`}
+                                    className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900"
+                                  >
+                                    <Share2 className="w-3 h-3 shrink-0" />
+                                    Compartilhado: {item.orgaoExterno}
+                                  </span>
+                                )}
                               </div>
                               <p className="text-[11px] text-slate-500">
                                 {item.grupo} · Papel: {item.papelNaPasta} ·{' '}
                                 {item.status === 'PRONTO'
-                                  ? 'Operacional FEPESE: Entregue'
+                                  ? 'FEPESE: Entregue'
                                   : item.status === 'BACKLOG_FEPESE'
-                                    ? 'Operacional FEPESE: Backlog (painel null)'
-                                    : 'Operacional FEPESE: null (Cegueira Operacional)'}
+                                    ? 'FEPESE: Backlog (painel null)'
+                                    : 'FEPESE: null (Cegueira Operacional)'}
+                                {operacionaisDoNo.length > 0
+                                  ? ` · ${operacionaisDoNo.length} operacional(is) da Pasta`
+                                  : ''}
                                 {okrsDoIndicador.length > 0
-                                  ? ` · ${okrsDoIndicador.length} OKR(s) vinculado(s)`
+                                  ? ` · ${okrsDoIndicador.length} OKR(s)`
                                   : ''}
                               </p>
                             </div>
@@ -747,80 +885,228 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
                             >
                               <Plus className="w-3.5 h-3.5" />
-                              Criar OKR
+                              Derivar Operacional / OKR
                             </button>
                           </div>
                         </div>
 
-                        {/* Nível 2: Operacional FEPESE + OKRs + Congress */}
-                        {aberto && (
-                          <div className="ml-6 pl-4 border-l-2 border-slate-200 space-y-2.5">
-                            <div
-                              className={`rounded-lg border p-3 text-xs space-y-1 ${
-                                item.status === 'PRONTO'
-                                  ? 'border-emerald-200 bg-emerald-50/50'
-                                  : item.status === 'BACKLOG_FEPESE'
-                                    ? 'border-amber-200 bg-amber-50/50'
-                                    : 'border-rose-200 bg-rose-50/45'
-                              }`}
-                            >
+                        {/* Nível 2 (Oficial + Performance de Joinville) + Nível 3 (Operacionais + OKRs/Congress) */}
+                        {aberto && performance && (
+                          <div className="ml-6 pl-4 border-l-2 border-slate-200 space-y-3">
+                            {/* Nível 2: Indicador Estratégico Oficial · Performance de Joinville */}
+                            <div className="rounded-lg border border-slate-200 bg-slate-50/75 p-3.5 space-y-2.5">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-semibold text-slate-900 inline-flex items-center gap-1.5">
-                                  {item.status === 'INEXISTENTE' && (
-                                    <EyeOff className="w-3.5 h-3.5 text-rose-700" />
-                                  )}
-                                  Indicador Operacional FEPESE
+                                <span className="text-xs font-semibold text-slate-900 inline-flex items-center gap-1.5">
+                                  <BarChart3 className="w-3.5 h-3.5 text-teal-700" />
+                                  Indicador Estratégico Oficial · Performance de Joinville
                                 </span>
-                                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded border bg-white border-slate-200 text-slate-700">
-                                  {item.status === 'PRONTO'
-                                    ? 'PRONTO · Entregue'
-                                    : item.status === 'BACKLOG_FEPESE'
-                                      ? 'BACKLOG · painel: null'
-                                      : 'CEGUEIRA · operacional: null'}
+                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-700">
+                                  {performance.fonteIndice}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-slate-700 leading-relaxed">
-                                {item.status === 'INEXISTENTE'
-                                  ? `Status explícito: null — ${item.notaCobertura}. Nenhum valor operacional fictício preenchido.`
-                                  : item.notaCobertura}
-                              </p>
+
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                                <div className="rounded-md border border-slate-200/90 bg-white p-2.5 space-y-0.5">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                                    Posição / Colocação oficial
+                                  </p>
+                                  <p className="font-semibold text-slate-900 tabular-nums leading-snug">
+                                    {performance.posicaoOficial ?? 'null'}
+                                  </p>
+                                  {performance.deltaEdicaoAnterior && (
+                                    <p className="text-[11px] font-mono text-slate-600 tabular-nums">
+                                      {performance.deltaEdicaoAnterior}
+                                    </p>
+                                  )}
+                                </div>
+
+                                <div className="rounded-md border border-slate-200/90 bg-white p-2.5 space-y-0.5">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                                    Nota / Score oficial · Escopo
+                                  </p>
+                                  <p className="font-semibold text-slate-900 tabular-nums leading-snug">
+                                    {performance.notaScoreOficial ?? 'null'}
+                                  </p>
+                                  <p className="text-[11px] text-slate-500 leading-snug">
+                                    {performance.faixaEscopo}
+                                  </p>
+                                </div>
+
+                                <div className="rounded-md border border-slate-200/90 bg-white p-2.5 space-y-0.5">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                                    Gap / Referência
+                                  </p>
+                                  {performance.gapReferencia ? (
+                                    <p className="text-[11px] font-medium text-slate-800 tabular-nums leading-snug">
+                                      {performance.gapReferencia}
+                                    </p>
+                                  ) : (
+                                    <p className="text-[11px] font-mono text-slate-500 leading-snug">
+                                      Sem comparativo municipal disponível (null)
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+
+                              {performance.clpVinculado && (
+                                <div
+                                  className={`rounded-md border px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+                                    performance.clpVinculado.abaixoPosicao100
+                                      ? 'border-rose-200 bg-rose-50/70 text-rose-950'
+                                      : 'border-emerald-200 bg-emerald-50/60 text-emerald-950'
+                                  }`}
+                                >
+                                  <span className="font-semibold">
+                                    CLP 2025 · Pilar {performance.clpVinculado.nome}
+                                  </span>
+                                  <span className="font-mono tabular-nums">
+                                    <strong>{performance.clpVinculado.colocacao}º</strong> · Nota{' '}
+                                    {formatarNumeroPtBr(performance.clpVinculado.nota, 2)} · Δ{' '}
+                                    {performance.clpVinculado.delta > 0
+                                      ? `+${performance.clpVinculado.delta}`
+                                      : performance.clpVinculado.delta}{' '}
+                                    · Peso {formatarNumeroPtBr(performance.clpVinculado.pesoPct, 2)}%
+                                  </span>
+                                </div>
+                              )}
                             </div>
 
-                            {/* Cadeia OKR -> Congress para este nó */}
-                            {okrsDoIndicador.length > 0 ? (
-                              <div className="space-y-1.5">
-                                {okrsDoIndicador.map((okr) => (
-                                  <div
-                                    key={okr.id}
-                                    className="rounded-lg border border-teal-200/80 bg-teal-50/35 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]"
-                                  >
-                                    <div className="min-w-0">
-                                      <span className="font-semibold text-teal-950">OKR: </span>
-                                      <span className="text-slate-800">{okr.objetivo}</span>
-                                    </div>
-                                    <span className="font-mono text-[10px] px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-700 whitespace-nowrap">
-                                      Congress:{' '}
-                                      {okr.congressLink?.congressProjetoId
-                                        ? `#${okr.congressLink.congressProjetoId}`
-                                        : 'Não vinculado'}
-                                    </span>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-1">
-                                <span>
-                                  Nenhum OKR/projeto Congress vinculado a este indicador ainda.
+                            {/* Nível 3: Indicadores Operacionais Vinculados (Nossos) + OKRs / Congress */}
+                            <div className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-3">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-xs font-semibold text-slate-900 inline-flex items-center gap-1.5">
+                                  <Activity className="w-3.5 h-3.5 text-teal-700" />
+                                  Indicadores Operacionais Vinculados (Nossos)
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => abrirDrawerParaIndicador(item)}
-                                  className="font-semibold text-teal-800 hover:text-teal-950"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-md transition-colors whitespace-nowrap"
                                 >
-                                  + Vincular OKR agora
+                                  <Plus className="w-3 h-3" />
+                                  Derivar Indicador Operacional / OKR
                                 </button>
                               </div>
-                            )}
+
+                              {/* Status FEPESE oficial */}
+                              <div
+                                className={`rounded-lg border p-3 text-xs space-y-1 ${
+                                  item.status === 'PRONTO'
+                                    ? 'border-emerald-200 bg-emerald-50/50'
+                                    : item.status === 'BACKLOG_FEPESE'
+                                      ? 'border-amber-200 bg-amber-50/50'
+                                      : 'border-rose-200 bg-rose-50/45'
+                                }`}
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="font-semibold text-slate-900 inline-flex items-center gap-1.5">
+                                    {item.status === 'INEXISTENTE' && (
+                                      <EyeOff className="w-3.5 h-3.5 text-rose-700" />
+                                    )}
+                                    Esteira FEPESE (Joinville 360)
+                                  </span>
+                                  <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded border bg-white border-slate-200 text-slate-700">
+                                    {item.status === 'PRONTO'
+                                      ? 'PRONTO · Entregue'
+                                      : item.status === 'BACKLOG_FEPESE'
+                                        ? 'BACKLOG_FEPESE · painel: null'
+                                        : 'INEXISTENTE / Cegueira · operacional: null'}
+                                  </span>
+                                </div>
+                                <p className="text-[11px] text-slate-700 leading-relaxed">
+                                  {item.status === 'INEXISTENTE'
+                                    ? `Status explícito: null — ${item.notaCobertura}. Nenhum valor operacional fictício preenchido.`
+                                    : item.notaCobertura}
+                                </p>
+                              </div>
+
+                              {/* Indicadores Operacionais derivados pela Pasta */}
+                              {operacionaisDoNo.length > 0 ? (
+                                <div className="space-y-2">
+                                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                                    Indicadores Operacionais Escolhidos pela Pasta (
+                                    {operacionaisDoNo.length})
+                                  </p>
+                                  {operacionaisDoNo.map((op) => (
+                                    <div
+                                      key={op.id}
+                                      className="rounded-lg border border-teal-200 bg-teal-50/35 px-3 py-2.5 flex flex-wrap items-start justify-between gap-2 text-xs"
+                                    >
+                                      <div className="space-y-1 min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                          <span className="font-semibold text-slate-900">
+                                            {op.nome}
+                                          </span>
+                                          <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border border-teal-200 bg-white text-teal-800">
+                                            {op.periodicidade}
+                                          </span>
+                                          <span className="px-1.5 py-0.5 text-[10px] font-mono rounded border border-slate-200 bg-white text-slate-600">
+                                            Unid.: {op.unidade}
+                                          </span>
+                                        </div>
+                                        <p className="text-[11px] font-mono text-slate-600">
+                                          Baseline: {op.baseline ?? 'null'} · Meta:{' '}
+                                          {op.meta ?? 'null'}
+                                        </p>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setOperacionaisDerivados(
+                                            excluirOperacionalDerivado(op.id)
+                                          )
+                                        }
+                                        aria-label={`Remover indicador operacional ${op.nome}`}
+                                        className="p-1 text-slate-400 hover:text-rose-700 rounded transition-colors"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="text-[11px] text-slate-500">
+                                  Nenhum indicador operacional customizado derivado pela Pasta{' '}
+                                  {siglaNorm} para este nó ainda.
+                                </p>
+                              )}
+
+                              {/* Cadeia OKR -> Congress para este nó */}
+                              {okrsDoIndicador.length > 0 ? (
+                                <div className="space-y-1.5 pt-1 border-t border-slate-100">
+                                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                                    OKRs &amp; Projetos Congress Vinculados ({okrsDoIndicador.length})
+                                  </p>
+                                  {okrsDoIndicador.map((okr) => (
+                                    <div
+                                      key={okr.id}
+                                      className="rounded-lg border border-indigo-200/70 bg-indigo-50/30 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]"
+                                    >
+                                      <div className="min-w-0">
+                                        <span className="font-semibold text-indigo-950">OKR: </span>
+                                        <span className="text-slate-800">{okr.objetivo}</span>
+                                        {okr.indicadorOperacionalNome && (
+                                          <span className="block text-[10px] font-mono text-teal-800 mt-0.5">
+                                            Operacional: {okr.indicadorOperacionalNome}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <span className="font-mono text-[10px] px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-700 whitespace-nowrap">
+                                        Congress:{' '}
+                                        {okr.congressLink?.congressProjetoId
+                                          ? `#${okr.congressLink.congressProjetoId}`
+                                          : 'Não vinculado'}
+                                      </span>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                                  Nenhum OKR/projeto Congress vinculado a este indicador estratégico
+                                  ainda.
+                                </p>
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>
@@ -829,6 +1115,74 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 </div>
               </div>
             ))
+          )}
+
+          {/* Bloco separado: Indicadores Fora do Controle Direto da Prefeitura (Atribuição Externa) */}
+          {coberturaPasta.itensExternos.length > 0 && (
+            <div className="bg-slate-50 border border-slate-300/90 rounded-xl overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setExternosAberto((prev) => !prev)}
+                aria-expanded={externosAberto}
+                className="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition-colors"
+              >
+                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                  <span className="text-slate-500 shrink-0 mt-0.5 sm:mt-0">
+                    {externosAberto ? (
+                      <ChevronDown className="w-4 h-4" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4" />
+                    )}
+                  </span>
+                  <Landmark className="w-4 h-4 text-slate-600 shrink-0 mt-0.5 sm:mt-0" />
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold uppercase tracking-wide text-slate-800 block">
+                      Fora do Controle Direto da Prefeitura · Atribuição Externa (
+                      {coberturaPasta.itensExternos.length})
+                    </span>
+                    <span className="text-[11px] text-slate-600 block">
+                      Separados dos contadores de Cegueira FEPESE da Pasta {siglaNorm} — a gestão
+                      direta compete ao órgão/poder externo indicado abaixo.
+                    </span>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 text-[10px] font-semibold rounded border border-slate-300 bg-white text-slate-700 whitespace-nowrap">
+                  Articulação / Monitoramento
+                </span>
+              </button>
+
+              {externosAberto && (
+                <div className="divide-y divide-slate-200/80 border-t border-slate-200 bg-white">
+                  {coberturaPasta.itensExternos.map((ext) => (
+                    <div
+                      key={ext.id}
+                      className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    >
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs sm:text-sm font-semibold text-slate-900">
+                            {ext.nome}
+                          </span>
+                          <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border border-slate-200 bg-slate-100 text-slate-700">
+                            {ext.indiceNome}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500">
+                          {ext.grupo} · Interface municipal ({ext.papelNaPasta}): {siglaNorm}
+                        </p>
+                      </div>
+
+                      <div className="shrink-0">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-md border border-slate-300 bg-slate-100 text-slate-800">
+                          <Landmark className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                          <span>Atribuição: {ext.orgaoExterno ?? 'Órgão Externo'}</span>
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </section>
       )}
@@ -1143,7 +1497,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
               <div className="space-y-0.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-                  Novo OKR · Cadeia Estratégica → Congress
+                  Derivar Indicador Operacional &amp; OKR · Congress
                 </p>
                 <h2
                   id="drawer-criar-okr-titulo"
@@ -1167,15 +1521,15 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               {drawerContexto && (
                 <div className="rounded-lg border border-teal-200 bg-teal-50/45 p-3 space-y-1 text-xs">
                   <p className="font-semibold text-teal-950">
-                    Índice: <span className="font-normal">{drawerContexto.indiceNome}</span>
+                    Índice Oficial: <span className="font-normal">{drawerContexto.indiceNome}</span>
                   </p>
                   <p className="font-semibold text-teal-950">
-                    Indicador:{' '}
+                    Indicador Estratégico:{' '}
                     <span className="font-normal">{drawerContexto.indicadorNome}</span>
                   </p>
                   {drawerContexto.statusFepese && (
                     <p className="text-[11px] text-teal-900">
-                      Operacional FEPESE:{' '}
+                      Esteira FEPESE:{' '}
                       <span className="font-mono font-bold">
                         {drawerContexto.statusFepese === 'INEXISTENTE'
                           ? 'null (Cegueira Operacional)'
@@ -1186,11 +1540,97 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 </div>
               )}
 
+              {/* Derivação de Indicador Operacional escolhido pela Pasta (Nível 3) */}
+              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
+                <div className="space-y-0.5">
+                  <p className="text-xs font-semibold text-slate-900">
+                    Indicador Operacional da Pasta (Nível 3 · Opcional)
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    Defina o indicador operacional acompanhado pela Pasta para mover este indicador
+                    estratégico. Baseline e meta vazios preservam <code className="font-mono">null</code>.
+                  </p>
+                </div>
+
+                <label className="block space-y-1">
+                  <span className="text-[11px] font-semibold text-slate-700">
+                    Nome do Indicador Operacional
+                  </span>
+                  <input
+                    type="text"
+                    value={nomeOperacionalInput}
+                    onChange={(e) => setNomeOperacionalInput(e.target.value)}
+                    placeholder="Ex.: Tempo médio de fila na regulação / Taxa de reciclagem mensal"
+                    className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
+                  />
+                </label>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">Unidade</span>
+                    <input
+                      type="text"
+                      value={unidadeOperacionalInput}
+                      onChange={(e) => setUnidadeOperacionalInput(e.target.value)}
+                      placeholder="%, dias, unid., t/mês"
+                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
+                    />
+                  </label>
+
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">Periodicidade</span>
+                    <select
+                      value={periodicidadeOperacionalInput}
+                      onChange={(e) =>
+                        setPeriodicidadeOperacionalInput(
+                          e.target.value as PeriodicidadeOperacional
+                        )
+                      }
+                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
+                    >
+                      <option value="Semanal">Semanal</option>
+                      <option value="Quinzenal">Quinzenal</option>
+                      <option value="Mensal">Mensal</option>
+                      <option value="Trimestral">Trimestral</option>
+                      <option value="Anual">Anual</option>
+                    </select>
+                  </label>
+
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">
+                      Baseline (vazio = null)
+                    </span>
+                    <input
+                      type="text"
+                      value={baselineOperacionalInput}
+                      onChange={(e) => setBaselineOperacionalInput(e.target.value)}
+                      placeholder="Opcional — vazio salva null"
+                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
+                    />
+                  </label>
+
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">
+                      Meta operacional (vazio = null)
+                    </span>
+                    <input
+                      type="text"
+                      value={metaOperacionalInput}
+                      onChange={(e) => setMetaOperacionalInput(e.target.value)}
+                      placeholder="Ex.: +15% até Q4/2026"
+                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
+                    />
+                  </label>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label className="sm:col-span-2 block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">Objetivo</span>
+                  <span className="text-xs font-semibold text-slate-800">
+                    Objetivo (OKR{nomeOperacionalInput.trim() ? ' · opcional' : ''})
+                  </span>
                   <textarea
-                    required
+                    required={!nomeOperacionalInput.trim()}
                     rows={3}
                     value={objetivoInput}
                     onChange={(e) => setObjetivoInput(e.target.value)}
@@ -1345,10 +1785,14 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={!objetivoInput.trim()}
+                disabled={!objetivoInput.trim() && !nomeOperacionalInput.trim()}
                 className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
               >
-                Salvar OKR na Pasta {siglaNorm}
+                {nomeOperacionalInput.trim() && objetivoInput.trim()
+                  ? `Salvar Operacional + OKR (${siglaNorm})`
+                  : nomeOperacionalInput.trim()
+                    ? `Salvar Indicador Operacional (${siglaNorm})`
+                    : `Salvar OKR na Pasta ${siglaNorm}`}
               </button>
             </div>
           </form>

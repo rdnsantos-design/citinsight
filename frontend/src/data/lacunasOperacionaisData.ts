@@ -11,6 +11,10 @@ import type {
   NivelImpactoOperacional,
   StatusEsteiraOperacional,
 } from '../services/api';
+import {
+  getCompetenciaIndicador,
+  type EscopoCompetencia,
+} from './governancaCompetenciaData';
 
 export type IndiceLacunaId = 'ips-2026' | 'csc-2026' | 'iegm-2024' | 'idgm-2024';
 export type StatusCoberturaOperacional = 'PRONTO' | 'BACKLOG_FEPESE' | 'INEXISTENTE';
@@ -33,6 +37,8 @@ export interface ItemLacunaOperacional {
   grupo: string;
   pastaPrincipal: string;
   pastasCorresponsaveis: string[];
+  escopoCompetencia: EscopoCompetencia;
+  orgaoExterno: string | null;
   status: StatusCoberturaOperacional;
   notaCobertura: string;
   alavancagem: CalculoAlavancagemIndicador;
@@ -473,8 +479,8 @@ const CLASSIFICACAO_FEPESE_POR_INDICADOR: Readonly<
     nota: 'SED · Pergunta mapeada em backlog (fila de creche 0–3 anos e vagas em CEIs)',
   },
   'csc-csc_edu_ideb_anos_finais': {
-    status: 'BACKLOG_FEPESE',
-    nota: 'SED · Pergunta mapeada em backlog (frequência e avaliação diagnóstica — Anos Finais)',
+    status: 'PRONTO',
+    nota: 'SED · Painel entregue no Joinville 360 (desempenho e fluxo escolar — Anos Finais)',
     codigosVinculo: ['IDEB_ANOS_FINAIS'],
   },
   'csc-csc_edu_dispositivos_digitais': {
@@ -685,6 +691,7 @@ export function calcularLacunasOperacionais(
           }
         }
 
+        const compIdgm = getCompetenciaIndicador(ind.id);
         itens.push({
           id: ind.id,
           indiceId: idx.id,
@@ -694,6 +701,8 @@ export function calcularLacunasOperacionais(
           grupo: ind.grupo,
           pastaPrincipal: ind.pastaPrincipal,
           pastasCorresponsaveis: ind.pastasCorresponsaveis,
+          escopoCompetencia: compIdgm.escopo,
+          orgaoExterno: compIdgm.orgaoExterno,
           status: ind.status,
           notaCobertura: ind.nota,
           alavancagem: calcularAlavancagemIndicador({
@@ -738,6 +747,8 @@ export function calcularLacunasOperacionais(
         grupo: ind.grupo,
         pastaPrincipal: ind.pastaPrincipal,
         pastasCorresponsaveis: ind.pastasCorresponsaveis,
+        escopoCompetencia: ind.escopoCompetencia,
+        orgaoExterno: ind.orgaoExterno,
         status,
         notaCobertura,
         alavancagem: calcularAlavancagemIndicador({
@@ -1084,11 +1095,15 @@ export interface CoberturaIndicadoresDaPasta {
   sigla: string;
   destaqueCegueira: boolean;
   total: number;
+  qtdTitular: number;
+  qtdCorresponsavel: number;
+  qtdCompartilhados: number;
   prontos: number;
   backlogFepese: number;
   inexistentes: number;
   top3MaiorImpacto: ItemCoberturaPastaDetalhe[];
   itens: ItemCoberturaPastaDetalhe[];
+  itensExternos: ItemCoberturaPastaDetalhe[];
 }
 
 export function getIndicadoresCoberturaPorPasta(
@@ -1096,17 +1111,27 @@ export function getIndicadoresCoberturaPorPasta(
   sigla: string
 ): CoberturaIndicadoresDaPasta {
   const siglaNorm = sigla.trim().toUpperCase();
-  const encontrados: ItemCoberturaPastaDetalhe[] = [];
+  const internos: ItemCoberturaPastaDetalhe[] = [];
+  const externos: ItemCoberturaPastaDetalhe[] = [];
 
   for (const item of resultado.itens) {
+    let papel: 'Titular' | 'Corresponsável' | null = null;
     if (item.pastaPrincipal === siglaNorm) {
-      encontrados.push({ ...item, papelNaPasta: 'Titular' });
+      papel = 'Titular';
     } else if (item.pastasCorresponsaveis.includes(siglaNorm)) {
-      encontrados.push({ ...item, papelNaPasta: 'Corresponsável' });
+      papel = 'Corresponsável';
+    }
+    if (!papel) continue;
+
+    const detalhe: ItemCoberturaPastaDetalhe = { ...item, papelNaPasta: papel };
+    if (item.escopoCompetencia === 'EXTERNA') {
+      externos.push(detalhe);
+    } else {
+      internos.push(detalhe);
     }
   }
 
-  encontrados.sort((a, b) => {
+  const ordenar = (a: ItemCoberturaPastaDetalhe, b: ItemCoberturaPastaDetalhe) => {
     if (b.alavancagem.scoreAlavancagem !== a.alavancagem.scoreAlavancagem) {
       return b.alavancagem.scoreAlavancagem - a.alavancagem.scoreAlavancagem;
     }
@@ -1115,21 +1140,31 @@ export function getIndicadoresCoberturaPorPasta(
     if (diffStatus !== 0) return diffStatus;
     if (a.indiceNome !== b.indiceNome) return a.indiceNome.localeCompare(b.indiceNome, 'pt-BR');
     return a.nome.localeCompare(b.nome, 'pt-BR');
-  });
+  };
 
-  const prontos = encontrados.filter((i) => i.status === 'PRONTO').length;
-  const backlogFepese = encontrados.filter((i) => i.status === 'BACKLOG_FEPESE').length;
-  const inexistentes = encontrados.length - prontos - backlogFepese;
+  internos.sort(ordenar);
+  externos.sort(ordenar);
+
+  const prontos = internos.filter((i) => i.status === 'PRONTO').length;
+  const backlogFepese = internos.filter((i) => i.status === 'BACKLOG_FEPESE').length;
+  const inexistentes = internos.length - prontos - backlogFepese;
+  const qtdTitular = internos.filter((i) => i.papelNaPasta === 'Titular').length;
+  const qtdCorresponsavel = internos.length - qtdTitular;
+  const qtdCompartilhados = internos.filter((i) => i.escopoCompetencia === 'COMPARTILHADA').length;
 
   return {
     sigla: siglaNorm,
     destaqueCegueira: SET_PASTAS_DESTAQUE.has(siglaNorm),
-    total: encontrados.length,
+    total: internos.length,
+    qtdTitular,
+    qtdCorresponsavel,
+    qtdCompartilhados,
     prontos,
     backlogFepese,
     inexistentes,
-    top3MaiorImpacto: encontrados.slice(0, 3),
-    itens: encontrados,
+    top3MaiorImpacto: internos.slice(0, 3),
+    itens: internos,
+    itensExternos: externos,
   };
 }
 

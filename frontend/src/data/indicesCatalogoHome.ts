@@ -19,6 +19,11 @@ import type {
   ApiIpsResumoResponse,
 } from '../services/api';
 import type { AbaIndices } from '../views/IndicesView';
+import {
+  aplicarSaneamentoVinculoPasta,
+  getCompetenciaIndicador,
+  type EscopoCompetencia,
+} from './governancaCompetenciaData';
 
 export const SEM_DADO_OFICIAL_INDICE = 'Sem dado oficial neste índice';
 
@@ -89,6 +94,8 @@ export interface IndicadorIndiceDetalhe {
   subgrupo: string | null;
   pastaPrincipal: string;
   pastasCorresponsaveis: string[];
+  escopoCompetencia: EscopoCompetencia;
+  orgaoExterno: string | null;
   fonte: string;
   anoReferencia: string;
   unidade: string;
@@ -813,14 +820,24 @@ function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
       const { min, max, step } = calcularBoundsIndicadorIps(ind, valorOficial);
       const simulavel = valorOficial !== null && Number.isFinite(valorOficial);
 
+      const indId = `ips-${ind.codigo}`;
+      const vinculo = aplicarSaneamentoVinculoPasta(
+        indId,
+        ind.pasta_principal,
+        ind.pastas_corresponsaveis ?? []
+      );
+      const competencia = getCompetenciaIndicador(indId);
+
       return {
-        id: `ips-${ind.codigo}`,
+        id: indId,
         codigo: ind.codigo,
         nome: ind.nome,
         grupo: ind.dimensao,
         subgrupo: ind.componente,
-        pastaPrincipal: ind.pasta_principal,
-        pastasCorresponsaveis: ind.pastas_corresponsaveis ?? [],
+        pastaPrincipal: vinculo.pastaPrincipal,
+        pastasCorresponsaveis: vinculo.pastasCorresponsaveis,
+        escopoCompetencia: competencia.escopo,
+        orgaoExterno: competencia.orgaoExterno,
         fonte: tema ? `IPS Brasil 2026 · ${tema.fonteNormalizada}` : 'IPS Brasil 2026 (Imazon)',
         anoReferencia: '2026',
         unidade: ind.unidade,
@@ -883,6 +900,8 @@ function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
       subgrupo: 'Componente oficial IPS 2026 (0–100)',
       pastaPrincipal: comp.pastaPrincipal,
       pastasCorresponsaveis: [],
+      escopoCompetencia: 'MUNICIPAL',
+      orgaoExterno: null,
       fonte: 'IPS Brasil 2026 (Imazon)',
       anoReferencia: '2026',
       unidade: 'nota',
@@ -914,14 +933,24 @@ function buildCscIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
       if (tema.iegm.length > 0) sobrepostos.push('IEGM TCE-SC');
     }
 
+    const indId = `csc-${ind.id}`;
+    const vinculo = aplicarSaneamentoVinculoPasta(
+      indId,
+      ind.pastaPrincipal,
+      ind.pastasCorresponsaveis
+    );
+    const competencia = getCompetenciaIndicador(indId);
+
     return {
-      id: `csc-${ind.id}`,
+      id: indId,
       codigo: ind.codigoIso ? `ISO ${ind.codigoIso}` : `#${ind.numero}`,
       nome: ind.nome,
       grupo: ind.eixo,
       subgrupo: ind.baseNormativa,
-      pastaPrincipal: ind.pastaPrincipal,
-      pastasCorresponsaveis: ind.pastasCorresponsaveis,
+      pastaPrincipal: vinculo.pastaPrincipal,
+      pastasCorresponsaveis: vinculo.pastasCorresponsaveis,
+      escopoCompetencia: competencia.escopo,
+      orgaoExterno: competencia.orgaoExterno,
       fonte: ind.fonteOficial,
       anoReferencia: ind.periodo,
       unidade: ind.unidade,
@@ -967,6 +996,8 @@ function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       subgrupo: 'Agregado estadual SC (295 municípios)',
       pastaPrincipal: dim.pasta_principal,
       pastasCorresponsaveis: dim.pastas_corresponsaveis,
+      escopoCompetencia: 'MUNICIPAL',
+      orgaoExterno: null,
       fonte: 'TCE-SC / IRB (IEGM Brasil 2024)',
       anoReferencia: '2024',
       unidade: 'índice',
@@ -1000,6 +1031,8 @@ function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       subgrupo: '100 maiores municípios brasileiros',
       pastaPrincipal: 'SEPUR',
       pastasCorresponsaveis: ['SEFAZ', 'SEGOV', 'SITEC'],
+      escopoCompetencia: 'MUNICIPAL',
+      orgaoExterno: null,
       fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
       anoReferencia: '2024',
       unidade: 'índice',
@@ -1023,6 +1056,8 @@ function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       subgrupo: 'Destaque oficial Joinville',
       pastaPrincipal: 'SES',
       pastasCorresponsaveis: ['HMSJ'],
+      escopoCompetencia: 'MUNICIPAL',
+      orgaoExterno: null,
       fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
       anoReferencia: '2024',
       unidade: 'ranking',
@@ -1046,6 +1081,8 @@ function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       subgrupo: 'Destaque oficial Joinville',
       pastaPrincipal: 'SED',
       pastasCorresponsaveis: [],
+      escopoCompetencia: 'MUNICIPAL',
+      orgaoExterno: null,
       fonte: 'Macroplan / INEP — DGM 2024 (snapshot oficial)',
       anoReferencia: '2024',
       unidade: 'ranking',
@@ -1069,6 +1106,8 @@ function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       subgrupo: 'Aguardando carga tabular completa',
       pastaPrincipal: 'CAJ',
       pastasCorresponsaveis: ['SAMA', 'SEPROT'],
+      escopoCompetencia: 'MUNICIPAL',
+      orgaoExterno: null,
       fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
       anoReferencia: '2024',
       unidade: 'índice',

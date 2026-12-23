@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Briefcase,
   Building2,
   ClipboardCheck,
   Layers,
@@ -11,6 +12,7 @@ import {
 
 export type NavSection =
   | 'prefeita'
+  | 'secretario'
   | 'indices'
   | 'governanca'
   | 'okrs'
@@ -39,6 +41,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Gestão Executiva',
     items: [
       { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
+      { id: 'secretario', label: 'Visão do Secretário', icon: Briefcase },
       { id: 'indices', label: 'Índices & Sobreposição', icon: Layers },
       { id: 'governanca', label: 'Governança & Alavancas', icon: Building2 },
       { id: 'okrs', label: 'OKRs por Pasta', icon: Target },

@@ -8,10 +8,12 @@ import {
   ChevronDown,
   ChevronRight,
   Info,
+  Landmark,
   Layers,
   LayoutList,
   RotateCcw,
   Search,
+  Share2,
   SlidersHorizontal,
   Upload,
 } from 'lucide-react';
@@ -255,6 +257,18 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium rounded border border-indigo-200 bg-indigo-50 text-indigo-800 whitespace-nowrap shrink-0">
                 <Layers className="w-3 h-3" aria-hidden="true" />
                 Sobreposto ({ind.indicesSobrepostos.length + 1}+ índices)
+              </span>
+            )}
+            {ind.escopoCompetencia === 'EXTERNA' && ind.orgaoExterno && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-slate-100 text-slate-800 whitespace-nowrap shrink-0">
+                <Landmark className="w-3 h-3 shrink-0" aria-hidden="true" />
+                Atribuição externa: {ind.orgaoExterno}
+              </span>
+            )}
+            {ind.escopoCompetencia === 'COMPARTILHADA' && ind.orgaoExterno && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap shrink-0">
+                <Share2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                Compartilhado: {ind.orgaoExterno}
               </span>
             )}
             {alterado && (
@@ -613,16 +627,22 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     overrides,
   ]);
 
-  const gruposPorPasta = useMemo(() => {
+  const { gruposPorPasta, itensExternosFiltrados } = useMemo(() => {
     const mapa = new Map<string, IndicadorIndiceDetalhe[]>();
+    const externos: IndicadorIndiceDetalhe[] = [];
+
     for (const ind of indicadoresFiltrados) {
+      if (ind.escopoCompetencia === 'EXTERNA') {
+        externos.push(ind);
+        continue;
+      }
       const chave = ind.pastaPrincipal;
       const lista = mapa.get(chave) ?? [];
       lista.push(ind);
       mapa.set(chave, lista);
     }
 
-    return Array.from(mapa.entries())
+    const grupos = Array.from(mapa.entries())
       .map(([pastaChave, itens]) => {
         const siglaPrincipal = extrairSiglaPrincipalPasta(pastaChave);
         const info = getPastaPorSigla(siglaPrincipal);
@@ -647,6 +667,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         if (b.itens.length !== a.itens.length) return b.itens.length - a.itens.length;
         return a.siglaPrincipal.localeCompare(b.siglaPrincipal, 'pt-BR');
       });
+
+    return { gruposPorPasta: grupos, itensExternosFiltrados: externos };
   }, [indicadoresFiltrados, overrides]);
 
   const temFiltroRestritivoAtivo =
@@ -1728,6 +1750,78 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                   </div>
                 );
               })}
+
+              {/* Grupo separado para indicadores fora do controle direto da Prefeitura */}
+              {itensExternosFiltrados.length > 0 && (() => {
+                const chaveExt = '__COMPETENCIA_EXTERNA__';
+                const expandidoExt =
+                  chaveExt in pastasExpandidas
+                    ? pastasExpandidas[chaveExt]
+                    : temFiltroRestritivoAtivo || gruposPorPasta.length === 0;
+                return (
+                  <div className="bg-slate-50 border border-slate-300 rounded-xl overflow-hidden">
+                    <div
+                      className={`px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                        expandidoExt ? 'bg-slate-100/80 border-b border-slate-200' : 'hover:bg-slate-100/60'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={expandidoExt}
+                        onClick={() =>
+                          setPastasExpandidas((prev) => ({
+                            ...prev,
+                            [chaveExt]: !expandidoExt,
+                          }))
+                        }
+                        className="flex items-start sm:items-center gap-3 text-left min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                      >
+                        <span className="mt-0.5 sm:mt-0 text-slate-500 shrink-0">
+                          {expandidoExt ? (
+                            <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                          ) : (
+                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                          )}
+                        </span>
+                        <Landmark className="w-4 h-4 text-slate-600 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-800 whitespace-nowrap shrink-0">
+                              EXTERNO
+                            </span>
+                            <span className="text-sm font-semibold text-slate-900">
+                              Fora do Controle Direto da Prefeitura (Atribuição Externa)
+                            </span>
+                            <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white text-slate-700 tabular-nums whitespace-nowrap shrink-0">
+                              {itensExternosFiltrados.length}{' '}
+                              {itensExternosFiltrados.length === 1 ? 'indicador' : 'indicadores'}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            Indicadores atribuídos ao Poder Judiciário, Legislativo/Justiça Eleitoral ou Rede Estadual/Federal.
+                          </p>
+                        </div>
+                      </button>
+                    </div>
+
+                    {expandidoExt && (
+                      <div className="divide-y divide-slate-200">
+                        {itensExternosFiltrados.map((ind) => (
+                          <IndicadorRow
+                            key={ind.id}
+                            ind={ind}
+                            nomeCidade={cidadeAtiva.nome}
+                            valorSimulado={overrides[ind.id]}
+                            onChangeSimulado={handleChangeSimulado}
+                            onResetIndicador={handleResetIndicador}
+                            onOpenPasta={onOpenPasta}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </section>
           ) : (
             <section

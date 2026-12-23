@@ -10,6 +10,7 @@ import { GovernancaView } from './views/GovernancaView';
 import { IndicesView, type AbaIndices } from './views/IndicesView';
 import { IndiceDetalheView } from './views/IndiceDetalheView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
+import { VisaoSecretarioView } from './views/VisaoSecretarioView';
 import { PastaDetailView } from './views/PastaDetailView';
 import { OkrsView } from './views/OkrsView';
 import {
@@ -25,6 +26,7 @@ type TecnicoSubTab = 'relatorio' | 'auditoria' | 'etl';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   prefeita: 'Visão da Prefeita',
+  secretario: 'Visão do Secretário',
   indices: 'Índices & Sobreposição',
   governanca: 'Governança & Alavancas',
   okrs: 'OKRs por Pasta',
@@ -222,6 +224,22 @@ function AppShell() {
                     </>
                   )}
                 </>
+              ) : activeSection === 'secretario' && selectedPastaSigla ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPastaSigla(null)}
+                    className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                  >
+                    {SECTION_LABELS.secretario}
+                  </button>
+                  <span aria-hidden="true" className="text-slate-300">
+                    /
+                  </span>
+                  <span className="font-mono font-semibold text-slate-900 truncate">
+                    {selectedPastaSigla}
+                  </span>
+                </>
               ) : (
                 <span className="font-semibold text-slate-900 truncate">
                   {SECTION_LABELS[activeSection]}
@@ -282,6 +300,18 @@ function AppShell() {
                 onExportBenchmarkCsv={handleExportBenchmarkCsv}
                 onNavigateRelatorioFepese={() => handleNavigateTecnico('relatorio')}
               />
+            ))}
+
+          {activeSection === 'secretario' &&
+            (selectedPastaSigla ? (
+              <PastaDetailView
+                pastaSigla={selectedPastaSigla}
+                breadcrumbPrefix="Visão do Secretário / Pastas"
+                onVoltar={() => setSelectedPastaSigla(null)}
+                onNavigateOkrs={handleNavigateOkrs}
+              />
+            ) : (
+              <VisaoSecretarioView onSelectPasta={handleOpenPastaFromPrefeita} />
             ))}
 
           {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}

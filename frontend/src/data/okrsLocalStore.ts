@@ -69,6 +69,8 @@ export interface OkrSalvoPasta {
   origem: OkrOrigemLocal;
   indiceOrigem?: string | null;
   indicadorOrigem?: string;
+  indicadorEstrategicoId?: string | null;
+  indicadorOperacionalNome?: string | null;
   scoreAlavancagem?: number;
   statusFepese?: StatusCoberturaOperacional;
   indicesImpactados?: string[];
@@ -77,6 +79,28 @@ export interface OkrSalvoPasta {
   krs: KeyResultSalvo[];
   criadoEm: string;
   atualizadoEm: string;
+}
+
+export type PeriodicidadeOperacional =
+  | 'Semanal'
+  | 'Quinzenal'
+  | 'Mensal'
+  | 'Trimestral'
+  | 'Anual';
+
+export interface IndicadorOperacionalDerivado {
+  id: string;
+  indicadorEstrategicoId: string;
+  indicadorEstrategicoNome: string;
+  indiceOrigem: string;
+  pastaSigla: string;
+  nome: string;
+  unidade: string;
+  periodicidade: PeriodicidadeOperacional;
+  baseline: string | null;
+  meta: string | null;
+  okrIdVinculado: string | null;
+  criadoEm: string;
 }
 
 export function criarCongressLinkVazio(): CongressLink {
@@ -91,6 +115,8 @@ export function criarCongressLinkVazio(): CongressLink {
 
 export const OKRS_LOCAL_STORAGE_KEY = 'citinsight_okrs_pastas_v1';
 export const OKRS_UPDATED_EVENT = 'citinsight-okrs-updated';
+export const OPERACIONAIS_DERIVADOS_STORAGE_KEY = 'citinsight_operacionais_derivados_v1';
+export const OPERACIONAIS_UPDATED_EVENT = 'citinsight-operacionais-updated';
 
 export function getPastaPorSigla(sigla: string): PastaCatalogoItem {
   const normalizada = sigla.trim().toUpperCase().split('/')[0];
@@ -328,6 +354,8 @@ export interface NovoOkrInput {
   origem: OkrOrigemLocal;
   indiceOrigem?: string | null;
   indicadorOrigem?: string;
+  indicadorEstrategicoId?: string | null;
+  indicadorOperacionalNome?: string | null;
   scoreAlavancagem?: number;
   statusFepese?: StatusCoberturaOperacional;
   indicesImpactados?: string[];
@@ -356,6 +384,11 @@ export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
     origem: input.origem,
     indiceOrigem: input.indiceOrigem ?? null,
     indicadorOrigem: input.indicadorOrigem,
+    indicadorEstrategicoId: input.indicadorEstrategicoId ?? null,
+    indicadorOperacionalNome:
+      input.indicadorOperacionalNome && input.indicadorOperacionalNome.trim().length > 0
+        ? input.indicadorOperacionalNome.trim()
+        : null,
     scoreAlavancagem: input.scoreAlavancagem,
     statusFepese: input.statusFepese,
     indicesImpactados: input.indicesImpactados,
@@ -411,4 +444,75 @@ export function excluirOkrLocal(id: string): OkrSalvoPasta[] {
 export function restaurarOkrsPadrao(): OkrSalvoPasta[] {
   persistirOkrsLocais(OKRS_SEED_INICIAL);
   return OKRS_SEED_INICIAL;
+}
+
+function emitirAtualizacaoOperacionais(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(OPERACIONAIS_UPDATED_EVENT));
+  }
+}
+
+export function carregarOperacionaisDerivados(): IndicadorOperacionalDerivado[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(OPERACIONAIS_DERIVADOS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as IndicadorOperacionalDerivado[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistirOperacionaisDerivados(lista: IndicadorOperacionalDerivado[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(OPERACIONAIS_DERIVADOS_STORAGE_KEY, JSON.stringify(lista));
+    emitirAtualizacaoOperacionais();
+  } catch {
+    // Ignora quota/storage indisponível em modo restrito
+  }
+}
+
+export interface NovoOperacionalDerivadoInput {
+  indicadorEstrategicoId: string;
+  indicadorEstrategicoNome: string;
+  indiceOrigem: string;
+  pastaSigla: string;
+  nome: string;
+  unidade?: string;
+  periodicidade?: PeriodicidadeOperacional;
+  baseline?: string | null;
+  meta?: string | null;
+  okrIdVinculado?: string | null;
+}
+
+export function salvarOperacionalDerivado(
+  input: NovoOperacionalDerivadoInput
+): IndicadorOperacionalDerivado {
+  const atual = carregarOperacionaisDerivados();
+  const pasta = getPastaPorSigla(input.pastaSigla);
+  const novo: IndicadorOperacionalDerivado = {
+    id: `op-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    indicadorEstrategicoId: input.indicadorEstrategicoId,
+    indicadorEstrategicoNome: input.indicadorEstrategicoNome,
+    indiceOrigem: input.indiceOrigem,
+    pastaSigla: pasta.sigla,
+    nome: input.nome.trim(),
+    unidade: input.unidade?.trim() || 'unid.',
+    periodicidade: input.periodicidade ?? 'Mensal',
+    baseline:
+      input.baseline && input.baseline.trim().length > 0 ? input.baseline.trim() : null,
+    meta: input.meta && input.meta.trim().length > 0 ? input.meta.trim() : null,
+    okrIdVinculado: input.okrIdVinculado ?? null,
+    criadoEm: new Date().toISOString(),
+  };
+  persistirOperacionaisDerivados([novo, ...atual]);
+  return novo;
+}
+
+export function excluirOperacionalDerivado(id: string): IndicadorOperacionalDerivado[] {
+  const proximo = carregarOperacionaisDerivados().filter((item) => item.id !== id);
+  persistirOperacionaisDerivados(proximo);
+  return proximo;
 }
