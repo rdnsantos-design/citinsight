@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, BookmarkPlus, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
 import {
   ApiBenchmarkFaixaResponse,
   ApiBenchmarkIndicador,
@@ -12,7 +12,6 @@ import {
   StatusAlvoGap,
   StatusEsteiraOperacional,
   getBenchmarkFaixaPopulacional,
-  getConfiguredApiBase,
   getGovernancaMatrizImpacto,
   getGovernancaPrefeitaOverview,
   getGovernancaSecretariaDetalhe,
@@ -44,8 +43,15 @@ import {
   CLP_2025_JOINVILLE,
   PILARES_CLP_2025_ABAIXO_100,
 } from '../data/clp2025Data';
+import { salvarOkrLocal } from '../data/okrsLocalStore';
+import {
+  buildPrefeitaOverviewLocalFallback,
+  buildSecretariaDetalheLocalFallback,
+  buildSecretariasResumoLocalFallback,
+} from '../data/prefeitaOverviewFallback';
+import { SamaConsultorPanel } from '../components/governanca/SamaConsultorPanel';
 
-type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO';
+type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO' | 'CONSULTOR_SAMA';
 type ModoListaLacunas = 'ALAVANCAGEM' | 'POR_PASTA';
 type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
@@ -85,7 +91,11 @@ function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
   return 'border-slate-200 bg-slate-50 text-slate-600';
 }
 
-export const GovernancaView: React.FC = () => {
+interface GovernancaViewProps {
+  onNavigateOkrs?: (pastaSigla?: string) => void;
+}
+
+export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }) => {
   const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
 
   const [overview, setOverview] = useState<ApiGovernancaPrefeitaOverview | null>(null);
@@ -123,6 +133,8 @@ export const GovernancaView: React.FC = () => {
   const [okrKr1, setOkrKr1] = useState<string>('');
   const [okrKr2, setOkrKr2] = useState<string>('');
   const [okrCopiado, setOkrCopiado] = useState<boolean>(false);
+  const [okrSalvoSucesso, setOkrSalvoSucesso] = useState<boolean>(false);
+  const [consultorSalvoSigla, setConsultorSalvoSigla] = useState<string | null>(null);
 
   const abrirModalOkr = useCallback((item: ItemLacunaOperacional) => {
     const rascunho = gerarRascunhoOkrIndicador(item);
@@ -131,6 +143,7 @@ export const GovernancaView: React.FC = () => {
     setOkrKr1(rascunho.kr1);
     setOkrKr2(rascunho.kr2);
     setOkrCopiado(false);
+    setOkrSalvoSucesso(false);
   }, []);
 
   const restaurarSugestaoOkr = useCallback(() => {
@@ -140,7 +153,31 @@ export const GovernancaView: React.FC = () => {
     setOkrKr1(rascunho.kr1);
     setOkrKr2(rascunho.kr2);
     setOkrCopiado(false);
+    setOkrSalvoSucesso(false);
   }, [okrModalItem]);
+
+  const salvarRascunhoNaAbaOkrs = useCallback(() => {
+    if (!okrModalItem || !okrObjetivo.trim()) return;
+    salvarOkrLocal({
+      pastaSigla: okrModalItem.pastaPrincipal,
+      objetivo: okrObjetivo,
+      cicloReferencia: '2026-Q1/Q2',
+      status: 'PLANEJADO',
+      origem: 'ALAVANCA_RANKING',
+      indicadorOrigem: `${okrModalItem.nome} (${okrModalItem.indiceNome})`,
+      scoreAlavancagem: okrModalItem.alavancagem.scoreAlavancagem,
+      statusFepese: okrModalItem.status,
+      indicesImpactados: okrModalItem.alavancagem.indicesImpactados,
+      alertaClpPilar: okrModalItem.alavancagem.alertaClp
+        ? `${okrModalItem.alavancagem.alertaClp.pilarNome} (${okrModalItem.alavancagem.alertaClp.colocacao}º)`
+        : undefined,
+      krs: [
+        { descricao: okrKr1, progressoPct: 0 },
+        { descricao: okrKr2, progressoPct: 0 },
+      ],
+    });
+    setOkrSalvoSucesso(true);
+  }, [okrModalItem, okrObjetivo, okrKr1, okrKr2]);
 
   const copiarRascunhoOkr = useCallback(async () => {
     if (!okrModalItem) return;
@@ -197,20 +234,16 @@ export const GovernancaView: React.FC = () => {
         setOverview(overviewRes.value);
         setSecretarias(secretariasRes.value);
       } else {
-        setOverview(null);
-        setSecretarias([]);
-        setErroCarga(
-          `Não foi possível consultar os endpoints de governança em ${getConfiguredApiBase()}. Nenhum dado fictício foi preenchido; verifique se o backend FastAPI está ativo e tente novamente.`
-        );
+        setOverview(buildPrefeitaOverviewLocalFallback());
+        setSecretarias(buildSecretariasResumoLocalFallback());
+        setErroCarga(null);
       }
 
       if (matrizRes.status === 'fulfilled') {
         setMatrizImpacto(matrizRes.value);
       } else {
         setMatrizImpacto(null);
-        setErroMatriz(
-          `Não foi possível carregar a Matriz de Impacto em ${getConfiguredApiBase()}/api/v1/governanca/matriz-impacto.`
-        );
+        setErroMatriz(null);
       }
 
       if (benchRes.status === 'fulfilled') {
@@ -230,19 +263,21 @@ export const GovernancaView: React.FC = () => {
   const selecionarSecretaria = useCallback(async (sigla: string) => {
     setSiglaSelecionada(sigla);
     setFiltroCoberturaDetalhePasta('TODOS');
+    setConsultorSalvoSigla(null);
     setLoadingDetalhe(true);
     setErroDetalhe(null);
     setDetalhe(null);
     try {
       const res = await getGovernancaSecretariaDetalhe(sigla);
       setDetalhe(res);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      setErroDetalhe(
-        msg.includes('HTTP 404')
-          ? `Pasta "${sigla}" não encontrada no cadastro organizacional.`
-          : `Não foi possível carregar os detalhes de ${sigla} na API (${getConfiguredApiBase()}).`
-      );
+    } catch {
+      const fallback = buildSecretariaDetalheLocalFallback(sigla);
+      if (fallback) {
+        setDetalhe(fallback);
+        setErroDetalhe(null);
+      } else {
+        setErroDetalhe(`Pasta "${sigla}" não encontrada no cadastro organizacional.`);
+      }
     } finally {
       setLoadingDetalhe(false);
     }
@@ -429,6 +464,19 @@ export const GovernancaView: React.FC = () => {
         >
           Alavancas Operacionais (Impacto no Ranking)
           {matrizImpacto ? ` (${matrizImpacto.totais.total_vinculos})` : ''}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={abaAtiva === 'CONSULTOR_SAMA'}
+          onClick={() => setAbaAtiva('CONSULTOR_SAMA')}
+          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
+            abaAtiva === 'CONSULTOR_SAMA'
+              ? 'bg-white text-teal-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Consultor da Pasta (PoC: SAMA)
         </button>
       </div>
 
@@ -1227,15 +1275,61 @@ export const GovernancaView: React.FC = () => {
                                 </li>
                               ))}
                             </ul>
-                            <div className="flex flex-wrap items-center gap-1 pt-1">
-                              {consultorSelecionada.okr.indicesFoco.map((idx) => (
-                                <span
-                                  key={idx}
-                                  className="px-1.5 py-0.5 text-[10px] font-mono rounded border border-teal-200 bg-white text-teal-900"
-                                >
-                                  {idx}
-                                </span>
-                              ))}
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-teal-200/70">
+                              <div className="flex flex-wrap items-center gap-1">
+                                {consultorSelecionada.okr.indicesFoco.map((idx) => (
+                                  <span
+                                    key={idx}
+                                    className="px-1.5 py-0.5 text-[10px] font-mono rounded border border-teal-200 bg-white text-teal-900"
+                                  >
+                                    {idx}
+                                  </span>
+                                ))}
+                              </div>
+                              <div className="flex items-center gap-2">
+                                {consultorSalvoSigla === detalhe.secretaria.sigla ? (
+                                  <>
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                                      <Check className="w-3.5 h-3.5" />
+                                      Salvo em OKRs
+                                    </span>
+                                    {onNavigateOkrs && (
+                                      <button
+                                        type="button"
+                                        onClick={() => onNavigateOkrs(detalhe.secretaria.sigla)}
+                                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-teal-800 bg-white border border-teal-300 hover:bg-teal-50 rounded-md transition-colors"
+                                      >
+                                        Abrir OKRs
+                                        <ArrowUpRight className="w-3 h-3" />
+                                      </button>
+                                    )}
+                                  </>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      salvarOkrLocal({
+                                        pastaSigla: detalhe.secretaria.sigla,
+                                        objetivo: consultorSelecionada.okr.objetivo,
+                                        cicloReferencia: '2026-Q1/Q2',
+                                        status: 'PLANEJADO',
+                                        origem: 'CONSULTOR_PASTA',
+                                        indicadorOrigem: `Consultor da Pasta (${detalhe.secretaria.sigla})`,
+                                        indicesImpactados: [...consultorSelecionada.okr.indicesFoco],
+                                        krs: consultorSelecionada.okr.krs.map((kr) => ({
+                                          descricao: kr,
+                                          progressoPct: 0,
+                                        })),
+                                      });
+                                      setConsultorSalvoSigla(detalhe.secretaria.sigla);
+                                    }}
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-md transition-colors whitespace-nowrap"
+                                  >
+                                    <BookmarkPlus className="w-3.5 h-3.5" />
+                                    Salvar na aba OKRs
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           </div>
 
@@ -1442,6 +1536,8 @@ export const GovernancaView: React.FC = () => {
         </section>
       )}
         </>
+      ) : abaAtiva === 'CONSULTOR_SAMA' ? (
+        <SamaConsultorPanel onNavigateOkrs={onNavigateOkrs} />
       ) : (
         <div className="space-y-6">
           {/* ==================== PANORAMA REAL DA FEPESE (417 PERGUNTAS) ==================== */}
@@ -3080,39 +3176,73 @@ export const GovernancaView: React.FC = () => {
               </div>
             </div>
 
-            <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={restaurarSugestaoOkr}
-                className="text-xs font-medium text-slate-600 hover:text-slate-900"
-              >
-                Restaurar sugestão padrão
-              </button>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setOkrModalItem(null)}
-                  className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
-                >
-                  Fechar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void copiarRascunhoOkr()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
-                >
-                  {okrCopiado ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      Copiado!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      Copiar rascunho
-                    </>
+            <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 space-y-2.5">
+              {okrSalvoSucesso && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Check className="w-4 h-4 text-emerald-700" />
+                    OKR salvo com sucesso na Pasta {okrModalItem.pastaPrincipal}!
+                  </span>
+                  {onNavigateOkrs && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const sigla = okrModalItem.pastaPrincipal;
+                        setOkrModalItem(null);
+                        onNavigateOkrs(sigla);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-teal-900 bg-white border border-emerald-300 hover:bg-emerald-100/60 rounded-md transition-colors"
+                    >
+                      Abrir aba OKRs
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
                   )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={restaurarSugestaoOkr}
+                  className="text-xs font-medium text-slate-600 hover:text-slate-900"
+                >
+                  Restaurar sugestão padrão
                 </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setOkrModalItem(null)}
+                    className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
+                  >
+                    Fechar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void copiarRascunhoOkr()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors"
+                  >
+                    {okrCopiado ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-700" />
+                        Copiado!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copiar texto
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={salvarRascunhoNaAbaOkrs}
+                    disabled={!okrObjetivo.trim()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg transition-colors"
+                  >
+                    <BookmarkPlus className="w-3.5 h-3.5" />
+                    {okrSalvoSucesso ? 'Salvar nova cópia' : 'Salvar na aba OKRs'}
+                  </button>
+                </div>
               </div>
             </div>
           </div>

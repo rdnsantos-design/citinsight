@@ -1,29 +1,21 @@
 import React from 'react';
 import {
-  LayoutDashboard,
-  Scale,
-  TrendingUp,
-  FileText,
-  ShieldCheck,
   Building2,
   ClipboardCheck,
   Layers,
+  Scale,
+  ShieldCheck,
   Target,
-  Database,
   X,
 } from 'lucide-react';
 
 export type NavSection =
-  | 'overview'
-  | 'benchmarking'
-  | 'series'
-  | 'relatorio'
-  | 'auditoria'
-  | 'indices'
   | 'prefeita'
+  | 'indices'
   | 'governanca'
   | 'okrs'
-  | 'etl';
+  | 'benchmarking'
+  | 'tecnico';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -44,33 +36,19 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Gabinete e Estratégia',
+    title: 'Gestão Executiva',
     items: [
       { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
-      { id: 'overview', label: 'Visão Geral (Duas Torres)', icon: LayoutDashboard },
-    ],
-  },
-  {
-    title: 'Índices e Benchmarking',
-    items: [
       { id: 'indices', label: 'Índices & Sobreposição', icon: Layers },
-      { id: 'benchmarking', label: 'Benchmarking Nacional', icon: Scale },
-      { id: 'series', label: 'Séries Históricas (19–24)', icon: TrendingUp },
+      { id: 'governanca', label: 'Governança & Alavancas', icon: Building2 },
+      { id: 'okrs', label: 'OKRs por Pasta', icon: Target },
     ],
   },
   {
-    title: 'Governança e Pastas',
+    title: 'Análise e Base Técnica',
     items: [
-      { id: 'governanca', label: 'Governança', icon: Building2 },
-      { id: 'okrs', label: 'OKRs', icon: Target },
-      { id: 'relatorio', label: 'Relatório FEPESE (PDF)', icon: FileText },
-    ],
-  },
-  {
-    title: 'Auditoria e Dados',
-    items: [
-      { id: 'auditoria', label: 'Auditoria Onda 1', icon: ShieldCheck },
-      { id: 'etl', label: 'Pipeline ETL e API', icon: Database },
+      { id: 'benchmarking', label: 'Benchmarking & Séries', icon: Scale },
+      { id: 'tecnico', label: 'Central Técnica & Auditoria', icon: ShieldCheck },
     ],
   },
 ];

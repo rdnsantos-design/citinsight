@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Download, FileText, Menu } from 'lucide-react';
 import { Sidebar, NavSection } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
@@ -19,24 +19,26 @@ import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
 
+type BenchmarkSubTab = 'nacional' | 'series' | 'duas_torres';
+type TecnicoSubTab = 'relatorio' | 'auditoria' | 'etl';
+
 const SECTION_LABELS: Record<NavSection, string> = {
-  overview: 'Visão Geral (Duas Torres)',
   prefeita: 'Visão da Prefeita',
   indices: 'Índices & Sobreposição',
-  benchmarking: 'Benchmarking Nacional',
-  series: 'Séries Históricas (2019–2024)',
-  relatorio: 'Relatório FEPESE (PDF)',
-  auditoria: 'Auditoria Onda 1',
-  governanca: 'Governança',
-  okrs: 'OKRs',
-  etl: 'Pipeline ETL e API',
+  governanca: 'Governança & Alavancas',
+  okrs: 'OKRs por Pasta',
+  benchmarking: 'Benchmarking & Séries',
+  tecnico: 'Central Técnica & Auditoria',
 };
 
 function AppShell() {
   const { cidadeAtiva } = useCidadeAtiva();
   const [activeSection, setActiveSection] = useState<NavSection>('prefeita');
   const [indicesTab, setIndicesTab] = useState<AbaIndices>('ips');
+  const [benchmarkSubTab, setBenchmarkSubTab] = useState<BenchmarkSubTab>('nacional');
+  const [tecnicoSubTab, setTecnicoSubTab] = useState<TecnicoSubTab>('relatorio');
   const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
+  const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSelectSection = (section: NavSection) => {
@@ -49,6 +51,23 @@ function AppShell() {
     setIndicesTab(tab);
     setActiveSection('indices');
   };
+
+  const handleNavigateOkrs = useCallback((pastaSigla?: string) => {
+    setSelectedIndiceId(null);
+    setPastaOkrInicial(pastaSigla ?? null);
+    setActiveSection('okrs');
+  }, []);
+
+  const handleLimparPastaOkrInicial = useCallback(() => {
+    setPastaOkrInicial(null);
+  }, []);
+
+  const handleNavigateTecnico = (subTab: TecnicoSubTab) => {
+    setSelectedIndiceId(null);
+    setTecnicoSubTab(subTab);
+    setActiveSection('tecnico');
+  };
+
   const {
     mode,
     etlTokenRequerido,
@@ -111,7 +130,6 @@ function AppShell() {
     URL.revokeObjectURL(url);
   };
 
-
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] print:bg-white text-slate-900">
       <Sidebar
@@ -167,7 +185,7 @@ function AppShell() {
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => setActiveSection('relatorio')}
+              onClick={() => handleNavigateTecnico('relatorio')}
               className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
             >
               <FileText className="w-3.5 h-3.5 text-teal-700" />
@@ -186,56 +204,7 @@ function AppShell() {
           </div>
         </header>
 
-
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 print:max-w-none print:px-0 print:py-0">
-          {activeSection === 'overview' && (
-            <OverviewView
-              municipios={municipios}
-              medicoes={medicoes}
-              auditoria={auditoriaOnda1}
-              lastSyncLabel={lastSyncLabel}
-              onNavigateBenchmarking={() => setActiveSection('benchmarking')}
-              onNavigateOkrs={() => setActiveSection('okrs')}
-              onNavigateAuditoria={() => setActiveSection('auditoria')}
-            />
-          )}
-          {activeSection === 'benchmarking' && (
-            <BenchmarkingView
-              municipios={municipios}
-              medicoes={medicoes}
-              onNavigateAuditoria={() => setActiveSection('auditoria')}
-            />
-          )}
-          {activeSection === 'series' && (
-            <SeriesHistoricasView
-              municipios={municipios}
-              medicoes={medicoes}
-              onNavigateAuditoria={() => setActiveSection('auditoria')}
-            />
-          )}
-          {activeSection === 'relatorio' && (
-            <RelatorioFepeseView
-              mode={mode}
-              municipios={municipios}
-              medicoes={medicoes}
-              auditoria={auditoriaOnda1}
-              lastSyncLabel={lastSyncLabel}
-              onBack={() => setActiveSection('overview')}
-            />
-          )}
-          {activeSection === 'auditoria' && (
-            <AuditoriaOnda1View
-              mode={mode}
-              municipios={municipios}
-              medicoes={medicoes}
-              auditoria={auditoriaOnda1}
-              isRefreshing={isRefreshing}
-              onRefresh={syncWithApi}
-              onNavigateBenchmarking={() => setActiveSection('benchmarking')}
-              onNavigateEtl={() => setActiveSection('etl')}
-            />
-          )}
-          {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}
           {activeSection === 'prefeita' &&
             (selectedIndiceId ? (
               <IndiceDetalheView
@@ -249,18 +218,135 @@ function AppShell() {
                 onNavigateIndicesTab={handleNavigateIndicesTab}
               />
             ))}
-          {activeSection === 'governanca' && <GovernancaView />}
-          {activeSection === 'okrs' && <OkrsView />}
-          {activeSection === 'etl' && (
-            <EtlPanelView
-              mode={mode}
-              etlTokenRequerido={etlTokenRequerido}
-              municipios={municipios}
-              medicoes={medicoes}
-              lastSyncLabel={lastSyncLabel}
-              isRefreshing={isRefreshing}
-              onRefresh={syncWithApi}
+
+          {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}
+
+          {activeSection === 'governanca' && (
+            <GovernancaView onNavigateOkrs={handleNavigateOkrs} />
+          )}
+
+          {activeSection === 'okrs' && (
+            <OkrsView
+              pastaInicialSigla={pastaOkrInicial}
+              onLimparPastaInicial={handleLimparPastaOkrInicial}
             />
+          )}
+
+          {activeSection === 'benchmarking' && (
+            <div className="space-y-6">
+              <div className="print:hidden flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
+                {(
+                  [
+                    { id: 'nacional', label: 'Benchmarking Nacional' },
+                    { id: 'series', label: 'Séries Históricas (2019–2024)' },
+                    { id: 'duas_torres', label: 'Visão Geral (Duas Torres)' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setBenchmarkSubTab(tab.id)}
+                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+                      benchmarkSubTab === tab.id
+                        ? 'bg-teal-50 border-teal-300 text-teal-900'
+                        : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              {benchmarkSubTab === 'nacional' && (
+                <BenchmarkingView
+                  municipios={municipios}
+                  medicoes={medicoes}
+                  onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
+                />
+              )}
+              {benchmarkSubTab === 'series' && (
+                <SeriesHistoricasView
+                  municipios={municipios}
+                  medicoes={medicoes}
+                  onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
+                />
+              )}
+              {benchmarkSubTab === 'duas_torres' && (
+                <OverviewView
+                  municipios={municipios}
+                  medicoes={medicoes}
+                  auditoria={auditoriaOnda1}
+                  lastSyncLabel={lastSyncLabel}
+                  onNavigateBenchmarking={() => setBenchmarkSubTab('nacional')}
+                  onNavigateOkrs={() => handleNavigateOkrs()}
+                  onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
+                />
+              )}
+            </div>
+          )}
+
+          {activeSection === 'tecnico' && (
+            <div className="space-y-6">
+              <div className="print:hidden flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
+                {(
+                  [
+                    { id: 'relatorio', label: 'Relatório FEPESE (PDF)' },
+                    { id: 'auditoria', label: 'Auditoria Onda 1' },
+                    { id: 'etl', label: 'Pipeline ETL e API' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setTecnicoSubTab(tab.id)}
+                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+                      tecnicoSubTab === tab.id
+                        ? 'bg-teal-50 border-teal-300 text-teal-900'
+                        : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              {tecnicoSubTab === 'relatorio' && (
+                <RelatorioFepeseView
+                  mode={mode}
+                  municipios={municipios}
+                  medicoes={medicoes}
+                  auditoria={auditoriaOnda1}
+                  lastSyncLabel={lastSyncLabel}
+                  onBack={() => handleSelectSection('prefeita')}
+                />
+              )}
+              {tecnicoSubTab === 'auditoria' && (
+                <AuditoriaOnda1View
+                  mode={mode}
+                  municipios={municipios}
+                  medicoes={medicoes}
+                  auditoria={auditoriaOnda1}
+                  isRefreshing={isRefreshing}
+                  onRefresh={syncWithApi}
+                  onNavigateBenchmarking={() => {
+                    setBenchmarkSubTab('nacional');
+                    handleSelectSection('benchmarking');
+                  }}
+                  onNavigateEtl={() => setTecnicoSubTab('etl')}
+                />
+              )}
+              {tecnicoSubTab === 'etl' && (
+                <EtlPanelView
+                  mode={mode}
+                  etlTokenRequerido={etlTokenRequerido}
+                  municipios={municipios}
+                  medicoes={medicoes}
+                  lastSyncLabel={lastSyncLabel}
+                  isRefreshing={isRefreshing}
+                  onRefresh={syncWithApi}
+                />
+              )}
+            </div>
           )}
         </main>
       </div>

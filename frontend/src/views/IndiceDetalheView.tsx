@@ -398,6 +398,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   const [apenasSobrepostos, setApenasSobrepostos] = useState(false);
   const [apenasAlterados, setApenasAlterados] = useState(false);
   const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState(false);
+  const [clpSimulacaoDeltas, setClpSimulacaoDeltas] = useState<Record<string, number>>({});
 
   // Reinicia simulação e filtros ao alternar entre índices ou cidade referência
   useEffect(() => {
@@ -409,6 +410,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     setApenasSobrepostos(false);
     setApenasAlterados(false);
     setApenasPilaresClpCriticos(false);
+    setClpSimulacaoDeltas({});
   }, [indiceId, cidadeAtiva.chave]);
 
   const simulacaoIps = useMemo(() => {
@@ -416,8 +418,61 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
     return calcularSimulacaoIps(indicadores, overrides, cidadeAtiva);
   }, [indice.suportaWhatIf, indicadores, overrides, cidadeAtiva]);
 
+  const simulacaoClp = useMemo(() => {
+    if (indice.id !== 'clp-2025') return null;
+
+    let deltaGeral = 0;
+    let qtdPilaresSimulados = 0;
+
+    for (const pilar of PILARES_CLP_2025_ABAIXO_100) {
+      const delta = clpSimulacaoDeltas[pilar.id] ?? 0;
+      if (delta > 0) {
+        qtdPilaresSimulados += 1;
+        deltaGeral += delta * (pilar.pesoPct / 100);
+      }
+    }
+
+    const notaSimulada = Math.min(100, CLP_2025_JOINVILLE.geral.nota + deltaGeral);
+    const ganhoPosicoesEstimado =
+      deltaGeral > 0.05 ? Math.min(43, Math.round(deltaGeral / 0.35)) : 0;
+    const colocacaoEstimada = Math.max(
+      1,
+      CLP_2025_JOINVILLE.geral.colocacao - ganhoPosicoesEstimado
+    );
+
+    const dimensoes = CLP_2025_JOINVILLE.dimensoes.map((dim) => {
+      const pilaresDim = CLP_2025_JOINVILLE.pilares.filter((p) => p.dimensao === dim.nome);
+      const pesoTotalDim = pilaresDim.reduce((acc, p) => acc + p.pesoPct, 0);
+      let deltaDim = 0;
+      if (pesoTotalDim > 0) {
+        for (const pilar of pilaresDim) {
+          const d = clpSimulacaoDeltas[pilar.id] ?? 0;
+          if (d > 0) {
+            deltaDim += d * (pilar.pesoPct / pesoTotalDim);
+          }
+        }
+      }
+      return {
+        ...dim,
+        deltaSimulado: deltaDim,
+        notaSimulada: Math.min(100, dim.nota + deltaDim),
+      };
+    });
+
+    return {
+      ativo: qtdPilaresSimulados > 0,
+      qtdPilaresSimulados,
+      deltaGeral,
+      notaSimulada,
+      ganhoPosicoesEstimado,
+      colocacaoEstimada,
+      dimensoes,
+    };
+  }, [indice.id, clpSimulacaoDeltas]);
+
   const qtdAlterados = simulacaoIps?.qtdAlterados ?? 0;
-  const isWhatIfAtivo = indice.suportaWhatIf && qtdAlterados > 0;
+  const isWhatIfAtivo =
+    (indice.suportaWhatIf && qtdAlterados > 0) || Boolean(simulacaoClp?.ativo);
 
   const pastasDisponiveis = useMemo(() => {
     const set = new Set<string>();
@@ -661,25 +716,51 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </button>
             </div>
           ) : indice.id === 'clp-2025' ? (
-            <div className="lg:text-right shrink-0">
-              <span className="block text-[11px] font-medium text-slate-500">
-                {cidadeAtiva.ehJoinville
-                  ? `Resultado Oficial · Joinville (IBGE ${CLP_2025_JOINVILLE.ibge})`
-                  : `Referência Joinville/SC (IBGE ${CLP_2025_JOINVILLE.ibge})`}
-              </span>
-              <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
-                <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                  {CLP_2025_JOINVILLE.geral.colocacao}º lugar geral · Nota{' '}
-                  {formatarNumeroPtBr(CLP_2025_JOINVILLE.geral.nota, 2)}
-                </p>
-                <span className="text-xs font-semibold text-rose-700 tabular-nums">
-                  (Δ {CLP_2025_JOINVILLE.geral.delta})
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
+              <div className="lg:text-right">
+                <span className="block text-[11px] font-medium text-slate-500">
+                  {cidadeAtiva.ehJoinville
+                    ? `Resultado Oficial · Joinville (IBGE ${CLP_2025_JOINVILLE.ibge})`
+                    : `Referência Joinville/SC (IBGE ${CLP_2025_JOINVILLE.ibge})`}
+                </span>
+                <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
+                  <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
+                    {CLP_2025_JOINVILLE.geral.colocacao}º lugar geral · Nota{' '}
+                    {formatarNumeroPtBr(CLP_2025_JOINVILLE.geral.nota, 2)}
+                  </p>
+                  <span className="text-xs font-semibold text-rose-700 tabular-nums">
+                    (Δ {CLP_2025_JOINVILLE.geral.delta})
+                  </span>
+                </div>
+                <span className="block mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                  {CLP_2025_JOINVILLE.totalIndicadores} indicadores · {CLP_2025_JOINVILLE.totalPilares}{' '}
+                  pilares · {CLP_2025_JOINVILLE.totalMunicipios} municípios
                 </span>
               </div>
-              <span className="block mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                {CLP_2025_JOINVILLE.totalIndicadores} indicadores · {CLP_2025_JOINVILLE.totalPilares}{' '}
-                pilares · {CLP_2025_JOINVILLE.totalMunicipios} municípios
-              </span>
+
+              {simulacaoClp?.ativo && (
+                <>
+                  <div className="h-9 w-px bg-slate-200 hidden sm:block" aria-hidden="true" />
+                  <div className="lg:text-right">
+                    <span className="block text-[11px] font-medium text-teal-800">
+                      Projeção What-If ({simulacaoClp.qtdPilaresSimulados} pilar
+                      {simulacaoClp.qtdPilaresSimulados === 1 ? '' : 'es'})
+                    </span>
+                    <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
+                      <p className="text-lg sm:text-xl font-bold text-teal-700 tabular-nums">
+                        {formatarNumeroPtBr(simulacaoClp.notaSimulada, 2)} pts
+                      </p>
+                      <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                        +{formatarNumeroPtBr(simulacaoClp.deltaGeral, 2)} pts
+                      </span>
+                    </div>
+                    <span className="block mt-0.5 text-[11px] font-medium text-teal-800 tabular-nums">
+                      Estimativa: ~{simulacaoClp.colocacaoEstimada}º lugar (+
+                      {simulacaoClp.ganhoPosicoesEstimado} pos.)
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
           ) : indice.id === 'csc-2026' && cidadeAtiva.ehJoinville ? (
             <div className="lg:text-right shrink-0">
@@ -753,26 +834,46 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         {/* Quebra compacta das 3 dimensões do CLP 2025 */}
         {indice.id === 'clp-2025' && (
           <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {CLP_2025_JOINVILLE.dimensoes.map((dim) => (
+            {(simulacaoClp?.dimensoes ??
+              CLP_2025_JOINVILLE.dimensoes.map((d) => ({
+                ...d,
+                deltaSimulado: 0,
+                notaSimulada: d.nota,
+              }))
+            ).map((dim) => (
               <div
                 key={dim.nome}
-                className="flex items-center justify-between gap-2 text-xs rounded-lg bg-slate-50/80 border border-slate-200/80 px-3 py-2"
+                className={`flex items-center justify-between gap-2 text-xs rounded-lg border px-3 py-2 ${
+                  dim.deltaSimulado > 0.004
+                    ? 'bg-teal-50/70 border-teal-200'
+                    : 'bg-slate-50/80 border-slate-200/80'
+                }`}
               >
                 <span className="font-semibold text-slate-800 truncate">{dim.nome}</span>
                 <span className="tabular-nums whitespace-nowrap shrink-0">
                   <span className="font-bold text-slate-900">{dim.colocacao}º</span>
                   <span className="mx-1 text-slate-400">·</span>
-                  <span className="font-medium text-slate-700">
-                    {formatarNumeroPtBr(dim.nota, 2)}
-                  </span>
                   <span
-                    className={`ml-1.5 font-semibold ${
-                      dim.delta >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                    className={`font-medium ${
+                      dim.deltaSimulado > 0.004 ? 'text-teal-800 font-bold' : 'text-slate-700'
                     }`}
                   >
-                    ({dim.delta >= 0 ? '+' : ''}
-                    {dim.delta})
+                    {formatarNumeroPtBr(dim.notaSimulada, 2)}
                   </span>
+                  {dim.deltaSimulado > 0.004 ? (
+                    <span className="ml-1.5 font-semibold text-emerald-700">
+                      (+{formatarNumeroPtBr(dim.deltaSimulado, 2)})
+                    </span>
+                  ) : (
+                    <span
+                      className={`ml-1.5 font-semibold ${
+                        dim.delta >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                      }`}
+                    >
+                      ({dim.delta >= 0 ? '+' : ''}
+                      {dim.delta})
+                    </span>
+                  )}
                 </span>
               </div>
             ))}
@@ -834,169 +935,320 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         </section>
       )}
 
-      {/* Tabela consolidada dos 13 pilares do CLP 2025 */}
+      {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2025 */}
       {indice.id === 'clp-2025' ? (
-        <section
-          aria-label="13 pilares do CLP 2025"
-          className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="space-y-0.5">
-              <h2 className="text-base font-semibold text-slate-900">
-                13 Pilares do CLP 2025 ({CLP_2025_JOINVILLE.edicao})
-              </h2>
-              <p className="text-xs text-slate-600 tabular-nums">
-                Joinville/SC (IBGE {CLP_2025_JOINVILLE.ibge}) ·{' '}
-                {CLP_2025_JOINVILLE.totalIndicadores} indicadores ·{' '}
-                {CLP_2025_JOINVILLE.totalDimensoes} dimensões ·{' '}
-                {CLP_2025_JOINVILLE.totalMunicipios} municípios avaliados
-              </p>
-            </div>
+        <div className="space-y-5">
+          {/* Simulador What-If dos 6 Pilares Críticos do CLP 2025 */}
+          <section
+            aria-label="Simulador What-If dos 6 pilares críticos do CLP 2025"
+            className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 text-teal-700 shrink-0" />
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Simulador What-If · 6 Pilares Críticos (&gt; 100ª posição)
+                  </h2>
+                </div>
+                <p className="text-xs text-slate-600">
+                  Simule ganhos de pontuação nos 6 pilares abaixo da 100ª posição usando os pesos
+                  oficiais do CLP 2025 (cálculo local em memória; não altera a base oficial).
+                </p>
+              </div>
 
-            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 self-start sm:self-auto">
-              <button
-                type="button"
-                onClick={() => setApenasPilaresClpCriticos(false)}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                  !apenasPilaresClpCriticos
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Todos ({CLP_2025_JOINVILLE.pilares.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setApenasPilaresClpCriticos(true)}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                  apenasPilaresClpCriticos
-                    ? 'bg-rose-600 text-white shadow-xs'
-                    : 'text-rose-700 hover:text-rose-900'
-                }`}
-              >
-                Abaixo da 100ª ({PILARES_CLP_2025_ABAIXO_100.length})
-              </button>
-            </div>
-          </div>
-
-          {/* Faixa de alerta dos 6 pilares abaixo da 100ª posição */}
-          <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-900">
-              <AlertTriangle className="w-3.5 h-3.5 text-rose-700 shrink-0" aria-hidden="true" />
-              <span>
-                {PILARES_CLP_2025_ABAIXO_100.length} pilares abaixo da 100ª posição (prioridade
-                estratégica)
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {PILARES_CLP_2025_ABAIXO_100.map((pilar) => (
-                <span
-                  key={pilar.id}
-                  className="inline-flex items-center gap-1 rounded border border-rose-200/90 bg-white px-2 py-0.5 text-[11px] font-medium text-rose-900 tabular-nums"
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setClpSimulacaoDeltas({
+                      telecomunicacoes: 15,
+                      saneamento: 15,
+                    })
+                  }
+                  className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors"
                 >
-                  <span>{pilar.nome}</span>
-                  <strong className="font-bold text-rose-700">{pilar.colocacao}º</strong>
-                  <span className="text-slate-400">·</span>
-                  <span className="text-slate-600">{pilar.pastaPrincipal}</span>
-                </span>
-              ))}
+                  SITEC + Saneamento (+15)
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setClpSimulacaoDeltas({
+                      'acesso-educacao': 15,
+                      'acesso-saude': 15,
+                    })
+                  }
+                  className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors"
+                >
+                  Educação + Saúde (+15)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const todos: Record<string, number> = {};
+                    for (const p of PILARES_CLP_2025_ABAIXO_100) {
+                      todos[p.id] = 15;
+                    }
+                    setClpSimulacaoDeltas(todos);
+                  }}
+                  className="px-2.5 py-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors"
+                >
+                  Choque nos 6 críticos (+15)
+                </button>
+                <button
+                  type="button"
+                  disabled={!simulacaoClp?.ativo}
+                  onClick={() => setClpSimulacaoDeltas({})}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-400 disabled:opacity-45 rounded-lg transition-colors"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Resetar
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div className="overflow-x-auto border border-slate-200 rounded-lg">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
-                  <th className="py-2.5 px-3">Pilar</th>
-                  <th className="py-2.5 px-3">Dimensão</th>
-                  <th className="py-2.5 px-3 text-right">Peso</th>
-                  <th className="py-2.5 px-3 text-right">Ind.</th>
-                  <th className="py-2.5 px-3 text-right">Nota</th>
-                  <th className="py-2.5 px-3 text-right">Colocação</th>
-                  <th className="py-2.5 px-3 text-right">Delta</th>
-                  <th className="py-2.5 px-3">Pasta principal</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {(apenasPilaresClpCriticos
-                  ? PILARES_CLP_2025_ABAIXO_100
-                  : CLP_2025_JOINVILLE.pilares
-                ).map((pilar) => {
-                  const ehSitec = pilar.pastaPrincipal.includes('SITEC');
-                  const critico = pilar.abaixoPosicao100;
-                  return (
-                    <tr
-                      key={pilar.id}
-                      className={
-                        critico
-                          ? 'bg-rose-50/45 hover:bg-rose-50/80 transition-colors'
-                          : 'bg-white hover:bg-slate-50/80 transition-colors'
-                      }
-                    >
-                      <td className="py-2.5 px-3 font-medium text-slate-900">
-                        <div className="flex items-center gap-2">
-                          <span>{pilar.nome}</span>
-                          {critico && (
-                            <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
-                              &gt; 100ª
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {PILARES_CLP_2025_ABAIXO_100.map((pilar) => {
+                const delta = clpSimulacaoDeltas[pilar.id] ?? 0;
+                const maxGanho = Math.min(35, Math.floor(100 - pilar.nota));
+                const notaSim = Math.min(100, pilar.nota + delta);
+                const impactoGeral = delta * (pilar.pesoPct / 100);
+                return (
+                  <div
+                    key={pilar.id}
+                    className={`rounded-lg border p-3.5 space-y-2.5 transition-colors ${
+                      delta > 0
+                        ? 'border-teal-300 bg-teal-50/45'
+                        : 'border-slate-200 bg-slate-50/60'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-slate-900 leading-snug">
+                          {pilar.nome}
+                        </p>
+                        <p className="text-[11px] text-slate-500 tabular-nums">
+                          {pilar.pastaPrincipal} · Peso {formatarNumeroPtBr(pilar.pesoPct, 2)}% ·{' '}
+                          <span className="font-semibold text-rose-700">{pilar.colocacao}º</span>
+                        </p>
+                      </div>
+                      <span className="text-xs font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
+                        {formatarNumeroPtBr(notaSim, 2)}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <input
+                        type="range"
+                        min={0}
+                        max={maxGanho}
+                        step={1}
+                        aria-label={`Simular ganho em ${pilar.nome}`}
+                        value={delta}
+                        onChange={(e) => {
+                          const val = Number(e.target.value);
+                          setClpSimulacaoDeltas((prev) => {
+                            const next = { ...prev };
+                            if (val <= 0) {
+                              delete next[pilar.id];
+                            } else {
+                              next[pilar.id] = val;
+                            }
+                            return next;
+                          });
+                        }}
+                        className="w-full accent-teal-700 cursor-pointer"
+                      />
+                      <div className="flex items-center justify-between text-[11px] tabular-nums">
+                        <span className="text-slate-500">
+                          Atual: {formatarNumeroPtBr(pilar.nota, 2)}
+                        </span>
+                        {delta > 0 ? (
+                          <span className="font-semibold text-emerald-700">
+                            +{delta} pts (+{formatarNumeroPtBr(impactoGeral, 2)} no geral)
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">Sem alteração</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section
+            aria-label="13 pilares do CLP 2025"
+            className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="space-y-0.5">
+                <h2 className="text-base font-semibold text-slate-900">
+                  13 Pilares do CLP 2025 ({CLP_2025_JOINVILLE.edicao})
+                </h2>
+                <p className="text-xs text-slate-600 tabular-nums">
+                  Joinville/SC (IBGE {CLP_2025_JOINVILLE.ibge}) ·{' '}
+                  {CLP_2025_JOINVILLE.totalIndicadores} indicadores ·{' '}
+                  {CLP_2025_JOINVILLE.totalDimensoes} dimensões ·{' '}
+                  {CLP_2025_JOINVILLE.totalMunicipios} municípios avaliados
+                </p>
+              </div>
+
+              <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={() => setApenasPilaresClpCriticos(false)}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                    !apenasPilaresClpCriticos
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Todos ({CLP_2025_JOINVILLE.pilares.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setApenasPilaresClpCriticos(true)}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                    apenasPilaresClpCriticos
+                      ? 'bg-rose-600 text-white shadow-xs'
+                      : 'text-rose-700 hover:text-rose-900'
+                  }`}
+                >
+                  Abaixo da 100ª ({PILARES_CLP_2025_ABAIXO_100.length})
+                </button>
+              </div>
+            </div>
+
+            {/* Faixa de alerta dos 6 pilares abaixo da 100ª posição */}
+            <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-900">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-700 shrink-0" aria-hidden="true" />
+                <span>
+                  {PILARES_CLP_2025_ABAIXO_100.length} pilares abaixo da 100ª posição (prioridade
+                  estratégica)
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {PILARES_CLP_2025_ABAIXO_100.map((pilar) => (
+                  <span
+                    key={pilar.id}
+                    className="inline-flex items-center gap-1 rounded border border-rose-200/90 bg-white px-2 py-0.5 text-[11px] font-medium text-rose-900 tabular-nums"
+                  >
+                    <span>{pilar.nome}</span>
+                    <strong className="font-bold text-rose-700">{pilar.colocacao}º</strong>
+                    <span className="text-slate-400">·</span>
+                    <span className="text-slate-600">{pilar.pastaPrincipal}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                    <th className="py-2.5 px-3">Pilar</th>
+                    <th className="py-2.5 px-3">Dimensão</th>
+                    <th className="py-2.5 px-3 text-right">Peso</th>
+                    <th className="py-2.5 px-3 text-right">Ind.</th>
+                    <th className="py-2.5 px-3 text-right">Nota</th>
+                    <th className="py-2.5 px-3 text-right">Colocação</th>
+                    <th className="py-2.5 px-3 text-right">Delta</th>
+                    <th className="py-2.5 px-3">Pasta principal</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {(apenasPilaresClpCriticos
+                    ? PILARES_CLP_2025_ABAIXO_100
+                    : CLP_2025_JOINVILLE.pilares
+                  ).map((pilar) => {
+                    const ehSitec = pilar.pastaPrincipal.includes('SITEC');
+                    const critico = pilar.abaixoPosicao100;
+                    const deltaSim = clpSimulacaoDeltas[pilar.id] ?? 0;
+                    const notaExibida = Math.min(100, pilar.nota + deltaSim);
+                    return (
+                      <tr
+                        key={pilar.id}
+                        className={
+                          deltaSim > 0
+                            ? 'bg-teal-50/55 hover:bg-teal-50/90 transition-colors'
+                            : critico
+                              ? 'bg-rose-50/45 hover:bg-rose-50/80 transition-colors'
+                              : 'bg-white hover:bg-slate-50/80 transition-colors'
+                        }
+                      >
+                        <td className="py-2.5 px-3 font-medium text-slate-900">
+                          <div className="flex items-center gap-2">
+                            <span>{pilar.nome}</span>
+                            {critico && (
+                              <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900 whitespace-nowrap">
+                                &gt; 100ª
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">
+                          {pilar.dimensao}
+                        </td>
+                        <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
+                          {formatarNumeroPtBr(pilar.pesoPct, 2)}%
+                        </td>
+                        <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
+                          {pilar.numIndicadores}
+                        </td>
+                        <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">
+                          <span>{formatarNumeroPtBr(notaExibida, 2)}</span>
+                          {deltaSim > 0 && (
+                            <span className="ml-1 text-[11px] font-bold text-emerald-700">
+                              (+{deltaSim})
                             </span>
                           )}
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">
-                        {pilar.dimensao}
-                      </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
-                        {formatarNumeroPtBr(pilar.pesoPct, 2)}%
-                      </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
-                        {pilar.numIndicadores}
-                      </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900">
-                        {formatarNumeroPtBr(pilar.nota, 2)}
-                      </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded font-bold border ${
-                            critico
-                              ? 'bg-rose-100 border-rose-300 text-rose-800'
-                              : pilar.colocacao <= 50
-                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                                : 'bg-slate-100 border-slate-200 text-slate-800'
+                        </td>
+                        <td className="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded font-bold border ${
+                              critico
+                                ? 'bg-rose-100 border-rose-300 text-rose-800'
+                                : pilar.colocacao <= 50
+                                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                                  : 'bg-slate-100 border-slate-200 text-slate-800'
+                            }`}
+                          >
+                            {pilar.colocacao}º
+                          </span>
+                        </td>
+                        <td
+                          className={`py-2.5 px-3 text-right tabular-nums font-semibold whitespace-nowrap ${
+                            pilar.delta > 0
+                              ? 'text-emerald-700'
+                              : pilar.delta < 0
+                                ? 'text-rose-700'
+                                : 'text-slate-500'
                           }`}
                         >
-                          {pilar.colocacao}º
-                        </span>
-                      </td>
-                      <td
-                        className={`py-2.5 px-3 text-right tabular-nums font-semibold whitespace-nowrap ${
-                          pilar.delta > 0
-                            ? 'text-emerald-700'
-                            : pilar.delta < 0
-                              ? 'text-rose-700'
-                              : 'text-slate-500'
-                        }`}
-                      >
-                        {pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta}
-                      </td>
-                      <td className="py-2.5 px-3 whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${
-                            ehSitec
-                              ? 'bg-teal-50 border-teal-200 text-teal-800'
-                              : 'bg-slate-50 border-slate-200 text-slate-700'
-                          }`}
-                        >
-                          {pilar.pastaPrincipal}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
+                          {pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta}
+                        </td>
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${
+                              ehSitec
+                                ? 'bg-teal-50 border-teal-200 text-teal-800'
+                                : 'bg-slate-50 border-slate-200 text-slate-700'
+                            }`}
+                          >
+                            {pilar.pastaPrincipal}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       ) : indicadores.length === 0 ? (
         <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
           <div className="flex items-start gap-3">

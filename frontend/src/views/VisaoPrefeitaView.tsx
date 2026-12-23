@@ -5,7 +5,6 @@ import {
   ApiPrefeitaSemaforoPasta,
   SecretariaTipo,
   SemaforoPastaStatus,
-  getConfiguredApiBase,
   getGovernancaPrefeitaOverview,
 } from '../services/api';
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
@@ -18,6 +17,8 @@ import {
 import { MATRIZ_UNIFICADA_RESUMO } from '../data/matrizUnificadaData';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
+import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
+import { OKRS_UPDATED_EVENT } from '../data/okrsLocalStore';
 
 interface VisaoPrefeitaViewProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
@@ -87,9 +88,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
     [cidadeAtiva]
   );
 
-  const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview | null>(() =>
+    buildPrefeitaOverviewLocalFallback()
+  );
+  const [loading, setLoading] = useState<boolean>(false);
   const [erroCarga, setErroCarga] = useState<string | null>(null);
+  const [usandoFallbackLocal, setUsandoFallbackLocal] = useState<boolean>(true);
 
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
   const [filtroStatus, setFiltroStatus] = useState<FiltroSemaforo>('TODOS');
@@ -100,11 +104,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
     try {
       const res = await getGovernancaPrefeitaOverview();
       setDados(res);
+      setUsandoFallbackLocal(false);
     } catch {
-      setDados(null);
-      setErroCarga(
-        `Não foi possível consultar o painel executivo em ${getConfiguredApiBase()}/api/v1/governanca/prefeita-overview. Nenhum dado fictício foi preenchido; verifique se o backend FastAPI está ativo e tente novamente.`
-      );
+      setDados(buildPrefeitaOverviewLocalFallback());
+      setUsandoFallbackLocal(true);
+      setErroCarga(null);
     } finally {
       setLoading(false);
     }
@@ -113,6 +117,17 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   useEffect(() => {
     void carregarVisao();
   }, [carregarVisao]);
+
+  useEffect(() => {
+    if (!usandoFallbackLocal) return;
+    const syncLocal = () => setDados(buildPrefeitaOverviewLocalFallback());
+    window.addEventListener(OKRS_UPDATED_EVENT, syncLocal);
+    window.addEventListener('storage', syncLocal);
+    return () => {
+      window.removeEventListener(OKRS_UPDATED_EVENT, syncLocal);
+      window.removeEventListener('storage', syncLocal);
+    };
+  }, [usandoFallbackLocal]);
 
   const dataEmissao = useMemo(
     () =>
