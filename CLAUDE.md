@@ -76,7 +76,7 @@ npm run build
 
 - **Dados:** ETL dinâmico IBGE + Siconfi (inclui Subfunção 126 TI) sem depender de disco no Render; ingestão em lote; parsers Inep/IDEB, SNIS/SINISA, DataSUS/e-Gestor AB e Anatel; catálogo dos 5.570 municípios; correção de Juiz de Fora/MG (`3136700` → `3136702`).
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
-- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2025 (65), IDGM 2024 (15) e IEGM TCE-SC (7 dimensões, média estadual).
+- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2025 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC (7 dimensões, média estadual).
 - **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.
 - **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
 - **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`).
@@ -88,5 +88,12 @@ npm run build
 1. **Fase 2.8, `frontend/src/utils/eficienciaProxy.ts`:** lente "Eficiência do Gasto (Proxy REM-F)". Entregas de Educação, Saúde e Saneamento normalizadas de 0 a 1, divididas pela receita *per capita* (Siconfi/IBGE). Manter `nota_oficial_remf: null`, exibir `n / N` e deixar claro que é proxy do CitInsight, não a nota da Folha.
 2. **Novos consultores:** calibrar SEFAZ e CAJ em `docs/knowledge/` e em `CONSULTORES_POR_PASTA`, para simular a reunião de colegiado completa.
 3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
+
+## 9. Divergências encontradas na recepção (24/12/2026)
+
+Ainda não corrigidas; remover cada item quando resolver.
+
+- **Regra 1:** nomes "Secretaria de..." ainda aparecem na tela via `pastaNome`, em `frontend/src/data/consultores/*ConsultorData.ts` e `frontend/src/data/okrsLocalStore.ts`; os nomes do seed em `backend/services/governanca_seed.py` têm o mesmo padrão.
+- **Regra 2:** `null` vira `0` em `frontend/src/components/indices/IpsBrasilPanel.tsx` (`valor_atual ?? 0`, na largura das barras) e em `frontend/src/data/citinsightData.ts` (`populacao_ibge ?? 0`).
 
 Atualizar as seções 7 e 8 ao concluir cada fase.
