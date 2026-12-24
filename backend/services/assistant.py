@@ -264,8 +264,11 @@ def _extrair_destaques_playbook(conteudo: str, max_itens: int = 2) -> list[str]:
     return destaques
 
 
+_ARQUIVOS_GUIA_KNOWLEDGE = {"fontes_e_metodologias.md"}
+
+
 def _carregar_base_consolidada_knowledge() -> tuple[list[dict[str, str]], list[str]]:
-    """Carrega todos os arquivos curados em docs/knowledge/*.md para o Orquestrador da Prefeita."""
+    """Carrega todos os playbooks de Pastas em docs/knowledge/*.md para o Orquestrador da Prefeita."""
     resumos: list[dict[str, str]] = []
     arquivos: list[str] = []
     try:
@@ -273,6 +276,8 @@ def _carregar_base_consolidada_knowledge() -> tuple[list[dict[str, str]], list[s
         if not base_dir.is_dir():
             return resumos, arquivos
         for caminho in sorted(base_dir.glob("*.md")):
+            if caminho.name.lower() in _ARQUIVOS_GUIA_KNOWLEDGE:
+                continue
             resolvido = caminho.resolve()
             if not resolvido.is_relative_to(base_dir) or not resolvido.is_file():
                 continue

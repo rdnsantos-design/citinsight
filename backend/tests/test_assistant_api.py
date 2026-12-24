@@ -51,7 +51,9 @@ class TestAssistantServiceFallback(unittest.TestCase):
 
         for doc in (
             "docs/knowledge/sama.md",
+            "docs/knowledge/sed.md",
             "docs/knowledge/seinfra.md",
+            "docs/knowledge/ses.md",
             "docs/knowledge/sitec.md",
         ):
             self.assertIn(doc, resultado["fontes_usadas"])
@@ -59,14 +61,26 @@ class TestAssistantServiceFallback(unittest.TestCase):
         contexto, fontes_ctx = _montar_contexto_e_fontes(MUNICIPIO_IBGE_JOINVILLE, None)
         self.assertEqual(contexto["modo_agente"], "AGENTE_ORQUESTRADOR_PREFEITA")
         self.assertIsNone(contexto["orquestrador_prefeita"]["ouvidoria_2025_resumo"]["recortePorBairro"])
-        self.assertIn("docs/knowledge/sama.md", fontes_ctx)
-        self.assertIn("docs/knowledge/seinfra.md", fontes_ctx)
-        self.assertIn("docs/knowledge/sitec.md", fontes_ctx)
+        pastas_piloto = [
+            item["pasta_sigla"]
+            for item in contexto["orquestrador_prefeita"]["base_documental_pastas_piloto"]
+        ]
+        self.assertEqual(pastas_piloto, ["SAMA", "SED", "SEINFRA", "SES", "SITEC"])
+        for doc in (
+            "docs/knowledge/sama.md",
+            "docs/knowledge/sed.md",
+            "docs/knowledge/seinfra.md",
+            "docs/knowledge/ses.md",
+            "docs/knowledge/sitec.md",
+        ):
+            self.assertIn(doc, fontes_ctx)
 
-    def test_especialistas_sama_seinfra_sitec_carregam_knowledge_em_fontes_usadas(self) -> None:
+    def test_especialistas_pastas_piloto_carregam_knowledge_em_fontes_usadas(self) -> None:
         casos = [
             ("SAMA", "docs/knowledge/sama.md", "17.492"),
+            ("SED", "docs/knowledge/sed.md", "241"),
             ("SEINFRA", "docs/knowledge/seinfra.md", "21.871"),
+            ("SES", "docs/knowledge/ses.md", "198"),
             ("SITEC", "docs/knowledge/sitec.md", "277"),
         ]
         with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):

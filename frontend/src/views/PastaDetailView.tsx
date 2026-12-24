@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
+import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import { PastaConsultorPanel } from '../components/governanca/PastaConsultorPanel';
 import {
   IpaPendenteBadge,
@@ -660,6 +661,12 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
       {/* Aviso discreto de modelo-referência se cidade ativa != Joinville */}
       <AvisoModeloReferenciaBanner />
+
+      {/* Assistente Especialista da Pasta (chips contextuais + histórico na sessão) */}
+      <LowPolyAssistant
+        pastaSigla={siglaNorm}
+        onNavigateOuvidoria={onNavigateOuvidoria}
+      />
 
       {/* 3 Abas Internas */}
       <div

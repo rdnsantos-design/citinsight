@@ -1,14 +1,18 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
+  ChevronDown,
   ChevronUp,
   Compass,
   EyeOff,
   Loader2,
+  MessageSquareText,
   Send,
   Sparkles,
   Target,
+  Trash2,
 } from 'lucide-react';
 import { useCidadeAtiva } from '../../context/CidadeContext';
 import {
@@ -29,6 +33,7 @@ import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
   carregarOkrsLocais,
+  getPastaPorSigla,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
 import {
@@ -43,6 +48,8 @@ import {
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
 
+const PASTAS_COM_PLAYBOOK_DOCUMENTAL = new Set(['SAMA', 'SED', 'SEINFRA', 'SES', 'SITEC']);
+
 export interface LowPolyAssistantProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
@@ -50,11 +57,13 @@ export interface LowPolyAssistantProps {
   pastaSigla?: string | null;
 }
 
-interface RespostaPerguntaLivre {
+interface MensagemSessaoAssistente {
+  id: string;
   pergunta: string;
   resposta: string;
   modo: AssistantChatModo;
   fontesUsadas: string[];
+  horario: string;
 }
 
 type TopicoAssistenteId = 'resumo_dia' | 'cegueira_fepese' | 'onde_focar' | 'escopo_iegm';
@@ -75,6 +84,17 @@ interface RespostaEstruturada {
     acao: () => void;
     primario?: boolean;
   }>;
+}
+
+function formatarHorarioAtual(): string {
+  try {
+    return new Date().toLocaleTimeString('pt-BR', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return '';
+  }
 }
 
 /**
@@ -124,7 +144,7 @@ const LowPolyAvatar: React.FC<{ ativo: boolean }> = ({ ativo }) => {
   );
 };
 
-const CHIPS_PRINCIPAIS: Array<{
+const CHIPS_PREFEITA: Array<{
   id: TopicoAssistenteId;
   label: string;
   icone: React.FC<{ className?: string }>;
@@ -141,11 +161,16 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   pastaSigla = null,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
+  const siglaPastaNorm = pastaSigla ? pastaSigla.trim().toUpperCase() : null;
+  const modoEspecialista = Boolean(siglaPastaNorm);
+
   const [topicoAtivo, setTopicoAtivo] = useState<TopicoAssistenteId | null>(null);
   const [perguntaInput, setPerguntaInput] = useState('');
   const [enviandoPergunta, setEnviandoPergunta] = useState(false);
-  const [respostaLivre, setRespostaLivre] = useState<RespostaPerguntaLivre | null>(null);
+  const [historicoConversa, setHistoricoConversa] = useState<MensagemSessaoAssistente[]>([]);
+  const [conversaExpandida, setConversaExpandida] = useState(true);
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const fimConversaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const sync = () => setOkrs(carregarOkrsLocais());
@@ -157,10 +182,65 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     };
   }, []);
 
+  // Ao trocar de Pasta ou alternar entre Prefeita e Pasta, inicia a sessão contextual limpa
+  useEffect(() => {
+    setHistoricoConversa([]);
+    setTopicoAtivo(null);
+    setPerguntaInput('');
+    setConversaExpandida(true);
+  }, [siglaPastaNorm]);
+
+  useEffect(() => {
+    if (conversaExpandida && historicoConversa.length > 0 && fimConversaRef.current) {
+      fimConversaRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [historicoConversa.length, conversaExpandida]);
+
   const indicesCidade = useMemo(
     () => getIndicesCatalogoParaCidade(cidadeAtiva),
     [cidadeAtiva]
   );
+
+  const contextoPastaAtual = useMemo(() => {
+    if (!siglaPastaNorm) return null;
+    const pastaInfo = getPastaPorSigla(siglaPastaNorm);
+    const consultor = CONSULTORES_POR_PASTA[siglaPastaNorm] ?? null;
+    const ouvidoria = getResumoOuvidoriaPorPasta(siglaPastaNorm);
+    const okrsPasta = okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaPastaNorm);
+    const temPlaybook = PASTAS_COM_PLAYBOOK_DOCUMENTAL.has(siglaPastaNorm);
+    return {
+      sigla: siglaPastaNorm,
+      nome: pastaInfo.nome,
+      consultor,
+      ouvidoria,
+      okrsPasta,
+      temPlaybook,
+    };
+  }, [siglaPastaNorm, okrs]);
+
+  const chipsEspecialistaPasta = useMemo(() => {
+    if (!siglaPastaNorm) return [];
+    return [
+      {
+        id: 'diagnostico_pasta',
+        label: `Diagnóstico da Pasta ${siglaPastaNorm}`,
+        pergunta: `Qual o diagnóstico oficial da Pasta ${siglaPastaNorm} (rankings, Ouvidoria 2025 e painéis)?`,
+        icone: Sparkles,
+      },
+      {
+        id: 'playbook_pasta',
+        label: 'Prioridades e Playbook IPA',
+        pergunta: `Quais são as prioridades IPA, benchmarking e ações recomendadas do playbook da Pasta ${siglaPastaNorm}?`,
+        icone: BookOpen,
+      },
+      {
+        id: 'ouvidoria_okrs_pasta',
+        label: 'Ouvidoria 2025 e Metas',
+        pergunta: `Como a Ouvidoria 2025 impacta a Pasta ${siglaPastaNorm} e quais metas ou OKRs devemos priorizar?`,
+        icone: MessageSquareText,
+      },
+    ];
+  }, [siglaPastaNorm]);
 
   const dadosReais = useMemo(() => {
     const ips = indicesCidade.find((i) => i.id === 'ips-2026');
@@ -201,7 +281,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   }, [indicesCidade, okrs]);
 
   const respostaAtiva: RespostaEstruturada | null = useMemo(() => {
-    if (!topicoAtivo) return null;
+    if (!topicoAtivo || modoEspecialista) return null;
 
     const atalhosBase = [
       ...(onSelectIndice
@@ -410,9 +490,19 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       notaTransparencia: `O CitInsight não substitui a Média de SC (TCE-SC) por nota municipal estimada.${avisoMultiCidade}`,
       atalhos: atalhosBase,
     };
-  }, [topicoAtivo, ehJoinville, cidadeAtiva, dadosReais, indicesCidade.length, onSelectIndice, onSelectPasta, onNavigateOuvidoria]);
+  }, [
+    topicoAtivo,
+    modoEspecialista,
+    ehJoinville,
+    cidadeAtiva,
+    dadosReais,
+    indicesCidade.length,
+    onSelectIndice,
+    onSelectPasta,
+    onNavigateOuvidoria,
+  ]);
 
-  const gerarFallbackLocal = (pergunta: string): RespostaPerguntaLivre => {
+  const gerarFallbackLocal = (pergunta: string): Omit<MensagemSessaoAssistente, 'id' | 'horario'> => {
     const norm = pergunta
       .toLowerCase()
       .normalize('NFD')
@@ -427,32 +517,102 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       };
     }
 
-    const siglaDetectada =
-      pastaSigla?.trim().toUpperCase() ||
+    const siglaAlvo =
+      siglaPastaNorm ||
       Object.keys(CONSULTORES_POR_PASTA).find((sigla) =>
         new RegExp(`\\b${sigla.toLowerCase()}\\b`).test(norm)
       ) ||
       null;
 
-    if (siglaDetectada && CONSULTORES_POR_PASTA[siglaDetectada]) {
-      const consultor = CONSULTORES_POR_PASTA[siglaDetectada];
-      const ouvPasta = getResumoOuvidoriaPorPasta(siglaDetectada);
-      const linhasDiag = consultor.diagnostico
-        .slice(0, 3)
-        .map((d) => `• ${d.label}: ${d.valor !== null ? d.valor : 'sem dado municipal (null)'}`);
+    if (siglaAlvo) {
+      const consultor = CONSULTORES_POR_PASTA[siglaAlvo] ?? null;
+      const ouvPasta = getResumoOuvidoriaPorPasta(siglaAlvo);
+      const okrsPasta = okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaAlvo);
+      const docConhecimento = PASTAS_COM_PLAYBOOK_DOCUMENTAL.has(siglaAlvo)
+        ? `docs/knowledge/${siglaAlvo.toLowerCase()}.md`
+        : null;
+
+      if (consultor) {
+        const fontes = [
+          `Consultor IPA ${consultor.pastaSigla}`,
+          'Ouvidoria 2025 (Joinville)',
+          ...(docConhecimento ? [docConhecimento] : []),
+        ];
+
+        if (norm.includes('playbook') || norm.includes('benchmark') || norm.includes('ipa') || norm.includes('priorid')) {
+          const itensQ1 = consultor.matrizIpa
+            .filter((m) => m.quadrante === 'Q1')
+            .map((m) => m.indicador);
+          const eixos = consultor.playbook
+            .slice(0, 2)
+            .map((e) => `• ${e.titulo} (${e.prazoSugerido ?? 'contínuo'}): ${e.acoes[0]}`);
+          const refs = consultor.benchmarking
+            .map((b) => `${b.cidade}/${b.uf}`)
+            .join(', ');
+          return {
+            pergunta,
+            modo: 'FALLBACK_DETERMINISTICO',
+            resposta: [
+              `Especialista da Pasta ${consultor.pastaSigla} · Prioridades IPA e Playbook:`,
+              itensQ1.length > 0
+                ? `• Foco imediato (Q1): ${itensQ1.join(' · ')}.`
+                : '• Sem itens com nota completa em Q1 (itens sem dado seguem como null).',
+              ...eixos,
+              `• Benchmarking de referência: ${refs} (resultados numéricos pendentes de pesquisa mantidos como null).`,
+            ].join('\n'),
+            fontesUsadas: fontes,
+          };
+        }
+
+        if (norm.includes('ouvidoria') || norm.includes('meta') || norm.includes('okr')) {
+          const linhaOuv =
+            ouvPasta.volumePrimeiroDespacho !== null
+              ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · ${ouvPasta.posicaoRankingPastas}º lugar entre as Pastas; recortePorBairro: null).`
+              : '• Ouvidoria 2025: sem registro nominal separado no consolidado anual (null).';
+          const okrsSugeridos = consultor.okrsSugeridos
+            .slice(0, 2)
+            .map((o, idx) => `• OKR sugerido ${idx + 1} (${o.quadranteOrigem}): ${o.objetivo}`);
+          return {
+            pergunta,
+            modo: 'FALLBACK_DETERMINISTICO',
+            resposta: [
+              `Especialista da Pasta ${consultor.pastaSigla} · Ouvidoria 2025 e Metas:`,
+              linhaOuv,
+              `• Carteira local da Pasta: ${okrsPasta.length} OKR(s) salvo(s) na aba Metas e Projetos.`,
+              ...okrsSugeridos,
+            ].join('\n'),
+            fontesUsadas: fontes,
+          };
+        }
+
+        const linhasDiag = consultor.diagnostico
+          .slice(0, 3)
+          .map((d) => `• ${d.label}: ${d.valor !== null ? d.valor : 'sem dado municipal (null)'}`);
+        const linhaOuv =
+          ouvPasta.volumePrimeiroDespacho !== null
+            ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · recortePorBairro: null).`
+            : '• Ouvidoria 2025: sem registro nominal separado no consolidado (null).';
+        return {
+          pergunta,
+          modo: 'FALLBACK_DETERMINISTICO',
+          resposta: [
+            `Especialista da Pasta ${consultor.pastaSigla} · Diagnóstico oficial:`,
+            ...linhasDiag,
+            linhaOuv,
+          ].join('\n'),
+          fontesUsadas: fontes,
+        };
+      }
+
       const linhaOuv =
         ouvPasta.volumePrimeiroDespacho !== null
-          ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · sem recorte por bairro: null).`
-          : '• Ouvidoria 2025: sem registro nominal separado no consolidado (null).';
+          ? `Na Ouvidoria 2025, a Pasta ${siglaAlvo} registrou ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · recortePorBairro: null).`
+          : `A Pasta ${siglaAlvo} não possui registro nominal separado na Ouvidoria 2025 (null).`;
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: [
-          `Resumo oficial da Pasta ${consultor.pastaSigla} (${consultor.pastaNome}):`,
-          ...linhasDiag,
-          linhaOuv,
-        ].join('\n'),
-        fontesUsadas: [`Consultor IPA ${consultor.pastaSigla}`, 'Ouvidoria 2025 (Joinville)'],
+        resposta: `Especialista da Pasta ${siglaAlvo}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental em docs/knowledge (status: null). ${linhaOuv} OKRs ativos da Pasta: ${okrsPasta.length}.`,
+        fontesUsadas: ['Ouvidoria 2025 (Joinville)', 'Catálogo de Pastas CitInsight'],
       };
     }
 
@@ -467,7 +627,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `A Ouvidoria 2025 de Joinville registrou ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(OUVIDORIA_2025_RESUMO.respondidosPct, 2)}% respondidos), sendo 31.113 reclamações e 12.495 denúncias.\nSEINFRA, SAMA e SES concentram 65,9% (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos) no 1º despacho. O relatório anual não traz recorte por bairro (recortePorBairro: null).`,
+        resposta: `Orquestrador da Prefeita · Ouvidoria 2025 de Joinville: ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(OUVIDORIA_2025_RESUMO.respondidosPct, 2)}% respondidos), sendo 31.113 reclamações e 12.495 denúncias.\nAs Pastas SEINFRA, SAMA e SES concentram 65,9% (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos) no 1º despacho. O relatório anual não traz recorte por bairro (recortePorBairro: null).`,
         fontesUsadas: ['Ouvidoria 2025 (Joinville)'],
       };
     }
@@ -476,7 +636,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `No IEGM 2024, a base oficial traz apenas a Média de SC (TCE-SC): ${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'}. Não há nota municipal individual de Joinville disponível na base atual (null).`,
+        resposta: `Orquestrador da Prefeita · No IEGM 2024, a base oficial traz apenas a Média de SC (TCE-SC): ${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'}. Não há nota municipal individual de Joinville disponível na base atual (null).`,
         fontesUsadas: ['IEGM 2024 (Média de SC · TCE-SC)'],
       };
     }
@@ -495,7 +655,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Prioridades objetivas no CLP 2025 (${CLP_2025_JOINVILLE.geral.colocacao}º geral · ${dadosReais.totalPilaresCriticosClp} pilares abaixo da 100ª posição):\n${pilares}`,
+        resposta: `Orquestrador da Prefeita · Prioridades objetivas no CLP 2025 (${CLP_2025_JOINVILLE.geral.colocacao}º geral · ${dadosReais.totalPilaresCriticosClp} pilares abaixo da 100ª posição):\n${pilares}`,
         fontesUsadas: ['CLP 2025 (6ª Edição)'],
       };
     }
@@ -504,40 +664,61 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       pergunta,
       modo: 'FALLBACK_DETERMINISTICO',
       resposta: [
-        `Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2025 em #${CLP_2025_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
+        `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2025 em #${CLP_2025_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
         `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) e há ${dadosReais.totalOkrs} metas ativas. IGMA, REM-F e nota municipal do IEGM seguem indisponíveis (null).`,
       ].join('\n'),
       fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2025', 'Ouvidoria 2025 (Joinville)'],
     };
   };
 
-  const handleEnviarPergunta = async (event: React.FormEvent) => {
-    event.preventDefault();
-    const textoLimpo = perguntaInput.trim();
+  const executarPergunta = async (textoBruto: string) => {
+    const textoLimpo = textoBruto.trim();
     if (textoLimpo.length < 2 || enviandoPergunta) return;
 
     setTopicoAtivo(null);
+    setConversaExpandida(true);
     setEnviandoPergunta(true);
+
+    const idMensagem = `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const horario = formatarHorarioAtual();
 
     try {
       const resp = await enviarPerguntaAssistente({
         cidade_ibge: cidadeAtiva.codigoIbge || '4209102',
-        pasta_sigla: pastaSigla ?? null,
+        pasta_sigla: siglaPastaNorm,
         pergunta: textoLimpo,
       });
-      setRespostaLivre({
-        pergunta: textoLimpo,
-        resposta: resp.resposta,
-        modo: resp.modo,
-        fontesUsadas: resp.fontes_usadas,
-      });
+      setHistoricoConversa((prev) => [
+        ...prev,
+        {
+          id: idMensagem,
+          pergunta: textoLimpo,
+          resposta: resp.resposta,
+          modo: resp.modo,
+          fontesUsadas: resp.fontes_usadas,
+          horario,
+        },
+      ]);
       setPerguntaInput('');
     } catch {
-      setRespostaLivre(gerarFallbackLocal(textoLimpo));
+      const fallback = gerarFallbackLocal(textoLimpo);
+      setHistoricoConversa((prev) => [
+        ...prev,
+        {
+          id: idMensagem,
+          ...fallback,
+          horario,
+        },
+      ]);
       setPerguntaInput('');
     } finally {
       setEnviandoPergunta(false);
     }
+  };
+
+  const handleEnviarPergunta = async (event: React.FormEvent) => {
+    event.preventDefault();
+    await executarPergunta(perguntaInput);
   };
 
   const corValorDestaque = (destaque?: LinhaResposta['destaque']) => {
@@ -553,22 +734,34 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     }
   };
 
-  const modoHeaderLlm = respostaLivre?.modo === 'LLM';
+  const ultimaMensagem =
+    historicoConversa.length > 0 ? historicoConversa[historicoConversa.length - 1] : null;
+  const modoHeaderLlm = ultimaMensagem?.modo === 'LLM';
 
   return (
     <section
-      aria-label="Assistente Executivo CitInsight"
+      aria-label={
+        modoEspecialista
+          ? `Assistente Especialista da Pasta ${siglaPastaNorm}`
+          : 'Assistente Executivo CitInsight'
+      }
       className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden"
     >
       {/* Hero horizontal compacto */}
       <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4">
         <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
-          <LowPolyAvatar ativo={topicoAtivo !== null || respostaLivre !== null || enviandoPergunta} />
+          <LowPolyAvatar
+            ativo={
+              topicoAtivo !== null || historicoConversa.length > 0 || enviandoPergunta
+            }
+          />
 
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight">
-                Assistente Executivo CitInsight
+                {modoEspecialista
+                  ? `Especialista da Pasta ${siglaPastaNorm}`
+                  : 'Assistente Executivo CitInsight'}
               </h2>
               <span
                 className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
@@ -579,6 +772,17 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               >
                 {modoHeaderLlm ? 'Consultor IA' : 'Dados oficiais'}
               </span>
+              {modoEspecialista ? (
+                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
+                  {contextoPastaAtual?.temPlaybook
+                    ? 'Playbook documental ativo'
+                    : 'Base oficial da Pasta'}
+                </span>
+              ) : (
+                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
+                  Orquestrador da Prefeita
+                </span>
+              )}
               {!ehJoinville && (
                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">
                   Governança em modelo-referência (Joinville)
@@ -586,7 +790,37 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               )}
             </div>
 
-            {ehJoinville ? (
+            {modoEspecialista && contextoPastaAtual ? (
+              <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
+                {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho !== null ? (
+                  <>
+                    <strong className="font-semibold text-slate-900">
+                      {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho.toLocaleString('pt-BR')}{' '}
+                      manifestações
+                    </strong>{' '}
+                    na Ouvidoria 2025 (
+                    {formatarNumeroPtBr(contextoPastaAtual.ouvidoria.percentualTotal, 2)}%),{' '}
+                  </>
+                ) : (
+                  <>Ouvidoria 2025 sem registro nominal separado (null), </>
+                )}
+                {contextoPastaAtual.consultor ? (
+                  <>
+                    <strong className="font-semibold text-teal-800">
+                      Consultor IPA calibrado
+                    </strong>{' '}
+                    ({contextoPastaAtual.consultor.coberturaFepese.semDado}/
+                    {contextoPastaAtual.consultor.coberturaFepese.totalIndicadores} sem painel) e{' '}
+                  </>
+                ) : (
+                  <>Consultor IPA ainda pendente e </>
+                )}
+                <strong className="font-semibold text-slate-900">
+                  {contextoPastaAtual.okrsPasta.length} OKR(s) ativos
+                </strong>{' '}
+                nesta Pasta.
+              </p>
+            ) : ehJoinville ? (
               <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
                 Joinville/SC ocupa{' '}
                 <strong className="font-semibold text-slate-900">#35 no IPS 2026</strong> (
@@ -620,34 +854,49 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               </p>
             )}
 
-            {/* 3 chips rápidos */}
+            {/* Chips contextuais (Prefeita vs Especialista da Pasta) */}
             <div className="pt-1 flex flex-wrap items-center gap-2">
-              {CHIPS_PRINCIPAIS.map((chip) => {
-                const Icone = chip.icone;
-                const selecionado = topicoAtivo === chip.id;
-                return (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    aria-expanded={selecionado}
-                    onClick={() => {
-                      setRespostaLivre(null);
-                      setTopicoAtivo((atual) => (atual === chip.id ? null : chip.id));
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                      selecionado
-                        ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900'
-                    }`}
-                  >
-                    <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    {chip.label}
-                  </button>
-                );
-              })}
+              {modoEspecialista
+                ? chipsEspecialistaPasta.map((chip) => {
+                    const Icone = chip.icone;
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        disabled={enviandoPergunta}
+                        onClick={() => void executarPergunta(chip.pergunta)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900 disabled:opacity-50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
+                      >
+                        <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        {chip.label}
+                      </button>
+                    );
+                  })
+                : CHIPS_PREFEITA.map((chip) => {
+                    const Icone = chip.icone;
+                    const selecionado = topicoAtivo === chip.id;
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        aria-expanded={selecionado}
+                        onClick={() => {
+                          setTopicoAtivo((atual) => (atual === chip.id ? null : chip.id));
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                          selecionado
+                            ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900'
+                        }`}
+                      >
+                        <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        {chip.label}
+                      </button>
+                    );
+                  })}
             </div>
 
-            {/* Campo discreto de pergunta livre (Fase 2.1 com fallback automático) */}
+            {/* Campo de pergunta livre com histórico na sessão */}
             <form
               onSubmit={(e) => void handleEnviarPergunta(e)}
               className="pt-1.5 flex items-center gap-2 max-w-2xl"
@@ -658,8 +907,16 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                 onChange={(e) => setPerguntaInput(e.target.value)}
                 maxLength={500}
                 disabled={enviandoPergunta}
-                aria-label="Pergunte sobre a cidade ou esta Pasta"
-                placeholder="Pergunte sobre a cidade ou esta Pasta..."
+                aria-label={
+                  modoEspecialista
+                    ? `Pergunte ao Especialista da Pasta ${siglaPastaNorm}`
+                    : 'Pergunte sobre a cidade ou cruze dados entre Pastas'
+                }
+                placeholder={
+                  modoEspecialista
+                    ? `Pergunte ao Especialista da Pasta ${siglaPastaNorm}...`
+                    : 'Pergunte sobre a cidade ou cruze dados entre Pastas...'
+                }
                 className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600 transition-colors"
               />
               <button
@@ -684,56 +941,111 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         </div>
       </div>
 
-      {/* Painel de resposta da pergunta livre */}
-      {respostaLivre && (
-        <div className="border-t border-slate-200 bg-slate-50/70 px-4 sm:px-5 py-4 space-y-3">
-          <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
-                    respostaLivre.modo === 'LLM'
-                      ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
-                      : 'border-teal-200 bg-teal-50 text-teal-800'
-                  }`}
-                >
-                  {respostaLivre.modo === 'LLM' ? 'Consultor IA' : 'Dados oficiais'}
+      {/* Histórico de conversa da sessão */}
+      {historicoConversa.length > 0 && (
+        <div className="border-t border-slate-200 bg-slate-50/70">
+          <div className="px-4 sm:px-5 py-2.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-semibold text-slate-800">
+                Conversa na sessão ({historicoConversa.length})
+              </span>
+              {modoEspecialista && (
+                <span className="font-mono text-[11px] text-teal-800 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5">
+                  Pasta {siglaPastaNorm}
                 </span>
-                <p className="text-xs font-medium text-slate-500 truncate">
-                  Pergunta: <span className="text-slate-800">{respostaLivre.pergunta}</span>
-                </p>
-              </div>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => setRespostaLivre(null)}
-              aria-label="Recolher resposta"
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-              Recolher
-            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setHistoricoConversa([])}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-rose-700 bg-white border border-slate-200 hover:border-rose-200 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                Limpar
+              </button>
+              <button
+                type="button"
+                onClick={() => setConversaExpandida((v) => !v)}
+                aria-expanded={conversaExpandida}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                {conversaExpandida ? (
+                  <>
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    Recolher
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    Expandir
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
-          <div className="bg-white border border-slate-200/90 rounded-lg px-4 py-3 space-y-1.5 text-xs text-slate-800 leading-relaxed">
-            {respostaLivre.resposta
-              .split('\n')
-              .filter((linha) => linha.trim().length > 0)
-              .map((linha, idx) => (
-                <p key={idx}>{linha}</p>
+          {conversaExpandida && (
+            <div className="px-4 sm:px-5 py-4 space-y-4 max-h-96 overflow-y-auto">
+              {historicoConversa.map((item) => (
+                <div key={item.id} className="space-y-2">
+                  {/* Pergunta do gestor */}
+                  <div className="flex justify-end">
+                    <div className="max-w-2xl rounded-xl rounded-tr-xs bg-teal-700 text-white px-3.5 py-2 text-xs leading-relaxed shadow-2xs">
+                      <p>{item.pergunta}</p>
+                      {item.horario && (
+                        <p className="mt-1 text-[10px] text-teal-100/80 text-right tabular-nums">
+                          {item.horario}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Resposta do Assistente */}
+                  <div className="max-w-3xl bg-white border border-slate-200/90 rounded-xl rounded-tl-xs px-4 py-3 space-y-2 shadow-2xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 text-[10px] font-semibold rounded border whitespace-nowrap ${
+                          item.modo === 'LLM'
+                            ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
+                            : 'border-teal-200 bg-teal-50 text-teal-800'
+                        }`}
+                      >
+                        {item.modo === 'LLM' ? 'Consultor IA' : 'Dados oficiais'}
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        {modoEspecialista
+                          ? `Especialista · Pasta ${siglaPastaNorm}`
+                          : 'Orquestrador da Prefeita'}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5 text-xs text-slate-800 leading-relaxed">
+                      {item.resposta
+                        .split('\n')
+                        .filter((linha) => linha.trim().length > 0)
+                        .map((linha, idx) => (
+                          <p key={idx}>{linha}</p>
+                        ))}
+                    </div>
+
+                    {item.fontesUsadas.length > 0 && (
+                      <p className="pt-1.5 border-t border-slate-100 text-[11px] text-slate-500">
+                        <strong className="font-medium text-slate-600">Fontes consultadas:</strong>{' '}
+                        {item.fontesUsadas.join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                </div>
               ))}
-          </div>
-
-          {respostaLivre.fontesUsadas.length > 0 && (
-            <p className="text-[11px] text-slate-500">
-              <strong className="font-medium text-slate-600">Fontes consultadas:</strong>{' '}
-              {respostaLivre.fontesUsadas.join(' · ')}
-            </p>
+              <div ref={fimConversaRef} />
+            </div>
           )}
         </div>
       )}
 
-      {/* Painel de conversa guiada (expansível sob demanda) */}
+      {/* Painel de conversa guiada dos chips da Visão da Prefeita */}
       {respostaAtiva && (
         <div className="border-t border-slate-200 bg-slate-50/70 px-4 sm:px-5 py-4 space-y-4">
           <div className="flex items-start justify-between gap-3">
