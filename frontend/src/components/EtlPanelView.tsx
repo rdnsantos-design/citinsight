@@ -124,7 +124,13 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
       await onRefresh();
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
-      if (msg.includes('HTTP 401') || msg.includes('HTTP 403')) {
+      if (msg.includes('HTTP 503')) {
+        setAviso({
+          tipo: 'auth',
+          mensagem:
+            'Carga de dados desativada neste servidor: defina ETL_ADMIN_TOKEN nas variáveis de ambiente do Render para liberá-la.',
+        });
+      } else if (msg.includes('HTTP 401') || msg.includes('HTTP 403')) {
         setAviso({
           tipo: 'auth',
           mensagem:
@@ -221,7 +227,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               onChange={(e) => handleTokenChange(e.target.value)}
               placeholder={
                 etlTokenRequerido
-                  ? 'Obrigatório neste servidor (ETL_ADMIN_TOKEN ativo)'
+                  ? 'Obrigatório neste servidor'
                   : 'Opcional localmente (obrigatório quando ETL_ADMIN_TOKEN estiver definido)'
               }
               className="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600"
@@ -229,7 +235,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
             <p className="text-[11px] text-slate-500">
               {etlTokenRequerido
                 ? 'Proteção ativa no servidor: consultas GET seguem abertas, mas POST /api/v1/etl/executar valida X-ETL-Token.'
-                : 'Leitura sempre aberta. Em produção (Render), defina ETL_ADMIN_TOKEN nas variáveis de ambiente para proteger disparos.'}
+                : 'Uso local: o token é opcional. No servidor publicado, a carga só funciona com ETL_ADMIN_TOKEN definido.'}
             </p>
           </div>
 
