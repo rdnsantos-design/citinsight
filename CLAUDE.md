@@ -72,7 +72,7 @@ npm run build
 - **Administração Indireta (4):** CAJ, DETRANS, HMSJ, IPREVILLE.
 - **Atribuição:** 1 responsável principal (`secretaria_responsavel_id`) + 0..N corresponsáveis (`secretarias_corresponsaveis`).
 
-## 7. Estado atual (concluído até a Fase 2.7)
+## 7. Estado atual (concluído até a Fase 2.8)
 
 - **Dados:** ETL dinâmico IBGE + Siconfi (inclui Subfunção 126 TI) sem depender de disco no Render; ingestão em lote; parsers Inep/IDEB, SNIS/SINISA, DataSUS/e-Gestor AB e Anatel; catálogo dos 5.570 municípios; correção de Juiz de Fora/MG (`3136700` → `3136702`).
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
@@ -81,11 +81,12 @@ npm run build
 - **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
 - **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`).
 - **Pastas piloto calibradas (5):** SAMA, SEINFRA, SITEC, SES e SED.
+- **Eficiência do Gasto (Fase 2.8):** `frontend/src/utils/eficienciaProxy.ts` + `EficienciaGastoView.tsx`, em Comparar Cidades. Pontos de entrega (média de IDEB anos iniciais ÷ 10, atenção básica ÷ 100 e esgoto ÷ 100) por R$ 1.000 de receita/hab. Escala fixa, mesmo ano-base para todas as cidades e `null` se faltar qualquer insumo. `nota_oficial_remf` é sempre `null`. Ainda não alimenta o Assistente IA.
 - **UX:** índices em linguagem leiga, mantendo sigla e ano-base, e Radar Comparativo por temas/Pastas.
 
 ## 8. Roadmap
 
-1. **Fase 2.8, `frontend/src/utils/eficienciaProxy.ts`:** lente "Eficiência do Gasto (Proxy REM-F)". Entregas de Educação, Saúde e Saneamento normalizadas de 0 a 1, divididas pela receita *per capita* (Siconfi/IBGE). Manter `nota_oficial_remf: null`, exibir `n / N` e deixar claro que é proxy do CitInsight, não a nota da Folha.
+1. **Dados oficiais para a Proxy REM-F:** conferir o ano-base na fonte e carregar IDEB, atenção básica e esgoto das 22 cidades da faixa que ainda não têm (hoje `n = 10 / N = 32`).
 2. **Novos consultores:** calibrar SEFAZ e CAJ em `docs/knowledge/` e em `CONSULTORES_POR_PASTA`, para simular a reunião de colegiado completa.
 3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
 
