@@ -1195,10 +1195,20 @@ export async function getIegmPlanilhaResumo(
 
 export type AssistantChatModo = 'LLM' | 'FALLBACK_DETERMINISTICO';
 
+export interface AssistantPrioridadeContextoItem {
+  indicador: string;
+  pasta: string;
+  score_final: number | null;
+  faixa: string;
+  pesos_aplicados: string;
+  posicao_oficial: string;
+}
+
 export interface AssistantChatPayload {
   cidade_ibge: string;
   pasta_sigla?: string | null;
   pergunta: string;
+  prioridades_contexto?: AssistantPrioridadeContextoItem[];
 }
 
 export interface AssistantChatResponse {
@@ -1214,17 +1224,22 @@ export async function enviarPerguntaAssistente(
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 14000);
   try {
+    const corpo: Record<string, unknown> = {
+      cidade_ibge: payload.cidade_ibge,
+      pasta_sigla: payload.pasta_sigla ?? null,
+      pergunta: payload.pergunta,
+    };
+    if (payload.prioridades_contexto && payload.prioridades_contexto.length > 0) {
+      corpo.prioridades_contexto = payload.prioridades_contexto;
+    }
+
     const res = await fetch(`${base}/api/v1/assistant/chat`, {
       method: 'POST',
       signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        cidade_ibge: payload.cidade_ibge,
-        pasta_sigla: payload.pasta_sigla ?? null,
-        pergunta: payload.pergunta,
-      }),
+      body: JSON.stringify(corpo),
     });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);

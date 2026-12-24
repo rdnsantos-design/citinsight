@@ -211,6 +211,79 @@ def _anexar_fontes_unicas(destino: list[str], novas: list[str]) -> list[str]:
     return destino
 
 
+def _limpar_texto_curto(valor: Any, max_len: int) -> str:
+    if not isinstance(valor, str):
+        return ""
+    limpo = re.sub(r"\s+", " ", valor).strip()
+    return limpo[:max_len]
+
+
+def _sanitizar_prioridades_contexto(
+    prioridades_contexto: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    """Sanitiza até 5 itens pré-calculados de prioridade sem converter score_final null em zero."""
+    if not prioridades_contexto or not isinstance(prioridades_contexto, list):
+        return []
+    itens: list[dict[str, Any]] = []
+    for bruto in prioridades_contexto[:5]:
+        if not isinstance(bruto, dict):
+            continue
+        indicador = _limpar_texto_curto(bruto.get("indicador"), 220)
+        pasta = _limpar_texto_curto(bruto.get("pasta"), 40)
+        if not indicador or not pasta:
+            continue
+        score_raw = bruto.get("score_final")
+        score_final: float | None = None
+        if isinstance(score_raw, (int, float)) and not isinstance(score_raw, bool):
+            score_num = float(score_raw)
+            if 0.0 <= score_num <= 100.0:
+                score_final = round(score_num, 1)
+        faixa = _limpar_texto_curto(bruto.get("faixa"), 40) or (
+            "Sem dados" if score_final is None else "Prioridade"
+        )
+        pesos_aplicados = _limpar_texto_curto(bruto.get("pesos_aplicados"), 60) or "45/30/25"
+        posicao_oficial = _limpar_texto_curto(bruto.get("posicao_oficial"), 180)
+        itens.append(
+            {
+                "indicador": indicador,
+                "pasta": pasta,
+                "score_final": score_final,
+                "faixa": faixa,
+                "pesos_aplicados": pesos_aplicados,
+                "posicao_oficial": posicao_oficial,
+            }
+        )
+    return itens
+
+
+def _formatar_score_ptbr(score: float | None) -> str:
+    if score is None:
+        return "null (Sem dados)"
+    return f"{score:.1f}".replace(".", ",")
+
+
+def _formatar_bloco_prioridades_prompt(
+    prioridades: list[dict[str, Any]],
+    pasta_sigla: str | None,
+) -> str:
+    escopo = f"Pasta {pasta_sigla}" if pasta_sigla else "Cidade de Joinville (Top 5 Prioridades)"
+    linhas = [
+        f"\n\nRanking pré-calculado de Score de Prioridade Executiva (0–100) — {escopo} (FONTE ÚNICA DA VERDADE):",
+        "Instrução obrigatória: ao responder perguntas sobre prioridades, foco executivo ou por onde começar, "
+        "RESPEITE EXATAMENTE a ordem numérica e os scores abaixo (sem recalcular nem alterar números). "
+        "Explique brevemente os pesos aplicados: 45% Gap de Performance / 30% Importância IPA / 25% Pressão de Ouvidoria, "
+        "ou redistribuição automática 60% Performance / 40% IPA quando ouvidoriaNull: true (nunca convertendo null em zero).",
+    ]
+    for idx, item in enumerate(prioridades, start=1):
+        pos = f" · {item['posicao_oficial']}" if item["posicao_oficial"] else ""
+        linhas.append(
+            f"{idx}. [Pasta {item['pasta']}] {item['indicador']} — "
+            f"Score {_formatar_score_ptbr(item['score_final'])} "
+            f"({item['faixa']} · pesos {item['pesos_aplicados']}{pos})"
+        )
+    return "\n".join(linhas)
+
+
 def _carregar_documento_pasta(pasta_sigla: str) -> tuple[str | None, str | None]:
     """Carrega com segurança docs/knowledge/{pasta_sigla.lower()}.md quando existir."""
     if not _PASTA_SIGLA_REGEX.fullmatch(pasta_sigla):
@@ -298,15 +371,24 @@ def _carregar_base_consolidada_knowledge() -> tuple[list[dict[str, str]], list[s
     return resumos, arquivos
 
 
-def _montar_system_prompt(pasta_sigla: str | None) -> str:
-    if pasta_sigla:
-        return SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
-    return SYSTEM_PROMPT + PROMPT_MODO_ORQUESTRADOR
+def _montar_system_prompt(
+    pasta_sigla: str | None,
+    prioridades_contexto: list[dict[str, Any]] | None = None,
+) -> str:
+    base = (
+        SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
+        if pasta_sigla
+        else SYSTEM_PROMPT + PROMPT_MODO_ORQUESTRADOR
+    )
+    if prioridades_contexto:
+        base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
+    return base
 
 
 def _montar_contexto_e_fontes(
     cidade_ibge: str,
     pasta_sigla: str | None,
+    prioridades_contexto: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     eh_joinville = cidade_ibge == MUNICIPIO_IBGE_JOINVILLE
     if not eh_joinville:
@@ -370,6 +452,14 @@ def _montar_contexto_e_fontes(
         }
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
 
+    if prioridades_contexto:
+        contexto["prioridades_score_ipa"] = {
+            "formula_com_ouvidoria": "45% Performance / 30% IPA / 25% Ouvidoria",
+            "formula_ouvidoria_null": "60% Performance / 40% IPA (ouvidoriaNull: true)",
+            "ranking": prioridades_contexto,
+        }
+        _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
+
     return contexto, fontes
 
 
@@ -414,6 +504,7 @@ def _chamar_gemini(
     contexto: dict[str, Any],
     api_key: str,
     pasta_sigla: str | None = None,
+    prioridades_contexto: list[dict[str, Any]] | None = None,
 ) -> str | None:
     modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
@@ -424,7 +515,7 @@ def _chamar_gemini(
     body = json.dumps(
         {
             "system_instruction": {
-                "parts": [{"text": _montar_system_prompt(pasta_sigla)}],
+                "parts": [{"text": _montar_system_prompt(pasta_sigla, prioridades_contexto)}],
             },
             "contents": [
                 {
@@ -487,10 +578,22 @@ def _chamar_gemini(
     return None
 
 
+def _formatar_linhas_prioridades_fallback(prioridades: list[dict[str, Any]], max_itens: int = 5) -> list[str]:
+    linhas: list[str] = []
+    for idx, item in enumerate(prioridades[:max_itens], start=1):
+        pos = f" · {item['posicao_oficial']}" if item["posicao_oficial"] else ""
+        linhas.append(
+            f"• {idx}º [{item['pasta']}] {item['indicador']} — Score {_formatar_score_ptbr(item['score_final'])} "
+            f"({item['faixa']} · {item['pesos_aplicados']}{pos})"
+        )
+    return linhas
+
+
 def _gerar_resposta_deterministica(
     cidade_ibge: str,
     pasta_sigla: str | None,
     pergunta: str,
+    prioridades_contexto: list[dict[str, Any]] | None = None,
 ) -> tuple[str, list[str]]:
     if cidade_ibge != MUNICIPIO_IBGE_JOINVILLE:
         return (
@@ -507,26 +610,42 @@ def _gerar_resposta_deterministica(
         info = CONTEXTO_PASTAS.get(pasta_sigla)
         if info:
             partes = [f"Agente Especialista · Pasta {pasta_sigla} ({info['nome']}):"]
+            if prioridades_contexto:
+                partes.append(
+                    "• Ranking de Prioridade (0–100 · pesos 45% Performance / 30% IPA / 25% Ouvidoria, ou 60/40 quando ouvidoriaNull: true):"
+                )
+                partes.extend(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
             if "rankings" in info:
                 partes.append(f"• Rankings: {info['rankings']}")
             if "ouvidoria_2025" in info:
                 partes.append(f"• Ouvidoria 2025: {info['ouvidoria_2025']}")
             if "fepese" in info:
                 partes.append(f"• Acompanhamento operacional: {info['fepese']}")
-            if "prioridades" in info:
+            if "prioridades" in info and not prioridades_contexto:
                 partes.append(f"• Onde focar: {info['prioridades']}")
             if conteudo_doc:
                 destaques = _extrair_destaques_playbook(conteudo_doc, max_itens=2)
                 if destaques:
                     partes.append(f"• Playbook técnico ({arquivo_doc}): {' | '.join(destaques)}")
             fontes = list(info.get("fontes", ["Dados oficiais CitInsight"]))
+            if prioridades_contexto:
+                _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
             if arquivo_doc:
                 _anexar_fontes_unicas(fontes, [arquivo_doc])
             return "\n".join(partes), fontes
 
         fontes_pasta = ["Dados oficiais CitInsight"]
+        if prioridades_contexto:
+            _anexar_fontes_unicas(fontes_pasta, ["Score de Prioridade IPA (45/30/25)"])
         if arquivo_doc:
             _anexar_fontes_unicas(fontes_pasta, [arquivo_doc])
+        if prioridades_contexto:
+            linhas_prio = "\n".join(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
+            return (
+                f"Agente Especialista · Pasta {pasta_sigla} (Score de Prioridade 45% Performance / 30% IPA / 25% Ouvidoria, ou 60/40 quando ouvidoriaNull: true):\n"
+                f"{linhas_prio}",
+                fontes_pasta,
+            )
         return (
             f"Agente Especialista · Pasta {pasta_sigla}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental carregado na base atual (status: null). "
             "Nenhum dado municipal é estimado sem fonte oficial verificada.",
@@ -579,6 +698,8 @@ def _gerar_resposta_deterministica(
         for k in (
             "focar",
             "priorid",
+            "score",
+            "ipa",
             "clp",
             "pilar",
             "critico",
@@ -593,7 +714,17 @@ def _gerar_resposta_deterministica(
         )
     ):
         fontes = ["CLP 2025 (6ª Edição)", "Ouvidoria 2025 (Joinville)", "Consultores IPA das Pastas"]
+        if prioridades_contexto:
+            _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
+        if prioridades_contexto:
+            linhas_top = "\n".join(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
+            return (
+                f"Agente Orquestrador da Prefeita · Top Prioridades da Cidade (Score IPA 0–100: 45% Performance / 30% IPA / 25% Ouvidoria, ou redistribuição 60/40 quando ouvidoriaNull: true):\n"
+                f"{linhas_top}\n"
+                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); IEGM municipal, IGMA e REM-F seguem como null.",
+                fontes,
+            )
         return (
             f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
             "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 234º).\n"
@@ -627,6 +758,7 @@ def responder_pergunta_assistente(
     cidade_ibge: str,
     pergunta: str,
     pasta_sigla: str | None = None,
+    prioridades_contexto: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -637,11 +769,22 @@ def responder_pergunta_assistente(
 
     ibge_limpo = _sanitizar_cidade_ibge(cidade_ibge)
     pasta_limpa = _sanitizar_pasta_sigla(pasta_sigla)
-    contexto, fontes_contexto = _montar_contexto_e_fontes(ibge_limpo, pasta_limpa)
+    prioridades_limpas = _sanitizar_prioridades_contexto(prioridades_contexto)
+    contexto, fontes_contexto = _montar_contexto_e_fontes(
+        ibge_limpo,
+        pasta_limpa,
+        prioridades_contexto=prioridades_limpas or None,
+    )
 
     api_key = _obter_chave_llm()
     if api_key:
-        texto_llm = _chamar_gemini(pergunta_limpa, contexto, api_key, pasta_sigla=pasta_limpa)
+        texto_llm = _chamar_gemini(
+            pergunta_limpa,
+            contexto,
+            api_key,
+            pasta_sigla=pasta_limpa,
+            prioridades_contexto=prioridades_limpas or None,
+        )
         if texto_llm:
             return {
                 "resposta": texto_llm,
@@ -653,6 +796,7 @@ def responder_pergunta_assistente(
         ibge_limpo,
         pasta_limpa,
         pergunta_limpa,
+        prioridades_contexto=prioridades_limpas or None,
     )
     return {
         "resposta": resposta_det,

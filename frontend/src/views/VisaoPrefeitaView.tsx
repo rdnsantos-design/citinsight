@@ -32,6 +32,13 @@ import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/Seleto
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
 import { OKRS_UPDATED_EVENT } from '../data/okrsLocalStore';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
+import {
+  ROTULO_FAIXA_PRIORIDADE,
+  TOP_5_PRIORIDADES_CIDADE,
+  formatarScorePrioridade,
+  formatarSeloPesos,
+  type FaixaPrioridade,
+} from '../utils/prioridadeScore';
 
 interface VisaoPrefeitaViewProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
@@ -95,6 +102,14 @@ const COR_TEXTO_SEMAFORO: Record<SemaforoPastaStatus, string> = {
   AMARELO: 'text-amber-700 font-semibold',
   VERDE: 'text-emerald-700 font-semibold',
   SEM_DADOS: 'text-slate-500 font-medium',
+};
+
+const ESTILO_FAIXA_PRIORIDADE: Record<FaixaPrioridade, string> = {
+  CRITICA: 'border-rose-200 bg-rose-50 text-rose-800',
+  ALTA: 'border-amber-200 bg-amber-50 text-amber-900',
+  MEDIA: 'border-teal-200 bg-teal-50 text-teal-900',
+  MONITORAR: 'border-slate-200 bg-slate-50 text-slate-700',
+  SEM_DADOS: 'border-slate-200 bg-slate-100 text-slate-500',
 };
 
 const SUPERFICIE_SEMAFORO: Record<SemaforoPastaStatus, string> = {
@@ -633,6 +648,136 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             </section>
           )
         )}
+
+        {/* Card compacto Top 5 Prioridades da Cidade (Score IPA 45/30/25 ou 60/40) */}
+        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Top 5 Prioridades da Cidade
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Ranking pré-calculado pelo Score de Prioridade IPA (0–100): 45% Gap + 30%
+                Importância IPA + 25% Ouvidoria 2025 (redistribuição automática 60/40 quando
+                Ouvidoria for null)
+              </p>
+            </div>
+            <span
+              title="Base auditada Joinville (IBGE 4209102). Ouvidoria 2025 não possui recorte por bairro (recortePorBairro: null)."
+              className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0 cursor-help"
+            >
+              Score IPA · 0–100
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                  <th className="py-2.5 pl-5 pr-2 w-12">#</th>
+                  <th className="py-2.5 px-3">Pasta titular</th>
+                  <th className="py-2.5 px-3">Indicador · Posição oficial</th>
+                  <th className="py-2.5 px-3 whitespace-nowrap">Pesos</th>
+                  <th className="py-2.5 pl-3 pr-5 text-right whitespace-nowrap">
+                    Score (0–100)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-xs">
+                {TOP_5_PRIORIDADES_CIDADE.map((item, idx) => {
+                  const seloPesos = formatarSeloPesos(item.pesosAplicados, item.ouvidoriaNull);
+                  const tooltip = item.ouvidoriaNull
+                    ? `Pesos 60/40 (Ouvidoria null — sem vínculo direto) · Gap: ${item.gapPerformance} · Importância IPA: ${item.importanciaIpa}`
+                    : `Pesos 45/30/25 · Gap: ${item.gapPerformance} · Importância IPA: ${item.importanciaIpa} · Ouvidoria (log): ${item.pressaoOuvidoria} (${item.volumeOuvidoria?.toLocaleString('pt-BR')} demandas)`;
+
+                  return (
+                    <tr
+                      key={item.id}
+                      className="hover:bg-slate-50 transition-colors"
+                    >
+                      <td className="py-3 pl-5 pr-2 align-top font-mono font-bold text-slate-400 tabular-nums">
+                        {String(idx + 1).padStart(2, '0')}
+                      </td>
+                      <td className="py-3 px-3 align-top whitespace-nowrap">
+                        {onSelectPasta ? (
+                          <button
+                            type="button"
+                            onClick={() => onSelectPasta(item.pastaSigla)}
+                            className="group text-left focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                          >
+                            <span className="inline-flex items-center gap-1 font-mono font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
+                              {item.pastaTitularRaw}
+                              <ArrowRight
+                                className="w-3 h-3 text-slate-400 group-hover:text-teal-700 transition-colors"
+                                aria-hidden="true"
+                              />
+                            </span>
+                            <p className="text-[11px] text-slate-500 max-w-[175px] truncate">
+                              {item.pastaNome}
+                            </p>
+                          </button>
+                        ) : (
+                          <>
+                            <p className="font-mono font-bold text-slate-900">
+                              {item.pastaTitularRaw}
+                            </p>
+                            <p className="text-[11px] text-slate-500 max-w-[175px] truncate">
+                              {item.pastaNome}
+                            </p>
+                          </>
+                        )}
+                      </td>
+                      <td className="py-3 px-3 align-top">
+                        <p className="font-semibold text-slate-900 leading-snug">
+                          {item.indicador}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-slate-500">
+                          <span>{item.posicaoOficial}</span>
+                          {item.volumeOuvidoria !== null && (
+                            <span>
+                              {' '}
+                              · Ouvidoria 2025:{' '}
+                              <span className="font-mono font-medium text-slate-700 tabular-nums">
+                                {item.volumeOuvidoria.toLocaleString('pt-BR')}
+                              </span>
+                            </span>
+                          )}
+                        </p>
+                      </td>
+                      <td className="py-3 px-3 align-top whitespace-nowrap">
+                        <span
+                          title={tooltip}
+                          className={`inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-medium rounded border cursor-help ${
+                            item.ouvidoriaNull
+                              ? 'border-amber-200 bg-amber-50/70 text-amber-900'
+                              : 'border-teal-200 bg-teal-50/70 text-teal-900'
+                          }`}
+                        >
+                          {seloPesos}
+                        </span>
+                      </td>
+                      <td className="py-3 pl-3 pr-5 align-top text-right whitespace-nowrap">
+                        <div
+                          title={tooltip}
+                          className="inline-flex items-center justify-end gap-1.5 cursor-help"
+                        >
+                          <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
+                            {formatarScorePrioridade(item.scoreFinal)}
+                          </span>
+                          <span
+                            className={`inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border ${ESTILO_FAIXA_PRIORIDADE[item.faixaPrioridade]}`}
+                          >
+                            {ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade]}
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         {/* Bloco Top 5 Cobranças da Semana */}
         {!loading && dados && (

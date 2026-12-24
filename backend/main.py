@@ -1828,6 +1828,15 @@ def obter_matriz_unificada_planilhas(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+class PrioridadeContextoItem(BaseModel):
+    indicador: str = Field(..., min_length=1, max_length=240)
+    pasta: str = Field(..., min_length=1, max_length=40)
+    score_final: float | None = Field(default=None, ge=0, le=100)
+    faixa: str = Field(..., min_length=1, max_length=40)
+    pesos_aplicados: str = Field(..., min_length=1, max_length=60)
+    posicao_oficial: str = Field(default="", max_length=200)
+
+
 class AssistantChatRequest(BaseModel):
     cidade_ibge: str = Field(
         default=MUNICIPIO_IBGE_JOINVILLE,
@@ -1846,6 +1855,11 @@ class AssistantChatRequest(BaseModel):
         max_length=1000,
         description="Pergunta livre do gestor público.",
     )
+    prioridades_contexto: list[PrioridadeContextoItem] | None = Field(
+        default=None,
+        max_length=10,
+        description="Top indicadores pré-calculados pelo motor de Score de Prioridade IPA (0–100).",
+    )
 
 
 class AssistantChatResponse(BaseModel):
@@ -1862,10 +1876,16 @@ class AssistantChatResponse(BaseModel):
 def conversar_assistente(payload: AssistantChatRequest) -> dict[str, Any]:
     """Responde perguntas livres contextualizadas por cidade/Pasta com LLM ou fallback determinístico."""
     try:
+        prioridades = (
+            [item.model_dump() for item in payload.prioridades_contexto]
+            if payload.prioridades_contexto
+            else None
+        )
         return responder_pergunta_assistente(
             cidade_ibge=payload.cidade_ibge,
             pasta_sigla=payload.pasta_sigla,
             pergunta=payload.pergunta,
+            prioridades_contexto=prioridades,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

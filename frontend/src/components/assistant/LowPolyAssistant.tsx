@@ -43,7 +43,14 @@ import {
 import {
   enviarPerguntaAssistente,
   type AssistantChatModo,
+  type AssistantPrioridadeContextoItem,
 } from '../../services/api';
+import {
+  RANKING_PRIORIDADE_INDICADORES,
+  ROTULO_FAIXA_PRIORIDADE,
+  TOP_5_PRIORIDADES_CIDADE,
+  formatarScorePrioridade,
+} from '../../utils/prioridadeScore';
 
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
@@ -217,6 +224,25 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       temPlaybook,
     };
   }, [siglaPastaNorm, okrs]);
+
+  const prioridadesContexto = useMemo<AssistantPrioridadeContextoItem[]>(() => {
+    if (!ehJoinville) return [];
+
+    const origem = siglaPastaNorm
+      ? RANKING_PRIORIDADE_INDICADORES.filter(
+          (item) => item.pastaSigla.toUpperCase() === siglaPastaNorm
+        ).slice(0, 5)
+      : TOP_5_PRIORIDADES_CIDADE;
+
+    return origem.map((item) => ({
+      indicador: item.indicador,
+      pasta: item.pastaTitularRaw,
+      score_final: item.scoreFinal,
+      faixa: ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade],
+      pesos_aplicados: item.ouvidoriaNull ? '60/40 · ouvidoria null' : '45/30/25',
+      posicao_oficial: item.posicaoOficial,
+    }));
+  }, [ehJoinville, siglaPastaNorm]);
 
   const chipsEspecialistaPasta = useMemo(() => {
     if (!siglaPastaNorm) return [];
@@ -539,10 +565,14 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           ...(docConhecimento ? [docConhecimento] : []),
         ];
 
-        if (norm.includes('playbook') || norm.includes('benchmark') || norm.includes('ipa') || norm.includes('priorid')) {
-          const itensQ1 = consultor.matrizIpa
-            .filter((m) => m.quadrante === 'Q1')
-            .map((m) => m.indicador);
+        if (norm.includes('playbook') || norm.includes('benchmark') || norm.includes('ipa') || norm.includes('priorid') || norm.includes('score')) {
+          const topPasta = RANKING_PRIORIDADE_INDICADORES.filter(
+            (item) => item.pastaSigla.toUpperCase() === consultor.pastaSigla
+          ).slice(0, 3);
+          const linhasScore = topPasta.map(
+            (item, idx) =>
+              `${idx + 1}. ${item.indicador} — Score ${formatarScorePrioridade(item.scoreFinal)} (${ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade]} · ${item.ouvidoriaNull ? '60/40 · ouvidoria null' : '45/30/25'})`
+          );
           const eixos = consultor.playbook
             .slice(0, 2)
             .map((e) => `• ${e.titulo} (${e.prazoSugerido ?? 'contínuo'}): ${e.acoes[0]}`);
@@ -553,14 +583,12 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             pergunta,
             modo: 'FALLBACK_DETERMINISTICO',
             resposta: [
-              `Especialista da Pasta ${consultor.pastaSigla} · Prioridades IPA e Playbook:`,
-              itensQ1.length > 0
-                ? `• Foco imediato (Q1): ${itensQ1.join(' · ')}.`
-                : '• Sem itens com nota completa em Q1 (itens sem dado seguem como null).',
+              `Especialista da Pasta ${consultor.pastaSigla} · Prioridades IPA (45% Performance / 30% IPA / 25% Ouvidoria; ou 60/40 quando Ouvidoria = null):`,
+              ...linhasScore,
               ...eixos,
               `• Benchmarking de referência: ${refs} (resultados numéricos pendentes de pesquisa mantidos como null).`,
             ].join('\n'),
-            fontesUsadas: fontes,
+            fontesUsadas: [...fontes, 'Score de Prioridade IPA (45/30/25)'],
           };
         }
 
@@ -644,19 +672,20 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     if (
       norm.includes('focar') ||
       norm.includes('priorid') ||
+      norm.includes('score') ||
       norm.includes('clp') ||
       norm.includes('pilar') ||
       norm.includes('comecar')
     ) {
-      const pilares = [...PILARES_CLP_2025_ABAIXO_100]
-        .sort((a, b) => b.colocacao - a.colocacao)
-        .map((p) => `• ${p.nome} (${p.colocacao}º · Pasta ${p.pastaPrincipal})`)
-        .join('\n');
+      const top5Linhas = TOP_5_PRIORIDADES_CIDADE.map(
+        (item, idx) =>
+          `${idx + 1}. [${item.pastaTitularRaw}] ${item.indicador} — Score ${formatarScorePrioridade(item.scoreFinal)} (${ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade]} · ${item.ouvidoriaNull ? '60/40 · ouvidoria null' : '45/30/25'} · ${item.posicaoOficial})`
+      ).join('\n');
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Orquestrador da Prefeita · Prioridades objetivas no CLP 2025 (${CLP_2025_JOINVILLE.geral.colocacao}º geral · ${dadosReais.totalPilaresCriticosClp} pilares abaixo da 100ª posição):\n${pilares}`,
-        fontesUsadas: ['CLP 2025 (6ª Edição)'],
+        resposta: `Orquestrador da Prefeita · Top 5 Prioridades da Cidade (Score IPA 0–100: 45% Performance / 30% IPA / 25% Ouvidoria, ou redistribuição 60/40 quando Ouvidoria é null):\n${top5Linhas}`,
+        fontesUsadas: ['Score de Prioridade IPA (45/30/25)', 'CLP 2025 (6ª Edição)', 'Ouvidoria 2025 (Joinville)'],
       };
     }
 
@@ -687,6 +716,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         cidade_ibge: cidadeAtiva.codigoIbge || '4209102',
         pasta_sigla: siglaPastaNorm,
         pergunta: textoLimpo,
+        prioridades_contexto:
+          prioridadesContexto.length > 0 ? prioridadesContexto : undefined,
       });
       setHistoricoConversa((prev) => [
         ...prev,

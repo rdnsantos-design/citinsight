@@ -19,6 +19,14 @@ import type {
   OkrSugerido,
   PastaConsultorData,
 } from '../../types/pastaConsultor';
+import {
+  ROTULO_FAIXA_PRIORIDADE,
+  calcularPrioridadeParaIpaItem,
+  formatarScorePrioridade,
+  formatarSeloPesos,
+  type FaixaPrioridade,
+  type PrioridadeIpaItemDetalhe,
+} from '../../utils/prioridadeScore';
 
 export interface PastaConsultorPanelProps {
   data: PastaConsultorData;
@@ -79,6 +87,27 @@ const DIAGNOSTICO_ESTILO: Record<
   },
 };
 
+const FAIXA_PRIORIDADE_ESTILO: Record<FaixaPrioridade, string> = {
+  CRITICA: 'border-rose-200 bg-rose-50 text-rose-800',
+  ALTA: 'border-amber-200 bg-amber-50 text-amber-900',
+  MEDIA: 'border-teal-200 bg-teal-50 text-teal-900',
+  MONITORAR: 'border-slate-200 bg-slate-50 text-slate-700',
+  SEM_DADOS: 'border-slate-200 bg-slate-100 text-slate-500',
+};
+
+function montarTooltipPrioridade(detalhe: PrioridadeIpaItemDetalhe): string {
+  const gapTxt = detalhe.gapPerformance !== null ? `${detalhe.gapPerformance}` : 'null';
+  const impTxt = detalhe.importanciaIpa !== null ? `${detalhe.importanciaIpa}` : 'null';
+  if (detalhe.ouvidoriaNull) {
+    return `Pesos 60/40 (Ouvidoria null — sem vínculo direto, nunca convertido em zero) · Gap performance: ${gapTxt} · Importância IPA: ${impTxt}`;
+  }
+  const ouvTxt =
+    detalhe.volumeOuvidoria !== null
+      ? `${detalhe.pressaoOuvidoria} (${detalhe.volumeOuvidoria.toLocaleString('pt-BR')} demandas: ${detalhe.demandasOuvidoria.join(' + ')})`
+      : `${detalhe.pressaoOuvidoria}`;
+  return `Pesos 45/30/25 · Gap performance: ${gapTxt} · Importância IPA: ${impTxt} · Pressão Ouvidoria (log): ${ouvTxt}`;
+}
+
 function isItemSemDadoOuCegueira(item: IpaItem): boolean {
   return (
     item.quadrante === 'CEGUEIRA' ||
@@ -87,9 +116,14 @@ function isItemSemDadoOuCegueira(item: IpaItem): boolean {
   );
 }
 
-const CardIndicadorIpa: React.FC<{ item: IpaItem }> = ({ item }) => {
+const CardIndicadorIpa: React.FC<{
+  item: IpaItem;
+  prioridade: PrioridadeIpaItemDetalhe;
+}> = ({ item, prioridade }) => {
   const fator = FATOR_META[item.fator];
   const semDado = isItemSemDadoOuCegueira(item);
+  const seloPesos = formatarSeloPesos(prioridade.pesosAplicados, prioridade.ouvidoriaNull);
+  const tooltipPrioridade = montarTooltipPrioridade(prioridade);
 
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-3 space-y-2 shadow-2xs">
@@ -112,6 +146,12 @@ const CardIndicadorIpa: React.FC<{ item: IpaItem }> = ({ item }) => {
         <span className="inline-flex items-center px-1.5 py-0.5 font-mono font-medium rounded border border-slate-200 bg-white text-slate-700 tabular-nums">
           Imp: {item.importancia !== null ? item.importancia : 'null'} · Des:{' '}
           {item.desempenho !== null ? item.desempenho : 'null'}
+        </span>
+        <span
+          title={tooltipPrioridade}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 font-mono font-semibold rounded border tabular-nums ${FAIXA_PRIORIDADE_ESTILO[prioridade.faixaPrioridade]}`}
+        >
+          Prioridade: {formatarScorePrioridade(prioridade.scoreFinal)} · {seloPesos}
         </span>
         {semDado && (
           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
@@ -143,20 +183,34 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
     setOkrsSalvosIds({});
   }, [data.pastaSigla]);
 
+  const itensComPrioridade = data.matrizIpa
+    .map((item) => ({
+      item,
+      prioridade: calcularPrioridadeParaIpaItem(item),
+    }))
+    .sort((a, b) => {
+      if (a.prioridade.scoreFinal === null && b.prioridade.scoreFinal === null) {
+        return (b.prioridade.pressaoOuvidoria ?? -1) - (a.prioridade.pressaoOuvidoria ?? -1);
+      }
+      if (a.prioridade.scoreFinal === null) return 1;
+      if (b.prioridade.scoreFinal === null) return -1;
+      return b.prioridade.scoreFinal - a.prioridade.scoreFinal;
+    });
+
   // Regra de proteção contra null: qualquer item com importancia === null ou desempenho === null
   // vai automaticamente para a faixa Cegueira/Sem Dados, nunca para Q3/Q4 com valor 0.
-  const cegueiraItens = data.matrizIpa.filter(isItemSemDadoOuCegueira);
-  const q1Itens = data.matrizIpa.filter(
-    (item) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q1'
+  const cegueiraItens = itensComPrioridade.filter(({ item }) => isItemSemDadoOuCegueira(item));
+  const q1Itens = itensComPrioridade.filter(
+    ({ item }) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q1'
   );
-  const q2Itens = data.matrizIpa.filter(
-    (item) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q2'
+  const q2Itens = itensComPrioridade.filter(
+    ({ item }) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q2'
   );
-  const q3Itens = data.matrizIpa.filter(
-    (item) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q3'
+  const q3Itens = itensComPrioridade.filter(
+    ({ item }) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q3'
   );
-  const q4Itens = data.matrizIpa.filter(
-    (item) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q4'
+  const q4Itens = itensComPrioridade.filter(
+    ({ item }) => !isItemSemDadoOuCegueira(item) && item.quadrante === 'Q4'
   );
 
   const exibirAvisoCidadeReferencia =
@@ -325,6 +379,108 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
           </div>
         </div>
 
+        {/* Tabela ordenada por Score de Prioridade (0–100) */}
+        <div className="rounded-xl border border-slate-200 overflow-hidden">
+          <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-slate-800">
+              Ordenação Executiva por Score de Prioridade — Pasta {data.pastaSigla}
+            </p>
+            <span className="text-[11px] text-slate-500">
+              Fórmula: 45% Gap + 30% IPA + 25% Ouvidoria (ou 60/40 quando Ouvidoria = null)
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 bg-white text-[11px] font-medium text-slate-500">
+                  <th className="py-2.5 pl-4 pr-2 w-10">#</th>
+                  <th className="py-2.5 px-3">Indicador · Origem</th>
+                  <th className="py-2.5 px-3 whitespace-nowrap">Quadrante / Fator</th>
+                  <th className="py-2.5 px-3 whitespace-nowrap">Pesos aplicados</th>
+                  <th className="py-2.5 pl-3 pr-4 text-right whitespace-nowrap">
+                    Prioridade (0–100)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white">
+                {itensComPrioridade.map(({ item, prioridade }, idx) => {
+                  const fator = FATOR_META[item.fator];
+                  const seloPesos = formatarSeloPesos(
+                    prioridade.pesosAplicados,
+                    prioridade.ouvidoriaNull
+                  );
+                  const tooltip = montarTooltipPrioridade(prioridade);
+
+                  return (
+                    <tr key={`prio-${item.id}`} className="hover:bg-slate-50/80 transition-colors">
+                      <td className="py-2.5 pl-4 pr-2 font-mono font-semibold text-slate-400 tabular-nums align-top">
+                        {String(idx + 1).padStart(2, '0')}
+                      </td>
+                      <td className="py-2.5 px-3 align-top">
+                        <p className="font-semibold text-slate-900 leading-snug">
+                          {item.indicador}
+                        </p>
+                        <p className="text-[11px] text-slate-500 mt-0.5">
+                          {item.origem}
+                          {prioridade.volumeOuvidoria !== null && (
+                            <span>
+                              {' '}
+                              · Ouvidoria 2025:{' '}
+                              <span className="font-mono font-medium text-slate-700 tabular-nums">
+                                {prioridade.volumeOuvidoria.toLocaleString('pt-BR')}
+                              </span>
+                            </span>
+                          )}
+                        </p>
+                      </td>
+                      <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border border-slate-200 bg-slate-50 text-slate-700">
+                            {isItemSemDadoOuCegueira(item) ? 'Sem dados' : item.quadrante}
+                          </span>
+                          <span
+                            title={fator.descricao}
+                            className={`inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border ${fator.badgeClass}`}
+                          >
+                            {fator.label}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                        <span
+                          title={tooltip}
+                          className={`inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-medium rounded border cursor-help ${
+                            prioridade.ouvidoriaNull
+                              ? 'border-amber-200 bg-amber-50/70 text-amber-900'
+                              : 'border-teal-200 bg-teal-50/70 text-teal-900'
+                          }`}
+                        >
+                          {seloPesos}
+                        </span>
+                      </td>
+                      <td className="py-2.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
+                        <div
+                          title={tooltip}
+                          className="inline-flex items-center justify-end gap-1.5 cursor-help"
+                        >
+                          <span className="font-mono font-bold text-slate-900 tabular-nums text-sm">
+                            {formatarScorePrioridade(prioridade.scoreFinal)}
+                          </span>
+                          <span
+                            className={`inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border ${FAIXA_PRIORIDADE_ESTILO[prioridade.faixaPrioridade]}`}
+                          >
+                            {ROTULO_FAIXA_PRIORIDADE[prioridade.faixaPrioridade]}
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* 2x2 Matriz IPA */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-3">
@@ -347,8 +503,8 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {q1Itens.map((item) => (
-                  <CardIndicadorIpa key={item.id} item={item} />
+                {q1Itens.map(({ item, prioridade }) => (
+                  <CardIndicadorIpa key={item.id} item={item} prioridade={prioridade} />
                 ))}
               </div>
             )}
@@ -374,8 +530,8 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {q2Itens.map((item) => (
-                  <CardIndicadorIpa key={item.id} item={item} />
+                {q2Itens.map(({ item, prioridade }) => (
+                  <CardIndicadorIpa key={item.id} item={item} prioridade={prioridade} />
                 ))}
               </div>
             )}
@@ -402,8 +558,8 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {q3Itens.map((item) => (
-                  <CardIndicadorIpa key={item.id} item={item} />
+                {q3Itens.map(({ item, prioridade }) => (
+                  <CardIndicadorIpa key={item.id} item={item} prioridade={prioridade} />
                 ))}
               </div>
             )}
@@ -430,8 +586,8 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {q4Itens.map((item) => (
-                  <CardIndicadorIpa key={item.id} item={item} />
+                {q4Itens.map(({ item, prioridade }) => (
+                  <CardIndicadorIpa key={item.id} item={item} prioridade={prioridade} />
                 ))}
               </div>
             )}
@@ -464,8 +620,8 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {cegueiraItens.map((item) => (
-                <CardIndicadorIpa key={item.id} item={item} />
+              {cegueiraItens.map(({ item, prioridade }) => (
+                <CardIndicadorIpa key={item.id} item={item} prioridade={prioridade} />
               ))}
             </div>
           )}

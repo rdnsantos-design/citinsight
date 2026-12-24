@@ -199,6 +199,108 @@ class TestAssistantServiceFallback(unittest.TestCase):
         self.assertEqual(resultado["modo"], "FALLBACK_DETERMINISTICO")
         self.assertTrue(any("Erro HTTP 404" in msg and "segredo" not in msg for msg in logs.output))
 
+    def test_prioridades_contexto_injetadas_no_prompt_gemini_e_no_fallback(self) -> None:
+        import json
+
+        prioridades_amostra = [
+            {
+                "indicador": "Acesso à educação — Creche (0–3 anos)",
+                "pasta": "SED",
+                "score_final": 78.0,
+                "faixa": "Crítica",
+                "pesos_aplicados": "45/30/25",
+                "posicao_oficial": "CLP 2025: 241º",
+            },
+            {
+                "indicador": "Capital humano (Ensino Médio)",
+                "pasta": "SED",
+                "score_final": 77.0,
+                "faixa": "Crítica",
+                "pesos_aplicados": "60/40 · ouvidoria null",
+                "posicao_oficial": "CLP 2025: 158º",
+            },
+        ]
+
+        # 1. Fallback determinístico com prioridades_contexto (Orquestrador)
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            res_det = responder_pergunta_assistente(
+                cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                pasta_sigla=None,
+                pergunta="Quais são as maiores prioridades da cidade hoje?",
+                prioridades_contexto=prioridades_amostra,
+            )
+            res_sem_prio = responder_pergunta_assistente(
+                cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                pasta_sigla=None,
+                pergunta="Quais são as maiores prioridades da cidade hoje?",
+            )
+
+        self.assertEqual(res_det["modo"], "FALLBACK_DETERMINISTICO")
+        self.assertIn("78,0", res_det["resposta"])
+        self.assertIn("77,0", res_det["resposta"])
+        self.assertIn("60/40 · ouvidoria null", res_det["resposta"])
+        self.assertIn("45% Performance / 30% IPA / 25% Ouvidoria", res_det["resposta"])
+        self.assertIn("Score de Prioridade IPA (45/30/25)", res_det["fontes_usadas"])
+        self.assertLess(res_det["resposta"].index("78,0"), res_det["resposta"].index("77,0"))
+
+        # Sem prioridades_contexto continua operando normalmente
+        self.assertEqual(res_sem_prio["modo"], "FALLBACK_DETERMINISTICO")
+        self.assertIn("Agente Orquestrador da Prefeita", res_sem_prio["resposta"])
+
+        # 2. Prompt do sistema do Gemini recebe o ranking exato quando LLM está ativo
+        capturado: dict[str, object] = {}
+
+        class _FakeResp:
+            def __enter__(self) -> "_FakeResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+            def read(self) -> bytes:
+                return json.dumps(
+                    {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "parts": [
+                                        {"text": "Prioridade 1: SED Creche (78,0 · 45/30/25)."}
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ).encode("utf-8")
+
+        def _fake_urlopen(req: object, timeout: int = 12) -> _FakeResp:
+            capturado["body"] = json.loads(getattr(req, "data", b"{}").decode("utf-8"))
+            return _FakeResp()
+
+        env_com_chave = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "chave-teste-prio"}
+        with mock.patch.dict(os.environ, env_com_chave, clear=True):
+            with mock.patch("backend.services.assistant.urllib.request.urlopen", side_effect=_fake_urlopen):
+                res_llm = responder_pergunta_assistente(
+                    cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                    pasta_sigla="SED",
+                    pergunta="Por onde a Pasta SED deve começar?",
+                    prioridades_contexto=prioridades_amostra,
+                )
+
+        self.assertEqual(res_llm["modo"], "LLM")
+        self.assertIn("Score de Prioridade IPA (45/30/25)", res_llm["fontes_usadas"])
+        body = capturado["body"]
+        assert isinstance(body, dict)
+        sys_text = body["system_instruction"]["parts"][0]["text"]
+        self.assertIn("78,0", sys_text)
+        self.assertIn("77,0", sys_text)
+        self.assertIn("60/40 · ouvidoria null", sys_text)
+        self.assertIn("RESPEITE EXATAMENTE a ordem numérica", sys_text)
+
+        # 3. Contrato da rota em backend/main.py inclui prioridades_contexto opcional
+        main_path = pathlib.Path(__file__).resolve().parents[1] / "main.py"
+        main_src = main_path.read_text(encoding="utf-8")
+        self.assertIn("prioridades_contexto", main_src)
+
 
 @unittest.skipUnless(HAS_FASTAPI_STACK, "FastAPI/TestClient não instalado neste ambiente")
 class TestAssistantApiEndpoint(unittest.TestCase):
@@ -234,6 +336,51 @@ class TestAssistantApiEndpoint(unittest.TestCase):
             self.assertIn("docs/knowledge/sama.md", body_prefeita["fontes_usadas"])
             self.assertIn("docs/knowledge/seinfra.md", body_prefeita["fontes_usadas"])
             self.assertIn("docs/knowledge/sitec.md", body_prefeita["fontes_usadas"])
+
+    def test_post_assistant_chat_aceita_prioridades_contexto_e_omissao(self) -> None:
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            client = TestClient(app)
+
+            resp_com_prio = client.post(
+                "/api/v1/assistant/chat",
+                json={
+                    "cidade_ibge": MUNICIPIO_IBGE_JOINVILLE,
+                    "pergunta": "Quais são as Top prioridades da cidade?",
+                    "prioridades_contexto": [
+                        {
+                            "indicador": "Acesso à educação — Creche (0–3 anos)",
+                            "pasta": "SED",
+                            "score_final": 78.0,
+                            "faixa": "Crítica",
+                            "pesos_aplicados": "45/30/25",
+                            "posicao_oficial": "CLP 2025: 241º",
+                        },
+                        {
+                            "indicador": "Capital humano (Ensino Médio)",
+                            "pasta": "SED",
+                            "score_final": 77.0,
+                            "faixa": "Crítica",
+                            "pesos_aplicados": "60/40 · ouvidoria null",
+                            "posicao_oficial": "CLP 2025: 158º",
+                        },
+                    ],
+                },
+            )
+            self.assertEqual(resp_com_prio.status_code, 200)
+            body_com_prio = resp_com_prio.json()
+            self.assertIn("78,0", body_com_prio["resposta"])
+            self.assertIn("60/40 · ouvidoria null", body_com_prio["resposta"])
+            self.assertIn("Score de Prioridade IPA (45/30/25)", body_com_prio["fontes_usadas"])
+
+            resp_sem_prio = client.post(
+                "/api/v1/assistant/chat",
+                json={
+                    "cidade_ibge": MUNICIPIO_IBGE_JOINVILLE,
+                    "pergunta": "Quais são as Top prioridades da cidade?",
+                },
+            )
+            self.assertEqual(resp_sem_prio.status_code, 200)
+            self.assertIn("Agente Orquestrador da Prefeita", resp_sem_prio.json()["resposta"])
 
 
 if __name__ == "__main__":
