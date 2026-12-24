@@ -43,8 +43,15 @@ import {
 import {
   enviarPerguntaAssistente,
   type AssistantChatModo,
+  type AssistantComparativoContexto,
+  type AssistantOkrContextoItem,
   type AssistantPrioridadeContextoItem,
 } from '../../services/api';
+import {
+  CIDADES_OFICIAIS_CATALOGO,
+  JOINVILLE_PADRAO,
+  type CidadeReferencia,
+} from '../../data/cidadesCatalogo';
 import {
   RANKING_PRIORIDADE_INDICADORES,
   ROTULO_FAIXA_PRIORIDADE,
@@ -243,6 +250,112 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       posicao_oficial: item.posicaoOficial,
     }));
   }, [ehJoinville, siglaPastaNorm]);
+
+  const okrsContexto = useMemo<AssistantOkrContextoItem[]>(() => {
+    if (!ehJoinville) return [];
+    const filtrados = siglaPastaNorm
+      ? okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaPastaNorm)
+      : okrs;
+
+    return filtrados.slice(0, 12).map((okr) => ({
+      titulo: okr.objetivo,
+      pasta: okr.pastaSigla,
+      status: okr.status,
+      congress_id:
+        okr.congressLink && okr.congressLink.congressProjetoId
+          ? okr.congressLink.congressProjetoId
+          : null,
+    }));
+  }, [ehJoinville, okrs, siglaPastaNorm]);
+
+  const comparativoContexto = useMemo<AssistantComparativoContexto>(() => {
+    const round1 = (v: number) => Math.round(v * 10) / 10;
+    const mediaDois = (a?: number, b?: number): number | null => {
+      const vals = [a, b].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+      if (vals.length === 0) return null;
+      return round1(vals.reduce((acc, v) => acc + v, 0) / vals.length);
+    };
+    const comp = (c: CidadeReferencia, key: string): number | null => {
+      const v = c.ips2026?.componentes?.[key];
+      return typeof v === 'number' && Number.isFinite(v) ? round1(v) : null;
+    };
+
+    const paresPorte = CIDADES_OFICIAIS_CATALOGO.filter(
+      (c) => !c.ehJoinville && c.ips2026?.posicaoPorte500k1m !== null && c.ips2026 !== null
+    );
+    const refLabel = ehJoinville
+      ? `Média porte 500k–1M (${paresPorte.length} cidades)`
+      : 'Joinville/SC';
+
+    const mediaPorteDe = (fn: (c: CidadeReferencia) => number | null): number | null => {
+      const vals = paresPorte
+        .map(fn)
+        .filter((v): v is number => v !== null && Number.isFinite(v));
+      if (vals.length === 0) return null;
+      return round1(vals.reduce((acc, v) => acc + v, 0) / vals.length);
+    };
+
+    const valorRef = (fn: (c: CidadeReferencia) => number | null): number | null =>
+      ehJoinville ? mediaPorteDe(fn) : fn(JOINVILLE_PADRAO);
+
+    const extrairIps = (c: CidadeReferencia) =>
+      c.ips2026 && Number.isFinite(c.ips2026.ipsScore) ? round1(c.ips2026.ipsScore) : null;
+    const extrairSaude = (c: CidadeReferencia) =>
+      mediaDois(c.ips2026?.componentes?.nutricao, c.ips2026?.componentes?.saude_bem_estar);
+    const extrairEducacao = (c: CidadeReferencia) => comp(c, 'conhecimento_basico');
+    const extrairSama = (c: CidadeReferencia) =>
+      mediaDois(c.ips2026?.componentes?.meio_ambiente, c.ips2026?.componentes?.agua_saneamento);
+    const extrairClp = (c: CidadeReferencia) =>
+      c.ehJoinville ? round1(CLP_2025_JOINVILLE.geral.nota) : null;
+    const extrairCsc = (c: CidadeReferencia) => {
+      if (c.ehJoinville) return round1(CSC_2026_JOINVILLE.notaOficial);
+      const nota = c.csc2026?.nota2026;
+      return typeof nota === 'number' && Number.isFinite(nota) ? round1(nota) : null;
+    };
+
+    return {
+      cidade_referencia: `${cidadeAtiva.nome}/${cidadeAtiva.uf}`,
+      escopo_comparacao: refLabel,
+      eixos: [
+        {
+          eixo: 'Qualidade de Vida (IPS 2026)',
+          valor_cidade: extrairIps(cidadeAtiva),
+          valor_referencia: valorRef(extrairIps),
+          referencia_label: refLabel,
+        },
+        {
+          eixo: 'Saúde (SES)',
+          valor_cidade: extrairSaude(cidadeAtiva),
+          valor_referencia: valorRef(extrairSaude),
+          referencia_label: refLabel,
+        },
+        {
+          eixo: 'Educação (SED)',
+          valor_cidade: extrairEducacao(cidadeAtiva),
+          valor_referencia: valorRef(extrairEducacao),
+          referencia_label: refLabel,
+        },
+        {
+          eixo: 'Meio Ambiente & Saneamento (SAMA)',
+          valor_cidade: extrairSama(cidadeAtiva),
+          valor_referencia: valorRef(extrairSama),
+          referencia_label: refLabel,
+        },
+        {
+          eixo: 'Competitividade (CLP 2025)',
+          valor_cidade: extrairClp(cidadeAtiva),
+          valor_referencia: valorRef(extrairClp),
+          referencia_label: refLabel,
+        },
+        {
+          eixo: 'Cidade Inteligente (CSC 2026)',
+          valor_cidade: extrairCsc(cidadeAtiva),
+          valor_referencia: valorRef(extrairCsc),
+          referencia_label: refLabel,
+        },
+      ],
+    };
+  }, [cidadeAtiva, ehJoinville]);
 
   const chipsEspecialistaPasta = useMemo(() => {
     if (!siglaPastaNorm) return [];
@@ -718,6 +831,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         pergunta: textoLimpo,
         prioridades_contexto:
           prioridadesContexto.length > 0 ? prioridadesContexto : undefined,
+        okrs_contexto: okrsContexto.length > 0 ? okrsContexto : undefined,
+        comparativo_contexto: comparativoContexto,
       });
       setHistoricoConversa((prev) => [
         ...prev,

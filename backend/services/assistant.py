@@ -284,6 +284,126 @@ def _formatar_bloco_prioridades_prompt(
     return "\n".join(linhas)
 
 
+def _sanitizar_okrs_contexto(
+    okrs_contexto: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    """Sanitiza até 12 OKRs resumidos, preservando congress_id como None quando ausente."""
+    if not okrs_contexto or not isinstance(okrs_contexto, list):
+        return []
+    itens: list[dict[str, Any]] = []
+    for bruto in okrs_contexto[:12]:
+        if not isinstance(bruto, dict):
+            continue
+        titulo = _limpar_texto_curto(bruto.get("titulo"), 260)
+        pasta = _limpar_texto_curto(bruto.get("pasta"), 40).upper()
+        if not titulo or not pasta:
+            continue
+        status = _limpar_texto_curto(bruto.get("status"), 60) or "NAO_INFORMADO"
+        congress_raw = bruto.get("congress_id")
+        congress_id = (
+            _limpar_texto_curto(congress_raw, 80) or None
+            if isinstance(congress_raw, str)
+            else None
+        )
+        itens.append(
+            {
+                "titulo": titulo,
+                "pasta": pasta,
+                "status": status,
+                "congress_id": congress_id,
+            }
+        )
+    return itens
+
+
+def _sanitizar_comparativo_contexto(
+    comparativo_contexto: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """Sanitiza resumo comparativo da cidade preservando null explícito em cada eixo."""
+    if not comparativo_contexto or not isinstance(comparativo_contexto, dict):
+        return None
+    cidade_ref = _limpar_texto_curto(comparativo_contexto.get("cidade_referencia"), 120)
+    if not cidade_ref:
+        return None
+    escopo = _limpar_texto_curto(comparativo_contexto.get("escopo_comparacao"), 160)
+    eixos_raw = comparativo_contexto.get("eixos")
+    eixos: list[dict[str, Any]] = []
+    if isinstance(eixos_raw, list):
+        for item in eixos_raw[:10]:
+            if not isinstance(item, dict):
+                continue
+            nome_eixo = _limpar_texto_curto(item.get("eixo"), 140)
+            if not nome_eixo:
+                continue
+            vc_raw = item.get("valor_cidade")
+            vr_raw = item.get("valor_referencia")
+            valor_cidade: float | None = (
+                round(float(vc_raw), 1)
+                if isinstance(vc_raw, (int, float))
+                and not isinstance(vc_raw, bool)
+                and 0.0 <= float(vc_raw) <= 100.0
+                else None
+            )
+            valor_ref: float | None = (
+                round(float(vr_raw), 1)
+                if isinstance(vr_raw, (int, float))
+                and not isinstance(vr_raw, bool)
+                and 0.0 <= float(vr_raw) <= 100.0
+                else None
+            )
+            ref_label = _limpar_texto_curto(item.get("referencia_label"), 120) or escopo
+            eixos.append(
+                {
+                    "eixo": nome_eixo,
+                    "valor_cidade": valor_cidade,
+                    "valor_referencia": valor_ref,
+                    "referencia_label": ref_label,
+                }
+            )
+    return {
+        "cidade_referencia": cidade_ref,
+        "escopo_comparacao": escopo,
+        "eixos": eixos,
+    }
+
+
+def _formatar_bloco_colegiado_prompt(
+    okrs_contexto: list[dict[str, Any]] | None,
+    comparativo_contexto: dict[str, Any] | None,
+) -> str:
+    linhas = [
+        "\n\nDiretriz de Reunião de Colegiado (CÉREBRO DE COLEGIADO):",
+        "- Responda em tom executivo de reunião de colegiado: direto, objetivo e acionável, conectando Pastas, "
+        "OKRs ativos (e vínculo Congress), Score de Prioridade (45/30/25 ou 60/40 · ouvidoria null) e comparativo de referência.",
+        "- NUNCA invente OKRs, prazos, notas comparativas ou IDs/status do Congress que não estejam listados abaixo; "
+        "quando um campo vier como null, declare explicitamente como indisponível/sem vínculo (null).",
+    ]
+
+    if okrs_contexto:
+        linhas.append("\nOKRs ativos no painel (Carteira oficial carregada):")
+        for idx, okr in enumerate(okrs_contexto, start=1):
+            congress_txt = (
+                f"Congress ID {okr['congress_id']}"
+                if okr["congress_id"]
+                else "Congress: null (sem vínculo)"
+            )
+            linhas.append(
+                f"{idx}. [Pasta {okr['pasta']}] {okr['titulo']} — Status: {okr['status']} · {congress_txt}"
+            )
+
+    if comparativo_contexto:
+        escopo = comparativo_contexto.get("escopo_comparacao") or "referência comparativa"
+        linhas.append(
+            f"\nComparativo de referência ({comparativo_contexto['cidade_referencia']} × {escopo} · escala 0–100):"
+        )
+        for eixo in comparativo_contexto.get("eixos", []):
+            vc = _formatar_score_ptbr(eixo["valor_cidade"])
+            vr = _formatar_score_ptbr(eixo["valor_referencia"])
+            linhas.append(f"- {eixo['eixo']}: Cidade = {vc} · Referência = {vr}")
+
+    return "\n".join(linhas)
+
+
 def _carregar_documento_pasta(pasta_sigla: str) -> tuple[str | None, str | None]:
     """Carrega com segurança docs/knowledge/{pasta_sigla.lower()}.md quando existir."""
     if not _PASTA_SIGLA_REGEX.fullmatch(pasta_sigla):
@@ -374,6 +494,8 @@ def _carregar_base_consolidada_knowledge() -> tuple[list[dict[str, str]], list[s
 def _montar_system_prompt(
     pasta_sigla: str | None,
     prioridades_contexto: list[dict[str, Any]] | None = None,
+    okrs_contexto: list[dict[str, Any]] | None = None,
+    comparativo_contexto: dict[str, Any] | None = None,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
@@ -382,6 +504,8 @@ def _montar_system_prompt(
     )
     if prioridades_contexto:
         base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
+    if okrs_contexto or comparativo_contexto:
+        base += _formatar_bloco_colegiado_prompt(okrs_contexto, comparativo_contexto)
     return base
 
 
@@ -389,6 +513,8 @@ def _montar_contexto_e_fontes(
     cidade_ibge: str,
     pasta_sigla: str | None,
     prioridades_contexto: list[dict[str, Any]] | None = None,
+    okrs_contexto: list[dict[str, Any]] | None = None,
+    comparativo_contexto: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     eh_joinville = cidade_ibge == MUNICIPIO_IBGE_JOINVILLE
     if not eh_joinville:
@@ -402,7 +528,11 @@ def _montar_contexto_e_fontes(
             ),
             "pasta_solicitada": pasta_sigla,
         }
-        return contexto, ["Catálogo Multi-Cidade CitInsight (somente dados oficiais)"]
+        fontes_ext = ["Catálogo Multi-Cidade CitInsight (somente dados oficiais)"]
+        if comparativo_contexto:
+            contexto["comparativo_referencia"] = comparativo_contexto
+            _anexar_fontes_unicas(fontes_ext, ["Comparativo de Cidades (Radar 0–100)"])
+        return contexto, fontes_ext
 
     fontes = [
         "IPS Brasil 2026",
@@ -460,6 +590,14 @@ def _montar_contexto_e_fontes(
         }
         _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
 
+    if okrs_contexto:
+        contexto["okrs_ativos"] = okrs_contexto
+        _anexar_fontes_unicas(fontes, ["Carteira de OKRs / Congress"])
+
+    if comparativo_contexto:
+        contexto["comparativo_referencia"] = comparativo_contexto
+        _anexar_fontes_unicas(fontes, ["Comparativo de Cidades (Radar 0–100)"])
+
     return contexto, fontes
 
 
@@ -505,6 +643,8 @@ def _chamar_gemini(
     api_key: str,
     pasta_sigla: str | None = None,
     prioridades_contexto: list[dict[str, Any]] | None = None,
+    okrs_contexto: list[dict[str, Any]] | None = None,
+    comparativo_contexto: dict[str, Any] | None = None,
 ) -> str | None:
     modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
@@ -515,7 +655,16 @@ def _chamar_gemini(
     body = json.dumps(
         {
             "system_instruction": {
-                "parts": [{"text": _montar_system_prompt(pasta_sigla, prioridades_contexto)}],
+                "parts": [
+                    {
+                        "text": _montar_system_prompt(
+                            pasta_sigla,
+                            prioridades_contexto=prioridades_contexto,
+                            okrs_contexto=okrs_contexto,
+                            comparativo_contexto=comparativo_contexto,
+                        )
+                    }
+                ],
             },
             "contents": [
                 {
@@ -589,17 +738,50 @@ def _formatar_linhas_prioridades_fallback(prioridades: list[dict[str, Any]], max
     return linhas
 
 
+def _formatar_resumo_okrs_fallback(okrs: list[dict[str, Any]], max_itens: int = 3) -> list[str]:
+    total = len(okrs)
+    vinculados = sum(1 for item in okrs if item.get("congress_id"))
+    linhas = [
+        f"• OKRs ativos no painel ({total} total · {vinculados} vinculados ao Congress · {total - vinculados} sem vínculo/null):"
+    ]
+    for item in okrs[:max_itens]:
+        cong = f"Congress {item['congress_id']}" if item["congress_id"] else "Congress: null"
+        linhas.append(f"  - [Pasta {item['pasta']}] {item['titulo']} ({item['status']} · {cong})")
+    return linhas
+
+
+def _formatar_resumo_comparativo_fallback(comparativo: dict[str, Any], max_eixos: int = 4) -> str:
+    partes = []
+    for eixo in comparativo.get("eixos", [])[:max_eixos]:
+        vc = _formatar_score_ptbr(eixo["valor_cidade"])
+        vr = _formatar_score_ptbr(eixo["valor_referencia"])
+        partes.append(f"{eixo['eixo']}: {vc} × {vr}")
+    escopo = comparativo.get("escopo_comparacao") or "referência"
+    return (
+        f"• Comparativo ({comparativo['cidade_referencia']} × {escopo} · 0–100): "
+        + (" | ".join(partes) if partes else "sem eixos carregados (null)")
+    )
+
+
 def _gerar_resposta_deterministica(
     cidade_ibge: str,
     pasta_sigla: str | None,
     pergunta: str,
     prioridades_contexto: list[dict[str, Any]] | None = None,
+    okrs_contexto: list[dict[str, Any]] | None = None,
+    comparativo_contexto: dict[str, Any] | None = None,
 ) -> tuple[str, list[str]]:
     if cidade_ibge != MUNICIPIO_IBGE_JOINVILLE:
+        fontes_ext = ["Catálogo Multi-Cidade CitInsight (dados oficiais)"]
+        extra_comp = ""
+        if comparativo_contexto:
+            extra_comp = "\n" + _formatar_resumo_comparativo_fallback(comparativo_contexto)
+            _anexar_fontes_unicas(fontes_ext, ["Comparativo de Cidades (Radar 0–100)"])
         return (
             f"O código IBGE {cidade_ibge} não possui diagnóstico completo de 25 Pastas, painéis FEPESE ou Ouvidoria 2025 carregados nesta base (dados indisponíveis: null). "
-            "Para acompanhar metas por Pasta, indicadores operacionais e manifestações da Ouvidoria, selecione o modelo-referência de Joinville/SC (IBGE 4209102).",
-            ["Catálogo Multi-Cidade CitInsight (dados oficiais)"],
+            "Para acompanhar metas por Pasta, indicadores operacionais e manifestações da Ouvidoria, selecione o modelo-referência de Joinville/SC (IBGE 4209102)."
+            + extra_comp,
+            fontes_ext,
         )
 
     texto = _normalizar_texto(pergunta)
@@ -615,6 +797,10 @@ def _gerar_resposta_deterministica(
                     "• Ranking de Prioridade (0–100 · pesos 45% Performance / 30% IPA / 25% Ouvidoria, ou 60/40 quando ouvidoriaNull: true):"
                 )
                 partes.extend(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
+            if okrs_contexto:
+                partes.extend(_formatar_resumo_okrs_fallback(okrs_contexto, max_itens=3))
+            if comparativo_contexto:
+                partes.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
             if "rankings" in info:
                 partes.append(f"• Rankings: {info['rankings']}")
             if "ouvidoria_2025" in info:
@@ -630,6 +816,10 @@ def _gerar_resposta_deterministica(
             fontes = list(info.get("fontes", ["Dados oficiais CitInsight"]))
             if prioridades_contexto:
                 _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
+            if okrs_contexto:
+                _anexar_fontes_unicas(fontes, ["Carteira de OKRs / Congress"])
+            if comparativo_contexto:
+                _anexar_fontes_unicas(fontes, ["Comparativo de Cidades (Radar 0–100)"])
             if arquivo_doc:
                 _anexar_fontes_unicas(fontes, [arquivo_doc])
             return "\n".join(partes), fontes
@@ -637,15 +827,21 @@ def _gerar_resposta_deterministica(
         fontes_pasta = ["Dados oficiais CitInsight"]
         if prioridades_contexto:
             _anexar_fontes_unicas(fontes_pasta, ["Score de Prioridade IPA (45/30/25)"])
+        if okrs_contexto:
+            _anexar_fontes_unicas(fontes_pasta, ["Carteira de OKRs / Congress"])
+        if comparativo_contexto:
+            _anexar_fontes_unicas(fontes_pasta, ["Comparativo de Cidades (Radar 0–100)"])
         if arquivo_doc:
             _anexar_fontes_unicas(fontes_pasta, [arquivo_doc])
-        if prioridades_contexto:
-            linhas_prio = "\n".join(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
-            return (
-                f"Agente Especialista · Pasta {pasta_sigla} (Score de Prioridade 45% Performance / 30% IPA / 25% Ouvidoria, ou 60/40 quando ouvidoriaNull: true):\n"
-                f"{linhas_prio}",
-                fontes_pasta,
-            )
+        if prioridades_contexto or okrs_contexto or comparativo_contexto:
+            blocos = [f"Agente Especialista · Pasta {pasta_sigla} (síntese de colegiado):"]
+            if prioridades_contexto:
+                blocos.extend(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
+            if okrs_contexto:
+                blocos.extend(_formatar_resumo_okrs_fallback(okrs_contexto, max_itens=3))
+            if comparativo_contexto:
+                blocos.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
+            return "\n".join(blocos), fontes_pasta
         return (
             f"Agente Especialista · Pasta {pasta_sigla}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental carregado na base atual (status: null). "
             "Nenhum dado municipal é estimado sem fonte oficial verificada.",
@@ -656,7 +852,37 @@ def _gerar_resposta_deterministica(
     resumos_knowledge, arquivos_knowledge = _carregar_base_consolidada_knowledge()
     pastas_piloto = ", ".join(item["pasta_sigla"] for item in resumos_knowledge) if resumos_knowledge else "nenhuma"
 
-    # 2a. Perguntas sobre Ouvidoria / reclamações / denúncias / bairros
+    # 2a. Perguntas diretas de Colegiado / OKRs / Congress / Comparativo de Cidades
+    if (okrs_contexto or comparativo_contexto) and any(
+        k in texto for k in ("colegiado", "okr", "meta", "congress", "compar", "radar", "porte", "pauta")
+    ):
+        fontes_col = ["CLP 2025 (6ª Edição)", "Ouvidoria 2025 (Joinville)"]
+        if prioridades_contexto:
+            _anexar_fontes_unicas(fontes_col, ["Score de Prioridade IPA (45/30/25)"])
+        if okrs_contexto:
+            _anexar_fontes_unicas(fontes_col, ["Carteira de OKRs / Congress"])
+        if comparativo_contexto:
+            _anexar_fontes_unicas(fontes_col, ["Comparativo de Cidades (Radar 0–100)"])
+        _anexar_fontes_unicas(fontes_col, arquivos_knowledge)
+
+        blocos_col = [
+            "Agente Orquestrador da Prefeita · Pauta Executiva de Reunião de Colegiado:"
+        ]
+        if prioridades_contexto:
+            blocos_col.append(
+                "• Prioridades (Score IPA 0–100 · 45/30/25 ou 60/40 · ouvidoria null):"
+            )
+            blocos_col.extend(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=3))
+        if okrs_contexto:
+            blocos_col.extend(_formatar_resumo_okrs_fallback(okrs_contexto, max_itens=4))
+        if comparativo_contexto:
+            blocos_col.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=4))
+        blocos_col.append(
+            "• Transparência: campos sem vínculo ou sem dado oficial seguem explicitamente como null (recortePorBairro: null, IEGM municipal: null)."
+        )
+        return "\n".join(blocos_col), fontes_col
+
+    # 2b. Perguntas sobre Ouvidoria / reclamações / denúncias / bairros
     if any(k in texto for k in ("ouvidoria", "reclamac", "denuncia", "elogio", "bairro", "lampada", "asfalto", "boca de lobo")):
         fontes = ["Ouvidoria 2025 (Joinville)"]
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
@@ -668,7 +894,7 @@ def _gerar_resposta_deterministica(
             fontes,
         )
 
-    # 2b. Perguntas sobre IEGM / TCE-SC
+    # 2c. Perguntas sobre IEGM / TCE-SC
     if any(k in texto for k in ("iegm", "tce", "i-govti", "i-amb", "i-saude", "i-educ")):
         fontes = ["IEGM 2024 (Média de SC · TCE-SC)"]
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
@@ -680,7 +906,7 @@ def _gerar_resposta_deterministica(
             fontes,
         )
 
-    # 2c. Perguntas sobre FEPESE / painéis / lacunas / atenção
+    # 2d. Perguntas sobre FEPESE / painéis / lacunas / atenção
     if any(k in texto for k in ("fepese", "painel", "cegueira", "lacuna", "pendenc", "atencao", "igma", "rem-f", "remf")):
         fontes = ["Joinville 360 (FEPESE)", "Ouvidoria 2025 (Joinville)", "Catálogo de Rankings CitInsight"]
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
@@ -692,7 +918,7 @@ def _gerar_resposta_deterministica(
             fontes,
         )
 
-    # 2d. Perguntas sobre prioridades / CLP / intersetorial / caminho executivo
+    # 2e. Perguntas sobre prioridades / CLP / intersetorial / caminho executivo
     if any(
         k in texto
         for k in (
@@ -716,15 +942,24 @@ def _gerar_resposta_deterministica(
         fontes = ["CLP 2025 (6ª Edição)", "Ouvidoria 2025 (Joinville)", "Consultores IPA das Pastas"]
         if prioridades_contexto:
             _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
+        if okrs_contexto:
+            _anexar_fontes_unicas(fontes, ["Carteira de OKRs / Congress"])
+        if comparativo_contexto:
+            _anexar_fontes_unicas(fontes, ["Comparativo de Cidades (Radar 0–100)"])
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
         if prioridades_contexto:
-            linhas_top = "\n".join(_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5))
-            return (
-                f"Agente Orquestrador da Prefeita · Top Prioridades da Cidade (Score IPA 0–100: 45% Performance / 30% IPA / 25% Ouvidoria, ou redistribuição 60/40 quando ouvidoriaNull: true):\n"
-                f"{linhas_top}\n"
-                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); IEGM municipal, IGMA e REM-F seguem como null.",
-                fontes,
+            linhas_resp = [
+                "Agente Orquestrador da Prefeita · Top Prioridades da Cidade (Score IPA 0–100: 45% Performance / 30% IPA / 25% Ouvidoria, ou redistribuição 60/40 quando ouvidoriaNull: true):",
+                *_formatar_linhas_prioridades_fallback(prioridades_contexto, max_itens=5),
+            ]
+            if okrs_contexto:
+                linhas_resp.extend(_formatar_resumo_okrs_fallback(okrs_contexto, max_itens=2))
+            if comparativo_contexto:
+                linhas_resp.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
+            linhas_resp.append(
+                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); IEGM municipal, IGMA e REM-F seguem como null."
             )
+            return "\n".join(linhas_resp), fontes
         return (
             f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
             "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 234º).\n"
@@ -733,7 +968,7 @@ def _gerar_resposta_deterministica(
             fontes,
         )
 
-    # 2e. Síntese executiva geral do Orquestrador da Prefeita
+    # 2f. Síntese executiva geral do Orquestrador da Prefeita
     fontes_geral = [
         "IPS Brasil 2026",
         "Ranking CSC 2026",
@@ -742,16 +977,27 @@ def _gerar_resposta_deterministica(
         "IEGM 2024 (Média de SC · TCE-SC)",
         "Ouvidoria 2025 (Joinville)",
     ]
+    if okrs_contexto:
+        _anexar_fontes_unicas(fontes_geral, ["Carteira de OKRs / Congress"])
+    if comparativo_contexto:
+        _anexar_fontes_unicas(fontes_geral, ["Comparativo de Cidades (Radar 0–100)"])
     _anexar_fontes_unicas(fontes_geral, arquivos_knowledge)
-    return (
-        f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):\n"
+
+    blocos_geral = [
+        f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):",
         "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 (Δ +10), "
-        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).\n"
-        "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).\n"
+        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).",
+        "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).",
+    ]
+    if okrs_contexto:
+        blocos_geral.extend(_formatar_resumo_okrs_fallback(okrs_contexto, max_itens=2))
+    if comparativo_contexto:
+        blocos_geral.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
+    blocos_geral.append(
         "• Frentes integradas nas Pastas piloto: LED/drenagem preventiva (SEINFRA), resíduos/compostagem e proteção de Meio Ambiente 45º Δ -6 (SAMA), e conectividade 277º + serviços digitais ISO 37122 (SITEC). "
-        "Transparência: IEGM municipal, IGMA e REM-F permanecem como null.",
-        fontes_geral,
+        "Transparência: IEGM municipal, IGMA e REM-F permanecem como null."
     )
+    return "\n".join(blocos_geral), fontes_geral
 
 
 def responder_pergunta_assistente(
@@ -759,6 +1005,8 @@ def responder_pergunta_assistente(
     pergunta: str,
     pasta_sigla: str | None = None,
     prioridades_contexto: list[dict[str, Any]] | None = None,
+    okrs_contexto: list[dict[str, Any]] | None = None,
+    comparativo_contexto: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -770,10 +1018,15 @@ def responder_pergunta_assistente(
     ibge_limpo = _sanitizar_cidade_ibge(cidade_ibge)
     pasta_limpa = _sanitizar_pasta_sigla(pasta_sigla)
     prioridades_limpas = _sanitizar_prioridades_contexto(prioridades_contexto)
+    okrs_limpos = _sanitizar_okrs_contexto(okrs_contexto)
+    comparativo_limpo = _sanitizar_comparativo_contexto(comparativo_contexto)
+
     contexto, fontes_contexto = _montar_contexto_e_fontes(
         ibge_limpo,
         pasta_limpa,
         prioridades_contexto=prioridades_limpas or None,
+        okrs_contexto=okrs_limpos or None,
+        comparativo_contexto=comparativo_limpo,
     )
 
     api_key = _obter_chave_llm()
@@ -784,6 +1037,8 @@ def responder_pergunta_assistente(
             api_key,
             pasta_sigla=pasta_limpa,
             prioridades_contexto=prioridades_limpas or None,
+            okrs_contexto=okrs_limpos or None,
+            comparativo_contexto=comparativo_limpo,
         )
         if texto_llm:
             return {
@@ -797,6 +1052,8 @@ def responder_pergunta_assistente(
         pasta_limpa,
         pergunta_limpa,
         prioridades_contexto=prioridades_limpas or None,
+        okrs_contexto=okrs_limpos or None,
+        comparativo_contexto=comparativo_limpo,
     )
     return {
         "resposta": resposta_det,

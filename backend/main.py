@@ -1837,6 +1837,26 @@ class PrioridadeContextoItem(BaseModel):
     posicao_oficial: str = Field(default="", max_length=200)
 
 
+class OkrContextoItem(BaseModel):
+    titulo: str = Field(..., min_length=1, max_length=300)
+    pasta: str = Field(..., min_length=1, max_length=40)
+    status: str = Field(..., min_length=1, max_length=60)
+    congress_id: str | None = Field(default=None, max_length=80)
+
+
+class ComparativoEixoItem(BaseModel):
+    eixo: str = Field(..., min_length=1, max_length=140)
+    valor_cidade: float | None = Field(default=None, ge=0, le=100)
+    valor_referencia: float | None = Field(default=None, ge=0, le=100)
+    referencia_label: str = Field(default="", max_length=120)
+
+
+class ComparativoContextoPayload(BaseModel):
+    cidade_referencia: str = Field(..., min_length=1, max_length=120)
+    escopo_comparacao: str = Field(default="", max_length=160)
+    eixos: list[ComparativoEixoItem] = Field(default_factory=list, max_length=12)
+
+
 class AssistantChatRequest(BaseModel):
     cidade_ibge: str = Field(
         default=MUNICIPIO_IBGE_JOINVILLE,
@@ -1860,6 +1880,15 @@ class AssistantChatRequest(BaseModel):
         max_length=10,
         description="Top indicadores pré-calculados pelo motor de Score de Prioridade IPA (0–100).",
     )
+    okrs_contexto: list[OkrContextoItem] | None = Field(
+        default=None,
+        max_length=20,
+        description="Lista resumida dos OKRs ativos e respectivo vínculo Congress (ou null).",
+    )
+    comparativo_contexto: ComparativoContextoPayload | None = Field(
+        default=None,
+        description="Resumo dos eixos comparativos da cidade de referência (preservando null).",
+    )
 
 
 class AssistantChatResponse(BaseModel):
@@ -1881,11 +1910,23 @@ def conversar_assistente(payload: AssistantChatRequest) -> dict[str, Any]:
             if payload.prioridades_contexto
             else None
         )
+        okrs = (
+            [item.model_dump() for item in payload.okrs_contexto]
+            if payload.okrs_contexto
+            else None
+        )
+        comparativo = (
+            payload.comparativo_contexto.model_dump()
+            if payload.comparativo_contexto
+            else None
+        )
         return responder_pergunta_assistente(
             cidade_ibge=payload.cidade_ibge,
             pasta_sigla=payload.pasta_sigla,
             pergunta=payload.pergunta,
             prioridades_contexto=prioridades,
+            okrs_contexto=okrs,
+            comparativo_contexto=comparativo,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

@@ -1204,11 +1204,33 @@ export interface AssistantPrioridadeContextoItem {
   posicao_oficial: string;
 }
 
+export interface AssistantOkrContextoItem {
+  titulo: string;
+  pasta: string;
+  status: string;
+  congress_id: string | null;
+}
+
+export interface AssistantComparativoEixoItem {
+  eixo: string;
+  valor_cidade: number | null;
+  valor_referencia: number | null;
+  referencia_label: string;
+}
+
+export interface AssistantComparativoContexto {
+  cidade_referencia: string;
+  escopo_comparacao: string;
+  eixos: AssistantComparativoEixoItem[];
+}
+
 export interface AssistantChatPayload {
   cidade_ibge: string;
   pasta_sigla?: string | null;
   pergunta: string;
   prioridades_contexto?: AssistantPrioridadeContextoItem[];
+  okrs_contexto?: AssistantOkrContextoItem[];
+  comparativo_contexto?: AssistantComparativoContexto;
 }
 
 export interface AssistantChatResponse {
@@ -1231,6 +1253,12 @@ export async function enviarPerguntaAssistente(
     };
     if (payload.prioridades_contexto && payload.prioridades_contexto.length > 0) {
       corpo.prioridades_contexto = payload.prioridades_contexto;
+    }
+    if (payload.okrs_contexto && payload.okrs_contexto.length > 0) {
+      corpo.okrs_contexto = payload.okrs_contexto;
+    }
+    if (payload.comparativo_contexto) {
+      corpo.comparativo_contexto = payload.comparativo_contexto;
     }
 
     const res = await fetch(`${base}/api/v1/assistant/chat`, {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import pathlib
 import unittest
@@ -301,6 +302,130 @@ class TestAssistantServiceFallback(unittest.TestCase):
         main_src = main_path.read_text(encoding="utf-8")
         self.assertIn("prioridades_contexto", main_src)
 
+    def test_colegiado_okrs_e_comparativo_contexto_no_prompt_e_fallback(self) -> None:
+        """Valida injeção de OKRs/Congress e comparativo no prompt de colegiado e no fallback."""
+        okrs_amostra = [
+            {
+                "titulo": "Ampliar cobertura de creches (0–3 anos) nos bairros críticos",
+                "pasta": "SED",
+                "status": "EM_ANDAMENTO",
+                "congress_id": "CG-2026-014",
+            },
+            {
+                "titulo": "Acelerar licenciamento de antenas 5G e infraestrutura digital",
+                "pasta": "SITEC",
+                "status": "PLANEJADO",
+                "congress_id": None,
+            },
+        ]
+        comparativo_amostra = {
+            "cidade_referencia": "Joinville (SC)",
+            "escopo_comparacao": "Média de 32 cidades brasileiras (500 mil a 1 milhão hab.)",
+            "eixos": [
+                {
+                    "eixo": "Saúde e Bem-estar",
+                    "valor_cidade": 74.2,
+                    "valor_referencia": 68.5,
+                    "referencia_label": "Média 500k–1M",
+                },
+                {
+                    "eixo": "Conectividade e Telecom",
+                    "valor_cidade": 61.0,
+                    "valor_referencia": None,
+                    "referencia_label": "Média 500k–1M",
+                },
+            ],
+        }
+
+        # 1. Fallback determinístico com contexto completo de colegiado
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            res_colegiado = responder_pergunta_assistente(
+                cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                pasta_sigla=None,
+                pergunta="Prepare a pauta da reunião de colegiado com nossos OKRs e comparativo de cidades.",
+                okrs_contexto=okrs_amostra,
+                comparativo_contexto=comparativo_amostra,
+            )
+
+        self.assertEqual(res_colegiado["modo"], "FALLBACK_DETERMINISTICO")
+        self.assertIn("CG-2026-014", res_colegiado["resposta"])
+        self.assertIn("Congress: null", res_colegiado["resposta"])
+        self.assertIn("Ampliar cobertura de creches", res_colegiado["resposta"])
+        self.assertIn("Joinville (SC)", res_colegiado["resposta"])
+        self.assertIn("74,2", res_colegiado["resposta"])
+        self.assertIn("null (Sem dados)", res_colegiado["resposta"])
+        self.assertIn("Carteira de OKRs / Congress", res_colegiado["fontes_usadas"])
+        self.assertIn("Comparativo de Cidades (Radar 0–100)", res_colegiado["fontes_usadas"])
+
+        # 2. Retrocompatibilidade quando okrs_contexto e comparativo_contexto são omitidos
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            res_sem_extras = responder_pergunta_assistente(
+                cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                pasta_sigla=None,
+                pergunta="Qual é o panorama das Pastas piloto?",
+            )
+        self.assertEqual(res_sem_extras["modo"], "FALLBACK_DETERMINISTICO")
+        self.assertNotIn("Carteira de OKRs / Congress", res_sem_extras["fontes_usadas"])
+
+        # 3. Injeção no system prompt do Gemini (tom de colegiado + regra anti-invenção + null explícito)
+        capturado: dict[str, object] = {}
+
+        class _FakeResp:
+            def __enter__(self) -> "_FakeResp":
+                return self
+
+            def __exit__(self, *args: object) -> bool:
+                return False
+
+            def read(self) -> bytes:
+                return json.dumps(
+                    {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "parts": [
+                                        {"text": "Pauta de colegiado consolidada com OKR CG-2026-014."}
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ).encode("utf-8")
+
+        def _fake_urlopen(req: object, timeout: int = 12) -> _FakeResp:
+            capturado["body"] = json.loads(getattr(req, "data", b"{}").decode("utf-8"))
+            return _FakeResp()
+
+        env_com_chave = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "chave-teste-colegiado"}
+        with mock.patch.dict(os.environ, env_com_chave, clear=True):
+            with mock.patch("backend.services.assistant.urllib.request.urlopen", side_effect=_fake_urlopen):
+                res_llm = responder_pergunta_assistente(
+                    cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                    pasta_sigla=None,
+                    pergunta="Resuma os pontos críticos para o colegiado.",
+                    okrs_contexto=okrs_amostra,
+                    comparativo_contexto=comparativo_amostra,
+                )
+
+        self.assertEqual(res_llm["modo"], "LLM")
+        self.assertIn("Carteira de OKRs / Congress", res_llm["fontes_usadas"])
+        self.assertIn("Comparativo de Cidades (Radar 0–100)", res_llm["fontes_usadas"])
+        body = capturado["body"]
+        assert isinstance(body, dict)
+        sys_text = body["system_instruction"]["parts"][0]["text"]
+        self.assertIn("reunião de colegiado", sys_text)
+        self.assertIn("NUNCA invente OKRs", sys_text)
+        self.assertIn("CG-2026-014", sys_text)
+        self.assertIn("Congress: null (sem vínculo)", sys_text)
+        self.assertIn("Saúde e Bem-estar: Cidade = 74,2 · Referência = 68,5", sys_text)
+        self.assertIn("Conectividade e Telecom: Cidade = 61,0 · Referência = null (Sem dados)", sys_text)
+
+        # 4. Contrato da rota em backend/main.py inclui os campos opcionais
+        main_path = pathlib.Path(__file__).resolve().parents[1] / "main.py"
+        main_src = main_path.read_text(encoding="utf-8")
+        self.assertIn("okrs_contexto", main_src)
+        self.assertIn("comparativo_contexto", main_src)
+
 
 @unittest.skipUnless(HAS_FASTAPI_STACK, "FastAPI/TestClient não instalado neste ambiente")
 class TestAssistantApiEndpoint(unittest.TestCase):
@@ -381,6 +506,41 @@ class TestAssistantApiEndpoint(unittest.TestCase):
             )
             self.assertEqual(resp_sem_prio.status_code, 200)
             self.assertIn("Agente Orquestrador da Prefeita", resp_sem_prio.json()["resposta"])
+
+    def test_post_assistant_chat_aceita_okrs_e_comparativo_contexto(self) -> None:
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            client = TestClient(app)
+            resp = client.post(
+                "/api/v1/assistant/chat",
+                json={
+                    "cidade_ibge": MUNICIPIO_IBGE_JOINVILLE,
+                    "pergunta": "Como estão os OKRs e o comparativo para o colegiado?",
+                    "okrs_contexto": [
+                        {
+                            "titulo": "Reduzir fila de creches",
+                            "pasta": "SED",
+                            "status": "EM_ANDAMENTO",
+                            "congress_id": "CG-2026-014",
+                        }
+                    ],
+                    "comparativo_contexto": {
+                        "cidade_referencia": "Joinville (SC)",
+                        "escopo_comparacao": "Média 500k–1M",
+                        "eixos": [
+                            {
+                                "eixo": "Saúde e Bem-estar",
+                                "valor_cidade": 74.2,
+                                "valor_referencia": 68.5,
+                            }
+                        ],
+                    },
+                },
+            )
+            self.assertEqual(resp.status_code, 200)
+            body = resp.json()
+            self.assertIn("CG-2026-014", body["resposta"])
+            self.assertIn("Carteira de OKRs / Congress", body["fontes_usadas"])
+            self.assertIn("Comparativo de Cidades (Radar 0–100)", body["fontes_usadas"])
 
 
 if __name__ == "__main__":
