@@ -31,6 +31,20 @@ ORDEM_SEMAFORO_SEVERIDADE: dict[str, int] = {
 }
 
 
+# Pasta titular de cada indicador público do benchmark. A atribuição segue o catálogo de governança
+# (governanca_seed.py). Telecomunicações (Anatel) fica de fora por ser competência externa.
+PASTA_TITULAR_INDICADOR_PUBLICO: dict[str, str] = {
+    "COLETA_ESGOTO_PCT": "CAJ",
+    "IDEB_ANOS_INICIAIS": "SED",
+    "IDEB_ANOS_FINAIS": "SED",
+    "COBERTURA_ATENCAO_BASICA_PCT": "SES",
+    "RECEITA_ORCAMENTARIA_PER_CAPITA": "SEFAZ",
+    "INVESTIMENTO_PER_CAPITA": "SEFAZ",
+    "PCT_DESPESA_TI_SUBFUNCAO_126": "SITEC",
+    "REDESIM_TEMPO_ABERTURA_HORAS": "SDE",
+}
+
+
 def _classificar_semaforo_pasta(
     indicadores_bench: list[dict[str, Any]],
     okrs_pasta: list[dict[str, Any]],
@@ -201,8 +215,12 @@ def montar_painel_visao_prefeita(
         alavancas_pasta = alavancas_por_pasta.get(sigla, [])
         okrs_pasta = okrs_por_pasta.get(sigla, [])
 
-        # Reúne códigos estratégicos ligados à Pasta (via governança direta ou alavanca operacional)
-        codigos_unicos: list[str] = list(codigos_gov)
+        # Reúne códigos estratégicos ligados à Pasta (governança, titularidade ou alavanca)
+        codigos_avaliados = list(codigos_gov)
+        for cod, titular in PASTA_TITULAR_INDICADOR_PUBLICO.items():
+            if titular == sigla and cod not in codigos_avaliados:
+                codigos_avaliados.append(cod)
+        codigos_unicos: list[str] = list(codigos_avaliados)
         for alav in alavancas_pasta:
             cod_est = str(alav.get("indicador_estrategico_codigo", "")).strip().upper()
             if cod_est and cod_est not in codigos_unicos:
@@ -346,7 +364,7 @@ def montar_painel_visao_prefeita(
             )
 
         # 2) Indicadores diretamente vinculados à Pasta em governança que estão ABAIXO_DO_ALVO
-        for cod in codigos_gov:
+        for cod in codigos_avaliados:
             bench = bench_por_codigo.get(cod)
             if not bench or bench.get("status_alvo") != "ABAIXO_DO_ALVO":
                 continue

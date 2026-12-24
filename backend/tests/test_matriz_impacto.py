@@ -207,7 +207,7 @@ class TestMatrizImpactoLogica(unittest.TestCase):
     def test_endpoint_matriz_impacto_registrado_somente_leitura(self) -> None:
         main_src = Path("backend/main.py").read_text(encoding="utf-8")
         self.assertIn('@app.get("/api/v1/governanca/matriz-impacto"', main_src)
-        self.assertIn("seed_vinculos_operacionais(db)", main_src)
+        self.assertNotIn("seed_vinculos_operacionais(db)", main_src)
         self.assertNotIn('@app.post("/api/v1/governanca/matriz-impacto"', main_src)
         self.assertNotIn('@app.delete("/api/v1/governanca/matriz-impacto"', main_src)
 
@@ -227,7 +227,8 @@ class TestMatrizImpactoFastApi(unittest.TestCase):
             resp = client.get("/api/v1/governanca/matriz-impacto")
             self.assertEqual(resp.status_code, 200)
             payload = resp.json()
-            self.assertGreaterEqual(payload["totais"]["total_vinculos"], 1)
+            # Sem alavanca com fonte real, a matriz fica vazia em vez de exibir exemplos.
+            self.assertEqual(payload["totais"]["total_vinculos"], 0)
             scores = [i["score_prioridade"] for i in payload["itens"]]
             self.assertEqual(scores, sorted(scores, reverse=True))
 

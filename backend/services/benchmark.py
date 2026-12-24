@@ -739,89 +739,23 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
     },
 ]
 
-# Fatores históricos anuais (2019–2024) para construir séries de referência coerentes com os
-# ciclos oficiais de publicação (IDEB apenas em anos ímpares: 2019, 2021, 2023; Siconfi/SNIS
-# até o exercício consolidado 2023; DataSUS/Anatel/RedeSIM até 2024).
-HISTORICO_FATORES_ANUAIS: dict[str, dict[int, float]] = {
-    "RECEITA_ORCAMENTARIA_PER_CAPITA": {2019: 0.72, 2020: 0.76, 2021: 0.85, 2022: 0.93, 2023: 1.0},
-    "DESPESA_EMPENHADA_PER_CAPITA": {2019: 0.73, 2020: 0.77, 2021: 0.84, 2022: 0.93, 2023: 1.0},
-    "INVESTIMENTO_PER_CAPITA": {2019: 0.64, 2020: 0.68, 2021: 0.79, 2022: 0.91, 2023: 1.0},
-    "COLETA_ESGOTO_PCT": {2019: 0.84, 2020: 0.88, 2021: 0.92, 2022: 0.96, 2023: 1.0},
-    "IDEB_ANOS_INICIAIS": {2019: 0.95, 2021: 0.97, 2023: 1.0},
-    "IDEB_ANOS_FINAIS": {2019: 0.94, 2021: 0.97, 2023: 1.0},
-    "COBERTURA_ATENCAO_BASICA_PCT": {
-        2019: 0.89,
-        2020: 0.91,
-        2021: 0.93,
-        2022: 0.96,
-        2023: 0.98,
-        2024: 1.0,
-    },
-    "INDICE_TRANSPARENCIA_TCESC": {2021: 0.91, 2022: 0.95, 2023: 0.98, 2024: 1.0},
-    "PCT_DESPESA_TI_SUBFUNCAO_126": {2019: 0.78, 2020: 0.83, 2021: 0.89, 2022: 0.94, 2023: 1.0},
-    "ANATEL_SCM_POR_100_HAB": {
-        2019: 0.74,
-        2020: 0.80,
-        2021: 0.86,
-        2022: 0.91,
-        2023: 0.96,
-        2024: 1.0,
-    },
-    "ANATEL_SMP_POR_100_HAB": {
-        2019: 0.88,
-        2020: 0.90,
-        2021: 0.93,
-        2022: 0.96,
-        2023: 0.98,
-        2024: 1.0,
-    },
-    "REDESIM_TEMPO_ABERTURA_HORAS": {
-        2019: 2.35,
-        2020: 1.95,
-        2021: 1.55,
-        2022: 1.28,
-        2023: 1.12,
-        2024: 1.0,
-    },
-}
-
-
-def gerar_medicoes_historicas_seed(
+def listar_medicoes_referencia(
     item_municipio: dict[str, Any],
 ) -> list[tuple[str, int, float]]:
-    """Retorna lista de `(indicador_codigo, ano_referencia, valor)` para 2019–2024 sem inventar nulos."""
-    cod = item_municipio["codigo_ibge"]
-    # Pequena variação determinística por município (<= 3%) para refletir trajetórias distintas.
-    seed_offset = ((sum(ord(ch) for ch in cod) % 7) - 3) * 0.008
-    registros: list[tuple[str, int, float]] = []
+    """Retorna `(indicador_codigo, ano_competencia, valor)` da base inicial, sem criar outros anos.
 
-    for ind_codigo, valor_atual in item_municipio["medicoes"].items():
-        if valor_atual is None:
-            continue
-        fatores = HISTORICO_FATORES_ANUAIS.get(ind_codigo)
-        meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
-        ano_padrao = int(meta.get("ano_competencia_padrao", 2023))
-
-        if not fatores:
-            registros.append((ind_codigo, ano_padrao, round(float(valor_atual), 2)))
-            continue
-
-        for ano, fator in fatores.items():
-            if ano == ano_padrao:
-                val_ano = float(valor_atual)
-            else:
-                distancia = abs(ano_padrao - ano)
-                fator_ajustado = max(0.25, fator + seed_offset * (distancia / 4.0))
-                val_ano = float(valor_atual) * fator_ajustado
-                if ind_codigo in {"COLETA_ESGOTO_PCT", "COBERTURA_ATENCAO_BASICA_PCT", "INDICE_TRANSPARENCIA_TCESC"}:
-                    val_ano = min(100.0, max(0.0, val_ano))
-                elif ind_codigo in {"IDEB_ANOS_INICIAIS", "IDEB_ANOS_FINAIS"}:
-                    val_ano = min(10.0, max(0.0, val_ano))
-
-            casas = 1 if ind_codigo in {"IDEB_ANOS_INICIAIS", "IDEB_ANOS_FINAIS"} else 2
-            registros.append((ind_codigo, ano, round(val_ano, casas)))
-
-    return registros
+    Cada indicador tem somente o ano de competência carregado. Os demais anos ficam ausentes até
+    a ingestão de uma fonte oficial.
+    """
+    return [
+        (
+            ind_codigo,
+            int(INDICADORES_PUBLICOS_META.get(ind_codigo, {}).get("ano_competencia_padrao", 2023)),
+            round(float(valor), 2),
+        )
+        for ind_codigo, valor in item_municipio["medicoes"].items()
+        if valor is not None
+    ]
 
 
 def classificar_confianca_amostral(

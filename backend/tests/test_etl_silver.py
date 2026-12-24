@@ -590,18 +590,18 @@ def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
     assert baixa["seguro_fepese"] is False
 
 
-def test_serie_historica_2019_2024_preserva_lacunas_bienais() -> None:
-    """Valida evolução 2019–2024 e garante que IDEB não fabrica anos pares (2020/2022/2024)."""
+def test_serie_historica_base_inicial_tem_so_o_ano_de_competencia() -> None:
+    """Garante que a base inicial não cria anos sem fonte (só 2023 no IDEB)."""
     from backend.services.benchmark import (
         MUNICIPIOS_PUBLICOS_SEED,
         calcular_serie_historica,
-        gerar_medicoes_historicas_seed,
+        listar_medicoes_referencia,
     )
 
     na_faixa = [m for m in MUNICIPIOS_PUBLICOS_SEED if 500_000 <= m["populacao_2024"] <= 1_000_000]
     meds_ideb: dict[int, dict[str, float | None]] = {}
     for m in na_faixa:
-        for ind, ano, val in gerar_medicoes_historicas_seed(m):
+        for ind, ano, val in listar_medicoes_referencia(m):
             if ind == "IDEB_ANOS_INICIAIS":
                 meds_ideb.setdefault(ano, {})[m["codigo_ibge"]] = val
 
@@ -614,9 +614,9 @@ def test_serie_historica_2019_2024_preserva_lacunas_bienais() -> None:
         ano_fim=2024,
     )
     por_ano = {p["ano"]: p for p in serie_ideb["serie"]}
-    assert por_ano[2019]["valor_base"] is not None
+    assert por_ano[2019]["valor_base"] is None
     assert por_ano[2020]["valor_base"] is None and por_ano[2020]["n_municipios_calculo"] == 0
-    assert por_ano[2021]["valor_base"] is not None
+    assert por_ano[2021]["valor_base"] is None
     assert por_ano[2022]["valor_base"] is None
     assert por_ano[2023]["valor_base"] == pytest.approx(6.9, abs=0.01)
     assert por_ano[2024]["valor_base"] is None

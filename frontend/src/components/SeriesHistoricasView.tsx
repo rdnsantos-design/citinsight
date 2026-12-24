@@ -507,7 +507,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
           <div className="flex items-start gap-2.5 p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600">
             <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <p>
-              <strong>Lacunas preservadas (sem interpolação):</strong> não há publicação oficial
+              <strong>Lacunas preservadas (sem interpolação):</strong> não há fonte oficial
               carregada para os anos{' '}
               <span className="font-mono font-medium text-slate-800">
                 {anosSemColeta.join(', ')}

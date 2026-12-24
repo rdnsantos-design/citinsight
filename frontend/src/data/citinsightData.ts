@@ -811,30 +811,12 @@ export function classificarStatusKr(kr: KeyResult): OkrStatus {
   return 'critico';
 }
 
-const HISTORICO_FATORES_ANUAIS: Record<string, Record<number, number>> = {
-  RECEITA_ORCAMENTARIA_PER_CAPITA: { 2019: 0.72, 2020: 0.76, 2021: 0.85, 2022: 0.93, 2023: 1.0 },
-  DESPESA_EMPENHADA_PER_CAPITA: { 2019: 0.73, 2020: 0.77, 2021: 0.84, 2022: 0.93, 2023: 1.0 },
-  INVESTIMENTO_PER_CAPITA: { 2019: 0.64, 2020: 0.68, 2021: 0.79, 2022: 0.91, 2023: 1.0 },
-  COLETA_ESGOTO_PCT: { 2019: 0.84, 2020: 0.88, 2021: 0.92, 2022: 0.96, 2023: 1.0 },
-  IDEB_ANOS_INICIAIS: { 2019: 0.95, 2021: 0.97, 2023: 1.0 },
-  IDEB_ANOS_FINAIS: { 2019: 0.94, 2021: 0.97, 2023: 1.0 },
-  COBERTURA_ATENCAO_BASICA_PCT: { 2019: 0.89, 2020: 0.91, 2021: 0.93, 2022: 0.96, 2023: 0.98, 2024: 1.0 },
-  INDICE_TRANSPARENCIA_TCESC: { 2021: 0.91, 2022: 0.95, 2023: 0.98, 2024: 1.0 },
-  PCT_DESPESA_TI_SUBFUNCAO_126: { 2019: 0.78, 2020: 0.83, 2021: 0.89, 2022: 0.94, 2023: 1.0 },
-  ANATEL_SCM_POR_100_HAB: { 2019: 0.74, 2020: 0.80, 2021: 0.86, 2022: 0.91, 2023: 0.96, 2024: 1.0 },
-  ANATEL_SMP_POR_100_HAB: { 2019: 0.88, 2020: 0.90, 2021: 0.93, 2022: 0.96, 2023: 0.98, 2024: 1.0 },
-  REDESIM_TEMPO_ABERTURA_HORAS: { 2019: 2.35, 2020: 1.95, 2021: 1.55, 2022: 1.28, 2023: 1.12, 2024: 1.0 },
-};
-
 export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMedicao[] {
   const rows: ApiMedicao[] = [];
   const timestamp = '2025-11-15T12:00:00Z';
   let idCounter = 1;
 
   for (const m of municipios) {
-    const codeSum = m.codigo_ibge.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-    const seedOffset = ((codeSum % 7) - 3) * 0.008;
-
     rows.push({
       id: idCounter++,
       codigo_ibge: m.codigo_ibge,
@@ -849,57 +831,17 @@ export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMe
     for (const meta of INDICADORES_PUBLICOS) {
       const valAtual = m[meta.key];
       if (valAtual === null || !Number.isFinite(valAtual)) continue;
-      const fatores = HISTORICO_FATORES_ANUAIS[meta.codigoApi];
-
-      if (!fatores) {
-        rows.push({
-          id: idCounter++,
-          codigo_ibge: m.codigo_ibge,
-          indicador_codigo: meta.codigoApi,
-          ano_referencia: meta.anoCompetencia,
-          valor: valAtual,
-          fonte: `${meta.fonte} · Dados Abertos`,
-          status_workflow: 'consolidado_local',
-          atualizado_em: timestamp,
-        });
-        continue;
-      }
-
-      for (const [anoStr, fator] of Object.entries(fatores)) {
-        const ano = Number(anoStr);
-        let valorAno = valAtual;
-        if (ano !== meta.anoCompetencia) {
-          const dist = Math.abs(meta.anoCompetencia - ano);
-          const fatorAdj = Math.max(0.25, fator + seedOffset * (dist / 4));
-          valorAno = valAtual * fatorAdj;
-          if (
-            meta.codigoApi === 'COLETA_ESGOTO_PCT' ||
-            meta.codigoApi === 'COBERTURA_ATENCAO_BASICA_PCT' ||
-            meta.codigoApi === 'INDICE_TRANSPARENCIA_TCESC'
-          ) {
-            valorAno = Math.min(100, Math.max(0, valorAno));
-          } else if (
-            meta.codigoApi === 'IDEB_ANOS_INICIAIS' ||
-            meta.codigoApi === 'IDEB_ANOS_FINAIS'
-          ) {
-            valorAno = Math.min(10, Math.max(0, valorAno));
-          }
-        }
-        const fatorArred =
-          meta.codigoApi === 'IDEB_ANOS_INICIAIS' || meta.codigoApi === 'IDEB_ANOS_FINAIS'
-            ? 10
-            : 100;
-        rows.push({
-          id: idCounter++,
-          codigo_ibge: m.codigo_ibge,
-          indicador_codigo: meta.codigoApi,
-          ano_referencia: ano,
-          valor: Math.round(valorAno * fatorArred) / fatorArred,
-          fonte: `${meta.fonte} · Dados Abertos`,
-          status_workflow: 'consolidado_local',
-          atualizado_em: timestamp,
-        });
-      }
+      // Só o ano de competência tem fonte. Os demais anos ficam ausentes até a carga oficial.
+      rows.push({
+        id: idCounter++,
+        codigo_ibge: m.codigo_ibge,
+        indicador_codigo: meta.codigoApi,
+        ano_referencia: meta.anoCompetencia,
+        valor: valAtual,
+        fonte: `${meta.fonte} · Dados Abertos`,
+        status_workflow: 'consolidado_local',
+        atualizado_em: timestamp,
+      });
     }
   }
   return rows;

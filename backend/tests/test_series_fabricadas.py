@@ -1,0 +1,85 @@
+"""Garante que valores fabricados não chegam à API, mesmo quando já estão no banco."""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+import pytest
+
+from backend.services.benchmark import MUNICIPIOS_PUBLICOS_SEED, listar_medicoes_referencia
+from backend.services.series_fabricadas import (
+    eh_medicao_fabricada,
+    remover_medicoes_fabricadas,
+)
+
+
+def _medicao(ano: int, valor: float, fonte: str = "Inep / MEC") -> SimpleNamespace:
+    return SimpleNamespace(
+        codigo_ibge="4209102",
+        indicador_codigo="IDEB_ANOS_INICIAIS",
+        ano_referencia=ano,
+        valor=valor,
+        fonte=fonte,
+    )
+
+
+def test_reconhece_valores_que_o_seed_antigo_gravava() -> None:
+    assert eh_medicao_fabricada(_medicao(2019, 6.6))
+    assert eh_medicao_fabricada(_medicao(2021, 6.7))
+
+
+def test_preserva_ano_de_competencia_valor_oficial_e_outra_fonte() -> None:
+    reais = [
+        _medicao(2023, 6.9),
+        _medicao(2019, 7.2),
+        _medicao(2019, 6.6, fonte="Inep/IDEB (planilha oficial)"),
+    ]
+    assert remover_medicoes_fabricadas([*reais, _medicao(2019, 6.6)]) == reais
+
+
+def test_base_inicial_tem_um_ano_por_indicador() -> None:
+    for municipio in MUNICIPIOS_PUBLICOS_SEED:
+        linhas = listar_medicoes_referencia(municipio)
+        assert len({ind for ind, _, _ in linhas}) == len(linhas)
+
+
+def test_api_e_limpeza_ignoram_linhas_antigas() -> None:
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+
+    from backend.database import SessionLocal
+    from backend.main import app
+    from backend.models import MedicaoIndicador
+
+    chave = {
+        "codigo_ibge": "4209102",
+        "indicador_codigo": "IDEB_ANOS_INICIAIS",
+        "ano_referencia": 2019,
+    }
+    with TestClient(app) as client:
+        with SessionLocal() as db:
+            db.query(MedicaoIndicador).filter_by(**chave).delete()
+            db.add(MedicaoIndicador(**chave, valor=6.6, fonte="Inep / MEC"))
+            db.commit()
+        try:
+            anos = {m["ano_referencia"] for m in client.get("/api/v1/medicoes", params={
+                "codigo_ibge": "4209102", "indicador_codigo": "IDEB_ANOS_INICIAIS"}).json()}
+            assert 2019 not in anos and 2023 in anos
+        finally:
+            with SessionLocal() as db:
+                db.query(MedicaoIndicador).filter_by(**chave).delete()
+                db.commit()
+
+
+def test_visao_prefeita_cobra_so_por_indicador_abaixo_do_alvo() -> None:
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+
+    from backend.main import app
+
+    with TestClient(app) as client:
+        painel = client.get("/api/v1/governanca/prefeita-overview").json()
+    status = {p["sigla"]: p["semaforo_status"] for p in painel["semaforo_pastas"]}
+    assert status["CAJ"] == "VERMELHO"
+    assert status["SED"] == "VERDE"
+    assert {c["tipo_motivo"] for c in painel["top_5_cobrancas"]} == {"GAP_ABAIXO_DO_ALVO"}
