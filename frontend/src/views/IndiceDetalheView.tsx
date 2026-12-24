@@ -42,6 +42,7 @@ import {
   IpaScoreBadge,
 } from '../components/governanca/IpaScoreBadge';
 import { encontrarIpaItemParaIndicador } from '../data/consultores';
+import { getIndiceLabel } from '../utils/indiceLabels';
 
 type ModoVisualizacaoIndice = 'AGRUPADO' | 'LISTA';
 
@@ -762,9 +763,19 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-                {indice.nome}
-              </h1>
+              {(() => {
+                const labelIndice = getIndiceLabel(indice.id, indice.nome);
+                return (
+                  <>
+                    <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                      {labelIndice.tituloLeigo}
+                    </h1>
+                    <span className="inline-flex items-center px-2 py-0.5 text-xs font-mono font-medium rounded border border-slate-200 bg-slate-50 text-slate-600 whitespace-nowrap shrink-0">
+                      {labelIndice.siglaSubtitulo}
+                    </span>
+                  </>
+                );
+              })()}
               {isWhatIfAtivo ? (
                 <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded border border-teal-300 bg-teal-50 text-teal-900 whitespace-nowrap shrink-0">
                   Simulação de metas (não grava no banco)

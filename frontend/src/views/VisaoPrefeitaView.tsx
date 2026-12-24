@@ -39,6 +39,7 @@ import {
   formatarSeloPesos,
   type FaixaPrioridade,
 } from '../utils/prioridadeScore';
+import { getIndiceLabel } from '../utils/indiceLabels';
 
 interface VisaoPrefeitaViewProps {
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
@@ -445,6 +446,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                   {indicesAtivos.map((indice) => {
                     const semDadoCidade = indice.statusIntegracao === 'sem_dado_cidade';
                     const badgeCurto = getBadgeCurtoIndice(indice, ehJoinville);
+                    const labelIndice = getIndiceLabel(indice.id, indice.nome);
 
                     return (
                       <button
@@ -461,9 +463,13 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <span className="block text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors leading-snug">
-                                {indice.nome}
+                                {labelIndice.tituloLeigo}
                               </span>
                               <span className="block text-[11px] text-slate-500 mt-0.5">
+                                <span className="font-mono font-medium text-slate-600">
+                                  {labelIndice.siglaSubtitulo}
+                                </span>
+                                {' · '}
                                 {indice.escopo}
                               </span>
                             </div>
@@ -522,19 +528,25 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                       Aguardando base oficial:
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
-                      {indicesPendentes.map((indice) => (
-                        <button
-                          key={indice.id}
-                          type="button"
-                          onClick={() => onSelectIndice?.(indice.id)}
-                          title="Sem dados oficiais carregados ainda (valor = null). Clique para ver detalhes ou importar base."
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-slate-600 bg-white border border-slate-200 hover:border-slate-400 hover:text-slate-900 rounded-md transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
-                        >
-                          <span>{indice.nome}</span>
-                          <span className="text-slate-400">·</span>
-                          <span className="text-slate-500">Importar base</span>
-                        </button>
-                      ))}
+                      {indicesPendentes.map((indice) => {
+                        const labelPendente = getIndiceLabel(indice.id, indice.nome);
+                        return (
+                          <button
+                            key={indice.id}
+                            type="button"
+                            onClick={() => onSelectIndice?.(indice.id)}
+                            title="Sem dados oficiais carregados ainda (valor = null). Clique para ver detalhes ou importar base."
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-slate-600 bg-white border border-slate-200 hover:border-slate-400 hover:text-slate-900 rounded-md transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
+                          >
+                            <span>{labelPendente.tituloLeigo}</span>
+                            <span className="font-mono text-[10px] text-slate-500">
+                              ({labelPendente.siglaSubtitulo})
+                            </span>
+                            <span className="text-slate-400">·</span>
+                            <span className="text-slate-500">Importar base</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

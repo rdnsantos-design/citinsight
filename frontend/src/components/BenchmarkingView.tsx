@@ -30,6 +30,7 @@ import {
   resolverAnosPorIndicador,
 } from '../utils/benchmarkStats';
 import { ConfiancaBadge } from './ConfiancaBadge';
+import { RadarComparativoCidades } from './RadarComparativoCidades';
 
 interface BenchmarkingViewProps {
   municipios: MunicipioBenchmark[];
@@ -344,6 +345,9 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Comparação em Radar (por Tema / Pasta) */}
+      <RadarComparativoCidades />
 
       {/* Shared Reference City + Mode-Specific Controls */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-5">

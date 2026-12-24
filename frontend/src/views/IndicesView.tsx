@@ -18,6 +18,7 @@ import { IegmBrasilPanel } from '../components/indices/IegmBrasilPanel';
 import { CscRankingPanel } from '../components/indices/CscRankingPanel';
 import { MatrizUnificadaPanel } from '../components/indices/MatrizUnificadaPanel';
 import { ImportadorCsvPanel } from '../components/indices/ImportadorCsvPanel';
+import { getIndiceLabel } from '../utils/indiceLabels';
 
 export type AbaIndices = 'ips' | 'csc' | 'iegm' | 'matriz' | 'importar';
 
@@ -198,11 +199,23 @@ export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) 
         >
           {(
             [
-              { id: 'ips', label: 'IPS Brasil (2024–2026)' },
-              { id: 'csc', label: 'Ranking CSC (2024 & 2026)' },
-              { id: 'iegm', label: 'IEGM Brasil (2022–2025)' },
-              { id: 'matriz', label: 'Matriz Unificada' },
-              { id: 'importar', label: 'Importar CSV' },
+              {
+                id: 'ips',
+                label: getIndiceLabel('ips').tituloLeigo,
+                sub: getIndiceLabel('ips').siglaSubtitulo,
+              },
+              {
+                id: 'csc',
+                label: getIndiceLabel('csc').tituloLeigo,
+                sub: getIndiceLabel('csc').siglaSubtitulo,
+              },
+              {
+                id: 'iegm',
+                label: getIndiceLabel('iegm').tituloLeigo,
+                sub: getIndiceLabel('iegm').siglaSubtitulo,
+              },
+              { id: 'matriz', label: 'Matriz Unificada', sub: null },
+              { id: 'importar', label: 'Importar CSV', sub: null },
             ] as const
           ).map((aba) => {
             const ativa = abaAtiva === aba.id;
@@ -219,7 +232,12 @@ export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) 
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {aba.label}
+                <span>{aba.label}</span>
+                {aba.sub && (
+                  <span className="ml-1.5 font-mono text-[10px] text-slate-500">
+                    {aba.sub}
+                  </span>
+                )}
               </button>
             );
           })}
