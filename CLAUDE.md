@@ -50,7 +50,7 @@ npm run build
 
 - `npm run lint` é a checagem de tipos (`tsc --noEmit`); não há ESLint nem testes automatizados no frontend.
 - O CI (`.github/workflows/ci.yml`) roda em push e PR para `main`, com Python 3.11 e Node 22.
-- **Pendência conhecida (24/12/2026):** falta `httpx2` em `backend/requirements.txt`. As versões atuais do Starlette o exigem para o `TestClient`, então 6 arquivos de teste não carregam e o CI do backend falha. Com `pip install httpx2`, os 106 testes passam. Remover esta nota quando corrigir.
+- `httpx2` está em `backend/requirements.txt` porque o `TestClient` do Starlette atual o exige; sem ele, 6 arquivos de teste não carregam.
 - Não há `package-lock.json` versionado; o `npm install` pode gerar um. Não commitar sem decisão explícita.
 
 ## 5. Mapa do código
