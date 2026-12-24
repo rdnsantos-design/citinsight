@@ -1,0 +1,92 @@
+# CLAUDE.md — CitInsight
+
+Instruções permanentes para qualquer sessão de desenvolvimento neste repositório.
+
+## 1. O produto
+
+**CitInsight** é uma plataforma de governança municipal, inteligência executiva e benchmarking nacional.
+
+- **Município-foco:** Joinville (SC), código IBGE `4209102`. A arquitetura atende qualquer município brasileiro pelo código IBGE.
+- **Unidade de referência:** SITEC.
+- **Objetivo final:** assistente executivo em tempo real para as reuniões de colegiado da Prefeita com os titulares das Pastas, com contexto completo da cidade, métricas, OKRs/Congress e comparativos.
+- **Frontend publicado:** https://citinsight.netlify.app/ (Netlify). **Backend:** FastAPI no Render, com PostgreSQL no Neon.
+
+## 2. Regras de Ouro (nunca violar)
+
+1. **"Pastas", nunca "Secretarias"**, na interface e na documentação. Nomes técnicos antigos no banco e na API (`secretarias`, `secretaria_responsavel_id`) ficam só por compatibilidade.
+2. **Zero dados inventados; `null` explícito.** Dado ausente permanece `null` e nunca vira `0`. Casos ativos:
+   - Ouvidoria 2025: `recortePorBairro: null`.
+   - REM-F (Folha de S.Paulo): `nota_oficial_remf: null` (paywall).
+   - IEGM (TCE-SC): só existe a média estadual `UF_TRIBUNAL` de SC; a nota nominal de Joinville está pendente. Nunca apresentar a média estadual como nota de Joinville.
+   - IDEB (Inep): ciclo bienal (2019, 2021, 2023). Proibido interpolar anos pares.
+3. **Competências externas separadas.** Indicadores fora do controle direto da Prefeitura (TJSC, CNJ, INSS, ENEM/rede estadual, operadoras Anatel) nunca penalizam os contadores da Pasta.
+4. **`n / N` e `safra_referencia` sempre visíveis** junto de médias e medianas. Valores de escala são comparados sempre *per capita* (R$/hab).
+5. **Fluxo seguro.** PRs pequenos, reversíveis e não destrutivos. Rodar todas as verificações da seção 4 antes de concluir.
+6. **Comunicação com o responsável pelo projeto:** em português, linguagem direta, jargão só com explicação, opções claras e uma recomendação objetiva a cada etapa.
+
+## 3. Segredos e variáveis de ambiente
+
+Nunca commitar, exibir valores nem expor no frontend. Se faltar alguma, informar apenas o nome.
+
+| Variável | Uso |
+| :--- | :--- |
+| `DATABASE_URL` | PostgreSQL (Neon). Sem ela, `backend/database.py` usa SQLite local. |
+| `GEMINI_API_KEY` | LLM do assistente, só em `backend/services/assistant.py`. Sem ela, resposta determinística. |
+| `ETL_ADMIN_TOKEN` | Protege o disparo de ETL pelo cabeçalho `X-ETL-Token`. Leituras seguem abertas. |
+| `VITE_API_URL` | Endereço público da API usado pelo frontend. Não é segredo. |
+
+## 4. Comandos de verificação
+
+A partir da raiz do repositório:
+
+```bash
+pip install -r backend/requirements.txt
+python -m pytest backend/tests -q
+python -m compileall -q backend
+npm install
+npm run lint
+npm run build
+```
+
+- `npm run lint` é a checagem de tipos (`tsc --noEmit`); não há ESLint nem testes automatizados no frontend.
+- O CI (`.github/workflows/ci.yml`) roda em push e PR para `main`, com Python 3.11 e Node 22.
+- **Pendência conhecida (24/12/2026):** falta `httpx2` em `backend/requirements.txt`. As versões atuais do Starlette o exigem para o `TestClient`, então 6 arquivos de teste não carregam e o CI do backend falha. Com `pip install httpx2`, os 106 testes passam. Remover esta nota quando corrigir.
+- Não há `package-lock.json` versionado; o `npm install` pode gerar um. Não commitar sem decisão explícita.
+
+## 5. Mapa do código
+
+- `backend/main.py`: rotas da API. `backend/models.py`: tabelas. `backend/database.py`: conexão.
+- `backend/services/assistant.py`: assistente IA (`POST /api/v1/assistant/chat`).
+- `backend/services/etl/`: coletores e parsers oficiais; `ingestao_lote.py` é o motor de carga em lote.
+- `backend/services/{governanca,governanca_seed,okrs,visao_prefeita,indices,planilhas_indices,matriz_impacto}.py`: governança, OKRs e índices.
+- `frontend/src/views/`: telas (`VisaoPrefeitaView`, `PastaDetailView`, `GovernancaView`, `IndicesView`...).
+- `frontend/src/components/assistant/LowPolyAssistant.tsx`: interface do assistente.
+- `frontend/src/services/api.ts`: chamadas à API.
+- `frontend/src/utils/prioridadeScore.ts`: Score de Prioridade.
+- `frontend/src/data/consultores/`: `CONSULTORES_POR_PASTA`, a calibragem por Pasta.
+- `docs/knowledge/`: base documental. `FONTES_E_METODOLOGIAS.md` é normativo (4 prateleiras, template de 5 campos, tags de jurisdição).
+
+## 6. As 25 Pastas
+
+- **Administração Direta (21):** SITEC, SAP, SGP, SEGOV, SECOM, PGM, CGM, GAP, GVP, SES, SED, SEFAZ, SEINFRA, SAMA, SDE, SEPUR, SEPROT, SAS, SEHAB, SECULT, SESPORTE.
+- **Administração Indireta (4):** CAJ, DETRANS, HMSJ, IPREVILLE.
+- **Atribuição:** 1 responsável principal (`secretaria_responsavel_id`) + 0..N corresponsáveis (`secretarias_corresponsaveis`).
+
+## 7. Estado atual (concluído até a Fase 2.7)
+
+- **Dados:** ETL dinâmico IBGE + Siconfi (inclui Subfunção 126 TI) sem depender de disco no Render; ingestão em lote; parsers Inep/IDEB, SNIS/SINISA, DataSUS/e-Gestor AB e Anatel; catálogo dos 5.570 municípios; correção de Juiz de Fora/MG (`3136700` → `3136702`).
+- **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
+- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2025 (65), IDGM 2024 (15) e IEGM TCE-SC (7 dimensões, média estadual).
+- **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.
+- **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
+- **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`).
+- **Pastas piloto calibradas (5):** SAMA, SEINFRA, SITEC, SES e SED.
+- **UX:** índices em linguagem leiga, mantendo sigla e ano-base, e Radar Comparativo por temas/Pastas.
+
+## 8. Roadmap
+
+1. **Fase 2.8, `frontend/src/utils/eficienciaProxy.ts`:** lente "Eficiência do Gasto (Proxy REM-F)". Entregas de Educação, Saúde e Saneamento normalizadas de 0 a 1, divididas pela receita *per capita* (Siconfi/IBGE). Manter `nota_oficial_remf: null`, exibir `n / N` e deixar claro que é proxy do CitInsight, não a nota da Folha.
+2. **Novos consultores:** calibrar SEFAZ e CAJ em `docs/knowledge/` e em `CONSULTORES_POR_PASTA`, para simular a reunião de colegiado completa.
+3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
+
+Atualizar as seções 7 e 8 ao concluir cada fase.
