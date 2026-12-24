@@ -96,4 +96,7 @@ Ainda não corrigidas; remover cada item quando resolver.
 - **Regra 1:** nomes "Secretaria de..." ainda aparecem na tela via `pastaNome`, em `frontend/src/data/consultores/*ConsultorData.ts` e `frontend/src/data/okrsLocalStore.ts`; os nomes do seed em `backend/services/governanca_seed.py` têm o mesmo padrão.
 - **Regra 2:** `null` vira `0` em `frontend/src/components/indices/IpsBrasilPanel.tsx` (`valor_atual ?? 0`, na largura das barras) e em `frontend/src/data/citinsightData.ts` (`populacao_ibge ?? 0`).
 
+- **Histórico estimado (retirado do código em 24/12/2026):** o seed gerava 789 medições de 2019 em diante por multiplicador fixo e as gravava como "validado". Agora só o ano-base é gravado, com `status_workflow = "a_confirmar"`. **O banco de produção (Neon) pode ainda conter as linhas antigas**; a limpeza exige backup e autorização explícita. Nunca recriar séries por fator.
+- **Ano-base do seed:** os valores de `MUNICIPIOS_PUBLICOS_SEED` e `MUNICIPIOS_REFERENCIA` foram digitados no código e ainda precisam ser conferidos na fonte oficial.
+
 Atualizar as seções 7 e 8 ao concluir cada fase.
