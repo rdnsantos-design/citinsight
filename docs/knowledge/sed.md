@@ -9,7 +9,7 @@
 - **CLP 2025 · Acesso à Educação:** **241º lugar** (nota `29,51` · **Δ -4** posições · peso `6,36%`). Alerta crítico abaixo da 100ª posição (creche `0–3`, pré-escola e tempo integral) — prioridade máxima Q1.
 - **CLP 2025 · Capital Humano:** **158º lugar** (nota `28,70` · **Δ -13** — competência compartilhada com rede estadual e Pasta SDE).
 - **Ouvidoria 2025 (1º despacho):** **3.050 processos** (`4,04%`); `571` reclamações sobre qualidade do serviço SED; **132 elogios** (`9,91%` — **2º lugar em elogios** da Prefeitura). **Recorte por bairro:** `null`.
-- **Cobertura FEPESE (Joinville 360):** `45` de `91` perguntas prontas e `42` em backlog (no catálogo da Pasta: `28` indicadores — `11` prontos, `6` em backlog, `11` sem painel). Painel de fila de creches (`0–3`) mapeado em backlog; **Pré-escola (`4–5` anos)** sem painel planejado na FEPESE (`null`).
+- **Cobertura FEPESE (Joinville 360):** `45` prontas / `4` banco / `42` backlog (`91` perguntas mapeadas; no catálogo da Pasta: `28` indicadores — `11` prontos, `6` em backlog, `11` sem painel). Painel de fila de creches (`0–3`) mapeado em backlog; **Pré-escola (`4–5` anos)** sem painel planejado na FEPESE (`null`).
 - **IEGM 2024 · `i-Educ` (TCE-SC):** Apenas **Média de SC (TCE-SC)** disponível (`0,47 · Faixa C` estadual); nota municipal individual de Joinville = `null`.
 
 ## Matriz IPA, Playbook e Cases (Template de 5 Campos)
