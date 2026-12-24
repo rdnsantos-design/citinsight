@@ -653,8 +653,10 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                   {resumo?.total_alertas_cobranca ?? top5.length}
                 </p>
                 <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                  {resumo?.alavancas_bloqueadas_alto_impacto ?? 0} alavancas bloqueadas de alto
-                  impacto
+                  {resumo?.alavancas_bloqueadas_alto_impacto ?? 0}{' '}
+                  {usandoFallbackLocal
+                    ? 'indicadores de alto impacto sem painel de acompanhamento'
+                    : 'alavancas bloqueadas de alto impacto'}
                 </p>
               </div>
             </section>
@@ -1131,7 +1133,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                     </p>
                   </div>
                   <div className="border border-slate-200 rounded-lg p-3">
-                    <p className="text-slate-500">Alavancas bloqueadas (Alto)</p>
+                    <p className="text-slate-500">
+                      {usandoFallbackLocal ? 'Sem painel (Alto)' : 'Alavancas bloqueadas (Alto)'}
+                    </p>
                     <p className="mt-1 text-lg font-bold font-mono tabular-nums">
                       {pasta.alavancas_bloqueadas_alto_impacto}
                     </p>

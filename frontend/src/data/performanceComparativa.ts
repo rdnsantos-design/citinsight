@@ -2,7 +2,6 @@ import { CLP_2025_JOINVILLE, type PilarClp2025 } from './clp2025Data';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
   avaliarTermometroPorte,
-  formatarNumeroPtBr,
   formatarValorIndicador,
   getIndicadoresDoIndice,
   type IndicadorIndiceDetalhe,
@@ -207,7 +206,7 @@ export function resolverPerformanceComparativaJoinville(
       fonteIndice: 'Ranking CSC 2026',
       posicaoOficial: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 (geral)`,
       deltaEdicaoAnterior: `Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024 (${CSC_2026_JOINVILLE.posicao2024}º)`,
-      notaScoreOficial: `${formatarNumeroPtBr(CSC_2026_JOINVILLE.notaOficial, 3)} (geral) · Indicador: ${notaInd}`,
+      notaScoreOficial: `Nota geral 2026 não publicada · Indicador: ${notaInd}`,
       faixaEscopo: `Top 100 Nacional · ${CSC_2026_JOINVILLE.totalIndicadores} indicadores`,
       gapReferencia: null,
       clpVinculado,
