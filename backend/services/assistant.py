@@ -49,6 +49,21 @@ PROMPT_MODO_ORQUESTRADOR = (
     "e recomendar o melhor caminho executivo para a Prefeita."
 )
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_CLP_2025: dict[str, Any] = json.loads((DATA_DIR / "clp_2025_joinville.json").read_text("utf-8"))
+_CSC_JOINVILLE: dict[str, Any] = json.loads(
+    (DATA_DIR / "csc_matriz_data.json").read_text("utf-8")
+)["csc"]["joinville_resumo"]
+_CLP_PILARES = {pilar["nome"]: pilar for pilar in _CLP_2025["pilares"]}
+
+
+def _clp(nome: str) -> str:
+    """Texto do pilar do CLP 2025, sempre a partir dos mesmos dados exibidos nas telas."""
+    pilar = _CLP_PILARES[nome]
+    nota = f"{pilar['nota']:.2f}".replace(".", ",")
+    return f"{pilar['colocacao']}º (nota {nota} · Δ {pilar['delta']:+d})"
+
+
 CONTEXTO_JOINVILLE: dict[str, Any] = {
     "cidade_nome": "Joinville",
     "uf": "SC",
@@ -63,23 +78,27 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
             "total_indicadores": 57,
         },
         "csc_2026": {
-            "posicao_top100": 28,
-            "nota": 45.303,
-            "posicao_2024": 38,
-            "delta_posicao": "+10",
+            "posicao_top100": _CSC_JOINVILLE["posicao2026"],
+            "nota_2026": _CSC_JOINVILLE["nota2026"],
+            "posicao_2024": _CSC_JOINVILLE["posicao2024"],
+            "nota_2024": _CSC_JOINVILLE["nota2024"],
+            "delta_posicao": f"{_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}",
             "total_indicadores": 75,
         },
         "clp_2025": {
-            "posicao_geral": 44,
-            "nota_geral": 56.50,
-            "delta_geral": -3,
+            "posicao_geral": _CLP_2025["geral"]["colocacao"],
+            "nota_geral": _CLP_2025["geral"]["nota"],
+            "delta_geral": _CLP_2025["geral"]["delta"],
             "pilares_abaixo_100": [
-                {"pilar": "Telecomunicações", "colocacao": 277, "nota": 60.95, "delta": "+36", "pasta": "SITEC"},
-                {"pilar": "Acesso à educação", "colocacao": 241, "nota": 37.90, "delta": "-47", "pasta": "SED"},
-                {"pilar": "Saneamento", "colocacao": 234, "nota": 68.31, "delta": "+7", "pasta": "CAJ/SAMA"},
-                {"pilar": "Acesso à saúde", "colocacao": 198, "nota": 51.86, "delta": "-178", "pasta": "SES"},
-                {"pilar": "Capital humano", "colocacao": 158, "nota": 28.70, "delta": "-13", "pasta": "SED/SDE"},
-                {"pilar": "Sustentabilidade fiscal", "colocacao": 128, "nota": 64.96, "delta": "+101", "pasta": "SEFAZ"},
+                {
+                    "pilar": pilar["nome"],
+                    "colocacao": pilar["colocacao"],
+                    "nota": pilar["nota"],
+                    "delta": f"{pilar['delta']:+d}",
+                    "pasta": pilar["pasta"],
+                }
+                for pilar in sorted(_CLP_2025["pilares"], key=lambda p: -p["colocacao"])
+                if pilar["colocacao"] > 100
             ],
         },
         "idgm_2024": {
@@ -152,7 +171,7 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
         "nome": "Educação",
         "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
         "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
-        "rankings": "IDGM 2024: 1º lugar no Brasil no IDEB Anos Finais (EF II); CLP 2025 Qualidade da Educação em 37º; alertas em Acesso à Educação (241º · Δ -47) e Capital Humano (158º).",
+        "rankings": f"IDGM 2024: 1º lugar no Brasil no IDEB Anos Finais (EF II); CLP 2025 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}.",
         "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
         "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IDGM 2024", "Consultor IPA SED"],
     },
@@ -179,7 +198,7 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
     "SEFAZ": {
         "nome": "Fazenda",
         "ouvidoria_2025": "1.558 processos (2,06%); 31 elogios (2,33%); recorte por bairro: null.",
-        "rankings": "CLP 2025 Sustentabilidade fiscal em 128º (nota 64,96 · avanço de +101 posições).",
+        "rankings": f"CLP 2025 Sustentabilidade fiscal em {_clp('Sustentabilidade fiscal')}.",
         "fontes": ["CLP 2025", "Ouvidoria 2025 (Joinville)", "IEGM/TCE-SC"],
     },
 }
@@ -986,7 +1005,8 @@ def _gerar_resposta_deterministica(
 
     blocos_geral = [
         f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):",
-        "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 (Δ +10), "
+        "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 "
+        f"(Δ {_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}; nota de 2026 não publicada), "
         "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).",
         "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).",
     ]

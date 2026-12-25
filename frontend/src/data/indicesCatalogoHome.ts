@@ -304,7 +304,7 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
 
 function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
   if (cidade.ehJoinville) {
-    const notaFmt = formatarNumeroPtBr(CSC_2026_JOINVILLE.notaOficial, 3);
+    const nota2024Fmt = formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2024, 3);
     const resumoIso = CSC_2026_JOINVILLE.alinhamentoIsoAbnt.normas
       .map((n) => `${n.codigo}: ${n.quantidade}`)
       .join(' · ');
@@ -318,12 +318,12 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       escopo: 'Nacional',
       statusIntegracao: 'snapshot_oficial',
       statusLabel: `Top 100 oficial · ${CSC_2026_JOINVILLE.posicaoTop100}º lugar`,
-      posicaoResumo: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota ${notaFmt} (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024: ${CSC_2026_JOINVILLE.posicao2024}º)`,
-      scoreOficial: CSC_2026_JOINVILLE.notaOficial,
-      scoreTextoOficial: `${notaFmt} (Δ +${CSC_2026_JOINVILLE.deltaPosicao})`,
+      posicaoResumo: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024: ${CSC_2026_JOINVILLE.posicao2024}º)`,
+      scoreOficial: CSC_2026_JOINVILLE.nota2026,
+      scoreTextoOficial: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota não publicada`,
       escalaTexto: `${CSC_2026_JOINVILLE.totalIndicadores} indicadores em ${CSC_2026_JOINVILLE.totalEixos} eixos temáticos · ${CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados} (${formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%) alinhados ISO/ABNT`,
       destaques: [
-        `Evolução de +${CSC_2026_JOINVILLE.deltaPosicao} posições: ${CSC_2026_JOINVILLE.posicao2024}º no CSC 2024 → ${CSC_2026_JOINVILLE.posicaoTop100}º no CSC 2026 (nota ${notaFmt})`,
+        `Evolução de +${CSC_2026_JOINVILLE.deltaPosicao} posições: ${CSC_2026_JOINVILLE.posicao2024}º no CSC 2024 (nota ${nota2024Fmt}) → ${CSC_2026_JOINVILLE.posicaoTop100}º no CSC 2026`,
         `Alinhamento ISO/ABNT (${CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados}/${CSC_2026_JOINVILLE.totalIndicadores} · ${formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%): ${resumoIso}`,
         `${CSC_JOINVILLE_RESUMO.totalScTop100_2026} municípios de SC no Top 100 nacional · 75 fichas mapeadas por Pasta`,
       ],

@@ -68,56 +68,16 @@ export interface CsvImportAnalysis {
   municipiosLista: MunicipioCsvRow[];
 }
 
-interface SnapshotIpsResumo {
-  ano: number;
-  joinville: {
-    nota_ips: number;
-    ranking_brasil: number;
-    ranking_sc: number;
-    dimensoes: {
-      necessidades_humanas_basicas: number;
-      fundamentos_bem_estar: number;
-      oportunidades: number;
-    };
-    componentes: Record<string, number>;
-  };
-  indicadores: Array<{
-    codigo: string;
-    nome: string;
-    valor_joinville: number | null;
-    unidade: string;
-  }>;
-}
+// Tipado pelo próprio JSON: se o snapshot mudar de formato, o `tsc` acusa.
+const IPS_2026 = planilhasSnapshot.ips.resumos_por_ano['2026'];
+const IEGM = planilhasSnapshot.iegm;
+const ARQUIVOS_AUDITADOS = [...IPS_2026.auditoria_arquivos, ...IEGM.auditoria_arquivos];
+const NOTA_MEDIA_SC_2024 =
+  IEGM.sc_evolucao.find((item) => item.exercicio === 2024)?.iegm_nota ?? null;
 
-interface SnapshotShape {
-  auditoria_arquivos: Array<{
-    arquivo: string;
-    categoria: string;
-    exercicio?: number | string;
-    sha256_curto: string;
-    duplicata_exata?: boolean;
-  }>;
-  ips: {
-    resumos_por_ano: Record<string, SnapshotIpsResumo>;
-  };
-  iegm: {
-    resumo_sc_por_exercicio: Record<
-      string,
-      {
-        nota_media_sc: number | null;
-        faixa_predominante: string | null;
-      }
-    >;
-    sc_dimensoes_2023_2024: Array<{
-      codigo: string;
-      nome: string;
-      nota_2024: number | null;
-      faixa_2024: string | null;
-    }>;
-  };
+function dimensaoIps2026(codigo: string): number | null {
+  return IPS_2026.municipio_foco.dimensoes.find((d) => d.codigo === codigo)?.valor ?? null;
 }
-
-const SNAPSHOT = planilhasSnapshot as unknown as SnapshotShape;
 
 function normalizarTexto(valor: string): string {
   return valor
@@ -135,7 +95,9 @@ export function parseNumeroBr(valor: string | undefined | null): number | null {
     .replace(/^["']|["']$/g, '')
     .replace(/R\$/gi, '')
     .replace(/%/g, '')
-    .replace(/\s+/g, '');
+    .replace(/\s+/g, '')
+    // O IEGM publica nota e faixa juntas, como "0.47C" ou "0.64B+".
+    .replace(/^(\d+[.,]\d+)(?:A|B\+?|C\+?)$/, '$1');
   if (!limpo || limpo === '-' || limpo === '—' || /^n\.?[ad]\.?$/i.test(limpo) || limpo === '#N/A') {
     return null;
   }
@@ -306,7 +268,8 @@ function detectarTipoIndice(cabecalhos: string[]): { tipo: TipoIndiceCsv; label:
     joined.includes('i fiscal') ||
     joined.includes('iegm')
   ) {
-    if (joined.includes('tribunal') || joined.includes('tce') || !joined.includes('municipio')) {
+    // A planilha oficial grafa "Tribuntal" e traz "Qtd.Municípios", sem coluna de município.
+    if (joined.includes('tribun') || joined.includes('tce') || !joined.includes('municipio')) {
       return { tipo: 'IEGM_UF_TRIBUNAL', label: 'IEGM Brasil (Agregado UF / TCE)' };
     }
     return { tipo: 'IEGM_MUNICIPAL', label: 'IEGM Municipal (TCE-SC / IRB)' };
@@ -400,14 +363,14 @@ function executarAnalise(
   const registrosBrutos = matriz.slice(1);
   const { tipo, label: tipoLabel } = detectarTipoIndice(cabecalhos);
 
-  const duplicataMatch = SNAPSHOT.auditoria_arquivos.find(
+  const duplicataMatch = ARQUIVOS_AUDITADOS.find(
     (item) => item.sha256_curto.toLowerCase() === sha256Curto.toLowerCase(),
   );
   const duplicataBase: DuplicataDetectada | null = duplicataMatch
     ? {
         arquivoConsolidado: duplicataMatch.arquivo,
-        categoria: duplicataMatch.categoria,
-        exercicio: String(duplicataMatch.exercicio ?? '—'),
+        categoria: duplicataMatch.tipo,
+        exercicio: String(duplicataMatch.edicao ?? '—'),
       }
     : null;
 
@@ -438,22 +401,23 @@ function executarAnalise(
     'cd mun',
     'codigo do municipio',
   ]);
-  const colMunicipio = buscarColuna(cabecalhos, [
-    'municipio',
-    'cidade',
-    'nome municipio',
-    'entidade',
-    'localidade',
-  ]);
+  const colMunicipio = buscarColuna(
+    cabecalhos.filter((c) => !/^(qtd|quantidade|total|i)\b/.test(normalizarTexto(c))),
+    [
+      'municipio',
+      'cidade',
+      'nome municipio',
+      'entidade',
+      'localidade',
+    ],
+  );
   const colUf = buscarColuna(cabecalhos, ['uf', 'estado', 'sigla uf']);
-  const colTribunal = buscarColuna(cabecalhos, ['tribunal', 'tce', 'orgao']);
-  const colPosicao = buscarColuna(cabecalhos, [
-    'posicao',
-    'ranking',
-    'rank',
-    'colocacao',
-    'pos',
-  ]);
+  const colTribunal = buscarColuna(cabecalhos, ['tribunal', 'tribun', 'tce', 'orgao']);
+  // Palavra inteira: "pos" solto casava com colunas de indicador e gerava posição errada.
+  const colPosicao =
+    cabecalhos.find((c) =>
+      /\b(posicao|ranking|rank|colocacao|pos)\b/.test(normalizarTexto(c)),
+    ) ?? null;
 
   let colNotaPrincipal: string | null = null;
   let notaPrincipalLabel = 'Nota Geral';
@@ -570,7 +534,7 @@ function executarAnalise(
         .sort((a, b) => (a.posicaoRanking ?? 999999) - (b.posicaoRanking ?? 999999));
       const idxSc = scOrdenadas.findIndex((m) => m.chave === joinvilleRow?.chave);
       if (idxSc >= 0) uploadJoinvillePosicaoSc = idxSc + 1;
-    } else if (joinvilleRow.notaPrincipal !== null) {
+    } else if (joinvilleRow.notaPrincipal !== null && municipiosLista.length > 1) {
       const ordenadas = [...municipiosLista]
         .filter((m) => m.notaPrincipal !== null)
         .sort((a, b) => (b.notaPrincipal ?? -Infinity) - (a.notaPrincipal ?? -Infinity));
@@ -593,11 +557,11 @@ function executarAnalise(
   const comparacoes: ComparacaoMetricRow[] = [];
 
   if (tipo === 'IPS_BRASIL') {
-    const ips2026 = SNAPSHOT.ips.resumos_por_ano['2026'];
+    const { municipio_foco: joinville2026, indicadores: indicadores2026 } = IPS_2026;
     baseReferenciaLabel = 'IPS Brasil 2026 (Oficial)';
-    baseJoinvilleNota = ips2026.joinville.nota_ips;
-    baseJoinvillePosicaoBr = ips2026.joinville.ranking_brasil;
-    baseJoinvillePosicaoSc = ips2026.joinville.ranking_sc;
+    baseJoinvilleNota = joinville2026.ips_score;
+    baseJoinvillePosicaoBr = joinville2026.rankings.brasil.posicao;
+    baseJoinvillePosicaoSc = joinville2026.rankings.uf.posicao;
 
     if (joinvilleRow) {
       const adicionarComp = (
@@ -623,26 +587,26 @@ function executarAnalise(
       adicionarComp(
         'IPS Geral (0–100)',
         ['indice de progresso social', 'ips brasil', 'nota ips', 'ips'],
-        ips2026.joinville.nota_ips,
+        joinville2026.ips_score,
       );
       adicionarComp(
         'Dimensão: Necessidades Humanas Básicas',
         ['necessidades humanas basicas', 'nhb'],
-        ips2026.joinville.dimensoes.necessidades_humanas_basicas,
+        dimensaoIps2026('nhb'),
       );
       adicionarComp(
         'Dimensão: Fundamentos do Bem-Estar',
         ['fundamentos do bem estar', 'fbe'],
-        ips2026.joinville.dimensoes.fundamentos_bem_estar,
+        dimensaoIps2026('fbe'),
       );
       adicionarComp(
         'Dimensão: Oportunidades',
         ['oportunidades', 'opo'],
-        ips2026.joinville.dimensoes.oportunidades,
+        dimensaoIps2026('opo'),
       );
 
       // Também pareia automaticamente quaisquer indicadores do catálogo IPS presentes no CSV
-      for (const ind of ips2026.indicadores) {
+      for (const ind of indicadores2026) {
         const normNome = normalizarTexto(ind.nome);
         const colMatch = cabecalhos.find((c) => {
           const nc = normalizarTexto(c);
@@ -654,10 +618,10 @@ function executarAnalise(
             campo: colMatch,
             label: ind.nome,
             valorUpload: val,
-            valorBase: ind.valor_joinville,
+            valorBase: ind.valor_atual,
             delta:
-              val !== null && ind.valor_joinville !== null
-                ? Number((val - ind.valor_joinville).toFixed(2))
+              val !== null && ind.valor_atual !== null
+                ? Number((val - ind.valor_atual).toFixed(2))
                 : null,
             unidade: ind.unidade,
           });
@@ -694,9 +658,8 @@ function executarAnalise(
       }
     }
   } else if (tipo === 'IEGM_MUNICIPAL' || tipo === 'IEGM_UF_TRIBUNAL') {
-    const sc2024 = SNAPSHOT.iegm.resumo_sc_por_exercicio['2024'];
     baseReferenciaLabel = 'IEGM TCE-SC 2024 (Média SC)';
-    baseJoinvilleNota = sc2024?.nota_media_sc ?? 0.47;
+    baseJoinvilleNota = NOTA_MEDIA_SC_2024;
 
     if (joinvilleRow) {
       if (joinvilleRow.notaPrincipal !== null) {
@@ -705,11 +668,14 @@ function executarAnalise(
           label: 'IEGM Geral (vs Média SC/TCE-SC 2024)',
           valorUpload: joinvilleRow.notaPrincipal,
           valorBase: baseJoinvilleNota,
-          delta: Number((joinvilleRow.notaPrincipal - baseJoinvilleNota).toFixed(3)),
+          delta:
+            baseJoinvilleNota !== null
+              ? Number((joinvilleRow.notaPrincipal - baseJoinvilleNota).toFixed(3))
+              : null,
           unidade: '0–1',
         });
       }
-      for (const dim of SNAPSHOT.iegm.sc_dimensoes_2023_2024) {
+      for (const dim of IEGM.sc_dimensoes_2023_2024) {
         const colMatch = buscarColuna(cabecalhos, [
           normalizarTexto(dim.codigo),
           normalizarTexto(dim.nome),
@@ -805,6 +771,7 @@ export async function analisarTextoCsv(
   return executarAnalise(texto, filename, bytes.byteLength, 'UTF-8', sha256Curto);
 }
 
+/** Modelos com a linha real de Joinville; o que não foi publicado fica em branco. */
 export function gerarTemplateCsv(tipo: 'ips' | 'csc' | 'iegm'): {
   filename: string;
   content: string;
@@ -814,11 +781,7 @@ export function gerarTemplateCsv(tipo: 'ips' | 'csc' | 'iegm'): {
       filename: 'modelo_ips_brasil_citinsight.csv',
       content: [
         'Codigo IBGE;Municipio;UF;Indice de Progresso Social;Necessidades Humanas Basicas;Fundamentos do Bem-Estar;Oportunidades',
-        '4209102;Joinville;SC;70,45;79,10;71,80;60,45',
-        '4205407;Florianopolis;SC;71,20;79,50;71,60;62,50',
-        '4106902;Curitiba;PR;70,95;80,10;71,25;61,50',
-        '4202404;Blumenau;SC;69,80;78,90;70,40;60,10',
-        '4208203;Itajai;SC;68,90;78,10;69,80;58,80',
+        '4209102;Joinville;SC;69,93;81,38;75,93;52,48',
       ].join('\n'),
     };
   }
@@ -828,11 +791,7 @@ export function gerarTemplateCsv(tipo: 'ips' | 'csc' | 'iegm'): {
       filename: 'modelo_ranking_csc_citinsight.csv',
       content: [
         'Posicao;Codigo IBGE;Cidade;UF;Nota CSC;Economia e Financas;Educacao;Residuos Esgoto e Agua;Saude',
-        '1;3205309;Vitoria;ES;63,40;68,10;64,50;66,20;71,00',
-        '4;4106902;Curitiba;PR;61,80;65,20;63,40;74,10;65,80',
-        '5;4205407;Florianopolis;SC;61,25;66,40;62,10;60,50;68,90',
-        '24;4209102;Joinville;SC;55,60;64,30;61,80;54,20;59,70',
-        '18;4202404;Blumenau;SC;56,90;63,10;62,50;56,80;61,20',
+        '28;4209102;Joinville;SC;;;;;',
       ].join('\n'),
     };
   }
@@ -841,10 +800,7 @@ export function gerarTemplateCsv(tipo: 'ips' | 'csc' | 'iegm'): {
     filename: 'modelo_iegm_municipal_tcesc_citinsight.csv',
     content: [
       'Codigo IBGE;Municipio;UF;Nota IEGM;i-Educ;i-Saude;i-Plan;i-Fiscal;i-Amb;i-Cidade;i-GovTI',
-      '4209102;Joinville;SC;0,68;0,72;0,70;0,64;0,78;0,61;0,65;0,66',
-      '4205407;Florianopolis;SC;0,64;0,66;0,68;0,60;0,72;0,58;0,62;0,63',
-      '4202404;Blumenau;SC;0,65;0,69;0,67;0,62;0,74;0,59;0,64;0,60',
-      '4208906;Jaragua do Sul;SC;0,70;0,74;0,71;0,66;0,80;0,63;0,67;0,69',
+      '4209102;Joinville;SC;;;;;;;;',
     ].join('\n'),
   };
 }

@@ -308,7 +308,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     const extrairClp = (c: CidadeReferencia) =>
       c.ehJoinville ? round1(CLP_2025_JOINVILLE.geral.nota) : null;
     const extrairCsc = (c: CidadeReferencia) => {
-      if (c.ehJoinville) return round1(CSC_2026_JOINVILLE.notaOficial);
       const nota = c.csc2026?.nota2026;
       return typeof nota === 'number' && Number.isFinite(nota) ? round1(nota) : null;
     };
@@ -457,7 +456,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             },
             {
               label: 'CSC 2026 (Top 100 nacional)',
-              valor: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · Nota ${formatarNumeroPtBr(CSC_2026_JOINVILLE.notaOficial, 3)} (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs ${CSC_2026_JOINVILLE.posicao2024}º em 2024)`,
+              valor: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota não publicada (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs ${CSC_2026_JOINVILLE.posicao2024}º em 2024)`,
               destaque: 'positivo',
             },
             {

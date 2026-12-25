@@ -121,7 +121,7 @@ export function buildPrefeitaOverviewLocalFallback(
             ? 'Publicado'
             : item.status === 'BACKLOG_FEPESE'
               ? 'Backlog'
-              : 'Bloqueado',
+              : 'Sem painel',
         nivel_impacto:
           item.alavancagem.scoreAlavancagem >= 75
             ? 'ALTO'
@@ -150,14 +150,14 @@ export function buildPrefeitaOverviewLocalFallback(
     .slice(0, 5)
     .map((item, idx) => {
       const pasta = getPastaPorSigla(item.pastaPrincipal);
-      const bloqueada = item.status === 'INEXISTENTE';
+      const semPainel = item.status === 'INEXISTENTE';
       return {
         rank: idx + 1,
         pasta_sigla: pasta.sigla,
         pasta_nome: pasta.nome,
         pasta_tipo: pasta.tipo,
-        tipo_motivo: bloqueada ? 'ALAVANCA_BLOQUEADA' : 'ALAVANCA_BACKLOG',
-        motivo_label: bloqueada
+        tipo_motivo: semPainel ? 'SEM_PAINEL' : 'ALAVANCA_BACKLOG',
+        motivo_label: semPainel
           ? `Sem painel de acompanhamento · ${item.alavancagem.tagSobreposicao}`
           : `Backlog FEPESE · ${item.alavancagem.tagSobreposicao}`,
         titulo: item.nome,
@@ -165,7 +165,7 @@ export function buildPrefeitaOverviewLocalFallback(
         indicador_estrategico_nome: `${item.indiceNome} (${item.alavancagem.indicesImpactados.join(', ')})`,
         unidade: 'pts',
         menor_e_melhor: false,
-        status_esteira: bloqueada ? 'Bloqueado' : 'Backlog',
+        status_esteira: semPainel ? 'Sem painel' : 'Backlog',
         nivel_impacto: 'ALTO',
         gap_para_mediana: null,
         gap_para_p80: null,

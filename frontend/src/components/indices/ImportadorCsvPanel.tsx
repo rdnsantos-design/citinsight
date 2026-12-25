@@ -94,7 +94,7 @@ export const ImportadorCsvPanel: React.FC = () => {
       const modelo = gerarTemplateCsv('ips');
       const resultado = await analisarTextoCsv(
         modelo.content,
-        'simulacao_ips_brasil_2027_exemplo.csv',
+        modelo.filename,
       );
       setAnalise(resultado);
       setIsSimulacao(true);
@@ -280,9 +280,9 @@ export const ImportadorCsvPanel: React.FC = () => {
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>
-                  <strong>Arquivo de teste local (simulação):</strong> os valores abaixo são de um
-                  CSV modelo sintético para demonstração do validador e não representam edição
-                  oficial publicada.
+                  <strong>Arquivo de teste local (simulação):</strong> o CSV modelo traz só a
+                  linha de Joinville do IPS Brasil 2026 e serve para demonstrar o validador, sem
+                  acrescentar edição nova.
                 </span>
               </div>
               <button

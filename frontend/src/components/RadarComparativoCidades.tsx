@@ -16,7 +16,6 @@ import {
   type CidadeReferencia,
 } from '../data/cidadesCatalogo';
 import { CLP_2025_JOINVILLE } from '../data/clp2025Data';
-import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 
 type ModoComparacaoRadar = 'porte' | 'cidade';
 
@@ -116,7 +115,6 @@ const EIXOS_RADAR: readonly DefinicaoEixoRadar[] = [
     pastaTag: 'CSC 2026',
     fonte: 'Cidade Inteligente e Conectada · CSC 2026 (0–100)',
     extrairValorCidade: (c) => {
-      if (c.ehJoinville) return arredondar1(CSC_2026_JOINVILLE.notaOficial);
       const nota = c.csc2026?.nota2026;
       return typeof nota === 'number' && Number.isFinite(nota) ? arredondar1(nota) : null;
     },

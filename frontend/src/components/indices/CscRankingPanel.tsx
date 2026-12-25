@@ -124,7 +124,7 @@ export const CscRankingPanel: React.FC = () => {
               {CSC_2026_JOINVILLE.posicaoTop100}º
             </span>
             <span className="text-xs font-semibold text-teal-800 tabular-nums">
-              Nota {CSC_2026_JOINVILLE.notaOficial.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
+              Nota 2026 não publicada
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">
@@ -167,7 +167,7 @@ export const CscRankingPanel: React.FC = () => {
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">
             Avanço de +{CSC_2026_JOINVILLE.deltaPosicao} posições frente ao {CSC_2026_JOINVILLE.posicao2024}º lugar no CSC 2024 (nota oficial{' '}
             <span className="font-semibold tabular-nums">
-              {CSC_2026_JOINVILLE.notaOficial.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
+              {CSC_2026_JOINVILLE.nota2024.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
             </span>
             ).
           </p>

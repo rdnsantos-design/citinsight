@@ -913,8 +913,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </span>
               <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
                 <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                  {CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota{' '}
-                  {formatarNumeroPtBr(CSC_2026_JOINVILLE.notaOficial, 3)}
+                  {CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota 2026 não publicada
                 </p>
                 <span className="text-xs font-semibold text-emerald-700 tabular-nums">
                   (Δ +{CSC_2026_JOINVILLE.deltaPosicao} vs 2024: {CSC_2026_JOINVILLE.posicao2024}º)

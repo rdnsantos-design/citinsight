@@ -1,0 +1,148 @@
+{
+  "edicao": "6ª Edição (2025)",
+  "municipio_ibge": "4209102",
+  "geral": {
+    "colocacao": 44,
+    "nota": 55.04,
+    "delta": -13
+  },
+  "dimensoes": [
+    {
+      "nome": "Instituições",
+      "colocacao": 80,
+      "nota": 59.65,
+      "delta": -14
+    },
+    {
+      "nome": "Sociedade",
+      "colocacao": 75,
+      "nota": 66.24,
+      "delta": -12
+    },
+    {
+      "nome": "Economia",
+      "colocacao": 55,
+      "nota": 40.23,
+      "delta": -9
+    }
+  ],
+  "pilares": [
+    {
+      "nome": "Sustentabilidade fiscal",
+      "dimensao": "Instituições",
+      "peso_pct": 10.17,
+      "nota": 40.62,
+      "colocacao": 128,
+      "delta": 10,
+      "pasta": "SEFAZ"
+    },
+    {
+      "nome": "Funcionamento da máquina pública",
+      "dimensao": "Instituições",
+      "peso_pct": 9.32,
+      "nota": 80.4,
+      "colocacao": 89,
+      "delta": -40,
+      "pasta": "SEGOV/SEFAZ/CGM"
+    },
+    {
+      "nome": "Acesso à saúde",
+      "dimensao": "Sociedade",
+      "peso_pct": 5.08,
+      "nota": 51.86,
+      "colocacao": 198,
+      "delta": -178,
+      "pasta": "SES"
+    },
+    {
+      "nome": "Qualidade da saúde",
+      "dimensao": "Sociedade",
+      "peso_pct": 6.36,
+      "nota": 89.25,
+      "colocacao": 15,
+      "delta": -9,
+      "pasta": "SES"
+    },
+    {
+      "nome": "Acesso à educação",
+      "dimensao": "Sociedade",
+      "peso_pct": 6.36,
+      "nota": 29.51,
+      "colocacao": 241,
+      "delta": -4,
+      "pasta": "SED"
+    },
+    {
+      "nome": "Qualidade da educação",
+      "dimensao": "Sociedade",
+      "peso_pct": 5.08,
+      "nota": 59.57,
+      "colocacao": 37,
+      "delta": 85,
+      "pasta": "SED"
+    },
+    {
+      "nome": "Segurança",
+      "dimensao": "Sociedade",
+      "peso_pct": 5.93,
+      "nota": 88.52,
+      "colocacao": 56,
+      "delta": 6,
+      "pasta": "SEPROT/DETRANS"
+    },
+    {
+      "nome": "Saneamento",
+      "dimensao": "Sociedade",
+      "peso_pct": 7.63,
+      "nota": 68.31,
+      "colocacao": 234,
+      "delta": 7,
+      "pasta": "CAJ/SAMA"
+    },
+    {
+      "nome": "Meio ambiente",
+      "dimensao": "Sociedade",
+      "peso_pct": 5.93,
+      "nota": 74.01,
+      "colocacao": 45,
+      "delta": -6,
+      "pasta": "SAMA"
+    },
+    {
+      "nome": "Inserção Econômica",
+      "dimensao": "Economia",
+      "peso_pct": 5.93,
+      "nota": 48.94,
+      "colocacao": 39,
+      "delta": 5,
+      "pasta": "SDE"
+    },
+    {
+      "nome": "Inovação e dinamismo econômico",
+      "dimensao": "Economia",
+      "peso_pct": 16.1,
+      "nota": 31.59,
+      "colocacao": 46,
+      "delta": -16,
+      "pasta": "SDE/SITEC"
+    },
+    {
+      "nome": "Capital humano",
+      "dimensao": "Economia",
+      "peso_pct": 7.63,
+      "nota": 28.7,
+      "colocacao": 158,
+      "delta": -13,
+      "pasta": "SED/SDE"
+    },
+    {
+      "nome": "Telecomunicações",
+      "dimensao": "Economia",
+      "peso_pct": 8.47,
+      "nota": 60.95,
+      "colocacao": 277,
+      "delta": 36,
+      "pasta": "SITEC"
+    }
+  ]
+}

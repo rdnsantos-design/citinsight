@@ -289,7 +289,7 @@ export interface ApiPrefeitaTopCobranca {
   pasta_sigla: string;
   pasta_nome: string;
   pasta_tipo: SecretariaTipo;
-  tipo_motivo: 'ALAVANCA_BLOQUEADA' | 'ALAVANCA_BACKLOG' | 'GAP_ABAIXO_DO_ALVO';
+  tipo_motivo: 'ALAVANCA_BLOQUEADA' | 'SEM_PAINEL' | 'ALAVANCA_BACKLOG' | 'GAP_ABAIXO_DO_ALVO';
   motivo_label: string;
   titulo: string;
   indicador_estrategico_codigo: string;
@@ -412,7 +412,7 @@ export async function getGovernancaPrefeitaOverview(): Promise<ApiGovernancaPref
 }
 
 export type NivelImpactoOperacional = 'ALTO' | 'MEDIO' | 'BAIXO';
-export type StatusEsteiraOperacional = 'Publicado' | 'QA' | 'Backlog' | 'Bloqueado';
+export type StatusEsteiraOperacional = 'Publicado' | 'QA' | 'Backlog' | 'Bloqueado' | 'Sem painel';
 
 export interface ApiVinculoMatrizImpacto {
   id: number;
