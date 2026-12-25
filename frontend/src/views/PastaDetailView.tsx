@@ -346,7 +346,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setPeriodicidadeOperacionalInput('Mensal');
     setBaselineOperacionalInput('');
     setMetaOperacionalInput('');
-    setObjetivoInput(rascunho.objetivo);
+    // Quem só consulta define apenas o indicador operacional.
+    setObjetivoInput(podeEditar ? rascunho.objetivo : '');
     setCicloInput(cicloPadrao());
     setKrsInput([
       { id: 'kr-1', descricao: rascunho.kr1, baseline: '' },
@@ -521,6 +522,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setNosAbertos((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  // Se o acesso cair no meio do preenchimento, o texto já digitado continua visível.
+  const editandoOkr = podeEditar || objetivoInput.trim().length > 0;
+
   const totalSemDadoFepese =
     consultorData?.coberturaFepese.semDado ?? coberturaPasta.inexistentes;
   const totalIndicadoresExibido =
@@ -542,14 +546,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={abrirDrawerNovoManual}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Criar OKR da Pasta
-            </button>
+            {podeEditar && (
+              <button
+                type="button"
+                onClick={abrirDrawerNovoManual}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Criar OKR da Pasta
+              </button>
+            )}
           </div>
         </div>
 
@@ -838,7 +844,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               </h2>
               <p className="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
                 Nenhum valor numérico foi estimado. Você ainda pode pactuar OKRs estruturantes ou
-                internos clicando em <span className="font-semibold">+ Criar OKR da Pasta</span>.
+                internos clicando em <span className="font-semibold">+ Criar OKR da Pasta</span>, com o
+                código de edição.
               </p>
             </div>
           ) : gruposPorIndice.length === 0 ? (
@@ -983,7 +990,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
                             >
                               <Plus className="w-3.5 h-3.5" />
-                              Derivar Operacional / OKR
+                              {podeEditar ? 'Derivar Operacional / OKR' : 'Derivar Operacional'}
                             </button>
                           </div>
                         </div>
@@ -1082,7 +1089,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                   className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-md transition-colors whitespace-nowrap"
                                 >
                                   <Plus className="w-3 h-3" />
-                                  Derivar Indicador Operacional / OKR
+                                  {podeEditar
+                                    ? 'Derivar Indicador Operacional / OKR'
+                                    : 'Derivar Indicador Operacional'}
                                 </button>
                               </div>
 
@@ -1359,16 +1368,20 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               )}
-              <button
-                type="button"
-                onClick={abrirDrawerNovoManual}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Criar OKR
-              </button>
+              {podeEditar && (
+                <button
+                  type="button"
+                  onClick={abrirDrawerNovoManual}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Criar OKR
+                </button>
+              )}
             </div>
           </div>
+
+          {!podeEditar && <AcessoMetas />}
 
           {okrsDaPasta.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
@@ -1378,17 +1391,21 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   Nenhum OKR cadastrado para a Pasta {siglaNorm}
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Crie um OKR diretamente na aba Árvore Estratégica ou clicando no botão abaixo.
+                  {podeEditar
+                    ? 'Crie um OKR diretamente na aba Árvore Estratégica ou clicando no botão abaixo.'
+                    : 'Para criar o primeiro, informe o código de edição acima.'}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={abrirDrawerNovoManual}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Criar primeiro OKR da Pasta {siglaNorm}
-              </button>
+              {podeEditar && (
+                <button
+                  type="button"
+                  onClick={abrirDrawerNovoManual}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Criar primeiro OKR da Pasta {siglaNorm}
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
@@ -1606,7 +1623,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
               <div className="space-y-0.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-                  Derivar Indicador Operacional &amp; OKR · Congress
+                  {editandoOkr
+                    ? 'Derivar Indicador Operacional & OKR · Congress'
+                    : 'Derivar Indicador Operacional'}
                 </p>
                 <h2
                   id="drawer-criar-okr-titulo"
@@ -1660,7 +1679,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
                 <div className="space-y-0.5">
                   <p className="text-xs font-semibold text-slate-900">
-                    Indicador Operacional da Pasta (Nível 3 · Opcional)
+                    Indicador Operacional da Pasta (Nível 3{editandoOkr ? ' · Opcional' : ''})
                   </p>
                   <p className="text-[11px] text-slate-500">
                     Defina o indicador operacional acompanhado pela Pasta para mover este indicador
@@ -1740,155 +1759,159 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label className="sm:col-span-2 block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">
-                    Objetivo (OKR{nomeOperacionalInput.trim() ? ' · opcional' : ''})
-                  </span>
-                  <textarea
-                    required={!nomeOperacionalInput.trim()}
-                    rows={3}
-                    value={objetivoInput}
-                    onChange={(e) => setObjetivoInput(e.target.value)}
-                    placeholder="Descreva o objetivo estratégico vinculado ao indicador..."
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                  />
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">Ciclo</span>
-                  <input
-                    type="text"
-                    value={cicloInput}
-                    onChange={(e) => setCicloInput(e.target.value)}
-                    placeholder={cicloPadrao()}
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                  />
-                </label>
-              </div>
-
-              {/* Até 3 KRs (aceitando baseline null) */}
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-800">
-                    Key Results (até 3 KRs · baseline aceita null)
-                  </span>
-                  {krsInput.length < 3 && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setKrsInput((prev) => [
-                          ...prev,
-                          {
-                            id: `kr-${Date.now()}`,
-                            descricao: '',
-                            baseline: '',
-                          },
-                        ])
-                      }
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      Adicionar KR
-                    </button>
-                  )}
-                </div>
-
-                {krsInput.map((kr, idx) => (
-                  <div
-                    key={kr.id}
-                    className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] font-bold text-teal-800">
-                        KR{idx + 1}
+              {editandoOkr && (
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label className="sm:col-span-2 block space-y-1">
+                      <span className="text-xs font-semibold text-slate-800">
+                        Objetivo (OKR{nomeOperacionalInput.trim() ? ' · opcional' : ''})
                       </span>
-                      {krsInput.length > 1 && (
+                      <textarea
+                        required={!nomeOperacionalInput.trim()}
+                        rows={3}
+                        value={objetivoInput}
+                        onChange={(e) => setObjetivoInput(e.target.value)}
+                        placeholder="Descreva o objetivo estratégico vinculado ao indicador..."
+                        className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                      />
+                    </label>
+
+                    <label className="block space-y-1">
+                      <span className="text-xs font-semibold text-slate-800">Ciclo</span>
+                      <input
+                        type="text"
+                        value={cicloInput}
+                        onChange={(e) => setCicloInput(e.target.value)}
+                        placeholder={cicloPadrao()}
+                        className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                      />
+                    </label>
+                  </div>
+
+                  {/* Até 3 KRs (aceitando baseline null) */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-800">
+                        Key Results (até 3 KRs · baseline aceita null)
+                      </span>
+                      {krsInput.length < 3 && (
                         <button
                           type="button"
                           onClick={() =>
-                            setKrsInput((prev) => prev.filter((item) => item.id !== kr.id))
+                            setKrsInput((prev) => [
+                              ...prev,
+                              {
+                                id: `kr-${Date.now()}`,
+                                descricao: '',
+                                baseline: '',
+                              },
+                            ])
                           }
-                          className="text-[11px] text-slate-500 hover:text-rose-700"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
                         >
-                          Remover
+                          <Plus className="w-3.5 h-3.5" />
+                          Adicionar KR
                         </button>
                       )}
                     </div>
-                    <input
-                      type="text"
-                      value={kr.descricao}
-                      onChange={(e) =>
-                        setKrsInput((prev) =>
-                          prev.map((item) =>
-                            item.id === kr.id
-                              ? { ...item, descricao: e.target.value }
-                              : item
-                          )
-                        )
-                      }
-                      placeholder="Resultado-chave mensurável..."
-                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
-                    />
-                    <input
-                      type="text"
-                      value={kr.baseline}
-                      onChange={(e) =>
-                        setKrsInput((prev) =>
-                          prev.map((item) =>
-                            item.id === kr.id
-                              ? { ...item, baseline: e.target.value }
-                              : item
-                          )
-                        )
-                      }
-                      placeholder="Baseline atual (opcional — vazio salva null)"
-                      className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
-                    />
+
+                    {krsInput.map((kr, idx) => (
+                      <div
+                        key={kr.id}
+                        className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[11px] font-bold text-teal-800">
+                            KR{idx + 1}
+                          </span>
+                          {krsInput.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setKrsInput((prev) => prev.filter((item) => item.id !== kr.id))
+                              }
+                              className="text-[11px] text-slate-500 hover:text-rose-700"
+                            >
+                              Remover
+                            </button>
+                          )}
+                        </div>
+                        <input
+                          type="text"
+                          value={kr.descricao}
+                          onChange={(e) =>
+                            setKrsInput((prev) =>
+                              prev.map((item) =>
+                                item.id === kr.id
+                                  ? { ...item, descricao: e.target.value }
+                                  : item
+                              )
+                            )
+                          }
+                          placeholder="Resultado-chave mensurável..."
+                          className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
+                        />
+                        <input
+                          type="text"
+                          value={kr.baseline}
+                          onChange={(e) =>
+                            setKrsInput((prev) =>
+                              prev.map((item) =>
+                                item.id === kr.id
+                                  ? { ...item, baseline: e.target.value }
+                                  : item
+                              )
+                            )
+                          }
+                          placeholder="Baseline atual (opcional — vazio salva null)"
+                          className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
+                        />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
 
-              {/* Campos opcionais do Vínculo Congress (Fase 1) */}
-              <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3.5 space-y-3">
-                <div className="space-y-0.5">
-                  <p className="text-xs font-semibold text-indigo-950">
-                    Vínculo Congress (Opcional — Fase 1)
-                  </p>
-                  <p className="text-[11px] text-indigo-900/80">
-                    Deixe vazio para manter <code className="font-mono">null</code> (Não vinculado)
-                    e copiar a ficha depois.
-                  </p>
-                </div>
+                  {/* Campos opcionais do Vínculo Congress (Fase 1) */}
+                  <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3.5 space-y-3">
+                    <div className="space-y-0.5">
+                      <p className="text-xs font-semibold text-indigo-950">
+                        Vínculo Congress (Opcional — Fase 1)
+                      </p>
+                      <p className="text-[11px] text-indigo-900/80">
+                        Deixe vazio para manter <code className="font-mono">null</code> (Não vinculado)
+                        e copiar a ficha depois.
+                      </p>
+                    </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label className="block space-y-1">
-                    <span className="text-[11px] font-semibold text-slate-700">
-                      ID do Projeto no Congress
-                    </span>
-                    <input
-                      type="text"
-                      value={congressProjetoIdInput}
-                      onChange={(e) => setCongressProjetoIdInput(e.target.value)}
-                      placeholder="Ex: PRJ-2026-042"
-                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
-                    />
-                  </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <label className="block space-y-1">
+                        <span className="text-[11px] font-semibold text-slate-700">
+                          ID do Projeto no Congress
+                        </span>
+                        <input
+                          type="text"
+                          value={congressProjetoIdInput}
+                          onChange={(e) => setCongressProjetoIdInput(e.target.value)}
+                          placeholder="Ex: PRJ-2026-042"
+                          className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                        />
+                      </label>
 
-                  <label className="block space-y-1">
-                    <span className="text-[11px] font-semibold text-slate-700">
-                      Link do Projeto (URL)
-                    </span>
-                    <input
-                      type="url"
-                      value={congressUrlInput}
-                      onChange={(e) => setCongressUrlInput(e.target.value)}
-                      placeholder="https://congress..."
-                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
-                    />
-                  </label>
-                </div>
-              </div>
+                      <label className="block space-y-1">
+                        <span className="text-[11px] font-semibold text-slate-700">
+                          Link do Projeto (URL)
+                        </span>
+                        <input
+                          type="url"
+                          value={congressUrlInput}
+                          onChange={(e) => setCongressUrlInput(e.target.value)}
+                          placeholder="https://congress..."
+                          className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
             <div className="px-5 pb-3 space-y-2 empty:hidden">
