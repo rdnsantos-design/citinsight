@@ -107,4 +107,5 @@ Este ciclo consolidou a base somente leitura de governança organizacional e OKR
 
 4. **Diretriz de Segurança para Próximos PRs (Escrita/Cadastro):**
    - Todas as consultas `GET` permanecem abertas para transparência e leitura no painel.
-   - Qualquer futura rota de escrita, cadastro ou edição (`POST`, `PUT`, `PATCH`, `DELETE`) para `indicador_governanca`, `okrs` ou `okr_key_results` deverá exigir autenticação administrativa via cabeçalho `X-ETL-Token` validado contra a variável de ambiente `ETL_ADMIN_TOKEN` (mesmo padrão aplicado em `POST /api/v1/etl/executar`).
+   - Metas (`okrs`, `okr_key_results` e `okr_detalhes`): `PUT` e `DELETE /api/v1/metas/{chave}` exigem o cabeçalho `X-Metas-Codigo`, validado contra `METAS_CODIGO`. O código é separado do `ETL_ADMIN_TOKEN` para que a equipe central edite metas sem poder disparar cargas de dados.
+   - Qualquer futura rota de escrita para `indicador_governanca` deverá exigir `X-ETL-Token` validado contra `ETL_ADMIN_TOKEN` (mesmo padrão de `POST /api/v1/etl/executar`).

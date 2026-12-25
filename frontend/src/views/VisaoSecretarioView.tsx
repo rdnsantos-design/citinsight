@@ -9,7 +9,7 @@ import {
 import {
   OKRS_UPDATED_EVENT,
   PASTAS_JOINVILLE_CATALOGO,
-  carregarOkrsLocais,
+  carregarOkrs,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
 
@@ -24,10 +24,10 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
 }) => {
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<FiltroPastasSecretario>('TODAS');
-  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
 
   useEffect(() => {
-    const sync = () => setOkrs(carregarOkrsLocais());
+    const sync = () => setOkrs(carregarOkrs());
     window.addEventListener(OKRS_UPDATED_EVENT, sync);
     window.addEventListener('storage', sync);
     return () => {

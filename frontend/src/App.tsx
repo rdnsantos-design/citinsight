@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Download, FileText, Menu } from 'lucide-react';
 import { Sidebar, NavSection } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
@@ -20,6 +20,7 @@ import {
   type IndiceHomeId,
 } from './data/indicesCatalogoHome';
 import { EtlPanelView } from './components/EtlPanelView';
+import { sincronizarMetas } from './data/okrsLocalStore';
 import { useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
 
@@ -47,6 +48,10 @@ function AppShell() {
   const [selectedPastaSigla, setSelectedPastaSigla] = useState<string | null>(null);
   const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    void sincronizarMetas();
+  }, []);
 
   const handleSelectSection = (section: NavSection) => {
     setSelectedIndiceId(null);

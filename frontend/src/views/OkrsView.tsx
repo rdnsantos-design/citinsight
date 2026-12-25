@@ -16,16 +16,28 @@ import type { CongressLink } from '../types/pastaConsultor';
 import {
   OKRS_UPDATED_EVENT,
   PASTAS_JOINVILLE_CATALOGO,
-  atualizarOkrLocal,
+  atualizarOkr,
   calcularProgressoOkr,
-  carregarOkrsLocais,
+  carregarOkrs,
   criarCongressLinkVazio,
-  excluirOkrLocal,
-  carregarOkrsModelo,
-  salvarOkrLocal,
+  excluirOkr,
+  calcularProgressoMedio,
+  cicloPadrao,
+  enviarMetaDoNavegador,
+  listarMetasDoNavegador,
+  mensagemDeErro,
+  obterModeloOkr,
+  sincronizarMetas,
+  salvarOkr,
   type OkrOrigemLocal,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
+import {
+  AcessoMetas,
+  ControleProgresso,
+  ErroAoSalvarMeta,
+  useEstadoMetas,
+} from '../components/metas/AcessoMetas';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
 type AbaOkrs = 'matriz' | 'lista';
@@ -62,6 +74,7 @@ const ORIGEM_LABEL: Record<OkrOrigemLocal, string> = {
 
 interface OkrFormState {
   idEdicao: string | null;
+  versaoEdicao: number | null;
   pastaSigla: string;
   objetivo: string;
   cicloReferencia: string;
@@ -71,16 +84,18 @@ interface OkrFormState {
   krs: Array<{
     id: string;
     descricao: string;
-    progressoPct: number;
+    progressoPct: number | null;
+    metaTexto?: string | null;
     baselineTexto: string;
   }>;
 }
 
 const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
   idEdicao: null,
+  versaoEdicao: null,
   pastaSigla,
   objetivo: '',
-  cicloReferencia: '2026-Q1/Q2',
+  cicloReferencia: cicloPadrao(),
   status: 'PLANEJADO',
   congressProjetoId: '',
   congressUrl: '',
@@ -99,7 +114,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   pastaInicialSigla,
   onLimparPastaInicial,
 }) => {
-  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const [abaAtiva, setAbaAtiva] = useState<AbaOkrs>(
     pastaInicialSigla ? 'lista' : 'matriz'
   );
@@ -107,19 +122,29 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   const [statusFiltro, setStatusFiltro] = useState<string>('');
   const [busca, setBusca] = useState<string>('');
   const [confirmandoExclusaoId, setConfirmandoExclusaoId] = useState<string | null>(null);
-  const [confirmandoReset, setConfirmandoReset] = useState<boolean>(false);
+  const { situacao, conhecidas, podeEditar } = useEstadoMetas();
+  const [metasDoNavegador, setMetasDoNavegador] = useState(() => listarMetasDoNavegador());
+  const [salvando, setSalvando] = useState<boolean>(false);
+  const [erro, setErro] = useState<string | null>(null);
 
   const [modalAberto, setModalAberto] = useState<boolean>(false);
   const [form, setForm] = useState<OkrFormState>(() => FORM_INICIAL('SITEC'));
 
   useEffect(() => {
-    const sync = () => setOkrs(carregarOkrsLocais());
+    const sync = () => {
+      setOkrs(carregarOkrs());
+      setMetasDoNavegador(listarMetasDoNavegador());
+    };
     window.addEventListener(OKRS_UPDATED_EVENT, sync);
     window.addEventListener('storage', sync);
     return () => {
       window.removeEventListener(OKRS_UPDATED_EVENT, sync);
       window.removeEventListener('storage', sync);
     };
+  }, []);
+
+  useEffect(() => {
+    void sincronizarMetas();
   }, []);
 
   useEffect(() => {
@@ -155,13 +180,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   const matrizPastas = useMemo(() => {
     return PASTAS_JOINVILLE_CATALOGO.map((pasta) => {
       const lista = okrs.filter((o) => o.pastaSigla === pasta.sigla);
-      const progressoMedio =
-        lista.length > 0
-          ? Math.round(
-              lista.reduce((acc, item) => acc + calcularProgressoOkr(item), 0) /
-                lista.length
-            )
-          : 0;
+      const progressoMedio = calcularProgressoMedio(lista);
       const totalKrs = lista.reduce((acc, item) => acc + item.krs.length, 0);
       return {
         ...pasta,
@@ -192,23 +211,36 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
     const totalKrs = okrs.reduce((acc, item) => acc + item.krs.length, 0);
     const pastasComOkr = new Set(okrs.map((o) => o.pastaSigla)).size;
     const pastasSemOkr = Math.max(0, PASTAS_JOINVILLE_CATALOGO.length - pastasComOkr);
-    const progressoMedio =
-      totalOkrs > 0
-        ? Math.round(
-            okrs.reduce((acc, item) => acc + calcularProgressoOkr(item), 0) / totalOkrs
-          )
-        : 0;
+    const progressoMedio = calcularProgressoMedio(okrs);
     return { totalOkrs, totalKrs, pastasComOkr, pastasSemOkr, progressoMedio };
   }, [okrs]);
 
+  /** Grava no servidor e mostra a falha na tela. Devolve se deu certo. */
+  const executar = async (operacao: () => Promise<unknown>): Promise<boolean> => {
+    setSalvando(true);
+    setErro(null);
+    try {
+      await operacao();
+      return true;
+    } catch (falha) {
+      setErro(mensagemDeErro(falha));
+      return false;
+    } finally {
+      setSalvando(false);
+    }
+  };
+
   const abrirNovoOkr = (pastaSigla?: string) => {
+    setErro(null);
     setForm(FORM_INICIAL(pastaSigla || siglaFiltro || 'SITEC'));
     setModalAberto(true);
   };
 
   const abrirEdicaoOkr = (okr: OkrSalvoPasta) => {
+    setErro(null);
     setForm({
       idEdicao: okr.id,
+      versaoEdicao: okr.versao ?? null,
       pastaSigla: okr.pastaSigla,
       objetivo: okr.objetivo,
       cicloReferencia: okr.cicloReferencia,
@@ -221,6 +253,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               id: kr.id,
               descricao: kr.descricao,
               progressoPct: kr.progressoPct,
+              metaTexto: kr.metaTexto,
               baselineTexto: kr.baselineTexto ?? '',
             }))
           : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0, baselineTexto: '' }],
@@ -228,9 +261,27 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
     setModalAberto(true);
   };
 
-  const handleSalvarForm = (e: React.FormEvent) => {
+  const modeloDaPasta = form.idEdicao ? null : obterModeloOkr(form.pastaSigla);
+
+  const preencherComModelo = () => {
+    if (!modeloDaPasta) return;
+    setForm((prev) => ({
+      ...prev,
+      objetivo: modeloDaPasta.objetivo,
+      krs: modeloDaPasta.krs.map((kr) => ({
+        id: kr.id,
+        descricao: kr.descricao,
+        progressoPct: 0,
+        metaTexto: kr.metaTexto,
+        baselineTexto: '',
+      })),
+    }));
+  };
+
+  const handleSalvarForm = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.objetivo.trim()) return;
+    if (!form.objetivo.trim() || salvando) return;
+    let gravou: boolean;
 
     const krsValidos = form.krs.filter((kr) => kr.descricao.trim().length > 0);
     const idCongressLimpo = form.congressProjetoId.trim();
@@ -250,20 +301,23 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           }
         : criarCongressLinkVazio();
 
-      const atualizada = atualizarOkrLocal(form.idEdicao, {
-        pastaSigla: form.pastaSigla,
-        objetivo: form.objetivo.trim(),
-        cicloReferencia: form.cicloReferencia.trim() || '2026-Q1/Q2',
-        status: form.status,
-        congressLink,
-        krs: krsValidos.map((kr) => ({
-          id: kr.id,
-          descricao: kr.descricao.trim(),
-          progressoPct: kr.progressoPct,
-          baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
-        })),
-      });
-      setOkrs(atualizada);
+      const idEdicao = form.idEdicao;
+      gravou = await executar(() =>
+        atualizarOkr(idEdicao, {
+          pastaSigla: form.pastaSigla,
+          objetivo: form.objetivo.trim(),
+          cicloReferencia: form.cicloReferencia.trim() || cicloPadrao(),
+          status: form.status,
+          congressLink,
+          krs: krsValidos.map((kr) => ({
+            id: kr.id,
+            descricao: kr.descricao.trim(),
+            progressoPct: kr.progressoPct,
+            metaTexto: kr.metaTexto,
+            baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
+          })),
+        }, form.versaoEdicao)
+      );
     } else {
       const congressLink: CongressLink = temVinculoCongress
         ? {
@@ -275,29 +329,31 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           }
         : criarCongressLinkVazio();
 
-      salvarOkrLocal({
-        pastaSigla: form.pastaSigla,
-        objetivo: form.objetivo.trim(),
-        cicloReferencia: form.cicloReferencia.trim() || '2026-Q1/Q2',
-        status: form.status,
-        origem: 'MANUAL',
-        congressLink,
-        krs: krsValidos.map((kr) => ({
-          descricao: kr.descricao.trim(),
-          progressoPct: kr.progressoPct,
-          baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
-        })),
-      });
-      setOkrs(carregarOkrsLocais());
+      gravou = await executar(() =>
+        salvarOkr({
+          pastaSigla: form.pastaSigla,
+          objetivo: form.objetivo.trim(),
+          cicloReferencia: form.cicloReferencia.trim() || cicloPadrao(),
+          status: form.status,
+          origem: 'MANUAL',
+          congressLink,
+          krs: krsValidos.map((kr) => ({
+            descricao: kr.descricao.trim(),
+            progressoPct: kr.progressoPct,
+            metaTexto: kr.metaTexto,
+            baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
+          })),
+        })
+      );
     }
-    setModalAberto(false);
+    if (gravou) setModalAberto(false);
   };
 
   const handleAtualizarStatus = (okrId: string, status: OkrStatusApi) => {
-    setOkrs(atualizarOkrLocal(okrId, { status }));
+    void executar(() => atualizarOkr(okrId, { status }));
   };
 
-  const handleAtualizarProgressoKr = (
+  const handleAtualizarProgressoKr = async (
     okr: OkrSalvoPasta,
     krId: string,
     progressoPct: number
@@ -305,30 +361,22 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
     const novosKrs = okr.krs.map((kr) =>
       kr.id === krId ? { ...kr, progressoPct } : kr
     );
-    const media =
-      novosKrs.length > 0
-        ? Math.round(
-            novosKrs.reduce((acc, item) => acc + item.progressoPct, 0) /
-              novosKrs.length
-          )
-        : 0;
+    const media = calcularProgressoOkr({ ...okr, krs: novosKrs }) ?? 0;
     const novoStatus: OkrStatusApi =
       media === 100
         ? 'CONCLUIDO'
         : media > 0
           ? 'EM_ANDAMENTO'
           : 'PLANEJADO';
-    setOkrs(atualizarOkrLocal(okr.id, { krs: novosKrs, status: novoStatus }));
+    const gravou = await executar(() =>
+      atualizarOkr(okr.id, { krs: novosKrs, status: novoStatus })
+    );
+    if (!gravou) throw new Error('progresso não gravado');
   };
 
   const handleExcluir = (id: string) => {
-    setOkrs(excluirOkrLocal(id));
+    void executar(() => excluirOkr(id));
     setConfirmandoExclusaoId(null);
-  };
-
-  const handleRestaurarPadrao = () => {
-    setOkrs(carregarOkrsModelo());
-    setConfirmandoReset(false);
   };
 
   return (
@@ -342,41 +390,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             Metas e Projetos
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Gestão de metas, resultados-chave (OKRs) e vínculos de projetos por Pasta (salvos
-            localmente no navegador).
+            Gestão de metas, resultados-chave (OKRs) e vínculos de projetos por Pasta. A
+            equipe central edita; as demais pessoas consultam.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {confirmandoReset ? (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs">
-              <span className="font-medium text-amber-950">Adicionar 5 modelos, com progresso zerado?</span>
-              <button
-                type="button"
-                onClick={handleRestaurarPadrao}
-                className="px-2 py-0.5 font-semibold text-white bg-amber-700 hover:bg-amber-800 rounded"
-              >
-                Sim
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmandoReset(false)}
-                className="px-2 py-0.5 font-medium text-slate-700 hover:text-slate-900"
-              >
-                Não
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmandoReset(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Carregar modelos
-            </button>
-          )}
-
+          {podeEditar && (
           <button
             type="button"
             onClick={() => abrirNovoOkr()}
@@ -385,40 +405,101 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             <Plus className="w-4 h-4" />
             Novo OKR
           </button>
+          )}
         </div>
       </div>
+
+      <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 space-y-2">
+        <AcessoMetas />
+        {!modalAberto && <ErroAoSalvarMeta mensagem={erro} />}
+      </div>
+
+      {situacao !== 'atualizada' && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950"
+        >
+          <span>
+            {situacao === 'carregando'
+              ? 'Buscando as metas no servidor. Isso pode levar até um minuto.'
+              : 'O servidor não respondeu.'}{' '}
+            {conhecidas
+              ? 'Por enquanto, você vê a última versão recebida neste navegador.'
+              : 'As metas ainda não foram carregadas.'}
+          </span>
+          {situacao === 'indisponivel' && (
+            <button
+              type="button"
+              onClick={() => void sincronizarMetas()}
+              className="px-2.5 py-1 font-semibold text-amber-950 bg-white border border-amber-300 hover:bg-amber-100 rounded-md"
+            >
+              Tentar de novo
+            </button>
+          )}
+        </div>
+      )}
+
+      {podeEditar && metasDoNavegador.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+          <div>
+            <h2 className="text-sm font-semibold text-slate-900">
+              Metas que estão só neste navegador
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Foram criadas antes de as metas serem compartilhadas. Envie as que valem para todos.
+            </p>
+          </div>
+          <ul className="divide-y divide-slate-100">
+            {metasDoNavegador.map((meta) => (
+              <li key={meta.id} className="flex items-start justify-between gap-3 py-2 text-xs">
+                <span className="text-slate-800 leading-relaxed">
+                  <span className="font-mono font-bold">{meta.pastaSigla}</span> {meta.objetivo}
+                </span>
+                <button
+                  type="button"
+                  disabled={salvando}
+                  onClick={() => void executar(() => enviarMetaDoNavegador(meta.id))}
+                  className="shrink-0 px-2.5 py-1 font-semibold text-teal-900 bg-white border border-teal-300 hover:bg-teal-50 disabled:opacity-50 rounded-md"
+                >
+                  Enviar
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* KPIs Consolidados */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">OKRs Ativos</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
-            {resumo.totalOkrs}
+            {conhecidas ? resumo.totalOkrs : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-            {resumo.totalKrs} Key Results monitorados
+            {conhecidas ? resumo.totalKrs : '—'} Key Results monitorados
           </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Cobertura de Pastas</p>
           <p className="mt-1 text-2xl font-bold text-teal-800 tabular-nums">
-            {resumo.pastasComOkr} / {PASTAS_JOINVILLE_CATALOGO.length}
+            {conhecidas ? resumo.pastasComOkr : '—'} / {PASTAS_JOINVILLE_CATALOGO.length}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-            {resumo.pastasSemOkr} Pastas ainda sem OKR cadastrado
+            {conhecidas ? resumo.pastasSemOkr : '—'} Pastas ainda sem OKR cadastrado
           </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Progresso Médio</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
-            {resumo.progressoMedio}%
+            {resumo.progressoMedio === null ? '—' : `${resumo.progressoMedio}%`}
           </p>
           <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
             <div
               className="h-full bg-teal-600 rounded-full transition-all"
-              style={{ width: `${resumo.progressoMedio}%` }}
+              style={{ width: `${resumo.progressoMedio ?? 0}%` }}
             />
           </div>
         </div>
@@ -426,7 +507,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         <div className="bg-white border border-slate-200 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Originados de Alavancas</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
-            {okrs.filter((o) => o.origem === 'ALAVANCA_RANKING' || o.origem === 'CONSULTOR_PASTA').length}
+            {conhecidas
+              ? okrs.filter(
+                  (o) => o.origem === 'ALAVANCA_RANKING' || o.origem === 'CONSULTOR_PASTA'
+                ).length
+              : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
             Promovidos da aba Governança
@@ -564,7 +649,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                           : 'border-slate-200 bg-white text-slate-500'
                       }`}
                     >
-                      {pasta.totalOkrs} OKR{pasta.totalOkrs === 1 ? '' : 's'}
+                      {conhecidas ? pasta.totalOkrs : '—'} OKR{pasta.totalOkrs === 1 ? '' : 's'}
                     </span>
                   </div>
 
@@ -573,13 +658,15 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       <div className="flex items-center justify-between text-[11px] text-slate-600 tabular-nums">
                         <span>{pasta.totalKrs} KRs vinculados</span>
                         <span className="font-semibold text-slate-900">
-                          {pasta.progressoMedio}% concluído
+                          {pasta.progressoMedio === null
+                            ? 'Sem progresso informado'
+                            : `${pasta.progressoMedio}% concluído`}
                         </span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
                           className="h-full bg-teal-600 rounded-full transition-all"
-                          style={{ width: `${pasta.progressoMedio}%` }}
+                          style={{ width: `${pasta.progressoMedio ?? 0}%` }}
                         />
                       </div>
                       <p className="text-[11px] text-slate-600 line-clamp-2 pt-0.5 leading-relaxed">
@@ -588,7 +675,9 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                     </div>
                   ) : (
                     <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
-                      Nenhum OKR cadastrado para esta Pasta ainda.
+                      {conhecidas
+                        ? 'Nenhum OKR cadastrado para esta Pasta ainda.'
+                        : 'Metas ainda não carregadas.'}
                     </p>
                   )}
                 </div>
@@ -603,11 +692,14 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       }}
                       className="text-xs font-semibold text-teal-800 hover:text-teal-950"
                     >
-                      Gerenciar OKRs →
+                      {podeEditar ? 'Gerenciar OKRs →' : 'Ver OKRs →'}
                     </button>
                   ) : (
-                    <span className="text-[11px] text-slate-400">Sem metas ativas</span>
+                    <span className="text-[11px] text-slate-400">
+                      {conhecidas ? 'Sem metas ativas' : '—'}
+                    </span>
                   )}
+                  {podeEditar && (
                   <button
                     type="button"
                     onClick={() => abrirNovoOkr(pasta.sigla)}
@@ -616,6 +708,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                     <Plus className="w-3 h-3" />
                     Criar OKR
                   </button>
+                  )}
                 </div>
               </div>
             );
@@ -629,12 +722,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               <Target className="w-8 h-8 text-slate-300 mx-auto" />
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  Nenhum OKR encontrado neste filtro
+                  {conhecidas ? 'Nenhum OKR encontrado neste filtro' : 'Metas ainda não carregadas'}
                 </h3>
                 <p className="text-xs text-slate-500">
                   Crie um novo OKR manualmente ou gere a partir dos indicadores de alta alavancagem na aba Governança.
                 </p>
               </div>
+              {podeEditar && (
               <button
                 type="button"
                 onClick={() => abrirNovoOkr(siglaFiltro || undefined)}
@@ -643,11 +737,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 <Plus className="w-3.5 h-3.5" />
                 Criar OKR {siglaFiltro ? `para ${siglaFiltro}` : ''}
               </button>
+              )}
             </div>
           ) : (
             okrsFiltrados.map((okr) => {
               const progresso = calcularProgressoOkr(okr);
               const metaStatus = STATUS_META[okr.status];
+              const editavel = podeEditar && Boolean(okr.versao);
               return (
                 <article
                   key={okr.id}
@@ -747,6 +843,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <select
                         aria-label="Status do OKR"
+                        disabled={!editavel || salvando}
                         value={okr.status}
                         onChange={(e) =>
                           handleAtualizarStatus(okr.id, e.target.value as OkrStatusApi)
@@ -758,6 +855,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         <option value="CONCLUIDO">Concluído</option>
                       </select>
 
+                      {editavel && (
                       <button
                         type="button"
                         onClick={() => abrirEdicaoOkr(okr)}
@@ -766,8 +864,9 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         <Edit3 className="w-3.5 h-3.5" />
                         Editar
                       </button>
+                      )}
 
-                      {confirmandoExclusaoId === okr.id ? (
+                      {!editavel ? null : confirmandoExclusaoId === okr.id ? (
                         <div className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-rose-300 bg-rose-50 text-xs">
                           <button
                             type="button"
@@ -805,7 +904,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         Avanço consolidado dos KRs
                       </span>
                       <span className="font-bold text-slate-900 tabular-nums">
-                        {progresso}%
+                        {progresso === null ? '—' : `${progresso}%`}
                       </span>
                     </div>
                     <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
@@ -813,7 +912,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         className={`h-full rounded-full transition-all ${
                           progresso === 100 ? 'bg-emerald-600' : 'bg-teal-600'
                         }`}
-                        style={{ width: `${progresso}%` }}
+                        style={{ width: `${progresso ?? 0}%` }}
                       />
                     </div>
                   </div>
@@ -840,25 +939,15 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                             )}
                           </div>
                           <span className="font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
-                            {kr.progressoPct}%
+                            {kr.progressoPct === null ? '—' : `${kr.progressoPct}%`}
                           </span>
                         </div>
                         <div className="flex items-center gap-3">
-                          <input
-                            type="range"
-                            min={0}
-                            max={100}
-                            step={5}
-                            aria-label={`Progresso do KR ${idx + 1}`}
-                            value={kr.progressoPct}
-                            onChange={(e) =>
-                              handleAtualizarProgressoKr(
-                                okr,
-                                kr.id,
-                                Number(e.target.value)
-                              )
-                            }
-                            className="flex-1 accent-teal-700 cursor-pointer"
+                          <ControleProgresso
+                            rotulo={`Progresso do KR ${idx + 1}`}
+                            valor={kr.progressoPct ?? 0}
+                            desativado={!editavel || salvando}
+                            onGravar={(valor) => handleAtualizarProgressoKr(okr, kr.id, valor)}
                           />
                           {kr.progressoPct === 100 && (
                             <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-700 whitespace-nowrap">
@@ -887,7 +976,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           onClick={() => setModalAberto(false)}
         >
           <form
-            onSubmit={handleSalvarForm}
+            onSubmit={(e) => void handleSalvarForm(e)}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
           >
@@ -940,7 +1029,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         cicloReferencia: e.target.value,
                       }))
                     }
-                    placeholder="2026-Q1/Q2"
+                    placeholder={cicloPadrao()}
                     className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
                   />
                 </label>
@@ -959,6 +1048,17 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
                 />
               </label>
+
+              {modeloDaPasta && (
+                <button
+                  type="button"
+                  onClick={preencherComModelo}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Preencher com o modelo de redação da {modeloDaPasta.pastaSigla}
+                </button>
+              )}
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -1087,6 +1187,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               </div>
             </div>
 
+            <div className="px-5 pb-3 space-y-2 empty:hidden">
+              {!podeEditar && <AcessoMetas />}
+              <ErroAoSalvarMeta mensagem={erro} />
+            </div>
+
             <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
               <button
                 type="button"
@@ -1097,10 +1202,10 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={!form.objetivo.trim()}
+                disabled={!form.objetivo.trim() || salvando}
                 className="px-4 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
               >
-                {form.idEdicao ? 'Salvar alterações' : 'Criar OKR'}
+                {salvando ? 'Salvando…' : form.idEdicao ? 'Salvar alterações' : 'Criar OKR'}
               </button>
             </div>
           </form>

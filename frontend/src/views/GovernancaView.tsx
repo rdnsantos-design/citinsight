@@ -35,7 +35,8 @@ import {
   CLP_2025_JOINVILLE,
   PILARES_CLP_2025_ABAIXO_100,
 } from '../data/clp2025Data';
-import { salvarOkrLocal } from '../data/okrsLocalStore';
+import { cicloPadrao, mensagemDeErro, salvarOkr } from '../data/okrsLocalStore';
+import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
 import {
   buildPrefeitaOverviewLocalFallback,
   buildSecretariasResumoLocalFallback,
@@ -131,6 +132,9 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   const [okrKr2, setOkrKr2] = useState<string>('');
   const [okrCopiado, setOkrCopiado] = useState<boolean>(false);
   const [okrSalvoSucesso, setOkrSalvoSucesso] = useState<boolean>(false);
+  const [okrSalvando, setOkrSalvando] = useState<boolean>(false);
+  const [okrErro, setOkrErro] = useState<string | null>(null);
+  const { podeEditar } = useEstadoMetas();
 
   const abrirModalOkr = useCallback((item: ItemLacunaOperacional) => {
     const rascunho = gerarRascunhoOkrIndicador(item);
@@ -140,6 +144,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
     setOkrKr2(rascunho.kr2);
     setOkrCopiado(false);
     setOkrSalvoSucesso(false);
+    setOkrErro(null);
   }, []);
 
   const restaurarSugestaoOkr = useCallback(() => {
@@ -152,27 +157,36 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
     setOkrSalvoSucesso(false);
   }, [okrModalItem]);
 
-  const salvarRascunhoNaAbaOkrs = useCallback(() => {
+  const salvarRascunhoNaAbaOkrs = useCallback(async () => {
     if (!okrModalItem || !okrObjetivo.trim()) return;
-    salvarOkrLocal({
-      pastaSigla: okrModalItem.pastaPrincipal,
-      objetivo: okrObjetivo,
-      cicloReferencia: '2026-Q1/Q2',
-      status: 'PLANEJADO',
-      origem: 'ALAVANCA_RANKING',
-      indicadorOrigem: `${okrModalItem.nome} (${okrModalItem.indiceNome})`,
-      scoreAlavancagem: okrModalItem.alavancagem.scoreAlavancagem,
-      statusFepese: okrModalItem.status,
-      indicesImpactados: okrModalItem.alavancagem.indicesImpactados,
-      alertaClpPilar: okrModalItem.alavancagem.alertaClp
-        ? `${okrModalItem.alavancagem.alertaClp.pilarNome} (${okrModalItem.alavancagem.alertaClp.colocacao}º)`
-        : undefined,
-      krs: [
-        { descricao: okrKr1, progressoPct: 0 },
-        { descricao: okrKr2, progressoPct: 0 },
-      ],
-    });
-    setOkrSalvoSucesso(true);
+    setOkrSalvando(true);
+    setOkrErro(null);
+    setOkrSalvoSucesso(false);
+    try {
+      await salvarOkr({
+        pastaSigla: okrModalItem.pastaPrincipal,
+        objetivo: okrObjetivo,
+        cicloReferencia: cicloPadrao(),
+        status: 'PLANEJADO',
+        origem: 'ALAVANCA_RANKING',
+        indicadorOrigem: `${okrModalItem.nome} (${okrModalItem.indiceNome})`,
+        scoreAlavancagem: okrModalItem.alavancagem.scoreAlavancagem,
+        statusFepese: okrModalItem.status,
+        indicesImpactados: okrModalItem.alavancagem.indicesImpactados,
+        alertaClpPilar: okrModalItem.alavancagem.alertaClp
+          ? `${okrModalItem.alavancagem.alertaClp.pilarNome} (${okrModalItem.alavancagem.alertaClp.colocacao}º)`
+          : undefined,
+        krs: [
+          { descricao: okrKr1, progressoPct: 0 },
+          { descricao: okrKr2, progressoPct: 0 },
+        ],
+      });
+      setOkrSalvoSucesso(true);
+    } catch (falha) {
+      setOkrErro(mensagemDeErro(falha));
+    } finally {
+      setOkrSalvando(false);
+    }
   }, [okrModalItem, okrObjetivo, okrKr1, okrKr2]);
 
   const copiarRascunhoOkr = useCallback(async () => {
@@ -969,11 +983,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
               data={CONSULTORES_POR_PASTA[pastaConsultorAtiva]}
               municipioReferencia={cidadeAtiva.nome}
               onNavigateOkrs={onNavigateOkrs}
-              onSaveOkr={(okr: OkrSugerido) => {
-                salvarOkrLocal({
+              onSaveOkr={async (okr: OkrSugerido) => {
+                await salvarOkr({
                   pastaSigla: okr.pastaSigla,
                   objetivo: okr.objetivo,
-                  cicloReferencia: '2026-Q1/Q2',
+                  cicloReferencia: cicloPadrao(),
                   status: 'PLANEJADO',
                   origem: 'CONSULTOR_PASTA',
                   indicadorOrigem: `Consultor da Pasta ${okr.pastaSigla} (${okr.quadranteOrigem})`,
@@ -2661,6 +2675,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
             </div>
 
             <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 space-y-2.5">
+              {!podeEditar && <AcessoMetas />}
+              <ErroAoSalvarMeta mensagem={okrErro} />
               {okrSalvoSucesso && (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
@@ -2719,12 +2735,12 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
                   </button>
                   <button
                     type="button"
-                    onClick={salvarRascunhoNaAbaOkrs}
-                    disabled={!okrObjetivo.trim()}
+                    onClick={() => void salvarRascunhoNaAbaOkrs()}
+                    disabled={!okrObjetivo.trim() || okrSalvando}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg transition-colors"
                   >
                     <BookmarkPlus className="w-3.5 h-3.5" />
-                    {okrSalvoSucesso ? 'Salvar nova cópia' : 'Salvar na aba OKRs'}
+                    {okrSalvando ? 'Salvando…' : okrSalvoSucesso ? 'Salvar nova cópia' : 'Salvar na aba OKRs'}
                   </button>
                 </div>
               </div>

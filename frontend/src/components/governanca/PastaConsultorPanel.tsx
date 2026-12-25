@@ -27,10 +27,12 @@ import {
   type FaixaPrioridade,
   type PrioridadeIpaItemDetalhe,
 } from '../../utils/prioridadeScore';
+import { mensagemDeErro } from '../../data/okrsLocalStore';
+import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
 
 export interface PastaConsultorPanelProps {
   data: PastaConsultorData;
-  onSaveOkr: (okr: OkrSugerido) => void;
+  onSaveOkr: (okr: OkrSugerido) => Promise<void>;
   municipioReferencia?: string; // Ex: "Joinville" — exibe aviso discreto se trocar de cidade
   ocultarAvisoCidadeReferencia?: boolean;
   onNavigateOkrs?: (pastaSigla?: string) => void;
@@ -177,10 +179,14 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
 }) => {
   const [okrsCopiados, setOkrsCopiados] = useState(false);
   const [okrsSalvosIds, setOkrsSalvosIds] = useState<Record<string, boolean>>({});
+  const [salvandoId, setSalvandoId] = useState<string | null>(null);
+  const [erroAoSalvar, setErroAoSalvar] = useState<string | null>(null);
+  const { podeEditar } = useEstadoMetas();
 
   useEffect(() => {
     setOkrsCopiados(false);
     setOkrsSalvosIds({});
+    setErroAoSalvar(null);
   }, [data.pastaSigla]);
 
   const itensComPrioridade = data.matrizIpa
@@ -250,9 +256,17 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
     window.setTimeout(() => setOkrsCopiados(false), 2200);
   };
 
-  const handleSalvar = (okr: OkrSugerido) => {
-    onSaveOkr(okr);
-    setOkrsSalvosIds((prev) => ({ ...prev, [okr.id]: true }));
+  const handleSalvar = async (okr: OkrSugerido) => {
+    setSalvandoId(okr.id);
+    setErroAoSalvar(null);
+    try {
+      await onSaveOkr(okr);
+      setOkrsSalvosIds((prev) => ({ ...prev, [okr.id]: true }));
+    } catch (falha) {
+      setErroAoSalvar(mensagemDeErro(falha));
+    } finally {
+      setSalvandoId(null);
+    }
   };
 
   return (
@@ -745,6 +759,9 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
           </button>
         </div>
 
+        {!podeEditar && <AcessoMetas />}
+        <ErroAoSalvarMeta mensagem={erroAoSalvar} />
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {data.okrsSugeridos.map((okr, idx) => {
             const salvo = Boolean(okrsSalvosIds[okr.id]);
@@ -803,11 +820,12 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                   ) : (
                     <button
                       type="button"
-                      onClick={() => handleSalvar(okr)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-900 bg-white border border-teal-300 hover:bg-teal-100/70 rounded-md transition-colors whitespace-nowrap"
+                      disabled={!podeEditar || salvandoId !== null}
+                      onClick={() => void handleSalvar(okr)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-900 bg-white border border-teal-300 hover:bg-teal-100/70 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap"
                     >
                       <BookmarkPlus className="w-3.5 h-3.5" />
-                      Salvar na aba OKRs
+                      {salvandoId === okr.id ? 'Salvando…' : 'Salvar na aba OKRs'}
                     </button>
                   )}
                 </div>

@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from .database import SessionLocal, get_db, init_db
+from .metas import router as metas_router
 from .models import (
     ExecucaoEtl,
     Indice,
@@ -625,6 +626,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(metas_router)
 
 
 @app.get("/", tags=["Health"])
