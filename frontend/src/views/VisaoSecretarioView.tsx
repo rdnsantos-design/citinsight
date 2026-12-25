@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Building2, Compass, Search, X } from 'lucide-react';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
+import { useEstadoMetas } from '../components/metas/AcessoMetas';
 import { CONSULTORES_POR_PASTA } from '../data/consultores';
 import {
   calcularLacunasOperacionais,
@@ -24,6 +25,7 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
 }) => {
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<FiltroPastasSecretario>('TODAS');
+  const { conhecidas } = useEstadoMetas();
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
 
   useEffect(() => {
@@ -243,7 +245,7 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
                       </span>
                     )}
                     <span>
-                      <strong className="font-semibold text-slate-900">{pasta.totalOkrs}</strong>{' '}
+                      <strong className="font-semibold text-slate-900">{conhecidas ? pasta.totalOkrs : '—'}</strong>{' '}
                       OKR{pasta.totalOkrs === 1 ? '' : 's'}
                     </span>
                   </div>

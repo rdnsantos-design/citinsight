@@ -60,6 +60,7 @@ import {
   type OkrSalvoPasta,
   type PeriodicidadeOperacional,
 } from '../data/okrsLocalStore';
+import { AcessoLeitura } from '../components/metas/AcessoLeitura';
 import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
 import {
   CamposAlvo,
@@ -160,7 +161,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [externosAberto, setExternosAberto] = useState(true);
 
   // Edição inline do vínculo Congress na aba 3
-  const { podeEditar } = useEstadoMetas();
+  const { podeEditar, conhecidas } = useEstadoMetas();
   const [salvandoMeta, setSalvandoMeta] = useState<boolean>(false);
   const [erroMeta, setErroMeta] = useState<string | null>(null);
   const [editandoCongressOkrId, setEditandoCongressOkrId] = useState<string | null>(null);
@@ -645,7 +646,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           <div className="rounded-lg border border-teal-200 bg-teal-50/45 p-3.5">
             <p className="text-[11px] font-medium text-teal-900">OKRs Ativos</p>
             <p className="mt-1 text-xl font-bold text-teal-950 tabular-nums">
-              {okrsDaPasta.length}
+              {conhecidas ? okrsDaPasta.length : '—'}
             </p>
             <p className="mt-0.5 text-[11px] text-teal-800">
               Vinculados à Pasta {siglaNorm}
@@ -655,7 +656,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
             <p className="text-[11px] font-medium text-slate-500">Vinculados ao Congress</p>
             <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
-              {totalVinculadosCongress} / {okrsDaPasta.length}
+              {conhecidas ? `${totalVinculadosCongress} / ${okrsDaPasta.length}` : '—'}
             </p>
             <p className="mt-0.5 text-[11px] text-slate-500">
               Projetos com ID Congress ativo
@@ -771,7 +772,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           }`}
         >
           <Target className="w-3.5 h-3.5 text-teal-700" />
-          OKRs &amp; Projetos (Congress) ({okrsDaPasta.length})
+          OKRs &amp; Projetos (Congress) ({conhecidas ? okrsDaPasta.length : '—'})
         </button>
       </div>
 
@@ -1403,9 +1404,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             </div>
           </div>
 
+          <AcessoLeitura />
           {!podeEditar && <AcessoMetas />}
 
-          {okrsDaPasta.length === 0 ? (
+          {!conhecidas ? null : okrsDaPasta.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
               <Target className="w-8 h-8 text-slate-300 mx-auto" />
               <div className="space-y-1">

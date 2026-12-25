@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 from fastapi.testclient import TestClient
 
-from backend import main
+from backend import acesso, main
 from backend.services.limite_uso import LimiteUso
 
 POSTGRES = "postgresql+psycopg://servidor/citinsight"
@@ -19,7 +19,7 @@ class ProtecaoEtlTest(unittest.TestCase):
         headers = {"X-ETL-Token": token_enviado} if token_enviado else {}
         with (
             mock.patch.dict(os.environ, {"ETL_ADMIN_TOKEN": token_servidor}),
-            mock.patch.object(main, "DATABASE_URL", banco),
+            mock.patch.object(acesso, "DATABASE_URL", banco),
             mock.patch.object(main, "_executar_pipeline_background"),
         ):
             # Lista vazia de códigos: passa pela autorização e para na validação (422),
@@ -47,7 +47,7 @@ class ProtecaoEtlTest(unittest.TestCase):
     def test_health_informa_token_requerido_no_banco_publicado(self) -> None:
         with (
             mock.patch.dict(os.environ, {"ETL_ADMIN_TOKEN": ""}),
-            mock.patch.object(main, "DATABASE_URL", POSTGRES),
+            mock.patch.object(acesso, "DATABASE_URL", POSTGRES),
         ):
             corpo = TestClient(main.app).get("/").json()
         self.assertTrue(corpo["etl_token_requerido"])
@@ -61,7 +61,7 @@ class CodigoAssistenteTest(unittest.TestCase):
         headers = {"X-Assistente-Codigo": quote(enviado)} if enviado else {}
         with (
             mock.patch.dict(os.environ, {"ASSISTENTE_CODIGO": configurado, "GEMINI_API_KEY": "x"}),
-            mock.patch.object(main, "DATABASE_URL", banco),
+            mock.patch.object(acesso, "DATABASE_URL", banco),
             mock.patch("backend.services.assistant._chamar_gemini", return_value="ok") as gemini,
         ):
             status = TestClient(main.app).post(
