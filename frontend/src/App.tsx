@@ -3,6 +3,7 @@ import { Download, FileText, Menu } from 'lucide-react';
 import { Sidebar, NavSection } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
 import { BenchmarkingView } from './components/BenchmarkingView';
+import { EficienciaGastoView } from './components/EficienciaGastoView';
 import { SeriesHistoricasView } from './components/SeriesHistoricasView';
 import { RelatorioFepeseView } from './components/RelatorioFepeseView';
 import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
@@ -22,7 +23,7 @@ import { EtlPanelView } from './components/EtlPanelView';
 import { useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
 
-type BenchmarkSubTab = 'nacional' | 'series' | 'duas_torres';
+type BenchmarkSubTab = 'nacional' | 'eficiencia' | 'series' | 'duas_torres';
 type TecnicoSubTab = 'relatorio' | 'auditoria' | 'etl';
 
 const SECTION_LABELS: Record<NavSection, string> = {
@@ -367,6 +368,7 @@ function AppShell() {
                 {(
                   [
                     { id: 'nacional', label: 'Benchmarking Nacional' },
+                    { id: 'eficiencia', label: 'Eficiência do Gasto (Proxy)' },
                     { id: 'series', label: 'Séries Históricas (2019–2024)' },
                     { id: 'duas_torres', label: 'Visão Geral (Duas Torres)' },
                   ] as const
@@ -392,6 +394,9 @@ function AppShell() {
                   medicoes={medicoes}
                   onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
                 />
+              )}
+              {benchmarkSubTab === 'eficiencia' && (
+                <EficienciaGastoView municipios={municipios} medicoes={medicoes} />
               )}
               {benchmarkSubTab === 'series' && (
                 <SeriesHistoricasView
