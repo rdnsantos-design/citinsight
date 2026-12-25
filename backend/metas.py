@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 
-import hmac
-import os
 import re
 from datetime import date
 from typing import Any, Literal
-from urllib.parse import unquote
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -15,10 +12,10 @@ from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .acesso import TAMANHO_MINIMO_CODIGO, codigo_configurado, codigo_confere
 from .database import get_db
 from .models import Okr, OkrDetalhe, OkrKeyResult, Secretaria, utc_now
 
-TAMANHO_MINIMO_CODIGO = 12
 LIMITE_TITULO = 200
 PADRAO_CHAVE = r"^[A-Za-z0-9_-]{1,80}$"
 
@@ -26,9 +23,8 @@ router = APIRouter(prefix="/api/v1/metas", tags=["Metas"])
 
 
 def codigo_metas_configurado() -> str:
-    """Código da equipe central. Um código curto é tratado como ausente, para não ser adivinhado."""
-    codigo = os.getenv("METAS_CODIGO", "").strip()
-    return codigo if len(codigo) >= TAMANHO_MINIMO_CODIGO else ""
+    """Código da equipe central."""
+    return codigo_configurado("METAS_CODIGO")
 
 
 def verificar_codigo_metas(
@@ -43,9 +39,7 @@ def verificar_codigo_metas(
                 f"com pelo menos {TAMANHO_MINIMO_CODIGO} caracteres."
             ),
         )
-    # A tela envia o código com percent-encoding, porque cabeçalhos HTTP não aceitam todos os acentos.
-    recebido = unquote(x_metas_codigo or "").strip()
-    if not hmac.compare_digest(recebido.encode("utf-8"), esperado.encode("utf-8")):
+    if not codigo_confere(x_metas_codigo, esperado):
         raise HTTPException(status_code=401, detail="Código da equipe central inválido ou ausente.")
 
 

@@ -1,6 +1,6 @@
 """Limite de chamadas pagas ao Gemini, em memória, por visitante e no total do servidor.
 
-O assistente é público: sem limite, qualquer pessoa consegue gastar a cota da chave.
+O código de acesso é compartilhado: sem limite, uma só pessoa consegue gastar a cota da chave.
 Ao atingir o limite, o assistente continua respondendo pelo modo determinístico.
 """
 

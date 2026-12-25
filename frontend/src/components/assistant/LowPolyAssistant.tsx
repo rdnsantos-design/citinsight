@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { CodigoConsultor } from './CodigoConsultor';
 import { TextoResposta } from './TextoResposta';
 import {
   AlertTriangle,
@@ -43,7 +44,9 @@ import {
   getResumoOuvidoriaPorPasta,
 } from '../../data/ouvidoria2025Data';
 import {
+  ErroAssistente,
   enviarPerguntaAssistente,
+  guardarCodigoAssistente,
   type AssistantChatModo,
   type AssistantCitacao,
   type AssistantComparativoContexto,
@@ -187,6 +190,10 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   const [enviandoPergunta, setEnviandoPergunta] = useState(false);
   const [historicoConversa, setHistoricoConversa] = useState<MensagemSessaoAssistente[]>([]);
   const [conversaExpandida, setConversaExpandida] = useState(true);
+  const [pedidoCodigo, setPedidoCodigo] = useState<{
+    pergunta: string;
+    recusado: boolean;
+  } | null>(null);
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const fimConversaRef = useRef<HTMLDivElement | null>(null);
 
@@ -205,6 +212,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     setHistoricoConversa([]);
     setTopicoAtivo(null);
     setPerguntaInput('');
+    setPedidoCodigo(null);
     setConversaExpandida(true);
   }, [siglaPastaNorm]);
 
@@ -821,7 +829,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     };
   };
 
-  const executarPergunta = async (textoBruto: string) => {
+  const executarPergunta = async (textoBruto: string, comCodigoNovo = false) => {
     const textoLimpo = textoBruto.trim();
     if (textoLimpo.length < 2 || enviandoPergunta) return;
 
@@ -855,9 +863,20 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         },
       ]);
       setPerguntaInput('');
-    } catch {
+      setPedidoCodigo(null);
+    } catch (erro) {
+      if (erro instanceof ErroAssistente && erro.status === 401) {
+        guardarCodigoAssistente(null);
+        setPedidoCodigo({ pergunta: textoLimpo, recusado: comCodigoNovo });
+        return;
+      }
+      setPedidoCodigo(null);
       const fallback = gerarFallbackLocal(textoLimpo);
-      const avisoSemServidor = `O servidor não respondeu, por isso não consigo responder a esta pergunta em específico. Veja abaixo o resumo geral ${
+      const motivo =
+        erro instanceof ErroAssistente && erro.status === 503 && erro.message
+          ? erro.message
+          : 'O servidor não respondeu, por isso não consigo responder a esta pergunta em específico.';
+      const avisoSemServidor = `${motivo} Veja abaixo o resumo geral ${
         siglaPastaNorm ? `da Pasta ${siglaPastaNorm}` : 'da cidade'
       }, com dados oficiais.`;
       setHistoricoConversa((prev) => [
@@ -1099,6 +1118,17 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           </div>
         </div>
       </div>
+
+      {pedidoCodigo && (
+        <CodigoConsultor
+          recusado={pedidoCodigo.recusado}
+          enviando={enviandoPergunta}
+          onInformar={(codigo) => {
+            guardarCodigoAssistente(codigo);
+            void executarPergunta(pedidoCodigo.pergunta, true);
+          }}
+        />
+      )}
 
       {/* Histórico de conversa da sessão */}
       {historicoConversa.length > 0 && (
