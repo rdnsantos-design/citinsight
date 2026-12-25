@@ -22,10 +22,13 @@ export function useEstadoMetas(): EstadoMetas {
 
 /** Libera a edição das metas para quem tem o código da equipe central. */
 export const AcessoMetas: React.FC = () => {
-  const { podeEditar, edicaoDisponivel } = useEstadoMetas();
+  const { podeEditar, edicaoDisponivel, edicaoLivre } = useEstadoMetas();
   const [codigo, setCodigo] = useState('');
   const [conferindo, setConferindo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+
+  // Sem exigência de código, ou antes de saber se há, não pede nada.
+  if (edicaoLivre !== false) return null;
 
   if (podeEditar) {
     return (

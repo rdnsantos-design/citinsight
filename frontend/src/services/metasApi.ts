@@ -51,7 +51,7 @@ async function chamar<T>(caminho: string, init: RequestInit = {}, codigo?: strin
 }
 
 export const listarMetasApi = () =>
-  chamar<{ edicao_disponivel: boolean; metas: OkrSalvoPasta[] }>('');
+  chamar<{ edicao_disponivel: boolean; edicao_livre?: boolean; metas: OkrSalvoPasta[] }>('');
 
 export const conferirCodigoMetasApi = (codigo: string) =>
   chamar<{ ok: boolean }>('/acesso', {}, codigo);
