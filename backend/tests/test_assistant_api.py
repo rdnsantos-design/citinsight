@@ -35,6 +35,18 @@ def _env_sem_chaves_llm() -> dict[str, str]:
 
 
 class TestAssistantServiceFallback(unittest.TestCase):
+    def test_sem_ia_avisa_que_o_resumo_nao_responde_a_pergunta(self) -> None:
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            for sigla, alvo in ((None, "da cidade"), ("SES", "da Pasta SES"), ("PGM", "da Pasta PGM")):
+                with self.subTest(sigla=sigla):
+                    primeira_linha = responder_pergunta_assistente(
+                        cidade_ibge=MUNICIPIO_IBGE_JOINVILLE,
+                        pasta_sigla=sigla,
+                        pergunta="Quantas pessoas estão na fila de consultas?",
+                    )["resposta"].split("\n")[0]
+                    self.assertIn("não consigo responder a esta pergunta", primeira_linha)
+                    self.assertIn(alvo, primeira_linha)
+
     def test_sem_pasta_sigla_ativa_orquestrador_da_prefeita(self) -> None:
         with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
             resultado = responder_pergunta_assistente(
