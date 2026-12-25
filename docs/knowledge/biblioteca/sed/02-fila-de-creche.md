@@ -29,3 +29,4 @@ palavras: vaga, espera, demanda, CEI, crianças aguardando, vagas ociosas, Minis
 ## Limites
 - As medições usam datas e critérios diferentes. Não calcular aumento ou queda entre fontes diferentes.
 - As medições de março, julho e setembro vêm da imprensa. Falta o dado mensal oficial da Pasta.
+- O Quadro 5 também separa a fila por região (Centro-Norte, Leste, Norte, Oeste e Sul). Esses números ainda não foram transcritos para a ficha. Não há dado por bairro nesta ficha.
