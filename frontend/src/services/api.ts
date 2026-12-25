@@ -1250,6 +1250,36 @@ export interface AssistantChatResponse {
   citacoes?: AssistantCitacao[];
 }
 
+export class ErroAssistente extends Error {
+  constructor(
+    mensagem: string,
+    readonly status: number
+  ) {
+    super(mensagem);
+  }
+}
+
+const ASSISTENTE_CODIGO_SESSION_KEY = 'citinsight_assistente_codigo';
+let codigoAssistente = lerCodigoAssistente();
+
+function lerCodigoAssistente(): string | null {
+  try {
+    return window.sessionStorage.getItem(ASSISTENTE_CODIGO_SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function guardarCodigoAssistente(codigo: string | null): void {
+  codigoAssistente = codigo;
+  try {
+    if (codigo) window.sessionStorage.setItem(ASSISTENTE_CODIGO_SESSION_KEY, codigo);
+    else window.sessionStorage.removeItem(ASSISTENTE_CODIGO_SESSION_KEY);
+  } catch {
+    // Sem armazenamento, o código vale só enquanto a página estiver aberta.
+  }
+}
+
 export async function enviarPerguntaAssistente(
   payload: AssistantChatPayload
 ): Promise<AssistantChatResponse> {
@@ -1277,11 +1307,18 @@ export async function enviarPerguntaAssistente(
       signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
+        ...(codigoAssistente
+          ? { 'X-Assistente-Codigo': encodeURIComponent(codigoAssistente) }
+          : {}),
       },
       body: JSON.stringify(corpo),
     });
     if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
+      const erro = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+      throw new ErroAssistente(
+        typeof erro?.detail === 'string' ? erro.detail : '',
+        res.status
+      );
     }
     return (await res.json()) as AssistantChatResponse;
   } finally {

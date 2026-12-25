@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
+from .acesso import TAMANHO_MINIMO_CODIGO, codigo_configurado, codigo_confere
 from .database import DATABASE_URL, SessionLocal, get_db, init_db
 from .models import (
     ExecucaoEtl,
@@ -1939,10 +1940,30 @@ def _identificar_visitante(request: Request) -> str:
     return encaminhado or (request.client.host if request.client else "desconhecido")
 
 
+def verificar_codigo_assistente(
+    x_assistente_codigo: str | None = Header(default=None, alias="X-Assistente-Codigo"),
+) -> None:
+    """Exige o código do consultor; sem código configurado, só o SQLite local responde."""
+    esperado = codigo_configurado("ASSISTENTE_CODIGO")
+    if not esperado:
+        if _banco_local():
+            return
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Consultor desativado: defina ASSISTENTE_CODIGO no servidor, "
+                f"com pelo menos {TAMANHO_MINIMO_CODIGO} caracteres."
+            ),
+        )
+    if not codigo_confere(x_assistente_codigo, esperado):
+        raise HTTPException(status_code=401, detail="Código do consultor inválido ou ausente.")
+
+
 @app.post(
     "/api/v1/assistant/chat",
     response_model=AssistantChatResponse,
     tags=["Assistente"],
+    dependencies=[Depends(verificar_codigo_assistente)],
 )
 def conversar_assistente(payload: AssistantChatRequest, request: Request) -> dict[str, Any]:
     """Responde perguntas livres contextualizadas por cidade/Pasta com LLM ou fallback determinístico."""

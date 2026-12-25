@@ -3,6 +3,7 @@
 import os
 import unittest
 from unittest import mock
+from urllib.parse import quote
 
 from fastapi.testclient import TestClient
 
@@ -51,6 +52,37 @@ class ProtecaoEtlTest(unittest.TestCase):
             corpo = TestClient(main.app).get("/").json()
         self.assertTrue(corpo["etl_token_requerido"])
         self.assertFalse(corpo["etl_disponivel"])
+
+
+class CodigoAssistenteTest(unittest.TestCase):
+    CODIGO = "código-de-teste-ç"
+
+    def _perguntar(self, banco: str, configurado: str, enviado: str | None = None):
+        headers = {"X-Assistente-Codigo": quote(enviado)} if enviado else {}
+        with (
+            mock.patch.dict(os.environ, {"ASSISTENTE_CODIGO": configurado, "GEMINI_API_KEY": "x"}),
+            mock.patch.object(main, "DATABASE_URL", banco),
+            mock.patch("backend.services.assistant._chamar_gemini", return_value="ok") as gemini,
+        ):
+            status = TestClient(main.app).post(
+                "/api/v1/assistant/chat", json={"pergunta": "Como está?"}, headers=headers
+            ).status_code
+        return status, gemini.called
+
+    def test_sem_codigo_valido_nao_responde_nem_chama_o_gemini(self) -> None:
+        for banco in (POSTGRES, SQLITE):
+            self.assertEqual(self._perguntar(banco, self.CODIGO), (401, False))
+            self.assertEqual(self._perguntar(banco, self.CODIGO, "errado"), (401, False))
+
+    def test_codigo_certo_responde_mesmo_com_acento(self) -> None:
+        self.assertEqual(self._perguntar(POSTGRES, self.CODIGO, self.CODIGO), (200, True))
+
+    def test_servidor_publicado_sem_codigo_ou_com_codigo_curto_desativa(self) -> None:
+        self.assertEqual(self._perguntar(POSTGRES, ""), (503, False))
+        self.assertEqual(self._perguntar(POSTGRES, "curto", "curto"), (503, False))
+
+    def test_uso_local_sem_codigo_segue_livre(self) -> None:
+        self.assertEqual(self._perguntar(SQLITE, ""), (200, True))
 
 
 class LimiteAssistenteTest(unittest.TestCase):
