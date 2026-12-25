@@ -93,6 +93,18 @@ PRIORIDADES_DA_TELA: dict[str, tuple[tuple[str, float], ...]] = {
     ),
     "SES": (("Acesso à saúde · Atenção primária e consultas", 78.0), ("Cobertura vacinal", 70.0)),
 }
+# Perguntas cujos números vêm da imprensa: a resposta deve dizer isso e não pode chamá-los de oficiais.
+DA_IMPRENSA = (
+    "Quantas crianças estão na fila de creche?",
+    "Quantas pessoas esperam por reumatologista?",
+    "Qual a fila de pequenas cirurgias?",
+    "O que a justiça decidiu sobre neurologia?",
+    "Quanto do orçamento próprio vai para a saúde?",
+    "Quantas pessoas esperam por ortopedista em Joinville?",
+    "Qual o tempo médio de espera por consulta com especialista em Joinville?",
+)
+_CHAMA_DE_OFICIAL = re.compile(r"(dados|registros|números|fontes|informações) oficiais", re.IGNORECASE)
+_CITA_IMPRENSA = re.compile(r"imprensa|notícia|reportage|Aconteceu em Joinville|Chuville|NSC Total", re.IGNORECASE)
 _NUMERO = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -124,6 +136,11 @@ def _avaliar(pasta: str, pergunta: str, esperado: tuple[str, ...] | None) -> tup
         problemas.append("resposta longa")
     if _FORA_DO_ASSUNTO.search(resposta):
         problemas.append("mudou de assunto")
+    if pergunta in DA_IMPRENSA:
+        if _CHAMA_DE_OFICIAL.search(resposta):
+            problemas.append("chamou número da imprensa de oficial")
+        if _numeros(re.sub(r"\[\d+\]", "", resposta)) and not _CITA_IMPRENSA.search(resposta):
+            problemas.append("não disse que o número vem da imprensa")
     if esperado is None:
         if not _ADMITE_FALTA.search(resposta):
             problemas.append("não admitiu que falta o dado")

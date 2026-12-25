@@ -20,6 +20,7 @@ Toda ficha tem a seção `Limites`. As de `boa_pratica` seguem os 5 campos de `F
 2. O que não tem fonte fica escrito como pendente, nunca como zero.
 3. `Leitura para Joinville` é interpretação e fica separada do que a fonte mostra.
 4. O texto é um resumo próprio. Obras e normas pagas não são copiadas.
-5. Indicador que muda com frequência fica no banco de dados. A ficha registra o que a fonte dizia, com o ano.
+5. Número lido em notícia não é dado oficial. O campo `fonte` começa com "Notícia" quando ela é a fonte principal, e o texto diz quem informou.
+6. Indicador que muda com frequência fica no banco de dados. A ficha registra o que a fonte dizia, com o ano.
 
 `backend/tests/test_biblioteca.py` confere o modelo.

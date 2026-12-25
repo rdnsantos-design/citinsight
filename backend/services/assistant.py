@@ -52,7 +52,10 @@ PROMPT_MODO_ORQUESTRADOR = (
 )
 
 PROMPT_BIBLIOTECA = (
-    "\n\nBiblioteca (campo 'biblioteca' do contexto): fichas numeradas com fonte conferida.\n"
+    "\n\nBiblioteca (campo 'biblioteca' do contexto): fichas numeradas, cada uma com a própria fonte.\n"
+    "- Só chame de oficial o dado que a ficha atribui a documento de órgão público. Quando o número vier de "
+    "notícia ou da imprensa, diga isso na mesma frase, como 'segundo a imprensa', mesmo que a notícia cite a "
+    "Prefeitura ou o Ministério Público. Nunca o chame de dado, registro ou número oficial.\n"
     "- Logo após cada afirmação tirada de uma ficha, cite o número dela entre colchetes, como [1]. "
     "Só cite a ficha em que a informação está escrita. Dado de outro campo do contexto vai sem colchetes.\n"
     "- Diga sempre o ano e a cidade do dado. Se duas fontes divergirem, mostre as duas e avise.\n"
@@ -689,7 +692,7 @@ def _chamar_gemini(
 ) -> str | None:
     modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
-        f"Contexto oficial verificado (JSON):\n{json.dumps(contexto, ensure_ascii=False)}\n\n"
+        f"Material de consulta, com fontes de tipos diferentes (JSON):\n{json.dumps(contexto, ensure_ascii=False)}\n\n"
         f"Pergunta do gestor público:\n{pergunta}"
     )
 

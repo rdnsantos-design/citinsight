@@ -4,7 +4,7 @@ titulo: Gasto próprio de Joinville em saúde
 prateleira: diagnostico
 cidade: Joinville (SC)
 periodo: janeiro a agosto de 2026
-fonte: Aconteceu em Joinville, prestação de contas da Saúde na Câmara (setembro de 2026)
+fonte: Notícia do site Aconteceu em Joinville sobre prestação de contas da Saúde na Câmara (setembro de 2026)
 url: https://aconteceuemjoinville.com.br/prefeitura-de-joinville-investe-33-das-receitas-proprias-em-saude-no-2o-quadrimestre/
 paginas: notícia completa
 conferido_em: 2026-12-25
