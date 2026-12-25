@@ -315,7 +315,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
         <div
           role="tablist"
           aria-label="Modo de benchmarking"
-          className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto shrink-0"
+          className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto lg:shrink-0"
         >
           <button
             type="button"
