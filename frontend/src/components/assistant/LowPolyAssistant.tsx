@@ -45,6 +45,7 @@ import {
 import {
   enviarPerguntaAssistente,
   type AssistantChatModo,
+  type AssistantCitacao,
   type AssistantComparativoContexto,
   type AssistantOkrContextoItem,
   type AssistantPrioridadeContextoItem,
@@ -79,6 +80,7 @@ interface MensagemSessaoAssistente {
   resposta: string;
   modo: AssistantChatModo;
   fontesUsadas: string[];
+  citacoes?: AssistantCitacao[];
   horario: string;
 }
 
@@ -848,6 +850,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           resposta: resp.resposta,
           modo: resp.modo,
           fontesUsadas: resp.fontes_usadas,
+          citacoes: resp.citacoes,
           horario,
         },
       ]);
@@ -1184,6 +1187,29 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                         <strong className="font-medium text-slate-600">Fontes consultadas:</strong>{' '}
                         {item.fontesUsadas.join(' · ')}
                       </p>
+                    )}
+
+                    {item.citacoes && item.citacoes.length > 0 && (
+                      <div className="text-[11px] text-slate-500">
+                        <strong className="font-medium text-slate-600">Citadas na resposta:</strong>
+                        <ol className="mt-1 space-y-1">
+                          {item.citacoes.map((citacao) => (
+                            <li key={citacao.numero}>
+                              [{citacao.numero}]{' '}
+                              <a
+                                href={citacao.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-teal-800 underline underline-offset-2 hover:text-teal-950"
+                              >
+                                {citacao.fonte}
+                              </a>
+                              , {citacao.paginas}
+                              {citacao.situacao === 'aguardando_revisao' && ' · aguarda revisão humana'}
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
                     )}
                   </div>
                 </div>

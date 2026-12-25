@@ -13,6 +13,8 @@ import urllib.request
 from collections.abc import Callable
 from typing import Any, Literal
 
+from .biblioteca import FichaInvalida, buscar_fichas, conferir_citacoes, fichas_para_contexto
+
 logger = logging.getLogger(__name__)
 
 MUNICIPIO_IBGE_JOINVILLE = "4209102"
@@ -46,6 +48,18 @@ PROMPT_MODO_ORQUESTRADOR = (
     "Integre a visão consolidada das Pastas piloto (docs/knowledge/) com os rankings oficiais e a Ouvidoria 2025 "
     "(SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null) para responder perguntas intersetoriais "
     "e recomendar o melhor caminho executivo para a Prefeita."
+)
+
+PROMPT_BIBLIOTECA = (
+    "\n\nBiblioteca (campo 'biblioteca' do contexto): fichas numeradas com fonte conferida.\n"
+    "- Logo após cada afirmação tirada de uma ficha, cite o número dela entre colchetes, como [1]. "
+    "Só cite a ficha em que a informação está escrita. Dado de outro campo do contexto vai sem colchetes.\n"
+    "- Diga sempre o ano e a cidade do dado. Se duas fontes divergirem, mostre as duas e avise.\n"
+    "- 'Leitura para Joinville' é interpretação: apresente como sugestão, não como fato.\n"
+    "- Se um limite da ficha mudar a decisão, mencione-o.\n"
+    "- Se as fichas não responderem à pergunta, diga em uma frase o que falta, sem completar com "
+    "conhecimento próprio nem com outros assuntos.\n"
+    "- Comece pela resposta, sem saudação. Só mencione Pastas e siglas que estejam no contexto."
 )
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -515,12 +529,15 @@ def _montar_system_prompt(
     prioridades_contexto: list[dict[str, Any]] | None = None,
     okrs_contexto: list[dict[str, Any]] | None = None,
     comparativo_contexto: dict[str, Any] | None = None,
+    com_biblioteca: bool = False,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
         if pasta_sigla
         else SYSTEM_PROMPT + PROMPT_MODO_ORQUESTRADOR
     )
+    if com_biblioteca:
+        base += PROMPT_BIBLIOTECA
     if prioridades_contexto:
         base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
     if okrs_contexto or comparativo_contexto:
@@ -681,6 +698,7 @@ def _chamar_gemini(
                             prioridades_contexto=prioridades_contexto,
                             okrs_contexto=okrs_contexto,
                             comparativo_contexto=comparativo_contexto,
+                            com_biblioteca=bool(contexto.get("biblioteca")),
                         )
                     }
                 ],
@@ -1029,6 +1047,17 @@ def _avisar_sem_ia(resposta: str, pasta_sigla: str | None) -> str:
     )
 
 
+def _buscar_na_biblioteca(cidade_ibge: str, pasta_sigla: str | None, pergunta: str) -> list[Any]:
+    """Fichas que servem à pergunta. Ficha inválida ou ilegível não pode derrubar o assistente."""
+    if cidade_ibge != MUNICIPIO_IBGE_JOINVILLE:
+        return []
+    try:
+        return buscar_fichas(pergunta, pasta_sigla)
+    except (FichaInvalida, OSError) as exc:
+        logger.warning("Biblioteca indisponível (%s): %s", type(exc).__name__, exc)
+        return []
+
+
 def responder_pergunta_assistente(
     cidade_ibge: str,
     pergunta: str,
@@ -1059,6 +1088,10 @@ def responder_pergunta_assistente(
         comparativo_contexto=comparativo_limpo,
     )
 
+    fichas = _buscar_na_biblioteca(ibge_limpo, pasta_limpa, pergunta_limpa)
+    if fichas:
+        contexto["biblioteca"] = fichas_para_contexto(fichas)
+
     api_key = _obter_chave_llm()
     if api_key and (permitir_llm is None or permitir_llm()):
         texto_llm = _chamar_gemini(
@@ -1071,10 +1104,14 @@ def responder_pergunta_assistente(
             comparativo_contexto=comparativo_limpo,
         )
         if texto_llm:
+            citacoes: list[dict[str, Any]] = []
+            if fichas:
+                texto_llm, citacoes = conferir_citacoes(texto_llm, fichas)
             return {
                 "resposta": texto_llm,
                 "modo": "LLM",
                 "fontes_usadas": fontes_contexto,
+                "citacoes": citacoes,
             }
 
     resposta_det, fontes_det = _gerar_resposta_deterministica(
@@ -1089,4 +1126,5 @@ def responder_pergunta_assistente(
         "resposta": _avisar_sem_ia(resposta_det, pasta_limpa),
         "modo": "FALLBACK_DETERMINISTICO",
         "fontes_usadas": fontes_det,
+        "citacoes": [],
     }
