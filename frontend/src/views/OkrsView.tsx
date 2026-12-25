@@ -563,7 +563,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               aria-label="Filtrar por Pasta"
               value={siglaFiltro}
               onChange={(e) => setSiglaFiltro(e.target.value)}
-              className="px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
+              className="max-w-full px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
             >
               <option value="">Todas as 25 Pastas</option>
               {PASTAS_JOINVILLE_CATALOGO.map((p) => (
@@ -578,7 +578,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 aria-label="Filtrar por status"
                 value={statusFiltro}
                 onChange={(e) => setStatusFiltro(e.target.value)}
-                className="px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
+                className="max-w-full px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
               >
                 <option value="">Todos os status</option>
                 <option value="PLANEJADO">Planejado</option>
