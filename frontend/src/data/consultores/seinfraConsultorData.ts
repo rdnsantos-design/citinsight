@@ -1,4 +1,5 @@
 import type { PastaConsultorData } from '../../types/pastaConsultor';
+import { coberturaDaPasta } from './cobertura';
 
 export const seinfraConsultorData: PastaConsultorData = {
   pastaSigla: 'SEINFRA',
@@ -10,12 +11,7 @@ export const seinfraConsultorData: PastaConsultorData = {
     descricao:
       'O enquadramento de prioridade da Pasta SEINFRA usa os dados reais do Relatório de Manifestações à Ouvidoria 2025 (21.871 processos · 1º lugar da Prefeitura; sem recorte por bairro: null). Onde não há nota comparativa municipal auditada em ranking oficial, o desempenho permanece explicitamente como null até implantação de painel operacional próprio.',
   },
-  coberturaFepese: {
-    totalIndicadores: 4,
-    semDado: 4,
-    backlog: 0,
-    prontos: 0,
-  },
+  coberturaFepese: coberturaDaPasta('SEINFRA'),
   diagnostico: [
     {
       label: 'Ouvidoria 2025 · 1º lugar da Prefeitura',

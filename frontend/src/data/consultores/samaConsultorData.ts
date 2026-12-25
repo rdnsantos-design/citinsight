@@ -1,4 +1,8 @@
 import type { PastaConsultorData } from '../../types/pastaConsultor';
+import { coberturaDaPasta } from './cobertura';
+
+const COBERTURA_SAMA = coberturaDaPasta('SAMA');
+const SEM_PAINEL_SAMA = `${COBERTURA_SAMA.semDado} / ${COBERTURA_SAMA.totalIndicadores}`;
 
 export const samaConsultorData: PastaConsultorData = {
   pastaSigla: 'SAMA',
@@ -10,19 +14,14 @@ export const samaConsultorData: PastaConsultorData = {
     descricao:
       'A classificação de percepção cidadã nesta PoC utiliza a matriz estrutural inicial dos 3 Fatores (Básico, Desempenho e Excitação/Encantamento), pronta para ser calibrada com os volumes reais de demandas e satisfação da Ouvidoria 156 pós-recesso e com a desagregação municipal do i-Amb (TCE-SC).',
   },
-  coberturaFepese: {
-    totalIndicadores: 17,
-    semDado: 17,
-    backlog: 0,
-    prontos: 0,
-  },
+  coberturaFepese: COBERTURA_SAMA,
   diagnostico: [
     {
       label: 'Sem painel de acompanhamento',
-      valor: '17 / 17',
+      valor: SEM_PAINEL_SAMA,
       referencia: 'FEPESE · Joinville 360',
       status: 'critico',
-      nota: 'Todos os 17 indicadores vinculados à Pasta seguem sem painel operacional entregue.',
+      nota: 'Indicadores vinculados à Pasta que seguem sem painel operacional entregue nem em fila na FEPESE.',
     },
     {
       label: 'CLP 2025 · Meio Ambiente',
@@ -196,7 +195,7 @@ export const samaConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q1',
       pastaSigla: 'SAMA',
       objetivo:
-        'Eliminar a cegueira operacional da SAMA (17/17 indicadores sem painel), colocando em produção o monitoramento contínuo dos 5 indicadores ambientais prioritários (Q1/Q2) e o boletim nominal do i-Amb.',
+        `Eliminar a cegueira operacional da SAMA (${SEM_PAINEL_SAMA} indicadores sem painel), colocando em produção o monitoramento contínuo dos 5 indicadores ambientais prioritários (Q1/Q2) e o boletim nominal do i-Amb.`,
       keyResults: [
         'Publicar no Joinville 360 (FEPESE) painéis mensais auditáveis para os 5 indicadores prioritários da Pasta (resíduos sólidos, reciclagem/orgânicos, áreas verdes, emissões CO₂e e SLA de licenciamento).',
         'Emitir boletim nominal trimestral de aderência municipal ao i-Amb (TCE-SC) com 100% dos quesitos documentais verificados antes da janela oficial de coleta.',

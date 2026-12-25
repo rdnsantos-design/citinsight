@@ -1,4 +1,5 @@
 import type { PastaConsultorData } from '../../types/pastaConsultor';
+import { coberturaDaPasta } from './cobertura';
 
 export const sesConsultorData: PastaConsultorData = {
   pastaSigla: 'SES',
@@ -10,12 +11,7 @@ export const sesConsultorData: PastaConsultorData = {
     descricao:
       'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2025. A percepção cidadã da Ouvidoria 156, a desagregação municipal do i-Saúde (TCE-SC) e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem explicitamente como null até entrega ou integração.',
   },
-  coberturaFepese: {
-    totalIndicadores: 36,
-    semDado: 20,
-    backlog: 11,
-    prontos: 5,
-  },
+  coberturaFepese: coberturaDaPasta('SES'),
   diagnostico: [
     {
       label: 'IDGM 2024 · Área Saúde',

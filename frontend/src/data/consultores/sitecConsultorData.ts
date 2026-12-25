@@ -1,4 +1,5 @@
 import type { PastaConsultorData } from '../../types/pastaConsultor';
+import { coberturaDaPasta } from './cobertura';
 
 export const sitecConsultorData: PastaConsultorData = {
   pastaSigla: 'SITEC',
@@ -10,12 +11,7 @@ export const sitecConsultorData: PastaConsultorData = {
     descricao:
       'O pilar Telecomunicações (277º no CLP 2025) depende de atuação conjunta com Anatel e operadoras privadas (licenciamento municipal de antenas, infraestrutura e cobertura 4G/5G). A Pasta SITEC segue sem painel de acompanhamento entregue na FEPESE (0 perguntas) e o i-GovTI (IEGM/TCE-SC) exibe apenas a Média de SC (TCE-SC), mantendo o desempenho municipal como null até carga individual.',
   },
-  coberturaFepese: {
-    totalIndicadores: 3,
-    semDado: 3,
-    backlog: 0,
-    prontos: 0,
-  },
+  coberturaFepese: coberturaDaPasta('SITEC'),
   diagnostico: [
     {
       label: 'CLP 2025 · Telecomunicações (> 100º)',

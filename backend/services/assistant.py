@@ -154,7 +154,7 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
     "SAMA": {
         "nome": "Meio Ambiente",
         "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
-        "fepese": "17 de 17 indicadores sem painel de acompanhamento.",
+        "fepese": "30 de 31 indicadores sem painel de acompanhamento e 1 em fila.",
         "rankings": "CLP 2025 Meio Ambiente em 45º (nota 74,01 · Δ -6); Saneamento em 234º (compartilhado com CAJ); i-Amb (IEGM) sem nota municipal individual (Média de SC / TCE-SC: null).",
         "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
         "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IEGM/TCE-SC", "Consultor IPA SAMA"],
@@ -932,7 +932,7 @@ def _gerar_resposta_deterministica(
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
         return (
             "Agente Orquestrador da Prefeita · Pontos de atenção intersetoriais:\n"
-            "• Painéis operacionais (FEPESE): 16 de 25 Pastas seguem fora do escopo inicial (22 perguntas prontas e 146 em fila); nas Pastas piloto, SAMA (17/17), SEINFRA (0 perguntas) e SITEC (0 perguntas) estão sem painel entregue.\n"
+            "• Painéis operacionais (FEPESE): 16 de 25 Pastas seguem fora do escopo inicial (22 perguntas prontas e 146 em fila); nas Pastas piloto, SAMA (30/31), SEINFRA (0 perguntas) e SITEC (0 perguntas) estão sem painel entregue.\n"
             "• Ouvidoria 2025: SEINFRA, SAMA e SES concentram 65,9% dos 75.577 processos (recortePorBairro: null).\n"
             "• Rankings pendentes: IGMA e REM-F aguardam base oficial (null).",
             fontes,
@@ -984,7 +984,7 @@ def _gerar_resposta_deterministica(
             f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
             "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 234º).\n"
             "• Destravar gargalos estruturais do CLP 2025 (44º geral): Telecomunicações em 277º na Pasta SITEC (Δ +36 · compartilhado Anatel/Operadoras), Acesso à educação em 241º (Pasta SED) e Acesso à saúde em 198º (Pasta SES · Δ -178).\n"
-            "• Governança de dados: eliminar o vazio de painéis em SAMA (17/17), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IEGM municipal, IGMA, REM-F e recortePorBairro).",
+            "• Governança de dados: eliminar o vazio de painéis em SAMA (30/31), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IEGM municipal, IGMA, REM-F e recortePorBairro).",
             fontes,
         )
 

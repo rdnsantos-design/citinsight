@@ -7,13 +7,13 @@
 - **CLP 2025 · Meio Ambiente:** **45º lugar** (nota `74,01` · **Δ -6** posições · peso `5,93%`). Patamar relativo positivo, mas com perda de posições que exige proteção em Q2.
 - **CLP 2025 · Saneamento:** **234º lugar** (nota `68,31` · **Δ +7** posições · peso `7,63%`). Alerta crítico abaixo da 100ª posição (responsabilidade compartilhada SAMA/CAJ).
 - **Ouvidoria 2025 (1º despacho):** **17.492 processos** (`23,14%` — 2º lugar da Prefeitura); principais denúncias: *Maus-tratos a animais* (`1.614`), *Falta de asseio em imóvel particular* (`1.478`), *Poluição sonora* (`1.425`) e *Falta de alvará em obra* (`1.115`); *Coleta de lixo orgânico* (`519` reclamações); `38` elogios (`2,85%`). **Recorte por bairro:** `null`.
-- **Cobertura FEPESE (Joinville 360):** **17 de 17 indicadores sem painel de acompanhamento** (`prontos: 0`, `backlog: 0`, `semDado: 17`).
+- **Cobertura FEPESE (Joinville 360):** **30 de 31 indicadores sem painel de acompanhamento e 1 em fila** (`prontos: 0`, `backlog: 1`, `semDado: 30`).
 - **IEGM 2024 · `i-Amb` (TCE-SC):** Apenas **Média de SC (TCE-SC)** disponível (`0,47 · Faixa C` estadual); nota municipal individual de Joinville = `null`.
 
 ## Matriz IPA, Playbook e Cases (Template de 5 Campos)
 
 ### Case 1 · Compostagem de Orgânicos e Desvio de Aterro
-- **1. Problema / Indicador alvo:** Coleta regular de resíduos sólidos e Destinação / Reciclagem & Orgânicos — `Q1` (prioridade máxima) · CLP 2025 Saneamento em **234º** (`68,31` · `Δ +7`), `519` reclamações de coleta de lixo orgânico na Ouvidoria 2025 (`recortePorBairro: null`) e `17/17` indicadores sem painel FEPESE.
+- **1. Problema / Indicador alvo:** Coleta regular de resíduos sólidos e Destinação / Reciclagem & Orgânicos — `Q1` (prioridade máxima) · CLP 2025 Saneamento em **234º** (`68,31` · `Δ +7`), `519` reclamações de coleta de lixo orgânico na Ouvidoria 2025 (`recortePorBairro: null`) e `30/31` indicadores sem painel FEPESE.
 - **2. Cidade referência + Fonte oficial:** **Florianópolis (SC)** — `1º` no CLP 2025 · Fonte: CLP 2025 / Boas práticas municipais SC.
 - **3. Ação executada + Resultado medido:** Valorização de resíduos orgânicos com coleta seletiva ampliada, rota de grandes geradores e pátios descentralizados de compostagem visando reduzir o envio a aterros e emissões de metano. **Resultado medido:** `null` (pendente de pesquisa de série numérica auditada do case).
 - **4. Referencial teórico / Norma:** IPA (`Q1` · Fator Básico/Desempenho pela Teoria dos 3 Fatores), ABNT NBR **ISO 37120** (resíduos sólidos), ABNT NBR **ISO 37123** (resiliência/GEE) e gestão por **OKRs**.

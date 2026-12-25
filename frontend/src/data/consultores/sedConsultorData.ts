@@ -1,4 +1,5 @@
 import type { PastaConsultorData } from '../../types/pastaConsultor';
+import { coberturaDaPasta } from './cobertura';
 
 export const sedConsultorData: PastaConsultorData = {
   pastaSigla: 'SED',
@@ -10,12 +11,7 @@ export const sedConsultorData: PastaConsultorData = {
     descricao:
       'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2025. A percepção cidadã da Ouvidoria 156, o painel operacional de Pré-escola (4–5 anos) e a nota municipal desagregada do i-Educ (TCE-SC) permanecem explicitamente como null até integração.',
   },
-  coberturaFepese: {
-    totalIndicadores: 28,
-    semDado: 11,
-    backlog: 6,
-    prontos: 11,
-  },
+  coberturaFepese: coberturaDaPasta('SED'),
   diagnostico: [
     {
       label: 'IDGM 2024 · IDEB EF II',
