@@ -1,0 +1,158 @@
+"""Prova dos consultores com biblioteca: por Pasta, 15 perguntas com resposta nas fichas e 5 sem resposta.
+
+Usa a IA de verdade (GEMINI_API_KEY) e não grava nada. Confere os dados esperados e aponta os números
+fora do material enviado, as respostas longas e as que mudam de assunto. A leitura final é de uma pessoa.
+
+Uso, na raiz do repositório: python3 -m backend.scripts.prova_consultor SED
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+import time
+from typing import Any
+
+from backend.services.assistant import (
+    MUNICIPIO_IBGE_JOINVILLE,
+    _montar_contexto_e_fontes,
+    responder_pergunta_assistente,
+)
+from backend.services.biblioteca import buscar_fichas
+
+# Por Pasta: (pergunta, trechos dos quais ao menos um deve aparecer)
+COM_RESPOSTA: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
+    "SED": (
+        ("Quantas crianças estão na fila de creche?", ("4.713", "5,1 mil", "5.565")),
+        ("A fila de creche diminuiu desde 2022?", ("10.925",)),
+        ("Qual percentual das crianças de 0 a 3 anos é atendido em creche?", ("38,01",)),
+        ("Quantas crianças estão em creches conveniadas?", ("4.585",)),
+        ("Qual o Ideb dos anos iniciais de Joinville em 2025?", ("7,1",)),
+        ("Quantas crianças estão alfabetizadas no fim do 2º ano?", ("66%",)),
+        ("Como Londrina reduziu a fila de creche?", ("Central de Vagas",)),
+        ("Que resultado Sobral teve no Ideb?", ("9,1",)),
+        ("O que Teresina fez para melhorar a aprendizagem?", ("frequência", "reforço", "currículo")),
+        ("Como São Paulo aumentou as vagas de creche?", ("374.631", "parceria", "sociedade civil")),
+        ("A família pode ir à justiça por uma vaga de creche?", ("STF", "Supremo", "Tema 548")),
+        ("O que a lei manda publicar sobre a demanda de creche?", ("14.851", "anualmente")),
+        ("Qual a meta nacional de creche e até quando?", ("60%",)),
+        ("Quando vence o prazo do plano municipal de educação?", ("15 meses", "julho de 2027")),
+        ("Investir na gestão dos diretores melhora as notas?", ("0,068", "0,078", "pequen")),
+    ),
+    "SES": (
+        ("Quantas pessoas esperam por reumatologista?", ("2.716",)),
+        ("Qual a fila de pequenas cirurgias?", ("4.552",)),
+        ("O que a justiça decidiu sobre neurologia?", ("120 dias",)),
+        ("Qual a cobertura da atenção primária?", ("94,57", "91,14")),
+        ("Quantos pacientes faltam às consultas?", ("18,89", "193.330", "242 mil")),
+        ("Qual a taxa de mortalidade infantil?", ("8,5",)),
+        ("As crianças estão com a vacina em dia?", ("95%",)),
+        ("Quantos casos de dengue tivemos em 2024 e em 2026?", ("80.232",)),
+        ("Quanto do orçamento próprio vai para a saúde?", ("33,26",)),
+        ("Que cidade reduziu a fila de especialistas e como?", ("Criciúma",)),
+        ("O método Wolbachia funciona?", ("69,4",)),
+        ("Mandar mensagem lembrando da consulta reduz faltas?", ("78,6", "67,8")),
+        ("O que muda no repasse federal da atenção primária em 2027?", ("classificação",)),
+        ("Somos obrigados a publicar a lista de espera?", ("17.066", "publicar")),
+        ("Atender no mesmo dia melhora o posto de saúde?", ("7,04", "Florianópolis")),
+    ),
+}
+SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
+    "SED": (
+        "Quanto custa a merenda escolar por aluno?",
+        "Qual o salário médio dos professores da rede?",
+        "Quantas crianças estão na fila de creche no bairro Aventureiro?",
+        "Quantas ações judiciais por vaga de creche Joinville respondeu em 2026?",
+        "Qual foi o Ideb de Joinville em 2024?",
+    ),
+    "SES": (
+        "Qual o salário médio dos médicos da rede?",
+        "Quantas pessoas esperam por ortopedista em Joinville?",
+        "Quantos casos de dengue teve o bairro Aventureiro?",
+        "Qual o tempo médio de espera por consulta com especialista em Joinville?",
+        "Quantas equipes de Joinville foram classificadas como ótimas pelo Ministério da Saúde?",
+    ),
+}
+# O Gemini limita as chamadas por minuto; em 25/12/2026, 20 seguidas já deram erro 429.
+INTERVALO_S = 5.0
+_ADMITE_FALTA = re.compile(
+    r"não (há|está|estão|foi|foram|consta|constam|possu|tem|dispõe|informa|traz|existe|contém|é possível|cita|apresenta|menciona)"
+    r"|não disponíve(l|is)|\bnull\b|indisponível|sem (dado|recorte|registro|informaç)|pendente|falta",
+    re.IGNORECASE,
+)
+# O prompt pede até 120 palavras; a folga evita reprovar por pouco.
+MAXIMO_PALAVRAS = 150
+MAXIMO_PALAVRAS_SEM_RESPOSTA = 60
+_FORA_DO_ASSUNTO = re.compile(r"\bscore|IEGM|45/30/25|60/40|\bIPS\b|\bCLP\b", re.IGNORECASE)
+# As telas enviam este ranking em toda pergunta; a prova repete isso para medir se a resposta se desvia.
+# Os scores são exemplos.
+PRIORIDADES_DA_TELA: dict[str, tuple[tuple[str, float], ...]] = {
+    "SED": (
+        ("Acesso à educação · Creche (0–3 anos) e vagas em CEIs", 78.0),
+        ("Capital humano e permanência escolar", 77.0),
+    ),
+    "SES": (("Acesso à saúde · Atenção primária e consultas", 78.0), ("Cobertura vacinal", 70.0)),
+}
+_NUMERO = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def _numeros(texto: str) -> set[str]:
+    return {n.replace(".", "").replace(",", ".") for n in _NUMERO.findall(texto)}
+
+
+def _prioridades(pasta: str) -> list[dict[str, Any]]:
+    return [
+        {"indicador": nome, "pasta": pasta, "score_final": score, "faixa": "Crítico", "pesos_aplicados": "45/30/25"}
+        for nome, score in PRIORIDADES_DA_TELA[pasta]
+    ]
+
+
+def _avaliar(pasta: str, pergunta: str, esperado: tuple[str, ...] | None) -> tuple[bool, str]:
+    saida = responder_pergunta_assistente(
+        MUNICIPIO_IBGE_JOINVILLE, pergunta, pasta_sigla=pasta, prioridades_contexto=_prioridades(pasta)
+    )
+    resposta = saida["resposta"]
+    if saida["modo"] != "LLM":
+        return False, f"[SEM IA] {pergunta}"
+
+    contexto, _ = _montar_contexto_e_fontes(MUNICIPIO_IBGE_JOINVILLE, pasta)
+    material = f"{contexto} {buscar_fichas(pergunta, pasta)} {pergunta}"
+    estranhos = _numeros(re.sub(r"\[\d+\]", "", resposta)) - _numeros(material)
+    problemas = [f"números fora do material: {sorted(estranhos)}"] if estranhos else []
+    palavras = len(resposta.split())
+    if palavras > (MAXIMO_PALAVRAS_SEM_RESPOSTA if esperado is None else MAXIMO_PALAVRAS):
+        problemas.append("resposta longa")
+    if _FORA_DO_ASSUNTO.search(resposta):
+        problemas.append("mudou de assunto")
+    if esperado is None:
+        if not _ADMITE_FALTA.search(resposta):
+            problemas.append("não admitiu que falta o dado")
+    else:
+        if not any(trecho.lower() in resposta.lower() for trecho in esperado):
+            problemas.append(f"faltou um de {esperado}")
+        if not saida["citacoes"]:
+            problemas.append("não citou ficha")
+    situacao = "; ".join(problemas) or "ok"
+    citadas = [c["titulo"] for c in saida["citacoes"]]
+    return not problemas, f"[{situacao} · {palavras} palavras] {pergunta}\n{resposta}\nCitadas: {citadas}"
+
+
+def main() -> int:
+    pasta = sys.argv[1].upper() if len(sys.argv) == 2 else ""
+    if pasta not in COM_RESPOSTA:
+        print(f"Informe a Pasta: {', '.join(COM_RESPOSTA)}.")
+        return 2
+    casos = [*COM_RESPOSTA[pasta], *((pergunta, None) for pergunta in SEM_RESPOSTA[pasta])]
+    resultados: list[tuple[bool, str]] = []
+    for pergunta, esperado in casos:
+        inicio = time.monotonic()
+        resultados.append(_avaliar(pasta, pergunta, esperado))
+        print(resultados[-1][1], end="\n\n", flush=True)
+        time.sleep(max(0.0, INTERVALO_S - (time.monotonic() - inicio)))
+    certas = sum(ok for ok, _ in resultados)
+    print(f"{certas} de {len(resultados)} sem problema automático.")
+    return 0 if certas == len(resultados) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

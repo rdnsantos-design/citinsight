@@ -33,13 +33,13 @@ class TestFichas(unittest.TestCase):
                 self.assertTrue(ficha.id.startswith(f"{sigla}-"), ficha.id)
 
     def test_boa_pratica_declara_resultado_medido(self) -> None:
-        for ficha in carregar_fichas("SED"):
+        for ficha in (*carregar_fichas("SED"), *carregar_fichas("SES")):
             if ficha.prateleira == "boa_pratica":
                 acao = dict(ficha.secoes)["Ação executada + Resultado medido"]
                 self.assertIn("**Resultado medido:**", acao, ficha.id)
 
     def test_fichas_nao_usam_secretarias(self) -> None:
-        for ficha in carregar_fichas("SED"):
+        for ficha in (*carregar_fichas("SED"), *carregar_fichas("SES")):
             texto = " ".join([ficha.titulo, *(corpo for _, corpo in ficha.secoes)])
             self.assertNotIn("Secretarias", texto, ficha.id)
 
@@ -70,9 +70,21 @@ class TestBusca(unittest.TestCase):
             with self.subTest(pergunta=pergunta):
                 self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, "SED")])
 
+    def test_encontra_a_ficha_certa_da_saude(self) -> None:
+        for pergunta, esperada in (
+            ("Quantas pessoas esperam por reumatologista?", "SES-02"),
+            ("Quantos pacientes faltam às consultas?", "SES-04"),
+            ("Quantos bebês morreram em 2024?", "SES-05"),
+            ("As crianças estão com a vacina em dia?", "SES-06"),
+            ("Como outra cidade reduziu a fila de especialistas?", "SES-09"),
+            ("O que muda no dinheiro do Ministério da Saúde em 2027?", "SES-15"),
+        ):
+            with self.subTest(pergunta=pergunta):
+                self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, "SES")])
+
     def test_pergunta_sem_assunto_ou_pasta_sem_biblioteca(self) -> None:
         self.assertEqual(buscar_fichas("bom dia", "SED"), [])
-        self.assertEqual(buscar_fichas("fila de creche", "SES"), [])
+        self.assertEqual(buscar_fichas("fila de creche", "PGM"), [])
 
     def test_sem_pasta_procura_em_todas(self) -> None:
         self.assertTrue(buscar_fichas("fila de creche", None))
@@ -121,7 +133,7 @@ class TestCitacoes(unittest.TestCase):
         self.assertIn("cite o número dela", enviado["system_instruction"]["parts"][0]["text"])
 
     def test_pasta_sem_biblioteca_continua_igual(self) -> None:
-        saida, enviado = self._perguntar("SES", "Resposta [1].")
+        saida, enviado = self._perguntar("SEINFRA", "Resposta [1].")
         self.assertEqual(saida["resposta"], "Resposta [1].")
         self.assertEqual(saida["citacoes"], [])
         self.assertNotIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
