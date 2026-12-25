@@ -163,6 +163,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
             chamada_capturada["url"] = getattr(req, "full_url", "")
             chamada_capturada["body"] = json.loads(getattr(req, "data", b"{}").decode("utf-8"))
             chamada_capturada["timeout"] = timeout
+            chamada_capturada["chave"] = req.get_header("X-goog-api-key")
             return _FakeResp()
 
         env_com_chave = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "chave-teste-local"}
@@ -177,10 +178,11 @@ class TestAssistantServiceFallback(unittest.TestCase):
         self.assertEqual(resultado["modo"], "LLM")
         self.assertEqual(resultado["resposta"], "Síntese oficial das Pastas piloto para Joinville.")
         self.assertIn("docs/knowledge/sama.md", resultado["fontes_usadas"])
-        self.assertIn(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=chave-teste-local",
-            str(chamada_capturada["url"]),
+        self.assertEqual(
+            chamada_capturada["url"],
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
         )
+        self.assertEqual(chamada_capturada["chave"], "chave-teste-local")
         body = chamada_capturada["body"]
         assert isinstance(body, dict)
         self.assertIn("contents", body)
@@ -193,11 +195,11 @@ class TestAssistantServiceFallback(unittest.TestCase):
         import urllib.error
 
         erro_http = urllib.error.HTTPError(
-            url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=segredo",
+            url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
             code=404,
             msg="Not Found",
             hdrs=None,
-            fp=io.BytesIO(b'{"error":{"message":"model not found"}}'),
+            fp=io.BytesIO(b'{\n  "error": {\n    "message": "model not found"\n  }\n}'),
         )
         env_com_chave = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "segredo"}
         with mock.patch.dict(os.environ, env_com_chave, clear=True):
