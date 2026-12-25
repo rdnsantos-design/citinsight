@@ -19,6 +19,7 @@ import {
   getIndiceCatalogoParaCidade,
   type IndiceHomeId,
 } from './data/indicesCatalogoHome';
+import { AvisoServidor } from './components/AvisoServidor';
 import { EtlPanelView } from './components/EtlPanelView';
 import { sincronizarMetas } from './data/okrsLocalStore';
 import { useCitinsightData } from './hooks/useCitinsightData';
@@ -107,6 +108,8 @@ function AppShell() {
     auditoriaOnda1,
     lastSyncLabel,
     isRefreshing,
+    reconectando,
+    tentarReconectar,
     syncWithApi,
   } = useCitinsightData();
 
@@ -297,6 +300,9 @@ function AppShell() {
         </header>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
+          {mode !== 'live' && (
+            <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
+          )}
           {activeSection === 'prefeita' &&
             (selectedPastaSigla ? (
               <PastaDetailView
@@ -319,6 +325,7 @@ function AppShell() {
               />
             ) : (
               <VisaoPrefeitaView
+                servidorConectado={mode === 'live'}
                 onSelectIndice={handleSelectIndice}
                 onSelectPasta={handleOpenPastaFromPrefeita}
                 onNavigateIndicesTab={handleNavigateIndicesTab}
@@ -357,7 +364,10 @@ function AppShell() {
           {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}
 
           {activeSection === 'governanca' && (
-            <GovernancaView onNavigateOkrs={handleNavigateOkrs} />
+            <GovernancaView
+              servidorConectado={mode === 'live'}
+              onNavigateOkrs={handleNavigateOkrs}
+            />
           )}
 
           {activeSection === 'okrs' && (
