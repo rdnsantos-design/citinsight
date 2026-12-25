@@ -61,6 +61,14 @@ import {
   type PeriodicidadeOperacional,
 } from '../data/okrsLocalStore';
 import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
+import {
+  CamposAlvo,
+  CamposResponsavelPrazo,
+  ResponsavelPrazo,
+  descreverAlvo,
+  formatarPrazo,
+  lerNumeroPtBr,
+} from '../components/metas/CamposMeta';
 import { resolverPerformanceComparativaJoinville } from '../data/performanceComparativa';
 import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
 import {
@@ -98,6 +106,8 @@ interface KrDraft {
   id: string;
   descricao: string;
   baseline: string;
+  valorAlvo?: string;
+  unidadeAlvo?: string;
 }
 
 function resolverQuadranteIpaCalibrado(
@@ -169,6 +179,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [metaOperacionalInput, setMetaOperacionalInput] = useState('');
   const [objetivoInput, setObjetivoInput] = useState('');
   const [cicloInput, setCicloInput] = useState(() => cicloPadrao());
+  const [responsavelInput, setResponsavelInput] = useState('');
+  const [prazoInput, setPrazoInput] = useState('');
   const [krsInput, setKrsInput] = useState<KrDraft[]>([
     { id: 'kr-1', descricao: '', baseline: '' },
     { id: 'kr-2', descricao: '', baseline: '' },
@@ -349,6 +361,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     // Quem só consulta define apenas o indicador operacional.
     setObjetivoInput(podeEditar ? rascunho.objetivo : '');
     setCicloInput(cicloPadrao());
+    setResponsavelInput('');
+    setPrazoInput('');
     setKrsInput([
       { id: 'kr-1', descricao: rascunho.kr1, baseline: '' },
       { id: 'kr-2', descricao: rascunho.kr2, baseline: '' },
@@ -374,6 +388,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setMetaOperacionalInput('');
     setObjetivoInput('');
     setCicloInput(cicloPadrao());
+    setResponsavelInput('');
+    setPrazoInput('');
     setKrsInput([
       { id: 'kr-1', descricao: '', baseline: '' },
       { id: 'kr-2', descricao: '', baseline: '' },
@@ -414,6 +430,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           pastaSigla: siglaNorm,
           objetivo: objetivoInput.trim(),
           cicloReferencia: cicloInput.trim() || cicloPadrao(),
+          responsavel: responsavelInput,
+          prazo: prazoInput,
           status: 'PLANEJADO',
           origem: drawerContexto?.statusFepese ? 'ALAVANCA_RANKING' : 'MANUAL',
           indiceOrigem: drawerContexto?.indiceNome ?? null,
@@ -432,6 +450,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               descricao: kr.descricao.trim(),
               progressoPct: 0,
               baselineTexto: kr.baseline.trim().length > 0 ? kr.baseline.trim() : null,
+              valorAlvo: lerNumeroPtBr(kr.valorAlvo ?? ''),
+              unidadeAlvo: kr.unidadeAlvo,
             })),
         });
         okrCriadoId = novoOkr.id;
@@ -482,6 +502,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       '=== FICHA DE ABERTURA DE PROJETO — CONGRESS (CITINSIGHT) ===',
       `Pasta: ${okr.pastaSigla} — ${okr.pastaNome}`,
       `Ciclo: ${okr.cicloReferencia}`,
+      `Responsável: ${okr.responsavel || 'não informado'}`,
+      `Prazo: ${okr.prazo ? formatarPrazo(okr.prazo) : 'não informado'}`,
       `Índice: ${okr.indiceOrigem ?? (okr.indicesImpactados?.join(', ') || 'Não especificado')}`,
       `Indicador: ${okr.indicadorOrigem ?? 'Não especificado'}`,
       `Status Congress: ${
@@ -494,7 +516,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       'Key Results:',
       ...okr.krs.map(
         (kr, idx) =>
-          `- KR${idx + 1}: ${kr.descricao}${
+          `- KR${idx + 1}: ${kr.descricao}${descreverAlvo(kr) ? ` (Alvo: ${descreverAlvo(kr)})` : ''}${
             kr.baselineTexto ? ` (Baseline: ${kr.baselineTexto})` : ' (Baseline: null)'
           }`
       ),
@@ -1462,6 +1484,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                           {okr.objetivo}
                         </h3>
 
+                        <ResponsavelPrazo okr={okr} />
+
                         {(okr.indiceOrigem || okr.indicadorOrigem) && (
                           <p className="text-xs text-slate-500">
                             {okr.indiceOrigem ? `${okr.indiceOrigem} · ` : ''}
@@ -1591,6 +1615,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                               KR{idx + 1}:
                             </span>
                             {kr.descricao}
+                            {descreverAlvo(kr) && (
+                              <span className="text-slate-500"> · Alvo: {descreverAlvo(kr)}</span>
+                            )}
                           </span>
                           <span className="text-[11px] font-mono text-slate-500 whitespace-nowrap">
                             Baseline: {kr.baselineTexto ?? 'null'} · {kr.progressoPct === null ? '—' : `${kr.progressoPct}%`}
@@ -1788,6 +1815,13 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                     </label>
                   </div>
 
+                  <CamposResponsavelPrazo
+                    responsavel={responsavelInput}
+                    prazo={prazoInput}
+                    onResponsavel={setResponsavelInput}
+                    onPrazo={setPrazoInput}
+                  />
+
                   {/* Até 3 KRs (aceitando baseline null) */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
@@ -1838,6 +1872,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                         </div>
                         <input
                           type="text"
+                          required={Boolean(kr.valorAlvo?.trim() || kr.unidadeAlvo?.trim())}
                           value={kr.descricao}
                           onChange={(e) =>
                             setKrsInput((prev) =>
@@ -1865,6 +1900,21 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                           }
                           placeholder="Baseline atual (opcional — vazio salva null)"
                           className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
+                        />
+                        <CamposAlvo
+                          rotulo={`KR${idx + 1}`}
+                          valor={kr.valorAlvo ?? ''}
+                          unidade={kr.unidadeAlvo ?? ''}
+                          onValor={(valorAlvo) =>
+                            setKrsInput((prev) =>
+                              prev.map((item) => (item.id === kr.id ? { ...item, valorAlvo } : item))
+                            )
+                          }
+                          onUnidade={(unidadeAlvo) =>
+                            setKrsInput((prev) =>
+                              prev.map((item) => (item.id === kr.id ? { ...item, unidadeAlvo } : item))
+                            )
+                          }
                         />
                       </div>
                     ))}

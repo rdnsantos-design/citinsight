@@ -5,6 +5,7 @@ from __future__ import annotations
 import hmac
 import os
 import re
+from datetime import date
 from typing import Any, Literal
 from urllib.parse import unquote
 
@@ -75,6 +76,8 @@ class KeyResultIn(_Contrato):
     progressoPct: float | None = Field(ge=0, le=100)
     metaTexto: str | None = Field(default=None, max_length=1000)
     baselineTexto: str | None = Field(default=None, max_length=1000)
+    valorAlvo: float | None = Field(default=None, allow_inf_nan=False)
+    unidadeAlvo: str | None = Field(default=None, max_length=40)
 
 
 class MetaIn(_Contrato):
@@ -83,6 +86,8 @@ class MetaIn(_Contrato):
     pastaSigla: str = Field(min_length=1, max_length=20)
     objetivo: str = Field(min_length=1, max_length=4000)
     cicloReferencia: str = Field(min_length=1, max_length=32)
+    responsavel: str | None = Field(default=None, max_length=160)
+    prazo: date | None = None
     status: Literal["PLANEJADO", "EM_ANDAMENTO", "CONCLUIDO"] = "PLANEJADO"
     origem: Literal["ALAVANCA_RANKING", "CONSULTOR_PASTA", "MANUAL", "REFERENCIA_JOINVILLE"] = (
         "MANUAL"
@@ -234,7 +239,7 @@ def salvar_meta(
     # Campo não enviado continua ausente na leitura; nulo explícito continua nulo.
     detalhe.conteudo = {
         "origem": dados.origem,
-        **dados.model_dump(exclude=_CAMPOS_EM_OKRS, exclude_unset=True),
+        **dados.model_dump(mode="json", exclude=_CAMPOS_EM_OKRS, exclude_unset=True),
     }
     try:
         db.commit()
