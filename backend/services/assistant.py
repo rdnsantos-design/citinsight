@@ -1021,6 +1021,16 @@ def _gerar_resposta_deterministica(
     return "\n".join(blocos_geral), fontes_geral
 
 
+
+def _avisar_sem_ia(resposta: str, pasta_sigla: str | None) -> str:
+    """Deixa claro que a síntese é geral, e não a resposta à pergunta feita."""
+    alvo = f"da Pasta {pasta_sigla}" if pasta_sigla else "da cidade"
+    return (
+        "A inteligência artificial não está disponível agora, por isso não consigo responder a esta pergunta em específico. "
+        f"Veja abaixo o resumo geral {alvo}, com dados oficiais.\n{resposta}"
+    )
+
+
 def responder_pergunta_assistente(
     cidade_ibge: str,
     pergunta: str,
@@ -1078,7 +1088,7 @@ def responder_pergunta_assistente(
         comparativo_contexto=comparativo_limpo,
     )
     return {
-        "resposta": resposta_det,
+        "resposta": _avisar_sem_ia(resposta_det, pasta_limpa),
         "modo": "FALLBACK_DETERMINISTICO",
         "fontes_usadas": fontes_det,
     }

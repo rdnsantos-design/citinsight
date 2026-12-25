@@ -853,11 +853,15 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       setPerguntaInput('');
     } catch {
       const fallback = gerarFallbackLocal(textoLimpo);
+      const avisoSemServidor = `O servidor não respondeu, por isso não consigo responder a esta pergunta em específico. Veja abaixo o resumo geral ${
+        siglaPastaNorm ? `da Pasta ${siglaPastaNorm}` : 'da cidade'
+      }, com dados oficiais.`;
       setHistoricoConversa((prev) => [
         ...prev,
         {
           id: idMensagem,
           ...fallback,
+          resposta: `${avisoSemServidor}\n${fallback.resposta}`,
           horario,
         },
       ]);
@@ -1160,10 +1164,10 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                         className={`inline-flex items-center px-2 py-0.5 text-[10px] font-semibold rounded border whitespace-nowrap ${
                           item.modo === 'LLM'
                             ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
-                            : 'border-teal-200 bg-teal-50 text-teal-800'
+                            : 'border-amber-200 bg-amber-50 text-amber-900'
                         }`}
                       >
-                        {item.modo === 'LLM' ? 'Consultor IA' : 'Dados oficiais'}
+                        {item.modo === 'LLM' ? 'Consultor IA' : 'Resumo geral, sem IA'}
                       </span>
                       <span className="text-[11px] text-slate-500">
                         {modoEspecialista
