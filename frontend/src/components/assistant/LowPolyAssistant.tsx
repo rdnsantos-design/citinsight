@@ -34,6 +34,7 @@ import {
   OKRS_UPDATED_EVENT,
   carregarOkrs,
   getPastaPorSigla,
+  lerEstadoMetas,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
 import {
@@ -412,8 +413,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       pendentes,
       comDadoCidade,
       sama,
-      totalOkrs: okrs.length,
-      okrsVinculadosCongress,
+      // Antes da primeira leitura do servidor, o total é desconhecido, e não zero.
+      textoOkrsAtivos: lerEstadoMetas().conhecidas
+        ? `${okrs.length} OKRs ativos`
+        : 'OKRs ainda não carregados',
+      textoCongress: lerEstadoMetas().conhecidas
+        ? `${okrs.length} metas salvas · ${okrsVinculadosCongress} vinculadas ao Congress (${okrs.length - okrsVinculadosCongress} sem vínculo)`
+        : 'metas ainda não carregadas',
       totalPilaresCriticosClp: PILARES_CLP_2025_ABAIXO_100.length,
     };
   }, [indicesCidade, okrs]);
@@ -471,7 +477,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             },
             {
               label: 'Metas e Projetos ativos (Joinville)',
-              valor: `${dadosReais.totalOkrs} metas salvas · ${dadosReais.okrsVinculadosCongress} vinculadas ao Congress (${dadosReais.totalOkrs - dadosReais.okrsVinculadosCongress} sem vínculo)`,
+              valor: dadosReais.textoCongress,
               destaque: 'neutro',
             },
           ]
@@ -493,7 +499,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             },
             {
               label: 'Referência Joinville (CLP 2025 & Metas)',
-              valor: `Joinville #${CLP_2025_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.totalOkrs} metas no modelo-referência`,
+              valor: `Joinville #${CLP_2025_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.textoOkrsAtivos} no modelo-referência`,
               destaque: 'neutro',
             },
           ];
@@ -751,7 +757,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Especialista da Pasta ${siglaAlvo}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental em docs/knowledge (status: null). ${linhaOuv} OKRs ativos da Pasta: ${okrsPasta.length}.`,
+        resposta: `Especialista da Pasta ${siglaAlvo}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental em docs/knowledge (status: null). ${linhaOuv} OKRs ativos da Pasta: ${lerEstadoMetas().conhecidas ? okrsPasta.length : 'ainda não carregados'}.`,
         fontesUsadas: ['Ouvidoria 2025 (Joinville)', 'Catálogo de Pastas CitInsight'],
       };
     }
@@ -806,7 +812,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       modo: 'FALLBACK_DETERMINISTICO',
       resposta: [
         `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2025 em #${CLP_2025_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
-        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) e há ${dadosReais.totalOkrs} metas ativas. IGMA, REM-F e nota municipal do IEGM seguem indisponíveis (null).`,
+        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. IGMA, REM-F e nota municipal do IEGM seguem indisponíveis (null).`,
       ].join('\n'),
       fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2025', 'Ouvidoria 2025 (Joinville)'],
     };
@@ -983,7 +989,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                 </strong>{' '}
                 e{' '}
                 <strong className="font-semibold text-teal-800">
-                  {dadosReais.totalOkrs} OKRs ativos
+                  {dadosReais.textoOkrsAtivos}
                 </strong>
                 .
               </p>
@@ -994,7 +1000,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                   {cidadeAtiva.nome}/{cidadeAtiva.uf}
                 </strong>{' '}
                 ({dadosReais.comDadoCidade.length} de {indicesCidade.length} com dado oficial). O
-                diagnóstico de 25 Pastas, cobertura FEPESE e {dadosReais.totalOkrs} OKRs ativos
+                diagnóstico de 25 Pastas, cobertura FEPESE e {dadosReais.textoOkrsAtivos}
                 permanecem no modelo-referência de Joinville/SC (IBGE 4209102).
               </p>
             )}

@@ -22,7 +22,7 @@ import {
 import { AvisoServidor } from './components/AvisoServidor';
 import { EtlPanelView } from './components/EtlPanelView';
 import { sincronizarMetas } from './data/okrsLocalStore';
-import { useCitinsightData } from './hooks/useCitinsightData';
+import { SERVIDOR_CONECTADO_EVENT, useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
 
 type BenchmarkSubTab = 'nacional' | 'eficiencia' | 'series' | 'duas_torres';
@@ -52,6 +52,9 @@ function AppShell() {
 
   useEffect(() => {
     void sincronizarMetas();
+    const aoConectar = () => void sincronizarMetas();
+    window.addEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
+    return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
   }, []);
 
   const handleSelectSection = (section: NavSection) => {
@@ -300,7 +303,8 @@ function AppShell() {
         </header>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
-          {mode !== 'live' && (
+          {/* Metas e Projetos tem aviso próprio, porque mostra a última lista recebida. */}
+          {mode !== 'live' && activeSection !== 'okrs' && (
             <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
           )}
           {activeSection === 'prefeita' &&
