@@ -100,8 +100,8 @@ def calcular_score_prioridade(
     return atraso_relativo_pct, score_prioridade
 
 
-# Seed inicial estrutural com exemplos realistas de painéis operacionais do Joinville 360 / FEPESE.
-# Contém apenas catálogo estrutural (sem valores numéricos ou financeiros inventados para os painéis).
+# Exemplos ilustrativos de painéis operacionais. Os status não vêm de levantamento da FEPESE ou do
+# Joinville 360, então o catálogo não é gravado no startup e é ignorado na leitura (eh_vinculo_exemplo).
 CATALOGO_VINCULOS_OPERACIONAIS_SEED: tuple[dict[str, Any], ...] = (
     {
         "indicador_operacional": "Expansão e Ligações Ativas de Rede de Esgoto",
@@ -194,6 +194,26 @@ CATALOGO_VINCULOS_OPERACIONAIS_SEED: tuple[dict[str, Any], ...] = (
         "peso_impacto": 1,
     },
 )
+
+
+def eh_vinculo_exemplo(vinculo: Any) -> bool:
+    """Reconhece as linhas de exemplo que versões antigas gravaram no banco."""
+    chave = (
+        vinculo.indicador_operacional,
+        vinculo.pasta_sigla,
+        vinculo.indicador_estrategico_codigo,
+        vinculo.status_esteira,
+    )
+    return any(
+        chave
+        == (
+            item["indicador_operacional"],
+            item["pasta_sigla"],
+            resolver_codigo_estrategico(item["indicador_estrategico_codigo"]),
+            item["status_esteira"],
+        )
+        for item in CATALOGO_VINCULOS_OPERACIONAIS_SEED
+    )
 
 
 def seed_vinculos_operacionais(db: Session) -> dict[str, int]:

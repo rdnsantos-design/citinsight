@@ -138,7 +138,8 @@ export function calcularProgressoOkr(okr: OkrSalvoPasta): number {
   return Math.round(soma / okr.krs.length);
 }
 
-const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
+/** Modelos de redação, carregados só a pedido. Não representam metas pactuadas nem avanço real. */
+const OKRS_MODELO: OkrSalvoPasta[] = [
   {
     id: 'seed-sitec-telecom',
     pastaSigla: 'SITEC',
@@ -147,7 +148,7 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
     objetivo:
       'Romper a cegueira operacional em conectividade e serviços digitais para tirar Telecomunicações (277º no CLP 2025) da zona crítica.',
     cicloReferencia: '2026-Q1/Q2',
-    status: 'EM_ANDAMENTO',
+    status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Cobertura de fibra óptica, 5G e serviços públicos digitais (i-GovTI)',
     scoreAlavancagem: 92,
@@ -159,14 +160,14 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
         id: 'kr-sitec-1',
         descricao:
           'Implantar painel operacional mensal na FEPESE monitorando cobertura 5G/fibra, acessos banda larga e digitalização de serviços públicos',
-        progressoPct: 40,
+        progressoPct: 0,
         metaTexto: '100% dos indicadores de TI/Telecom monitorados',
       },
       {
         id: 'kr-sitec-2',
         descricao:
           'Acelerar licenciamento de antenas e digitalizar 85% dos serviços prioritários elevando o pilar Telecomunicações em +12 pts no CLP',
-        progressoPct: 25,
+        progressoPct: 0,
         metaTexto: 'Sair de 277º para Top 150 no CLP',
       },
     ],
@@ -181,7 +182,7 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
     objetivo:
       'Elevar a cobertura de coleta/tratamento de esgoto e reduzir perdas hídricas com impacto simultâneo nos 5 rankings estratégicos.',
     cicloReferencia: '2026-Q1/Q2',
-    status: 'EM_ANDAMENTO',
+    status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Coleta e tratamento de esgoto / Perdas na distribuição de água',
     scoreAlavancagem: 100,
@@ -193,14 +194,14 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
         id: 'kr-caj-1',
         descricao:
           'Integrar série mensal SNIS/CAJ de perdas hídricas e ligações de esgoto no Joinville 360 com metas por bairro',
-        progressoPct: 30,
+        progressoPct: 0,
         metaTexto: 'Painel operacional ativo na CAJ',
       },
       {
         id: 'kr-caj-2',
         descricao:
           'Reduzir perdas de água em 4 p.p. e ampliar cobertura de esgoto em +6 p.p., impulsionando Saneamento (234º no CLP)',
-        progressoPct: 20,
+        progressoPct: 0,
         metaTexto: '+6 p.p. esgoto / -4 p.p. perdas',
       },
     ],
@@ -215,7 +216,7 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
     objetivo:
       'Destravar o acesso à educação infantil (0–3 anos) e consolidar o desempenho do IDEB para recuperar Acesso à Educação (241º no CLP).',
     cicloReferencia: '2026-Q1/Q2',
-    status: 'EM_ANDAMENTO',
+    status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Taxa de matrícula em creche (0–3 anos) e tempo integral',
     scoreAlavancagem: 88,
@@ -227,14 +228,14 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
         id: 'kr-sed-1',
         descricao:
           'Publicar o painel já mapeado em backlog na FEPESE da fila nominal de creches (0–3 anos) por região',
-        progressoPct: 55,
+        progressoPct: 0,
         metaTexto: 'Painel fila 0–3 anos em produção',
       },
       {
         id: 'kr-sed-2',
         descricao:
           'Ampliar em 1.800 vagas a oferta de creche (rede própria + conveniada) reduzindo o déficit de acesso em 25%',
-        progressoPct: 35,
+        progressoPct: 0,
         metaTexto: '+1.800 vagas de creche',
       },
     ],
@@ -261,14 +262,14 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
         id: 'kr-ses-1',
         descricao:
           'Ativar no painel FEPESE o monitoramento semanal de cobertura de APS, vacinação e fila de pré-natal por UBSF',
-        progressoPct: 15,
+        progressoPct: 0,
         metaTexto: 'Monitoramento semanal em 100% das UBSFs',
       },
       {
         id: 'kr-ses-2',
         descricao:
           'Elevar cobertura de Atenção Primária acima de 75% e atingir 88% de gestantes com 7+ consultas de pré-natal',
-        progressoPct: 10,
+        progressoPct: 0,
         metaTexto: 'APS > 75% · Pré-natal 7+ >= 88%',
       },
     ],
@@ -295,14 +296,14 @@ const OKRS_SEED_INICIAL: OkrSalvoPasta[] = [
         id: 'kr-sefaz-1',
         descricao:
           'Entregar os 5 indicadores fiscais já disponíveis no banco da FEPESE em painel executivo de execução orçamentária e LRF',
-        progressoPct: 20,
+        progressoPct: 0,
         metaTexto: '5 painéis fiscais entregues',
       },
       {
         id: 'kr-sefaz-2',
         descricao:
           'Ampliar eficiência de arrecadação própria em +6% real e elevar taxa de investimento acima da mediana do porte',
-        progressoPct: 10,
+        progressoPct: 0,
         metaTexto: '+6% arrecadação própria',
       },
     ],
@@ -317,22 +318,25 @@ function emitirAtualizacaoOkrs(): void {
   }
 }
 
+/** Versões antigas gravavam os modelos com progresso fictício. Descarta os que nunca foram editados. */
+function ehModeloAntigoSemEdicao(okr: OkrSalvoPasta): boolean {
+  const modelo = OKRS_MODELO.find((item) => item.id === okr.id);
+  return (
+    modelo !== undefined &&
+    okr.atualizadoEm === okr.criadoEm &&
+    okr.krs.some((kr) => kr.progressoPct > 0)
+  );
+}
+
 export function carregarOkrsLocais(): OkrSalvoPasta[] {
-  if (typeof window === 'undefined') return OKRS_SEED_INICIAL;
+  if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(OKRS_LOCAL_STORAGE_KEY);
-    if (!raw) {
-      window.localStorage.setItem(OKRS_LOCAL_STORAGE_KEY, JSON.stringify(OKRS_SEED_INICIAL));
-      return OKRS_SEED_INICIAL;
-    }
-    const parsed = JSON.parse(raw) as OkrSalvoPasta[];
-    if (!Array.isArray(parsed)) {
-      window.localStorage.setItem(OKRS_LOCAL_STORAGE_KEY, JSON.stringify(OKRS_SEED_INICIAL));
-      return OKRS_SEED_INICIAL;
-    }
-    return parsed;
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as OkrSalvoPasta[]).filter((okr) => !ehModeloAntigoSemEdicao(okr));
   } catch {
-    return OKRS_SEED_INICIAL;
+    return [];
   }
 }
 
@@ -441,9 +445,13 @@ export function excluirOkrLocal(id: string): OkrSalvoPasta[] {
   return proximo;
 }
 
-export function restaurarOkrsPadrao(): OkrSalvoPasta[] {
-  persistirOkrsLocais(OKRS_SEED_INICIAL);
-  return OKRS_SEED_INICIAL;
+/** Acrescenta os modelos que ainda não estão na lista, sem apagar metas existentes. */
+export function carregarOkrsModelo(): OkrSalvoPasta[] {
+  const atuais = carregarOkrsLocais();
+  const ids = new Set(atuais.map((okr) => okr.id));
+  const proximo = [...atuais, ...OKRS_MODELO.filter((okr) => !ids.has(okr.id))];
+  persistirOkrsLocais(proximo);
+  return proximo;
 }
 
 function emitirAtualizacaoOperacionais(): void {

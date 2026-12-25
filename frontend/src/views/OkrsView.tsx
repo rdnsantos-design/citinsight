@@ -21,7 +21,7 @@ import {
   carregarOkrsLocais,
   criarCongressLinkVazio,
   excluirOkrLocal,
-  restaurarOkrsPadrao,
+  carregarOkrsModelo,
   salvarOkrLocal,
   type OkrOrigemLocal,
   type OkrSalvoPasta,
@@ -56,7 +56,7 @@ const STATUS_META: Record<
 const ORIGEM_LABEL: Record<OkrOrigemLocal, string> = {
   ALAVANCA_RANKING: 'Alavanca de Ranking',
   CONSULTOR_PASTA: 'Consultor da Pasta',
-  REFERENCIA_JOINVILLE: 'Referência Joinville',
+  REFERENCIA_JOINVILLE: 'Modelo (não pactuado)',
   MANUAL: 'Criado manualmente',
 };
 
@@ -327,7 +327,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   };
 
   const handleRestaurarPadrao = () => {
-    setOkrs(restaurarOkrsPadrao());
+    setOkrs(carregarOkrsModelo());
     setConfirmandoReset(false);
   };
 
@@ -350,7 +350,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {confirmandoReset ? (
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs">
-              <span className="font-medium text-amber-950">Restaurar iniciais?</span>
+              <span className="font-medium text-amber-950">Adicionar 5 modelos, com progresso zerado?</span>
               <button
                 type="button"
                 onClick={handleRestaurarPadrao}
@@ -373,7 +373,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Restaurar modelo
+              Carregar modelos
             </button>
           )}
 

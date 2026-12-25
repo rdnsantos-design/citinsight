@@ -58,10 +58,11 @@ from .services.indices import (
     seed_indices,
 )
 from .services.matriz_impacto import (
+    eh_vinculo_exemplo,
     montar_matriz_impacto,
     normalizar_nivel_impacto,
-    seed_vinculos_operacionais,
 )
+from .services.series_fabricadas import remover_medicoes_fabricadas
 from .services.okrs import montar_lista_okrs, montar_matriz_okrs
 from .services.csc_matriz import (
     montar_matriz_unificada,
@@ -583,7 +584,9 @@ def _carregar_mapa_medicoes_recentes(
         query = query.filter(MedicaoIndicador.codigo_ibge.in_(codigos_ibge))
 
     # Ordena por ano crescente para que o valor mais recente prevaleça.
-    medicoes = query.order_by(MedicaoIndicador.ano_referencia.asc()).all()
+    medicoes = remover_medicoes_fabricadas(
+        query.order_by(MedicaoIndicador.ano_referencia.asc()).all()
+    )
     mapa: dict[str, dict[str, float | None]] = {}
     anos: dict[str, int] = {}
     for med in medicoes:
@@ -603,7 +606,6 @@ async def lifespan(_app: FastAPI):
     try:
         seed_municipios(db)
         seed_secretarias(db)
-        seed_vinculos_operacionais(db)
         seed_indices(db)
         seed_governanca_indicadores_canonicos(db)
     finally:
@@ -718,7 +720,7 @@ def listar_medicoes(
     if ano_referencia is not None:
         query = query.filter(MedicaoIndicador.ano_referencia == ano_referencia)
 
-    return (
+    return remover_medicoes_fabricadas(
         query.order_by(
             MedicaoIndicador.ano_referencia.desc(),
             MedicaoIndicador.codigo_ibge.asc(),
@@ -899,7 +901,7 @@ def auditoria_onda1(
     """Auditoria transparente das 8 bases públicas no banco atual (carregadas, em coleta ou vazias)."""
     total_municipios = db.query(Municipio).count()
     populacoes = db.query(PopulacaoIbge).filter(PopulacaoIbge.ano_base == ano_base).all()
-    todas_medicoes = db.query(MedicaoIndicador).all()
+    todas_medicoes = remover_medicoes_fabricadas(db.query(MedicaoIndicador).all())
     jobs_ativos = (
         db.query(ExecucaoEtl)
         .filter(ExecucaoEtl.status.in_(["enfileirado", "em_execucao"]))
@@ -1037,7 +1039,7 @@ def benchmark_serie_historica(
     )
 
     medicoes_por_ano: dict[int, dict[str, float | None]] = {}
-    for row in linhas:
+    for row in remover_medicoes_fabricadas(linhas):
         medicoes_por_ano.setdefault(row.ano_referencia, {})[row.codigo_ibge] = row.valor
 
     return calcular_serie_historica(
@@ -1353,7 +1355,9 @@ def overview_governanca_prefeita(
         anos_por_indicador=anos_indicadores,
     )
 
-    vinculos_rows = db.query(VinculoOperacionalEstrategico).all()
+    vinculos_rows = [
+        v for v in db.query(VinculoOperacionalEstrategico).all() if not eh_vinculo_exemplo(v)
+    ]
     vinculos = [
         {
             "id": v.id,
@@ -1488,7 +1492,9 @@ def obter_matriz_impacto_operacional(
         anos_por_indicador=anos_indicadores,
     )
 
-    vinculos_rows = db.query(VinculoOperacionalEstrategico).all()
+    vinculos_rows = [
+        v for v in db.query(VinculoOperacionalEstrategico).all() if not eh_vinculo_exemplo(v)
+    ]
     vinculos = [
         {
             "id": v.id,

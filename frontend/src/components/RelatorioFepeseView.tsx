@@ -318,7 +318,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
             </h2>
             <p className="text-xs text-slate-500">
               Principais marcos anuais das Duas Torres — células com &ldquo;—&rdquo; indicam anos
-              sem publicação oficial (ex.: ciclos bienais do IDEB)
+              sem fonte oficial carregada (ex.: ciclos bienais do IDEB)
             </p>
           </div>
 

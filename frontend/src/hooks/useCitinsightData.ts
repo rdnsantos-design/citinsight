@@ -15,7 +15,7 @@ import {
 } from '../services/api';
 import { gerarAuditoriaOnda1Local } from '../utils/benchmarkStats';
 
-const CACHE_KEY = 'citinsight_joinville_snapshot_v5';
+const CACHE_KEY = 'citinsight_joinville_snapshot_v6';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 

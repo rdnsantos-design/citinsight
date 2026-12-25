@@ -78,93 +78,6 @@ export interface ResultadoLacunasOperacionais {
   pastasDisponiveis: string[];
 }
 
-/**
- * Cópia fiel das 10 linhas estruturais de `vinculo_operacional_estrategico`
- * (backend/services/matriz_impacto.py::CATALOGO_VINCULOS_OPERACIONAIS_SEED).
- */
-export const VINCULOS_OPERACIONAIS_SNAPSHOT: readonly VinculoOperacionalRef[] = [
-  {
-    indicador_operacional: 'Expansão e Ligações Ativas de Rede de Esgoto',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'CAJ',
-    status_esteira: 'Bloqueado',
-    indicador_estrategico_codigo: 'COLETA_ESGOTO_PCT',
-    nivel_impacto: 'ALTO',
-  },
-  {
-    indicador_operacional: 'Cronograma de Obras de Saneamento e Drenagem Urbana',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SEINFRA',
-    status_esteira: 'Backlog',
-    indicador_estrategico_codigo: 'COLETA_ESGOTO_PCT',
-    nivel_impacto: 'ALTO',
-  },
-  {
-    indicador_operacional: 'Cobertura de Equipes ESF e Agendamentos em UBSFs',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SES',
-    status_esteira: 'Bloqueado',
-    indicador_estrategico_codigo: 'COBERTURA_ATENCAO_BASICA_PCT',
-    nivel_impacto: 'ALTO',
-  },
-  {
-    indicador_operacional: 'Demanda Reprimida e Absenteísmo na Atenção Primária',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SES',
-    status_esteira: 'QA',
-    indicador_estrategico_codigo: 'COBERTURA_ATENCAO_BASICA_PCT',
-    nivel_impacto: 'MEDIO',
-  },
-  {
-    indicador_operacional: 'Licenciamento Ambiental para Ampliação de Rede Sanitária',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SAMA',
-    status_esteira: 'Backlog',
-    indicador_estrategico_codigo: 'COLETA_ESGOTO_PCT',
-    nivel_impacto: 'MEDIO',
-  },
-  {
-    indicador_operacional: 'Execução da Carteira de TI e Transformação Digital',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SITEC',
-    status_esteira: 'Publicado',
-    indicador_estrategico_codigo: 'PCT_DESPESA_TI_SUBFUNCAO_126',
-    nivel_impacto: 'ALTO',
-  },
-  {
-    indicador_operacional: 'SLA de Viabilidade e Abertura de Empresas (Alvará Fácil)',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SDE',
-    status_esteira: 'QA',
-    indicador_estrategico_codigo: 'REDESIM_TEMPO_ABERTURA_HORAS',
-    nivel_impacto: 'MEDIO',
-  },
-  {
-    indicador_operacional: 'Arrecadação Própria e Eficiência de Cobrança (ISS e IPTU)',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SEFAZ',
-    status_esteira: 'Publicado',
-    indicador_estrategico_codigo: 'RECEITA_ORCAMENTARIA_PER_CAPITA',
-    nivel_impacto: 'ALTO',
-  },
-  {
-    indicador_operacional: 'Frequência Escolar e Avaliação Diagnóstica — Anos Finais',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SED',
-    status_esteira: 'Backlog',
-    indicador_estrategico_codigo: 'IDEB_ANOS_FINAIS',
-    nivel_impacto: 'ALTO',
-  },
-  {
-    indicador_operacional: 'Acompanhamento de Alfabetização e Fluxo — Anos Iniciais',
-    origem: 'FEPESE / Joinville 360',
-    pasta_sigla: 'SED',
-    status_esteira: 'Publicado',
-    indicador_estrategico_codigo: 'IDEB_ANOS_INICIAIS',
-    nivel_impacto: 'BAIXO',
-  },
-];
-
 const INDICES_ANALISADOS: ReadonlyArray<{ id: IndiceLacunaId; nome: string }> = [
   { id: 'ips-2026', nome: 'IPS 2026' },
   { id: 'csc-2026', nome: 'CSC 2026' },
@@ -656,16 +569,15 @@ export function calcularLacunasOperacionais(
   vinculosApi: ApiVinculoMatrizImpacto[] | null | undefined
 ): ResultadoLacunasOperacionais {
   const usaApi = Array.isArray(vinculosApi) && vinculosApi.length > 0;
-  const baseVinculos: readonly VinculoOperacionalRef[] = usaApi
-    ? vinculosApi.map((v) => ({
-        indicador_operacional: v.indicador_operacional,
-        origem: v.origem,
-        pasta_sigla: v.pasta_sigla,
-        status_esteira: v.status_esteira,
-        indicador_estrategico_codigo: v.indicador_estrategico_codigo,
-        nivel_impacto: v.nivel_impacto,
-      }))
-    : VINCULOS_OPERACIONAIS_SNAPSHOT;
+  // Sem alavancas com fonte real, a lista fica vazia: nunca usar exemplos no lugar.
+  const baseVinculos: readonly VinculoOperacionalRef[] = (vinculosApi ?? []).map((v) => ({
+    indicador_operacional: v.indicador_operacional,
+    origem: v.origem,
+    pasta_sigla: v.pasta_sigla,
+    status_esteira: v.status_esteira,
+    indicador_estrategico_codigo: v.indicador_estrategico_codigo,
+    nivel_impacto: v.nivel_impacto,
+  }));
 
   const vinculosPorCodigo = new Map<string, VinculoOperacionalRef[]>();
   for (const v of baseVinculos) {
