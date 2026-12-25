@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { TextoResposta } from './TextoResposta';
 import {
   AlertTriangle,
   ArrowRight,
@@ -1179,14 +1180,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 text-xs text-slate-800 leading-relaxed">
-                      {item.resposta
-                        .split('\n')
-                        .filter((linha) => linha.trim().length > 0)
-                        .map((linha, idx) => (
-                          <p key={idx}>{linha}</p>
-                        ))}
-                    </div>
+                    <TextoResposta texto={item.resposta} />
 
                     {item.fontesUsadas.length > 0 && (
                       <p className="pt-1.5 border-t border-slate-100 text-[11px] text-slate-500">

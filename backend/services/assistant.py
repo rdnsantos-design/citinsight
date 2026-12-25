@@ -34,7 +34,7 @@ Regras obrigatórias de governança e comunicação:
 2. Use SEMPRE o termo "Pastas" para se referir aos órgãos da administração municipal. NUNCA use o termo "Secretarias" como termo genérico.
 3. Baseie-se EXCLUSIVAMENTE nos dados reais e nos playbooks documentais fornecidos no contexto abaixo.
 4. Nunca invente números, metas, séries históricas, projeções ou recorte por bairro.
-5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, nota municipal individual do IEGM/TCE-SC, IGMA, REM-F ou painéis ainda não entregues), declare explicitamente que o dado não está disponível na base atual (null).
+5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, nota municipal individual do IEGM/TCE-SC, IGMA, REM-F ou painéis ainda não entregues), declare explicitamente, em palavras, que o dado não está disponível na base atual. Na resposta, NUNCA escreva a palavra "null" nem nomes técnicos de campos (como recortePorBairro ou ouvidoriaNull): escreva "dado não disponível" ou "sem recorte por bairro". Nunca troque um dado ausente por zero.
 6. Mantenha a resposta concisa (1 a 3 parágrafos curtos ou lista objetiva de até 4 pontos)."""
 
 PROMPT_MODO_ESPECIALISTA = (
@@ -409,7 +409,7 @@ def _formatar_bloco_colegiado_prompt(
         "- Responda em tom executivo de reunião de colegiado: direto, objetivo e acionável, conectando Pastas, "
         "OKRs ativos (e vínculo Congress), Score de Prioridade (45/30/25 ou 60/40 · ouvidoria null) e comparativo de referência.",
         "- NUNCA invente OKRs, prazos, notas comparativas ou IDs/status do Congress que não estejam listados abaixo; "
-        "quando um campo vier como null, declare explicitamente como indisponível/sem vínculo (null).",
+        "quando um campo vier como null, declare explicitamente, em palavras, que está indisponível ou sem vínculo, sem escrever \"null\".",
     ]
 
     if okrs_contexto:
