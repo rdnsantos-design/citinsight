@@ -224,6 +224,7 @@ def fichas_para_contexto(fichas: list[Ficha]) -> list[dict[str, object]]:
             "prateleira": ficha.prateleira,
             "cidade": ficha.cidade,
             "periodo": ficha.periodo,
+            "fonte": ficha.fonte,
             "conteudo": {titulo: corpo for titulo, corpo in ficha.secoes},
         }
         for numero, ficha in enumerate(fichas, start=1)

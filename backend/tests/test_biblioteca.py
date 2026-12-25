@@ -132,6 +132,14 @@ class TestCitacoes(unittest.TestCase):
         self.assertIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
         self.assertIn("cite o número dela", enviado["system_instruction"]["parts"][0]["text"])
 
+    def test_material_leva_a_fonte_e_nao_e_chamado_de_oficial(self) -> None:
+        with mock.patch.object(assistant, "buscar_fichas", return_value=[carregar_fichas("SES")[1]]):
+            _, enviado = self._perguntar("SES", "Resposta.")
+        material = enviado["contents"][0]["parts"][0]["text"]
+        self.assertIn('"fonte": "Notícia do site', material)
+        self.assertNotIn("Contexto oficial", material)
+        self.assertIn("segundo a imprensa", enviado["system_instruction"]["parts"][0]["text"])
+
     def test_pasta_sem_biblioteca_continua_igual(self) -> None:
         saida, enviado = self._perguntar("SEINFRA", "Resposta [1].")
         self.assertEqual(saida["resposta"], "Resposta [1].")

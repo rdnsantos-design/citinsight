@@ -4,7 +4,7 @@ titulo: Fila de consultas especializadas e pequenas cirurgias em Joinville
 prateleira: diagnostico
 cidade: Joinville (SC)
 periodo: 2026
-fonte: Aconteceu em Joinville, reunião da Comissão de Saúde da Câmara (9 de setembro de 2026)
+fonte: Notícia do site Aconteceu em Joinville sobre reunião da Comissão de Saúde da Câmara (9 de setembro de 2026)
 url: https://aconteceuemjoinville.com.br/comissao-de-saude-debate-gargalos-nas-filas-de-reumatologia-e-de-pequenas-cirurgias/
 paginas: notícia completa
 conferido_em: 2026-12-25
