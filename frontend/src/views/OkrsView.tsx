@@ -38,6 +38,14 @@ import {
   ErroAoSalvarMeta,
   useEstadoMetas,
 } from '../components/metas/AcessoMetas';
+import {
+  CamposAlvo,
+  CamposResponsavelPrazo,
+  ResponsavelPrazo,
+  descreverAlvo,
+  escreverNumeroPtBr,
+  lerNumeroPtBr,
+} from '../components/metas/CamposMeta';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
 type AbaOkrs = 'matriz' | 'lista';
@@ -78,6 +86,8 @@ interface OkrFormState {
   pastaSigla: string;
   objetivo: string;
   cicloReferencia: string;
+  responsavel: string;
+  prazo: string;
   status: OkrStatusApi;
   congressProjetoId: string;
   congressUrl: string;
@@ -87,6 +97,8 @@ interface OkrFormState {
     progressoPct: number | null;
     metaTexto?: string | null;
     baselineTexto: string;
+    valorAlvo: string;
+    unidadeAlvo: string;
   }>;
 }
 
@@ -96,12 +108,14 @@ const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
   pastaSigla,
   objetivo: '',
   cicloReferencia: cicloPadrao(),
+  responsavel: '',
+  prazo: '',
   status: 'PLANEJADO',
   congressProjetoId: '',
   congressUrl: '',
   krs: [
-    { id: 'kr-new-1', descricao: '', progressoPct: 0, baselineTexto: '' },
-    { id: 'kr-new-2', descricao: '', progressoPct: 0, baselineTexto: '' },
+    { id: 'kr-new-1', descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' },
+    { id: 'kr-new-2', descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' },
   ],
 });
 
@@ -166,6 +180,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           okr.pastaNome,
           okr.objetivo,
           okr.indicadorOrigem ?? '',
+          okr.responsavel ?? '',
           okr.alertaClpPilar ?? '',
           okr.krs.map((kr) => kr.descricao).join(' '),
         ]
@@ -244,6 +259,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
       pastaSigla: okr.pastaSigla,
       objetivo: okr.objetivo,
       cicloReferencia: okr.cicloReferencia,
+      responsavel: okr.responsavel ?? '',
+      prazo: okr.prazo ?? '',
       status: okr.status,
       congressProjetoId: okr.congressLink?.congressProjetoId ?? '',
       congressUrl: okr.congressLink?.congressUrl ?? '',
@@ -255,8 +272,10 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               progressoPct: kr.progressoPct,
               metaTexto: kr.metaTexto,
               baselineTexto: kr.baselineTexto ?? '',
+              valorAlvo: escreverNumeroPtBr(kr.valorAlvo),
+              unidadeAlvo: kr.unidadeAlvo ?? '',
             }))
-          : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0, baselineTexto: '' }],
+          : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' }],
     });
     setModalAberto(true);
   };
@@ -274,6 +293,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         progressoPct: 0,
         metaTexto: kr.metaTexto,
         baselineTexto: '',
+        valorAlvo: '',
+        unidadeAlvo: '',
       })),
     }));
   };
@@ -307,6 +328,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           pastaSigla: form.pastaSigla,
           objetivo: form.objetivo.trim(),
           cicloReferencia: form.cicloReferencia.trim() || cicloPadrao(),
+          responsavel: form.responsavel.trim() || null,
+          prazo: form.prazo || null,
           status: form.status,
           congressLink,
           krs: krsValidos.map((kr) => ({
@@ -314,6 +337,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             descricao: kr.descricao.trim(),
             progressoPct: kr.progressoPct,
             metaTexto: kr.metaTexto,
+            valorAlvo: lerNumeroPtBr(kr.valorAlvo),
+            unidadeAlvo: kr.unidadeAlvo.trim() || null,
             baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
           })),
         }, form.versaoEdicao)
@@ -334,6 +359,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           pastaSigla: form.pastaSigla,
           objetivo: form.objetivo.trim(),
           cicloReferencia: form.cicloReferencia.trim() || cicloPadrao(),
+          responsavel: form.responsavel,
+          prazo: form.prazo,
           status: form.status,
           origem: 'MANUAL',
           congressLink,
@@ -341,6 +368,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             descricao: kr.descricao.trim(),
             progressoPct: kr.progressoPct,
             metaTexto: kr.metaTexto,
+            valorAlvo: lerNumeroPtBr(kr.valorAlvo),
+            unidadeAlvo: kr.unidadeAlvo,
             baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
           })),
         })
@@ -817,6 +846,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         {okr.objetivo}
                       </h3>
 
+                      <ResponsavelPrazo okr={okr} />
+
                       {okr.indicadorOrigem && (
                         <p className="text-xs text-slate-500">
                           Indicador vinculado:{' '}
@@ -932,6 +963,12 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                               </span>
                               {kr.descricao}
                             </p>
+                            {descreverAlvo(kr) && (
+                              <p className="text-[11px] text-slate-600">
+                                Alvo:{' '}
+                                <span className="font-semibold text-slate-800">{descreverAlvo(kr)}</span>
+                              </p>
+                            )}
                             {kr.baselineTexto !== undefined && (
                               <p className="text-[11px] font-mono text-slate-500">
                                 Baseline: {kr.baselineTexto ?? 'null'}
@@ -1049,6 +1086,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 />
               </label>
 
+              <CamposResponsavelPrazo
+                responsavel={form.responsavel}
+                prazo={form.prazo}
+                onResponsavel={(responsavel) => setForm((prev) => ({ ...prev, responsavel }))}
+                onPrazo={(prazo) => setForm((prev) => ({ ...prev, prazo }))}
+              />
+
               {modeloDaPasta && (
                 <button
                   type="button"
@@ -1077,6 +1121,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                             descricao: '',
                             progressoPct: 0,
                             baselineTexto: '',
+                            valorAlvo: '',
+                            unidadeAlvo: '',
                           },
                         ],
                       }))
@@ -1099,6 +1145,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       </span>
                       <input
                         type="text"
+                        required={Boolean(kr.valorAlvo.trim() || kr.unidadeAlvo.trim())}
                         value={kr.descricao}
                         onChange={(e) =>
                           setForm((prev) => ({
@@ -1144,6 +1191,27 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       }
                       placeholder="Baseline atual (opcional — vazio salva null)"
                       className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
+                    />
+                    <CamposAlvo
+                      rotulo={`KR${idx + 1}`}
+                      valor={kr.valorAlvo}
+                      unidade={kr.unidadeAlvo}
+                      onValor={(valorAlvo) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          krs: prev.krs.map((item) =>
+                            item.id === kr.id ? { ...item, valorAlvo } : item
+                          ),
+                        }))
+                      }
+                      onUnidade={(unidadeAlvo) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          krs: prev.krs.map((item) =>
+                            item.id === kr.id ? { ...item, unidadeAlvo } : item
+                          ),
+                        }))
+                      }
                     />
                   </div>
                 ))}

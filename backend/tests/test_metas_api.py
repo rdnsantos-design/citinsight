@@ -117,6 +117,25 @@ class TestMetasApi(unittest.TestCase):
             self.assertEqual(len(db.query(Okr).one().titulo), 200)
             self.assertEqual(len(db.query(OkrKeyResult).one().titulo), 200)
 
+    def test_responsavel_prazo_e_valor_alvo_sao_gravados(self) -> None:
+        kr = {"id": "kr-1", "descricao": "Fila", "progressoPct": 0}
+        krs = [{**kr, "valorAlvo": 30.5, "unidadeAlvo": "dias"}, {**kr, "id": "kr-2", "valorAlvo": None}]
+        resposta = self._salvar(responsavel=" Ana ", prazo="2027-03-31", krs=krs)
+        self.assertEqual(resposta.status_code, 200)
+        meta = self._listar()[0]
+        self.assertEqual((meta["responsavel"], meta["prazo"]), ("Ana", "2027-03-31"))
+        self.assertEqual((meta["krs"][0]["valorAlvo"], meta["krs"][0]["unidadeAlvo"]), (30.5, "dias"))
+        self.assertIsNone(meta["krs"][1]["valorAlvo"])
+        self._salvar(versao=1, responsavel=None, prazo=None)
+        self.assertEqual((self._listar()[0]["responsavel"], self._listar()[0]["prazo"]), (None, None))
+
+    def test_meta_sem_os_campos_novos_continua_sem_eles(self) -> None:
+        self._salvar()
+        meta = self._listar()[0]
+        for campo in ("responsavel", "prazo"):
+            self.assertNotIn(campo, meta)
+        self.assertNotIn("valorAlvo", meta["krs"][0])
+
     def test_edicao_com_versao_antiga_nao_sobrescreve(self) -> None:
         self._salvar()
         primeira = self._salvar(versao=1, objetivo="Da pessoa A", krs=[])
@@ -149,6 +168,10 @@ class TestMetasApi(unittest.TestCase):
             {"objetivo": "   "},
             {"congressLink": {"congressUrl": "javascript:alert(1)"}},
             {"krs": [{"id": "kr-1", "descricao": "a", "progressoPct": 101}]},
+            {"krs": [{"id": "kr-1", "descricao": "a", "progressoPct": 0, "valorAlvo": "trinta"}]},
+            {"prazo": "31/03/2027"},
+            {"prazo": "2027-02-30"},
+            {"responsavel": "x" * 161},
         ]
         for caso in casos:
             self.assertEqual(self._salvar(**caso).status_code, 422, caso)

@@ -64,6 +64,8 @@ export interface KeyResultSalvo {
   progressoPct: number | null; // 0 a 100; null quando não há como calcular
   metaTexto?: string | null;
   baselineTexto?: string | null; // Preserva null explícito quando sem baseline
+  valorAlvo?: number | null;
+  unidadeAlvo?: string | null;
 }
 
 export interface OkrSalvoPasta {
@@ -74,6 +76,8 @@ export interface OkrSalvoPasta {
   pastaTipo: SecretariaTipo;
   objetivo: string;
   cicloReferencia: string;
+  responsavel?: string | null;
+  prazo?: string | null; // AAAA-MM-DD
   status: OkrStatusApi;
   origem: OkrOrigemLocal;
   indiceOrigem?: string | null;
@@ -498,6 +502,8 @@ export interface NovoOkrInput {
   pastaSigla: string;
   objetivo: string;
   cicloReferencia?: string;
+  responsavel?: string;
+  prazo?: string;
   status?: OkrStatusApi;
   origem: OkrOrigemLocal;
   indiceOrigem?: string | null;
@@ -514,6 +520,8 @@ export interface NovoOkrInput {
     progressoPct?: number | null;
     metaTexto?: string | null;
     baselineTexto?: string | null;
+    valorAlvo?: number | null;
+    unidadeAlvo?: string;
   }>;
 }
 
@@ -527,6 +535,8 @@ export async function salvarOkr(input: NovoOkrInput): Promise<OkrSalvoPasta> {
     pastaTipo: pasta.tipo,
     objetivo: input.objetivo.trim(),
     cicloReferencia: input.cicloReferencia?.trim() || cicloPadrao(),
+    responsavel: input.responsavel?.trim() || null,
+    prazo: input.prazo || null,
     status: input.status ?? 'PLANEJADO',
     origem: input.origem,
     indiceOrigem: input.indiceOrigem ?? null,
@@ -552,6 +562,8 @@ export async function salvarOkr(input: NovoOkrInput): Promise<OkrSalvoPasta> {
           kr.baselineTexto && kr.baselineTexto.trim().length > 0
             ? kr.baselineTexto.trim()
             : null,
+        valorAlvo: kr.valorAlvo ?? null,
+        unidadeAlvo: kr.unidadeAlvo?.trim() || null,
       })),
     criadoEm: agora,
     atualizadoEm: agora,
