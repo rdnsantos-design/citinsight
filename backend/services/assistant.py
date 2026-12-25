@@ -9,7 +9,6 @@ from pathlib import Path
 import re
 import unicodedata
 import urllib.error
-import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from typing import Any, Literal
@@ -695,15 +694,14 @@ def _chamar_gemini(
         }
     ).encode("utf-8")
 
-    endpoint_base = GEMINI_GENERATE_CONTENT_URL_TEMPLATE.format(model=modelo)
-    url = f"{endpoint_base}?key={urllib.parse.quote(api_key, safe='')}"
-
+    # A chave vai no cabeçalho, forma documentada pelo Google; na URL, as chaves novas (AQ.) são recusadas.
     req = urllib.request.Request(
-        url,
+        GEMINI_GENERATE_CONTENT_URL_TEMPLATE.format(model=modelo),
         data=body,
         method="POST",
         headers={
             "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
         },
     )
 
@@ -722,7 +720,7 @@ def _chamar_gemini(
     except urllib.error.HTTPError as exc:
         detalhe = ""
         try:
-            corpo_erro = exc.read().decode("utf-8", errors="replace").strip()
+            corpo_erro = " ".join(exc.read().decode("utf-8", errors="replace").split())
             detalhe = corpo_erro.replace(api_key, "[REDACTED]")[:300]
         except OSError:
             detalhe = str(exc.reason)
