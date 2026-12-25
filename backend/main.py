@@ -16,8 +16,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from .acesso import TAMANHO_MINIMO_CODIGO, codigo_configurado, codigo_confere
-from .database import DATABASE_URL, SessionLocal, get_db, init_db
+from .acesso import (
+    TAMANHO_MINIMO_CODIGO,
+    banco_local,
+    codigo_configurado,
+    codigo_confere,
+    exigir_leitura_metas,
+    pode_ler_metas,
+)
+from .database import SessionLocal, get_db, init_db
 from .models import (
     ExecucaoEtl,
     Indice,
@@ -158,17 +165,13 @@ def _etl_token_configurado() -> str:
     return os.getenv("ETL_ADMIN_TOKEN", "").strip()
 
 
-def _banco_local() -> bool:
-    return DATABASE_URL.startswith("sqlite")
-
-
 def verificar_token_etl(
     x_etl_token: str | None = Header(default=None, alias="X-ETL-Token"),
 ) -> None:
     """Exige o token para disparar o ETL; sem token configurado, só o SQLite local aceita."""
     token_esperado = _etl_token_configurado()
     if not token_esperado:
-        if _banco_local():
+        if banco_local():
             return
         raise HTTPException(
             status_code=503,
@@ -649,8 +652,8 @@ def health_check() -> dict[str, Any]:
         "status": "ok",
         "servico": "CitInsight API — Hub de Indicadores Municipais (Joinville)",
         "versao": "0.3.0",
-        "etl_token_requerido": bool(_etl_token_configurado()) or not _banco_local(),
-        "etl_disponivel": bool(_etl_token_configurado()) or _banco_local(),
+        "etl_token_requerido": bool(_etl_token_configurado()) or not banco_local(),
+        "etl_disponivel": bool(_etl_token_configurado()) or banco_local(),
     }
 
 
@@ -1286,6 +1289,7 @@ def overview_governanca_prefeita(
         le=2035,
         description="Ano-base da população IBGE (Tabela 6579).",
     ),
+    ler_metas: bool = Depends(pode_ler_metas),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Retorna visão executiva consolidada da Prefeita com semáforo das 25 Pastas e Top 5 Cobranças."""
@@ -1380,7 +1384,7 @@ def overview_governanca_prefeita(
         secretarias=secretarias,
     )
 
-    return montar_prefeita_overview(
+    visao = montar_prefeita_overview(
         secretarias=secretarias,
         governancas=governancas,
         municipio_ibge=municipio_ibge,
@@ -1390,6 +1394,12 @@ def overview_governanca_prefeita(
         benchmark_faixa=benchmark_faixa,
         matriz_impacto=matriz_impacto,
     )
+    # As contagens seguem abertas; o texto das metas só vai para quem tem código.
+    visao["metas_ocultas"] = not ler_metas
+    if not ler_metas:
+        for pasta in visao["semaforo_pastas"]:
+            pasta["okrs"] = []
+    return visao
 
 
 @app.get("/api/v1/governanca/matriz-impacto", tags=["Governança"])
@@ -1580,7 +1590,7 @@ def _carregar_dados_okrs(
     return secretarias, okrs, key_results
 
 
-@app.get("/api/v1/okrs", tags=["OKRs"])
+@app.get("/api/v1/okrs", tags=["OKRs"], dependencies=[Depends(exigir_leitura_metas)])
 def listar_okrs(
     sigla: str | None = Query(
         default=None,
@@ -1946,7 +1956,7 @@ def verificar_codigo_assistente(
     """Exige o código do consultor; sem código configurado, só o SQLite local responde."""
     esperado = codigo_configurado("ASSISTENTE_CODIGO")
     if not esperado:
-        if _banco_local():
+        if banco_local():
             return
         raise HTTPException(
             status_code=503,

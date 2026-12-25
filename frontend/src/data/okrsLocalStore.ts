@@ -9,6 +9,7 @@ import {
   salvarMetaApi,
   type MetaParaSalvar,
 } from '../services/metasApi';
+import { definirCodigoEdicaoMetas } from '../services/api';
 
 export interface PastaCatalogoItem {
   id: number;
@@ -376,7 +377,7 @@ function gravarLista(chave: string, lista: OkrSalvoPasta[]): void {
   }
 }
 
-export type SituacaoMetas = 'carregando' | 'atualizada' | 'indisponivel';
+export type SituacaoMetas = 'carregando' | 'atualizada' | 'indisponivel' | 'sem_codigo';
 
 export interface EstadoMetas {
   situacao: SituacaoMetas;
@@ -391,6 +392,7 @@ let metas: OkrSalvoPasta[] | null = lerLista(METAS_CACHE_STORAGE_KEY);
 let situacao: SituacaoMetas = 'carregando';
 let edicaoDisponivel = true;
 let codigo = lerCodigoDaSessao();
+definirCodigoEdicaoMetas(codigo);
 let gravacoes = 0;
 let sincronizacaoEmCurso: Promise<void> | null = null;
 
@@ -404,6 +406,7 @@ function lerCodigoDaSessao(): string | null {
 
 function guardarCodigo(novo: string | null): void {
   codigo = novo;
+  definirCodigoEdicaoMetas(novo);
   try {
     if (novo) window.sessionStorage.setItem(METAS_CODIGO_SESSION_KEY, novo);
     else window.sessionStorage.removeItem(METAS_CODIGO_SESSION_KEY);
@@ -446,9 +449,24 @@ async function lerDoServidor(): Promise<void> {
     situacao = 'atualizada';
     edicaoDisponivel = resposta.edicao_disponivel;
     definirMetas(resposta.metas);
-  } catch {
-    situacao = 'indisponivel';
+  } catch (erro) {
+    if (erro instanceof ErroMetas && erro.status === 401) {
+      situacao = 'sem_codigo';
+      esquecerMetas();
+    } else {
+      situacao = 'indisponivel';
+    }
     emitirAtualizacaoOkrs();
+  }
+}
+
+/** Sem código, a cópia guardada neste navegador também não pode aparecer. */
+function esquecerMetas(): void {
+  metas = null;
+  try {
+    window.localStorage.removeItem(METAS_CACHE_STORAGE_KEY);
+  } catch {
+    // Sem armazenamento, não há cópia para apagar.
   }
 }
 
@@ -459,12 +477,19 @@ export function sincronizarMetas(): Promise<void> {
   return sincronizacaoEmCurso;
 }
 
+/** Lê de novo depois que um código foi informado, sem aproveitar uma leitura feita sem ele. */
+export async function sincronizarComCodigo(): Promise<void> {
+  await sincronizacaoEmCurso;
+  await sincronizarMetas();
+}
+
 /** Confere o código no servidor e o mantém só nesta aba do navegador. */
 export async function entrarComoEquipeCentral(informado: string): Promise<void> {
   const limpo = informado.trim();
   await conferirCodigoMetasApi(limpo);
   guardarCodigo(limpo);
   emitirAtualizacaoOkrs();
+  if (situacao === 'sem_codigo') void sincronizarComCodigo();
 }
 
 export function sairDaEquipeCentral(): void {
