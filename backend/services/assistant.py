@@ -17,7 +17,7 @@ from typing import Any, Literal
 logger = logging.getLogger(__name__)
 
 MUNICIPIO_IBGE_JOINVILLE = "4209102"
-GEMINI_DEFAULT_MODEL = "gemini-2.5-flash"
+GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite"
 GEMINI_GENERATE_CONTENT_URL_TEMPLATE = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
