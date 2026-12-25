@@ -32,6 +32,7 @@ Nunca commitar, exibir valores nem expor no frontend. Se faltar alguma, informar
 | :--- | :--- |
 | `DATABASE_URL` | PostgreSQL (Neon). Sem ela, `backend/database.py` usa SQLite local. |
 | `GEMINI_API_KEY` | LLM do assistente, só em `backend/services/assistant.py`. Sem ela, resposta determinística. |
+| `GEMINI_MODEL` | Opcional: troca o modelo do Gemini sem mudar o código. Padrão: `gemini-3.5-flash-lite`. O Google retira modelos antigos; quando isso acontece, o assistente cai na resposta determinística. |
 | `ETL_ADMIN_TOKEN` | Protege o disparo de ETL pelo cabeçalho `X-ETL-Token`. Leituras seguem abertas. |
 | `METAS_CODIGO` | Código da equipe central que edita as metas, enviado em `X-Metas-Codigo`. Mínimo de 12 caracteres; sem ele, a edição fica desativada. |
 | `VITE_API_URL` | Endereço público da API usado pelo frontend. Não é segredo. |

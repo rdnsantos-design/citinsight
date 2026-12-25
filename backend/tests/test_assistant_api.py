@@ -166,7 +166,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
         self.assertEqual(resultado["resposta"], "Síntese oficial das Pastas piloto para Joinville.")
         self.assertIn("docs/knowledge/sama.md", resultado["fontes_usadas"])
         self.assertIn(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=chave-teste-local",
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=chave-teste-local",
             str(chamada_capturada["url"]),
         )
         body = chamada_capturada["body"]
@@ -181,7 +181,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
         import urllib.error
 
         erro_http = urllib.error.HTTPError(
-            url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=segredo",
+            url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=segredo",
             code=404,
             msg="Not Found",
             hdrs=None,
