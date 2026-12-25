@@ -17,7 +17,6 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from .database import SessionLocal, get_db, init_db
-from .metas import router as metas_router
 from .models import (
     ExecucaoEtl,
     Indice,
@@ -31,6 +30,7 @@ from .models import (
     Secretaria,
     VinculoOperacionalEstrategico,
 )
+from .metas import router as metas_router
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
     BASES_PUBLICAS_ONDA1,
