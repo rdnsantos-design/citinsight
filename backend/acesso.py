@@ -17,6 +17,11 @@ def banco_local() -> bool:
     return DATABASE_URL.startswith("sqlite")
 
 
+def codigos_exigidos() -> bool:
+    """Interruptor geral dos códigos do consultor e das metas. Desligado enquanto só há um usuário."""
+    return os.getenv("EXIGIR_CODIGOS", "").strip().lower() in {"sim", "true", "1"}
+
+
 def codigo_configurado(variavel: str) -> str:
     """Um código curto é tratado como ausente, para não ser adivinhado."""
     codigo = os.getenv(variavel, "").strip()
@@ -33,7 +38,9 @@ def pode_ler_metas(
     x_assistente_codigo: str | None = Header(default=None, alias="X-Assistente-Codigo"),
     x_metas_codigo: str | None = Header(default=None, alias="X-Metas-Codigo"),
 ) -> bool:
-    """Lê as metas quem tem o código do consultor ou o da equipe central. Livre só no SQLite local."""
+    """Lê as metas quem tem o código do consultor ou o da equipe central, quando são exigidos."""
+    if not codigos_exigidos():
+        return True
     codigo_leitura = codigo_configurado("ASSISTENTE_CODIGO")
     if not codigo_leitura and banco_local():
         return True

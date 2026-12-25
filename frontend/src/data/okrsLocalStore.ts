@@ -386,11 +386,14 @@ export interface EstadoMetas {
   /** false quando o servidor ainda não tem o código da equipe central. */
   edicaoDisponivel: boolean;
   podeEditar: boolean;
+  /** true quando o servidor não exige código; null antes da primeira resposta. */
+  edicaoLivre: boolean | null;
 }
 
 let metas: OkrSalvoPasta[] | null = lerLista(METAS_CACHE_STORAGE_KEY);
 let situacao: SituacaoMetas = 'carregando';
 let edicaoDisponivel = true;
+let edicaoLivre: boolean | null = null;
 let codigo = lerCodigoDaSessao();
 definirCodigoEdicaoMetas(codigo);
 let gravacoes = 0;
@@ -432,7 +435,13 @@ export function carregarOkrs(): OkrSalvoPasta[] {
 }
 
 export function lerEstadoMetas(): EstadoMetas {
-  return { situacao, conhecidas: metas !== null, edicaoDisponivel, podeEditar: codigo !== null };
+  return {
+    situacao,
+    conhecidas: metas !== null,
+    edicaoDisponivel,
+    podeEditar: codigo !== null || edicaoLivre === true,
+    edicaoLivre,
+  };
 }
 
 async function lerDoServidor(): Promise<void> {
@@ -448,10 +457,12 @@ async function lerDoServidor(): Promise<void> {
     } while (antes !== gravacoes);
     situacao = 'atualizada';
     edicaoDisponivel = resposta.edicao_disponivel;
+    edicaoLivre = resposta.edicao_livre ?? false;
     definirMetas(resposta.metas);
   } catch (erro) {
     if (erro instanceof ErroMetas && erro.status === 401) {
       situacao = 'sem_codigo';
+      edicaoLivre = false;
       esquecerMetas();
     } else {
       situacao = 'indisponivel';
@@ -498,14 +509,17 @@ export function sairDaEquipeCentral(): void {
 }
 
 async function gravar<T>(operacao: (codigoAtual: string) => Promise<T>): Promise<T> {
-  if (!codigo) {
+  if (!codigo && !edicaoLivre) {
     throw new ErroMetas('Só a equipe central edita as metas. Informe o código para salvar.', 401);
   }
   try {
-    return await operacao(codigo);
+    return await operacao(codigo ?? '');
   } catch (erro) {
     const status = erro instanceof ErroMetas ? erro.status : null;
-    if (status === 401) sairDaEquipeCentral();
+    if (status === 401) {
+      edicaoLivre = false;
+      sairDaEquipeCentral();
+    }
     // Conflito, meta excluída ou resposta perdida: mostra o que está de fato no servidor.
     if (status === 409 || status === 404 || status === null) void sincronizarMetas();
     throw erro;

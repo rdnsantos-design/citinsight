@@ -45,7 +45,7 @@ class TestMetasApi(unittest.TestCase):
                 yield sessao
 
         app.dependency_overrides[get_db] = _get_db
-        self.ambiente = patch.dict(os.environ, {"METAS_CODIGO": CODIGO})
+        self.ambiente = patch.dict(os.environ, {"METAS_CODIGO": CODIGO, "EXIGIR_CODIGOS": "sim"})
         self.ambiente.start()
         self.client = TestClient(app)
 
@@ -89,9 +89,21 @@ class TestMetasApi(unittest.TestCase):
         ):
             self.assertEqual(self.client.get("/api/v1/metas").status_code, 401)
 
+    def test_interruptor_desligado_libera_ler_e_editar_sem_codigo(self) -> None:
+        with (
+            patch.dict(os.environ, {"EXIGIR_CODIGOS": "", "ASSISTENTE_CODIGO": "leitura-de-teste"}),
+            patch("backend.acesso.DATABASE_URL", "postgresql+psycopg://servidor/citinsight"),
+        ):
+            self.assertEqual(self._salvar(headers={}).status_code, 200)
+            corpo = self.client.get("/api/v1/metas").json()
+            self.assertTrue(corpo["edicao_livre"])
+            self.assertEqual(len(corpo["metas"]), 1)
+            visao = self.client.get("/api/v1/governanca/prefeita-overview")
+            self.assertIn("fila de consultas", visao.text)
+
     def test_leitura_local_livre_e_vazia_sem_metas(self) -> None:
         corpo = self.client.get("/api/v1/metas").json()
-        self.assertEqual(corpo, {"edicao_disponivel": True, "metas": []})
+        self.assertEqual(corpo, {"edicao_disponivel": True, "edicao_livre": False, "metas": []})
 
     def test_edicao_exige_o_codigo_certo(self) -> None:
         for headers in ({}, {"X-Metas-Codigo": "errado"}, {"X-Metas-Codigo": "c%C3%B3digo"}):

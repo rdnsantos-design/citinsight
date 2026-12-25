@@ -21,6 +21,7 @@ from .acesso import (
     banco_local,
     codigo_configurado,
     codigo_confere,
+    codigos_exigidos,
     exigir_leitura_metas,
     pode_ler_metas,
 )
@@ -1954,6 +1955,8 @@ def verificar_codigo_assistente(
     x_assistente_codigo: str | None = Header(default=None, alias="X-Assistente-Codigo"),
 ) -> None:
     """Exige o código do consultor; sem código configurado, só o SQLite local responde."""
+    if not codigos_exigidos():
+        return
     esperado = codigo_configurado("ASSISTENTE_CODIGO")
     if not esperado:
         if banco_local():

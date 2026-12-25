@@ -867,8 +867,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               </h2>
               <p className="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
                 Nenhum valor numérico foi estimado. Você ainda pode pactuar OKRs estruturantes ou
-                internos clicando em <span className="font-semibold">+ Criar OKR da Pasta</span>, com o
-                código de edição.
+                internos clicando em <span className="font-semibold">+ Criar OKR da Pasta</span>
+                {podeEditar ? '.' : ', com o código de edição.'}
               </p>
             </div>
           ) : gruposPorIndice.length === 0 ? (

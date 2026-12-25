@@ -16,6 +16,7 @@ from .acesso import (
     TAMANHO_MINIMO_CODIGO,
     codigo_configurado,
     codigo_confere,
+    codigos_exigidos,
     exigir_leitura_metas,
 )
 from .database import get_db
@@ -37,6 +38,8 @@ def codigo_metas_configurado() -> str:
 def verificar_codigo_metas(
     x_metas_codigo: str | None = Header(default=None, alias="X-Metas-Codigo"),
 ) -> None:
+    if not codigos_exigidos():
+        return
     esperado = codigo_metas_configurado()
     if not esperado:
         raise HTTPException(
@@ -190,7 +193,8 @@ def listar_metas(db: Session = Depends(get_db)) -> dict[str, Any]:
     """Lista todas as metas."""
     okrs = db.query(Okr).order_by(Okr.id.desc()).all()
     return {
-        "edicao_disponivel": bool(codigo_metas_configurado()),
+        "edicao_disponivel": not codigos_exigidos() or bool(codigo_metas_configurado()),
+        "edicao_livre": not codigos_exigidos(),
         "metas": [serializar_meta(okr) for okr in okrs],
     }
 

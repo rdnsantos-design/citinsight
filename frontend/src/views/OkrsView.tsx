@@ -137,7 +137,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   const [statusFiltro, setStatusFiltro] = useState<string>('');
   const [busca, setBusca] = useState<string>('');
   const [confirmandoExclusaoId, setConfirmandoExclusaoId] = useState<string | null>(null);
-  const { situacao, conhecidas, podeEditar } = useEstadoMetas();
+  const { situacao, conhecidas, podeEditar, edicaoLivre } = useEstadoMetas();
   const [metasDoNavegador, setMetasDoNavegador] = useState(() => listarMetasDoNavegador());
   const [salvando, setSalvando] = useState<boolean>(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -420,8 +420,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             Metas e Projetos
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Gestão de metas, resultados-chave (OKRs) e vínculos de projetos por Pasta. A
-            equipe central edita; as demais pessoas consultam.
+            Gestão de metas, resultados-chave (OKRs) e vínculos de projetos por Pasta.
+            {edicaoLivre === false && ' A equipe central edita; as demais pessoas consultam.'}
           </p>
         </div>
 
@@ -439,10 +439,12 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         </div>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 space-y-2">
-        <AcessoMetas />
-        {!modalAberto && <ErroAoSalvarMeta mensagem={erro} />}
-      </div>
+      {(edicaoLivre === false || (erro && !modalAberto)) && (
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 space-y-2">
+          <AcessoMetas />
+          {!modalAberto && <ErroAoSalvarMeta mensagem={erro} />}
+        </div>
+      )}
 
       <AcessoLeitura />
 
