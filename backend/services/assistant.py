@@ -11,6 +11,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from typing import Any, Literal
 
 logger = logging.getLogger(__name__)
@@ -1007,6 +1008,7 @@ def responder_pergunta_assistente(
     prioridades_contexto: list[dict[str, Any]] | None = None,
     okrs_contexto: list[dict[str, Any]] | None = None,
     comparativo_contexto: dict[str, Any] | None = None,
+    permitir_llm: Callable[[], bool] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -1030,7 +1032,7 @@ def responder_pergunta_assistente(
     )
 
     api_key = _obter_chave_llm()
-    if api_key:
+    if api_key and (permitir_llm is None or permitir_llm()):
         texto_llm = _chamar_gemini(
             pergunta_limpa,
             contexto,

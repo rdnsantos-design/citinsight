@@ -63,7 +63,7 @@ Principais endpoints da API:
 - `GET /` — Health check da API
 - `GET /api/v1/municipios` — Lista os 5 municípios de referência (seed automático no startup)
 - `GET /api/v1/medicoes?codigo_ibge=4209102` — Lista medições persistidas com filtro opcional por município
-- `POST /api/v1/etl/executar` — Dispara os coletores em `BackgroundTasks` e persiste os CSVs silver no banco
+- `POST /api/v1/etl/executar` — Dispara os coletores em `BackgroundTasks` e persiste os CSVs silver no banco. Exige o cabeçalho `X-ETL-Token`; fora do SQLite local, fica desativado enquanto `ETL_ADMIN_TOKEN` não estiver definido
 - `GET /api/v1/etl/status/{job_id}` — Consulta o progresso e o resultado de uma execução ETL
 
 Para executar os coletores manualmente via linha de comando:

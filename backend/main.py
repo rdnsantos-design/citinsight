@@ -11,12 +11,12 @@ from datetime import datetime, timezone
 from typing import Any, Literal
 
 import pandas as pd
-from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from .database import SessionLocal, get_db, init_db
+from .database import DATABASE_URL, SessionLocal, get_db, init_db
 from .models import (
     ExecucaoEtl,
     Indice,
@@ -73,6 +73,7 @@ from .services.planilhas_indices import (
     montar_resumo_ips,
 )
 from .services.assistant import responder_pergunta_assistente
+from .services.limite_uso import limite_assistente
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
     executar_coleta_anatel_redesim,
@@ -154,14 +155,25 @@ def _etl_token_configurado() -> str:
     return os.getenv("ETL_ADMIN_TOKEN", "").strip()
 
 
+def _banco_local() -> bool:
+    return DATABASE_URL.startswith("sqlite")
+
+
 def verificar_token_etl(
     x_etl_token: str | None = Header(default=None, alias="X-ETL-Token"),
 ) -> None:
-    """Protege o disparo de ETL quando ETL_ADMIN_TOKEN está definido no servidor."""
+    """Exige o token para disparar o ETL; sem token configurado, só o SQLite local aceita."""
     token_esperado = _etl_token_configurado()
     if not token_esperado:
-        return
-    if not x_etl_token or not hmac.compare_digest(x_etl_token.strip(), token_esperado):
+        if _banco_local():
+            return
+        raise HTTPException(
+            status_code=503,
+            detail="Carga de dados desativada: defina ETL_ADMIN_TOKEN no servidor para liberá-la.",
+        )
+    if not x_etl_token or not hmac.compare_digest(
+        x_etl_token.strip().encode(), token_esperado.encode()
+    ):
         raise HTTPException(
             status_code=401,
             detail="Token de operação ETL inválido ou ausente (envie o cabeçalho X-ETL-Token).",
@@ -632,7 +644,8 @@ def health_check() -> dict[str, Any]:
         "status": "ok",
         "servico": "CitInsight API — Hub de Indicadores Municipais (Joinville)",
         "versao": "0.3.0",
-        "etl_token_requerido": bool(_etl_token_configurado()),
+        "etl_token_requerido": bool(_etl_token_configurado()) or not _banco_local(),
+        "etl_disponivel": bool(_etl_token_configurado()) or _banco_local(),
     }
 
 
@@ -1050,7 +1063,7 @@ def executar_etl(
     payload: ExecutarEtlRequest | None = None,
     db: Session = Depends(get_db),
 ) -> ExecucaoEtl:
-    """Agenda execução assíncrona dos coletores ETL (protegido por X-ETL-Token quando configurado)."""
+    """Agenda execução assíncrona dos coletores ETL (protegido por X-ETL-Token)."""
     req = payload or ExecutarEtlRequest()
 
     codigos_validados: list[str] | None = None
@@ -1899,12 +1912,18 @@ class AssistantChatResponse(BaseModel):
     fontes_usadas: list[str]
 
 
+def _identificar_visitante(request: Request) -> str:
+    """IP para o limite de uso. X-Forwarded-For é falsificável; o limite total cobre esse caso."""
+    encaminhado = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return encaminhado or (request.client.host if request.client else "desconhecido")
+
+
 @app.post(
     "/api/v1/assistant/chat",
     response_model=AssistantChatResponse,
     tags=["Assistente"],
 )
-def conversar_assistente(payload: AssistantChatRequest) -> dict[str, Any]:
+def conversar_assistente(payload: AssistantChatRequest, request: Request) -> dict[str, Any]:
     """Responde perguntas livres contextualizadas por cidade/Pasta com LLM ou fallback determinístico."""
     try:
         prioridades = (
@@ -1929,6 +1948,7 @@ def conversar_assistente(payload: AssistantChatRequest) -> dict[str, Any]:
             prioridades_contexto=prioridades,
             okrs_contexto=okrs,
             comparativo_contexto=comparativo,
+            permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
