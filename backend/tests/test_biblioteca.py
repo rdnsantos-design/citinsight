@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+
+from backend.services import assistant
 
 from backend.services.biblioteca import (
     BIBLIOTECA_DIR,
     FichaInvalida,
+    buscar_fichas,
     carregar_fichas,
+    conferir_citacoes,
     ler_ficha,
 )
 
@@ -49,6 +56,75 @@ class TestFichas(unittest.TestCase):
                 caminho.write_text("\n".join(linhas), encoding="utf-8")
                 with self.assertRaises(FichaInvalida):
                     ler_ficha(caminho)
+
+
+class TestBusca(unittest.TestCase):
+    def test_encontra_a_ficha_certa_com_palavras_do_dia_a_dia(self) -> None:
+        for pergunta, esperada in (
+            ("Quantas crianças estão na fila de creche hoje?", "SED-02"),
+            ("O que Sobral fez para melhorar o Ideb?", "SED-07"),
+            ("As famílias podem entrar na justiça por vaga?", "SED-10"),
+            ("Vagas para bebês", "SED-02"),
+            ("Quantas crianças sabem ler no 2º ano?", "SED-03"),
+        ):
+            with self.subTest(pergunta=pergunta):
+                self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, "SED")])
+
+    def test_pergunta_sem_assunto_ou_pasta_sem_biblioteca(self) -> None:
+        self.assertEqual(buscar_fichas("bom dia", "SED"), [])
+        self.assertEqual(buscar_fichas("fila de creche", "SES"), [])
+
+    def test_sem_pasta_procura_em_todas(self) -> None:
+        self.assertTrue(buscar_fichas("fila de creche", None))
+
+
+class TestCitacoes(unittest.TestCase):
+    def test_retira_citacao_inexistente_e_lista_so_as_usadas(self) -> None:
+        fichas = buscar_fichas("fila de creche", "SED")[:2]
+        texto, citacoes = conferir_citacoes("A fila caiu [2]. Outra frase [1, 9]. Fim [7].", fichas)
+        self.assertEqual(texto, "A fila caiu [2]. Outra frase [1]. Fim.")
+        self.assertEqual([c["numero"] for c in citacoes], [1, 2])
+        self.assertEqual(citacoes[0]["url"], fichas[0].url)
+
+    def _perguntar(self, sigla: str, resposta_ia: str) -> tuple[dict, dict]:
+        enviado: dict = {}
+
+        class _Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return None
+
+            def read(self):
+                corpo = {"candidates": [{"content": {"parts": [{"text": resposta_ia}]}}]}
+                return json.dumps(corpo).encode()
+
+        def _abrir(req, timeout=0):
+            enviado.update(json.loads(req.data))
+            return _Resp()
+
+        with (
+            mock.patch.dict(os.environ, {"GEMINI_API_KEY": "teste"}),
+            mock.patch.object(assistant.urllib.request, "urlopen", _abrir),
+        ):
+            saida = assistant.responder_pergunta_assistente(
+                assistant.MUNICIPIO_IBGE_JOINVILLE, "Como reduzir a fila de creche?", pasta_sigla=sigla
+            )
+        return saida, enviado
+
+    def test_assistente_envia_fichas_e_devolve_citacoes(self) -> None:
+        saida, enviado = self._perguntar("SED", "Criar fila única [1] e outra coisa [40].")
+        self.assertEqual(saida["resposta"], "Criar fila única [1] e outra coisa.")
+        self.assertEqual(len(saida["citacoes"]), 1)
+        self.assertIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
+        self.assertIn("cite o número dela", enviado["system_instruction"]["parts"][0]["text"])
+
+    def test_pasta_sem_biblioteca_continua_igual(self) -> None:
+        saida, enviado = self._perguntar("SES", "Resposta [1].")
+        self.assertEqual(saida["resposta"], "Resposta [1].")
+        self.assertEqual(saida["citacoes"], [])
+        self.assertNotIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
 
 
 if __name__ == "__main__":

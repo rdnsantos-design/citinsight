@@ -1233,10 +1233,21 @@ export interface AssistantChatPayload {
   comparativo_contexto?: AssistantComparativoContexto;
 }
 
+export interface AssistantCitacao {
+  numero: number;
+  titulo: string;
+  fonte: string;
+  paginas: string;
+  url: string;
+  situacao: 'aguardando_revisao' | 'revisada';
+}
+
 export interface AssistantChatResponse {
   resposta: string;
   modo: AssistantChatModo;
   fontes_usadas: string[];
+  /** Ausente enquanto o servidor publicado for anterior à biblioteca. */
+  citacoes?: AssistantCitacao[];
 }
 
 export async function enviarPerguntaAssistente(

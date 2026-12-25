@@ -1,8 +1,11 @@
-"""Biblioteca de fichas por Pasta: leitura e validação de docs/knowledge/biblioteca/<pasta>/*.md."""
+"""Biblioteca de fichas por Pasta (docs/knowledge/biblioteca/<pasta>/*.md): leitura, busca e citação."""
 
 from __future__ import annotations
 
+import math
 import re
+import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from functools import lru_cache
@@ -108,3 +111,120 @@ def carregar_fichas(pasta_sigla: str) -> tuple[Ficha, ...]:
     if not pasta.is_dir():
         return ()
     return tuple(ler_ficha(caminho) for caminho in sorted(pasta.glob("*.md")))
+
+
+MAX_FICHAS_POR_PERGUNTA = 4
+# Fichas com menos desta fração da nota da melhor colocada são ruído, não resposta.
+CORTE_RELATIVO = 0.35
+_PESO_DESTAQUE = 3
+_PALAVRAS_VAZIAS = frozenset(
+    "ainda algum alguma antes aos aqui cada com como das depois dos ela ele eles entre era essa "
+    "esse esta estao este estou fazer foi fez hoje isso joinville mais maior mas menos mesmo muito nas nos nossa "
+    "nossas nosso nossos onde para pasta pela pelo pelos por porque posso pode podemos quais qual "
+    "quando quanta quantas quanto quantos que quem sao sem ser seu seus sobre sua suas tem temos "
+    "ter teve uma vai cidade cidades municipio municipal".split()
+)
+
+
+def _termos(texto: str) -> list[str]:
+    """Palavras sem acento, reduzidas a 6 letras para juntar variações (creche, creches)."""
+    sem_acento = "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower()) if unicodedata.category(c) != "Mn"
+    )
+    return [p[:6] for p in re.findall(r"[a-z0-9]{3,}", sem_acento) if p not in _PALAVRAS_VAZIAS]
+
+
+def _contar_termos(ficha: Ficha) -> Counter[str]:
+    destaque = " ".join((ficha.titulo, ficha.cidade, " ".join(ficha.palavras)))
+    contagem = Counter(_termos(" ".join(corpo for _, corpo in ficha.secoes)))
+    for termo in _termos(destaque):
+        contagem[termo] += _PESO_DESTAQUE
+    return contagem
+
+
+@lru_cache(maxsize=64)
+def _indice(pasta_sigla: str | None) -> tuple[tuple[Ficha, Counter[str]], ...]:
+    siglas = (
+        [pasta_sigla]
+        if pasta_sigla
+        else sorted(p.name.upper() for p in BIBLIOTECA_DIR.glob("*") if p.is_dir())
+    )
+    return tuple((ficha, _contar_termos(ficha)) for sigla in siglas for ficha in carregar_fichas(sigla))
+
+
+def buscar_fichas(
+    pergunta: str,
+    pasta_sigla: str | None,
+    limite: int = MAX_FICHAS_POR_PERGUNTA,
+) -> list[Ficha]:
+    """Fichas mais próximas da pergunta (BM25). Sem Pasta, procura em todas as bibliotecas."""
+    indice = _indice(pasta_sigla)
+    termos = set(_termos(pergunta))
+    if not indice or not termos:
+        return []
+
+    tamanho_medio = sum(sum(contagem.values()) for _, contagem in indice) / len(indice)
+    notas: list[tuple[float, Ficha]] = []
+    for ficha, contagem in indice:
+        tamanho = sum(contagem.values())
+        nota = 0.0
+        for termo in termos:
+            frequencia = contagem[termo]
+            if not frequencia:
+                continue
+            com_termo = sum(1 for _, outra in indice if outra[termo])
+            raridade = math.log(1 + (len(indice) - com_termo + 0.5) / (com_termo + 0.5))
+            nota += (
+                raridade * frequencia * 2.2 / (frequencia + 1.2 * (0.25 + 0.75 * tamanho / tamanho_medio))
+            )
+        if nota > 0:
+            notas.append((nota, ficha))
+
+    if not notas:
+        return []
+    notas.sort(key=lambda item: (-item[0], item[1].id))
+    corte = notas[0][0] * CORTE_RELATIVO
+    return [ficha for nota, ficha in notas[:limite] if nota >= corte]
+
+
+_CITACAO_REGEX = re.compile(r"\s?\[(\d{1,3}(?:\s*[,;]\s*\d{1,3})*)\]")
+
+
+def conferir_citacoes(texto: str, fichas: list[Ficha]) -> tuple[str, list[dict[str, str | int]]]:
+    """Retira do texto as citações sem ficha correspondente e lista as fichas de fato citadas."""
+    usadas: set[int] = set()
+
+    def _filtrar(achado: re.Match[str]) -> str:
+        numeros = [int(n) for n in re.split(r"\s*[,;]\s*", achado.group(1))]
+        validos = [n for n in numeros if 1 <= n <= len(fichas)]
+        usadas.update(validos)
+        return "".join(f" [{n}]" for n in validos)
+
+    texto_conferido = _CITACAO_REGEX.sub(_filtrar, texto)
+    citacoes: list[dict[str, str | int]] = [
+        {
+            "numero": n,
+            "titulo": fichas[n - 1].titulo,
+            "fonte": fichas[n - 1].fonte,
+            "paginas": fichas[n - 1].paginas,
+            "url": fichas[n - 1].url,
+            "situacao": fichas[n - 1].situacao,
+        }
+        for n in sorted(usadas)
+    ]
+    return texto_conferido, citacoes
+
+
+def fichas_para_contexto(fichas: list[Ficha]) -> list[dict[str, object]]:
+    """Formato enviado à IA, com o número que ela deve citar."""
+    return [
+        {
+            "numero": numero,
+            "titulo": ficha.titulo,
+            "prateleira": ficha.prateleira,
+            "cidade": ficha.cidade,
+            "periodo": ficha.periodo,
+            "conteudo": {titulo: corpo for titulo, corpo in ficha.secoes},
+        }
+        for numero, ficha in enumerate(fichas, start=1)
+    ]

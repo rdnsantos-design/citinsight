@@ -1914,10 +1914,23 @@ class AssistantChatRequest(BaseModel):
     )
 
 
+class CitacaoItem(BaseModel):
+    numero: int
+    titulo: str
+    fonte: str
+    paginas: str
+    url: str
+    situacao: Literal["aguardando_revisao", "revisada"]
+
+
 class AssistantChatResponse(BaseModel):
     resposta: str
     modo: Literal["LLM", "FALLBACK_DETERMINISTICO"]
     fontes_usadas: list[str]
+    citacoes: list[CitacaoItem] = Field(
+        default_factory=list,
+        description="Fichas da biblioteca citadas na resposta; `numero` corresponde ao [n] do texto.",
+    )
 
 
 def _identificar_visitante(request: Request) -> str:
