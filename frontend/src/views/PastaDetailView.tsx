@@ -45,19 +45,22 @@ import { gerarRascunhoOkrIndicador } from '../data/pesosIndicesData';
 import {
   OKRS_UPDATED_EVENT,
   OPERACIONAIS_UPDATED_EVENT,
-  atualizarOkrLocal,
+  atualizarOkr,
   calcularProgressoOkr,
-  carregarOkrsLocais,
+  cicloPadrao,
+  mensagemDeErro,
+  carregarOkrs,
   carregarOperacionaisDerivados,
   criarCongressLinkVazio,
   excluirOperacionalDerivado,
   getPastaPorSigla,
-  salvarOkrLocal,
+  salvarOkr,
   salvarOperacionalDerivado,
   type IndicadorOperacionalDerivado,
   type OkrSalvoPasta,
   type PeriodicidadeOperacional,
 } from '../data/okrsLocalStore';
+import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
 import { resolverPerformanceComparativaJoinville } from '../data/performanceComparativa';
 import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
 import {
@@ -128,7 +131,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const ouvidoriaPasta = useMemo(() => getResumoOuvidoriaPorPasta(siglaNorm), [siglaNorm]);
 
   const [abaAtiva, setAbaAtiva] = useState<AbaDetalhePasta>('ARVORE');
-  const [todosOkrs, setTodosOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const [todosOkrs, setTodosOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const [operacionaisDerivados, setOperacionaisDerivados] = useState<
     IndicadorOperacionalDerivado[]
   >(() => carregarOperacionaisDerivados());
@@ -147,7 +150,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [externosAberto, setExternosAberto] = useState(true);
 
   // Edição inline do vínculo Congress na aba 3
+  const { podeEditar } = useEstadoMetas();
+  const [salvandoMeta, setSalvandoMeta] = useState<boolean>(false);
+  const [erroMeta, setErroMeta] = useState<string | null>(null);
   const [editandoCongressOkrId, setEditandoCongressOkrId] = useState<string | null>(null);
+  const [versaoCongress, setVersaoCongress] = useState<number | null>(null);
   const [editCongressId, setEditCongressId] = useState('');
   const [editCongressUrl, setEditCongressUrl] = useState('');
 
@@ -161,7 +168,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [baselineOperacionalInput, setBaselineOperacionalInput] = useState('');
   const [metaOperacionalInput, setMetaOperacionalInput] = useState('');
   const [objetivoInput, setObjetivoInput] = useState('');
-  const [cicloInput, setCicloInput] = useState('2026-Q1/Q2');
+  const [cicloInput, setCicloInput] = useState(() => cicloPadrao());
   const [krsInput, setKrsInput] = useState<KrDraft[]>([
     { id: 'kr-1', descricao: '', baseline: '' },
     { id: 'kr-2', descricao: '', baseline: '' },
@@ -170,7 +177,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [congressUrlInput, setCongressUrlInput] = useState('');
 
   useEffect(() => {
-    const syncOkrs = () => setTodosOkrs(carregarOkrsLocais());
+    const syncOkrs = () => setTodosOkrs(carregarOkrs());
     const syncOps = () => setOperacionaisDerivados(carregarOperacionaisDerivados());
     window.addEventListener(OKRS_UPDATED_EVENT, syncOkrs);
     window.addEventListener(OPERACIONAIS_UPDATED_EVENT, syncOps);
@@ -274,12 +281,14 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   }, [itensArvoreFiltrados]);
 
   const abrirEdicaoCongressInline = (okr: OkrSalvoPasta) => {
+    setErroMeta(null);
     setEditandoCongressOkrId(okr.id);
+    setVersaoCongress(okr.versao ?? null);
     setEditCongressId(okr.congressLink?.congressProjetoId ?? '');
     setEditCongressUrl(okr.congressLink?.congressUrl ?? '');
   };
 
-  const salvarEdicaoCongressInline = (okr: OkrSalvoPasta) => {
+  const salvarEdicaoCongressInline = async (okr: OkrSalvoPasta) => {
     const idLimpo = editCongressId.trim();
     const urlLimpa = editCongressUrl.trim();
     const temVinculo = idLimpo.length > 0 || urlLimpa.length > 0;
@@ -294,9 +303,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         }
       : criarCongressLinkVazio();
 
-    const atualizada = atualizarOkrLocal(okr.id, { congressLink: novoLink });
-    setTodosOkrs(atualizada);
-    setEditandoCongressOkrId(null);
+    setSalvandoMeta(true);
+    setErroMeta(null);
+    try {
+      await atualizarOkr(okr.id, { congressLink: novoLink }, versaoCongress);
+      setEditandoCongressOkrId(null);
+    } catch (falha) {
+      setErroMeta(mensagemDeErro(falha));
+    } finally {
+      setSalvandoMeta(false);
+    }
   };
 
   const expandirOuRecolherTodos = () => {
@@ -331,13 +347,14 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setBaselineOperacionalInput('');
     setMetaOperacionalInput('');
     setObjetivoInput(rascunho.objetivo);
-    setCicloInput('2026-Q1/Q2');
+    setCicloInput(cicloPadrao());
     setKrsInput([
       { id: 'kr-1', descricao: rascunho.kr1, baseline: '' },
       { id: 'kr-2', descricao: rascunho.kr2, baseline: '' },
     ]);
     setCongressProjetoIdInput('');
     setCongressUrlInput('');
+    setErroMeta(null);
     setDrawerAberto(true);
   };
 
@@ -355,21 +372,22 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setBaselineOperacionalInput('');
     setMetaOperacionalInput('');
     setObjetivoInput('');
-    setCicloInput('2026-Q1/Q2');
+    setCicloInput(cicloPadrao());
     setKrsInput([
       { id: 'kr-1', descricao: '', baseline: '' },
       { id: 'kr-2', descricao: '', baseline: '' },
     ]);
     setCongressProjetoIdInput('');
     setCongressUrlInput('');
+    setErroMeta(null);
     setDrawerAberto(true);
   };
 
-  const handleSalvarOkrDrawer = (e: React.FormEvent) => {
+  const handleSalvarOkrDrawer = async (e: React.FormEvent) => {
     e.preventDefault();
     const temObjetivo = objetivoInput.trim().length > 0;
     const temOperacional = nomeOperacionalInput.trim().length > 0;
-    if (!temObjetivo && !temOperacional) return;
+    if ((!temObjetivo && !temOperacional) || salvandoMeta) return;
 
     const idLimpo = congressProjetoIdInput.trim();
     const urlLimpa = congressUrlInput.trim();
@@ -388,32 +406,41 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     let okrCriadoId: string | null = null;
 
     if (temObjetivo) {
-      const novoOkr = salvarOkrLocal({
-        pastaSigla: siglaNorm,
-        objetivo: objetivoInput.trim(),
-        cicloReferencia: cicloInput.trim() || '2026-Q1/Q2',
-        status: 'PLANEJADO',
-        origem: drawerContexto?.statusFepese ? 'ALAVANCA_RANKING' : 'MANUAL',
-        indiceOrigem: drawerContexto?.indiceNome ?? null,
-        indicadorOrigem: drawerContexto?.indicadorNome,
-        indicadorEstrategicoId: drawerContexto?.indicadorId ?? null,
-        indicadorOperacionalNome: temOperacional ? nomeOperacionalInput.trim() : null,
-        scoreAlavancagem: drawerContexto?.scoreAlavancagem,
-        statusFepese: drawerContexto?.statusFepese ?? undefined,
-        indicesImpactados: drawerContexto?.indicesImpactados,
-        alertaClpPilar: drawerContexto?.alertaClpPilar,
-        congressLink,
-        krs: krsInput
-          .filter((kr) => kr.descricao.trim().length > 0)
-          .slice(0, 3)
-          .map((kr) => ({
-            descricao: kr.descricao.trim(),
-            progressoPct: 0,
-            baselineTexto: kr.baseline.trim().length > 0 ? kr.baseline.trim() : null,
-          })),
-      });
-      okrCriadoId = novoOkr.id;
-      setTodosOkrs(carregarOkrsLocais());
+      setSalvandoMeta(true);
+      setErroMeta(null);
+      try {
+        const novoOkr = await salvarOkr({
+          pastaSigla: siglaNorm,
+          objetivo: objetivoInput.trim(),
+          cicloReferencia: cicloInput.trim() || cicloPadrao(),
+          status: 'PLANEJADO',
+          origem: drawerContexto?.statusFepese ? 'ALAVANCA_RANKING' : 'MANUAL',
+          indiceOrigem: drawerContexto?.indiceNome ?? null,
+          indicadorOrigem: drawerContexto?.indicadorNome,
+          indicadorEstrategicoId: drawerContexto?.indicadorId ?? null,
+          indicadorOperacionalNome: temOperacional ? nomeOperacionalInput.trim() : null,
+          scoreAlavancagem: drawerContexto?.scoreAlavancagem,
+          statusFepese: drawerContexto?.statusFepese ?? undefined,
+          indicesImpactados: drawerContexto?.indicesImpactados,
+          alertaClpPilar: drawerContexto?.alertaClpPilar,
+          congressLink,
+          krs: krsInput
+            .filter((kr) => kr.descricao.trim().length > 0)
+            .slice(0, 3)
+            .map((kr) => ({
+              descricao: kr.descricao.trim(),
+              progressoPct: 0,
+              baselineTexto: kr.baseline.trim().length > 0 ? kr.baseline.trim() : null,
+            })),
+        });
+        okrCriadoId = novoOkr.id;
+      } catch (falha) {
+        // Mantém o formulário aberto para que nada do que foi digitado se perca.
+        setErroMeta(mensagemDeErro(falha));
+        return;
+      } finally {
+        setSalvandoMeta(false);
+      }
     }
 
     if (temOperacional && drawerContexto) {
@@ -1275,11 +1302,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             municipioReferencia={cidadeAtiva.nome}
             ocultarAvisoCidadeReferencia
             onNavigateOkrs={onNavigateOkrs}
-            onSaveOkr={(okr: OkrSugerido) => {
-              salvarOkrLocal({
+            onSaveOkr={async (okr: OkrSugerido) => {
+              await salvarOkr({
                 pastaSigla: okr.pastaSigla,
                 objetivo: okr.objetivo,
-                cicloReferencia: '2026-Q1/Q2',
+                cicloReferencia: cicloPadrao(),
                 status: 'PLANEJADO',
                 origem: 'CONSULTOR_PASTA',
                 indiceOrigem: `Consultor IPA (${okr.quadranteOrigem})`,
@@ -1291,7 +1318,6 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   baselineTexto: null,
                 })),
               });
-              setTodosOkrs(carregarOkrsLocais());
             }}
           />
         ) : (
@@ -1502,6 +1528,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                             />
                           </label>
                         </div>
+                        {!podeEditar && <AcessoMetas />}
+                        <ErroAoSalvarMeta mensagem={erroMeta} />
                         <div className="flex items-center justify-end gap-2">
                           <button
                             type="button"
@@ -1512,7 +1540,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                           </button>
                           <button
                             type="button"
-                            onClick={() => salvarEdicaoCongressInline(okr)}
+                            disabled={salvandoMeta}
+                            onClick={() => void salvarEdicaoCongressInline(okr)}
                             className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 rounded-md"
                           >
                             Salvar vínculo
@@ -1524,12 +1553,12 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-600 font-medium">Avanço dos KRs</span>
-                        <span className="font-bold text-slate-900 tabular-nums">{progresso}%</span>
+                        <span className="font-bold text-slate-900 tabular-nums">{progresso === null ? '—' : `${progresso}%`}</span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
                           className="h-full bg-teal-600 rounded-full transition-all"
-                          style={{ width: `${progresso}%` }}
+                          style={{ width: `${progresso === null ? '—' : `${progresso}%`}` }}
                         />
                       </div>
                     </div>
@@ -1547,7 +1576,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                             {kr.descricao}
                           </span>
                           <span className="text-[11px] font-mono text-slate-500 whitespace-nowrap">
-                            Baseline: {kr.baselineTexto ?? 'null'} · {kr.progressoPct}%
+                            Baseline: {kr.baselineTexto ?? 'null'} · {kr.progressoPct === null ? '—' : `${kr.progressoPct}%`}
                           </span>
                         </li>
                       ))}
@@ -1570,7 +1599,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           onClick={() => setDrawerAberto(false)}
         >
           <form
-            onSubmit={handleSalvarOkrDrawer}
+            onSubmit={(e) => void handleSalvarOkrDrawer(e)}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-lg h-full bg-white shadow-2xl border-l border-slate-200 flex flex-col"
           >
@@ -1732,7 +1761,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                     type="text"
                     value={cicloInput}
                     onChange={(e) => setCicloInput(e.target.value)}
-                    placeholder="2026-Q1/Q2"
+                    placeholder={cicloPadrao()}
                     className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
                   />
                 </label>
@@ -1862,6 +1891,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               </div>
             </div>
 
+            <div className="px-5 pb-3 space-y-2 empty:hidden">
+              {!podeEditar && objetivoInput.trim() && <AcessoMetas />}
+              <ErroAoSalvarMeta mensagem={erroMeta} />
+            </div>
+
             <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
               <button
                 type="button"
@@ -1872,7 +1906,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={!objetivoInput.trim() && !nomeOperacionalInput.trim()}
+                disabled={
+                  salvandoMeta || (!objetivoInput.trim() && !nomeOperacionalInput.trim())
+                }
                 className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
               >
                 {nomeOperacionalInput.trim() && objetivoInput.trim()

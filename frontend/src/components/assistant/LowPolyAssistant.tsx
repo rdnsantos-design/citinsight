@@ -32,7 +32,7 @@ import {
 import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
-  carregarOkrsLocais,
+  carregarOkrs,
   getPastaPorSigla,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
@@ -183,11 +183,11 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   const [enviandoPergunta, setEnviandoPergunta] = useState(false);
   const [historicoConversa, setHistoricoConversa] = useState<MensagemSessaoAssistente[]>([]);
   const [conversaExpandida, setConversaExpandida] = useState(true);
-  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const fimConversaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const sync = () => setOkrs(carregarOkrsLocais());
+    const sync = () => setOkrs(carregarOkrs());
     window.addEventListener(OKRS_UPDATED_EVENT, sync);
     window.addEventListener('storage', sync);
     return () => {

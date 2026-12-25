@@ -33,6 +33,7 @@ Nunca commitar, exibir valores nem expor no frontend. Se faltar alguma, informar
 | `DATABASE_URL` | PostgreSQL (Neon). Sem ela, `backend/database.py` usa SQLite local. |
 | `GEMINI_API_KEY` | LLM do assistente, só em `backend/services/assistant.py`. Sem ela, resposta determinística. |
 | `ETL_ADMIN_TOKEN` | Protege o disparo de ETL pelo cabeçalho `X-ETL-Token`. Leituras seguem abertas. |
+| `METAS_CODIGO` | Código da equipe central que edita as metas, enviado em `X-Metas-Codigo`. Mínimo de 12 caracteres; sem ele, a edição fica desativada. |
 | `VITE_API_URL` | Endereço público da API usado pelo frontend. Não é segredo. |
 
 ## 4. Comandos de verificação
@@ -55,7 +56,7 @@ npm run build
 
 ## 5. Mapa do código
 
-- `backend/main.py`: rotas da API. `backend/models.py`: tabelas. `backend/database.py`: conexão.
+- `backend/main.py`: rotas da API. `backend/metas.py`: metas compartilhadas. `backend/models.py`: tabelas. `backend/database.py`: conexão.
 - `backend/services/assistant.py`: assistente IA (`POST /api/v1/assistant/chat`).
 - `backend/services/etl/`: coletores e parsers oficiais; `ingestao_lote.py` é o motor de carga em lote.
 - `backend/services/{governanca,governanca_seed,okrs,visao_prefeita,indices,planilhas_indices,matriz_impacto}.py`: governança, OKRs e índices.

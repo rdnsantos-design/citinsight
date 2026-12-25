@@ -262,6 +262,11 @@ class Okr(Base):
         back_populates="okr",
         cascade="all, delete-orphan",
     )
+    detalhe: Mapped["OkrDetalhe | None"] = relationship(
+        back_populates="okr",
+        cascade="all, delete-orphan",
+        uselist=False,
+    )
 
     __table_args__ = (
         CheckConstraint(
@@ -310,6 +315,23 @@ class OkrKeyResult(Base):
     )
 
     okr: Mapped["Okr"] = relationship(back_populates="key_results")
+
+
+class OkrDetalhe(Base):
+    """Campos da meta usados pelas telas e sem coluna em `okrs`, mais a versão para edição concorrente."""
+
+    __tablename__ = "okr_detalhes"
+
+    okr_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("okrs.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    chave: Mapped[str] = mapped_column(String(80), nullable=False, unique=True, index=True)
+    versao: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
+
+    okr: Mapped["Okr"] = relationship(back_populates="detalhe")
 
 
 class VinculoOperacionalEstrategico(Base):

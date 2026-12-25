@@ -15,7 +15,7 @@ import {
 import { PILARES_CLP_2025_ABAIXO_100 } from './clp2025Data';
 import {
   PASTAS_JOINVILLE_CATALOGO,
-  carregarOkrsLocais,
+  carregarOkrs,
   getPastaPorSigla,
   type OkrSalvoPasta,
 } from './okrsLocalStore';
@@ -23,7 +23,7 @@ import {
 export function buildPrefeitaOverviewLocalFallback(
   okrsCustom?: OkrSalvoPasta[]
 ): ApiGovernancaPrefeitaOverview {
-  const okrs = okrsCustom ?? carregarOkrsLocais();
+  const okrs = okrsCustom ?? carregarOkrs();
   const lacunas = calcularLacunasOperacionais(null);
   const porPasta = agruparIndicadoresPorPasta(lacunas.itens);
 

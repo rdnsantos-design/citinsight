@@ -1,6 +1,14 @@
 import type { SecretariaTipo, OkrStatusApi } from '../services/api';
 import type { StatusCoberturaOperacional } from './lacunasOperacionaisData';
 import type { CongressLink } from '../types/pastaConsultor';
+import {
+  ErroMetas,
+  conferirCodigoMetasApi,
+  excluirMetaApi,
+  listarMetasApi,
+  salvarMetaApi,
+  type MetaParaSalvar,
+} from '../services/metasApi';
 
 export interface PastaCatalogoItem {
   id: number;
@@ -53,13 +61,14 @@ export type OkrOrigemLocal =
 export interface KeyResultSalvo {
   id: string;
   descricao: string;
-  progressoPct: number; // 0 a 100
-  metaTexto?: string;
+  progressoPct: number | null; // 0 a 100; null quando não há como calcular
+  metaTexto?: string | null;
   baselineTexto?: string | null; // Preserva null explícito quando sem baseline
 }
 
 export interface OkrSalvoPasta {
   id: string;
+  versao?: number | null; // null: meta criada fora desta tela, só para consulta
   pastaSigla: string;
   pastaNome: string;
   pastaTipo: SecretariaTipo;
@@ -68,13 +77,13 @@ export interface OkrSalvoPasta {
   status: OkrStatusApi;
   origem: OkrOrigemLocal;
   indiceOrigem?: string | null;
-  indicadorOrigem?: string;
+  indicadorOrigem?: string | null;
   indicadorEstrategicoId?: string | null;
   indicadorOperacionalNome?: string | null;
   scoreAlavancagem?: number;
   statusFepese?: StatusCoberturaOperacional;
   indicesImpactados?: string[];
-  alertaClpPilar?: string;
+  alertaClpPilar?: string | null;
   congressLink?: CongressLink;
   krs: KeyResultSalvo[];
   criadoEm: string;
@@ -113,7 +122,11 @@ export function criarCongressLinkVazio(): CongressLink {
   };
 }
 
-export const OKRS_LOCAL_STORAGE_KEY = 'citinsight_okrs_pastas_v1';
+/** Metas gravadas só neste navegador por versões antigas. Servem apenas para envio ao servidor. */
+const METAS_ANTIGAS_STORAGE_KEY = 'citinsight_okrs_pastas_v1';
+/** Última leitura do servidor, usada enquanto ele não responde. */
+const METAS_CACHE_STORAGE_KEY = 'citinsight_metas_servidor_v1';
+const METAS_CODIGO_SESSION_KEY = 'citinsight_metas_codigo';
 export const OKRS_UPDATED_EVENT = 'citinsight-okrs-updated';
 export const OPERACIONAIS_DERIVADOS_STORAGE_KEY = 'citinsight_operacionais_derivados_v1';
 export const OPERACIONAIS_UPDATED_EVENT = 'citinsight-operacionais-updated';
@@ -130,15 +143,28 @@ export function getPastaPorSigla(sigla: string): PastaCatalogoItem {
   );
 }
 
-export function calcularProgressoOkr(okr: OkrSalvoPasta): number {
-  if (okr.krs.length === 0) {
-    return okr.status === 'CONCLUIDO' ? 100 : okr.status === 'EM_ANDAMENTO' ? 50 : 0;
-  }
-  const soma = okr.krs.reduce((acc, kr) => acc + Math.max(0, Math.min(100, kr.progressoPct)), 0);
-  return Math.round(soma / okr.krs.length);
+/** Média dos resultados-chave com progresso informado. Sem nenhum, devolve null em vez de estimar. */
+export function calcularProgressoOkr(okr: OkrSalvoPasta): number | null {
+  const valores = okr.krs
+    .map((kr) => kr.progressoPct)
+    .filter((valor): valor is number => valor !== null)
+    .map((valor) => Math.max(0, Math.min(100, valor)));
+  if (valores.length === 0) return null;
+  return Math.round(valores.reduce((acc, valor) => acc + valor, 0) / valores.length);
 }
 
-/** Modelos de redação, carregados só a pedido. Não representam metas pactuadas nem avanço real. */
+export function calcularProgressoMedio(okrs: OkrSalvoPasta[]): number | null {
+  const valores = okrs.map(calcularProgressoOkr).filter((valor): valor is number => valor !== null);
+  if (valores.length === 0) return null;
+  return Math.round(valores.reduce((acc, valor) => acc + valor, 0) / valores.length);
+}
+
+/** Semestre corrente, no formato já usado nas metas. */
+export function cicloPadrao(data = new Date()): string {
+  return `${data.getFullYear()}-${data.getMonth() < 6 ? 'Q1/Q2' : 'Q3/Q4'}`;
+}
+
+/** Modelos de redação, usados só para preencher o formulário. Não representam metas pactuadas nem avanço real. */
 const OKRS_MODELO: OkrSalvoPasta[] = [
   {
     id: 'seed-sitec-telecom',
@@ -324,30 +350,148 @@ function ehModeloAntigoSemEdicao(okr: OkrSalvoPasta): boolean {
   return (
     modelo !== undefined &&
     okr.atualizadoEm === okr.criadoEm &&
-    okr.krs.some((kr) => kr.progressoPct > 0)
+    okr.krs.some((kr) => (kr.progressoPct ?? 0) > 0)
   );
 }
 
-export function carregarOkrsLocais(): OkrSalvoPasta[] {
-  if (typeof window === 'undefined') return [];
+function lerLista(chave: string): OkrSalvoPasta[] | null {
   try {
-    const raw = window.localStorage.getItem(OKRS_LOCAL_STORAGE_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(parsed)) return [];
-    return (parsed as OkrSalvoPasta[]).filter((okr) => !ehModeloAntigoSemEdicao(okr));
+    const raw = window.localStorage.getItem(chave);
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) ? (parsed as OkrSalvoPasta[]) : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
-function persistirOkrsLocais(lista: OkrSalvoPasta[]): void {
-  if (typeof window === 'undefined') return;
+function gravarLista(chave: string, lista: OkrSalvoPasta[]): void {
   try {
-    window.localStorage.setItem(OKRS_LOCAL_STORAGE_KEY, JSON.stringify(lista));
-    emitirAtualizacaoOkrs();
+    window.localStorage.setItem(chave, JSON.stringify(lista));
   } catch {
-    // Ignora quota/storage indisponível em modo restrito
+    // Sem armazenamento, a lista vale só enquanto a página estiver aberta.
   }
+}
+
+export type SituacaoMetas = 'carregando' | 'atualizada' | 'indisponivel';
+
+export interface EstadoMetas {
+  situacao: SituacaoMetas;
+  /** false quando nenhuma leitura do servidor chegou a este navegador. */
+  conhecidas: boolean;
+  /** false quando o servidor ainda não tem o código da equipe central. */
+  edicaoDisponivel: boolean;
+  podeEditar: boolean;
+}
+
+let metas: OkrSalvoPasta[] | null = lerLista(METAS_CACHE_STORAGE_KEY);
+let situacao: SituacaoMetas = 'carregando';
+let edicaoDisponivel = true;
+let codigo = lerCodigoDaSessao();
+let gravacoes = 0;
+let sincronizacaoEmCurso: Promise<void> | null = null;
+
+function lerCodigoDaSessao(): string | null {
+  try {
+    return window.sessionStorage.getItem(METAS_CODIGO_SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function guardarCodigo(novo: string | null): void {
+  codigo = novo;
+  try {
+    if (novo) window.sessionStorage.setItem(METAS_CODIGO_SESSION_KEY, novo);
+    else window.sessionStorage.removeItem(METAS_CODIGO_SESSION_KEY);
+  } catch {
+    // Sem armazenamento, o código vale só enquanto a página estiver aberta.
+  }
+}
+
+window.addEventListener('storage', (evento) => {
+  if (evento.key !== METAS_CACHE_STORAGE_KEY) return;
+  metas = lerLista(METAS_CACHE_STORAGE_KEY);
+  emitirAtualizacaoOkrs();
+});
+
+function definirMetas(lista: OkrSalvoPasta[]): void {
+  metas = lista;
+  gravarLista(METAS_CACHE_STORAGE_KEY, lista);
+  emitirAtualizacaoOkrs();
+}
+
+export function carregarOkrs(): OkrSalvoPasta[] {
+  return metas ?? [];
+}
+
+export function lerEstadoMetas(): EstadoMetas {
+  return { situacao, conhecidas: metas !== null, edicaoDisponivel, podeEditar: codigo !== null };
+}
+
+async function lerDoServidor(): Promise<void> {
+  situacao = 'carregando';
+  emitirAtualizacaoOkrs();
+  try {
+    let antes: number;
+    let resposta: Awaited<ReturnType<typeof listarMetasApi>>;
+    do {
+      // Uma gravação feita durante a leitura deixaria a resposta desatualizada.
+      antes = gravacoes;
+      resposta = await listarMetasApi();
+    } while (antes !== gravacoes);
+    situacao = 'atualizada';
+    edicaoDisponivel = resposta.edicao_disponivel;
+    definirMetas(resposta.metas);
+  } catch {
+    situacao = 'indisponivel';
+    emitirAtualizacaoOkrs();
+  }
+}
+
+export function sincronizarMetas(): Promise<void> {
+  sincronizacaoEmCurso ??= lerDoServidor().finally(() => {
+    sincronizacaoEmCurso = null;
+  });
+  return sincronizacaoEmCurso;
+}
+
+/** Confere o código no servidor e o mantém só nesta aba do navegador. */
+export async function entrarComoEquipeCentral(informado: string): Promise<void> {
+  const limpo = informado.trim();
+  await conferirCodigoMetasApi(limpo);
+  guardarCodigo(limpo);
+  emitirAtualizacaoOkrs();
+}
+
+export function sairDaEquipeCentral(): void {
+  guardarCodigo(null);
+  emitirAtualizacaoOkrs();
+}
+
+async function gravar<T>(operacao: (codigoAtual: string) => Promise<T>): Promise<T> {
+  if (!codigo) {
+    throw new ErroMetas('Só a equipe central edita as metas. Informe o código para salvar.', 401);
+  }
+  try {
+    return await operacao(codigo);
+  } catch (erro) {
+    const status = erro instanceof ErroMetas ? erro.status : null;
+    if (status === 401) sairDaEquipeCentral();
+    // Conflito, meta excluída ou resposta perdida: mostra o que está de fato no servidor.
+    if (status === 409 || status === 404 || status === null) void sincronizarMetas();
+    throw erro;
+  } finally {
+    gravacoes += 1;
+  }
+}
+
+function paraSalvar(okr: OkrSalvoPasta, versao: number | null): MetaParaSalvar {
+  const { id, pastaNome, pastaTipo, criadoEm, atualizadoEm, ...dados } = okr;
+  return { ...dados, versao };
+}
+
+export function mensagemDeErro(erro: unknown): string {
+  return erro instanceof Error ? erro.message : 'Não foi possível salvar.';
 }
 
 export interface NovoOkrInput {
@@ -367,14 +511,13 @@ export interface NovoOkrInput {
   congressLink?: CongressLink;
   krs: Array<{
     descricao: string;
-    progressoPct?: number;
-    metaTexto?: string;
+    progressoPct?: number | null;
+    metaTexto?: string | null;
     baselineTexto?: string | null;
   }>;
 }
 
-export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
-  const atual = carregarOkrsLocais();
+export async function salvarOkr(input: NovoOkrInput): Promise<OkrSalvoPasta> {
   const pasta = getPastaPorSigla(input.pastaSigla);
   const agora = new Date().toISOString();
   const novo: OkrSalvoPasta = {
@@ -383,7 +526,7 @@ export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
     pastaNome: pasta.nome,
     pastaTipo: pasta.tipo,
     objetivo: input.objetivo.trim(),
-    cicloReferencia: input.cicloReferencia?.trim() || '2026-Q1/Q2',
+    cicloReferencia: input.cicloReferencia?.trim() || cicloPadrao(),
     status: input.status ?? 'PLANEJADO',
     origem: input.origem,
     indiceOrigem: input.indiceOrigem ?? null,
@@ -413,45 +556,57 @@ export function salvarOkrLocal(input: NovoOkrInput): OkrSalvoPasta {
     criadoEm: agora,
     atualizadoEm: agora,
   };
-  persistirOkrsLocais([novo, ...atual]);
-  return novo;
+  const salva = await gravar((c) => salvarMetaApi(novo.id, paraSalvar(novo, null), c));
+  definirMetas([salva, ...carregarOkrs().filter((item) => item.id !== salva.id)]);
+  return salva;
 }
 
-export function atualizarOkrLocal(
+export async function atualizarOkr(
   id: string,
-  patch: Partial<Omit<OkrSalvoPasta, 'id' | 'criadoEm'>>
-): OkrSalvoPasta[] {
-  const atual = carregarOkrsLocais();
-  const agora = new Date().toISOString();
-  const proximo = atual.map((item) => {
-    if (item.id !== id) return item;
-    const pasta = patch.pastaSigla ? getPastaPorSigla(patch.pastaSigla) : null;
-    return {
-      ...item,
-      ...patch,
-      pastaSigla: pasta ? pasta.sigla : item.pastaSigla,
-      pastaNome: pasta ? pasta.nome : item.pastaNome,
-      pastaTipo: pasta ? pasta.tipo : item.pastaTipo,
-      atualizadoEm: agora,
-    };
-  });
-  persistirOkrsLocais(proximo);
-  return proximo;
+  patch: Partial<Omit<OkrSalvoPasta, 'id' | 'versao' | 'criadoEm'>>,
+  versaoLida?: number | null
+): Promise<void> {
+  const atual = carregarOkrs().find((item) => item.id === id);
+  if (!atual) throw new ErroMetas('Esta meta foi excluída.', 404);
+  const versao = versaoLida ?? atual.versao;
+  if (!versao) throw new ErroMetas('Esta meta só pode ser consultada nesta tela.', null);
+  const salva = await gravar((c) => salvarMetaApi(id, paraSalvar({ ...atual, ...patch }, versao), c));
+  definirMetas(carregarOkrs().map((item) => (item.id === id ? salva : item)));
 }
 
-export function excluirOkrLocal(id: string): OkrSalvoPasta[] {
-  const proximo = carregarOkrsLocais().filter((item) => item.id !== id);
-  persistirOkrsLocais(proximo);
-  return proximo;
+export async function excluirOkr(id: string): Promise<void> {
+  const versao = carregarOkrs().find((item) => item.id === id)?.versao;
+  if (!versao) throw new ErroMetas('Esta meta só pode ser consultada nesta tela.', null);
+  await gravar((c) => excluirMetaApi(id, versao, c));
+  definirMetas(carregarOkrs().filter((item) => item.id !== id));
 }
 
-/** Acrescenta os modelos que ainda não estão na lista, sem apagar metas existentes. */
-export function carregarOkrsModelo(): OkrSalvoPasta[] {
-  const atuais = carregarOkrsLocais();
-  const ids = new Set(atuais.map((okr) => okr.id));
-  const proximo = [...atuais, ...OKRS_MODELO.filter((okr) => !ids.has(okr.id))];
-  persistirOkrsLocais(proximo);
-  return proximo;
+/** Modelo de redação para preencher o formulário. Nada é gravado até a equipe central salvar. */
+export function obterModeloOkr(pastaSigla: string): OkrSalvoPasta | null {
+  return OKRS_MODELO.find((okr) => okr.pastaSigla === pastaSigla) ?? null;
+}
+
+/** Metas que ficaram só neste navegador, sem os exemplos que nunca foram editados. */
+export function listarMetasDoNavegador(): OkrSalvoPasta[] {
+  return (lerLista(METAS_ANTIGAS_STORAGE_KEY) ?? []).filter((okr) => !ehModeloAntigoSemEdicao(okr));
+}
+
+/** Envia uma meta do navegador ao servidor e só então a retira daqui. */
+export async function enviarMetaDoNavegador(id: string): Promise<void> {
+  const meta = listarMetasDoNavegador().find((item) => item.id === id);
+  if (!meta) return;
+  try {
+    const salva = await gravar((c) => salvarMetaApi(id, paraSalvar(meta, null), c));
+    definirMetas([salva, ...carregarOkrs()]);
+  } catch (erro) {
+    // 409 aqui significa que um envio anterior já chegou ao servidor.
+    if (!(erro instanceof ErroMetas) || erro.status !== 409) throw erro;
+  }
+  gravarLista(
+    METAS_ANTIGAS_STORAGE_KEY,
+    listarMetasDoNavegador().filter((item) => item.id !== id)
+  );
+  emitirAtualizacaoOkrs();
 }
 
 function emitirAtualizacaoOperacionais(): void {

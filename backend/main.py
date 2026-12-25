@@ -30,6 +30,7 @@ from .models import (
     Secretaria,
     VinculoOperacionalEstrategico,
 )
+from .metas import router as metas_router
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
     BASES_PUBLICAS_ONDA1,
@@ -637,6 +638,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(metas_router)
 
 
 @app.get("/", tags=["Health"])

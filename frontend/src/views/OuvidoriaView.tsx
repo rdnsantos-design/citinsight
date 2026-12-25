@@ -23,7 +23,7 @@ import {
 } from '../data/ouvidoria2025Data';
 import {
   OKRS_UPDATED_EVENT,
-  carregarOkrsLocais,
+  carregarOkrs,
   getPastaPorSigla,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
@@ -50,10 +50,10 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
   const [buscaMatriz, setBuscaMatriz] = useState('');
   const [filtroStatusOkr, setFiltroStatusOkr] = useState<FiltroStatusOkr>('TODOS');
   const [filtroPastaMatriz, setFiltroPastaMatriz] = useState<string>('TODAS');
-  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrsLocais());
+  const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
 
   useEffect(() => {
-    const sync = () => setOkrs(carregarOkrsLocais());
+    const sync = () => setOkrs(carregarOkrs());
     window.addEventListener(OKRS_UPDATED_EVENT, sync);
     window.addEventListener('storage', sync);
     return () => {
