@@ -369,7 +369,11 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
             )}
           </div>
           <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
-            {primeiroPonto?.valorBase !== null && ultimoPonto?.valorBase !== null && primeiroPonto && ultimoPonto
+            {variacaoPeriodo &&
+            primeiroPonto &&
+            ultimoPonto &&
+            primeiroPonto.valorBase !== null &&
+            ultimoPonto.valorBase !== null
               ? `${indicadorMeta.format(primeiroPonto.valorBase)} → ${indicadorMeta.format(ultimoPonto.valorBase)}`
               : 'Série insuficiente para delta'}
           </p>
@@ -507,13 +511,13 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
           <div className="flex items-start gap-2.5 p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600">
             <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <p>
-              <strong>Lacunas preservadas (sem interpolação):</strong> não há fonte oficial
-              carregada para os anos{' '}
+              <strong>Lacunas preservadas (sem estimativa):</strong> não há dado carregado no
+              CitInsight para os anos{' '}
               <span className="font-mono font-medium text-slate-800">
                 {anosSemColeta.join(', ')}
               </span>{' '}
-              neste indicador (ex.: ciclos bienais do IDEB em 2019, 2021 e 2023 ou exercício DCA
-              2024 ainda em consolidação pela STN).
+              neste indicador. A lacuna pode ser do próprio calendário oficial (o IDEB só sai em
+              anos ímpares) ou de carga ainda pendente da fonte.
             </p>
           </div>
         )}

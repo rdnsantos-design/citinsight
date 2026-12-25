@@ -739,23 +739,26 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
     },
 ]
 
-def listar_medicoes_referencia(
+# Marca as medições digitadas no seed: referência inicial ainda não conferida no arquivo oficial.
+# A ingestão oficial (ETL) sobrescreve o registro e grava "validado".
+STATUS_SEED_A_CONFIRMAR = "a_confirmar"
+
+
+def gerar_medicoes_ano_base_seed(
     item_municipio: dict[str, Any],
 ) -> list[tuple[str, int, float]]:
-    """Retorna `(indicador_codigo, ano_competencia, valor)` da base inicial, sem criar outros anos.
+    """Retorna `(indicador_codigo, ano_referencia, valor)` somente para o ano-base de cada indicador.
 
-    Cada indicador tem somente o ano de competência carregado. Os demais anos ficam ausentes até
-    a ingestão de uma fonte oficial.
+    Anos anteriores nunca são estimados: sem carga oficial, permanecem ausentes (`null`).
     """
-    return [
-        (
-            ind_codigo,
-            int(INDICADORES_PUBLICOS_META.get(ind_codigo, {}).get("ano_competencia_padrao", 2023)),
-            round(float(valor), 2),
-        )
-        for ind_codigo, valor in item_municipio["medicoes"].items()
-        if valor is not None
-    ]
+    registros: list[tuple[str, int, float]] = []
+    for ind_codigo, valor_atual in item_municipio["medicoes"].items():
+        if valor_atual is None:
+            continue
+        meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
+        ano_base = int(meta.get("ano_competencia_padrao", 2023))
+        registros.append((ind_codigo, ano_base, round(float(valor_atual), 2)))
+    return registros
 
 
 def classificar_confianca_amostral(

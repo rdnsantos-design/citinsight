@@ -36,10 +36,11 @@ from .services.benchmark import (
     FONTE_POPULACAO_PADRAO,
     INDICADORES_PUBLICOS_META,
     MUNICIPIOS_PUBLICOS_SEED,
+    STATUS_SEED_A_CONFIRMAR,
     calcular_benchmark_faixa,
     calcular_serie_historica,
     classificar_confianca_amostral,
-    listar_medicoes_referencia,
+    gerar_medicoes_ano_base_seed,
 )
 from .services.governanca import (
     MUNICIPIO_IBGE_JOINVILLE,
@@ -286,7 +287,8 @@ def seed_municipios(db: Session) -> None:
                 fonte=FONTE_POPULACAO_PADRAO,
             )
 
-        # Popula o ano de competência de cada indicador apenas quando ainda não existe no banco.
+        # Popula somente o ano-base, e apenas para combinações ainda inexistentes no banco.
+        # Anos anteriores dependem de carga oficial e nunca são estimados.
         existentes_mun = {
             (row.indicador_codigo, row.ano_referencia)
             for row in db.query(
@@ -296,7 +298,7 @@ def seed_municipios(db: Session) -> None:
             .all()
         }
         agora = datetime.now(timezone.utc)
-        for ind_codigo, ano_ref, valor in listar_medicoes_referencia(item):
+        for ind_codigo, ano_ref, valor in gerar_medicoes_ano_base_seed(item):
             if (ind_codigo, ano_ref) in existentes_mun:
                 continue
             meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
@@ -307,7 +309,7 @@ def seed_municipios(db: Session) -> None:
                     ano_referencia=ano_ref,
                     valor=float(valor),
                     fonte=str(meta.get("fonte_padrao", "Dados Abertos Públicos")),
-                    status_workflow="validado",
+                    status_workflow=STATUS_SEED_A_CONFIRMAR,
                     atualizado_em=agora,
                 )
             )

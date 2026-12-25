@@ -590,19 +590,24 @@ def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
     assert baixa["seguro_fepese"] is False
 
 
-def test_serie_historica_base_inicial_tem_so_o_ano_de_competencia() -> None:
-    """Garante que a base inicial não cria anos sem fonte (só 2023 no IDEB)."""
+def test_seed_nao_estima_anos_anteriores_ao_ano_base() -> None:
+    """Garante que o seed só grava o ano-base e que a série histórica mantém lacunas como None."""
     from backend.services.benchmark import (
+        INDICADORES_PUBLICOS_META,
         MUNICIPIOS_PUBLICOS_SEED,
         calcular_serie_historica,
-        listar_medicoes_referencia,
+        gerar_medicoes_ano_base_seed,
     )
 
     na_faixa = [m for m in MUNICIPIOS_PUBLICOS_SEED if 500_000 <= m["populacao_2024"] <= 1_000_000]
     meds_ideb: dict[int, dict[str, float | None]] = {}
-    for m in na_faixa:
-        for ind, ano, val in listar_medicoes_referencia(m):
-            if ind == "IDEB_ANOS_INICIAIS":
+    for m in MUNICIPIOS_PUBLICOS_SEED:
+        registros = gerar_medicoes_ano_base_seed(m)
+        assert len(registros) == sum(v is not None for v in m["medicoes"].values())
+        for ind, ano, val in registros:
+            assert ano == INDICADORES_PUBLICOS_META[ind]["ano_competencia_padrao"]
+            assert val == pytest.approx(m["medicoes"][ind])
+            if ind == "IDEB_ANOS_INICIAIS" and m in na_faixa:
                 meds_ideb.setdefault(ano, {})[m["codigo_ibge"]] = val
 
     serie_ideb = calcular_serie_historica(
@@ -614,11 +619,7 @@ def test_serie_historica_base_inicial_tem_so_o_ano_de_competencia() -> None:
         ano_fim=2024,
     )
     por_ano = {p["ano"]: p for p in serie_ideb["serie"]}
-    assert por_ano[2019]["valor_base"] is None
-    assert por_ano[2020]["valor_base"] is None and por_ano[2020]["n_municipios_calculo"] == 0
-    assert por_ano[2021]["valor_base"] is None
-    assert por_ano[2022]["valor_base"] is None
     assert por_ano[2023]["valor_base"] == pytest.approx(6.9, abs=0.01)
-    assert por_ano[2024]["valor_base"] is None
-
-
+    for ano in (2019, 2020, 2021, 2022, 2024):
+        assert por_ano[ano]["valor_base"] is None
+        assert por_ano[ano]["n_municipios_calculo"] == 0

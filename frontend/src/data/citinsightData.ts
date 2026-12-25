@@ -811,6 +811,10 @@ export function classificarStatusKr(kr: KeyResult): OkrStatus {
   return 'critico';
 }
 
+/**
+ * Medições locais de contingência (API indisponível): somente o ano-base de cada indicador.
+ * Anos anteriores nunca são estimados; sem carga oficial, permanecem ausentes.
+ */
 export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMedicao[] {
   const rows: ApiMedicao[] = [];
   const timestamp = '2025-11-15T12:00:00Z';
@@ -831,7 +835,6 @@ export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMe
     for (const meta of INDICADORES_PUBLICOS) {
       const valAtual = m[meta.key];
       if (valAtual === null || !Number.isFinite(valAtual)) continue;
-      // Só o ano de competência tem fonte. Os demais anos ficam ausentes até a carga oficial.
       rows.push({
         id: idCounter++,
         codigo_ibge: m.codigo_ibge,
@@ -839,7 +842,7 @@ export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMe
         ano_referencia: meta.anoCompetencia,
         valor: valAtual,
         fonte: `${meta.fonte} · Dados Abertos`,
-        status_workflow: 'consolidado_local',
+        status_workflow: 'a_confirmar',
         atualizado_em: timestamp,
       });
     }

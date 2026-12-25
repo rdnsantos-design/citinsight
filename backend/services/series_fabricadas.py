@@ -58,6 +58,10 @@ _HISTORICO_FATORES_ANUAIS: dict[str, dict[int, float]] = {
 }
 
 
+# Juiz de Fora usou um código IBGE errado, e as linhas desse código podem continuar no banco.
+_CODIGO_IBGE_ANTIGO = {"3136702": "3136700"}
+
+
 def _calcular_valores_fabricados(
     item_municipio: dict[str, Any],
 ) -> list[tuple[str, int, float]]:
@@ -95,9 +99,14 @@ def _calcular_valores_fabricados(
 
 @lru_cache(maxsize=1)
 def _indice_valores_fabricados() -> dict[tuple[str, str, int], float]:
+    com_codigo_antigo = [
+        {**item, "codigo_ibge": _CODIGO_IBGE_ANTIGO[item["codigo_ibge"]]}
+        for item in MUNICIPIOS_PUBLICOS_SEED
+        if item["codigo_ibge"] in _CODIGO_IBGE_ANTIGO
+    ]
     return {
         (item["codigo_ibge"], ind_codigo, ano): valor
-        for item in MUNICIPIOS_PUBLICOS_SEED
+        for item in [*MUNICIPIOS_PUBLICOS_SEED, *com_codigo_antigo]
         for ind_codigo, ano, valor in _calcular_valores_fabricados(item)
     }
 

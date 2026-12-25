@@ -6,8 +6,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from backend.services.benchmark import MUNICIPIOS_PUBLICOS_SEED, listar_medicoes_referencia
+from backend.services.benchmark import (
+    INDICADORES_PUBLICOS_META,
+    MUNICIPIOS_PUBLICOS_SEED,
+    gerar_medicoes_ano_base_seed,
+)
 from backend.services.series_fabricadas import (
+    _calcular_valores_fabricados,
     eh_medicao_fabricada,
     remover_medicoes_fabricadas,
 )
@@ -28,6 +33,23 @@ def test_reconhece_valores_que_o_seed_antigo_gravava() -> None:
     assert eh_medicao_fabricada(_medicao(2021, 6.7))
 
 
+def test_reconhece_linhas_do_codigo_ibge_antigo_de_juiz_de_fora() -> None:
+    juiz_de_fora = next(m for m in MUNICIPIOS_PUBLICOS_SEED if m["codigo_ibge"] == "3136702")
+    antiga = {**juiz_de_fora, "codigo_ibge": "3136700"}
+    linhas = _calcular_valores_fabricados(antiga)
+    assert linhas
+    for indicador, ano, valor in linhas:
+        assert eh_medicao_fabricada(
+            SimpleNamespace(
+                codigo_ibge="3136700",
+                indicador_codigo=indicador,
+                ano_referencia=ano,
+                valor=valor,
+                fonte=INDICADORES_PUBLICOS_META[indicador]["fonte_padrao"],
+            )
+        )
+
+
 def test_preserva_ano_de_competencia_valor_oficial_e_outra_fonte() -> None:
     reais = [
         _medicao(2023, 6.9),
@@ -39,7 +61,7 @@ def test_preserva_ano_de_competencia_valor_oficial_e_outra_fonte() -> None:
 
 def test_base_inicial_tem_um_ano_por_indicador() -> None:
     for municipio in MUNICIPIOS_PUBLICOS_SEED:
-        linhas = listar_medicoes_referencia(municipio)
+        linhas = gerar_medicoes_ano_base_seed(municipio)
         assert len({ind for ind, _, _ in linhas}) == len(linhas)
 
 
