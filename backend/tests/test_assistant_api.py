@@ -125,6 +125,8 @@ class TestAssistantServiceFallback(unittest.TestCase):
     def test_system_prompt_exige_pastas_e_transparencia_null(self) -> None:
         self.assertIn("Pastas", SYSTEM_PROMPT)
         self.assertIn("null", SYSTEM_PROMPT)
+        self.assertIn('NUNCA escreva a palavra "null"', SYSTEM_PROMPT)
+        self.assertIn("dado não disponível", SYSTEM_PROMPT)
 
     def test_rota_assistant_chat_registrada_em_main(self) -> None:
         main_path = pathlib.Path(__file__).resolve().parents[1] / "main.py"
