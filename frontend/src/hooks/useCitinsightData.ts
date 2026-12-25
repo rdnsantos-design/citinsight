@@ -19,6 +19,13 @@ const CACHE_KEY = 'citinsight_joinville_snapshot_v5';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 
+/** Emitido quando o servidor volta a responder, para que cada tela recarregue seus dados. */
+export const SERVIDOR_CONECTADO_EVENT = 'citinsight-servidor-conectado';
+
+// O servidor pode levar cerca de um minuto para iniciar depois de um período sem uso.
+const INTERVALO_TENTATIVA_MS = 8_000;
+const TENTATIVAS_AUTOMATICAS = 12;
+
 interface CachedSnapshot {
   municipios: MunicipioBenchmark[];
   medicoes: ApiMedicao[];
@@ -65,6 +72,7 @@ export function useCitinsightData() {
   );
   const [lastSyncLabel, setLastSyncLabel] = useState<string>(initial.syncedAt);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [reconectando, setReconectando] = useState<boolean>(true);
 
   const syncWithApi = useCallback(async () => {
     setIsRefreshing(true);
@@ -136,6 +144,36 @@ export function useCitinsightData() {
     void syncWithApi();
   }, [syncWithApi]);
 
+  useEffect(() => {
+    if (mode === 'live') window.dispatchEvent(new CustomEvent(SERVIDOR_CONECTADO_EVENT));
+  }, [mode]);
+
+  useEffect(() => {
+    if (mode !== 'offline' || !reconectando) return;
+    let cancelado = false;
+    let relogio: number;
+    let restantes = TENTATIVAS_AUTOMATICAS;
+    const agendar = () => {
+      relogio = window.setTimeout(async () => {
+        restantes -= 1;
+        const conectou = await syncWithApi();
+        if (conectou || cancelado) return;
+        if (restantes > 0) agendar();
+        else setReconectando(false);
+      }, INTERVALO_TENTATIVA_MS);
+    };
+    agendar();
+    return () => {
+      cancelado = true;
+      window.clearTimeout(relogio);
+    };
+  }, [mode, reconectando, syncWithApi]);
+
+  const tentarReconectar = useCallback(() => {
+    setReconectando(true);
+    void syncWithApi();
+  }, [syncWithApi]);
+
   return {
     mode,
     etlTokenRequerido,
@@ -144,6 +182,8 @@ export function useCitinsightData() {
     auditoriaOnda1,
     lastSyncLabel,
     isRefreshing,
+    reconectando,
+    tentarReconectar,
     syncWithApi,
   };
 }

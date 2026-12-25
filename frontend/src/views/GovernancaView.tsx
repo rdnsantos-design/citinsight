@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, ArrowUpRight, BookmarkPlus, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
+import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
+import { AvisoServidor } from '../components/AvisoServidor';
 import {
   ApiBenchmarkFaixaResponse,
   ApiGovernancaPrefeitaOverview,
@@ -91,10 +93,14 @@ function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
 }
 
 interface GovernancaViewProps {
+  servidorConectado: boolean;
   onNavigateOkrs?: (pastaSigla?: string) => void;
 }
 
-export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }) => {
+export const GovernancaView: React.FC<GovernancaViewProps> = ({
+  servidorConectado,
+  onNavigateOkrs,
+}) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
   const [pastaConsultorAtiva, setPastaConsultorAtiva] = useState<string>(
@@ -107,6 +113,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
   const [benchmarkFaixa, setBenchmarkFaixa] = useState<ApiBenchmarkFaixaResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [erroCarga, setErroCarga] = useState<string | null>(null);
+  const [usandoBaseApoio, setUsandoBaseApoio] = useState<boolean>(false);
   const [erroMatriz, setErroMatriz] = useState<string | null>(null);
 
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
@@ -229,9 +236,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
       if (overviewRes.status === 'fulfilled' && secretariasRes.status === 'fulfilled') {
         setOverview(overviewRes.value);
         setSecretarias(secretariasRes.value);
+        setUsandoBaseApoio(false);
       } else {
         setOverview(buildPrefeitaOverviewLocalFallback());
         setSecretarias(buildSecretariasResumoLocalFallback());
+        setUsandoBaseApoio(true);
         setErroCarga(null);
       }
 
@@ -254,6 +263,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
 
   useEffect(() => {
     void carregarGovernanca();
+    window.addEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
+    return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
   }, [carregarGovernanca]);
 
   const abrirPastaDetalhe = useCallback((sigla: string) => {
@@ -361,6 +372,10 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({ onNavigateOkrs }
 
   return (
     <div className="space-y-6">
+      {servidorConectado && usandoBaseApoio && (
+        <AvisoServidor tentando={loading} onTentar={() => void carregarGovernanca()} />
+      )}
+
       {/* Cabeçalho */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>

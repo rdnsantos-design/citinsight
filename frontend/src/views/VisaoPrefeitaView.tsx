@@ -30,6 +30,8 @@ import { MATRIZ_UNIFICADA_RESUMO } from '../data/matrizUnificadaData';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
+import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
+import { AvisoServidor } from '../components/AvisoServidor';
 import { OKRS_UPDATED_EVENT } from '../data/okrsLocalStore';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import {
@@ -42,6 +44,7 @@ import {
 import { getIndiceLabel } from '../utils/indiceLabels';
 
 interface VisaoPrefeitaViewProps {
+  servidorConectado: boolean;
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
@@ -133,6 +136,7 @@ function formatarValor(valor: number | null, unidade: string): string {
 }
 
 export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
+  servidorConectado,
   onSelectIndice,
   onSelectPasta,
   onNavigateIndicesTab,
@@ -194,6 +198,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
   useEffect(() => {
     void carregarVisao();
+    window.addEventListener(SERVIDOR_CONECTADO_EVENT, carregarVisao);
+    return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, carregarVisao);
   }, [carregarVisao]);
 
   useEffect(() => {
@@ -252,6 +258,10 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
     <div className="space-y-6">
       {/* ==================== VISUALIZAÇÃO EM TELA (OCULTA NA IMPRESSÃO) ==================== */}
       <div className="space-y-6 pt-2 sm:pt-3 print:hidden">
+        {/* Sem conexão geral, o aviso já aparece no topo da página. */}
+        {servidorConectado && usandoFallbackLocal && (
+          <AvisoServidor tentando={loading} onTentar={() => void carregarVisao()} />
+        )}
         {/* Cabeçalho */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="pt-0.5">
@@ -1104,6 +1114,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                       Administração {pasta.tipo === 'DIRETA' ? 'Direta' : 'Indireta'} · Emitido em{' '}
                       <span className="font-mono">{dataEmissao}</span>
                     </p>
+                    {usandoFallbackLocal && (
+                      <p className="mt-1 text-xs font-semibold text-rose-700">
+                        Emitido sem conexão com o servidor: números de uma base de apoio, não
+                        confirmados.
+                      </p>
+                    )}
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-[11px] text-slate-500">Semáforo Executivo</p>
