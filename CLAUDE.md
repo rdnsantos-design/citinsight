@@ -35,7 +35,7 @@ Nunca commitar, exibir valores nem expor no frontend. Se faltar alguma, informar
 | `GEMINI_MODEL` | Opcional: troca o modelo do Gemini sem mudar o código. Padrão: `gemini-3.5-flash-lite`. O Google retira modelos antigos; quando isso acontece, o assistente cai na resposta determinística. |
 | `ETL_ADMIN_TOKEN` | Protege o disparo de ETL pelo cabeçalho `X-ETL-Token`. Leituras seguem abertas. |
 | `METAS_CODIGO` | Código da equipe central que edita as metas, enviado em `X-Metas-Codigo`. Mínimo de 12 caracteres; sem ele, a edição fica desativada. |
-| `ASSISTENTE_CODIGO` | Código para usar o assistente, enviado em `X-Assistente-Codigo`. Mínimo de 12 caracteres; sem ele, o assistente fica desativado no servidor publicado e livre no SQLite local. |
+| `ASSISTENTE_CODIGO` | Código para usar o assistente e ler as metas, enviado em `X-Assistente-Codigo`. Mínimo de 12 caracteres; sem ele, os dois ficam fechados no servidor publicado e livres no SQLite local. `METAS_CODIGO` também abre a leitura das metas. |
 | `VITE_API_URL` | Endereço público da API usado pelo frontend. Não é segredo. |
 
 ## 4. Comandos de verificação

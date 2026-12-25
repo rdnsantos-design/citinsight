@@ -32,6 +32,7 @@ import {
   type OkrOrigemLocal,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
+import { AcessoLeitura } from '../components/metas/AcessoLeitura';
 import {
   AcessoMetas,
   ControleProgresso,
@@ -443,7 +444,9 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         {!modalAberto && <ErroAoSalvarMeta mensagem={erro} />}
       </div>
 
-      {situacao !== 'atualizada' && (
+      <AcessoLeitura />
+
+      {situacao !== 'atualizada' && situacao !== 'sem_codigo' && (
         <div
           role="status"
           className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950"
@@ -572,7 +575,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Lista Detalhada ({okrsFiltrados.length})
+              Lista Detalhada ({conhecidas ? okrsFiltrados.length : '—'})
             </button>
           </div>
 

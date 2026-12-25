@@ -27,6 +27,7 @@ import {
   getPastaPorSigla,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
+import { useEstadoMetas } from '../components/metas/AcessoMetas';
 import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
 
 export interface OuvidoriaViewProps {
@@ -50,6 +51,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
   const [buscaMatriz, setBuscaMatriz] = useState('');
   const [filtroStatusOkr, setFiltroStatusOkr] = useState<FiltroStatusOkr>('TODOS');
   const [filtroPastaMatriz, setFiltroPastaMatriz] = useState<string>('TODAS');
+  const { conhecidas } = useEstadoMetas();
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
 
   useEffect(() => {
@@ -568,13 +570,13 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
 
             <div className="flex items-center gap-4 text-xs tabular-nums shrink-0">
               <span className="text-emerald-800 font-semibold">
-                {totaisMatriz.comOkr} atacadas por OKR
+                {conhecidas ? totaisMatriz.comOkr : '—'} atacadas por OKR
               </span>
               <span aria-hidden="true" className="text-slate-300">
                 ·
               </span>
               <span className="text-rose-800 font-semibold">
-                {totaisMatriz.semOkr} sem OKR ativo
+                {conhecidas ? totaisMatriz.semOkr : '—'} sem OKR ativo
               </span>
             </div>
           </div>
@@ -590,8 +592,8 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                 {(
                   [
                     ['TODOS', `Todas (${totaisMatriz.total})`],
-                    ['SEM_OKR', `Sem OKR ativo (${totaisMatriz.semOkr})`],
-                    ['COM_OKR', `Atacado por OKR (${totaisMatriz.comOkr})`],
+                    ['SEM_OKR', `Sem OKR ativo (${conhecidas ? totaisMatriz.semOkr : '—'})`],
+                    ['COM_OKR', `Atacado por OKR (${conhecidas ? totaisMatriz.comOkr : '—'})`],
                   ] as const
                 ).map(([valor, rotulo]) => (
                   <button
@@ -710,7 +712,11 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                     </td>
 
                     <td className="py-3.5 px-3 min-w-[200px]">
-                      {item.atacadoPorOkr ? (
+                      {!conhecidas ? (
+                        <p className="text-[11px] text-slate-500">
+                          Metas não carregadas. Veja em Metas e Projetos.
+                        </p>
+                      ) : item.atacadoPorOkr ? (
                         <div className="space-y-1">
                           <div className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

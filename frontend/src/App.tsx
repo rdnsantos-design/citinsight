@@ -21,7 +21,8 @@ import {
 } from './data/indicesCatalogoHome';
 import { AvisoServidor } from './components/AvisoServidor';
 import { EtlPanelView } from './components/EtlPanelView';
-import { sincronizarMetas } from './data/okrsLocalStore';
+import { sincronizarComCodigo, sincronizarMetas } from './data/okrsLocalStore';
+import { CODIGO_ACESSO_EVENT } from './services/api';
 import { SERVIDOR_CONECTADO_EVENT, useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
 
@@ -53,8 +54,13 @@ function AppShell() {
   useEffect(() => {
     void sincronizarMetas();
     const aoConectar = () => void sincronizarMetas();
+    const aoInformarCodigo = () => void sincronizarComCodigo();
     window.addEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
-    return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
+    window.addEventListener(CODIGO_ACESSO_EVENT, aoInformarCodigo);
+    return () => {
+      window.removeEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
+      window.removeEventListener(CODIGO_ACESSO_EVENT, aoInformarCodigo);
+    };
   }, []);
 
   const handleSelectSection = (section: NavSection) => {

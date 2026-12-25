@@ -359,6 +359,8 @@ export interface ApiPrefeitaSemaforoPasta {
 }
 
 export interface ApiGovernancaPrefeitaOverview {
+  /** true quando o servidor escondeu o texto das metas por falta de código. */
+  metas_ocultas?: boolean;
   municipio_ibge: string;
   municipio_nome: string;
   uf: string;
@@ -408,7 +410,9 @@ export async function getGovernancaSecretariaDetalhe(sigla: string): Promise<Api
 }
 
 export async function getGovernancaPrefeitaOverview(): Promise<ApiGovernancaPrefeitaOverview> {
-  return fetchJson<ApiGovernancaPrefeitaOverview>('/api/v1/governanca/prefeita-overview');
+  return fetchJson<ApiGovernancaPrefeitaOverview>('/api/v1/governanca/prefeita-overview', {
+    headers: cabecalhoCodigoAcesso(),
+  });
 }
 
 export type NivelImpactoOperacional = 'ALTO' | 'MEDIO' | 'BAIXO';
@@ -590,7 +594,9 @@ export async function getOkrs(filtros?: {
     params.set('ciclo', filtros.ciclo.trim());
   }
   const query = params.toString();
-  return fetchJson<ApiOkr[]>(`/api/v1/okrs${query ? `?${query}` : ''}`);
+  return fetchJson<ApiOkr[]>(`/api/v1/okrs${query ? `?${query}` : ''}`, {
+    headers: cabecalhoCodigoAcesso(),
+  });
 }
 
 export async function getOkrsMatriz(ciclo?: string): Promise<ApiOkrMatriz> {
@@ -1259,6 +1265,8 @@ export class ErroAssistente extends Error {
   }
 }
 
+/** Avisa as telas que um código de acesso foi informado. */
+export const CODIGO_ACESSO_EVENT = 'citinsight-codigo-acesso';
 const ASSISTENTE_CODIGO_SESSION_KEY = 'citinsight_assistente_codigo';
 let codigoAssistente = lerCodigoAssistente();
 
@@ -1278,6 +1286,21 @@ export function guardarCodigoAssistente(codigo: string | null): void {
   } catch {
     // Sem armazenamento, o código vale só enquanto a página estiver aberta.
   }
+  if (codigo) window.dispatchEvent(new Event(CODIGO_ACESSO_EVENT));
+}
+
+let codigoEdicaoMetas: string | null = null;
+
+export function definirCodigoEdicaoMetas(codigo: string | null): void {
+  codigoEdicaoMetas = codigo;
+}
+
+/** O código do consultor também abre a leitura das metas, assim como o da equipe central. */
+export function cabecalhoCodigoAcesso(): Record<string, string> {
+  return {
+    ...(codigoAssistente ? { 'X-Assistente-Codigo': encodeURIComponent(codigoAssistente) } : {}),
+    ...(codigoEdicaoMetas ? { 'X-Metas-Codigo': encodeURIComponent(codigoEdicaoMetas) } : {}),
+  };
 }
 
 export async function enviarPerguntaAssistente(
@@ -1307,9 +1330,7 @@ export async function enviarPerguntaAssistente(
       signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
-        ...(codigoAssistente
-          ? { 'X-Assistente-Codigo': encodeURIComponent(codigoAssistente) }
-          : {}),
+        ...cabecalhoCodigoAcesso(),
       },
       body: JSON.stringify(corpo),
     });
