@@ -3,6 +3,7 @@ import { ArrowRight, Building2, Compass, Search, X } from 'lucide-react';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 import { useEstadoMetas } from '../components/metas/AcessoMetas';
 import { useCobrancas } from '../data/cobrancasStore';
+import { useImplantacao } from '../data/implantacaoStore';
 import { CONSULTORES_POR_PASTA } from '../data/consultores';
 import {
   calcularLacunasOperacionais,
@@ -28,6 +29,7 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
   const [filtro, setFiltro] = useState<FiltroPastasSecretario>('TODAS');
   const { conhecidas } = useEstadoMetas();
   const { cobrancas } = useCobrancas();
+  const { implantacao } = useImplantacao();
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
 
   useEffect(() => {
@@ -60,6 +62,24 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
     });
   }, [lacunas, okrs]);
 
+  /** O que a prefeita espera de cada Pasta: metas a confirmar e cobranças sem resposta. */
+  const pendencias = useMemo(() => {
+    const porPasta = new Map<string, { confirmar: number; semResposta: number }>();
+    const somar = (sigla: string | undefined, campo: 'confirmar' | 'semResposta') => {
+      if (!sigla) return;
+      const atual = porPasta.get(sigla) ?? { confirmar: 0, semResposta: 0 };
+      porPasta.set(sigla, { ...atual, [campo]: atual[campo] + 1 });
+    };
+    for (const p of implantacao?.prioridades ?? []) {
+      if (p.situacao !== 'AGUARDANDO_PASTA') continue;
+      somar(implantacao?.candidatas.find((c) => c.id === p.id)?.pastaSigla, 'confirmar');
+    }
+    for (const c of cobrancas) {
+      if (c.situacao === 'AGUARDANDO_PASTA') somar(c.pastaSigla, 'semResposta');
+    }
+    return porPasta;
+  }, [implantacao, cobrancas]);
+
   const contagens = useMemo(
     () => ({
       todas: pastasEnriquecidas.length,
@@ -72,7 +92,7 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
 
   const pastasFiltradas = useMemo(() => {
     const termo = busca.trim().toLowerCase();
-    return pastasEnriquecidas.filter((p) => {
+    const visiveis = pastasEnriquecidas.filter((p) => {
       if (filtro === 'DIRETA' && p.tipo !== 'DIRETA') return false;
       if (filtro === 'INDIRETA' && p.tipo !== 'INDIRETA') return false;
       if (filtro === 'CONSULTOR' && !p.temConsultor) return false;
@@ -82,7 +102,9 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
       }
       return true;
     });
-  }, [pastasEnriquecidas, busca, filtro]);
+    // Quem tem algo a responder vem primeiro; o resto mantém a ordem de sempre.
+    return visiveis.sort((a, b) => Number(pendencias.has(b.sigla)) - Number(pendencias.has(a.sigla)));
+  }, [pastasEnriquecidas, busca, filtro, pendencias]);
 
   return (
     <div className="space-y-6">
@@ -189,9 +211,10 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
         >
           {pastasFiltradas.map((pasta) => {
             const ehSitec = pasta.sigla === 'SITEC';
-            const semResposta = cobrancas.filter(
-              (c) => c.pastaSigla === pasta.sigla && c.situacao === 'AGUARDANDO_PASTA'
-            ).length;
+            const { confirmar, semResposta } = pendencias.get(pasta.sigla) ?? {
+              confirmar: 0,
+              semResposta: 0,
+            };
             return (
               <button
                 key={pasta.id}
@@ -231,6 +254,13 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
                   <h2 className="text-sm font-semibold text-slate-900 group-hover:text-teal-900 leading-snug">
                     {pasta.nome}
                   </h2>
+                  {confirmar > 0 && (
+                    <p className="text-xs font-semibold text-amber-900">
+                      {confirmar === 1
+                        ? '1 meta da prefeita para confirmar'
+                        : `${confirmar} metas da prefeita para confirmar`}
+                    </p>
+                  )}
                   {semResposta > 0 && (
                     <p className="text-xs font-semibold text-rose-700">
                       {semResposta === 1

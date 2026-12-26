@@ -56,6 +56,7 @@
         "ficha": "CAJ-05"
       }
     ],
-    "observacao": "Usar só a medida do SINISA. O percentual de 52% divulgado em 2026 e o de 66,7% do IPS seguem outras contas e não servem de ponto de partida nem de alvo."
+    "observacao": "Usar só a medida do SINISA. O percentual de 52% divulgado em 2026 e o de 66,7% do IPS seguem outras contas e não servem de ponto de partida nem de alvo.",
+    "medida_mensal": { "descricao": "Imóveis ligados à rede de esgoto", "unidade": "imóveis" }
   }
 ]

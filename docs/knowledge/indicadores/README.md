@@ -8,4 +8,5 @@ Um arquivo por Pasta (`sed.json`, `ses.json`). A IA parte destes valores para pr
 - `sentido` diz se o indicador melhora quando sobe (`maior_melhor`) ou quando desce (`menor_melhor`).
 - `ficha` e `referencias[].ficha` apontam para a biblioteca da Pasta.
 - `referencias[].valor` só recebe número na mesma unidade do indicador, porque a tela mostra os dois com a mesma unidade. Quando a unidade é outra, o número vai no `texto` e `valor` fica `null`.
+- `medida_mensal` (opcional) é o número que a Pasta informa todo mês quando o próprio indicador só sai uma vez por ano ou precisa de um segundo resultado. Entra na proposta sem alvo e sem ponto de partida, se a IA não trouxer um resultado na mesma unidade. A unidade vai em minúsculas.
 - `arvore` lista os indicadores da árvore da Pasta que este valor ajuda a acompanhar (ids de `lacunasOperacionaisData.ts`). Vazio quando nenhum corresponde. É o que leva a pessoa do indicador à proposta com IA.

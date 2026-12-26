@@ -423,6 +423,8 @@ const CartaoMeta: React.FC<
                   indicadorPropostaId: indicador ? tema.id : null,
                   // A prioridade é do ano inteiro, e a IA calcula o alvo para este período.
                   ciclo,
+                  // Sem prazo, a meta não pode ser enviada à Pasta.
+                  prazo: `${ciclo}-12-31`,
                 }
           }
           onFechar={() => setAberto(false)}

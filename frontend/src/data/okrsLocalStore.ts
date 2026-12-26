@@ -182,7 +182,9 @@ export function calcularProgressoMedio(okrs: OkrSalvoPasta[]): number | null {
 
 /** Só conclui quando todos os resultados foram medidos e chegaram ao alvo. */
 export function statusPeloProgresso(krs: KeyResultSalvo[]): OkrStatusApi {
-  if (krs.length > 0 && krs.every((kr) => kr.progressoPct === 100)) return 'CONCLUIDO';
+  // Número acompanhado sem alvo não tem a que chegar, então não segura a conclusão.
+  const comAlvo = krs.filter((kr) => typeof kr.valorAlvo === 'number' || !kr.unidadeAlvo);
+  if (comAlvo.length > 0 && comAlvo.every((kr) => kr.progressoPct === 100)) return 'CONCLUIDO';
   return krs.some((kr) => (kr.progressoPct ?? 0) > 0 || typeof kr.valorAtual === 'number')
     ? 'EM_ANDAMENTO'
     : 'PLANEJADO';

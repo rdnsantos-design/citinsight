@@ -149,6 +149,13 @@ class TestCicloOkr(BaseMetasTeste):
         self.assertEqual(corpo["numeros_a_conferir"], [])
         self.assertEqual(self._listar(), [])
 
+    def test_medida_mensal_entra_so_quando_a_ia_nao_a_trouxe(self) -> None:
+        indicador = {"medida_mensal": {"descricao": "Imóveis ligados", "unidade": "imóveis"}}
+        self.assertEqual(proposta_okr._medida_mensal({}, []), [])
+        extra = proposta_okr._medida_mensal(indicador, [{"unidade": "%"}])
+        self.assertEqual((extra[0]["valor_inicial"], extra[0]["valor_alvo"]), (None, None))
+        self.assertEqual(proposta_okr._medida_mensal(indicador, [{"unidade": "Imóveis"}]), [])
+
     def test_numero_sem_origem_e_apontado(self) -> None:
         corpo = self._propor(_resposta(objetivo="Abrir 9.876 vagas e chegar a 66%")).json()
         self.assertEqual(corpo["numeros_a_conferir"], ["9.876"])

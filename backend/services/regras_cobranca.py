@@ -107,15 +107,18 @@ def ler_meta(
         return dia if valida and dia <= hoje.isoformat() else None
 
     krs = [kr for kr in conteudo["krs"] if _mensuravel(kr)]
-    datas = [d for d in map(_data, krs) if d]
+    # O número do mês pode ser de um resultado que ainda não tem alvo.
+    datas = [d for d in map(_data, conteudo["krs"]) if d]
     leitura["ultimaMedicao"] = max(datas, default=None)
-    principal = next((kr for kr in krs if _data(kr)), krs[0] if krs else None)
+    # Sem ponto de partida ainda não há ritmo, mas a medição e o prazo já são cobrados.
+    com_alvo = [kr for kr in conteudo["krs"] if kr.get("valorAlvo") is not None]
+    principal = next((kr for kr in krs if _data(kr)), next(iter(krs or com_alvo), None))
     if principal is None:
         return {**leitura, "situacao": "SEM_NUMERO"}
-    medido_em = _data(principal)
+    medido_em = _data(principal) if _mensuravel(principal) else None
     leitura |= {
         "resultado": principal["descricao"],
-        "partida": principal["valorInicial"],
+        "partida": principal.get("valorInicial"),
         "alvo": principal["valorAlvo"],
         "unidade": principal.get("unidadeAlvo"),
         "medido": principal["valorAtual"] if medido_em else None,
@@ -182,7 +185,8 @@ def pergunta(
         como = f" A forma combinada é: {medicao.rstrip('.')}." if medicao else ""
         return (
             f"A medição de {nome_do_mes(periodo)} de “{nome}” ainda não foi registrada.{como} "
-            "Registre na meta o valor e a data, ou diga o que impede a medição e quando ela sai."
+            "Registre na meta o valor e a data a que ele se refere: a cobrança se encerra sozinha. "
+            "Se algo impede a medição, responda o motivo e quando ela sai."
         )
     alvo = com_unidade(leitura["alvo"], leitura["unidade"])
     prazo = data_br(leitura["prazo"])

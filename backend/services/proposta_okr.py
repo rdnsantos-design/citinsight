@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 TEMPO_LIMITE_S = 40
 MAX_FICHAS = 6
 # Ligam o indicador às telas; não ajudam a IA a escrever o OKR.
-CAMPOS_INTERNOS = frozenset({"arvore", "substitui"})
+CAMPOS_INTERNOS = frozenset({"arvore", "substitui", "medida_mensal"})
 
 INSTRUCOES = """Você ajuda o titular de uma Pasta da Prefeitura de Joinville/SC a escrever um OKR para melhorar um indicador.
 Regras:
@@ -214,6 +214,22 @@ def _montar_resultado(r: _Resultado, medido: dict[str, Any] | None) -> dict[str,
     }
 
 
+def _medida_mensal(indicador: dict[str, Any], outros: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Número que a Pasta informa todo mês, quando a IA não o trouxe. O alvo fica para a Pasta."""
+    medida = indicador.get("medida_mensal")
+    if medida is None or any(r["unidade"].lower() == medida["unidade"] for r in outros):
+        return []
+    return [
+        {
+            **medida,
+            "valor_inicial": None,
+            "valor_alvo": None,
+            "base_do_alvo": "Acompanhado todo mês. O alvo é combinado com a Pasta.",
+            "ponto_de_partida": None,
+        }
+    ]
+
+
 def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any]:
     """Rascunho de OKR com plano de ação. Levanta PropostaIndisponivel quando não há IA."""
     indicador = _buscar_indicador(pasta_sigla, indicador_id)
@@ -270,16 +286,18 @@ def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any
     if not acoes:
         raise PropostaIndisponivel("A IA não apoiou as ações em nenhuma ficha. Tente de novo.")
 
+    demais = [
+        _montar_resultado(r, medidos.get(r.indicador_id or ""))
+        for r in outros
+        if r.indicador_id not in medidos or _melhora(medidos[r.indicador_id], r.valor_alvo)
+    ]
     return {
         "indicador": indicador,
         "objetivo": resposta.objetivo.strip(),
         "resultados": [
             _montar_resultado(principal, indicador),
-            *(
-                _montar_resultado(r, medidos.get(r.indicador_id or ""))
-                for r in outros
-                if r.indicador_id not in medidos or _melhora(medidos[r.indicador_id], r.valor_alvo)
-            ),
+            *demais,
+            *_medida_mensal(indicador, demais),
         ],
         "acoes": acoes,
         "numeros_a_conferir": _numeros_sem_origem(resposta, material, ciclo),

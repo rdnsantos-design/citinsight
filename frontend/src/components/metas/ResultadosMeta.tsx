@@ -7,6 +7,7 @@ import {
   statusPeloProgresso,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
+import { useAcompanhamento } from '../../data/acompanhamentoStore';
 import { ControleProgresso, ErroAoSalvarMeta } from './AcessoMetas';
 import { comUnidade, descreverAlvo } from './CamposMeta';
 import { EvolucaoMeta, MedicaoKr, PlanoDeAcao, krTemMedicao } from './CicloMeta';
@@ -19,13 +20,18 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const progresso = calcularProgressoOkr(okr);
-  const medidos = okr.krs.filter((kr) => kr.progressoPct !== null).length;
+  const mesCobrado = useAcompanhamento()?.itens.find(
+    (i) => i.metaId === okr.id && i.tipo === 'MEDICAO' && i.fase !== 'ENCERRADA'
+  )?.periodo;
+  const medidos = okr.krs.filter(
+    (kr) => kr.progressoPct !== null || typeof kr.valorAtual === 'number'
+  ).length;
   const desativado = !editavel || salvando;
 
   const gravar = async (
     krId: string,
-    progressoPct: number,
-    medicao: { valorAtual?: number; medidoEm?: string } = {}
+    progressoPct: number | null,
+    medicao: { valorInicial?: number; valorAtual?: number; medidoEm?: string } = {}
   ) => {
     const krs = okr.krs.map((kr) => (kr.id === krId ? { ...kr, progressoPct, ...medicao } : kr));
     setSalvando(true);
@@ -99,6 +105,7 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
                   kr={kr}
                   rotulo={`KR ${idx + 1}`}
                   desativado={desativado}
+                  mesCobrado={mesCobrado}
                   onGravar={(novo, medicao) => gravar(kr.id, novo, medicao)}
                 />
               ) : (

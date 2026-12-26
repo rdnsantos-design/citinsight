@@ -54,6 +54,7 @@
         "ficha": "SAS-05"
       }
     ],
-    "observacao": "Cadastrar melhor pode fazer o número subir sem piora real, e não há base para prever queda grande em um ano: o alvo deve ser modesto. Inclua sempre um segundo resultado com as pessoas que saíram da rua para uma moradia e continuaram nela. Remoção, retirada do cadastro e envio para outra cidade nunca são resultado."
+    "observacao": "Cadastrar melhor pode fazer o número subir sem piora real, e não há base para prever queda grande em um ano: o alvo deve ser modesto. Inclua sempre um segundo resultado com as pessoas que saíram da rua para uma moradia e continuaram nela. Remoção, retirada do cadastro e envio para outra cidade nunca são resultado.",
+    "medida_mensal": { "descricao": "Pessoas que saíram da rua para uma moradia e continuam nela", "unidade": "pessoas" }
   }
 ]

@@ -253,6 +253,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     };
   }, [siglaNorm]);
 
+  const [metaAberta, setMetaAberta] = useState<{ id: string } | null>(null);
+  const abrirMeta = (id: string) => {
+    setAbaAtiva('OKRS_CONGRESS');
+    setMetaAberta({ id });
+  };
+  // Só depois de a aba aparecer o cartão da meta existe.
+  useEffect(() => {
+    if (metaAberta) document.getElementById(`meta-${metaAberta.id}`)?.scrollIntoView({ block: 'start' });
+  }, [metaAberta]);
+
   const lacunas = useMemo(() => calcularLacunasOperacionais(null), []);
   const coberturaPasta = useMemo(
     () => getIndicadoresCoberturaPorPasta(lacunas, siglaNorm),
@@ -667,9 +677,9 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         </div>
       </section>
 
-      <ConfirmarMetas pastaSigla={siglaNorm} />
+      <ConfirmarMetas pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
 
-      <PainelCobrancas papel="PASTA" pastaSigla={siglaNorm} />
+      <PainelCobrancas papel="PASTA" pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
 
       {/* Aviso discreto de modelo-referência se cidade ativa != Joinville */}
       <AvisoModeloReferenciaBanner />
@@ -1458,7 +1468,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 return (
                   <article
                     key={okr.id}
-                    className="bg-white border border-slate-200 rounded-xl p-5 space-y-4"
+                    id={`meta-${okr.id}`}
+                    className="scroll-mt-20 bg-white border border-slate-200 rounded-xl p-5 space-y-4"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
                       <div className="space-y-1.5 min-w-0">
