@@ -1,0 +1,139 @@
+import React, { useEffect, useState } from 'react';
+import { Sparkles } from 'lucide-react';
+import { mensagemDeErro, proporOkrComIA } from '../../data/okrsLocalStore';
+import {
+  listarIndicadoresPropostaApi,
+  type IndicadorParaProposta,
+  type PropostaOkr,
+} from '../../services/metasApi';
+import { comUnidade } from './CamposMeta';
+
+const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ indicador }) => {
+  const { comparacao, unidade } = indicador;
+  return (
+    <div className="space-y-1 text-xs text-slate-700">
+      <p>
+        Joinville hoje: <strong>{comUnidade(indicador.valor, unidade)}</strong> ({indicador.ano})
+      </p>
+      {comparacao ? (
+        <p>
+          {comparacao.posicao}º lugar entre {comparacao.grupo}. A cidade do meio tem{' '}
+          {comUnidade(comparacao.mediana, unidade)}. Melhores:{' '}
+          {comparacao.melhores
+            .map((m) => `${m.cidade}, ${comUnidade(m.valor, unidade)}`)
+            .join('; ')}
+          .
+        </p>
+      ) : (
+        <p>Sem a mesma medida para outras cidades.</p>
+      )}
+      {indicador.referencias.map((r) => (
+        <p key={r.texto}>
+          {r.texto}
+          {`: ${comUnidade(r.valor, unidade)}.`}
+        </p>
+      ))}
+      <p className="text-[11px] text-slate-500">
+        Fonte: {indicador.fonte}. {indicador.observacao}
+      </p>
+    </div>
+  );
+};
+
+/** Escolhe um indicador medido da Pasta e pede à IA um rascunho de OKR com plano de ação. */
+export const PropostaIA: React.FC<{
+  pastaSigla: string;
+  ciclo: string;
+  proposta: PropostaOkr | null;
+  onProposta: (proposta: PropostaOkr) => void;
+}> = ({ pastaSigla, ciclo, proposta, onProposta }) => {
+  const [indicadores, setIndicadores] = useState<IndicadorParaProposta[]>([]);
+  const [indicadorId, setIndicadorId] = useState('');
+  const [pedindo, setPedindo] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+
+  useEffect(() => {
+    let ativo = true;
+    listarIndicadoresPropostaApi(pastaSigla)
+      .then((lista) => {
+        if (!ativo) return;
+        setIndicadores(lista);
+        setIndicadorId(lista[0]?.id ?? '');
+      })
+      .catch(() => undefined); // Sem a lista, o formulário manual continua disponível.
+    return () => {
+      ativo = false;
+    };
+  }, [pastaSigla]);
+
+  const indicador = indicadores.find((item) => item.id === indicadorId);
+  if (!indicador) return null;
+
+  const pedir = async () => {
+    setPedindo(true);
+    setErro(null);
+    try {
+      onProposta(await proporOkrComIA(pastaSigla, indicador.id, ciclo));
+    } catch (falha) {
+      setErro(mensagemDeErro(falha));
+    } finally {
+      setPedindo(false);
+    }
+  };
+
+  return (
+    <section
+      aria-label="Proposta com IA"
+      className="rounded-lg border border-teal-200 bg-teal-50/50 p-3 space-y-2.5"
+    >
+      <label className="block space-y-1">
+        <span className="text-xs font-semibold text-teal-950">Partir de um indicador da Pasta</span>
+        <select
+          value={indicadorId}
+          onChange={(e) => setIndicadorId(e.target.value)}
+          disabled={pedindo}
+          className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+        >
+          {indicadores.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.nome}
+            </option>
+          ))}
+        </select>
+      </label>
+      <SituacaoIndicador indicador={indicador} />
+      <button
+        type="button"
+        onClick={() => void pedir()}
+        disabled={pedindo}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg"
+      >
+        <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+        {pedindo ? 'A IA está escrevendo…' : proposta ? 'Pedir outra proposta' : 'Propor OKR com a IA'}
+      </button>
+      {erro && (
+        <p role="alert" className="text-xs text-rose-800">
+          {erro}
+        </p>
+      )}
+      {proposta && (
+        <div role="status" className="space-y-1.5 border-t border-teal-200 pt-2.5 text-xs text-slate-700">
+          <p className="font-semibold text-teal-950">
+            Rascunho da IA. Confira e ajuste abaixo; nada foi gravado.
+          </p>
+          {proposta.resultados.map((r, idx) => (
+            <p key={r.descricao}>
+              <strong>Por que o alvo do KR{idx + 1}:</strong> {r.base_do_alvo}
+            </p>
+          ))}
+          {proposta.numeros_a_conferir.length > 0 && (
+            <p className="text-amber-900">
+              <strong>Números sem fonte no material, a conferir:</strong>{' '}
+              {proposta.numeros_a_conferir.join('; ')}
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};

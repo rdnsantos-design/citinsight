@@ -29,6 +29,7 @@ import {
   obterModeloOkr,
   sincronizarMetas,
   salvarOkr,
+  type AcaoPlano,
   type OkrOrigemLocal,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
@@ -43,10 +44,20 @@ import {
   CamposAlvo,
   CamposResponsavelPrazo,
   ResponsavelPrazo,
+  comUnidade,
   descreverAlvo,
   escreverNumeroPtBr,
   lerNumeroPtBr,
 } from '../components/metas/CamposMeta';
+import { PropostaIA } from '../components/metas/PropostaIA';
+import {
+  EditorPlano,
+  EvolucaoMeta,
+  MedicaoKr,
+  PlanoDeAcao,
+  krTemMedicao,
+} from '../components/metas/CicloMeta';
+import type { PropostaOkr } from '../services/metasApi';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
 type AbaOkrs = 'matriz' | 'lista';
@@ -100,7 +111,13 @@ interface OkrFormState {
     baselineTexto: string;
     valorAlvo: string;
     unidadeAlvo: string;
+    valorInicial?: number | null;
+    valorAtual?: number | null;
+    medidoEm?: string | null;
   }>;
+  planoAcao: AcaoPlano[];
+  /** Preenchido quando o rascunho veio da IA. */
+  proposta: PropostaOkr | null;
 }
 
 const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
@@ -118,6 +135,8 @@ const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
     { id: 'kr-new-1', descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' },
     { id: 'kr-new-2', descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' },
   ],
+  planoAcao: [],
+  proposta: null,
 });
 
 function isUrlSeguraCongress(url: string | null): boolean {
@@ -275,8 +294,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               baselineTexto: kr.baselineTexto ?? '',
               valorAlvo: escreverNumeroPtBr(kr.valorAlvo),
               unidadeAlvo: kr.unidadeAlvo ?? '',
+              valorInicial: kr.valorInicial,
+              valorAtual: kr.valorAtual,
+              medidoEm: kr.medidoEm,
             }))
           : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' }],
+      planoAcao: okr.planoAcao ?? [],
+      proposta: null,
     });
     setModalAberto(true);
   };
@@ -300,12 +324,36 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
     }));
   };
 
+  const preencherComProposta = (proposta: PropostaOkr) => {
+    setForm((prev) => ({
+      ...prev,
+      objetivo: proposta.objetivo,
+      krs: proposta.resultados.map((r, idx) => ({
+        id: `kr-ia-${Date.now()}-${idx}`,
+        descricao: r.descricao,
+        progressoPct: 0,
+        baselineTexto:
+          r.valor_inicial === null
+            ? 'Medir antes de começar'
+            : `${comUnidade(r.valor_inicial, r.unidade)} (${r.ponto_de_partida})`,
+        valorAlvo: escreverNumeroPtBr(r.valor_alvo),
+        unidadeAlvo: r.unidade,
+        valorInicial: r.valor_inicial,
+      })),
+      planoAcao: proposta.acoes,
+      proposta,
+    }));
+  };
+
   const handleSalvarForm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.objetivo.trim() || salvando) return;
     let gravou: boolean;
 
     const krsValidos = form.krs.filter((kr) => kr.descricao.trim().length > 0);
+    const planoLimpo = form.planoAcao
+      .map((item) => ({ ...item, acao: item.acao.trim() }))
+      .filter((item) => item.acao.length > 0);
     const idCongressLimpo = form.congressProjetoId.trim();
     const urlCongressLimpa = form.congressUrl.trim();
     const temVinculoCongress = idCongressLimpo.length > 0 || urlCongressLimpa.length > 0;
@@ -341,7 +389,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             valorAlvo: lerNumeroPtBr(kr.valorAlvo),
             unidadeAlvo: kr.unidadeAlvo.trim() || null,
             baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
+            ...(kr.valorInicial === undefined ? {} : { valorInicial: kr.valorInicial }),
+            ...(kr.valorAtual === undefined ? {} : { valorAtual: kr.valorAtual }),
+            ...(kr.medidoEm === undefined ? {} : { medidoEm: kr.medidoEm }),
           })),
+          ...(form.planoAcao.length > 0 || okrAnterior?.planoAcao
+            ? { planoAcao: planoLimpo }
+            : {}),
         }, form.versaoEdicao)
       );
     } else {
@@ -363,7 +417,14 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           responsavel: form.responsavel,
           prazo: form.prazo,
           status: form.status,
-          origem: 'MANUAL',
+          origem: form.proposta ? 'CONSULTOR_PASTA' : 'MANUAL',
+          ...(form.proposta
+            ? {
+                indicadorOrigem: form.proposta.indicador.nome,
+                indicadorEstrategicoId: form.proposta.indicador.id,
+              }
+            : {}),
+          planoAcao: planoLimpo,
           congressLink,
           krs: krsValidos.map((kr) => ({
             descricao: kr.descricao.trim(),
@@ -371,6 +432,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             metaTexto: kr.metaTexto,
             valorAlvo: lerNumeroPtBr(kr.valorAlvo),
             unidadeAlvo: kr.unidadeAlvo,
+            valorInicial: kr.valorInicial,
             baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
           })),
         })
@@ -386,10 +448,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   const handleAtualizarProgressoKr = async (
     okr: OkrSalvoPasta,
     krId: string,
-    progressoPct: number
+    progressoPct: number,
+    medicao: { valorAtual?: number; medidoEm?: string } = {}
   ) => {
     const novosKrs = okr.krs.map((kr) =>
-      kr.id === krId ? { ...kr, progressoPct } : kr
+      kr.id === krId ? { ...kr, progressoPct, ...medicao } : kr
     );
     const media = calcularProgressoOkr({ ...okr, krs: novosKrs }) ?? 0;
     const novoStatus: OkrStatusApi =
@@ -539,7 +602,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <p className="text-xs font-medium text-slate-500">Originados de Alavancas</p>
+          <p className="text-xs font-medium text-slate-500">Originados de Indicadores</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
             {conhecidas
               ? okrs.filter(
@@ -548,7 +611,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
-            Promovidos da aba Governança
+            Vindos da Governança ou da IA
           </p>
         </div>
       </div>
@@ -985,12 +1048,23 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center gap-3">
-                          <ControleProgresso
-                            rotulo={`Progresso do KR ${idx + 1}`}
-                            valor={kr.progressoPct ?? 0}
-                            desativado={!editavel || salvando}
-                            onGravar={(valor) => handleAtualizarProgressoKr(okr, kr.id, valor)}
-                          />
+                          {krTemMedicao(kr) ? (
+                            <MedicaoKr
+                              kr={kr}
+                              rotulo={`KR ${idx + 1}`}
+                              desativado={!editavel || salvando}
+                              onGravar={(progresso, medicao) =>
+                                handleAtualizarProgressoKr(okr, kr.id, progresso, medicao)
+                              }
+                            />
+                          ) : (
+                            <ControleProgresso
+                              rotulo={`Progresso do KR ${idx + 1}`}
+                              valor={kr.progressoPct ?? 0}
+                              desativado={!editavel || salvando}
+                              onGravar={(valor) => handleAtualizarProgressoKr(okr, kr.id, valor)}
+                            />
+                          )}
                           {kr.progressoPct === 100 && (
                             <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-700 whitespace-nowrap">
                               <Check className="w-3.5 h-3.5" />
@@ -1001,6 +1075,9 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       </div>
                     ))}
                   </div>
+
+                  {okr.planoAcao && okr.planoAcao.length > 0 && <PlanoDeAcao okr={okr} />}
+                  <EvolucaoMeta okr={okr} />
                 </article>
               );
             })
@@ -1048,7 +1125,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   <select
                     value={form.pastaSigla}
                     onChange={(e) =>
-                      setForm((prev) => ({ ...prev, pastaSigla: e.target.value }))
+                      setForm((prev) =>
+                        prev.proposta
+                          ? { ...FORM_INICIAL(e.target.value), cicloReferencia: prev.cicloReferencia }
+                          : { ...prev, pastaSigla: e.target.value }
+                      )
                     }
                     className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
                   >
@@ -1077,6 +1158,16 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 </label>
               </div>
 
+              {!form.idEdicao && podeEditar && (
+                <PropostaIA
+                  key={form.pastaSigla}
+                  pastaSigla={form.pastaSigla}
+                  ciclo={form.cicloReferencia.trim() || cicloPadrao()}
+                  proposta={form.proposta}
+                  onProposta={preencherComProposta}
+                />
+              )}
+
               <label className="block space-y-1">
                 <span className="text-xs font-semibold text-slate-700">Objetivo</span>
                 <textarea
@@ -1098,7 +1189,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 onPrazo={(prazo) => setForm((prev) => ({ ...prev, prazo }))}
               />
 
-              {modeloDaPasta && (
+              {modeloDaPasta && !form.proposta && (
                 <button
                   type="button"
                   onClick={preencherComModelo}
@@ -1221,6 +1312,13 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   </div>
                 ))}
               </div>
+
+              {form.planoAcao.length > 0 && (
+                <EditorPlano
+                  plano={form.planoAcao}
+                  onMudar={(planoAcao) => setForm((prev) => ({ ...prev, planoAcao }))}
+                />
+              )}
 
               {/* Vínculo Congress (Opcional — Fase 1) */}
               <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3 space-y-2.5">

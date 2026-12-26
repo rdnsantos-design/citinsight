@@ -30,7 +30,7 @@ def _meta(**extra):
     }
 
 
-class TestMetasApi(unittest.TestCase):
+class BaseMetasTeste(unittest.TestCase):
     def setUp(self) -> None:
         self.engine = create_engine(
             "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
@@ -60,6 +60,8 @@ class TestMetasApi(unittest.TestCase):
     def _listar(self):
         return self.client.get("/api/v1/metas").json()["metas"]
 
+
+class TestMetasApi(BaseMetasTeste):
     def test_leitura_exige_codigo_e_esconde_o_texto_das_metas(self) -> None:
         self._salvar()
         leitor = {"X-Assistente-Codigo": "leitura-de-teste"}
