@@ -137,7 +137,7 @@ export const CSC_METODOLOGIA = {
     proporcaoAcima50: 'Menos de 2% dos municípios atingiram nota superior a 50 pontos',
     arquivoFonte: '1796059409768Ranking_CSC_2026_bcd89271.pdf',
     avisoNotasIndividuais:
-      'O relatório oficial CSC 2026 publica o Top 100 Geral (posições) e a nota apenas da 1ª colocada (Vitória-ES: 62,94). As notas numéricas individuais dos demais municípios ficam restritas à plataforma MySmartCity; por transparência, o CitInsight não estima nem fabrica a nota numérica de Joinville em 2026.',
+      'O relatório oficial CSC 2026 publica o Top 100 Geral (posições) e a nota apenas da 1ª colocada (Vitória-ES: 62,94). As notas dos demais municípios estão na plataforma pública do ranking (ranking.mysmartcity.scipopulis.com), consultada em 25/12/2026: Joinville tem 55,87.',
     avisoComparabilidade2024_2026:
       'A evolução de #36 (2024) para #28 (2026) envolve mudança estrutural de metodologia: ampliação de 656 para 5.571 municípios, reorganização de 11 para 13 eixos e adoção de 59 indicadores de normas ISO (78,7%) com normalização min-max 0–100 e peso igual (ausência de dado pontuada como zero).',
   },

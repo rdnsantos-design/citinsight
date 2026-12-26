@@ -25,7 +25,7 @@ export const CLP_2025_JOINVILLE = {
   edicao: '6ª Edição (2025)',
   municipio: 'Joinville/SC',
   ibge: '4209102',
-  totalMunicipios: 429,
+  totalMunicipios: 418,
   totalDimensoes: 3,
   totalPilares: 13,
   totalIndicadores: 65,

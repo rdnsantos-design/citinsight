@@ -1,4 +1,4 @@
-"""Testes das metas compartilhadas: leitura aberta e edição pela equipe central com código."""
+"""Testes das metas compartilhadas: leitura com código de acesso e edição pela equipe central."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ class TestMetasApi(unittest.TestCase):
                 yield sessao
 
         app.dependency_overrides[get_db] = _get_db
-        self.ambiente = patch.dict(os.environ, {"METAS_CODIGO": CODIGO})
+        self.ambiente = patch.dict(os.environ, {"METAS_CODIGO": CODIGO, "EXIGIR_CODIGOS": "sim"})
         self.ambiente.start()
         self.client = TestClient(app)
 
@@ -60,9 +60,50 @@ class TestMetasApi(unittest.TestCase):
     def _listar(self):
         return self.client.get("/api/v1/metas").json()["metas"]
 
-    def test_leitura_aberta_e_vazia_sem_metas(self) -> None:
+    def test_leitura_exige_codigo_e_esconde_o_texto_das_metas(self) -> None:
+        self._salvar()
+        leitor = {"X-Assistente-Codigo": "leitura-de-teste"}
+        rotas = ("/api/v1/metas", "/api/v1/okrs")
+        visao = "/api/v1/governanca/prefeita-overview"
+        with patch.dict(os.environ, {"ASSISTENTE_CODIGO": "leitura-de-teste"}):
+            for headers in ({}, {"X-Assistente-Codigo": "errado"}, {"X-Metas-Codigo": "errado"}):
+                for rota in rotas:
+                    resposta = self.client.get(rota, headers=headers)
+                    self.assertEqual(resposta.status_code, 401, rota)
+                fechada = self.client.get(visao, headers=headers)
+                self.assertNotIn("fila de consultas", fechada.text)
+                self.assertTrue(fechada.json()["metas_ocultas"])
+                self.assertEqual(fechada.json()["resumo_executivo"]["total_okrs"], 1)
+            for headers in (leitor, CABECALHO):
+                for rota in (*rotas, visao):
+                    self.assertIn(
+                        "fila de consultas", self.client.get(rota, headers=headers).text, rota
+                    )
+            # O código de leitura não permite editar.
+            self.assertEqual(self._salvar("m2", headers=leitor).status_code, 401)
+
+    def test_publicado_sem_codigo_configurado_nao_abre_a_leitura(self) -> None:
+        with (
+            patch.dict(os.environ, {"ASSISTENTE_CODIGO": ""}),
+            patch("backend.acesso.DATABASE_URL", "postgresql+psycopg://servidor/citinsight"),
+        ):
+            self.assertEqual(self.client.get("/api/v1/metas").status_code, 401)
+
+    def test_interruptor_desligado_libera_ler_e_editar_sem_codigo(self) -> None:
+        with (
+            patch.dict(os.environ, {"EXIGIR_CODIGOS": "", "ASSISTENTE_CODIGO": "leitura-de-teste"}),
+            patch("backend.acesso.DATABASE_URL", "postgresql+psycopg://servidor/citinsight"),
+        ):
+            self.assertEqual(self._salvar(headers={}).status_code, 200)
+            corpo = self.client.get("/api/v1/metas").json()
+            self.assertTrue(corpo["edicao_livre"])
+            self.assertEqual(len(corpo["metas"]), 1)
+            visao = self.client.get("/api/v1/governanca/prefeita-overview")
+            self.assertIn("fila de consultas", visao.text)
+
+    def test_leitura_local_livre_e_vazia_sem_metas(self) -> None:
         corpo = self.client.get("/api/v1/metas").json()
-        self.assertEqual(corpo, {"edicao_disponivel": True, "metas": []})
+        self.assertEqual(corpo, {"edicao_disponivel": True, "edicao_livre": False, "metas": []})
 
     def test_edicao_exige_o_codigo_certo(self) -> None:
         for headers in ({}, {"X-Metas-Codigo": "errado"}, {"X-Metas-Codigo": "c%C3%B3digo"}):

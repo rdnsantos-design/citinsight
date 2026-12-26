@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 from fastapi.testclient import TestClient
 
-from backend import main
+from backend import acesso, main
 from backend.services.limite_uso import LimiteUso
 
 POSTGRES = "postgresql+psycopg://servidor/citinsight"
@@ -19,7 +19,7 @@ class ProtecaoEtlTest(unittest.TestCase):
         headers = {"X-ETL-Token": token_enviado} if token_enviado else {}
         with (
             mock.patch.dict(os.environ, {"ETL_ADMIN_TOKEN": token_servidor}),
-            mock.patch.object(main, "DATABASE_URL", banco),
+            mock.patch.object(acesso, "DATABASE_URL", banco),
             mock.patch.object(main, "_executar_pipeline_background"),
         ):
             # Lista vazia de códigos: passa pela autorização e para na validação (422),
@@ -47,7 +47,7 @@ class ProtecaoEtlTest(unittest.TestCase):
     def test_health_informa_token_requerido_no_banco_publicado(self) -> None:
         with (
             mock.patch.dict(os.environ, {"ETL_ADMIN_TOKEN": ""}),
-            mock.patch.object(main, "DATABASE_URL", POSTGRES),
+            mock.patch.object(acesso, "DATABASE_URL", POSTGRES),
         ):
             corpo = TestClient(main.app).get("/").json()
         self.assertTrue(corpo["etl_token_requerido"])
@@ -57,11 +57,20 @@ class ProtecaoEtlTest(unittest.TestCase):
 class CodigoAssistenteTest(unittest.TestCase):
     CODIGO = "código-de-teste-ç"
 
-    def _perguntar(self, banco: str, configurado: str, enviado: str | None = None):
+    def _perguntar(
+        self, banco: str, configurado: str, enviado: str | None = None, exigir: str = "sim"
+    ):
         headers = {"X-Assistente-Codigo": quote(enviado)} if enviado else {}
         with (
-            mock.patch.dict(os.environ, {"ASSISTENTE_CODIGO": configurado, "GEMINI_API_KEY": "x"}),
-            mock.patch.object(main, "DATABASE_URL", banco),
+            mock.patch.dict(
+                os.environ,
+                {
+                    "ASSISTENTE_CODIGO": configurado,
+                    "GEMINI_API_KEY": "x",
+                    "EXIGIR_CODIGOS": exigir,
+                },
+            ),
+            mock.patch.object(acesso, "DATABASE_URL", banco),
             mock.patch("backend.services.assistant._chamar_gemini", return_value="ok") as gemini,
         ):
             status = TestClient(main.app).post(
@@ -80,6 +89,17 @@ class CodigoAssistenteTest(unittest.TestCase):
     def test_servidor_publicado_sem_codigo_ou_com_codigo_curto_desativa(self) -> None:
         self.assertEqual(self._perguntar(POSTGRES, ""), (503, False))
         self.assertEqual(self._perguntar(POSTGRES, "curto", "curto"), (503, False))
+
+    def test_interruptor_desligado_libera_o_consultor_mas_nao_a_carga_de_dados(self) -> None:
+        self.assertEqual(self._perguntar(POSTGRES, self.CODIGO, exigir=""), (200, True))
+        with (
+            mock.patch.dict(os.environ, {"ETL_ADMIN_TOKEN": "certo", "EXIGIR_CODIGOS": ""}),
+            mock.patch.object(acesso, "DATABASE_URL", POSTGRES),
+        ):
+            resposta = TestClient(main.app).post(
+                "/api/v1/etl/executar", json={"codigos_ibge": []}
+            )
+        self.assertEqual(resposta.status_code, 401)
 
     def test_uso_local_sem_codigo_segue_livre(self) -> None:
         self.assertEqual(self._perguntar(SQLITE, ""), (200, True))

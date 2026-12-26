@@ -1,5 +1,5 @@
 import type { OkrSalvoPasta } from '../data/okrsLocalStore';
-import { getConfiguredApiBase } from './api';
+import { cabecalhoCodigoAcesso, getConfiguredApiBase } from './api';
 
 // O servidor pode levar cerca de um minuto para acordar depois de um período sem uso.
 const TEMPO_LIMITE_MS = 75_000;
@@ -22,7 +22,10 @@ async function chamar<T>(caminho: string, init: RequestInit = {}, codigo?: strin
   const controle = new AbortController();
   const relogio = window.setTimeout(() => controle.abort(), TEMPO_LIMITE_MS);
   try {
-    const cabecalhos = new Headers({ 'Content-Type': 'application/json' });
+    const cabecalhos = new Headers({
+      'Content-Type': 'application/json',
+      ...cabecalhoCodigoAcesso(),
+    });
     if (codigo) cabecalhos.set('X-Metas-Codigo', encodeURIComponent(codigo));
     const res = await fetch(`${getConfiguredApiBase()}/api/v1/metas${caminho}`, {
       ...init,
@@ -48,7 +51,7 @@ async function chamar<T>(caminho: string, init: RequestInit = {}, codigo?: strin
 }
 
 export const listarMetasApi = () =>
-  chamar<{ edicao_disponivel: boolean; metas: OkrSalvoPasta[] }>('');
+  chamar<{ edicao_disponivel: boolean; edicao_livre?: boolean; metas: OkrSalvoPasta[] }>('');
 
 export const conferirCodigoMetasApi = (codigo: string) =>
   chamar<{ ok: boolean }>('/acesso', {}, codigo);

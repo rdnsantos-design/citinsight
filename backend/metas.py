@@ -1,4 +1,4 @@
-"""Metas compartilhadas: leitura aberta e edição restrita a quem tem o código da equipe central."""
+"""Metas compartilhadas: leitura com código de acesso e edição com o código da equipe central."""
 
 from __future__ import annotations
 
@@ -12,14 +12,22 @@ from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from .acesso import TAMANHO_MINIMO_CODIGO, codigo_configurado, codigo_confere
+from .acesso import (
+    TAMANHO_MINIMO_CODIGO,
+    codigo_configurado,
+    codigo_confere,
+    codigos_exigidos,
+    exigir_leitura_metas,
+)
 from .database import get_db
 from .models import Okr, OkrDetalhe, OkrKeyResult, Secretaria, utc_now
 
 LIMITE_TITULO = 200
 PADRAO_CHAVE = r"^[A-Za-z0-9_-]{1,80}$"
 
-router = APIRouter(prefix="/api/v1/metas", tags=["Metas"])
+router = APIRouter(
+    prefix="/api/v1/metas", tags=["Metas"], dependencies=[Depends(exigir_leitura_metas)]
+)
 
 
 def codigo_metas_configurado() -> str:
@@ -30,6 +38,8 @@ def codigo_metas_configurado() -> str:
 def verificar_codigo_metas(
     x_metas_codigo: str | None = Header(default=None, alias="X-Metas-Codigo"),
 ) -> None:
+    if not codigos_exigidos():
+        return
     esperado = codigo_metas_configurado()
     if not esperado:
         raise HTTPException(
@@ -180,10 +190,11 @@ def _avancar_versao(db: Session, detalhe: OkrDetalhe, versao: int | None) -> Non
 
 @router.get("")
 def listar_metas(db: Session = Depends(get_db)) -> dict[str, Any]:
-    """Lista todas as metas. A leitura é aberta, como nas demais consultas."""
+    """Lista todas as metas."""
     okrs = db.query(Okr).order_by(Okr.id.desc()).all()
     return {
-        "edicao_disponivel": bool(codigo_metas_configurado()),
+        "edicao_disponivel": not codigos_exigidos() or bool(codigo_metas_configurado()),
+        "edicao_livre": not codigos_exigidos(),
         "metas": [serializar_meta(okr) for okr in okrs],
     }
 

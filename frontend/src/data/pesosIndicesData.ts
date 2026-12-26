@@ -55,7 +55,7 @@ export const METODOLOGIA_INDICES_V01: readonly MetodologiaIndiceResumo[] = [
     id: 'clp-2025',
     nome: 'CLP 2025 (6ª Ed.)',
     organizacao: 'CLP — Centro de Liderança Pública',
-    estrutura: '3 dimensões → 13 pilares → 65 indicadores (429 municípios)',
+    estrutura: '3 dimensões → 13 pilares → 65 indicadores (418 municípios)',
     metodoCalculo: 'Média ponderada pelos pesos oficiais dos 13 pilares (100%)',
     escala: '0–100',
     totalIndicadores: 65,

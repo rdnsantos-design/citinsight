@@ -11,8 +11,8 @@ export const CSC_2026_JOINVILLE = {
   posicaoTop100: 28,
   posicao2024: 36,
   deltaPosicao: 8,
-  /** O PDF do CSC 2026 publica só a posição; a nota da edição fica null. */
-  nota2026: null as number | null,
+  /** O PDF publica só a posição; a nota vem da plataforma oficial do ranking (25/12/2026). */
+  nota2026: 55.87,
   nota2024: 32.342,
   totalIndicadores: 75,
   totalEixos: 13,
@@ -27,5 +27,5 @@ export const CSC_2026_JOINVILLE = {
     ] as readonly NormaIsoAbntCsc2026[],
   },
   notaMetodologicaTop100:
-    'O ranking Connected Smart Cities (CSC 2026) publica oficialmente apenas o Top 100 nacional. Joinville ocupa o 28º lugar geral (evolução de +8 posições frente ao 36º lugar no CSC 2024, quando a nota foi 32,342). A nota de 2026 não foi publicada. O ranking é estruturado em 75 indicadores distribuídos em 13 eixos temáticos mapeados às Pastas municipais.',
+    'O ranking Connected Smart Cities (CSC 2026) publica no relatório apenas o Top 100 nacional. Joinville ocupa o 28º lugar geral (evolução de +8 posições frente ao 36º lugar no CSC 2024, quando a nota foi 32,342). A nota de 2026, publicada na plataforma do ranking, é 55,87 em uma escala de 0 a 100, e não se compara com a de 2024. O ranking é estruturado em 75 indicadores distribuídos em 13 eixos temáticos mapeados às Pastas municipais.',
 } as const;

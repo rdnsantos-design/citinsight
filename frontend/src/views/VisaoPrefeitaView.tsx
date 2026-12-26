@@ -32,7 +32,7 @@ import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/Seleto
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
-import { OKRS_UPDATED_EVENT } from '../data/okrsLocalStore';
+import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import {
   ROTULO_FAIXA_PRIORIDADE,
@@ -212,6 +212,16 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
       window.removeEventListener('storage', syncLocal);
     };
   }, [usandoFallbackLocal]);
+
+  // Depois que um código é aceito, busca de novo a visão, agora com o texto das metas.
+  useEffect(() => {
+    if (!dados?.metas_ocultas) return;
+    const aoLerMetas = () => {
+      if (lerEstadoMetas().situacao === 'atualizada') void carregarVisao();
+    };
+    window.addEventListener(OKRS_UPDATED_EVENT, aoLerMetas);
+    return () => window.removeEventListener(OKRS_UPDATED_EVENT, aoLerMetas);
+  }, [dados?.metas_ocultas, carregarVisao]);
 
   const dataEmissao = useMemo(
     () =>
@@ -1264,7 +1274,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                   <h3 className="text-xs font-semibold text-slate-900">OKRs da Pasta</h3>
                   {pasta.okrs.length === 0 ? (
                     <p className="text-xs text-slate-600 border border-slate-200 rounded-lg p-3">
-                      Nenhum OKR cadastrado para esta Pasta.
+                      {dados?.metas_ocultas && pasta.total_okrs > 0
+                        ? `Esta Pasta tem ${pasta.total_okrs} OKR${pasta.total_okrs === 1 ? '' : 's'}. Informe o código de acesso em Metas e Projetos para ver o texto.`
+                        : 'Nenhum OKR cadastrado para esta Pasta.'}
                     </p>
                   ) : (
                     <ul className="border border-slate-200 rounded-lg divide-y divide-slate-200 text-xs">
