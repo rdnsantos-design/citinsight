@@ -14,7 +14,7 @@ import pandas as pd
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from .acesso import (
     TAMANHO_MINIMO_CODIGO,
@@ -1551,7 +1551,7 @@ def _carregar_dados_okrs(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     """Carrega secretarias, OKRs e Key Results via ORM parametrizado (somente leitura)."""
     secretarias_rows = db.query(Secretaria).all()
-    okrs_rows = db.query(Okr).all()
+    okrs_rows = db.query(Okr).options(selectinload(Okr.detalhe)).all()
     krs_rows = db.query(OkrKeyResult).all()
 
     secretarias = [
@@ -1573,6 +1573,7 @@ def _carregar_dados_okrs(
             "secretaria_id": o.secretaria_id,
             "ciclo_referencia": o.ciclo_referencia,
             "status": o.status,
+            "prazo": o.detalhe.conteudo.get("prazo") if o.detalhe else None,
             "created_at": o.created_at.isoformat() if o.created_at else None,
             "updated_at": o.updated_at.isoformat() if o.updated_at else None,
         }
@@ -1882,6 +1883,22 @@ class OkrContextoItem(BaseModel):
     pasta: str = Field(..., min_length=1, max_length=40)
     status: str = Field(..., min_length=1, max_length=60)
     congress_id: str | None = Field(default=None, max_length=80)
+    prazo: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    vencida: bool = False
+    responsavel: str | None = Field(default=None, max_length=200)
+    avanco_pct: float | None = Field(default=None, ge=0, le=100)
+    resultados: list[str] = Field(default_factory=list, max_length=10)
+
+
+class SemaforoContextoItem(BaseModel):
+    pasta: str = Field(..., min_length=1, max_length=40)
+    cor: str = Field(..., min_length=1, max_length=20)
+    motivos: list[str] = Field(default_factory=list, max_length=10)
+
+
+class TrocaConversa(BaseModel):
+    pergunta: str = Field(..., min_length=1, max_length=1000)
+    resposta: str = Field(..., min_length=1, max_length=8000)
 
 
 class ComparativoEixoItem(BaseModel):
@@ -1928,6 +1945,16 @@ class AssistantChatRequest(BaseModel):
     comparativo_contexto: ComparativoContextoPayload | None = Field(
         default=None,
         description="Resumo dos eixos comparativos da cidade de referência (preservando null).",
+    )
+    semaforo_contexto: list[SemaforoContextoItem] | None = Field(
+        default=None,
+        max_length=30,
+        description="Cor e motivos de cada Pasta, como aparecem na tela.",
+    )
+    historico: list[TrocaConversa] | None = Field(
+        default=None,
+        max_length=10,
+        description="Trocas anteriores da conversa, da mais antiga para a mais nova.",
     )
 
 
@@ -2008,6 +2035,8 @@ def conversar_assistente(payload: AssistantChatRequest, request: Request) -> dic
             prioridades_contexto=prioridades,
             okrs_contexto=okrs,
             comparativo_contexto=comparativo,
+            semaforo_contexto=[item.model_dump() for item in payload.semaforo_contexto or []],
+            historico=[item.model_dump() for item in payload.historico or []],
             permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),
         )
     except ValueError as exc:

@@ -44,9 +44,10 @@ const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ ind
 export const PropostaIA: React.FC<{
   pastaSigla: string;
   ciclo: string;
+  indicadorInicial?: string | null;
   proposta: PropostaOkr | null;
   onProposta: (proposta: PropostaOkr) => void;
-}> = ({ pastaSigla, ciclo, proposta, onProposta }) => {
+}> = ({ pastaSigla, ciclo, indicadorInicial, proposta, onProposta }) => {
   const [indicadores, setIndicadores] = useState<IndicadorParaProposta[]>([]);
   const [indicadorId, setIndicadorId] = useState('');
   const [pedindo, setPedindo] = useState(false);
@@ -58,13 +59,15 @@ export const PropostaIA: React.FC<{
       .then((lista) => {
         if (!ativo) return;
         setIndicadores(lista);
-        setIndicadorId(lista[0]?.id ?? '');
+        setIndicadorId(
+          lista.find((item) => item.id === indicadorInicial)?.id ?? lista[0]?.id ?? ''
+        );
       })
       .catch(() => undefined); // Sem a lista, o formulário manual continua disponível.
     return () => {
       ativo = false;
     };
-  }, [pastaSigla]);
+  }, [pastaSigla, indicadorInicial]);
 
   const indicador = indicadores.find((item) => item.id === indicadorId);
   if (!indicador) return null;

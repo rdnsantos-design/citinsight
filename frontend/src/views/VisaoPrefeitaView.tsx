@@ -16,7 +16,6 @@ import {
   ApiPrefeitaSemaforoPasta,
   SecretariaTipo,
   SemaforoPastaStatus,
-  getGovernancaPrefeitaOverview,
 } from '../services/api';
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
 import type { AbaIndices } from './IndicesView';
@@ -42,6 +41,13 @@ import {
   formatarSeloPesos,
   type FaixaPrioridade,
 } from '../utils/prioridadeScore';
+import {
+  COR_TEXTO_SEMAFORO,
+  REGRA_SEMAFORO,
+  ROTULO_SEMAFORO_CURTO,
+  SUPERFICIE_SEMAFORO,
+  carregarLeituraPastas,
+} from '../utils/leituraPasta';
 import { getIndiceLabel } from '../utils/indiceLabels';
 
 interface VisaoPrefeitaViewProps {
@@ -95,33 +101,12 @@ const ROTULO_SEMAFORO: Record<SemaforoPastaStatus, string> = {
   SEM_DADOS: 'Sem dados',
 };
 
-const ROTULO_SEMAFORO_CURTO: Record<SemaforoPastaStatus, string> = {
-  VERMELHO: 'Vermelho',
-  AMARELO: 'Amarelo',
-  VERDE: 'Verde',
-  SEM_DADOS: 'Sem dados',
-};
-
-const COR_TEXTO_SEMAFORO: Record<SemaforoPastaStatus, string> = {
-  VERMELHO: 'text-rose-700 font-semibold',
-  AMARELO: 'text-amber-700 font-semibold',
-  VERDE: 'text-emerald-700 font-semibold',
-  SEM_DADOS: 'text-slate-500 font-medium',
-};
-
 const ESTILO_FAIXA_PRIORIDADE: Record<FaixaPrioridade, string> = {
   CRITICA: 'border-rose-200 bg-rose-50 text-rose-800',
   ALTA: 'border-amber-200 bg-amber-50 text-amber-900',
   MEDIA: 'border-teal-200 bg-teal-50 text-teal-900',
   MONITORAR: 'border-slate-200 bg-slate-50 text-slate-700',
   SEM_DADOS: 'border-slate-200 bg-slate-100 text-slate-500',
-};
-
-const SUPERFICIE_SEMAFORO: Record<SemaforoPastaStatus, string> = {
-  VERMELHO: 'bg-rose-50/40 border-rose-200',
-  AMARELO: 'bg-amber-50/40 border-amber-200',
-  VERDE: 'bg-emerald-50/35 border-emerald-200',
-  SEM_DADOS: 'bg-white border-slate-200',
 };
 
 function formatarValor(valor: number | null, unidade: string): string {
@@ -185,7 +170,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
     setLoading(true);
     setErroCarga(null);
     try {
-      const res = await getGovernancaPrefeitaOverview();
+      const res = await carregarLeituraPastas();
       setDados(res);
       setUsandoFallbackLocal(false);
     } catch {
@@ -406,6 +391,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
         {/* Assistente Executivo Low Poly (Fase 1 Determinística) */}
         <LowPolyAssistant
+          semaforo={usandoFallbackLocal ? undefined : semaforoPastas}
           onSelectIndice={onSelectIndice}
           onSelectPasta={onSelectPasta}
           onNavigateOuvidoria={onNavigateOuvidoria}
@@ -671,13 +657,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
               <div className="bg-white border border-slate-200 rounded-xl p-5">
                 <p className="text-xs font-medium text-slate-500">Alertas de Cobrança</p>
                 <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-700">
-                  {resumo?.total_alertas_cobranca ?? top5.length}
+                  {usandoFallbackLocal ? '—' : (resumo?.total_alertas_cobranca ?? top5.length)}
                 </p>
                 <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                  {resumo?.alavancas_bloqueadas_alto_impacto ?? 0}{' '}
                   {usandoFallbackLocal
-                    ? 'indicadores de alto impacto sem painel de acompanhamento'
-                    : 'alavancas bloqueadas de alto impacto'}
+                    ? 'Aguardando os dados do servidor'
+                    : `${resumo?.metas_vencidas ?? 0} com prazo de meta vencido`}
                 </p>
               </div>
             </section>
@@ -722,6 +707,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
                 {TOP_5_PRIORIDADES_CIDADE.map((item, idx) => {
+                  const corPasta = usandoFallbackLocal
+                    ? undefined
+                    : semaforoPastas.find((p) => p.sigla === item.pastaSigla)?.semaforo_status;
                   const seloPesos = formatarSeloPesos(item.pesosAplicados, item.ouvidoriaNull);
                   const tooltip = item.ouvidoriaNull
                     ? `Pesos 60/40 (Ouvidoria null — sem vínculo direto) · Gap: ${item.gapPerformance} · Importância IPA: ${item.importanciaIpa}`
@@ -762,6 +750,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                               {item.pastaNome}
                             </p>
                           </>
+                        )}
+                        {corPasta && (
+                          <p className={`text-[11px] ${COR_TEXTO_SEMAFORO[corPasta]}`}>
+                            {ROTULO_SEMAFORO_CURTO[corPasta]}
+                          </p>
                         )}
                       </td>
                       <td className="py-3 px-3 align-top">
@@ -837,7 +830,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             {top5.length === 0 ? (
               <div className="p-8 text-center">
                 <p className="text-sm font-medium text-slate-700">
-                  Nenhuma cobrança crítica identificada nos dados atuais.
+                  {usandoFallbackLocal
+                    ? 'Aguardando os dados do servidor.'
+                    : 'Nenhuma cobrança crítica identificada nos dados atuais.'}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
                   Itens aparecem automaticamente quando há indicadores abaixo do alvo ou alavancas
@@ -956,9 +951,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
               <div>
                 <h2 className="text-base font-semibold text-slate-900">Semáforo das 25 Pastas</h2>
                 <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                  Exibindo {pastasFiltradas.length} de {semaforoPastas.length} Pastas · Pastas sem
-                  indicador ou OKR vinculado são exibidas explicitamente como Sem dados
+                  Exibindo {pastasFiltradas.length} de {semaforoPastas.length} Pastas
                 </p>
+                <p className="text-xs text-slate-500 mt-0.5 max-w-2xl">{REGRA_SEMAFORO}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1079,9 +1074,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                         <p className={`text-xs ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
                           {ROTULO_SEMAFORO[pasta.semaforo_status]}
                         </p>
-                        <p className="text-[11px] text-slate-600 leading-snug">
-                          {pasta.semaforo_motivo}
-                        </p>
+                        <ul className="text-[11px] text-slate-600 leading-snug space-y-0.5">
+                          {pasta.semaforo_motivos.map((motivo) => (
+                            <li key={motivo}>{motivo}</li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
 
@@ -1142,7 +1139,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                       {ROTULO_SEMAFORO_CURTO[pasta.semaforo_status]}
                     </p>
                     <p className="text-[11px] text-slate-600 max-w-[200px]">
-                      {pasta.semaforo_motivo}
+                      {pasta.semaforo_motivos.join(' · ')}
                     </p>
                   </div>
                 </header>

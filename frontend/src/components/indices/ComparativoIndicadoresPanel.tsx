@@ -10,6 +10,8 @@ import {
 
 interface ComparativoIndicadoresPanelProps {
   dados: ComparativoIndice;
+  /** Mostra só os indicadores desta Pasta, sem o filtro. */
+  pastaFixa?: string;
 }
 
 type Ordem = 'pior' | 'melhor' | 'indice';
@@ -44,9 +46,10 @@ function descreverEvolucao(linha: LinhaComparativo): { texto: string; classe: st
 
 export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelProps> = ({
   dados,
+  pastaFixa,
 }) => {
   const [cidadeIbge, setCidadeIbge] = useState('');
-  const [pasta, setPasta] = useState('');
+  const [pasta, setPasta] = useState(pastaFixa ?? '');
   const [busca, setBusca] = useState('');
   const [ordem, setOrdem] = useState<Ordem>('pior');
   const [aberto, setAberto] = useState<string | null>(null);
@@ -130,21 +133,23 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
             )}
           </select>
         </label>
-        <label className="space-y-1 text-[11px] font-semibold text-slate-600">
-          <span>Pasta</span>
-          <select
-            value={pasta}
-            onChange={(e) => setPasta(e.target.value)}
-            className={`${CLASSE_CAMPO} w-full font-medium`}
-          >
-            <option value="">Todas as Pastas</option>
-            {pastas.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </label>
+        {!pastaFixa && (
+          <label className="space-y-1 text-[11px] font-semibold text-slate-600">
+            <span>Pasta</span>
+            <select
+              value={pasta}
+              onChange={(e) => setPasta(e.target.value)}
+              className={`${CLASSE_CAMPO} w-full font-medium`}
+            >
+              <option value="">Todas as Pastas</option>
+              {pastas.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="space-y-1 text-[11px] font-semibold text-slate-600">
           <span>Ordem</span>
           <select

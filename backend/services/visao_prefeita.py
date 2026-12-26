@@ -14,7 +14,13 @@ Regras de integridade:
 
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
+
+# Joinville não tem horário de verão desde 2019.
+FUSO_JOINVILLE = timezone(timedelta(hours=-3))
+
+PREFIXO_NO_ALVO = "No alvo:"
 
 SEMAFORO_STATUS_VALIDOS: tuple[str, ...] = (
     "VERMELHO",
@@ -45,12 +51,44 @@ PASTA_TITULAR_INDICADOR_PUBLICO: dict[str, str] = {
 }
 
 
+def _meta_vencida(okr: dict[str, Any], hoje: date) -> bool:
+    """O prazo é o último dia para concluir: a meta só vence no dia seguinte."""
+    prazo = okr.get("prazo")
+    return bool(prazo) and okr.get("status") != "CONCLUIDO" and str(prazo) < hoje.isoformat()
+
+
+def _nomear_indicadores(indicadores: list[dict[str, Any]]) -> str:
+    """Nomes com a posição entre as cidades comparadas, para o motivo dizer o que pesou."""
+    nomes = []
+    for ind in indicadores:
+        nome = str(ind.get("nome") or ind.get("indicador_codigo") or "indicador")
+        if ind.get("posicao") and ind.get("n_municipios_calculo"):
+            nome += f" ({ind['posicao']}º de {ind['n_municipios_calculo']} cidades)"
+        nomes.append(nome)
+    return ", ".join(nomes)
+
+
 def _classificar_semaforo_pasta(
     indicadores_bench: list[dict[str, Any]],
     okrs_pasta: list[dict[str, Any]],
     alavancas_pasta: list[dict[str, Any]],
-) -> tuple[str, str]:
-    """Determina `(semaforo_status, semaforo_motivo)` de uma Pasta de forma 100% objetiva.
+    metas_vencidas: int = 0,
+) -> tuple[str, list[str]]:
+    """Cor e motivos da Pasta. Meta vencida impede o verde, sem esconder o que vai bem."""
+    status, motivos = _classificar_evidencias(indicadores_bench, okrs_pasta, alavancas_pasta)
+    if not metas_vencidas:
+        return status, motivos
+    plural = "s" if metas_vencidas > 1 else ""
+    aviso = f"{metas_vencidas} meta{plural} com prazo vencido"
+    return ("AMARELO" if status in {"VERDE", "SEM_DADOS"} else status), [aviso, *motivos]
+
+
+def _classificar_evidencias(
+    indicadores_bench: list[dict[str, Any]],
+    okrs_pasta: list[dict[str, Any]],
+    alavancas_pasta: list[dict[str, Any]],
+) -> tuple[str, list[str]]:
+    """Determina `(status, motivos)` de uma Pasta de forma 100% objetiva.
 
     Retorna `SEM_DADOS` sempre que não houver indicadores com amostra válida, OKRs nem
     alavancas operacionais vinculadas à Pasta.
@@ -84,7 +122,7 @@ def _classificar_semaforo_pasta(
 
     possui_evidencia = bool(indicadores_validos or okrs_pasta or alavancas_pasta)
     if not possui_evidencia:
-        return "SEM_DADOS", "Sem indicador ou OKR vinculado"
+        return "SEM_DADOS", ["Sem indicador ou OKR vinculado"]
 
     # VERMELHO: indicador abaixo do alvo (P50/P80) ou alavanca de alto impacto bloqueada/backlog
     if alavancas_bloqueadas_alto or alavancas_backlog_alto or abaixo_alvo:
@@ -100,21 +138,15 @@ def _classificar_semaforo_pasta(
                 f"{qtd} alavanca{'s' if qtd > 1 else ''} de alto impacto em backlog"
             )
         if abaixo_alvo:
-            qtd = len(abaixo_alvo)
-            motivos.append(
-                f"{qtd} indicador{'es' if qtd > 1 else ''} abaixo do alvo"
-            )
-        return "VERMELHO", " · ".join(motivos)
+            motivos.append(f"Abaixo do alvo: {_nomear_indicadores(abaixo_alvo)}")
+        return "VERMELHO", motivos
 
     # AMARELO: indicador próximo do alvo, esteira pendente (QA/Backlog/Bloqueado médio/baixo) ou OKR em andamento
     okrs_abertos = [o for o in okrs_pasta if o.get("status") in {"PLANEJADO", "EM_ANDAMENTO"}]
     if proximos_alvo or alavancas_pendentes_outros or (okrs_abertos and not acima_alvo):
         motivos_amarelo: list[str] = []
         if proximos_alvo:
-            qtd = len(proximos_alvo)
-            motivos_amarelo.append(
-                f"{qtd} indicador{'es' if qtd > 1 else ''} próximo{'s' if qtd > 1 else ''} do P80"
-            )
+            motivos_amarelo.append(f"Perto do alvo: {_nomear_indicadores(proximos_alvo)}")
         if alavancas_pendentes_outros:
             qtd = len(alavancas_pendentes_outros)
             motivos_amarelo.append(
@@ -123,16 +155,15 @@ def _classificar_semaforo_pasta(
         if okrs_abertos and not motivos_amarelo:
             qtd = len(okrs_abertos)
             motivos_amarelo.append(f"{qtd} OKR{'s' if qtd > 1 else ''} em acompanhamento")
-        return "AMARELO", " · ".join(motivos_amarelo)
+        return "AMARELO", motivos_amarelo
 
     # VERDE: acima do alvo (P80), alavancas publicadas e/ou OKRs concluídos sem alertas pendentes
     if acima_alvo or any(o.get("status") == "CONCLUIDO" for o in okrs_pasta) or alavancas_pasta:
         if acima_alvo:
-            qtd = len(acima_alvo)
-            return "VERDE", f"{qtd} indicador{'es' if qtd > 1 else ''} acima do alvo (P80)"
-        return "VERDE", "Entregas publicadas sem alertas críticos"
+            return "VERDE", [f"{PREFIXO_NO_ALVO} {_nomear_indicadores(acima_alvo)}"]
+        return "VERDE", ["Entregas publicadas sem alertas críticos"]
 
-    return "SEM_DADOS", "Sem indicador ou OKR vinculado"
+    return "SEM_DADOS", ["Sem indicador ou OKR vinculado"]
 
 
 def montar_painel_visao_prefeita(
@@ -143,8 +174,10 @@ def montar_painel_visao_prefeita(
     key_results: list[dict[str, Any]] | None = None,
     benchmark_faixa: dict[str, Any] | None = None,
     matriz_impacto: dict[str, Any] | None = None,
+    hoje: date | None = None,
 ) -> dict[str, Any]:
     """Monta os blocos executivos da Visão da Prefeita: resumo, semáforo das 25 pastas e Top 5."""
+    hoje = hoje or datetime.now(FUSO_JOINVILLE).date()
     ordem_tipo = {"DIRETA": 0, "INDIRETA": 1}
     pastas_ativas = sorted(
         [s for s in secretarias if bool(s.get("ativa", True))],
@@ -191,6 +224,7 @@ def montar_painel_visao_prefeita(
                     "ciclo_referencia": str(okr.get("ciclo_referencia", "")),
                     "status": str(okr.get("status", "PLANEJADO")),
                     "total_key_results": len(krs_por_okr.get(int(okr["id"]), [])),
+                    "vencida": _meta_vencida(okr, hoje),
                 }
             )
 
@@ -250,10 +284,12 @@ def montar_painel_visao_prefeita(
                 }
             )
 
-        status_semaforo, motivo_semaforo = _classificar_semaforo_pasta(
+        metas_vencidas = sum(1 for okr in okrs_pasta if okr["vencida"])
+        status_semaforo, motivos_semaforo = _classificar_semaforo_pasta(
             indicadores_bench=indicadores_pasta_detalhe,
             okrs_pasta=okrs_pasta,
             alavancas_pasta=alavancas_pasta,
+            metas_vencidas=metas_vencidas,
         )
 
         alavancas_bloq_alto = sum(
@@ -277,11 +313,12 @@ def montar_painel_visao_prefeita(
                 "nome": nome,
                 "tipo": tipo,
                 "semaforo_status": status_semaforo,
-                "semaforo_motivo": motivo_semaforo,
+                "semaforo_motivos": motivos_semaforo,
                 "total_indicadores_governanca": len(codigos_gov),
                 "total_indicadores_monitorados": len(indicadores_pasta_detalhe),
                 "total_indicadores_abaixo_alvo": indicadores_abaixo,
                 "total_okrs": len(okrs_pasta),
+                "total_metas_vencidas": metas_vencidas,
                 "total_alavancas": len(alavancas_pasta),
                 "alavancas_bloqueadas_alto_impacto": alavancas_bloq_alto,
                 "alavancas_backlog_alto_impacto": alavancas_backlog_alto,
@@ -431,6 +468,7 @@ def montar_painel_visao_prefeita(
         for status in SEMAFORO_STATUS_VALIDOS
     }
     pastas_com_dados = len(semaforo_pastas) - semaforo_contagem["SEM_DADOS"]
+    metas_vencidas_total = sum(p["total_metas_vencidas"] for p in semaforo_pastas)
     pastas_com_okr = sum(1 for p in semaforo_pastas if p["total_okrs"] > 0)
     total_alavancas_bloqueadas_alto = sum(
         1
@@ -453,7 +491,8 @@ def montar_painel_visao_prefeita(
             "total_okrs": sum(p["total_okrs"] for p in semaforo_pastas),
             "alavancas_bloqueadas_alto_impacto": total_alavancas_bloqueadas_alto,
             "alavancas_criticas_destravar": total_alavancas_criticas,
-            "total_alertas_cobranca": len(candidatos_cobranca),
+            "total_alertas_cobranca": len(candidatos_cobranca) + metas_vencidas_total,
+            "metas_vencidas": metas_vencidas_total,
             "semaforo_contagem": semaforo_contagem,
         },
         "top_5_cobrancas": top_5_cobrancas,

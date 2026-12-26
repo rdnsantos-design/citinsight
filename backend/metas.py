@@ -20,7 +20,15 @@ from .acesso import (
     exigir_leitura_metas,
 )
 from .database import get_db
-from .models import Okr, OkrDetalhe, OkrHistorico, OkrKeyResult, Secretaria, utc_now
+from .models import (
+    IndicadorOperacionalPasta,
+    Okr,
+    OkrDetalhe,
+    OkrHistorico,
+    OkrKeyResult,
+    Secretaria,
+    utc_now,
+)
 from .services.limite_uso import limite_assistente
 from .services.proposta_okr import (
     IndicadorDesconhecido,
@@ -99,7 +107,8 @@ class KeyResultIn(_Contrato):
         if None in (self.valorInicial, self.valorAlvo) or self.valorInicial == self.valorAlvo:
             return self
         if self.valorAtual is None:
-            self.progressoPct = 0
+            # Sem medição não é 0%: o avanço fica vazio até alguém medir.
+            self.progressoPct = None
             return self
         avanco = (self.valorAtual - self.valorInicial) / (self.valorAlvo - self.valorInicial)
         self.progressoPct = max(0.0, min(100.0, round(avanco * 100, 1)))
@@ -117,6 +126,21 @@ class AcaoIn(_Contrato):
 
     acao: str = Field(min_length=1, max_length=2000)
     fontes: list[FonteIn] = Field(default_factory=list, max_length=10)
+
+
+class OperacionalIn(_Contrato):
+    """Indicador do dia a dia escolhido pela Pasta. Valores em texto livre, vazios quando não há."""
+
+    indicadorEstrategicoId: str = Field(min_length=1, max_length=200)
+    indicadorEstrategicoNome: str = Field(min_length=1, max_length=600)
+    indiceOrigem: str = Field(max_length=300)
+    pastaSigla: str = Field(min_length=1, max_length=20)
+    nome: str = Field(min_length=1, max_length=600)
+    unidade: str = Field(min_length=1, max_length=40)
+    periodicidade: Literal["Semanal", "Quinzenal", "Mensal", "Trimestral", "Anual"]
+    baseline: str | None = Field(default=None, max_length=300)
+    meta: str | None = Field(default=None, max_length=300)
+    okrIdVinculado: str | None = Field(default=None, max_length=80)
 
 
 class PropostaIn(_Contrato):
@@ -208,6 +232,21 @@ def serializar_meta(okr: Okr) -> dict[str, Any]:
     }
 
 
+def _serializar_operacional(item: IndicadorOperacionalPasta) -> dict[str, Any]:
+    return {**item.conteudo, "id": item.chave, "criadoEm": _iso(item.criado_em)}
+
+
+def _buscar_pasta(db: Session, sigla: str) -> Secretaria:
+    pasta = (
+        db.query(Secretaria)
+        .filter(Secretaria.sigla == sigla.upper(), Secretaria.ativa.is_(True))
+        .first()
+    )
+    if pasta is None:
+        raise HTTPException(status_code=422, detail=f"Pasta não encontrada: {sigla}.")
+    return pasta
+
+
 def _conflito(mensagem: str) -> HTTPException:
     return HTTPException(status_code=409, detail=mensagem)
 
@@ -248,12 +287,18 @@ def _registrar_evolucao(okr: Okr) -> None:
 
 @router.get("")
 def listar_metas(db: Session = Depends(get_db)) -> dict[str, Any]:
-    """Lista todas as metas."""
+    """Lista todas as metas e os indicadores operacionais escolhidos pelas Pastas."""
     okrs = db.query(Okr).order_by(Okr.id.desc()).all()
     return {
         "edicao_disponivel": not codigos_exigidos() or bool(codigo_metas_configurado()),
         "edicao_livre": not codigos_exigidos(),
         "metas": [serializar_meta(okr) for okr in okrs],
+        "operacionais": [
+            _serializar_operacional(item)
+            for item in db.query(IndicadorOperacionalPasta).order_by(
+                IndicadorOperacionalPasta.criado_em.desc()
+            )
+        ],
     }
 
 
@@ -282,6 +327,37 @@ def propor_meta(dados: PropostaIn) -> dict[str, Any]:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
+@router.put("/operacionais/{chave}", dependencies=[Depends(verificar_codigo_metas)])
+def salvar_operacional(
+    dados: OperacionalIn,
+    chave: str = Path(pattern=PADRAO_CHAVE),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Grava um indicador operacional. Repetir o envio atualiza o mesmo registro."""
+    pasta = _buscar_pasta(db, dados.pastaSigla)
+    item = db.get(IndicadorOperacionalPasta, chave)
+    if item is None:
+        item = IndicadorOperacionalPasta(chave=chave)
+        db.add(item)
+    item.pasta_sigla = pasta.sigla
+    item.conteudo = {**dados.model_dump(mode="json"), "pastaSigla": pasta.sigla}
+    db.commit()
+    db.refresh(item)
+    return _serializar_operacional(item)
+
+
+@router.delete("/operacionais/{chave}", dependencies=[Depends(verificar_codigo_metas)])
+def excluir_operacional(
+    chave: str = Path(pattern=PADRAO_CHAVE), db: Session = Depends(get_db)
+) -> dict[str, bool]:
+    """Exclui um indicador operacional. Se outra pessoa já excluiu, também dá certo."""
+    item = db.get(IndicadorOperacionalPasta, chave)
+    if item is not None:
+        db.delete(item)
+        db.commit()
+    return {"ok": True}
+
+
 @router.get("/{chave}/historico")
 def listar_evolucao(
     chave: str = Path(pattern=PADRAO_CHAVE), db: Session = Depends(get_db)
@@ -303,14 +379,7 @@ def salvar_meta(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Cria (sem `versao`) ou atualiza (com a `versao` lida) uma meta."""
-    pasta = (
-        db.query(Secretaria)
-        .filter(Secretaria.sigla == dados.pastaSigla.upper(), Secretaria.ativa.is_(True))
-        .first()
-    )
-    if pasta is None:
-        raise HTTPException(status_code=422, detail=f"Pasta não encontrada: {dados.pastaSigla}.")
-
+    pasta = _buscar_pasta(db, dados.pastaSigla)
     detalhe = _buscar_detalhe(db, chave)
     if dados.versao is None:
         if detalhe is not None:

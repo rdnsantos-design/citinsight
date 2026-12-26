@@ -11,9 +11,11 @@ import unicodedata
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from datetime import datetime
 from typing import Any, Literal
 
 from .biblioteca import FichaInvalida, buscar_fichas, conferir_citacoes, fichas_para_contexto
+from .visao_prefeita import FUSO_JOINVILLE, PREFIXO_NO_ALVO
 
 logger = logging.getLogger(__name__)
 
@@ -352,9 +354,62 @@ def _sanitizar_okrs_contexto(
                 "pasta": pasta,
                 "status": status,
                 "congress_id": congress_id,
+                "prazo": _limpar_texto_curto(bruto.get("prazo"), 10) or None,
+                "vencida": bruto.get("vencida") is True,
+                "responsavel": _limpar_texto_curto(bruto.get("responsavel"), 120) or None,
+                "avanco_pct": _percentual_ou_none(bruto.get("avanco_pct")),
+                "resultados": _limpar_lista(bruto.get("resultados"), 6, 300),
             }
         )
     return itens
+
+
+def _percentual_ou_none(valor: Any) -> int | None:
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not 0 <= valor <= 100:
+        return None
+    return round(valor)
+
+
+def _limpar_lista(valores: Any, max_itens: int, max_len: int) -> list[str]:
+    if not isinstance(valores, list):
+        return []
+    return [texto for v in valores[:max_itens] if (texto := _limpar_texto_curto(v, max_len))]
+
+
+def _sanitizar_semaforo_contexto(
+    semaforo_contexto: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    """Cor e motivos de cada Pasta, como a pessoa vê na tela."""
+    if not isinstance(semaforo_contexto, list):
+        return []
+    itens: list[dict[str, Any]] = []
+    for bruto in semaforo_contexto[:30]:
+        if not isinstance(bruto, dict):
+            continue
+        pasta = _limpar_texto_curto(bruto.get("pasta"), 40).upper()
+        cor = _limpar_texto_curto(bruto.get("cor"), 20)
+        if pasta and cor:
+            itens.append(
+                {"pasta": pasta, "cor": cor, "motivos": _limpar_lista(bruto.get("motivos"), 8, 400)}
+            )
+    return itens
+
+
+def _sanitizar_historico(historico: list[dict[str, Any]] | None) -> list[dict[str, str]]:
+    """Últimas trocas da conversa, sem as citações [n], que valiam só para a resposta anterior."""
+    if not isinstance(historico, list):
+        return []
+    trocas: list[dict[str, str]] = []
+    for bruto in historico[-4:]:
+        if not isinstance(bruto, dict):
+            continue
+        pergunta = _limpar_texto_curto(bruto.get("pergunta"), 1000)
+        resposta = _limpar_texto_curto(
+            re.sub(r"\s*\[\d+\]", "", str(bruto.get("resposta") or "")), 2000
+        )
+        if pergunta and resposta:
+            trocas.append({"pergunta": pergunta, "resposta": resposta})
+    return trocas
 
 
 def _sanitizar_comparativo_contexto(
@@ -408,6 +463,41 @@ def _sanitizar_comparativo_contexto(
     }
 
 
+def _formatar_data(iso: str) -> str:
+    return "/".join(reversed(iso.split("-")))
+
+
+def _formatar_acompanhamento_meta(okr: dict[str, Any]) -> str:
+    """Prazo, responsável e avanço de uma meta; o que falta é dito, nunca vira zero."""
+    prazo = f"Prazo: {_formatar_data(okr['prazo'])}" if okr["prazo"] else "Prazo: não informado"
+    if okr["vencida"]:
+        prazo += " (VENCIDO)"
+    avanco = (
+        f"Avanço: {okr['avanco_pct']}%"
+        if okr["avanco_pct"] is not None
+        else "Avanço: ainda sem medição"
+    )
+    return f"{prazo} · Responsável: {okr['responsavel'] or 'não informado'} · {avanco}"
+
+
+def _formatar_bloco_semaforo_prompt(semaforo: list[dict[str, Any]]) -> str:
+    linhas = [
+        "\n\nSemáforo das Pastas, igual ao que a pessoa vê na tela:",
+        "- Ao falar da cor ou da situação de uma Pasta, use a cor e TODOS os motivos abaixo, e nenhum outro. "
+        "Não troque o motivo por posição em ranking nem por outro indicador.",
+        "- Escreva os motivos em frases naturais, sem copiar o rótulo.",
+        "- Pasta fora desta lista está sem dados para o semáforo.",
+    ]
+    for item in semaforo:
+        motivos = item["motivos"]
+        if item["cor"] != "Verde":
+            # O que vai bem não explica amarelo nem vermelho; junto, a IA lia como motivo.
+            motivos = [m for m in motivos if not m.startswith(PREFIXO_NO_ALVO)]
+        linhas.append(f"- Pasta {item['pasta']}: {item['cor']}. Motivos: {'; '.join(motivos)}")
+        linhas += [f"  Vai bem: {m}" for m in item["motivos"] if m not in motivos]
+    return "\n".join(linhas)
+
+
 def _formatar_bloco_colegiado_prompt(
     okrs_contexto: list[dict[str, Any]] | None,
     comparativo_contexto: dict[str, Any] | None,
@@ -418,6 +508,8 @@ def _formatar_bloco_colegiado_prompt(
         "Score de Prioridade e comparativo de referência apenas quando a pergunta tratar deles.",
         "- NUNCA invente OKRs, prazos, notas comparativas ou IDs/status do Congress que não estejam listados abaixo; "
         "quando um campo vier como null, declare explicitamente, em palavras, que está indisponível ou sem vínculo, sem escrever \"null\".",
+        "- Ao falar de uma meta com prazo VENCIDO, diga que o prazo venceu e quando.",
+        "- Cite metas e semáforo sem colchetes: colchetes são só para o número de uma ficha da biblioteca.",
     ]
 
     if okrs_contexto:
@@ -429,8 +521,10 @@ def _formatar_bloco_colegiado_prompt(
                 else "Congress: null (sem vínculo)"
             )
             linhas.append(
-                f"{idx}. [Pasta {okr['pasta']}] {okr['titulo']} — Status: {okr['status']} · {congress_txt}"
+                f"{idx}. [Pasta {okr['pasta']}] {okr['titulo']} — Status: {okr['status']} · {congress_txt} · "
+                f"{_formatar_acompanhamento_meta(okr)}"
             )
+            linhas += [f"   - Resultado: {resultado}" for resultado in okr["resultados"]]
 
     if comparativo_contexto:
         escopo = comparativo_contexto.get("escopo_comparacao") or "referência comparativa"
@@ -538,6 +632,7 @@ def _montar_system_prompt(
     okrs_contexto: list[dict[str, Any]] | None = None,
     comparativo_contexto: dict[str, Any] | None = None,
     com_biblioteca: bool = False,
+    semaforo_contexto: list[dict[str, Any]] | None = None,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
@@ -550,7 +645,10 @@ def _montar_system_prompt(
         base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
     if okrs_contexto or comparativo_contexto:
         base += _formatar_bloco_colegiado_prompt(okrs_contexto, comparativo_contexto)
-    return base
+    if semaforo_contexto:
+        base += _formatar_bloco_semaforo_prompt(semaforo_contexto)
+    hoje = datetime.now(FUSO_JOINVILLE).strftime("%d/%m/%Y")
+    return f"{base}\n\nHoje é {hoje}."
 
 
 def _montar_contexto_e_fontes(
@@ -689,6 +787,8 @@ def _chamar_gemini(
     prioridades_contexto: list[dict[str, Any]] | None = None,
     okrs_contexto: list[dict[str, Any]] | None = None,
     comparativo_contexto: dict[str, Any] | None = None,
+    semaforo_contexto: list[dict[str, Any]] | None = None,
+    historico: list[dict[str, str]] | None = None,
 ) -> str | None:
     modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
@@ -707,15 +807,21 @@ def _chamar_gemini(
                             okrs_contexto=okrs_contexto,
                             comparativo_contexto=comparativo_contexto,
                             com_biblioteca=bool(contexto.get("biblioteca")),
+                            semaforo_contexto=semaforo_contexto,
                         )
                     }
                 ],
             },
             "contents": [
+                *(
+                    {"role": papel, "parts": [{"text": troca[campo]}]}
+                    for troca in historico or []
+                    for papel, campo in (("user", "pergunta"), ("model", "resposta"))
+                ),
                 {
                     "role": "user",
                     "parts": [{"text": prompt_usuario}],
-                }
+                },
             ],
         }
     ).encode("utf-8")
@@ -790,7 +896,10 @@ def _formatar_resumo_okrs_fallback(okrs: list[dict[str, Any]], max_itens: int = 
     ]
     for item in okrs[:max_itens]:
         cong = f"Congress {item['congress_id']}" if item["congress_id"] else "Congress: null"
-        linhas.append(f"  - [Pasta {item['pasta']}] {item['titulo']} ({item['status']} · {cong})")
+        linhas.append(
+            f"  - [Pasta {item['pasta']}] {item['titulo']} ({item['status']} · {cong} · "
+            f"{_formatar_acompanhamento_meta(item)})"
+        )
     return linhas
 
 
@@ -1074,6 +1183,8 @@ def responder_pergunta_assistente(
     okrs_contexto: list[dict[str, Any]] | None = None,
     comparativo_contexto: dict[str, Any] | None = None,
     permitir_llm: Callable[[], bool] | None = None,
+    semaforo_contexto: list[dict[str, Any]] | None = None,
+    historico: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -1087,6 +1198,8 @@ def responder_pergunta_assistente(
     prioridades_limpas = _sanitizar_prioridades_contexto(prioridades_contexto)
     okrs_limpos = _sanitizar_okrs_contexto(okrs_contexto)
     comparativo_limpo = _sanitizar_comparativo_contexto(comparativo_contexto)
+    semaforo_limpo = _sanitizar_semaforo_contexto(semaforo_contexto)
+    historico_limpo = _sanitizar_historico(historico)
 
     contexto, fontes_contexto = _montar_contexto_e_fontes(
         ibge_limpo,
@@ -1097,6 +1210,10 @@ def responder_pergunta_assistente(
     )
 
     fichas = _buscar_na_biblioteca(ibge_limpo, pasta_limpa, pergunta_limpa)
+    if not fichas and historico_limpo:
+        # "E em outras cidades?" só faz sentido junto da pergunta anterior.
+        anterior = historico_limpo[-1]["pergunta"]
+        fichas = _buscar_na_biblioteca(ibge_limpo, pasta_limpa, f"{anterior} {pergunta_limpa}")
     if fichas:
         contexto["biblioteca"] = fichas_para_contexto(fichas)
 
@@ -1110,6 +1227,8 @@ def responder_pergunta_assistente(
             prioridades_contexto=prioridades_limpas or None,
             okrs_contexto=okrs_limpos or None,
             comparativo_contexto=comparativo_limpo,
+            semaforo_contexto=semaforo_limpo or None,
+            historico=historico_limpo,
         )
         if texto_llm:
             citacoes: list[dict[str, Any]] = []

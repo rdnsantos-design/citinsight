@@ -1,6 +1,7 @@
 [
   {
     "id": "sed-educacao-infantil",
+    "arvore": ["idgm-edu-pre-escola-4-5"],
     "nome": "Crianças de 0 a 5 anos atendidas na educação infantil",
     "sentido": "maior_melhor",
     "unidade": "%",
@@ -24,6 +25,7 @@
   },
   {
     "id": "sed-creche",
+    "arvore": ["idgm-edu-creche-0-3"],
     "nome": "Crianças de 0 a 3 anos atendidas em creche",
     "sentido": "maior_melhor",
     "unidade": "%",
@@ -39,6 +41,7 @@
   },
   {
     "id": "sed-fila-creche",
+    "arvore": ["idgm-edu-creche-0-3", "csc-csc_edu_vagas_creche_infantil"],
     "nome": "Crianças na fila de espera por creche",
     "sentido": "menor_melhor",
     "unidade": "crianças",
@@ -52,6 +55,7 @@
   },
   {
     "id": "sed-alfabetizacao",
+    "arvore": [],
     "nome": "Crianças alfabetizadas ao fim do 2º ano",
     "sentido": "maior_melhor",
     "unidade": "%",

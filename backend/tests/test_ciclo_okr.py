@@ -82,7 +82,8 @@ class TestCicloOkr(BaseMetasTeste):
         return self._salvar(versao=versao, krs=[kr], **extra).json()
 
     def test_progresso_medido_e_calculado_mesmo_quando_o_indicador_deve_cair(self) -> None:
-        self.assertEqual(self._medir(None, None)["krs"][0]["progressoPct"], 0)
+        # Sem medição, o avanço fica vazio, e não 0%.
+        self.assertIsNone(self._medir(None, None)["krs"][0]["progressoPct"])
         self.assertEqual(self._medir(1, 3713)["krs"][0]["progressoPct"], 50)
         self.assertEqual(self._medir(2, 5000)["krs"][0]["progressoPct"], 0)
 
@@ -123,3 +124,32 @@ class TestCicloOkr(BaseMetasTeste):
         self.assertNotEqual(fila["unidade"], "x")
         # Alvo que piora a fila não chega à pessoa.
         self.assertEqual(len(pedido(5000)), 1)
+
+    def test_indicador_operacional_fica_no_servidor_e_exige_codigo_para_gravar(self) -> None:
+        rota = "/api/v1/metas/operacionais/op-1"
+        dados = {
+            "indicadorEstrategicoId": "idgm-edu-creche-0-3",
+            "indicadorEstrategicoNome": "Creche (0–3 anos)",
+            "indiceOrigem": "IDGM 2024",
+            "pastaSigla": "sed",
+            "nome": "Vagas abertas por mês",
+            "unidade": "vagas",
+            "periodicidade": "Mensal",
+        }
+        self.assertEqual(self.client.put(rota, json=dados).status_code, 401)
+        for nome in ("Vagas abertas por mês", "Vagas novas por mês"):
+            resposta = self.client.put(rota, json={**dados, "nome": nome}, headers=CABECALHO)
+            self.assertEqual(resposta.status_code, 200)
+        lista = self.client.get("/api/v1/metas").json()["operacionais"]
+        self.assertEqual([(o["id"], o["nome"], o["pastaSigla"]) for o in lista], [("op-1", "Vagas novas por mês", "SED")])
+        self.assertIsNone(lista[0]["baseline"])
+        errada = self.client.put(rota, json={**dados, "pastaSigla": "XXX"}, headers=CABECALHO)
+        self.assertEqual(errada.status_code, 422)
+        self.assertEqual(self.client.delete(rota).status_code, 401)
+        self.assertEqual(self.client.delete(rota, headers=CABECALHO).status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/metas").json()["operacionais"], [])
+
+    def test_ligacao_com_a_arvore_nao_vai_para_a_ia(self) -> None:
+        with patch.object(proposta_okr, "_chamar_ia", return_value=_resposta()) as ia:
+            proposta_okr.propor_okr("SED", "sed-creche", "2027")
+        self.assertNotIn("arvore", ia.call_args.args[0]["indicador"])

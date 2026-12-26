@@ -1,4 +1,4 @@
-import type { AcaoPlano, OkrSalvoPasta } from '../data/okrsLocalStore';
+import type { AcaoPlano, IndicadorOperacionalDerivado, OkrSalvoPasta } from '../data/okrsLocalStore';
 import { cabecalhoCodigoAcesso, getConfiguredApiBase } from './api';
 
 // O servidor pode levar cerca de um minuto para acordar depois de um período sem uso.
@@ -51,7 +51,24 @@ async function chamar<T>(caminho: string, init: RequestInit = {}, codigo?: strin
 }
 
 export const listarMetasApi = () =>
-  chamar<{ edicao_disponivel: boolean; edicao_livre?: boolean; metas: OkrSalvoPasta[] }>('');
+  chamar<{
+    edicao_disponivel: boolean;
+    edicao_livre?: boolean;
+    metas: OkrSalvoPasta[];
+    operacionais?: IndicadorOperacionalDerivado[];
+  }>('');
+
+export const salvarOperacionalApi = (item: IndicadorOperacionalDerivado, codigo: string) => {
+  const { id, criadoEm, ...dados } = item;
+  return chamar<IndicadorOperacionalDerivado>(
+    `/operacionais/${encodeURIComponent(id)}`,
+    { method: 'PUT', body: JSON.stringify(dados) },
+    codigo
+  );
+};
+
+export const excluirOperacionalApi = (id: string, codigo: string) =>
+  chamar<{ ok: boolean }>(`/operacionais/${encodeURIComponent(id)}`, { method: 'DELETE' }, codigo);
 
 export const conferirCodigoMetasApi = (codigo: string) =>
   chamar<{ ok: boolean }>('/acesso', {}, codigo);
@@ -86,6 +103,8 @@ export interface IndicadorParaProposta {
   } | null;
   referencias: Array<{ texto: string; valor: number; ficha: string }>;
   observacao: string | null;
+  /** Indicadores da árvore da Pasta que este valor ajuda a acompanhar. */
+  arvore?: string[];
 }
 
 export interface PropostaOkr {

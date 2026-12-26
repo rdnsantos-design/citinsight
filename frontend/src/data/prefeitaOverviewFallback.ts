@@ -2,21 +2,17 @@ import type {
   ApiGovernancaPrefeitaOverview,
   ApiIndicadorGovernancaVinculo,
   ApiPrefeitaSemaforoPasta,
-  ApiPrefeitaTopCobranca,
   ApiSecretariaDetalhe,
   ApiSecretariaResumo,
-  SemaforoPastaStatus,
 } from '../services/api';
 import {
   agruparIndicadoresPorPasta,
   calcularLacunasOperacionais,
   getIndicadoresCoberturaPorPasta,
 } from './lacunasOperacionaisData';
-import { PILARES_CLP_2025_ABAIXO_100 } from './clp2025Data';
 import {
   PASTAS_JOINVILLE_CATALOGO,
   carregarOkrs,
-  getPastaPorSigla,
   type OkrSalvoPasta,
 } from './okrsLocalStore';
 
@@ -36,13 +32,6 @@ export function buildPrefeitaOverviewLocalFallback(
     okrsPorPasta.set(okr.pastaSigla, lista);
   }
 
-  const semaforoContagem: Record<SemaforoPastaStatus, number> = {
-    VERMELHO: 0,
-    AMARELO: 0,
-    VERDE: 0,
-    SEM_DADOS: 0,
-  };
-
   let totalAlavancasBloqueadasAlto = 0;
   let totalAlavancasCriticasDestravar = 0;
 
@@ -50,10 +39,6 @@ export function buildPrefeitaOverviewLocalFallback(
     const grupo = mapaLacunas.get(pasta.sigla);
     const itensPasta = grupo?.itens ?? [];
     const okrsPasta = okrsPorPasta.get(pasta.sigla) ?? [];
-
-    const pilaresCriticosClp = PILARES_CLP_2025_ABAIXO_100.filter((p) =>
-      p.pastaPrincipal.split('/').includes(pasta.sigla)
-    );
 
     const qtdInexistente = grupo?.inexistentes ?? 0;
     const qtdBacklog = grupo?.backlogFepese ?? 0;
@@ -70,29 +55,6 @@ export function buildPrefeitaOverviewLocalFallback(
     totalAlavancasBloqueadasAlto += bloqueadasAlto;
     totalAlavancasCriticasDestravar += bloqueadasAlto + backlogAlto;
 
-    let status: SemaforoPastaStatus = 'SEM_DADOS';
-    let motivo = 'Sem indicadores de rankings estratégicos vinculados diretamente';
-
-    if (totalIndicadores > 0 || pilaresCriticosClp.length > 0) {
-      if (pilaresCriticosClp.length > 0 || qtdInexistente >= 5 || bloqueadasAlto >= 3) {
-        status = 'VERMELHO';
-        if (pilaresCriticosClp.length > 0) {
-          const primeiro = pilaresCriticosClp[0];
-          motivo = `Alerta CLP 2025 (${primeiro.nome} em ${primeiro.colocacao}º) e ${qtdInexistente} indicador(es) sem painel na FEPESE`;
-        } else {
-          motivo = `${qtdInexistente} indicador(es) em cegueira operacional (${bloqueadasAlto} de alta alavancagem)`;
-        }
-      } else if (qtdInexistente > 0 || qtdBacklog > 0) {
-        status = 'AMARELO';
-        motivo = `${qtdInexistente} em cegueira operacional e ${qtdBacklog} em backlog FEPESE (${qtdPronto} prontos)`;
-      } else {
-        status = 'VERDE';
-        motivo = `${qtdPronto} indicador(es) monitorados com cobertura operacional ativa`;
-      }
-    }
-
-    semaforoContagem[status] += 1;
-
     const topAlavancas = [...itensPasta]
       .sort((a, b) => b.alavancagem.scoreAlavancagem - a.alavancagem.scoreAlavancagem)
       .slice(0, 6);
@@ -102,12 +64,14 @@ export function buildPrefeitaOverviewLocalFallback(
       sigla: pasta.sigla,
       nome: pasta.nome,
       tipo: pasta.tipo,
-      semaforo_status: status,
-      semaforo_motivo: motivo,
+      // A cor só vem do servidor: outra conta aqui daria uma segunda leitura da mesma Pasta.
+      semaforo_status: 'SEM_DADOS',
+      semaforo_motivos: ['Aguardando os dados do servidor'],
       total_indicadores_governanca: totalIndicadores,
       total_indicadores_monitorados: qtdPronto,
       total_indicadores_abaixo_alvo: qtdInexistente + qtdBacklog,
       total_okrs: okrsPasta.length,
+      total_metas_vencidas: 0,
       total_alavancas: totalIndicadores,
       alavancas_bloqueadas_alto_impacto: bloqueadasAlto,
       alavancas_backlog_alto_impacto: backlogAlto,
@@ -143,42 +107,7 @@ export function buildPrefeitaOverviewLocalFallback(
     };
   });
 
-  // Top 5 prioridades de cobrança a partir dos indicadores de maior alavancagem não prontos
-  const top5Cobrancas: ApiPrefeitaTopCobranca[] = [...lacunas.itens]
-    .filter((item) => item.status !== 'PRONTO')
-    .sort((a, b) => b.alavancagem.scoreAlavancagem - a.alavancagem.scoreAlavancagem)
-    .slice(0, 5)
-    .map((item, idx) => {
-      const pasta = getPastaPorSigla(item.pastaPrincipal);
-      const semPainel = item.status === 'INEXISTENTE';
-      return {
-        rank: idx + 1,
-        pasta_sigla: pasta.sigla,
-        pasta_nome: pasta.nome,
-        pasta_tipo: pasta.tipo,
-        tipo_motivo: semPainel ? 'SEM_PAINEL' : 'ALAVANCA_BACKLOG',
-        motivo_label: semPainel
-          ? `Sem painel de acompanhamento · ${item.alavancagem.tagSobreposicao}`
-          : `Backlog FEPESE · ${item.alavancagem.tagSobreposicao}`,
-        titulo: item.nome,
-        indicador_estrategico_codigo: item.id,
-        indicador_estrategico_nome: `${item.indiceNome} (${item.alavancagem.indicesImpactados.join(', ')})`,
-        unidade: 'pts',
-        menor_e_melhor: false,
-        status_esteira: semPainel ? 'Sem painel' : 'Backlog',
-        nivel_impacto: 'ALTO',
-        gap_para_mediana: null,
-        gap_para_p80: null,
-        status_alvo: 'SEM_DADOS',
-        posicao_joinville: item.alavancagem.alertaClp?.colocacao ?? null,
-        n_municipios_calculo: 418,
-        total_municipios_faixa: 418,
-        ano_competencia: 2026,
-        prioridade_score: item.alavancagem.scoreAlavancagem,
-      };
-    });
-
-  const pastasComDados = semaforoPastas.filter((p) => p.semaforo_status !== 'SEM_DADOS').length;
+  const pastasComDados = semaforoPastas.filter((p) => p.total_indicadores_governanca > 0).length;
   const pastasSemDados = semaforoPastas.length - pastasComDados;
   const pastasComOkr = semaforoPastas.filter((p) => p.total_okrs > 0).length;
   const diretaList = semaforoPastas.filter((p) => p.tipo === 'DIRETA');
@@ -231,10 +160,11 @@ export function buildPrefeitaOverviewLocalFallback(
       total_okrs: okrs.length,
       alavancas_bloqueadas_alto_impacto: totalAlavancasBloqueadasAlto,
       alavancas_criticas_destravar: totalAlavancasCriticasDestravar,
-      total_alertas_cobranca: semaforoContagem.VERMELHO + semaforoContagem.AMARELO,
-      semaforo_contagem: semaforoContagem,
+      total_alertas_cobranca: 0,
+      metas_vencidas: 0,
+      semaforo_contagem: { VERMELHO: 0, AMARELO: 0, VERDE: 0, SEM_DADOS: semaforoPastas.length },
     },
-    top_5_cobrancas: top5Cobrancas,
+    top_5_cobrancas: [],
     semaforo_pastas: semaforoPastas,
   };
 }

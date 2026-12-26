@@ -236,7 +236,7 @@ def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any
     fichas = _escolher_fichas(pasta_sigla, indicador)
     medidos = {i["id"]: i for i in listar_indicadores(pasta_sigla) if i["id"] != indicador_id}
     material = {
-        "indicador": indicador,
+        "indicador": {campo: v for campo, v in indicador.items() if campo != "arvore"},
         "outros_indicadores": [
             {campo: i[campo] for campo in ("id", "nome", "unidade", "valor", "ano", "sentido")}
             for i in medidos.values()

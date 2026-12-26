@@ -445,6 +445,59 @@ class TestAssistantServiceFallback(unittest.TestCase):
 
 @unittest.skipUnless(HAS_FASTAPI_STACK, "FastAPI/TestClient não instalado neste ambiente")
 class TestAssistantApiEndpoint(unittest.TestCase):
+    def test_metas_semaforo_e_conversa_chegam_a_ia(self) -> None:
+        corpo_enviado: dict[str, object] = {}
+
+        def _urlopen(req: object, timeout: int = 12) -> mock.MagicMock:
+            corpo_enviado.update(json.loads(getattr(req, "data", b"{}")))
+            resposta = mock.MagicMock()
+            resposta.__enter__.return_value.read.return_value = json.dumps(
+                {"candidates": [{"content": {"parts": [{"text": "Resposta."}]}}]}
+            ).encode()
+            return resposta
+
+        meta = {
+            "titulo": "Reduzir a fila de creche",
+            "pasta": "SED",
+            "status": "EM_ANDAMENTO",
+            "prazo": "2026-12-20",
+            "vencida": True,
+            "responsavel": "Coordenação de vagas",
+            "avanco_pct": 34,
+            "resultados": ["Crianças na fila, alvo 3.500 crianças"],
+        }
+        sem_dados = {"titulo": "Outra meta", "pasta": "SED", "status": "PLANEJADO"}
+        env = {**_env_sem_chaves_llm(), "GEMINI_API_KEY": "chave-de-teste"}
+        with (
+            mock.patch.dict(os.environ, env, clear=True),
+            mock.patch("backend.services.assistant.urllib.request.urlopen", side_effect=_urlopen),
+        ):
+            resp = TestClient(app).post(
+                "/api/v1/assistant/chat",
+                json={
+                    "pasta_sigla": "SED",
+                    "pergunta": "E quem responde por ela?",
+                    "okrs_contexto": [meta, sem_dados],
+                    "semaforo_contexto": [
+                        {"pasta": "SED", "cor": "Amarelo", "motivos": ["1 meta com prazo vencido", "No alvo: Ideb"]}
+                    ],
+                    "historico": [{"pergunta": "Qual meta venceu?", "resposta": "A da fila [1]."}],
+                },
+            )
+        self.assertEqual(resp.json()["modo"], "LLM")
+        instrucoes = corpo_enviado["system_instruction"]["parts"][0]["text"]
+        self.assertIn(
+            "Prazo: 20/12/2026 (VENCIDO) · Responsável: Coordenação de vagas · Avanço: 34%", instrucoes
+        )
+        self.assertIn("Resultado: Crianças na fila, alvo 3.500 crianças", instrucoes)
+        self.assertIn(
+            "Prazo: não informado · Responsável: não informado · Avanço: ainda sem medição", instrucoes
+        )
+        self.assertIn("Pasta SED: Amarelo. Motivos: 1 meta com prazo vencido\n  Vai bem: No alvo: Ideb", instrucoes)
+        mensagens = [(m["role"], m["parts"][0]["text"]) for m in corpo_enviado["contents"]]
+        self.assertEqual(mensagens[:2], [("user", "Qual meta venceu?"), ("model", "A da fila.")])
+        self.assertIn("E quem responde por ela?", mensagens[2][1])
+
     def test_post_assistant_chat_especialista_e_orquestrador(self) -> None:
         with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
             client = TestClient(app)

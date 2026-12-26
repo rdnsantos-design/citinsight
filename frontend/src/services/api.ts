@@ -281,6 +281,7 @@ export interface ApiPrefeitaResumoExecutivo {
   alavancas_bloqueadas_alto_impacto: number;
   alavancas_criticas_destravar: number;
   total_alertas_cobranca: number;
+  metas_vencidas: number;
   semaforo_contagem: Record<SemaforoPastaStatus, number>;
 }
 
@@ -314,11 +315,12 @@ export interface ApiPrefeitaSemaforoPasta {
   nome: string;
   tipo: SecretariaTipo;
   semaforo_status: SemaforoPastaStatus;
-  semaforo_motivo: string;
+  semaforo_motivos: string[];
   total_indicadores_governanca: number;
   total_indicadores_monitorados: number;
   total_indicadores_abaixo_alvo: number;
   total_okrs: number;
+  total_metas_vencidas: number;
   total_alavancas: number;
   alavancas_bloqueadas_alto_impacto: number;
   alavancas_backlog_alto_impacto: number;
@@ -1215,6 +1217,22 @@ export interface AssistantOkrContextoItem {
   pasta: string;
   status: string;
   congress_id: string | null;
+  prazo: string | null;
+  vencida: boolean;
+  responsavel: string | null;
+  avanco_pct: number | null;
+  resultados: string[];
+}
+
+export interface AssistantSemaforoContextoItem {
+  pasta: string;
+  cor: string;
+  motivos: string[];
+}
+
+export interface AssistantTrocaConversa {
+  pergunta: string;
+  resposta: string;
 }
 
 export interface AssistantComparativoEixoItem {
@@ -1237,6 +1255,8 @@ export interface AssistantChatPayload {
   prioridades_contexto?: AssistantPrioridadeContextoItem[];
   okrs_contexto?: AssistantOkrContextoItem[];
   comparativo_contexto?: AssistantComparativoContexto;
+  semaforo_contexto?: AssistantSemaforoContextoItem[];
+  historico?: AssistantTrocaConversa[];
 }
 
 export interface AssistantCitacao {
@@ -1324,6 +1344,8 @@ export async function enviarPerguntaAssistente(
     if (payload.comparativo_contexto) {
       corpo.comparativo_contexto = payload.comparativo_contexto;
     }
+    if (payload.semaforo_contexto?.length) corpo.semaforo_contexto = payload.semaforo_contexto;
+    if (payload.historico?.length) corpo.historico = payload.historico;
 
     const res = await fetch(`${base}/api/v1/assistant/chat`, {
       method: 'POST',

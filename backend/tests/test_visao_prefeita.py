@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import unittest
+from datetime import date
 from typing import Any
 
 from backend.services.benchmark import (
@@ -92,9 +93,9 @@ def _carregar_seed_governanca_joinville() -> tuple[list[dict[str, Any]], list[di
 
 class TestVisaoPrefeitaSemaforo(unittest.TestCase):
     def test_classificacao_semaforo_sem_dados_explicito(self) -> None:
-        status, motivo = _classificar_semaforo_pasta([], [], [])
+        status, motivos = _classificar_semaforo_pasta([], [], [])
         self.assertEqual(status, "SEM_DADOS")
-        self.assertIn("Sem indicador", motivo)
+        self.assertEqual(motivos, ["Sem indicador ou OKR vinculado"])
 
         # Mesmo com indicador no catálogo cujo status_alvo seja SEM_DADOS, permanece SEM_DADOS
         status_nulo, _ = _classificar_semaforo_pasta(
@@ -112,7 +113,7 @@ class TestVisaoPrefeitaSemaforo(unittest.TestCase):
             alavancas_pasta=[],
         )
         self.assertEqual(st_ind, "VERMELHO")
-        self.assertIn("abaixo do alvo", mot_ind)
+        self.assertEqual(mot_ind, ["Abaixo do alvo: COLETA_ESGOTO_PCT"])
 
         # VERMELHO por alavanca de alto impacto bloqueada (mesmo com indicador acima do alvo)
         st_bloq, mot_bloq = _classificar_semaforo_pasta(
@@ -121,7 +122,7 @@ class TestVisaoPrefeitaSemaforo(unittest.TestCase):
             alavancas_pasta=[{"nivel_impacto": "ALTO", "status_esteira": "Bloqueado"}],
         )
         self.assertEqual(st_bloq, "VERMELHO")
-        self.assertIn("bloqueada", mot_bloq)
+        self.assertEqual(mot_bloq, ["1 alavanca de alto impacto bloqueada"])
 
         # AMARELO por indicador próximo do alvo (entre P50 e P80)
         st_prox, _ = _classificar_semaforo_pasta(
@@ -341,6 +342,45 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
         # SAMA com alavanca bloqueada MEDIO fica AMARELO (não VERMELHO)
         semaforo_por_sigla = {p["sigla"]: p for p in painel["semaforo_pastas"]}
         self.assertEqual(semaforo_por_sigla["SAMA"]["semaforo_status"], "AMARELO")
+
+    def test_meta_vencida_impede_o_verde_e_aparece_no_motivo(self) -> None:
+        def pasta_sed(status_alvo: str, prazo: str | None, status: str = "EM_ANDAMENTO") -> dict:
+            return montar_painel_visao_prefeita(
+                secretarias=[{"id": 1, "sigla": "SED", "nome": "Educação", "tipo": "DIRETA"}],
+                governancas=[],
+                okrs=[
+                    {"id": 1, "titulo": "Meta", "secretaria_id": 1, "status": status, "prazo": prazo}
+                ],
+                benchmark_faixa={
+                    "indicadores": [
+                        {
+                            "indicador_codigo": "IDEB_ANOS_INICIAIS",
+                            "nome": "Ideb",
+                            "status_alvo": status_alvo,
+                            "posicao": 1,
+                            "n_municipios_calculo": 32,
+                        }
+                    ]
+                },
+                hoje=date(2026, 12, 26),
+            )["semaforo_pastas"][0]
+
+        vencida = pasta_sed("ACIMA_DO_ALVO", "2026-12-25")
+        self.assertEqual(vencida["semaforo_status"], "AMARELO")
+        self.assertEqual(
+            vencida["semaforo_motivos"],
+            ["1 meta com prazo vencido", "No alvo: Ideb (1º de 32 cidades)"],
+        )
+        # Um indicador abaixo do alvo continua valendo mais que a meta vencida.
+        self.assertEqual(pasta_sed("ABAIXO_DO_ALVO", "2026-12-25")["semaforo_status"], "VERMELHO")
+        # No dia do prazo, sem prazo ou concluída, a meta não está vencida.
+        for prazo, status in (
+            ("2026-12-26", "EM_ANDAMENTO"),
+            (None, "EM_ANDAMENTO"),
+            ("2026-12-25", "CONCLUIDO"),
+        ):
+            pasta = pasta_sed("ACIMA_DO_ALVO", prazo, status)
+            self.assertEqual((pasta["semaforo_status"], pasta["total_metas_vencidas"]), ("VERDE", 0))
 
     def test_integracao_prefeita_overview_com_dados_reais_joinville(self) -> None:
         secretarias, governancas = _carregar_seed_governanca_joinville()

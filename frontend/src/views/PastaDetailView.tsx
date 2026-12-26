@@ -41,20 +41,25 @@ import {
   getIndicadoresCoberturaPorPasta,
   type ItemCoberturaPastaDetalhe,
 } from '../data/lacunasOperacionaisData';
-import { gerarRascunhoOkrIndicador } from '../data/pesosIndicesData';
+import { COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
+import { listarIndicadoresPropostaApi, type IndicadorParaProposta } from '../services/metasApi';
+import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
+import { contextoDaSugestao, contextoDoIndicador, medidoDaArvore } from '../components/metas/contextoMeta';
+import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
+import { ResultadosMeta } from '../components/metas/ResultadosMeta';
 import {
   OKRS_UPDATED_EVENT,
   OPERACIONAIS_UPDATED_EVENT,
+  apagarOperacionalDoNavegador,
   atualizarOkr,
-  calcularProgressoOkr,
-  cicloPadrao,
   mensagemDeErro,
   carregarOkrs,
   carregarOperacionaisDerivados,
   criarCongressLinkVazio,
+  enviarOperacionalDoNavegador,
   excluirOperacionalDerivado,
+  listarOperacionaisDoNavegador,
   getPastaPorSigla,
-  salvarOkr,
   salvarOperacionalDerivado,
   type IndicadorOperacionalDerivado,
   type OkrSalvoPasta,
@@ -63,15 +68,20 @@ import {
 import { AcessoLeitura } from '../components/metas/AcessoLeitura';
 import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
 import {
-  CamposAlvo,
-  CamposResponsavelPrazo,
   ResponsavelPrazo,
   descreverAlvo,
   formatarPrazo,
-  lerNumeroPtBr,
 } from '../components/metas/CamposMeta';
 import { resolverPerformanceComparativaJoinville } from '../data/performanceComparativa';
 import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
+import type { ApiPrefeitaSemaforoPasta } from '../services/api';
+import {
+  COR_TEXTO_SEMAFORO,
+  REGRA_SEMAFORO,
+  ROTULO_SEMAFORO_CURTO,
+  SUPERFICIE_SEMAFORO,
+  carregarLeituraPastas,
+} from '../utils/leituraPasta';
 import {
   OUVIDORIA_2025_RESUMO,
   getResumoOuvidoriaPorPasta,
@@ -79,10 +89,9 @@ import {
 import type {
   CongressLink,
   IpaQuadrant,
-  OkrSugerido,
 } from '../types/pastaConsultor';
 
-type AbaDetalhePasta = 'ARVORE' | 'CONSULTOR' | 'OKRS_CONGRESS';
+type AbaDetalhePasta = 'ARVORE' | 'COMPARAR' | 'CONSULTOR' | 'OKRS_CONGRESS';
 
 export interface PastaDetailViewProps {
   pastaSigla: string;
@@ -92,23 +101,10 @@ export interface PastaDetailViewProps {
   breadcrumbPrefix?: string;
 }
 
-interface DrawerContextoOkr {
-  indicadorId: string | null;
-  indiceNome: string;
+interface DrawerOperacional {
+  indicadorId: string;
   indicadorNome: string;
-  statusFepese: ItemCoberturaPastaDetalhe['status'] | null;
-  notaOperacional: string | null;
-  scoreAlavancagem?: number;
-  indicesImpactados?: string[];
-  alertaClpPilar?: string;
-}
-
-interface KrDraft {
-  id: string;
-  descricao: string;
-  baseline: string;
-  valorAlvo?: string;
-  unidadeAlvo?: string;
+  indiceNome: string;
 }
 
 function resolverQuadranteIpaCalibrado(
@@ -169,29 +165,28 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const [editCongressId, setEditCongressId] = useState('');
   const [editCongressUrl, setEditCongressUrl] = useState('');
 
-  // Estado da Gaveta lateral (+ Derivar Indicador Operacional / OKR)
-  const [drawerAberto, setDrawerAberto] = useState(false);
-  const [drawerContexto, setDrawerContexto] = useState<DrawerContextoOkr | null>(null);
+  const [formulario, setFormulario] = useState<Omit<FormularioMetaProps, 'onFechar'> | null>(null);
+  const [leitura, setLeitura] = useState<ApiPrefeitaSemaforoPasta | null>(null);
+  const [indicadoresMedidos, setIndicadoresMedidos] = useState<IndicadorParaProposta[]>([]);
+  const [operacionaisDoNavegador, setOperacionaisDoNavegador] = useState(
+    listarOperacionaisDoNavegador
+  );
+
+  // Gaveta do indicador operacional
+  const [drawerContexto, setDrawerContexto] = useState<DrawerOperacional | null>(null);
   const [nomeOperacionalInput, setNomeOperacionalInput] = useState('');
   const [unidadeOperacionalInput, setUnidadeOperacionalInput] = useState('%');
   const [periodicidadeOperacionalInput, setPeriodicidadeOperacionalInput] =
     useState<PeriodicidadeOperacional>('Mensal');
   const [baselineOperacionalInput, setBaselineOperacionalInput] = useState('');
   const [metaOperacionalInput, setMetaOperacionalInput] = useState('');
-  const [objetivoInput, setObjetivoInput] = useState('');
-  const [cicloInput, setCicloInput] = useState(() => cicloPadrao());
-  const [responsavelInput, setResponsavelInput] = useState('');
-  const [prazoInput, setPrazoInput] = useState('');
-  const [krsInput, setKrsInput] = useState<KrDraft[]>([
-    { id: 'kr-1', descricao: '', baseline: '' },
-    { id: 'kr-2', descricao: '', baseline: '' },
-  ]);
-  const [congressProjetoIdInput, setCongressProjetoIdInput] = useState('');
-  const [congressUrlInput, setCongressUrlInput] = useState('');
 
   useEffect(() => {
     const syncOkrs = () => setTodosOkrs(carregarOkrs());
-    const syncOps = () => setOperacionaisDerivados(carregarOperacionaisDerivados());
+    const syncOps = () => {
+      setOperacionaisDerivados(carregarOperacionaisDerivados());
+      setOperacionaisDoNavegador(listarOperacionaisDoNavegador());
+    };
     window.addEventListener(OKRS_UPDATED_EVENT, syncOkrs);
     window.addEventListener(OPERACIONAIS_UPDATED_EVENT, syncOps);
     window.addEventListener('storage', syncOkrs);
@@ -206,7 +201,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   useEffect(() => {
     setAbaAtiva('ARVORE');
-    setDrawerAberto(false);
+    setDrawerContexto(null);
+    setFormulario(null);
     setNosAbertos({});
     setBuscaArvore('');
     setFiltroPapelArvore('TODOS');
@@ -217,18 +213,56 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   }, [siglaNorm]);
 
   useEffect(() => {
-    if (!drawerAberto) return;
+    if (!drawerContexto) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDrawerAberto(false);
+      if (e.key === 'Escape') setDrawerContexto(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [drawerAberto]);
+  }, [drawerContexto]);
+
+  // A cor muda com prazo e situação das metas, então é relida a cada meta gravada.
+  useEffect(() => {
+    let ativo = true;
+    const ler = () =>
+      carregarLeituraPastas()
+        .then((visao) => {
+          if (!ativo) return;
+          setLeitura(visao.semaforo_pastas?.find((p) => p.sigla === siglaNorm) ?? null);
+        })
+        .catch(() => ativo && setLeitura(null)); // Sem servidor, nenhuma cor é mostrada.
+    setLeitura(null);
+    void ler();
+    window.addEventListener(OKRS_UPDATED_EVENT, ler);
+    return () => {
+      ativo = false;
+      window.removeEventListener(OKRS_UPDATED_EVENT, ler);
+    };
+  }, [siglaNorm]);
+
+  useEffect(() => {
+    let ativo = true;
+    setIndicadoresMedidos([]);
+    listarIndicadoresPropostaApi(siglaNorm)
+      .then((lista) => ativo && setIndicadoresMedidos(lista))
+      .catch(() => undefined); // Sem a lista, a meta ainda pode ser escrita à mão.
+    return () => {
+      ativo = false;
+    };
+  }, [siglaNorm]);
 
   const lacunas = useMemo(() => calcularLacunasOperacionais(null), []);
   const coberturaPasta = useMemo(
     () => getIndicadoresCoberturaPorPasta(lacunas, siglaNorm),
     [lacunas, siglaNorm]
+  );
+
+  const comparativosDaPasta = useMemo(
+    () =>
+      [COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026].filter((dados) =>
+        dados.indicadores.some((indicador) => indicador.pasta === siglaNorm)
+      ),
+    [siglaNorm]
   );
 
   const okrsDaPasta = useMemo(
@@ -340,161 +374,62 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     }
   };
 
-  const abrirDrawerParaIndicador = (item: ItemCoberturaPastaDetalhe) => {
-    const rascunho = gerarRascunhoOkrIndicador(item);
+  const abrirMetaDoIndicador = (item: ItemCoberturaPastaDetalhe) =>
+    setFormulario({
+      pastaSigla: siglaNorm,
+      contexto: contextoDoIndicador(item, indicadoresMedidos),
+    });
+
+  const abrirNovaMeta = () => setFormulario({ pastaSigla: siglaNorm });
+
+  const abrirDrawerOperacional = (item: ItemCoberturaPastaDetalhe) => {
     setDrawerContexto({
       indicadorId: item.id,
-      indiceNome: item.indiceNome,
       indicadorNome: item.nome,
-      statusFepese: item.status,
-      notaOperacional: item.notaCobertura,
-      scoreAlavancagem: item.alavancagem.scoreAlavancagem,
-      indicesImpactados: item.alavancagem.indicesImpactados,
-      alertaClpPilar: item.alavancagem.alertaClp
-        ? `${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º)`
-        : undefined,
+      indiceNome: item.indiceNome,
     });
     setNomeOperacionalInput('');
     setUnidadeOperacionalInput('%');
     setPeriodicidadeOperacionalInput('Mensal');
     setBaselineOperacionalInput('');
     setMetaOperacionalInput('');
-    // Quem só consulta define apenas o indicador operacional.
-    setObjetivoInput(podeEditar ? rascunho.objetivo : '');
-    setCicloInput(cicloPadrao());
-    setResponsavelInput('');
-    setPrazoInput('');
-    setKrsInput([
-      { id: 'kr-1', descricao: rascunho.kr1, baseline: '' },
-      { id: 'kr-2', descricao: rascunho.kr2, baseline: '' },
-    ]);
-    setCongressProjetoIdInput('');
-    setCongressUrlInput('');
     setErroMeta(null);
-    setDrawerAberto(true);
   };
 
-  const abrirDrawerNovoManual = () => {
-    setDrawerContexto({
-      indicadorId: null,
-      indiceNome: 'Multi-índices',
-      indicadorNome: `Iniciativa estratégica da Pasta ${siglaNorm}`,
-      statusFepese: null,
-      notaOperacional: null,
-    });
-    setNomeOperacionalInput('');
-    setUnidadeOperacionalInput('%');
-    setPeriodicidadeOperacionalInput('Mensal');
-    setBaselineOperacionalInput('');
-    setMetaOperacionalInput('');
-    setObjetivoInput('');
-    setCicloInput(cicloPadrao());
-    setResponsavelInput('');
-    setPrazoInput('');
-    setKrsInput([
-      { id: 'kr-1', descricao: '', baseline: '' },
-      { id: 'kr-2', descricao: '', baseline: '' },
-    ]);
-    setCongressProjetoIdInput('');
-    setCongressUrlInput('');
-    setErroMeta(null);
-    setDrawerAberto(true);
-  };
-
-  const handleSalvarOkrDrawer = async (e: React.FormEvent) => {
+  const handleSalvarOperacional = async (e: React.FormEvent) => {
     e.preventDefault();
-    const temObjetivo = objetivoInput.trim().length > 0;
-    const temOperacional = nomeOperacionalInput.trim().length > 0;
-    if ((!temObjetivo && !temOperacional) || salvandoMeta) return;
-
-    const idLimpo = congressProjetoIdInput.trim();
-    const urlLimpa = congressUrlInput.trim();
-    const temVinculoCongress = idLimpo.length > 0 || urlLimpa.length > 0;
-
-    const congressLink: CongressLink = temVinculoCongress
-      ? {
-          congressProjetoId: idLimpo.length > 0 ? idLimpo : null,
-          congressUrl: urlLimpa.length > 0 ? urlLimpa : null,
-          statusSincronizacao: idLimpo.length > 0 ? 'vinculado' : 'pendente_envio',
-          ultimoSyncEm: null,
-          percentualExecucaoCongress: null,
-        }
-      : criarCongressLinkVazio();
-
-    let okrCriadoId: string | null = null;
-
-    if (temObjetivo) {
-      setSalvandoMeta(true);
-      setErroMeta(null);
-      try {
-        const novoOkr = await salvarOkr({
-          pastaSigla: siglaNorm,
-          objetivo: objetivoInput.trim(),
-          cicloReferencia: cicloInput.trim() || cicloPadrao(),
-          responsavel: responsavelInput,
-          prazo: prazoInput,
-          status: 'PLANEJADO',
-          origem: drawerContexto?.statusFepese ? 'ALAVANCA_RANKING' : 'MANUAL',
-          indiceOrigem: drawerContexto?.indiceNome ?? null,
-          indicadorOrigem: drawerContexto?.indicadorNome,
-          indicadorEstrategicoId: drawerContexto?.indicadorId ?? null,
-          indicadorOperacionalNome: temOperacional ? nomeOperacionalInput.trim() : null,
-          scoreAlavancagem: drawerContexto?.scoreAlavancagem,
-          statusFepese: drawerContexto?.statusFepese ?? undefined,
-          indicesImpactados: drawerContexto?.indicesImpactados,
-          alertaClpPilar: drawerContexto?.alertaClpPilar,
-          congressLink,
-          krs: krsInput
-            .filter((kr) => kr.descricao.trim().length > 0)
-            .slice(0, 3)
-            .map((kr) => ({
-              descricao: kr.descricao.trim(),
-              progressoPct: 0,
-              baselineTexto: kr.baseline.trim().length > 0 ? kr.baseline.trim() : null,
-              valorAlvo: lerNumeroPtBr(kr.valorAlvo ?? ''),
-              unidadeAlvo: kr.unidadeAlvo,
-            })),
-        });
-        okrCriadoId = novoOkr.id;
-      } catch (falha) {
-        // Mantém o formulário aberto para que nada do que foi digitado se perca.
-        setErroMeta(mensagemDeErro(falha));
-        return;
-      } finally {
-        setSalvandoMeta(false);
-      }
-    }
-
-    if (temOperacional && drawerContexto) {
-      const indicadorKey = drawerContexto.indicadorId ?? `manual-${siglaNorm}`;
-      salvarOperacionalDerivado({
-        indicadorEstrategicoId: indicadorKey,
-        indicadorEstrategicoNome: drawerContexto.indicadorNome,
-        indiceOrigem: drawerContexto.indiceNome,
+    if (!drawerContexto || !nomeOperacionalInput.trim() || salvandoMeta) return;
+    const { indicadorId, indicadorNome, indiceNome } = drawerContexto;
+    setSalvandoMeta(true);
+    setErroMeta(null);
+    try {
+      await salvarOperacionalDerivado({
+        indicadorEstrategicoId: indicadorId,
+        indicadorEstrategicoNome: indicadorNome,
+        indiceOrigem: indiceNome,
         pastaSigla: siglaNorm,
-        nome: nomeOperacionalInput.trim(),
-        unidade: unidadeOperacionalInput.trim() || 'unid.',
+        nome: nomeOperacionalInput,
+        unidade: unidadeOperacionalInput,
         periodicidade: periodicidadeOperacionalInput,
-        baseline:
-          baselineOperacionalInput.trim().length > 0
-            ? baselineOperacionalInput.trim()
-            : null,
-        meta: metaOperacionalInput.trim().length > 0 ? metaOperacionalInput.trim() : null,
-        okrIdVinculado: okrCriadoId,
+        baseline: baselineOperacionalInput,
+        meta: metaOperacionalInput,
       });
-      setOperacionaisDerivados(carregarOperacionaisDerivados());
-      if (drawerContexto.indicadorId) {
-        setNosAbertos((prev) => ({ ...prev, [drawerContexto.indicadorId!]: true }));
-      }
+      setNosAbertos((prev) => ({ ...prev, [indicadorId]: true }));
+      setDrawerContexto(null);
+    } catch (falha) {
+      setErroMeta(mensagemDeErro(falha));
+    } finally {
+      setSalvandoMeta(false);
     }
+  };
 
-    setDrawerAberto(false);
-    if (!temOperacional && temObjetivo) {
-      setAbaAtiva('OKRS_CONGRESS');
-    } else if (drawerContexto?.indicadorId) {
-      setAbaAtiva('ARVORE');
-    } else {
-      setAbaAtiva('OKRS_CONGRESS');
+  /** Envia, apaga ou exclui um indicador operacional e mostra a falha na tela. */
+  const executarOperacional = async (operacao: () => Promise<void>) => {
+    setErroMeta(null);
+    try {
+      await operacao();
+    } catch (falha) {
+      setErroMeta(mensagemDeErro(falha));
     }
   };
 
@@ -545,8 +480,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     setNosAbertos((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Se o acesso cair no meio do preenchimento, o texto já digitado continua visível.
-  const editandoOkr = podeEditar || objetivoInput.trim().length > 0;
+  const pendentesDoNavegador = operacionaisDoNavegador.filter((op) => op.pastaSigla === siglaNorm);
 
   const totalSemDadoFepese =
     consultorData?.coberturaFepese.semDado ?? coberturaPasta.inexistentes;
@@ -572,11 +506,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             {podeEditar && (
               <button
                 type="button"
-                onClick={abrirDrawerNovoManual}
+                onClick={abrirNovaMeta}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
-                Criar OKR da Pasta
+                Criar meta da Pasta
               </button>
             )}
           </div>
@@ -610,6 +544,22 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             Congress.
           </p>
         </div>
+
+        {leitura && (
+          <div className={`rounded-lg border p-3.5 ${SUPERFICIE_SEMAFORO[leitura.semaforo_status]}`}>
+            <p className="text-xs text-slate-600" title={REGRA_SEMAFORO}>
+              Semáforo da Pasta, o mesmo do painel da prefeita:{' '}
+              <span className={COR_TEXTO_SEMAFORO[leitura.semaforo_status]}>
+                {ROTULO_SEMAFORO_CURTO[leitura.semaforo_status]}
+              </span>
+            </p>
+            <ul className="mt-1 text-sm text-slate-800 space-y-0.5">
+              {leitura.semaforo_motivos.map((motivo) => (
+                <li key={motivo}>{motivo}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* 4 Contadores Rápidos */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
@@ -721,6 +671,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       {/* Assistente Especialista da Pasta (chips contextuais + histórico na sessão) */}
       <LowPolyAssistant
         pastaSigla={siglaNorm}
+        semaforo={leitura ? [leitura] : undefined}
         onNavigateOuvidoria={onNavigateOuvidoria}
       />
 
@@ -743,6 +694,21 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         >
           <GitBranch className="w-3.5 h-3.5 text-teal-700" />
           Árvore Estratégica ({coberturaPasta.total})
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={abaAtiva === 'COMPARAR'}
+          onClick={() => setAbaAtiva('COMPARAR')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+            abaAtiva === 'COMPARAR'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <BarChart3 className="w-3.5 h-3.5 text-teal-700" />
+          Comparar com outras cidades
         </button>
 
         <button
@@ -779,6 +745,39 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       {/* ABA 1: ÁRVORE ESTRATÉGICA (2 níveis) */}
       {abaAtiva === 'ARVORE' && (
         <section className="space-y-4">
+          {!drawerContexto && <ErroAoSalvarMeta mensagem={erroMeta} />}
+          {podeEditar && pendentesDoNavegador.length > 0 && (
+            <div className="bg-white border border-amber-200 rounded-xl p-4 space-y-2 text-xs">
+              <p className="font-semibold text-slate-900">
+                Indicadores operacionais que estão só neste navegador
+              </p>
+              {pendentesDoNavegador.map((op) => (
+                <div key={op.id} className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-slate-700">
+                    {op.nome} ({op.indicadorEstrategicoNome})
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void executarOperacional(() => enviarOperacionalDoNavegador(op.id))
+                      }
+                      className="px-2.5 py-1 font-semibold text-teal-900 border border-teal-300 hover:bg-teal-50 rounded-md"
+                    >
+                      Enviar ao servidor
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => apagarOperacionalDoNavegador(op.id)}
+                      className="px-2.5 py-1 text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-md"
+                    >
+                      Apagar
+                    </button>
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
           {coberturaPasta.itens.length > 0 && (
             <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col lg:flex-row lg:items-center gap-2.5">
               <div className="relative flex-1 min-w-0">
@@ -867,7 +866,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               </h2>
               <p className="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
                 Nenhum valor numérico foi estimado. Você ainda pode pactuar OKRs estruturantes ou
-                internos clicando em <span className="font-semibold">+ Criar OKR da Pasta</span>
+                internos clicando em <span className="font-semibold">+ Criar meta da Pasta</span>
                 {podeEditar ? '.' : ', com o código de edição.'}
               </p>
             </div>
@@ -934,6 +933,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                     const okrsDoIndicador = okrsDaPasta.filter(
                       (o) =>
                         o.indicadorEstrategicoId === item.id ||
+                        indicadoresMedidos.some(
+                          (medido) =>
+                            medido.id === o.indicadorEstrategicoId &&
+                            medido.arvore?.includes(item.id)
+                        ) ||
                         (o.indicadorOrigem &&
                           o.indicadorOrigem
                             .toLowerCase()
@@ -1007,14 +1011,18 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                           </button>
 
                           <div className="flex items-center gap-2 shrink-0 pl-6 lg:pl-0">
-                            <button
-                              type="button"
-                              onClick={() => abrirDrawerParaIndicador(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                              {podeEditar ? 'Derivar Operacional / OKR' : 'Derivar Operacional'}
-                            </button>
+                            {podeEditar && (
+                              <button
+                                type="button"
+                                onClick={() => abrirMetaDoIndicador(item)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap"
+                              >
+                                <Target className="w-3.5 h-3.5" />
+                                {medidoDaArvore(item, indicadoresMedidos)
+                                  ? 'Criar meta com a IA'
+                                  : 'Criar meta'}
+                              </button>
+                            )}
                           </div>
                         </div>
 
@@ -1106,16 +1114,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                   <Activity className="w-3.5 h-3.5 text-teal-700" />
                                   Indicadores Operacionais Vinculados (Nossos)
                                 </span>
+                                {podeEditar && (
                                 <button
                                   type="button"
-                                  onClick={() => abrirDrawerParaIndicador(item)}
+                                  onClick={() => abrirDrawerOperacional(item)}
                                   className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-md transition-colors whitespace-nowrap"
                                 >
                                   <Plus className="w-3 h-3" />
-                                  {podeEditar
-                                    ? 'Derivar Indicador Operacional / OKR'
-                                    : 'Derivar Indicador Operacional'}
+                                  Acompanhar um indicador operacional
                                 </button>
+                                )}
                               </div>
 
                               {/* Status FEPESE oficial */}
@@ -1188,10 +1196,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                           {op.meta ?? 'null'}
                                         </p>
                                       </div>
+                                      {podeEditar && (
                                       <button
                                         type="button"
                                         onClick={() =>
-                                          setOperacionaisDerivados(
+                                          void executarOperacional(() =>
                                             excluirOperacionalDerivado(op.id)
                                           )
                                         }
@@ -1200,6 +1209,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                       >
                                         <Trash2 className="w-3.5 h-3.5" />
                                       </button>
+                                      )}
                                     </div>
                                   ))}
                                 </div>
@@ -1326,6 +1336,23 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         </section>
       )}
 
+      {abaAtiva === 'COMPARAR' && (
+        <div className="space-y-4">
+          {comparativosDaPasta.length === 0 && (
+            <p className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-700">
+              O CLP 2025 e o CSC 2026 não têm indicadores ligados à Pasta {siglaNorm}.
+            </p>
+          )}
+          {comparativosDaPasta.map((dados) => (
+            <ComparativoIndicadoresPanel
+              key={`${dados.indice}-${siglaNorm}`}
+              dados={dados}
+              pastaFixa={siglaNorm}
+            />
+          ))}
+        </div>
+      )}
+
       {/* ABA 2: CONSULTOR IPA & BENCHMARKING */}
       {abaAtiva === 'CONSULTOR' &&
         (consultorData ? (
@@ -1333,36 +1360,18 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             data={consultorData}
             municipioReferencia={cidadeAtiva.nome}
             ocultarAvisoCidadeReferencia
-            onNavigateOkrs={onNavigateOkrs}
-            onSaveOkr={async (okr: OkrSugerido) => {
-              await salvarOkr({
-                pastaSigla: okr.pastaSigla,
-                objetivo: okr.objetivo,
-                cicloReferencia: cicloPadrao(),
-                status: 'PLANEJADO',
-                origem: 'CONSULTOR_PASTA',
-                indiceOrigem: `Consultor IPA (${okr.quadranteOrigem})`,
-                indicadorOrigem: `Consultor da Pasta ${okr.pastaSigla} (${okr.quadranteOrigem})`,
-                congressLink: okr.congressLink ?? criarCongressLinkVazio(),
-                krs: okr.keyResults.map((kr) => ({
-                  descricao: kr,
-                  progressoPct: 0,
-                  baselineTexto: null,
-                })),
-              });
-            }}
+            onUsarOkr={(okr) =>
+              setFormulario({ pastaSigla: siglaNorm, contexto: contextoDaSugestao(okr) })
+            }
           />
         ) : (
           <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2.5">
             <Compass className="w-8 h-8 text-slate-300 mx-auto" />
             <h2 className="text-sm font-semibold text-slate-900">
-              Consultor ainda não calibrado para a Pasta {siglaNorm}
+              O consultor da Pasta {siglaNorm} ainda não foi preparado
             </h2>
             <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-              Nenhum diagnóstico ou benchmark genérico foi inventado. Para habilitar o Consultor
-              desta Pasta, cadastre seu arquivo em{' '}
-              <code className="font-mono text-slate-800">frontend/src/data/consultores/</code> e
-              registre-o em <code className="font-mono text-slate-800">index.ts</code>.
+              Por enquanto, veja a comparação com outras cidades e crie as metas à mão.
             </p>
           </section>
         ))}
@@ -1394,11 +1403,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               {podeEditar && (
                 <button
                   type="button"
-                  onClick={abrirDrawerNovoManual}
+                  onClick={abrirNovaMeta}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Criar OKR
+                  Criar meta
                 </button>
               )}
             </div>
@@ -1423,18 +1432,17 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               {podeEditar && (
                 <button
                   type="button"
-                  onClick={abrirDrawerNovoManual}
+                  onClick={abrirNovaMeta}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Criar primeiro OKR da Pasta {siglaNorm}
+                  Criar a primeira meta da Pasta {siglaNorm}
                 </button>
               )}
             </div>
           ) : (
             <div className="space-y-4">
               {okrsDaPasta.map((okr) => {
-                const progresso = calcularProgressoOkr(okr);
                 const congress = okr.congressLink ?? criarCongressLinkVazio();
                 const vinculado =
                   congress.statusSincronizacao === 'vinculado' &&
@@ -1497,6 +1505,18 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
+                        {podeEditar && okr.versao && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setFormulario({ pastaSigla: siglaNorm, okr })
+                            }
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                            Editar meta
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() =>
@@ -1593,40 +1613,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                       </div>
                     )}
 
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-600 font-medium">Avanço dos KRs</span>
-                        <span className="font-bold text-slate-900 tabular-nums">{progresso === null ? '—' : `${progresso}%`}</span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                        <div
-                          className="h-full bg-teal-600 rounded-full transition-all"
-                          style={{ width: `${progresso === null ? '—' : `${progresso}%`}` }}
-                        />
-                      </div>
-                    </div>
-
-                    <ul className="space-y-2">
-                      {okr.krs.map((kr, idx) => (
-                        <li
-                          key={kr.id}
-                          className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-xs text-slate-800 flex flex-wrap items-center justify-between gap-2"
-                        >
-                          <span>
-                            <span className="font-mono font-bold text-teal-800 mr-1.5">
-                              KR{idx + 1}:
-                            </span>
-                            {kr.descricao}
-                            {descreverAlvo(kr) && (
-                              <span className="text-slate-500"> · Alvo: {descreverAlvo(kr)}</span>
-                            )}
-                          </span>
-                          <span className="text-[11px] font-mono text-slate-500 whitespace-nowrap">
-                            Baseline: {kr.baselineTexto ?? 'null'} · {kr.progressoPct === null ? '—' : `${kr.progressoPct}%`}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <ResultadosMeta okr={okr} editavel={podeEditar && Boolean(okr.versao)} />
                   </article>
                 );
               })}
@@ -1635,29 +1622,35 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         </section>
       )}
 
-      {/* Drawer (Gaveta Lateral) + Criar OKR */}
-      {drawerAberto && (
+      {formulario && (
+        <FormularioMeta
+          {...formulario}
+          pastaFixa
+          onFechar={() => setFormulario(null)}
+          onSalvo={() => setAbaAtiva('OKRS_CONGRESS')}
+        />
+      )}
+
+      {drawerContexto && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="drawer-criar-okr-titulo"
+          aria-labelledby="drawer-operacional-titulo"
           className="fixed inset-0 z-50 flex justify-end bg-slate-900/50"
-          onClick={() => setDrawerAberto(false)}
+          onClick={() => setDrawerContexto(null)}
         >
           <form
-            onSubmit={(e) => void handleSalvarOkrDrawer(e)}
+            onSubmit={(e) => void handleSalvarOperacional(e)}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-lg h-full bg-white shadow-2xl border-l border-slate-200 flex flex-col"
           >
             <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
               <div className="space-y-0.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-                  {editandoOkr
-                    ? 'Derivar Indicador Operacional & OKR · Congress'
-                    : 'Derivar Indicador Operacional'}
+                  Indicador operacional
                 </p>
                 <h2
-                  id="drawer-criar-okr-titulo"
+                  id="drawer-operacional-titulo"
                   className="text-base font-bold text-slate-900"
                 >
                   Pasta {siglaNorm} — {pastaInfo.nome}
@@ -1666,7 +1659,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               <button
                 type="button"
                 aria-label="Fechar gaveta"
-                onClick={() => setDrawerAberto(false)}
+                onClick={() => setDrawerContexto(null)}
                 className="p-1 text-slate-400 hover:text-slate-700 rounded"
               >
                 <X className="w-5 h-5" />
@@ -1674,45 +1667,19 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              {/* Contexto pré-preenchido */}
-              {drawerContexto && (
-                <div className="rounded-lg border border-teal-200 bg-teal-50/45 p-3 space-y-1 text-xs">
-                  <p className="font-semibold text-teal-950">
-                    Índice Oficial: <span className="font-normal">{drawerContexto.indiceNome}</span>
-                  </p>
-                  <p className="font-semibold text-teal-950">
-                    Indicador Estratégico:{' '}
-                    <span className="font-normal">{drawerContexto.indicadorNome}</span>
-                  </p>
-                  {drawerContexto.statusFepese && (
-                    <p className="text-[11px] text-teal-900">
-                      Esteira FEPESE:{' '}
-                      <span
-                        title={
-                          drawerContexto.statusFepese === 'INEXISTENTE'
-                            ? 'Valor técnico: null (sem painel operacional)'
-                            : undefined
-                        }
-                        className="font-mono font-bold"
-                      >
-                        {drawerContexto.statusFepese === 'INEXISTENTE'
-                          ? 'Sem painel de acompanhamento'
-                          : drawerContexto.statusFepese}
-                      </span>
-                    </p>
-                  )}
-                </div>
-              )}
+              <p className="rounded-lg border border-teal-200 bg-teal-50/45 p-3 text-xs text-teal-950">
+                Ajuda a mover: <strong>{drawerContexto.indicadorNome}</strong> (
+                {drawerContexto.indiceNome})
+              </p>
 
               {/* Derivação de Indicador Operacional escolhido pela Pasta (Nível 3) */}
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
                 <div className="space-y-0.5">
                   <p className="text-xs font-semibold text-slate-900">
-                    Indicador Operacional da Pasta (Nível 3{editandoOkr ? ' · Opcional' : ''})
+                    O que a equipe vai acompanhar
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    Defina o indicador operacional acompanhado pela Pasta para mover este indicador
-                    estratégico. Baseline e meta vazios preservam <code className="font-mono">null</code>.
+                    Uma medida do dia a dia da Pasta. Fica gravada para todos os computadores.
                   </p>
                 </div>
 
@@ -1762,235 +1729,52 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
                   <label className="block space-y-1">
                     <span className="text-[11px] font-semibold text-slate-700">
-                      Baseline (vazio = null)
+                      Valor hoje (opcional)
                     </span>
                     <input
                       type="text"
                       value={baselineOperacionalInput}
                       onChange={(e) => setBaselineOperacionalInput(e.target.value)}
-                      placeholder="Opcional — vazio salva null"
+                      placeholder="Ex.: 120 vagas"
                       className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
                     />
                   </label>
 
                   <label className="block space-y-1">
                     <span className="text-[11px] font-semibold text-slate-700">
-                      Meta operacional (vazio = null)
+                      Aonde quer chegar (opcional)
                     </span>
                     <input
                       type="text"
                       value={metaOperacionalInput}
                       onChange={(e) => setMetaOperacionalInput(e.target.value)}
-                      placeholder="Ex.: +15% até Q4/2026"
+                      placeholder="Ex.: 200 vagas até dezembro"
                       className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
                     />
                   </label>
                 </div>
               </div>
 
-              {editandoOkr && (
-                <>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <label className="sm:col-span-2 block space-y-1">
-                      <span className="text-xs font-semibold text-slate-800">
-                        Objetivo (OKR{nomeOperacionalInput.trim() ? ' · opcional' : ''})
-                      </span>
-                      <textarea
-                        required={!nomeOperacionalInput.trim()}
-                        rows={3}
-                        value={objetivoInput}
-                        onChange={(e) => setObjetivoInput(e.target.value)}
-                        placeholder="Descreva o objetivo estratégico vinculado ao indicador..."
-                        className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                      />
-                    </label>
-
-                    <label className="block space-y-1">
-                      <span className="text-xs font-semibold text-slate-800">Ciclo</span>
-                      <input
-                        type="text"
-                        value={cicloInput}
-                        onChange={(e) => setCicloInput(e.target.value)}
-                        placeholder={cicloPadrao()}
-                        className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                      />
-                    </label>
-                  </div>
-
-                  <CamposResponsavelPrazo
-                    responsavel={responsavelInput}
-                    prazo={prazoInput}
-                    onResponsavel={setResponsavelInput}
-                    onPrazo={setPrazoInput}
-                  />
-
-                  {/* Até 3 KRs (aceitando baseline null) */}
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-800">
-                        Key Results (até 3 KRs · baseline aceita null)
-                      </span>
-                      {krsInput.length < 3 && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setKrsInput((prev) => [
-                              ...prev,
-                              {
-                                id: `kr-${Date.now()}`,
-                                descricao: '',
-                                baseline: '',
-                              },
-                            ])
-                          }
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          Adicionar KR
-                        </button>
-                      )}
-                    </div>
-
-                    {krsInput.map((kr, idx) => (
-                      <div
-                        key={kr.id}
-                        className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px] font-bold text-teal-800">
-                            KR{idx + 1}
-                          </span>
-                          {krsInput.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setKrsInput((prev) => prev.filter((item) => item.id !== kr.id))
-                              }
-                              className="text-[11px] text-slate-500 hover:text-rose-700"
-                            >
-                              Remover
-                            </button>
-                          )}
-                        </div>
-                        <input
-                          type="text"
-                          required={Boolean(kr.valorAlvo?.trim() || kr.unidadeAlvo?.trim())}
-                          value={kr.descricao}
-                          onChange={(e) =>
-                            setKrsInput((prev) =>
-                              prev.map((item) =>
-                                item.id === kr.id
-                                  ? { ...item, descricao: e.target.value }
-                                  : item
-                              )
-                            )
-                          }
-                          placeholder="Resultado-chave mensurável..."
-                          className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
-                        />
-                        <input
-                          type="text"
-                          value={kr.baseline}
-                          onChange={(e) =>
-                            setKrsInput((prev) =>
-                              prev.map((item) =>
-                                item.id === kr.id
-                                  ? { ...item, baseline: e.target.value }
-                                  : item
-                              )
-                            )
-                          }
-                          placeholder="Baseline atual (opcional — vazio salva null)"
-                          className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
-                        />
-                        <CamposAlvo
-                          rotulo={`KR${idx + 1}`}
-                          valor={kr.valorAlvo ?? ''}
-                          unidade={kr.unidadeAlvo ?? ''}
-                          onValor={(valorAlvo) =>
-                            setKrsInput((prev) =>
-                              prev.map((item) => (item.id === kr.id ? { ...item, valorAlvo } : item))
-                            )
-                          }
-                          onUnidade={(unidadeAlvo) =>
-                            setKrsInput((prev) =>
-                              prev.map((item) => (item.id === kr.id ? { ...item, unidadeAlvo } : item))
-                            )
-                          }
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Campos opcionais do Vínculo Congress (Fase 1) */}
-                  <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3.5 space-y-3">
-                    <div className="space-y-0.5">
-                      <p className="text-xs font-semibold text-indigo-950">
-                        Vínculo Congress (Opcional — Fase 1)
-                      </p>
-                      <p className="text-[11px] text-indigo-900/80">
-                        Deixe vazio para manter <code className="font-mono">null</code> (Não vinculado)
-                        e copiar a ficha depois.
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <label className="block space-y-1">
-                        <span className="text-[11px] font-semibold text-slate-700">
-                          ID do Projeto no Congress
-                        </span>
-                        <input
-                          type="text"
-                          value={congressProjetoIdInput}
-                          onChange={(e) => setCongressProjetoIdInput(e.target.value)}
-                          placeholder="Ex: PRJ-2026-042"
-                          className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
-                        />
-                      </label>
-
-                      <label className="block space-y-1">
-                        <span className="text-[11px] font-semibold text-slate-700">
-                          Link do Projeto (URL)
-                        </span>
-                        <input
-                          type="url"
-                          value={congressUrlInput}
-                          onChange={(e) => setCongressUrlInput(e.target.value)}
-                          placeholder="https://congress..."
-                          className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
-                        />
-                      </label>
-                    </div>
-                  </div>
-                </>
-              )}
             </div>
 
             <div className="px-5 pb-3 space-y-2 empty:hidden">
-              {!podeEditar && objetivoInput.trim() && <AcessoMetas />}
               <ErroAoSalvarMeta mensagem={erroMeta} />
             </div>
 
             <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setDrawerAberto(false)}
+                onClick={() => setDrawerContexto(null)}
                 className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                disabled={
-                  salvandoMeta || (!objetivoInput.trim() && !nomeOperacionalInput.trim())
-                }
+                disabled={salvandoMeta || !nomeOperacionalInput.trim()}
                 className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
               >
-                {nomeOperacionalInput.trim() && objetivoInput.trim()
-                  ? `Salvar Operacional + OKR (${siglaNorm})`
-                  : nomeOperacionalInput.trim()
-                    ? `Salvar Indicador Operacional (${siglaNorm})`
-                    : `Salvar OKR na Pasta ${siglaNorm}`}
+                {salvandoMeta ? 'Salvando…' : 'Salvar indicador'}
               </button>
             </div>
           </form>

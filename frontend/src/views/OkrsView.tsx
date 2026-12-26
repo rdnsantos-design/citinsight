@@ -1,63 +1,39 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Check,
   Edit3,
   ExternalLink,
   Link2,
   Plus,
-  RotateCcw,
   Search,
   Target,
   Trash2,
   X,
 } from 'lucide-react';
 import type { OkrStatusApi } from '../services/api';
-import type { CongressLink } from '../types/pastaConsultor';
 import {
   OKRS_UPDATED_EVENT,
   PASTAS_JOINVILLE_CATALOGO,
   atualizarOkr,
-  calcularProgressoOkr,
   carregarOkrs,
   criarCongressLinkVazio,
   excluirOkr,
   calcularProgressoMedio,
-  cicloPadrao,
   enviarMetaDoNavegador,
   listarMetasDoNavegador,
   mensagemDeErro,
-  obterModeloOkr,
   sincronizarMetas,
-  salvarOkr,
-  type AcaoPlano,
   type OkrOrigemLocal,
   type OkrSalvoPasta,
 } from '../data/okrsLocalStore';
 import { AcessoLeitura } from '../components/metas/AcessoLeitura';
 import {
   AcessoMetas,
-  ControleProgresso,
   ErroAoSalvarMeta,
   useEstadoMetas,
 } from '../components/metas/AcessoMetas';
-import {
-  CamposAlvo,
-  CamposResponsavelPrazo,
-  ResponsavelPrazo,
-  comUnidade,
-  descreverAlvo,
-  escreverNumeroPtBr,
-  lerNumeroPtBr,
-} from '../components/metas/CamposMeta';
-import { PropostaIA } from '../components/metas/PropostaIA';
-import {
-  EditorPlano,
-  EvolucaoMeta,
-  MedicaoKr,
-  PlanoDeAcao,
-  krTemMedicao,
-} from '../components/metas/CicloMeta';
-import type { PropostaOkr } from '../services/metasApi';
+import { ResponsavelPrazo } from '../components/metas/CamposMeta';
+import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
+import { ResultadosMeta } from '../components/metas/ResultadosMeta';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
 type AbaOkrs = 'matriz' | 'lista';
@@ -92,53 +68,6 @@ const ORIGEM_LABEL: Record<OkrOrigemLocal, string> = {
   MANUAL: 'Criado manualmente',
 };
 
-interface OkrFormState {
-  idEdicao: string | null;
-  versaoEdicao: number | null;
-  pastaSigla: string;
-  objetivo: string;
-  cicloReferencia: string;
-  responsavel: string;
-  prazo: string;
-  status: OkrStatusApi;
-  congressProjetoId: string;
-  congressUrl: string;
-  krs: Array<{
-    id: string;
-    descricao: string;
-    progressoPct: number | null;
-    metaTexto?: string | null;
-    baselineTexto: string;
-    valorAlvo: string;
-    unidadeAlvo: string;
-    valorInicial?: number | null;
-    valorAtual?: number | null;
-    medidoEm?: string | null;
-  }>;
-  planoAcao: AcaoPlano[];
-  /** Preenchido quando o rascunho veio da IA. */
-  proposta: PropostaOkr | null;
-}
-
-const FORM_INICIAL = (pastaSigla = 'SITEC'): OkrFormState => ({
-  idEdicao: null,
-  versaoEdicao: null,
-  pastaSigla,
-  objetivo: '',
-  cicloReferencia: cicloPadrao(),
-  responsavel: '',
-  prazo: '',
-  status: 'PLANEJADO',
-  congressProjetoId: '',
-  congressUrl: '',
-  krs: [
-    { id: 'kr-new-1', descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' },
-    { id: 'kr-new-2', descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' },
-  ],
-  planoAcao: [],
-  proposta: null,
-});
-
 function isUrlSeguraCongress(url: string | null): boolean {
   if (!url) return false;
   return /^https?:\/\//i.test(url.trim());
@@ -161,8 +90,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   const [salvando, setSalvando] = useState<boolean>(false);
   const [erro, setErro] = useState<string | null>(null);
 
-  const [modalAberto, setModalAberto] = useState<boolean>(false);
-  const [form, setForm] = useState<OkrFormState>(() => FORM_INICIAL('SITEC'));
+  const [formulario, setFormulario] = useState<Omit<FormularioMetaProps, 'onFechar'> | null>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -265,206 +193,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
     }
   };
 
-  const abrirNovoOkr = (pastaSigla?: string) => {
-    setErro(null);
-    setForm(FORM_INICIAL(pastaSigla || siglaFiltro || 'SITEC'));
-    setModalAberto(true);
-  };
-
-  const abrirEdicaoOkr = (okr: OkrSalvoPasta) => {
-    setErro(null);
-    setForm({
-      idEdicao: okr.id,
-      versaoEdicao: okr.versao ?? null,
-      pastaSigla: okr.pastaSigla,
-      objetivo: okr.objetivo,
-      cicloReferencia: okr.cicloReferencia,
-      responsavel: okr.responsavel ?? '',
-      prazo: okr.prazo ?? '',
-      status: okr.status,
-      congressProjetoId: okr.congressLink?.congressProjetoId ?? '',
-      congressUrl: okr.congressLink?.congressUrl ?? '',
-      krs:
-        okr.krs.length > 0
-          ? okr.krs.map((kr) => ({
-              id: kr.id,
-              descricao: kr.descricao,
-              progressoPct: kr.progressoPct,
-              metaTexto: kr.metaTexto,
-              baselineTexto: kr.baselineTexto ?? '',
-              valorAlvo: escreverNumeroPtBr(kr.valorAlvo),
-              unidadeAlvo: kr.unidadeAlvo ?? '',
-              valorInicial: kr.valorInicial,
-              valorAtual: kr.valorAtual,
-              medidoEm: kr.medidoEm,
-            }))
-          : [{ id: `kr-${Date.now()}`, descricao: '', progressoPct: 0, baselineTexto: '', valorAlvo: '', unidadeAlvo: '' }],
-      planoAcao: okr.planoAcao ?? [],
-      proposta: null,
-    });
-    setModalAberto(true);
-  };
-
-  const modeloDaPasta = form.idEdicao ? null : obterModeloOkr(form.pastaSigla);
-
-  const preencherComModelo = () => {
-    if (!modeloDaPasta) return;
-    setForm((prev) => ({
-      ...prev,
-      objetivo: modeloDaPasta.objetivo,
-      krs: modeloDaPasta.krs.map((kr) => ({
-        id: kr.id,
-        descricao: kr.descricao,
-        progressoPct: 0,
-        metaTexto: kr.metaTexto,
-        baselineTexto: '',
-        valorAlvo: '',
-        unidadeAlvo: '',
-      })),
-    }));
-  };
-
-  const preencherComProposta = (proposta: PropostaOkr) => {
-    setForm((prev) => ({
-      ...prev,
-      objetivo: proposta.objetivo,
-      krs: proposta.resultados.map((r, idx) => ({
-        id: `kr-ia-${Date.now()}-${idx}`,
-        descricao: r.descricao,
-        progressoPct: 0,
-        baselineTexto:
-          r.valor_inicial === null
-            ? 'Medir antes de começar'
-            : `${comUnidade(r.valor_inicial, r.unidade)} (${r.ponto_de_partida})`,
-        valorAlvo: escreverNumeroPtBr(r.valor_alvo),
-        unidadeAlvo: r.unidade,
-        valorInicial: r.valor_inicial,
-      })),
-      planoAcao: proposta.acoes,
-      proposta,
-    }));
-  };
-
-  const handleSalvarForm = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.objetivo.trim() || salvando) return;
-    let gravou: boolean;
-
-    const krsValidos = form.krs.filter((kr) => kr.descricao.trim().length > 0);
-    const planoLimpo = form.planoAcao
-      .map((item) => ({ ...item, acao: item.acao.trim() }))
-      .filter((item) => item.acao.length > 0);
-    const idCongressLimpo = form.congressProjetoId.trim();
-    const urlCongressLimpa = form.congressUrl.trim();
-    const temVinculoCongress = idCongressLimpo.length > 0 || urlCongressLimpa.length > 0;
-
-    if (form.idEdicao) {
-      const okrAnterior = okrs.find((item) => item.id === form.idEdicao);
-      const congressLink: CongressLink = temVinculoCongress
-        ? {
-            congressProjetoId: idCongressLimpo.length > 0 ? idCongressLimpo : null,
-            congressUrl: urlCongressLimpa.length > 0 ? urlCongressLimpa : null,
-            statusSincronizacao: idCongressLimpo.length > 0 ? 'vinculado' : 'pendente_envio',
-            ultimoSyncEm: okrAnterior?.congressLink?.ultimoSyncEm ?? null,
-            percentualExecucaoCongress:
-              okrAnterior?.congressLink?.percentualExecucaoCongress ?? null,
-          }
-        : criarCongressLinkVazio();
-
-      const idEdicao = form.idEdicao;
-      gravou = await executar(() =>
-        atualizarOkr(idEdicao, {
-          pastaSigla: form.pastaSigla,
-          objetivo: form.objetivo.trim(),
-          cicloReferencia: form.cicloReferencia.trim() || cicloPadrao(),
-          responsavel: form.responsavel.trim() || null,
-          prazo: form.prazo || null,
-          status: form.status,
-          congressLink,
-          krs: krsValidos.map((kr) => ({
-            id: kr.id,
-            descricao: kr.descricao.trim(),
-            progressoPct: kr.progressoPct,
-            metaTexto: kr.metaTexto,
-            valorAlvo: lerNumeroPtBr(kr.valorAlvo),
-            unidadeAlvo: kr.unidadeAlvo.trim() || null,
-            baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
-            ...(kr.valorInicial === undefined ? {} : { valorInicial: kr.valorInicial }),
-            ...(kr.valorAtual === undefined ? {} : { valorAtual: kr.valorAtual }),
-            ...(kr.medidoEm === undefined ? {} : { medidoEm: kr.medidoEm }),
-          })),
-          ...(form.planoAcao.length > 0 || okrAnterior?.planoAcao
-            ? { planoAcao: planoLimpo }
-            : {}),
-        }, form.versaoEdicao)
-      );
-    } else {
-      const congressLink: CongressLink = temVinculoCongress
-        ? {
-            congressProjetoId: idCongressLimpo.length > 0 ? idCongressLimpo : null,
-            congressUrl: urlCongressLimpa.length > 0 ? urlCongressLimpa : null,
-            statusSincronizacao: idCongressLimpo.length > 0 ? 'vinculado' : 'pendente_envio',
-            ultimoSyncEm: null,
-            percentualExecucaoCongress: null,
-          }
-        : criarCongressLinkVazio();
-
-      gravou = await executar(() =>
-        salvarOkr({
-          pastaSigla: form.pastaSigla,
-          objetivo: form.objetivo.trim(),
-          cicloReferencia: form.cicloReferencia.trim() || cicloPadrao(),
-          responsavel: form.responsavel,
-          prazo: form.prazo,
-          status: form.status,
-          origem: form.proposta ? 'CONSULTOR_PASTA' : 'MANUAL',
-          ...(form.proposta
-            ? {
-                indicadorOrigem: form.proposta.indicador.nome,
-                indicadorEstrategicoId: form.proposta.indicador.id,
-              }
-            : {}),
-          planoAcao: planoLimpo,
-          congressLink,
-          krs: krsValidos.map((kr) => ({
-            descricao: kr.descricao.trim(),
-            progressoPct: kr.progressoPct,
-            metaTexto: kr.metaTexto,
-            valorAlvo: lerNumeroPtBr(kr.valorAlvo),
-            unidadeAlvo: kr.unidadeAlvo,
-            valorInicial: kr.valorInicial,
-            baselineTexto: kr.baselineTexto.trim().length > 0 ? kr.baselineTexto.trim() : null,
-          })),
-        })
-      );
-    }
-    if (gravou) setModalAberto(false);
-  };
+  const abrirNovoOkr = (pastaSigla?: string) =>
+    setFormulario({ pastaSigla: pastaSigla || siglaFiltro || 'SITEC' });
 
   const handleAtualizarStatus = (okrId: string, status: OkrStatusApi) => {
     void executar(() => atualizarOkr(okrId, { status }));
-  };
-
-  const handleAtualizarProgressoKr = async (
-    okr: OkrSalvoPasta,
-    krId: string,
-    progressoPct: number,
-    medicao: { valorAtual?: number; medidoEm?: string } = {}
-  ) => {
-    const novosKrs = okr.krs.map((kr) =>
-      kr.id === krId ? { ...kr, progressoPct, ...medicao } : kr
-    );
-    const media = calcularProgressoOkr({ ...okr, krs: novosKrs }) ?? 0;
-    const novoStatus: OkrStatusApi =
-      media === 100
-        ? 'CONCLUIDO'
-        : media > 0
-          ? 'EM_ANDAMENTO'
-          : 'PLANEJADO';
-    const gravou = await executar(() =>
-      atualizarOkr(okr.id, { krs: novosKrs, status: novoStatus })
-    );
-    if (!gravou) throw new Error('progresso não gravado');
   };
 
   const handleExcluir = (id: string) => {
@@ -502,10 +235,10 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         </div>
       </div>
 
-      {(edicaoLivre === false || (erro && !modalAberto)) && (
+      {(edicaoLivre === false || erro) && (
         <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 space-y-2">
           <AcessoMetas />
-          {!modalAberto && <ErroAoSalvarMeta mensagem={erro} />}
+          <ErroAoSalvarMeta mensagem={erro} />
         </div>
       )}
 
@@ -838,7 +571,6 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             </div>
           ) : (
             okrsFiltrados.map((okr) => {
-              const progresso = calcularProgressoOkr(okr);
               const metaStatus = STATUS_META[okr.status];
               const editavel = podeEditar && Boolean(okr.versao);
               return (
@@ -957,7 +689,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       {editavel && (
                       <button
                         type="button"
-                        onClick={() => abrirEdicaoOkr(okr)}
+                        onClick={() => setFormulario({ pastaSigla: okr.pastaSigla, okr })}
                         className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -996,88 +728,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Barra geral de progresso */}
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-600">
-                        Avanço consolidado dos KRs
-                      </span>
-                      <span className="font-bold text-slate-900 tabular-nums">
-                        {progresso === null ? '—' : `${progresso}%`}
-                      </span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all ${
-                          progresso === 100 ? 'bg-emerald-600' : 'bg-teal-600'
-                        }`}
-                        style={{ width: `${progresso ?? 0}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Lista interativa de Key Results */}
-                  <div className="space-y-2.5 pt-1">
-                    {okr.krs.map((kr, idx) => (
-                      <div
-                        key={kr.id}
-                        className="rounded-lg border border-slate-200/80 bg-slate-50/70 p-3 space-y-2"
-                      >
-                        <div className="flex items-start justify-between gap-3 text-xs">
-                          <div className="space-y-0.5">
-                            <p className="text-slate-800 leading-relaxed">
-                              <span className="font-mono font-bold text-teal-800 mr-1.5">
-                                KR{idx + 1}:
-                              </span>
-                              {kr.descricao}
-                            </p>
-                            {descreverAlvo(kr) && (
-                              <p className="text-[11px] text-slate-600">
-                                Alvo:{' '}
-                                <span className="font-semibold text-slate-800">{descreverAlvo(kr)}</span>
-                              </p>
-                            )}
-                            {kr.baselineTexto !== undefined && (
-                              <p className="text-[11px] font-mono text-slate-500">
-                                Baseline: {kr.baselineTexto ?? 'null'}
-                              </p>
-                            )}
-                          </div>
-                          <span className="font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
-                            {kr.progressoPct === null ? '—' : `${kr.progressoPct}%`}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          {krTemMedicao(kr) ? (
-                            <MedicaoKr
-                              kr={kr}
-                              rotulo={`KR ${idx + 1}`}
-                              desativado={!editavel || salvando}
-                              onGravar={(progresso, medicao) =>
-                                handleAtualizarProgressoKr(okr, kr.id, progresso, medicao)
-                              }
-                            />
-                          ) : (
-                            <ControleProgresso
-                              rotulo={`Progresso do KR ${idx + 1}`}
-                              valor={kr.progressoPct ?? 0}
-                              desativado={!editavel || salvando}
-                              onGravar={(valor) => handleAtualizarProgressoKr(okr, kr.id, valor)}
-                            />
-                          )}
-                          {kr.progressoPct === 100 && (
-                            <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-700 whitespace-nowrap">
-                              <Check className="w-3.5 h-3.5" />
-                              Atingido
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {okr.planoAcao && okr.planoAcao.length > 0 && <PlanoDeAcao okr={okr} />}
-                  <EvolucaoMeta okr={okr} />
+                  <ResultadosMeta okr={okr} editavel={editavel} />
                 </article>
               );
             })
@@ -1085,302 +736,8 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         </section>
       )}
 
-      {/* Modal Criar / Editar OKR */}
-      {modalAberto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-okr-crud-titulo"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setModalAberto(false)}
-        >
-          <form
-            onSubmit={(e) => void handleSalvarForm(e)}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
-          >
-            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-              <h2
-                id="modal-okr-crud-titulo"
-                className="text-sm font-bold text-slate-900"
-              >
-                {form.idEdicao ? 'Editar OKR da Pasta' : 'Novo OKR por Pasta'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setModalAberto(false)}
-                aria-label="Fechar"
-                className="p-1 text-slate-400 hover:text-slate-700 rounded"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label className="sm:col-span-2 block space-y-1">
-                  <span className="text-xs font-semibold text-slate-700">
-                    Pasta responsável
-                  </span>
-                  <select
-                    value={form.pastaSigla}
-                    onChange={(e) =>
-                      setForm((prev) =>
-                        prev.proposta
-                          ? { ...FORM_INICIAL(e.target.value), cicloReferencia: prev.cicloReferencia }
-                          : { ...prev, pastaSigla: e.target.value }
-                      )
-                    }
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                  >
-                    {PASTAS_JOINVILLE_CATALOGO.map((p) => (
-                      <option key={p.sigla} value={p.sigla}>
-                        {p.sigla} — {p.nome}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-700">Ciclo</span>
-                  <input
-                    type="text"
-                    value={form.cicloReferencia}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        cicloReferencia: e.target.value,
-                      }))
-                    }
-                    placeholder={cicloPadrao()}
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                  />
-                </label>
-              </div>
-
-              {!form.idEdicao && podeEditar && (
-                <PropostaIA
-                  key={form.pastaSigla}
-                  pastaSigla={form.pastaSigla}
-                  ciclo={form.cicloReferencia.trim() || cicloPadrao()}
-                  proposta={form.proposta}
-                  onProposta={preencherComProposta}
-                />
-              )}
-
-              <label className="block space-y-1">
-                <span className="text-xs font-semibold text-slate-700">Objetivo</span>
-                <textarea
-                  required
-                  rows={2}
-                  value={form.objetivo}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, objetivo: e.target.value }))
-                  }
-                  placeholder="Descreva o objetivo estratégico da Pasta..."
-                  className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                />
-              </label>
-
-              <CamposResponsavelPrazo
-                responsavel={form.responsavel}
-                prazo={form.prazo}
-                onResponsavel={(responsavel) => setForm((prev) => ({ ...prev, responsavel }))}
-                onPrazo={(prazo) => setForm((prev) => ({ ...prev, prazo }))}
-              />
-
-              {modeloDaPasta && !form.proposta && (
-                <button
-                  type="button"
-                  onClick={preencherComModelo}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Preencher com o modelo de redação da {modeloDaPasta.pastaSigla}
-                </button>
-              )}
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-700">
-                    Key Results (KRs)
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setForm((prev) => ({
-                        ...prev,
-                        krs: [
-                          ...prev.krs,
-                          {
-                            id: `kr-new-${Date.now()}`,
-                            descricao: '',
-                            progressoPct: 0,
-                            baselineTexto: '',
-                            valorAlvo: '',
-                            unidadeAlvo: '',
-                          },
-                        ],
-                      }))
-                    }
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Adicionar KR
-                  </button>
-                </div>
-
-                {form.krs.map((kr, idx) => (
-                  <div
-                    key={kr.id}
-                    className="rounded-lg border border-slate-200 bg-slate-50/60 p-2.5 space-y-2"
-                  >
-                    <div className="flex items-start gap-2">
-                      <span className="pt-2 font-mono text-xs font-bold text-teal-800 shrink-0">
-                        KR{idx + 1}
-                      </span>
-                      <input
-                        type="text"
-                        required={Boolean(kr.valorAlvo.trim() || kr.unidadeAlvo.trim())}
-                        value={kr.descricao}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            krs: prev.krs.map((item) =>
-                              item.id === kr.id
-                                ? { ...item, descricao: e.target.value }
-                                : item
-                            ),
-                          }))
-                        }
-                        placeholder="Resultado-chave mensurável..."
-                        className="flex-1 px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
-                      />
-                      {form.krs.length > 1 && (
-                        <button
-                          type="button"
-                          aria-label="Remover KR"
-                          onClick={() =>
-                            setForm((prev) => ({
-                              ...prev,
-                              krs: prev.krs.filter((item) => item.id !== kr.id),
-                            }))
-                          }
-                          className="p-2 text-slate-400 hover:text-rose-700"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-                    <input
-                      type="text"
-                      value={kr.baselineTexto}
-                      onChange={(e) =>
-                        setForm((prev) => ({
-                          ...prev,
-                          krs: prev.krs.map((item) =>
-                            item.id === kr.id
-                              ? { ...item, baselineTexto: e.target.value }
-                              : item
-                          ),
-                        }))
-                      }
-                      placeholder="Baseline atual (opcional — vazio salva null)"
-                      className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
-                    />
-                    <CamposAlvo
-                      rotulo={`KR${idx + 1}`}
-                      valor={kr.valorAlvo}
-                      unidade={kr.unidadeAlvo}
-                      onValor={(valorAlvo) =>
-                        setForm((prev) => ({
-                          ...prev,
-                          krs: prev.krs.map((item) =>
-                            item.id === kr.id ? { ...item, valorAlvo } : item
-                          ),
-                        }))
-                      }
-                      onUnidade={(unidadeAlvo) =>
-                        setForm((prev) => ({
-                          ...prev,
-                          krs: prev.krs.map((item) =>
-                            item.id === kr.id ? { ...item, unidadeAlvo } : item
-                          ),
-                        }))
-                      }
-                    />
-                  </div>
-                ))}
-              </div>
-
-              {form.planoAcao.length > 0 && (
-                <EditorPlano
-                  plano={form.planoAcao}
-                  onMudar={(planoAcao) => setForm((prev) => ({ ...prev, planoAcao }))}
-                />
-              )}
-
-              {/* Vínculo Congress (Opcional — Fase 1) */}
-              <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3 space-y-2.5">
-                <p className="text-xs font-semibold text-indigo-950">
-                  Vínculo Congress (Opcional — vazio mantém <code className="font-mono">null</code>)
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label className="block space-y-1">
-                    <span className="text-[11px] font-semibold text-slate-700">
-                      ID do Projeto no Congress
-                    </span>
-                    <input
-                      type="text"
-                      value={form.congressProjetoId}
-                      onChange={(e) =>
-                        setForm((prev) => ({ ...prev, congressProjetoId: e.target.value }))
-                      }
-                      placeholder="Ex: PRJ-2026-042"
-                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
-                    />
-                  </label>
-                  <label className="block space-y-1">
-                    <span className="text-[11px] font-semibold text-slate-700">
-                      Link do Projeto (URL)
-                    </span>
-                    <input
-                      type="url"
-                      value={form.congressUrl}
-                      onChange={(e) =>
-                        setForm((prev) => ({ ...prev, congressUrl: e.target.value }))
-                      }
-                      placeholder="https://congress..."
-                      className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
-                    />
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div className="px-5 pb-3 space-y-2 empty:hidden">
-              {!podeEditar && <AcessoMetas />}
-              <ErroAoSalvarMeta mensagem={erro} />
-            </div>
-
-            <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setModalAberto(false)}
-                className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg"
-              >
-                Cancelar
-              </button>
-              <button
-                type="submit"
-                disabled={!form.objetivo.trim() || salvando}
-                className="px-4 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
-              >
-                {salvando ? 'Salvando…' : form.idEdicao ? 'Salvar alterações' : 'Criar OKR'}
-              </button>
-            </div>
-          </form>
-        </div>
+      {formulario && (
+        <FormularioMeta {...formulario} onFechar={() => setFormulario(null)} />
       )}
     </div>
   );
