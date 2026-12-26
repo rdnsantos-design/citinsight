@@ -18,7 +18,7 @@ export const sedConsultorData: PastaConsultorData = {
       valor: '1º BR (5,7)',
       referencia: 'Macroplan · IDGM 2024',
       status: 'bom',
-      nota: '1º lugar nacional no IDEB dos Anos Finais da rede pública (nota 5,7).',
+      nota: '1º lugar entre as 100 maiores cidades no IDEB dos Anos Finais da rede pública (nota 5,7), empatada com Teresina (PI).',
     },
     {
       label: 'CLP 2025 · Qualidade da Educação',

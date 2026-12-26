@@ -167,6 +167,34 @@ export const OUVIDORIA_2025_TOP_ELOGIOS: readonly OuvidoriaElogioPasta[] = [
   { pastaSigla: 'SEPROT', quantidade: 19, percentual: 1.43 },
 ];
 
+export interface OuvidoriaEvolucao {
+  assunto: string;
+  valor2024: number;
+  valor2025: number;
+  aviso?: string;
+}
+
+/** Só assuntos que os relatórios de 2024 e 2025 publicam com a mesma descrição. */
+export const OUVIDORIA_EVOLUCAO_2024_2025: readonly OuvidoriaEvolucao[] = [
+  { assunto: 'Total de processos', valor2024: 77657, valor2025: 75577 },
+  { assunto: 'Reclamações: total', valor2024: 30929, valor2025: 31113 },
+  { assunto: 'Reclamações: infraestrutura e zeladoria', valor2024: 20197, valor2025: 19397 },
+  { assunto: 'Reclamações: saúde', valor2024: 5883, valor2025: 7255 },
+  { assunto: 'Reclamações: educação', valor2024: 2205, valor2025: 2018 },
+  { assunto: 'Troca de lâmpada', valor2024: 7707, valor2025: 7803 },
+  { assunto: 'Manutenção em asfalto', valor2024: 2806, valor2025: 2991 },
+  { assunto: 'Manutenção em boca de lobo', valor2024: 2817, valor2025: 2413 },
+  { assunto: 'Manutenção de erosão', valor2024: 1283, valor2025: 902 },
+  { assunto: 'Demora em consulta especializada', valor2024: 898, valor2025: 1269 },
+  { assunto: 'Maus-tratos a animais', valor2024: 1382, valor2025: 1614 },
+  {
+    assunto: 'Processos em aberto no corte',
+    valor2024: 2680,
+    valor2025: 3619,
+    aviso: 'O corte de 2024 foi em 31/01 e o de 2025 em 20/01, então parte da diferença vem da data.',
+  },
+];
+
 export const reclamacoesParaIndicadores: readonly DemandaParaIndicador[] = [
   {
     id: 'map-lampada',

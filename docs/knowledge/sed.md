@@ -4,7 +4,7 @@
 - **Regra de transparência (`null`):** Onde não houver nota municipal individual, painel operacional entregue, recorte por bairro na Ouvidoria 2025 (`recortePorBairro: null`) ou resultado numérico auditado de benchmarking, declarar explicitamente `null`.
 
 ## Diagnóstico Oficial Auditado (Joinville/SC · IBGE 4209102)
-- **IDGM 2024 · IDEB Anos Finais (EF II):** **1º lugar no Brasil** (nota `5,7`, publicada no IDGM 2024) na rede pública. Os valores do Ideb 2025 da rede municipal estão na biblioteca (ficha SED-03).
+- **IDGM 2024 · IDEB Anos Finais (EF II):** **1º lugar entre as 100 maiores cidades, empatada com Teresina (PI)** (nota `5,7`, publicada no IDGM 2024) na rede pública. Os valores do Ideb 2025 da rede municipal estão na biblioteca (ficha SED-03).
 - **CLP 2025 · Qualidade da Educação:** **37º lugar** (nota `59,57` · **Δ +85** posições · peso `5,08%`). Diferencial estratégico em Q2.
 - **CLP 2025 · Acesso à Educação:** **241º lugar** (nota `29,51` · **Δ -4** posições · peso `6,36%`). Alerta crítico abaixo da 100ª posição (creche `0–3`, pré-escola e tempo integral) — prioridade máxima Q1.
 - **CLP 2025 · Capital Humano:** **158º lugar** (nota `28,70` · **Δ -13** — competência compartilhada com rede estadual e Pasta SDE).
