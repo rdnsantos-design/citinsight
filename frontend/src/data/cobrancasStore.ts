@@ -117,14 +117,17 @@ export function descreverSituacao(c: Cobranca): string {
   return c.atrasada ? 'Resposta atrasada' : 'Aguardando a Pasta';
 }
 
-/** Resumo para a IA: situação e as últimas falas. */
+/** Resumo para a IA: situação e as últimas falas, cada uma com quem falou e para quem. */
 export function descreverCobranca(c: Cobranca): string {
-  const falas = c.mensagens
-    .slice(-3)
-    .map(
-      (m) =>
-        `${m.autor === 'PASTA' ? 'Pasta' : 'Prefeita'} em ${formatarDia(m.criadaEm)}: "${m.texto.slice(0, 350)}"`
-    );
+  const falas = c.mensagens.slice(-3).map((m, i) => {
+    const quem =
+      m.autor === 'PASTA' ? `a Pasta ${c.pastaSigla} respondeu` : `a prefeita perguntou à Pasta`;
+    return `(${i + 1}) Em ${formatarDia(m.criadaEm)}, ${quem}: "${m.texto.slice(0, 350)}"`;
+  });
   const prazo = c.responderAte ? `, responder até ${formatarDia(c.responderAte)}` : '';
-  return `Pasta ${c.pastaSigla}, assunto "${c.assunto.slice(0, 200)}": ${descreverSituacao(c)}${prazo}. ${falas.join(' ')}`;
+  const pendente =
+    c.situacao === 'AGUARDANDO_PASTA'
+      ? ' A última fala é da prefeita e a Pasta ainda não a respondeu.'
+      : '';
+  return `Pasta ${c.pastaSigla}, assunto "${c.assunto.slice(0, 200)}": ${descreverSituacao(c)}${prazo}. Últimas falas, em ordem: ${falas.join(' ')}${pendente}`;
 }
