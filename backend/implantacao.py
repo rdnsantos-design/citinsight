@@ -146,17 +146,28 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
         extra = por_assunto.get((a["pasta"], a["assunto"]), {})
         chave = extra.get("id") or f"nota-{_sem_acento(a['pasta'])}-{_sem_acento(a['assunto'])}"[:80]
         indicador = medidos.get(chave, (None, None))[1]
+        nota, fonte = _montar_nota(a, ciclo), a["fonte"]
+        if indicador and indicador["comparacao"]:
+            # Valor, lugar e fonte saem da mesma medida; a do ranking pode ser outra.
+            fonte = indicador["fonte"]
+            nota |= {
+                "posicao": indicador["comparacao"]["posicao"],
+                "totalCidades": indicador["comparacao"]["total"],
+                "medidaMostrada": None,
+                "observacao": None,
+            }
+        elif indicador:
+            fonte = f"{indicador['fonte']}. Comparação: {fonte}"
         candidatas.append(
             {
                 "id": chave,
                 "pastaSigla": a["pasta"],
                 "nome": extra.get("nome") or a["assunto"],
                 "motivo": extra.get("motivo"),
-                # O número vem da biblioteca, e a comparação vem do ranking.
-                "fonte": f"{indicador['fonte']}. Comparação: {a['fonte']}" if indicador else a["fonte"],
+                "fonte": fonte,
                 "medicao": extra.get("medicao"),
                 "indicador": indicador,
-                "nota": _montar_nota(a, ciclo),
+                "nota": nota,
             }
         )
     candidatas.sort(
