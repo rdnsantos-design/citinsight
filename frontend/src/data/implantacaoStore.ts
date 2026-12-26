@@ -10,6 +10,7 @@ import {
   type PrioridadeImplantacao,
   type TermosMeta,
 } from '../services/metasApi';
+import { atualizarAcompanhamento } from './acompanhamentoStore';
 import type { SituacaoLeitura } from './cobrancasStore';
 import { OKRS_UPDATED_EVENT, cicloPadrao, gravar, lerEstadoMetas } from './okrsLocalStore';
 
@@ -114,8 +115,10 @@ export async function mudarPrioridade(
   });
 }
 
-export const avancarImplantacao = (acao: 'enviar' | 'ativar'): Promise<void> =>
-  alterar((codigo) => avancarImplantacaoApi(anoImplantacao(), acao, codigo));
+export async function avancarImplantacao(acao: 'enviar' | 'ativar'): Promise<void> {
+  await alterar((codigo) => avancarImplantacaoApi(anoImplantacao(), acao, codigo));
+  if (acao === 'ativar') void atualizarAcompanhamento();
+}
 
 export const responderPrioridade = (
   id: string,

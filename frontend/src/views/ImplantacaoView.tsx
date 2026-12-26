@@ -605,9 +605,10 @@ const PassoRegras: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, executa
         <strong>A IA nunca decide:</strong> mudar alvo, prazo ou forma de medir, nem encerrar uma
         meta que não foi cumprida.
       </p>
-      <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        O envio automático e o resumo ainda estão em construção. Por enquanto, estas regras ficam
-        guardadas e as cobranças continuam sendo feitas por você.
+      <p className="text-sm text-slate-700">
+        A IA envia só em dia útil. A meta sai do ritmo quando o avanço fica mais de 10 pontos atrás do
+        prazo que já passou. Se você escrever em uma cobrança, a IA para de enviar nela e só confere as
+        respostas.
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">

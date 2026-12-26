@@ -424,6 +424,28 @@ class Implantacao(Base):
     ativada_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
+class CobrancaIA(Base):
+    """Acompanhamento automático de uma cobrança: o que a IA enviou, conferiu ou deixou à espera da prefeita."""
+
+    __tablename__ = "cobrancas_ia"
+
+    # A mesma chave de `cobrancas`, que só passa a existir quando a primeira mensagem é enviada.
+    chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    ciclo: Mapped[str] = mapped_column(String(4), nullable=False, index=True)
+    prioridade_id: Mapped[str] = mapped_column(String(80), nullable=False)
+    conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
+
+
+class ResumoPrefeita(Base):
+    """Resumo entregue à prefeita em uma data. Não muda depois de gerado."""
+
+    __tablename__ = "resumos_prefeita"
+
+    ciclo: Mapped[str] = mapped_column(String(4), primary_key=True)
+    data: Mapped[str] = mapped_column(String(10), primary_key=True)
+    conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
+
+
 class VinculoOperacionalEstrategico(Base):
     """Vínculo entre indicadores operacionais (ex.: Joinville 360 / FEPESE) e estratégicos do CitInsight."""
 

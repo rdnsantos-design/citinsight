@@ -10,7 +10,10 @@ import {
   useCobrancas,
 } from '../../data/cobrancasStore';
 import { mensagemDeErro } from '../../data/okrsLocalStore';
+import { atualizarAcompanhamento, useAcompanhamento } from '../../data/acompanhamentoStore';
 import type { AutorCobranca, Cobranca } from '../../services/metasApi';
+import { AnaliseDaResposta } from '../acompanhamento/AnaliseDaResposta';
+import { AVISO_IA } from '../acompanhamento/textos';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
 import { CLASSE_CAMPO, FormularioCobranca } from './FormularioCobranca';
 
@@ -32,6 +35,8 @@ const ItemCobranca: React.FC<{
   onSelectPasta?: (sigla: string) => void;
 }> = ({ cobranca, papel, onSelectPasta }) => {
   const { podeEditar } = useEstadoMetas();
+  const analises =
+    useAcompanhamento()?.itens.find((i) => i.chave === cobranca.id)?.analises ?? [];
   const [escrevendo, setEscrevendo] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
   const [idMensagem, setIdMensagem] = useState(novoId);
@@ -69,6 +74,8 @@ const ItemCobranca: React.FC<{
     setTexto('');
     setResponderAte('');
     setEscrevendo(false);
+    // A IA confere a resposta logo depois do envio.
+    void atualizarAcompanhamento();
   };
 
   const encerrada = cobranca.situacao === 'ENCERRADA';
@@ -104,20 +111,32 @@ const ItemCobranca: React.FC<{
       </div>
 
       <ul className="space-y-2">
-        {cobranca.mensagens.map((m) => (
-          <li
-            key={m.id}
-            className={`rounded-lg border px-3 py-2 text-xs ${
-              m.autor === 'PASTA' ? 'ml-4 border-teal-200 bg-teal-50/50' : 'border-slate-200 bg-slate-50'
-            }`}
-          >
-            <p className="font-semibold text-slate-700">
-              {m.autor === 'PASTA' ? `Pasta ${cobranca.pastaSigla}` : 'Prefeita'}
-              <span className="ml-1.5 font-normal text-slate-500">{formatarDia(m.criadaEm)}</span>
-            </p>
-            <p className="mt-0.5 text-slate-800 whitespace-pre-wrap break-words">{m.texto}</p>
-          </li>
-        ))}
+        {cobranca.mensagens.map((m) => {
+          const analise = analises.find((a) => a.mensagemId === m.id);
+          return (
+            <li key={m.id} className={m.autor === 'PASTA' ? 'ml-4 space-y-2' : ''}>
+              <div
+                className={`rounded-lg border px-3 py-2 text-xs ${
+                  m.autor === 'PASTA'
+                    ? 'border-teal-200 bg-teal-50/50'
+                    : 'border-slate-200 bg-slate-50'
+                }`}
+              >
+                <p className="font-semibold text-slate-700">
+                  {m.autor === 'PASTA'
+                    ? `Pasta ${cobranca.pastaSigla}`
+                    : m.autor === 'IA'
+                      ? 'IA do CitInsight, em nome da prefeita'
+                      : 'Prefeita'}
+                  <span className="ml-1.5 font-normal text-slate-500">{formatarDia(m.criadaEm)}</span>
+                </p>
+                <p className="mt-0.5 text-slate-800 whitespace-pre-wrap break-words">{m.texto}</p>
+                {m.autor === 'IA' && <p className="mt-1.5 text-[11px] text-slate-600">{AVISO_IA}</p>}
+              </div>
+              {analise && <AnaliseDaResposta analise={analise} papel={papel} />}
+            </li>
+          );
+        })}
       </ul>
 
       {escrevendo ? (
@@ -192,7 +211,12 @@ const ItemCobranca: React.FC<{
               <button
                 type="button"
                 disabled={ocupado}
-                onClick={() => void executar(() => encerrarCobranca(cobranca.id))}
+                onClick={() =>
+                  void executar(async () => {
+                    await encerrarCobranca(cobranca.id);
+                    void atualizarAcompanhamento();
+                  })
+                }
                 className={BOTAO}
               >
                 Encerrar
