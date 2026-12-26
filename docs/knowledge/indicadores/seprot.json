@@ -1,0 +1,59 @@
+[
+  {
+    "id": "seprot-populacao-alto-risco",
+    "arvore": [
+      "csc-csc_soc_pop_risco_ameacas_naturais"
+    ],
+    "nome": "População em área de alto risco de desastre natural",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 15.71,
+    "ano": "2022",
+    "fonte": "Casa Civil 2022, no Ranking Connected Smart Cities 2026",
+    "ficha": "SEPROT-02",
+    "comparacao": {
+      "grupo": "19 cidades de 500 mil a 1 milhão de habitantes com dado",
+      "posicao": 18,
+      "total": 19,
+      "mediana": 1.36,
+      "p80": 0.33,
+      "melhores": [
+        {
+          "cidade": "Campo Grande (MS)",
+          "valor": 0.02
+        },
+        {
+          "cidade": "Aparecida de Goiânia (GO)",
+          "valor": 0.2
+        },
+        {
+          "cidade": "Cuiabá (MT)",
+          "valor": 0.29
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "O mapeamento de 2026 achou 678 edificações de Joinville em risco geológico alto ou muito alto",
+        "valor": null,
+        "ficha": "SEPROT-01"
+      },
+      {
+        "texto": "Belo Horizonte reduziu as famílias em alto risco de 15.000 em 1994 para 3.789 em 2008",
+        "valor": null,
+        "ficha": "SEPROT-03"
+      },
+      {
+        "texto": "O plano municipal de riscos de 2026 já lista as medidas propostas",
+        "valor": null,
+        "ficha": "SEPROT-04"
+      },
+      {
+        "texto": "A lei federal manda mapear, fiscalizar, alertar e impedir novas ocupações",
+        "valor": null,
+        "ficha": "SEPROT-05"
+      }
+    ],
+    "observacao": "O número é de 2022 e vem de método federal. O mapeamento municipal de 2026 conta edificações, com outro método. Reduzir população em risco leva anos: o alvo de um ano deve ser modesto. Inclua sempre um segundo resultado com as edificações em risco geológico alto ou muito alto, que hoje são 678."
+  }
+]

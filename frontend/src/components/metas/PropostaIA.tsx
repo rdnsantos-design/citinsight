@@ -30,7 +30,7 @@ const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ ind
       {indicador.referencias.map((r) => (
         <p key={r.texto}>
           {r.texto}
-          {`: ${comUnidade(r.valor, unidade)}.`}
+          {r.valor === null ? '.' : `: ${comUnidade(r.valor, unidade)}.`}
         </p>
       ))}
       <p className="text-[11px] text-slate-500">

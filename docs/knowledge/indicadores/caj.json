@@ -1,0 +1,60 @@
+[
+  {
+    "id": "caj-coleta-esgoto",
+    "arvore": [
+      "idgm-san-coleta-esgoto",
+      "csc-csc_san_coleta_esgoto"
+    ],
+    "nome": "População atendida por coleta de esgoto",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 41.45,
+    "ano": "2024",
+    "fonte": "SINISA 2024, no Ranking Connected Smart Cities 2026",
+    "ficha": "CAJ-02",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 25,
+      "total": 33,
+      "mediana": 77.83,
+      "p80": 97.57,
+      "melhores": [
+        {
+          "cidade": "Juiz de Fora (MG)",
+          "valor": 100
+        },
+        {
+          "cidade": "Santo André (SP)",
+          "valor": 100
+        },
+        {
+          "cidade": "Osasco (SP)",
+          "valor": 99.81
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Meta do plano municipal para 2027, que conta coleta e tratamento juntos",
+        "valor": 59.51,
+        "ficha": "CAJ-01"
+      },
+      {
+        "texto": "Exigência da lei federal para 2033, com coleta e tratamento",
+        "valor": 90,
+        "ficha": "CAJ-06"
+      },
+      {
+        "texto": "Aparecida de Goiânia passou de cerca de 30% em 2018 para mais de 70% em 2022",
+        "valor": null,
+        "ficha": "CAJ-04"
+      },
+      {
+        "texto": "No Paraná, em média 78,4% das ligações ficaram regulares depois das obras",
+        "valor": null,
+        "ficha": "CAJ-05"
+      }
+    ],
+    "observacao": "Usar só a medida do SINISA. O percentual de 52% divulgado em 2026 e o de 66,7% do IPS seguem outras contas e não servem de ponto de partida nem de alvo."
+  }
+]

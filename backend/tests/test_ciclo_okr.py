@@ -16,10 +16,27 @@ from backend.services.indicadores_pasta import INDICADORES_DIR, listar_indicador
 from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
 INDICADOR = "sed-educacao-infantil"
-PLANILHA_CLP = (
-    Path(__file__).resolve().parents[2]
-    / "public/assets/aistudio/Indicadores_-_Detalhamento_8a212d1f.csv"
-)
+RAIZ = Path(__file__).resolve().parents[2]
+PLANILHA_CLP = RAIZ / "public/assets/aistudio/Indicadores_-_Detalhamento_8a212d1f.csv"
+PLANILHA_IPS = RAIZ / "public/assets/aistudio/IPS_Brasil_2026_-_Tabela_de_Dados_Brasil_c77d938f.csv"
+COMPARATIVO_CSC = RAIZ / "frontend/src/data/csc2026Comparativo.json"
+# Coluna de origem de cada indicador com comparação.
+COLUNAS_CLP = {
+    "sed-educacao-infantil": "Taxa de atendimento - Educação infantil",
+    "ses-cobertura-vacinal": "Cobertura vacinal",
+    "ses-pre-natal": "Atendimento pré-natal",
+    "ses-mortalidade-ate-5-anos": "Mortalidade na infância",
+    "ses-atencao-primaria": "Cobertura da atenção primária",
+}
+COLUNAS_CSC = {
+    "caj-coleta-esgoto": "% da população atendida por coleta e afastamento de esgoto",
+    "seprot-populacao-alto-risco": "% da população exposta a alto risco de ameaças naturais",
+}
+COLUNAS_IPS = {
+    "sas-situacao-de-rua": "Famílias em Situação de Rua",
+    "seinfra-energia-com-medidor": "Domicílios com Iluminação Elétrica Adequada",
+    "ses-mortalidade-suicidio": "Suicídios",
+}
 
 
 def _resposta(**extra):
@@ -62,39 +79,65 @@ class TestCicloOkr(BaseMetasTeste):
         self.assertEqual(self.client.get("/api/v1/metas/indicadores/SEHAB").json(), [])
 
     def test_comparacao_com_outras_cidades_confere_com_a_planilha(self) -> None:
-        colunas = {
-            "sed-educacao-infantil": "Taxa de atendimento - Educação infantil",
-            "ses-cobertura-vacinal": "Cobertura vacinal",
-            "ses-pre-natal": "Atendimento pré-natal",
-            "ses-mortalidade-ate-5-anos": "Mortalidade na infância",
-            "ses-atencao-primaria": "Cobertura da atenção primária",
-        }
         with PLANILHA_CLP.open(encoding="utf-8-sig", newline="") as arquivo:
             _, titulos, campos, *linhas = csv.reader(arquivo)
         faixa = campos.index("Faixa populacional")
         joinville = next(linha for linha in linhas if linha[2] == "4209102")
         grupo = [linha for linha in linhas if linha[faixa] == joinville[faixa]]
-        comparados = [
-            i for sigla in ("SED", "SES") for i in listar_indicadores(sigla) if i["comparacao"]
-        ]
-        self.assertEqual({i["id"] for i in comparados}, set(colunas))
-        for item in comparados:
+        for item in (i for sigla in ("SED", "SES") for i in listar_indicadores(sigla)):
+            if item["id"] not in COLUNAS_CLP:
+                continue
             with self.subTest(item["id"]):
-                coluna = titulos.index(colunas[item["id"]])
+                coluna = titulos.index(COLUNAS_CLP[item["id"]])
                 fator = 100 if item["unidade"] == "%" else 1
                 valores = {f"{l[1]} ({l[0]})": float(l[coluna]) * fator for l in grupo if l[coluna]}
-                cresce = item["sentido"] == "maior_melhor"
-                ordem = sorted(valores, key=valores.get, reverse=cresce)
-                esperado = item["comparacao"]
-                self.assertAlmostEqual(item["valor"], valores["Joinville (SC)"], delta=0.051)
-                self.assertEqual(ordem.index("Joinville (SC)") + 1, esperado["posicao"])
-                self.assertEqual(len(valores), esperado["total"])
-                self.assertAlmostEqual(statistics.median(valores.values()), esperado["mediana"], delta=0.051)
-                p80 = calcular_percentil_alvo(list(valores.values()), 80, not cresce)
-                self.assertAlmostEqual(p80, esperado["p80"], delta=0.051)
-                self.assertEqual([m["cidade"] for m in esperado["melhores"]], ordem[:3])
-                for melhor in esperado["melhores"]:
-                    self.assertAlmostEqual(melhor["valor"], valores[melhor["cidade"]], delta=0.051)
+                self._conferir_comparacao(item, valores)
+
+    def test_comparacao_dos_temas_prioritarios_confere_com_ips_e_csc(self) -> None:
+        csc = json.loads(COMPARATIVO_CSC.read_text(encoding="utf-8"))
+        nomes = [f"{c['nome']} ({c['uf']})" for c in csc["cidades"]]
+        grupo = {n for n, c in zip(nomes, csc["cidades"]) if c["mesmoPorte"]}
+        por_nome = {i["nome"]: dict(zip(nomes, i["valores"])) for i in csc["indicadores"]}
+        with PLANILHA_IPS.open(encoding="utf-8-sig", newline="") as arquivo:
+            ips = {f"{l['Município']} ({l['UF']})": l for l in csv.DictReader(arquivo)}
+        medidos = {
+            i["id"]: i
+            for sigla in ("CAJ", "SEPROT", "SAS", "SEINFRA", "SES")
+            for i in listar_indicadores(sigla)
+        }
+        for chave, coluna in (COLUNAS_CSC | COLUNAS_IPS).items():
+            with self.subTest(chave):
+                origem = (
+                    por_nome[coluna]
+                    if chave in COLUNAS_CSC
+                    else {n: float(ips[n][coluna]) if ips[n][coluna] else None for n in grupo}
+                )
+                valores = {n: origem[n] for n in nomes if n in grupo and origem[n] is not None}
+                self._conferir_comparacao(medidos[chave], valores)
+
+    def test_toda_comparacao_e_conferida_em_algum_teste(self) -> None:
+        com_comparacao = {
+            i["id"]
+            for arquivo in INDICADORES_DIR.glob("*.json")
+            for i in listar_indicadores(arquivo.stem.upper())
+            if i["comparacao"]
+        }
+        self.assertEqual(com_comparacao, {*COLUNAS_CLP, *COLUNAS_CSC, *COLUNAS_IPS})
+
+    def _conferir_comparacao(self, item, valores) -> None:
+        """Refaz posição, mediana, p80 e melhores cidades a partir da planilha de origem."""
+        cresce = item["sentido"] == "maior_melhor"
+        ordem = sorted(valores, key=valores.get, reverse=cresce)
+        esperado = item["comparacao"]
+        self.assertAlmostEqual(item["valor"], valores["Joinville (SC)"], delta=0.051)
+        self.assertEqual(ordem.index("Joinville (SC)") + 1, esperado["posicao"])
+        self.assertEqual(len(valores), esperado["total"])
+        self.assertAlmostEqual(statistics.median(valores.values()), esperado["mediana"], delta=0.051)
+        p80 = calcular_percentil_alvo(list(valores.values()), 80, not cresce)
+        self.assertAlmostEqual(p80, esperado["p80"], delta=0.051)
+        self.assertEqual({m["cidade"] for m in esperado["melhores"]}, set(ordem[:3]))
+        for melhor in esperado["melhores"]:
+            self.assertAlmostEqual(melhor["valor"], valores[melhor["cidade"]], delta=0.051)
 
     def test_ponto_de_partida_vem_do_arquivo_e_acao_sem_ficha_sai(self) -> None:
         corpo = self._propor(_resposta()).json()

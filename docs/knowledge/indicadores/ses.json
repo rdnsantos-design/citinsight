@@ -175,5 +175,63 @@
     },
     "referencias": [],
     "observacao": "Mede quantas pessoas as equipes poderiam atender, por isso passa de 100%. Não mede espera nem qualidade. Resta pouco espaço para subir até 100%."
+  },
+  {
+    "id": "ses-mortalidade-suicidio",
+    "arvore": [
+      "ips-suicidios",
+      "csc-csc_sau_taxa_suicidio"
+    ],
+    "nome": "Mortalidade por suicídio",
+    "sentido": "menor_melhor",
+    "unidade": "a cada 100 mil habitantes",
+    "valor": 7.85,
+    "ano": "2024",
+    "fonte": "DataSUS 2024, no IPS Brasil 2026",
+    "ficha": "SES-20",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 26,
+      "total": 33,
+      "mediana": 5.98,
+      "p80": 4.29,
+      "melhores": [
+        {
+          "cidade": "Belford Roxo (RJ)",
+          "valor": 1.85
+        },
+        {
+          "cidade": "Nova Iguaçu (RJ)",
+          "valor": 2.65
+        },
+        {
+          "cidade": "Duque de Caxias (RJ)",
+          "valor": 3.7
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Com contato depois da urgência, morreram 0,2% das pessoas acompanhadas, contra 2,2% no atendimento comum",
+        "valor": null,
+        "ficha": "SES-22"
+      },
+      {
+        "texto": "Joinville fez 95.917 atendimentos psicossociais em 2025",
+        "valor": null,
+        "ficha": "SES-21"
+      },
+      {
+        "texto": "Jundiaí procura cada caso notificado para oferecer cuidado",
+        "valor": null,
+        "ficha": "SES-23"
+      },
+      {
+        "texto": "O guia da Organização Mundial da Saúde recomenda identificar cedo, cuidar e acompanhar",
+        "valor": null,
+        "ficha": "SES-24"
+      }
+    ],
+    "observacao": "Tema sensível: falar de cuidado e proteção da vida, sem citar método, caso ou pessoa. São poucos casos por ano e o número oscila, então o outro resultado deve medir o cuidado, como pessoas contatadas pela rede depois do atendimento de urgência. Notificar mais é bom sinal, não piora."
   }
 ]
