@@ -72,7 +72,7 @@ npm run build
 - `frontend/src/utils/prioridadeScore.ts`: Score de Prioridade.
 - `frontend/src/data/consultores/`: `CONSULTORES_POR_PASTA`, a calibragem por Pasta.
 - `docs/knowledge/biblioteca/<pasta>/`: fichas com fonte e link, lidas por `backend/services/biblioteca.py`. Modelo e regras no `README.md` da pasta. Só fontes públicas.
-- `docs/knowledge/indicadores/<pasta>.json`: indicadores medidos que a IA usa para propor OKRs (`backend/services/proposta_okr.py`). Regras no `README.md` da pasta. O histórico das medições fica na tabela `okr_historico`.
+- `docs/knowledge/indicadores/<pasta>.json`: indicadores medidos que a IA usa para propor OKRs (`backend/services/proposta_okr.py`). Hoje há SED e SES. Os que têm comparação com outras cidades também entram no semáforo (`indicadores_pasta.py` lê, `visao_prefeita.py` soma). Regras no `README.md` da pasta. O histórico das medições fica na tabela `okr_historico`.
 - `docs/knowledge/`: base documental. `FONTES_E_METODOLOGIAS.md` é normativo (4 prateleiras, template de 5 campos, tags de jurisdição).
 
 ## 6. As 25 Pastas

@@ -102,5 +102,6 @@ def test_visao_prefeita_cobra_so_por_indicador_abaixo_do_alvo() -> None:
         painel = client.get("/api/v1/governanca/prefeita-overview").json()
     status = {p["sigla"]: p["semaforo_status"] for p in painel["semaforo_pastas"]}
     assert status["CAJ"] == "VERMELHO"
-    assert status["SED"] == "VERDE"
+    # Ideb no alvo, mas educação infantil ainda fora das 20% melhores.
+    assert status["SED"] == "AMARELO"
     assert {c["tipo_motivo"] for c in painel["top_5_cobrancas"]} == {"GAP_ABAIXO_DO_ALVO"}

@@ -17,6 +17,9 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
+from .benchmark import calcular_gap_para_alvo
+from .indicadores_pasta import listar_indicadores
+
 # Joinville não tem horário de verão desde 2019.
 FUSO_JOINVILLE = timezone(timedelta(hours=-3))
 
@@ -51,6 +54,44 @@ PASTA_TITULAR_INDICADOR_PUBLICO: dict[str, str] = {
 }
 
 
+def indicadores_com_fonte(pasta_sigla: str) -> tuple[list[dict[str, Any]], set[str]]:
+    """Indicadores de Joinville com fonte e comparação, no formato do benchmark.
+
+    Devolve também os códigos do banco, ainda sem conferência, que eles substituem no semáforo.
+    """
+    itens: list[dict[str, Any]] = []
+    substituidos: set[str] = set()
+    for ind in listar_indicadores(pasta_sigla):
+        comparacao = ind["comparacao"]
+        if not comparacao:
+            continue
+        menor_e_melhor = ind["sentido"] == "menor_melhor"
+        itens.append(
+            {
+                "indicador_codigo": ind["id"].upper(),
+                "nome": ind["nome"],
+                "unidade": ind["unidade"],
+                "menor_e_melhor": menor_e_melhor,
+                "ano_competencia": int(ind["ano"]),
+                "valor_base": ind["valor"],
+                "mediana": comparacao["mediana"],
+                "posicao": comparacao["posicao"],
+                "n_municipios_calculo": comparacao["total"],
+                "total_municipios_faixa": comparacao["total"],
+                **calcular_gap_para_alvo(
+                    ind["valor"],
+                    comparacao["mediana"],
+                    comparacao["p80"],
+                    menor_e_melhor=menor_e_melhor,
+                    n_municipios_calculo=comparacao["total"],
+                ),
+            }
+        )
+        if ind.get("substitui"):
+            substituidos.add(ind["substitui"])
+    return itens, substituidos
+
+
 def _meta_vencida(okr: dict[str, Any], hoje: date) -> bool:
     """O prazo é o último dia para concluir: a meta só vence no dia seguinte."""
     prazo = okr.get("prazo")
@@ -63,7 +104,8 @@ def _nomear_indicadores(indicadores: list[dict[str, Any]]) -> str:
     for ind in indicadores:
         nome = str(ind.get("nome") or ind.get("indicador_codigo") or "indicador")
         if ind.get("posicao") and ind.get("n_municipios_calculo"):
-            nome += f" ({ind['posicao']}º de {ind['n_municipios_calculo']} cidades)"
+            ano = f", {ind['ano_competencia']}" if ind.get("ano_competencia") else ""
+            nome += f" ({ind['posicao']}º de {ind['n_municipios_calculo']} cidades{ano})"
         nomes.append(nome)
     return ", ".join(nomes)
 
@@ -124,6 +166,9 @@ def _classificar_evidencias(
     if not possui_evidencia:
         return "SEM_DADOS", ["Sem indicador ou OKR vinculado"]
 
+    # O que vai bem aparece em qualquer cor, para o alerta não esconder um bom resultado.
+    vai_bem = [f"{PREFIXO_NO_ALVO} {_nomear_indicadores(acima_alvo)}"] if acima_alvo else []
+
     # VERMELHO: indicador abaixo do alvo (P50/P80) ou alavanca de alto impacto bloqueada/backlog
     if alavancas_bloqueadas_alto or alavancas_backlog_alto or abaixo_alvo:
         motivos: list[str] = []
@@ -139,7 +184,7 @@ def _classificar_evidencias(
             )
         if abaixo_alvo:
             motivos.append(f"Abaixo do alvo: {_nomear_indicadores(abaixo_alvo)}")
-        return "VERMELHO", motivos
+        return "VERMELHO", motivos + vai_bem
 
     # AMARELO: indicador próximo do alvo, esteira pendente (QA/Backlog/Bloqueado médio/baixo) ou OKR em andamento
     okrs_abertos = [o for o in okrs_pasta if o.get("status") in {"PLANEJADO", "EM_ANDAMENTO"}]
@@ -155,12 +200,12 @@ def _classificar_evidencias(
         if okrs_abertos and not motivos_amarelo:
             qtd = len(okrs_abertos)
             motivos_amarelo.append(f"{qtd} OKR{'s' if qtd > 1 else ''} em acompanhamento")
-        return "AMARELO", motivos_amarelo
+        return "AMARELO", motivos_amarelo + vai_bem
 
     # VERDE: acima do alvo (P80), alavancas publicadas e/ou OKRs concluídos sem alertas pendentes
     if acima_alvo or any(o.get("status") == "CONCLUIDO" for o in okrs_pasta) or alavancas_pasta:
         if acima_alvo:
-            return "VERDE", [f"{PREFIXO_NO_ALVO} {_nomear_indicadores(acima_alvo)}"]
+            return "VERDE", vai_bem
         return "VERDE", ["Entregas publicadas sem alertas críticos"]
 
     return "SEM_DADOS", ["Sem indicador ou OKR vinculado"]
@@ -175,8 +220,13 @@ def montar_painel_visao_prefeita(
     benchmark_faixa: dict[str, Any] | None = None,
     matriz_impacto: dict[str, Any] | None = None,
     hoje: date | None = None,
+    usar_indicadores_com_fonte: bool = False,
 ) -> dict[str, Any]:
-    """Monta os blocos executivos da Visão da Prefeita: resumo, semáforo das 25 pastas e Top 5."""
+    """Monta os blocos executivos da Visão da Prefeita: resumo, semáforo das 25 pastas e Top 5.
+
+    `usar_indicadores_com_fonte` soma os indicadores de docs/knowledge/indicadores. Eles só valem
+    para Joinville comparada às cidades de 500 mil a 1 milhão de habitantes.
+    """
     hoje = hoje or datetime.now(FUSO_JOINVILLE).date()
     ordem_tipo = {"DIRETA": 0, "INDIRETA": 1}
     pastas_ativas = sorted(
@@ -254,6 +304,12 @@ def montar_painel_visao_prefeita(
         for cod, titular in PASTA_TITULAR_INDICADOR_PUBLICO.items():
             if titular == sigla and cod not in codigos_avaliados:
                 codigos_avaliados.append(cod)
+        if usar_indicadores_com_fonte:
+            com_fonte, substituidos = indicadores_com_fonte(sigla)
+            codigos_avaliados = [cod for cod in codigos_avaliados if cod not in substituidos]
+            for ind in com_fonte:
+                bench_por_codigo[ind["indicador_codigo"]] = ind
+                codigos_avaliados.append(ind["indicador_codigo"])
         codigos_unicos: list[str] = list(codigos_avaliados)
         for alav in alavancas_pasta:
             cod_est = str(alav.get("indicador_estrategico_codigo", "")).strip().upper()

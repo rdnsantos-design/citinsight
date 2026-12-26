@@ -2,15 +2,24 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import os
+import statistics
+from pathlib import Path
 from unittest.mock import patch
 
 from backend.services import proposta_okr
+from backend.services.benchmark import calcular_percentil_alvo
 from backend.services.biblioteca import carregar_fichas
+from backend.services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
 from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
 INDICADOR = "sed-educacao-infantil"
+PLANILHA_CLP = (
+    Path(__file__).resolve().parents[2]
+    / "public/assets/aistudio/Indicadores_-_Detalhamento_8a212d1f.csv"
+)
 
 
 def _resposta(**extra):
@@ -40,14 +49,52 @@ class TestCicloOkr(BaseMetasTeste):
             )
 
     def test_indicadores_tem_fonte_e_fichas_existentes(self) -> None:
-        ids = {f.id for f in carregar_fichas("SED")}
-        indicadores = self.client.get("/api/v1/metas/indicadores/SED").json()
-        self.assertTrue(indicadores)
-        for item in indicadores:
-            self.assertTrue(item["fonte"] and item["ano"] and item["valor"] is not None)
-            for ficha in [item["ficha"], *(r["ficha"] for r in item["referencias"])]:
-                self.assertIn(ficha, ids | {None})
+        for sigla in (arquivo.stem.upper() for arquivo in INDICADORES_DIR.glob("*.json")):
+            ids = {f.id for f in carregar_fichas(sigla)}
+            indicadores = self.client.get(f"/api/v1/metas/indicadores/{sigla}").json()
+            self.assertTrue(indicadores, sigla)
+            self.assertEqual(len({i["id"] for i in indicadores}), len(indicadores))
+            for item in indicadores:
+                self.assertTrue(item["fonte"] and item["ano"] and item["valor"] is not None)
+                self.assertIn(item["sentido"], ("maior_melhor", "menor_melhor"))
+                for ficha in [item["ficha"], *(r["ficha"] for r in item["referencias"])]:
+                    self.assertIn(ficha, ids | {None})
         self.assertEqual(self.client.get("/api/v1/metas/indicadores/SEHAB").json(), [])
+
+    def test_comparacao_com_outras_cidades_confere_com_a_planilha(self) -> None:
+        colunas = {
+            "sed-educacao-infantil": "Taxa de atendimento - Educação infantil",
+            "ses-cobertura-vacinal": "Cobertura vacinal",
+            "ses-pre-natal": "Atendimento pré-natal",
+            "ses-mortalidade-ate-5-anos": "Mortalidade na infância",
+            "ses-atencao-primaria": "Cobertura da atenção primária",
+        }
+        with PLANILHA_CLP.open(encoding="utf-8-sig", newline="") as arquivo:
+            _, titulos, campos, *linhas = csv.reader(arquivo)
+        faixa = campos.index("Faixa populacional")
+        joinville = next(linha for linha in linhas if linha[2] == "4209102")
+        grupo = [linha for linha in linhas if linha[faixa] == joinville[faixa]]
+        comparados = [
+            i for sigla in ("SED", "SES") for i in listar_indicadores(sigla) if i["comparacao"]
+        ]
+        self.assertEqual({i["id"] for i in comparados}, set(colunas))
+        for item in comparados:
+            with self.subTest(item["id"]):
+                coluna = titulos.index(colunas[item["id"]])
+                fator = 100 if item["unidade"] == "%" else 1
+                valores = {f"{l[1]} ({l[0]})": float(l[coluna]) * fator for l in grupo if l[coluna]}
+                cresce = item["sentido"] == "maior_melhor"
+                ordem = sorted(valores, key=valores.get, reverse=cresce)
+                esperado = item["comparacao"]
+                self.assertAlmostEqual(item["valor"], valores["Joinville (SC)"], delta=0.051)
+                self.assertEqual(ordem.index("Joinville (SC)") + 1, esperado["posicao"])
+                self.assertEqual(len(valores), esperado["total"])
+                self.assertAlmostEqual(statistics.median(valores.values()), esperado["mediana"], delta=0.051)
+                p80 = calcular_percentil_alvo(list(valores.values()), 80, not cresce)
+                self.assertAlmostEqual(p80, esperado["p80"], delta=0.051)
+                self.assertEqual([m["cidade"] for m in esperado["melhores"]], ordem[:3])
+                for melhor in esperado["melhores"]:
+                    self.assertAlmostEqual(melhor["valor"], valores[melhor["cidade"]], delta=0.051)
 
     def test_ponto_de_partida_vem_do_arquivo_e_acao_sem_ficha_sai(self) -> None:
         corpo = self._propor(_resposta()).json()
@@ -149,7 +196,10 @@ class TestCicloOkr(BaseMetasTeste):
         self.assertEqual(self.client.delete(rota, headers=CABECALHO).status_code, 200)
         self.assertEqual(self.client.get("/api/v1/metas").json()["operacionais"], [])
 
-    def test_ligacao_com_a_arvore_nao_vai_para_a_ia(self) -> None:
-        with patch.object(proposta_okr, "_chamar_ia", return_value=_resposta()) as ia:
-            proposta_okr.propor_okr("SED", "sed-creche", "2027")
-        self.assertNotIn("arvore", ia.call_args.args[0]["indicador"])
+    def test_ligacao_com_as_telas_nao_vai_para_a_ia(self) -> None:
+        alvo = [{"descricao": "x", "unidade": "%", "valor_alvo": 99, "base_do_alvo": "x"}]
+        resposta = _resposta(resultados=alvo)
+        with patch.object(proposta_okr, "_chamar_ia", return_value=resposta) as ia:
+            proposta_okr.propor_okr("SES", "ses-atencao-primaria", "2027")
+        self.assertFalse({"arvore", "substitui"} & set(ia.call_args.args[0]["indicador"]))
+        self.assertNotIn("p80", ia.call_args.args[0]["indicador"]["comparacao"])

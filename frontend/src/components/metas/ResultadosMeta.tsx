@@ -90,7 +90,7 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
                 </p>
               </div>
               <span className="font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
-                {kr.progressoPct === null ? '—' : `${kr.progressoPct}%`}
+                {kr.progressoPct === null ? '—' : comUnidade(kr.progressoPct, '%')}
               </span>
             </div>
             <div className="flex items-center gap-3">

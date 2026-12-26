@@ -1401,6 +1401,8 @@ def overview_governanca_prefeita(
         key_results=key_results,
         benchmark_faixa=benchmark_faixa,
         matriz_impacto=matriz_impacto,
+        usar_indicadores_com_fonte=municipio_ibge == MUNICIPIO_IBGE_JOINVILLE
+        and (pop_min, pop_max) == (500_000, 1_000_000),
     )
     # As contagens seguem abertas; o texto das metas só vai para quem tem código.
     visao["metas_ocultas"] = not ler_metas

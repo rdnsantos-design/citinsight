@@ -12,8 +12,6 @@ import os
 import re
 import urllib.error
 import urllib.request
-from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field, ValidationError
@@ -25,22 +23,23 @@ from .assistant import (
     _sanitizar_modelo_gemini,
 )
 from .biblioteca import Ficha, buscar_fichas, carregar_fichas, fichas_para_contexto
+from .indicadores_pasta import listar_indicadores
 
 logger = logging.getLogger(__name__)
 
-INDICADORES_DIR = Path(__file__).resolve().parents[2] / "docs" / "knowledge" / "indicadores"
 TEMPO_LIMITE_S = 40
 MAX_FICHAS = 6
-_SIGLA_REGEX = re.compile(r"^[A-Z0-9_-]{1,24}$")
+# Ligam o indicador às telas; não ajudam a IA a escrever o OKR.
+CAMPOS_INTERNOS = frozenset({"arvore", "substitui"})
 
 INSTRUCOES = """Você ajuda o titular de uma Pasta da Prefeitura de Joinville/SC a escrever um OKR para melhorar um indicador.
 Regras:
 1. Escreva em português claro, sem jargão. Diga "Pasta", nunca "Secretaria".
 2. O objetivo é uma frase curta e inspiradora sobre o que muda para o cidadão, sem números.
 3. O primeiro resultado é o próprio indicador informado, na mesma unidade, com um valor-alvo para o ciclo pedido. O alvo precisa melhorar o valor atual e ser alcançável no ciclo.
-4. Acrescente um ou dois resultados que ajudem a mover o indicador e que a Pasta consiga medir. Resultado é efeito para o cidadão ou o aluno, não tarefa cumprida, reunião, acompanhamento nem obra entregue. Use um dos outros_indicadores só quando ele influi diretamente no indicador no mesmo ciclo. Se um deles for um dos outros_indicadores do material, copie o id em indicador_id; senão, deixe indicador_id vazio.
-5. Em base_do_alvo, explique em uma frase por que o alvo é esse, e não maior nem menor, usando só o valor atual, a comparação com outras cidades ou as referências do material. Compare o alvo com as metas citadas de forma coerente: não diga que ele se aproxima de um número que já ultrapassa. Se não houver base no material, diga que é uma sugestão a validar pela Pasta.
-6. Proponha de 3 a 5 ações. Cada ação parte de uma ou mais fichas e informa os números delas em fichas. Diga o que fazer em Joinville, e não só o que a outra cidade fez. Se as fichas mostram que Joinville já começou ou já prevê algo, escreva como concluir, acelerar ou melhorar, e não como novidade.
+4. Acrescente um ou dois resultados que ajudem a mover o indicador e que a Pasta consiga medir. Resultado é efeito para o cidadão ou o aluno, não tarefa cumprida, reunião, acompanhamento nem obra entregue. Use um dos outros_indicadores só quando ele influi diretamente no indicador no mesmo ciclo; se tratar de outro assunto, deixe de fora, mesmo que sobre um resultado só. Se um deles for um dos outros_indicadores do material, copie o id em indicador_id; senão, deixe indicador_id vazio.
+5. Em base_do_alvo, explique em uma frase por que o alvo é esse, e não maior nem menor, usando só o valor atual, a comparação com outras cidades ou as referências do material. Ao citar outra cidade, diga o nome dela e não a trate como várias. Compare o alvo com as metas citadas de forma coerente: não diga que ele se aproxima de um número que já ultrapassa. Se não houver base no material, diga que é uma sugestão a validar pela Pasta.
+6. Proponha de 3 a 5 ações. Cada ação parte de uma ou mais fichas e informa os números delas em fichas. Toda ação precisa agir diretamente sobre o indicador: deixe de fora as fichas de outro assunto, mesmo que restem menos de 3 ações. Diga o que fazer em Joinville, e não só o que a outra cidade fez. Se as fichas mostram que Joinville já começou ou já prevê algo, escreva como concluir, acelerar ou melhorar, e não como novidade.
 7. Não invente números, prazos, custos, nomes de programas nem resultados. Número de ficha não aparece no texto, só no campo fichas. Escreva decimais com vírgula.
 8. Não proponha cronograma, tarefas detalhadas nem responsáveis: isso é feito no sistema de projetos."""
 
@@ -103,17 +102,6 @@ class _RespostaIA(BaseModel):
     objetivo: str = Field(min_length=1, max_length=4000)
     resultados: list[_Resultado] = Field(min_length=1, max_length=5)
     acoes: list[_Acao] = Field(min_length=1, max_length=10)
-
-
-@lru_cache(maxsize=32)
-def listar_indicadores(pasta_sigla: str) -> tuple[dict[str, Any], ...]:
-    """Indicadores da Pasta com valor e fonte; vazio quando ela ainda não foi preparada."""
-    if not _SIGLA_REGEX.fullmatch(pasta_sigla):
-        return ()
-    caminho = INDICADORES_DIR / f"{pasta_sigla.lower()}.json"
-    if not caminho.is_file():
-        return ()
-    return tuple(json.loads(caminho.read_text(encoding="utf-8")))
 
 
 def _buscar_indicador(pasta_sigla: str, indicador_id: str) -> dict[str, Any]:
@@ -235,8 +223,12 @@ def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any
     indicador = _buscar_indicador(pasta_sigla, indicador_id)
     fichas = _escolher_fichas(pasta_sigla, indicador)
     medidos = {i["id"]: i for i in listar_indicadores(pasta_sigla) if i["id"] != indicador_id}
+    para_ia = {campo: v for campo, v in indicador.items() if campo not in CAMPOS_INTERNOS}
+    if para_ia["comparacao"]:
+        # "Percentil 80" é jargão e acabava no texto da proposta.
+        para_ia["comparacao"] = {c: v for c, v in para_ia["comparacao"].items() if c != "p80"}
     material = {
-        "indicador": {campo: v for campo, v in indicador.items() if campo != "arvore"},
+        "indicador": para_ia,
         "outros_indicadores": [
             {campo: i[campo] for campo in ("id", "nome", "unidade", "valor", "ano", "sentido")}
             for i in medidos.values()

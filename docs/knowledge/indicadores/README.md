@@ -1,9 +1,10 @@
 # Indicadores usados na proposta de OKR
 
-Um arquivo por Pasta (`sed.json`). A IA parte destes valores para propor um OKR, e o servidor usa `valor` como ponto de partida: a IA não pode trocá-lo.
+Um arquivo por Pasta (`sed.json`, `ses.json`). A IA parte destes valores para propor um OKR, e o servidor usa `valor` como ponto de partida: a IA não pode trocá-lo.
 
 - Todo indicador tem `valor`, `ano` e `fonte`. Sem fonte, não entra.
-- `comparacao` fica `null` quando não há a mesma medida para outras cidades. Nunca usar uma medida parecida no lugar.
+- `comparacao` fica `null` quando não há a mesma medida para outras cidades. Nunca usar uma medida parecida no lugar. Quando há comparação, `p80` é o valor a partir do qual a cidade fica entre as 20% melhores, e o indicador entra no semáforo da Pasta.
+- `substitui` (opcional) é o código de um indicador do banco, ainda sem conferência, que mede a mesma coisa. Ele sai do semáforo da Pasta, para não haver dois números para o mesmo assunto.
 - `sentido` diz se o indicador melhora quando sobe (`maior_melhor`) ou quando desce (`menor_melhor`).
 - `ficha` e `referencias[].ficha` apontam para a biblioteca da Pasta.
 - `arvore` lista os indicadores da árvore da Pasta que este valor ajuda a acompanhar (ids de `lacunasOperacionaisData.ts`). Vazio quando nenhum corresponde. É o que leva a pessoa do indicador à proposta com IA.
