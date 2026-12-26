@@ -17,6 +17,7 @@ import {
   lerNumeroPtBr,
   prazoVencido,
 } from './CamposMeta';
+import { BotaoCobrar } from '../cobrancas/BotaoCobrar';
 
 const CLASSE_BOTAO =
   'inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 rounded-lg';
@@ -315,6 +316,9 @@ export const MetasVencidas: React.FC<{ onSelectPasta?: (sigla: string) => void }
               Prazo: {okr.prazo && formatarPrazo(okr.prazo)} · Responsável:{' '}
               {okr.responsavel || 'não informado'}
             </span>
+            <BotaoCobrar
+              contexto={{ pastaSigla: okr.pastaSigla, assunto: okr.objetivo, metaId: okr.id }}
+            />
           </li>
         ))}
       </ul>

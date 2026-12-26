@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Building2, Compass, Search, X } from 'lucide-react';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 import { useEstadoMetas } from '../components/metas/AcessoMetas';
+import { useCobrancas } from '../data/cobrancasStore';
 import { CONSULTORES_POR_PASTA } from '../data/consultores';
 import {
   calcularLacunasOperacionais,
@@ -26,6 +27,7 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<FiltroPastasSecretario>('TODAS');
   const { conhecidas } = useEstadoMetas();
+  const { cobrancas } = useCobrancas();
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
 
   useEffect(() => {
@@ -187,6 +189,9 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
         >
           {pastasFiltradas.map((pasta) => {
             const ehSitec = pasta.sigla === 'SITEC';
+            const semResposta = cobrancas.filter(
+              (c) => c.pastaSigla === pasta.sigla && c.situacao === 'AGUARDANDO_PASTA'
+            ).length;
             return (
               <button
                 key={pasta.id}
@@ -226,6 +231,13 @@ export const VisaoSecretarioView: React.FC<VisaoSecretarioViewProps> = ({
                   <h2 className="text-sm font-semibold text-slate-900 group-hover:text-teal-900 leading-snug">
                     {pasta.nome}
                   </h2>
+                  {semResposta > 0 && (
+                    <p className="text-xs font-semibold text-rose-700">
+                      {semResposta === 1
+                        ? '1 cobrança da prefeita sem resposta'
+                        : `${semResposta} cobranças da prefeita sem resposta`}
+                    </p>
+                  )}
                 </div>
 
                 <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] tabular-nums">

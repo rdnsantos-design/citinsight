@@ -38,7 +38,7 @@ async function chamar<T>(caminho: string, init: RequestInit = {}, codigo?: strin
       typeof corpo?.detail === 'string'
         ? corpo.detail
         : res.status === 422
-          ? 'O servidor recusou a meta. Confira o tamanho dos textos e os links.'
+          ? 'O servidor recusou os dados. Confira o tamanho dos textos e os links.'
           : `O servidor respondeu com erro ${res.status}.`,
       res.status
     );
@@ -146,3 +146,47 @@ export const proporMetaApi = (
 
 export const listarEvolucaoApi = (id: string) =>
   chamar<PontoEvolucao[]>(`/${encodeURIComponent(id)}/historico`);
+
+export type AutorCobranca = 'PREFEITA' | 'PASTA';
+
+export interface Cobranca {
+  id: string;
+  pastaSigla: string;
+  assunto: string;
+  metaId: string | null;
+  responderAte: string | null; // AAAA-MM-DD
+  situacao: 'AGUARDANDO_PASTA' | 'RESPONDIDA' | 'ENCERRADA';
+  /** O prazo de resposta passou e a Pasta ainda não respondeu. */
+  atrasada: boolean;
+  criadaEm: string;
+  encerradaEm: string | null;
+  mensagens: Array<{ id: string; autor: AutorCobranca; texto: string; criadaEm: string }>;
+}
+
+export type NovaCobranca = Pick<Cobranca, 'pastaSigla' | 'assunto' | 'metaId' | 'responderAte'> & {
+  texto: string;
+};
+
+const rotaCobranca = (id: string) => `/cobrancas/${encodeURIComponent(id)}`;
+
+export const listarCobrancasApi = () => chamar<Cobranca[]>('/cobrancas');
+
+export const criarCobrancaApi = (id: string, dados: NovaCobranca, codigo: string) =>
+  chamar<Cobranca>(rotaCobranca(id), { method: 'PUT', body: JSON.stringify(dados) }, codigo);
+
+export const enviarMensagemCobrancaApi = (
+  id: string,
+  mensagem: { id: string; autor: AutorCobranca; texto: string; responderAte: string | null },
+  codigo: string
+) =>
+  chamar<Cobranca>(
+    `${rotaCobranca(id)}/mensagens`,
+    { method: 'POST', body: JSON.stringify(mensagem) },
+    codigo
+  );
+
+export const encerrarCobrancaApi = (id: string, codigo: string) =>
+  chamar<Cobranca>(`${rotaCobranca(id)}/encerrar`, { method: 'POST' }, codigo);
+
+export const excluirCobrancaApi = (id: string, codigo: string) =>
+  chamar<{ ok: boolean }>(rotaCobranca(id), { method: 'DELETE' }, codigo);

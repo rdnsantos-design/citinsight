@@ -67,6 +67,7 @@ import {
   TOP_5_PRIORIDADES_CIDADE,
   formatarScorePrioridade,
 } from '../../utils/prioridadeScore';
+import { descreverCobranca, useCobrancas } from '../../data/cobrancasStore';
 import { ROTULO_SEMAFORO_CURTO } from '../../utils/leituraPasta';
 import { comUnidade, formatarPrazo, prazoVencido } from '../metas/CamposMeta';
 
@@ -207,6 +208,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   const siglaPastaNorm = pastaSigla ? pastaSigla.trim().toUpperCase() : null;
   const modoEspecialista = Boolean(siglaPastaNorm);
 
+  const { cobrancas } = useCobrancas();
   const [topicoAtivo, setTopicoAtivo] = useState<TopicoAssistenteId | null>(null);
   const [perguntaInput, setPerguntaInput] = useState('');
   const [enviandoPergunta, setEnviandoPergunta] = useState(false);
@@ -888,6 +890,15 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                 cor: ROTULO_SEMAFORO_CURTO[pasta.semaforo_status],
                 motivos: pasta.semaforo_motivos,
               }))
+          : undefined,
+        cobrancas_contexto: ehJoinville
+          ? cobrancas
+              .filter(
+                (c) =>
+                  c.situacao !== 'ENCERRADA' && (!siglaPastaNorm || c.pastaSigla === siglaPastaNorm)
+              )
+              .slice(0, 12)
+              .map(descreverCobranca)
           : undefined,
         // O resumo sem IA não responde à pergunta, então não conta como conversa.
         historico: historicoConversa
