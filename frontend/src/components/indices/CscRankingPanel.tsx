@@ -124,7 +124,7 @@ export const CscRankingPanel: React.FC = () => {
               {CSC_2026_JOINVILLE.posicaoTop100}º
             </span>
             <span className="text-xs font-semibold text-teal-800 tabular-nums">
-              Nota 2026 não publicada
+              Nota 2026: {CSC_2026_JOINVILLE.nota2026.toLocaleString('pt-BR')}
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">

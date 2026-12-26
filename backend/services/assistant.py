@@ -1030,7 +1030,7 @@ def _gerar_resposta_deterministica(
     blocos_geral = [
         f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):",
         "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 "
-        f"(Δ {_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}; nota de 2026 não publicada), "
+        f"(Δ {_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}; nota {str(_CSC_JOINVILLE['nota2026']).replace('.', ',')}), "
         "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).",
         "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).",
     ]

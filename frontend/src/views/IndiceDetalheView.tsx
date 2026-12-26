@@ -35,6 +35,8 @@ import type { AbaIndices } from './IndicesView';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
 import { CLP_2025_JOINVILLE, PILARES_CLP_2025_ABAIXO_100 } from '../data/clp2025Data';
+import { COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
+import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
 import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 import { getPastaPorSigla } from '../data/okrsLocalStore';
 import {
@@ -913,7 +915,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </span>
               <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
                 <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                  {CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota 2026 não publicada
+                  {CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 · Nota{' '}
+                  {formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2026, 2)}
                 </p>
                 <span className="text-xs font-semibold text-emerald-700 tabular-nums">
                   (Δ +{CSC_2026_JOINVILLE.deltaPosicao} vs 2024: {CSC_2026_JOINVILLE.posicao2024}º)
@@ -1076,6 +1079,10 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
             <p>{indice.avisoMetodologico}</p>
           </div>
         </section>
+      )}
+
+      {indice.id === 'csc-2026' && cidadeAtiva.ehJoinville && (
+        <ComparativoIndicadoresPanel dados={COMPARATIVO_CSC_2026} />
       )}
 
       {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2025 */}
@@ -1444,6 +1451,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </table>
             </div>
           </section>
+
+          <ComparativoIndicadoresPanel dados={COMPARATIVO_CLP_2025} />
         </div>
       ) : indicadores.length === 0 ? (
         <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">

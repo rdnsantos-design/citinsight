@@ -201,12 +201,12 @@ export function resolverPerformanceComparativaJoinville(
 
   if (item.indiceId === 'csc-2026') {
     const indCsc = buscarIndicadorPorNome(getIndicadoresCsc(), item.nome);
-    const notaInd = indCsc?.valorOficialTexto ?? 'Restrita / PDF sem nota';
+    const notaInd = indCsc?.valorOficialTexto ?? 'sem dado';
     return {
       fonteIndice: 'Ranking CSC 2026',
       posicaoOficial: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 (geral)`,
       deltaEdicaoAnterior: `Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024 (${CSC_2026_JOINVILLE.posicao2024}º)`,
-      notaScoreOficial: `Nota geral 2026 não publicada · Indicador: ${notaInd}`,
+      notaScoreOficial: `Nota geral 2026: ${CSC_2026_JOINVILLE.nota2026.toLocaleString('pt-BR')} · Indicador: ${notaInd}`,
       faixaEscopo: `Top 100 Nacional · ${CSC_2026_JOINVILLE.totalIndicadores} indicadores`,
       gapReferencia: null,
       clpVinculado,
