@@ -117,3 +117,21 @@ def test_startup_troca_valor_digitado_e_preserva_carga_validada() -> None:
         finally:
             db.query(MedicaoIndicador).filter_by(**receita).update({"valor": 5256.11})
             db.commit()
+
+
+def test_valor_digitado_sem_dado_oficial_nao_chega_as_telas() -> None:
+    def linha(fonte: str, valor: float) -> SimpleNamespace:
+        return SimpleNamespace(
+            codigo_ibge="4205407",
+            indicador_codigo="PCT_DESPESA_TI_SUBFUNCAO_126",
+            ano_referencia=2023,
+            valor=valor,
+            fonte=fonte,
+        )
+
+    # Florianópolis não informou gasto em TI ao Siconfi em 2023; 2,15 era digitado.
+    assert valor_oficial("4205407", "PCT_DESPESA_TI_SUBFUNCAO_126", 2023) is None
+    assert eh_medicao_fabricada(linha("Siconfi (DCA Anexo I-E)", 2.15))
+    # Uma carga oficial posterior, com outra fonte ou outro valor, continua visível.
+    assert not eh_medicao_fabricada(linha("Siconfi (DCA 2023, Anexos I-D e I-E)", 2.15))
+    assert not eh_medicao_fabricada(linha("Siconfi (DCA Anexo I-E)", 0.4))

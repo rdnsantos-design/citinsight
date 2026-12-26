@@ -14,6 +14,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .dados_oficiais import indicadores_oficiais, valor_oficial
+
 # Valores digitados que serviam de base às estimativas. Ficam congelados aqui: o seed atual já
 # traz os dados oficiais e não reproduziria mais as linhas antigas.
 _VALORES_DIGITADOS: dict[str, dict[str, float | None]] = json.loads(
@@ -131,11 +133,29 @@ def _indice_valores_fabricados() -> dict[tuple[str, str, int], float]:
     }
 
 
+def _valor_digitado_sem_dado_oficial(
+    codigo_ibge: str, indicador_codigo: str, ano: int
+) -> float | None:
+    """Valor digitado no ano-base de um indicador que hoje só aceita o arquivo oficial.
+
+    Onde a fonte não traz dado do município, a linha antiga não é substituída na carga inicial e
+    continuaria entrando em médias e posições.
+    """
+    if indicador_codigo not in indicadores_oficiais() or indicador_codigo not in _FONTE_E_ANO:
+        return None
+    if ano != _FONTE_E_ANO[indicador_codigo][1]:
+        return None
+    if valor_oficial(codigo_ibge, indicador_codigo, ano) is not None:
+        return None
+    return _VALORES_DIGITADOS.get(codigo_ibge, {}).get(indicador_codigo)
+
+
 def eh_medicao_fabricada(medicao: Any) -> bool:
     """Reconhece a linha pelo município, indicador, ano, valor exato e rótulo de fonte antigos."""
-    esperado = _indice_valores_fabricados().get(
-        (medicao.codigo_ibge, medicao.indicador_codigo, medicao.ano_referencia)
-    )
+    chave = (medicao.codigo_ibge, medicao.indicador_codigo, medicao.ano_referencia)
+    esperado = _indice_valores_fabricados().get(chave)
+    if esperado is None:
+        esperado = _valor_digitado_sem_dado_oficial(*chave)
     if esperado is None or abs(float(medicao.valor) - esperado) > 1e-6:
         return False
     return medicao.fonte == _FONTE_E_ANO[medicao.indicador_codigo][0]

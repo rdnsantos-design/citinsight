@@ -172,7 +172,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "snis_inep",
         "tabela_populacao": False,
         "indicadores": ["IDEB_ANOS_INICIAIS", "IDEB_ANOS_FINAIS"],
-        "escopo_observacao": "Edições bienais (2019, 2021, 2023) para 10 cidades prioritárias; expansão nacional em andamento.",
+        "escopo_observacao": "Edições bienais (2019, 2021, 2023 e 2025) das 34 cidades; sem nota onde a rede municipal não tem resultado.",
     },
     {
         "id": "datasus",

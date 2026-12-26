@@ -18,7 +18,7 @@ Instruções permanentes para qualquer sessão de desenvolvimento neste reposit�
    - Ouvidoria 2025: `recortePorBairro: null`.
    - REM-F (Folha de S.Paulo): `nota_oficial_remf: null` (paywall).
    - IEGM (TCE-SC): só existe a média estadual `UF_TRIBUNAL` de SC; a nota nominal de Joinville está pendente. Nunca apresentar a média estadual como nota de Joinville.
-   - IDEB (Inep): ciclo bienal (2019, 2021, 2023). Proibido interpolar anos pares.
+   - IDEB (Inep): ciclo bienal (2019, 2021, 2023, 2025). Proibido interpolar anos pares.
 3. **Competências externas separadas.** Indicadores fora do controle direto da Prefeitura (TJSC, CNJ, INSS, ENEM/rede estadual, operadoras Anatel) nunca penalizam os contadores da Pasta.
 4. **`n / N` e `safra_referencia` sempre visíveis** junto de médias e medianas. Valores de escala são comparados sempre *per capita* (R$/hab).
 5. **Fluxo seguro.** PRs pequenos, reversíveis e não destrutivos. Rodar todas as verificações da seção 4 antes de concluir.
