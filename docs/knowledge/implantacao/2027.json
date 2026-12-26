@@ -2,46 +2,82 @@
   {
     "id": "sed-fila-creche",
     "pasta": "SED",
-    "nome": "Fila de espera por creche",
-    "sugerida": true,
-    "motivo": "O CLP 2025 põe Joinville em 241º lugar em Acesso à Educação, e a Ouvidoria teve 571 manifestações sobre o tema em 2025. Quatro números diferentes para a fila circularam em 2026, então a forma de medir precisa ser combinada.",
-    "fonte": "CLP 2025; Ouvidoria 2025; Diagnóstico da Educação Pública (versão preliminar, 2026), p. 7",
+    "assunto": "Vagas em creche e pré-escola",
+    "nome": null,
+    "motivo": "Quatro números diferentes para a fila circularam em 2026, então a forma de medir precisa ser combinada.",
+    "fonte": null,
     "medicao": "Contagem da Pasta SED, uma vez por mês, sempre pelo mesmo critério."
   },
   {
     "id": "ses-cobertura-vacinal",
     "pasta": "SES",
-    "nome": "Vacinação das crianças",
-    "sugerida": true,
-    "motivo": "É o pior resultado da Saúde entre os que podem ser comparados com cidades do mesmo porte.",
-    "fonte": "CLP 2025, planilha de indicadores",
+    "assunto": "Cobertura vacinal",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
     "medicao": "Cobertura média das vacinas infantis, uma vez por mês, pelo registro da Pasta SES, sempre com a mesma lista de vacinas."
-  },
-  {
-    "id": "sama-residuos-recuperados",
-    "pasta": "SAMA",
-    "nome": "Reaproveitamento do lixo",
-    "sugerida": true,
-    "motivo": "A coleta já chega a 100% da área urbana, mas pouco do que é coletado volta a ser usado. O problema parece estar na separação e na triagem.",
-    "fonte": "Instituto Água e Saneamento, com dados do SINISA 2024",
-    "medicao": "Percentual recuperado sobre o total coletado, uma vez por mês. O volume da coleta seletiva é outra conta e não substitui este número."
   },
   {
     "id": "ses-fila-reumatologia",
     "pasta": "SES",
+    "assunto": null,
     "nome": "Espera por reumatologista",
-    "sugerida": false,
     "motivo": "Entram 58 pessoas por mês e são feitas cerca de 20 consultas, então a fila cresce. O número foi publicado pela imprensa, e a Pasta precisa confirmar antes de virar prioridade.",
     "fonte": "Comissão de Saúde da Câmara, setembro de 2026, em notícia do Aconteceu em Joinville",
     "medicao": "Pessoas à espera da primeira consulta, uma vez por mês, pela regulação da Pasta SES."
   },
   {
-    "id": "sed-ensino-medio-superior",
-    "pasta": "SED",
-    "nome": "Ensino médio e superior",
-    "sugerida": false,
-    "motivo": "Joinville está em 158º lugar em Capital Humano no CLP 2025, mas boa parte depende da rede estadual, e a Prefeitura não controla o resultado.",
-    "fonte": "CLP 2025",
+    "id": "sama-residuos-recuperados",
+    "pasta": "SAMA",
+    "assunto": "% de resíduos sólidos urbanos reciclados",
+    "nome": "Reaproveitamento do lixo",
+    "motivo": "A coleta já chega a 100% da área urbana, mas pouco do que é coletado volta a ser usado. O problema parece estar na separação e na triagem.",
+    "fonte": null,
+    "medicao": "Percentual recuperado sobre o total coletado, uma vez por mês. O volume da coleta seletiva é outra conta e não substitui este número."
+  },
+  {
+    "id": "ses-pre-natal",
+    "pasta": "SES",
+    "assunto": "Pré-natal com 7 ou mais consultas",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "ses-mortalidade-ate-5-anos",
+    "pasta": "SES",
+    "assunto": "Mortalidade de crianças até 5 anos",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "ses-atencao-primaria",
+    "pasta": "SES",
+    "assunto": "Cobertura da atenção primária",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": null,
+    "pasta": "SEPROT",
+    "assunto": "% da população exposta a alto risco de ameaças naturais",
+    "nome": "População em área de alto risco de desastre natural",
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": null,
+    "pasta": "SEINFRA",
+    "assunto": "Domicílios com Iluminação Elétrica Adequada",
+    "nome": "Domicílios com iluminação elétrica adequada",
+    "motivo": null,
+    "fonte": null,
     "medicao": null
   }
 ]

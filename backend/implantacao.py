@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path as Caminho
 from typing import Any, Literal
@@ -20,6 +22,14 @@ from .models import Implantacao, OkrDetalhe, utc_now
 from .services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
 
 PROPOSTAS_DIR = INDICADORES_DIR.parent / "implantacao"
+TOTAL_SUGERIDAS = 5
+CAMPOS_NOTA = (
+    "parcial", "falta", "distancia", "importancia", "peso", "classe", "justificativaClasse",
+    "posicao", "totalCidades", "medidaMostrada", "municipal",
+    "quaseAtendido", "confiancaClasse", "competencia",
+)
+# Medição mais velha que isto, contada do ano da implantação, não vem marcada.
+ANOS_DE_VALIDADE = 5
 
 # Casos em que a IA espera a prefeita antes de enviar. Os cinco foram escolhidos por Rodrigo em 26/12/2026.
 Caso = Literal["JUSTICA", "IMPRENSA", "PESSOA", "TERCEIRA_COBRANCA", "ENTRE_PASTAS", "PRIMEIRA_COBRANCA"]
@@ -63,49 +73,117 @@ class RespostaIn(_Contrato):
     termos: dict[str, Any]
 
 
-@lru_cache(maxsize=8)
-def _propostas(ciclo: str) -> tuple[dict[str, Any], ...]:
-    arquivo: Caminho = PROPOSTAS_DIR / f"{ciclo}.json"
-    return tuple(json.loads(arquivo.read_text(encoding="utf-8"))) if arquivo.is_file() else ()
+def _ler(arquivo: Caminho, vazio: Any) -> Any:
+    return json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.is_file() else vazio
+
+
+def _ler_notas(ciclo: str) -> dict[str, Any]:
+    return _ler(PROPOSTAS_DIR / f"{ciclo}-notas.json", {})
+
+
+def _sem_acento(texto: str) -> str:
+    simples = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", simples).strip("-")
+
+
+def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
+    """Nota como a tela lê. Fração vira percentual, com três algarismos significativos."""
+    valor, unidade = a.get("valor"), a.get("unidade")
+    if unidade == "Porcentagem":
+        valor, unidade = None if valor is None else valor * 100, "%"
+    if valor is not None:
+        valor = round(valor, 1) if abs(valor) >= 100 else float(f"{valor:.3g}")
+    if unidade and unidade.startswith("Nota normalizada de 0 a 10"):
+        unidade = "na escala de 0 a 10"
+    elif unidade and unidade[1:2].islower():
+        unidade = unidade[0].lower() + unidade[1:]
+    ano = re.search(r"\d{4}", str(a.get("ano") or ""))
+    edicao = ano and "edição" in a["ano"]
+    return {
+        **{campo: a.get(campo) for campo in CAMPOS_NOTA},
+        "valor": a["nota"],
+        "medido": valor,
+        "unidade": unidade,
+        "ano": f"edição {ano.group()}" if edicao else a.get("ano"),
+        # O que falta já aparece na lista de faltas.
+        "observacao": (a.get("observacao") or "").replace("Peso no IPS incompleto.", "").strip()
+        or None,
+        "antiga": bool(ano) and int(ciclo) - int(ano.group()) > ANOS_DE_VALIDADE,
+    }
+
+
+def _escolher_sugeridas(candidatas: list[dict[str, Any]]) -> set[str]:
+    """Maiores notas, uma por Pasta, só do que a Prefeitura controla e o cidadão percebe."""
+    escolhidas: dict[str, str] = {}
+    for c in candidatas:
+        nota = c["nota"]
+        if nota is None or nota["valor"] is None:
+            continue
+        if not nota["municipal"] or nota["classe"] == "Interno":
+            continue
+        # Quase tudo atendido é para manter; número antigo se confere antes de propor.
+        if nota["quaseAtendido"] or nota["antiga"] or c["pastaSigla"] in escolhidas:
+            continue
+        escolhidas[c["pastaSigla"]] = c["id"]
+        if len(escolhidas) == TOTAL_SUGERIDAS:
+            break
+    return set(escolhidas.values())
 
 
 @lru_cache(maxsize=8)
 def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
-    """Temas que podem virar prioridade: os propostos e os demais indicadores medidos das Pastas."""
+    """Temas que podem virar prioridade, da maior nota para a menor; os sem nota vão no fim."""
     medidos = {
         item["id"]: (arquivo.stem.upper(), item)
         for arquivo in sorted(INDICADORES_DIR.glob("*.json"))
         for item in listar_indicadores(arquivo.stem.upper())
     }
-    candidatas = {}
-    for p in _propostas(ciclo):
-        candidatas[p["id"]] = {
-            "id": p["id"],
-            "pastaSigla": p["pasta"],
-            "nome": p["nome"],
-            "proposta": True,
-            "sugerida": p["sugerida"],
-            "motivo": p["motivo"],
-            "fonte": p["fonte"],
-            "medicao": p["medicao"],
-            "indicador": medidos.get(p["id"], (None, None))[1],
-        }
+    complementos = _ler(PROPOSTAS_DIR / f"{ciclo}.json", [])
+    por_assunto = {(c["pasta"], c["assunto"]): c for c in complementos if c.get("assunto")}
+    assuntos = _ler_notas(ciclo).get("assuntos", [])
+    candidatas = []
+    for a in assuntos:
+        extra = por_assunto.get((a["pasta"], a["assunto"]), {})
+        chave = extra.get("id") or f"nota-{_sem_acento(a['pasta'])}-{_sem_acento(a['assunto'])}"[:80]
+        candidatas.append(
+            {
+                "id": chave,
+                "pastaSigla": a["pasta"],
+                "nome": extra.get("nome") or a["assunto"],
+                "motivo": extra.get("motivo"),
+                "fonte": a["fonte"],
+                "medicao": extra.get("medicao"),
+                "indicador": medidos.get(chave, (None, None))[1],
+                "nota": _montar_nota(a, ciclo),
+            }
+        )
+    candidatas.sort(
+        key=lambda c: (
+            c["nota"]["valor"] is None,
+            not c["nota"]["municipal"],
+            -(c["nota"]["valor"] or 0),
+        )
+    )
+    usadas = {c["id"] for c in candidatas}
+    extras = {c["id"]: c for c in complementos if not c.get("assunto")}
     for chave, (pasta, item) in medidos.items():
-        candidatas.setdefault(
-            chave,
+        if chave in usadas:
+            continue
+        extra = extras.get(chave, {})
+        candidatas.append(
             {
                 "id": chave,
                 "pastaSigla": pasta,
-                "nome": item["nome"],
-                "proposta": False,
-                "sugerida": False,
-                "motivo": None,
-                "fonte": item["fonte"],
-                "medicao": None,
+                "nome": extra.get("nome") or item["nome"],
+                "motivo": extra.get("motivo"),
+                "fonte": extra.get("fonte") or item["fonte"],
+                "medicao": extra.get("medicao"),
                 "indicador": item,
-            },
+                "nota": None,
+            }
         )
-    return candidatas
+    sugeridas = _escolher_sugeridas(candidatas)
+    return {c["id"]: {**c, "sugerida": c["id"] in sugeridas} for c in candidatas}
 
 
 def _termos(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str, Any] | None:
@@ -179,6 +257,7 @@ def _serializar(db: Session, ciclo: str, item: Implantacao | None) -> dict[str, 
         "ciclo": ciclo,
         "versao": item.versao if item else None,
         "ativadaEm": _iso(item.ativada_em) if item else None,
+        "pesosNota": _ler_notas(ciclo).get("pesos"),
         "candidatas": list(listar_candidatas(ciclo).values()),
         "prioridades": [_situar(p, detalhes.get(p["metaId"])) for p in prioridades],
         "consultarAntes": conteudo["consultarAntes"] if conteudo else list(CASOS_PADRAO),

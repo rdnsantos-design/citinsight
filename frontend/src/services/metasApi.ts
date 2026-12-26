@@ -201,12 +201,42 @@ export type CasoConsulta =
 
 export type ResumoPrefeita = 'SEGUNDA' | 'DIAS_UTEIS';
 
+/** Nota de prioridade do assunto. Dado que falta vem null, nunca 0. */
+export interface NotaPrioridade {
+  valor: number | null;
+  /** Feita sem um dos dados, listados em `falta`. */
+  parcial: boolean;
+  falta: string[] | null;
+  distancia: number | null;
+  importancia: number | null;
+  peso: number | null;
+  classe: 'Básico' | 'Desempenho' | 'Encantamento' | 'Interno' | null;
+  justificativaClasse: string | null;
+  medido: number | null;
+  unidade: string | null;
+  ano: string | null;
+  posicao: number | null;
+  totalCidades: number | null;
+  /** Nome da medida de `medido` e `posicao`. */
+  medidaMostrada: string | null;
+  observacao: string | null;
+  /** Medição velha demais para o tema vir marcado. */
+  antiga: boolean;
+  /** A cobertura já é quase total: tema para manter, que não vem marcado. */
+  quaseAtendido: boolean | null;
+  /** O quanto a classe é segura, sem pesquisa com os cidadãos. */
+  confiancaClasse: 'Alta' | 'Média' | 'Baixa' | null;
+  competencia: string | null;
+  /** false: a Prefeitura não controla o resultado sozinha. */
+  municipal: boolean;
+}
+
 export interface CandidataPrioridade {
   id: string;
   pastaSigla: string;
   nome: string;
-  /** false: indicador medido da Pasta que não entrou na lista proposta. */
-  proposta: boolean;
+  /** null: tema fora da lista de notas. */
+  nota: NotaPrioridade | null;
   sugerida: boolean;
   motivo: string | null;
   fonte: string;
@@ -249,6 +279,8 @@ export interface Implantacao {
   ciclo: string;
   versao: number | null; // null: ainda não começou
   ativadaEm: string | null;
+  /** Peso de cada parte da nota, em %. null quando o ano não tem notas. */
+  pesosNota: Record<'distancia' | 'importancia' | 'peso', number> | null;
   candidatas: CandidataPrioridade[];
   prioridades: PrioridadeImplantacao[];
   consultarAntes: CasoConsulta[];

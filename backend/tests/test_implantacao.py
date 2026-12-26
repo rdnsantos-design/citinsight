@@ -2,10 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import os
 from unittest.mock import patch
 
-from backend.implantacao import CASOS_PADRAO, listar_candidatas
+from backend.implantacao import (
+    CASOS_PADRAO,
+    PROPOSTAS_DIR,
+    TOTAL_SUGERIDAS,
+    _ler_notas,
+    listar_candidatas,
+)
+from backend.metas import PADRAO_CHAVE
 from backend.models import Secretaria
 from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
@@ -59,8 +67,43 @@ class TestImplantacao(BaseMetasTeste):
             self.assertIn(item["pastaSigla"], siglas)
             if item["indicador"] is not None:
                 self.assertTrue(item["id"].startswith(item["pastaSigla"].lower()))
-        sem_indicador = [i for i in listar_candidatas("2027").values() if i["indicador"] is None]
-        self.assertEqual([i["id"] for i in sem_indicador], ["sed-ensino-medio-superior"])
+
+    def test_sugeridas_sao_as_maiores_notas_uma_por_pasta(self) -> None:
+        todas = list(listar_candidatas("2027").values())
+        sugeridas = [c for c in todas if c["sugerida"]]
+        pastas = {c["pastaSigla"] for c in sugeridas}
+        self.assertEqual((len(sugeridas), len(pastas)), (TOTAL_SUGERIDAS, TOTAL_SUGERIDAS))
+        menor = min(c["nota"]["valor"] for c in sugeridas)
+        for c in todas:
+            nota = c["nota"]
+            if c["sugerida"]:
+                self.assertTrue(nota["municipal"] and nota["classe"] != "Interno")
+                self.assertFalse(nota["antiga"] or nota["quaseAtendido"])
+            elif nota and nota["valor"] is not None and nota["valor"] > menor:
+                fora = not nota["municipal"] or nota["classe"] == "Interno"
+                fora = fora or nota["antiga"] or nota["quaseAtendido"]
+                self.assertTrue(fora or c["pastaSigla"] in pastas, c["id"])
+
+    def test_nota_que_falta_vem_nula_e_diz_o_que_falta(self) -> None:
+        notas = [c["nota"] for c in listar_candidatas("2027").values() if c["nota"]]
+        self.assertTrue(any(n["valor"] is None for n in notas))
+        for nota in notas:
+            if nota["valor"] is None or nota["parcial"]:
+                self.assertTrue(nota["falta"])
+            if nota["posicao"] is None:
+                self.assertIsNone(nota["distancia"])
+
+    def test_complementos_apontam_para_assuntos_e_indicadores_que_existem(self) -> None:
+        assuntos = {(a["pasta"], a["assunto"]) for a in _ler_notas("2027")["assuntos"]}
+        todas = listar_candidatas("2027")
+        for c in json.loads((PROPOSTAS_DIR / "2027.json").read_text(encoding="utf-8")):
+            if c["id"]:
+                self.assertIsNotNone(todas[c["id"]]["indicador"], c["id"])
+            if c["assunto"]:
+                self.assertIn((c["pasta"], c["assunto"]), assuntos)
+        self.assertEqual(len([c for c in todas.values() if c["nota"]]), len(assuntos))
+        for chave in todas:
+            self.assertRegex(chave, PADRAO_CHAVE)
 
     def test_caminho_completo_ate_ativar(self) -> None:
         self._gravar()

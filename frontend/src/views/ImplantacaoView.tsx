@@ -15,6 +15,7 @@ import type {
   CandidataPrioridade,
   CasoConsulta,
   Implantacao,
+  NotaPrioridade,
   PrioridadeImplantacao,
   ResumoPrefeita,
 } from '../services/metasApi';
@@ -87,13 +88,66 @@ const QUANDO_AGE: ReadonlyArray<[string, string, string]> = [
   ],
 ];
 
+/** Número de partida do tema: o da biblioteca da Pasta ou, sem ele, o do ranking. */
+function numeroDoTema({ indicador, nota }: CandidataPrioridade): { valor: string; ano: string } | null {
+  if (indicador) return { valor: comUnidade(indicador.valor, indicador.unidade), ano: indicador.ano };
+  if (nota?.medido == null) return null;
+  return { valor: comUnidade(nota.medido, nota.unidade), ano: nota.ano ?? 'ano não informado' };
+}
+
+const EXPLICACAO_CLASSE: Record<NonNullable<NotaPrioridade['classe']>, string> = {
+  Básico: 'básico, a falta revolta',
+  Desempenho: 'quanto melhor, mais satisfação',
+  Encantamento: 'um extra, que não faz falta',
+  Interno: 'interno, o cidadão percebe só o resultado',
+};
+
+const formatarNota = (valor: number) =>
+  valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const MotivosDaNota: React.FC<{ nota: NotaPrioridade; nome: string }> = ({ nota, nome: tema }) => {
+  const medida =
+    nota.medidaMostrada && nota.medidaMostrada.toLowerCase() !== tema.toLowerCase()
+      ? `, em ${nota.medidaMostrada}`
+      : '';
+  const partes: Array<[string, number | null, string]> = [
+    [
+      'Distância das outras cidades',
+      nota.distancia,
+      nota.posicao !== null && nota.totalCidades !== null
+        ? `${nota.posicao}º entre ${nota.totalCidades} do mesmo porte${medida}`
+        : 'sem comparação',
+    ],
+    [
+      'Importância para o cidadão',
+      nota.importancia,
+      nota.classe
+        ? `${EXPLICACAO_CLASSE[nota.classe]}. ${nota.justificativaClasse ?? ''}${nota.confiancaClasse === 'Baixa' ? ' Classificação pouco segura' : ''}`
+        : 'sem classificação',
+    ],
+    ['Peso nos índices', nota.peso, nota.peso === null ? 'sem dado' : 'o assunto de maior peso vale 100'],
+  ];
+  return (
+    <span className="block space-y-1">
+      {partes.map(([nome, valor, detalhe]) => (
+        <span key={nome} className="block">
+          <strong className="font-semibold text-slate-900">
+            {nome}: {valor === null ? 'falta' : Math.round(valor)}
+          </strong>{' '}
+          ({detalhe.trim().replace(/\.$/, '')})
+        </span>
+      ))}
+    </span>
+  );
+};
+
 const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () => void }> = ({
   tema,
   marcada,
   onMudar,
 }) => {
-  const { indicador } = tema;
-  const comparacao = indicador?.comparacao;
+  const { nota } = tema;
+  const numero = numeroDoTema(tema);
   return (
     <label className="flex flex-wrap gap-x-6 gap-y-3 px-5 py-5 border-t border-slate-200 cursor-pointer hover:bg-slate-50/70">
       <input
@@ -102,26 +156,50 @@ const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () 
         onChange={onMudar}
         className="mt-0.5 w-5 h-5 shrink-0 accent-teal-700"
       />
-      <span className="flex-1 basis-48 min-w-0">
+      <span className="flex-1 basis-48 min-w-0 space-y-1">
         <span className="block font-mono text-xs font-bold text-teal-800">{tema.pastaSigla}</span>
         <span className="block text-base font-semibold leading-snug text-slate-900">
           {tema.nome}
         </span>
-      </span>
-      <span className="flex-1 basis-40 min-w-0">
-        <span className="block text-lg font-bold leading-tight text-slate-900 tabular-nums">
-          {indicador ? comUnidade(indicador.valor, indicador.unidade) : 'Sem medição'}
-        </span>
         <span className="block text-sm text-slate-600">
-          {!indicador
-            ? 'ainda não há número da Pasta'
-            : comparacao
-              ? `em ${indicador.ano}, ${comparacao.posicao}º de ${comparacao.total} cidades do mesmo porte`
-              : `em ${indicador.ano}`}
+          {numero ? `Hoje: ${numero.valor} (${numero.ano})` : 'Ainda não há número de Joinville'}
         </span>
+      </span>
+      <span className="flex-1 basis-28 min-w-0">
+        <span className="block text-lg font-bold leading-tight text-slate-900 tabular-nums">
+          {nota?.valor != null ? `Nota ${formatarNota(nota.valor)}` : 'Sem nota'}
+        </span>
+        {nota?.valor != null && nota.parcial && (
+          <span className="inline-block mt-1 px-2 py-0.5 text-xs font-semibold rounded border border-amber-200 bg-amber-50 text-amber-900">
+            Nota parcial
+          </span>
+        )}
+        {nota && !!nota.falta?.length && (
+          <span className="block mt-1 text-xs text-slate-600">Falta: {nota.falta.join('; ')}</span>
+        )}
       </span>
       <span className="flex-[2] basis-80 min-w-0 space-y-1.5 text-sm text-slate-700">
+        {nota && <MotivosDaNota nota={nota} nome={tema.nome} />}
         {tema.motivo && <span className="block">{tema.motivo}</span>}
+        {nota?.observacao && <span className="block">{nota.observacao}</span>}
+        {nota?.quaseAtendido && (
+          <span className="block font-semibold text-slate-900">
+            Quase todos já são atendidos: é um tema para manter.
+          </span>
+        )}
+        {nota?.antiga && (
+          <span className="block font-semibold text-amber-900">
+            Número antigo ({nota.ano}): confira antes de escolher.
+          </span>
+        )}
+        {nota && !nota.municipal && (
+          <span className="block font-semibold text-amber-900">
+            A Prefeitura não controla este resultado.
+          </span>
+        )}
+        {nota?.municipal && nota.competencia === 'Compartilhada' && (
+          <span className="block">O resultado depende também de outros órgãos.</span>
+        )}
         <span className="block text-xs text-slate-500">Fonte: {tema.fonte}</span>
       </span>
     </label>
@@ -147,9 +225,15 @@ const PassoPrioridades: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, ex
   const alternar = (id: string) =>
     setMarcadas((antes) => (antes.includes(id) ? antes.filter((x) => x !== id) : [...antes, id]));
 
-  const propostas = dados.candidatas.filter((c) => c.proposta);
-  const outras = dados.candidatas.filter((c) => !c.proposta);
-  const sugeridas = propostas.filter((c) => c.sugerida).length;
+  const [pasta, setPasta] = useState('');
+  // O que já foi escolhido fica à vista, e não perdido no meio da lista longa.
+  const [escolhidasAntes] = useState(marcadas);
+  const sugeridas = dados.candidatas.filter((c) => c.sugerida);
+  const jaEscolhidas = dados.candidatas.filter((c) => !c.sugerida && escolhidasAntes.includes(c.id));
+  const outras = dados.candidatas.filter((c) => !c.sugerida && !escolhidasAntes.includes(c.id));
+  const pastas = [...new Set(outras.map((c) => c.pastaSigla))].sort();
+  const visiveis = outras.filter((c) => !pasta || c.pastaSigla === pasta);
+  const pesos = dados.pesosNota;
   const retiradas = dados.prioridades.filter((p) => p.resposta && !marcadas.includes(p.id));
 
   const continuar = async () => {
@@ -173,18 +257,40 @@ const PassoPrioridades: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, ex
   return (
     <>
       <section aria-label="Prioridades propostas" className={`${CARTAO} overflow-hidden`}>
-        <p className="px-5 py-3 bg-slate-50 text-sm font-semibold text-slate-900">
-          {sugeridas} sugeridas, a partir da biblioteca das Pastas. Marque ou desmarque como quiser.
-        </p>
-        {propostas.map((c) => (
+        <div className="px-5 py-3 bg-slate-50 space-y-1">
+          <p className="text-sm font-semibold text-slate-900">
+            {sugeridas.length} sugeridas: as maiores notas, uma por Pasta, só do que a Prefeitura pode mudar. Marque ou desmarque como quiser.
+          </p>
+          {pesos && (
+            <p className="text-sm text-slate-600">
+              A nota vai de 0 a 100: {pesos.distancia}% distância das outras cidades,{' '}
+              {pesos.importancia}% importância para o cidadão e {pesos.peso}% peso nos índices. A
+              importância é uma hipótese, até haver pesquisa com os cidadãos.
+            </p>
+          )}
+        </div>
+        {[...jaEscolhidas, ...sugeridas].map((c) => (
           <Tema key={c.id} tema={c} marcada={marcadas.includes(c.id)} onMudar={() => alternar(c.id)} />
         ))}
         {outras.length > 0 && (
-          <details open={outras.some((c) => marcadas.includes(c.id)) || undefined}>
+          <details>
             <summary className="px-5 py-4 border-t border-slate-200 text-sm font-semibold text-teal-800 cursor-pointer">
-              Ver outros {outras.length} indicadores medidos
+              Ver os outros {outras.length} temas, da maior nota para a menor
             </summary>
-            {outras.map((c) => (
+            <label className="flex flex-wrap items-center gap-3 px-5 py-4 border-t border-slate-200 text-sm font-semibold text-slate-900">
+              Mostrar
+              <select
+                value={pasta}
+                onChange={(e) => setPasta(e.target.value)}
+                className="min-h-11 px-3 font-normal bg-white border border-slate-300 rounded-lg"
+              >
+                <option value="">Todas as Pastas</option>
+                {pastas.map((sigla) => (
+                  <option key={sigla}>{sigla}</option>
+                ))}
+              </select>
+            </label>
+            {visiveis.map((c) => (
               <Tema key={c.id} tema={c} marcada={marcadas.includes(c.id)} onMudar={() => alternar(c.id)} />
             ))}
           </details>
@@ -226,6 +332,7 @@ const CartaoMeta: React.FC<
   const [aberto, setAberto] = useState(false);
   const [medicao, setMedicao] = useState(prioridade.medicao ?? '');
   const { indicador } = tema;
+  const numero = numeroDoTema(tema);
   const { termos, termosEnviados, situacao, resposta } = prioridade;
   const meta = carregarOkrs().find((o) => o.id === prioridade.metaId);
 
@@ -248,9 +355,9 @@ const CartaoMeta: React.FC<
             {ROTULO_SITUACAO[situacao]}
           </span>
         </div>
-        {indicador && (
+        {numero && (
           <p className="text-sm text-slate-700">
-            Hoje: <strong>{comUnidade(indicador.valor, indicador.unidade)}</strong> ({indicador.ano})
+            Hoje: <strong>{numero.valor}</strong> ({numero.ano})
           </p>
         )}
         {termos ? (
@@ -259,7 +366,7 @@ const CartaoMeta: React.FC<
           <p className="text-sm text-slate-700">
             {indicador
               ? 'Ainda sem meta. A IA pode propor o alvo a partir do número de hoje, e você ajusta.'
-              : 'Ainda sem meta. Falta um número de partida com fonte, então a meta é escrita à mão.'}
+              : 'Ainda sem meta. A biblioteca desta Pasta ainda não tem este tema, então a meta é escrita à mão.'}
           </p>
         )}
         {prioridade.falta.length > 0 && termos && (
