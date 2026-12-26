@@ -231,11 +231,11 @@ export function resolverPerformanceComparativaJoinville(
   if (nomeNorm.includes('ideb') && nomeNorm.includes('finais')) {
     return {
       fonteIndice: 'IDGM 2024 (Macroplan)',
-      posicaoOficial: '1º BR em IDEB EF II · #22 BR (IDGM Geral)',
+      posicaoOficial: '1º em IDEB EF II, empatada com Teresina · #22 BR (IDGM Geral)',
       deltaEdicaoAnterior: null,
       notaScoreOficial: '5,7 (IDEB EF II) · 0,681 (IDGM Geral)',
       faixaEscopo: '100 maiores municípios BR (Macroplan 2024)',
-      gapReferencia: 'Liderança nacional (#1 BR) entre os 100 maiores municípios',
+      gapReferencia: 'Liderança entre os 100 maiores municípios, empatada com Teresina (PI)',
       clpVinculado,
     };
   }

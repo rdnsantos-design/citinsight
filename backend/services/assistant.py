@@ -126,7 +126,8 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
         "idgm_2024": {
             "posicao_br": 22,
             "nota": 0.681,
-            "destaques": ["2º BR em Saúde", "1º BR no IDEB Anos Finais (EF II)"],
+            "posicao_entre_33_cidades_de_500_mil_a_1_milhao": 9,
+            "destaques": ["2º BR em Saúde", "1º no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI)"],
         },
         "iegm_2024": {
             "escopo": "Média de SC (TCE-SC)",
@@ -193,7 +194,7 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
         "nome": "Educação",
         "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
         "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
-        "rankings": f"IDGM 2024: 1º lugar no Brasil no IDEB Anos Finais (EF II); CLP 2025 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}.",
+        "rankings": f"IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2025 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}.",
         "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
         "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IDGM 2024", "Consultor IPA SED"],
     },
@@ -1158,7 +1159,7 @@ def _gerar_resposta_deterministica(
         f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):",
         "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 "
         f"(Δ {_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}; nota {str(_CSC_JOINVILLE['nota2026']).replace('.', ',')}), "
-        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).",
+        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II, empatada com Teresina) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).",
         "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).",
     ]
     if okrs_contexto:
