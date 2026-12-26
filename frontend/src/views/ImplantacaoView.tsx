@@ -327,8 +327,9 @@ const CartaoMeta: React.FC<
   Pick<PassoProps, 'ocupado' | 'podeEditar' | 'executar'> & {
     prioridade: PrioridadeImplantacao;
     tema: CandidataPrioridade;
+    ciclo: string;
   }
-> = ({ prioridade, tema, ocupado, podeEditar, executar }) => {
+> = ({ prioridade, tema, ciclo, ocupado, podeEditar, executar }) => {
   const [aberto, setAberto] = useState(false);
   const [medicao, setMedicao] = useState(prioridade.medicao ?? '');
   const { indicador } = tema;
@@ -420,6 +421,8 @@ const CartaoMeta: React.FC<
                   indicadorId: tema.id,
                   indicadorNome: indicador?.nome ?? tema.nome,
                   indicadorPropostaId: indicador ? tema.id : null,
+                  // A prioridade é do ano inteiro, e a IA calcula o alvo para este período.
+                  ciclo,
                 }
           }
           onFechar={() => setAberto(false)}
@@ -445,6 +448,7 @@ const PassoMetas: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, executar
               key={p.id}
               prioridade={p}
               tema={tema}
+              ciclo={dados.ciclo}
               ocupado={ocupado}
               podeEditar={podeEditar}
               executar={executar}

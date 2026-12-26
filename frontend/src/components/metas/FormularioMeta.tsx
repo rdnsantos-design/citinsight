@@ -41,6 +41,8 @@ export interface ContextoMeta {
   alertaClpPilar?: string;
   objetivo?: string;
   resultados?: string[];
+  /** Sem ele, vale o semestre corrente. */
+  ciclo?: string;
 }
 
 export interface FormularioMetaProps {
@@ -98,7 +100,7 @@ function formularioVazio(pastaSigla: string, contexto?: ContextoMeta): EstadoFor
   return {
     pastaSigla,
     objetivo: contexto?.objetivo ?? '',
-    cicloReferencia: cicloPadrao(),
+    cicloReferencia: contexto?.ciclo ?? cicloPadrao(),
     responsavel: '',
     prazo: '',
     status: 'PLANEJADO',
