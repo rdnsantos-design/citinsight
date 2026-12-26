@@ -7,4 +7,5 @@ Um arquivo por Pasta (`sed.json`, `ses.json`). A IA parte destes valores para pr
 - `substitui` (opcional) é o código de um indicador do banco, ainda sem conferência, que mede a mesma coisa. Ele sai do semáforo da Pasta, para não haver dois números para o mesmo assunto.
 - `sentido` diz se o indicador melhora quando sobe (`maior_melhor`) ou quando desce (`menor_melhor`).
 - `ficha` e `referencias[].ficha` apontam para a biblioteca da Pasta.
+- `referencias[].valor` só recebe número na mesma unidade do indicador, porque a tela mostra os dois com a mesma unidade. Quando a unidade é outra, o número vai no `texto` e `valor` fica `null`.
 - `arvore` lista os indicadores da árvore da Pasta que este valor ajuda a acompanhar (ids de `lacunasOperacionaisData.ts`). Vazio quando nenhum corresponde. É o que leva a pessoa do indicador à proposta com IA.

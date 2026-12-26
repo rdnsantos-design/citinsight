@@ -1,0 +1,59 @@
+[
+  {
+    "id": "sas-situacao-de-rua",
+    "arvore": [
+      "ips-familias_situacao_rua"
+    ],
+    "nome": "Famílias em situação de rua no Cadastro Único",
+    "sentido": "menor_melhor",
+    "unidade": "a cada 10 mil famílias do Cadastro Único",
+    "valor": 207.08,
+    "ano": "2025",
+    "fonte": "Cadastro Único 2025, no IPS Brasil 2026",
+    "ficha": "SAS-02",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 31,
+      "total": 33,
+      "mediana": 82.05,
+      "p80": 31.29,
+      "melhores": [
+        {
+          "cidade": "Belford Roxo (RJ)",
+          "valor": 7.27
+        },
+        {
+          "cidade": "Ananindeua (PA)",
+          "valor": 10.1
+        },
+        {
+          "cidade": "Jaboatão dos Guararapes (PE)",
+          "valor": 15.05
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "A contagem de rua achou 428 pessoas em Joinville no inverno de 2023",
+        "valor": null,
+        "ficha": "SAS-01"
+      },
+      {
+        "texto": "O novo centro de acolhimento prevê 80 vagas",
+        "valor": null,
+        "ficha": "SAS-03"
+      },
+      {
+        "texto": "No teste do Canadá, 62% ficaram em moradia o tempo todo, contra 31% no atendimento comum",
+        "valor": null,
+        "ficha": "SAS-04"
+      },
+      {
+        "texto": "O Supremo proíbe remoção forçada, transporte compulsório e recolhimento de pertences",
+        "valor": null,
+        "ficha": "SAS-05"
+      }
+    ],
+    "observacao": "Cadastrar melhor pode fazer o número subir sem piora real, e não há base para prever queda grande em um ano: o alvo deve ser modesto. Inclua sempre um segundo resultado com as pessoas que saíram da rua para uma moradia e continuaram nela. Remoção, retirada do cadastro e envio para outra cidade nunca são resultado."
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "seinfra-energia-com-medidor",
+    "arvore": [
+      "ips-iluminacao_eletrica_adequada"
+    ],
+    "nome": "Moradias do Cadastro Único com energia elétrica e medidor próprio",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 76.14,
+    "ano": "2025",
+    "fonte": "Cadastro Único, dezembro de 2025, no IPS Brasil 2026",
+    "ficha": "SEINFRA-10",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 25,
+      "total": 33,
+      "mediana": 79.94,
+      "p80": 88.5,
+      "melhores": [
+        {
+          "cidade": "Feira de Santana (BA)",
+          "valor": 96.36
+        },
+        {
+          "cidade": "João Pessoa (PB)",
+          "valor": 92.77
+        },
+        {
+          "cidade": "Teresina (PI)",
+          "valor": 91.9
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "A ligação temporária em área irregular depende de pedido ou concordância da Prefeitura",
+        "valor": null,
+        "ficha": "SEINFRA-11"
+      },
+      {
+        "texto": "Joinville regularizou 6.035 lotes desde 2021",
+        "valor": null,
+        "ficha": "SEINFRA-12"
+      },
+      {
+        "texto": "Na região de Belo Horizonte, mais de 20 mil ligações foram regularizadas em pouco mais de um ano",
+        "valor": null,
+        "ficha": "SEINFRA-13"
+      },
+      {
+        "texto": "Famílias de baixa renda do Cadastro Único não pagam os primeiros 80 kWh do mês",
+        "valor": null,
+        "ficha": "SEINFRA-14"
+      }
+    ],
+    "observacao": "Não é iluminação pública: trocar lâmpada de poste não muda este número. O fornecimento é da Celesc. A Prefeitura regulariza a área, faz o pedido formal à concessionária e atualiza o cadastro. As Pastas SEHAB e SAS participam."
+  }
+]

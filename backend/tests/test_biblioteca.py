@@ -21,7 +21,7 @@ from backend.services.biblioteca import (
 )
 
 
-PASTAS_COM_BIBLIOTECA = ("SED", "SES", "SEINFRA", "SAMA", "SITEC")
+PASTAS_COM_BIBLIOTECA = ("SED", "SES", "SEINFRA", "SAMA", "SITEC", "CAJ", "SEPROT", "SAS")
 
 
 class TestFichas(unittest.TestCase):
@@ -99,6 +99,17 @@ class TestBusca(unittest.TestCase):
             ("Quantas pessoas usam o app?", "SITEC-01"),
             ("Vale a pena digitalizar serviços?", "SITEC-05"),
             ("Como melhorar o sinal de celular?", "SITEC-07"),
+            ("Como ampliar a rede de esgoto?", "CAJ-04"),
+            ("O que fazer com imóvel não ligado ao esgoto?", "CAJ-05"),
+            ("Como reduzir as famílias em área de alto risco?", "SEPROT-03"),
+            ("A Prefeitura pode remover moradores de área de risco?", "SEPROT-05"),
+            ("Quantas pessoas em situação de rua há em Joinville?", "SAS-01"),
+            ("O que é moradia primeiro?", "SAS-04"),
+            ("Pode haver internação involuntária?", "SAS-06"),
+            ("Quantas casas têm medidor próprio de energia?", "SEINFRA-10"),
+            ("A Celesc pode ligar energia em área irregular?", "SEINFRA-11"),
+            ("Como prevenir o suicídio depois do pronto-socorro?", "SES-22"),
+            ("A notificação de tentativa de suicídio é obrigatória?", "SES-25"),
         ):
             with self.subTest(pergunta=pergunta):
                 pasta = esperada.split("-")[0]

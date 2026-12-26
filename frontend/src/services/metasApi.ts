@@ -101,7 +101,7 @@ export interface IndicadorParaProposta {
     mediana: number;
     melhores: Array<{ cidade: string; valor: number }>;
   } | null;
-  referencias: Array<{ texto: string; valor: number; ficha: string }>;
+  referencias: Array<{ texto: string; valor: number | null; ficha: string }>;
   observacao: string | null;
   /** Indicadores da árvore da Pasta que este valor ajuda a acompanhar. */
   arvore?: string[];

@@ -715,7 +715,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "dimensao": "Oportunidades",
         "componente": "Inclusão Social",
         "polaridade": "menor_melhor",
-        "unidade": "por 100 mil hab.",
+        "unidade": "por 10 mil famílias do CadÚnico",
         "pasta_principal": "SAS",
         "pastas_corresponsaveis": ["SEHAB", "SES"],
         "sobreposicao_indices": ["CSC", "ISO37120"],
