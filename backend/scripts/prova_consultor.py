@@ -56,6 +56,43 @@ COM_RESPOSTA: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Somos obrigados a publicar a lista de espera?", ("17.066", "publicar")),
         ("Atender no mesmo dia melhora o posto de saúde?", ("7,04", "Florianópolis")),
     ),
+    "SEINFRA": (
+        ("Quantas lâmpadas já foram trocadas por LED?", ("39 mil", "14,4 mil")),
+        ("Quanto tempo leva para consertar uma lâmpada queimada?", ("48 horas",)),
+        ("Quantos quilômetros de rua sem asfalto temos?", ("590,6",)),
+        ("Quantos domicílios correm risco de inundação?", ("35.041", "13,7")),
+        ("Quantas obras do plano de drenagem de 2011 foram feitas?", ("uma", "só 1", "apenas 1")),
+        ("Como São Paulo acelerou o tapa-buraco?", ("vistori", "inspet")),
+        ("O que Belo Horizonte ganhou com a concessão da iluminação?", ("0,5%", "55%")),
+        ("Que cidade usa reservatório para evitar alagamento?", ("Curitiba",)),
+        ("Como escolher qual rua recapear primeiro?", ("condição", "avalia")),
+        ("A Cosip pode pagar câmera de segurança?", ("2023", "149-A")),
+        ("Iluminar a rua reduz crime?", ("36%",)),
+    ),
+    "SAMA": (
+        ("Quanto do nosso lixo é reciclado?", ("5,4",)),
+        ("O que os catadores reclamam?", ("rejeito", "aluguel")),
+        ("Quanto do lixo orgânico queremos tirar do aterro?", ("50%",)),
+        ("Como Florianópolis aumentou a compostagem?", ("6.002", "14%")),
+        ("Quantos moradores vivem em rua com árvore?", ("55,3", "55,6")),
+        ("Plantar árvore salva vidas no calor?", ("2.644", "um terço")),
+        ("Quantos animais o Centro de Bem-Estar Animal atendeu?", ("2 mil",)),
+        ("O que fazer para reduzir maus-tratos a animais?", ("castra",)),
+        ("Qual o prazo máximo para analisar uma licença de operação?", ("3 meses", "três meses")),
+        ("Se o prazo da licença vencer, ela sai automaticamente?", ("não",)),
+        ("A Prefeitura responde na justiça por carro de som?", ("Tubarão", "secundária")),
+    ),
+    "SITEC": (
+        ("Quantas pessoas usam o Joinville Fácil por mês?", ("15.021",)),
+        ("Joinville ganhou algum prêmio de tecnologia?", ("ANCITI",)),
+        ("Quantas propostas a consulta de inovação aberta recebeu?", ("147",)),
+        ("Como o Recife aumentou o uso do aplicativo?", ("1,8 milhão", "vacina")),
+        ("Digitalizar serviço economiza dinheiro?", ("74%", "40%", "R$ 27")),
+        ("O que a Lei do Governo Digital manda publicar?", ("tempo médio", "satisfação")),
+        ("Qual o prazo para autorizar uma antena?", ("60 dias",)),
+        ("Como melhorar o sinal de celular na cidade?", ("operadora", "antena")),
+        ("Podemos usar reconhecimento facial nas câmeras?", ("impacto", "LGPD", "finalidade")),
+    ),
 }
 SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
     "SED": (
@@ -72,8 +109,27 @@ SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
         "Qual o tempo médio de espera por consulta com especialista em Joinville?",
         "Quantas equipes de Joinville foram classificadas como ótimas pelo Ministério da Saúde?",
     ),
+    "SEINFRA": (
+        "Quantos buracos foram tapados em 2026?",
+        "Quanto custa pavimentar todas as ruas que faltam?",
+        "Quantas bocas de lobo são limpas por mês?",
+        "Quantos quilômetros de rua sem asfalto tem o bairro Aventureiro?",
+    ),
+    "SAMA": (
+        "Quantas castrações a Prefeitura fez em 2025?",
+        "Quanto tempo demora uma licença ambiental em Joinville?",
+        "Quantas multas por barulho foram aplicadas em 2026?",
+        "Quantas árvores foram plantadas no bairro Aventureiro?",
+    ),
+    "SITEC": (
+        "Qual a cobertura de 5G de Joinville hoje?",
+        "Qual a nota de Joinville em governança de TI no TCE-SC?",
+        "Quantos ataques de hackers a Prefeitura sofreu em 2026?",
+        "Quanto custa manter o Joinville Fácil por ano?",
+    ),
 }
 # O Gemini limita as chamadas por minuto; em 25/12/2026, 20 seguidas já deram erro 429.
+# O plano gratuito também limita a 500 chamadas por dia, por projeto do Google; cada prova gasta de 13 a 20.
 INTERVALO_S = 5.0
 _ADMITE_FALTA = re.compile(
     r"não (há|está|estão|foi|foram|consta|constam|possu|tem|dispõe|informa|traz|existe|contém|é possível|cita|apresenta|menciona)"
@@ -92,6 +148,9 @@ PRIORIDADES_DA_TELA: dict[str, tuple[tuple[str, float], ...]] = {
         ("Capital humano e permanência escolar", 77.0),
     ),
     "SES": (("Acesso à saúde · Atenção primária e consultas", 78.0), ("Cobertura vacinal", 70.0)),
+    "SEINFRA": (("Iluminação Pública (Troca de lâmpada / LED)", 78.0), ("Drenagem (Boca de lobo / Erosão)", 70.0)),
+    "SAMA": (("Saneamento", 78.0), ("Meio Ambiente", 60.0)),
+    "SITEC": (("Telecomunicações", 78.0), ("Inovação e Dinamismo Econômico", 60.0)),
 }
 # Perguntas cujos números vêm da imprensa: a resposta deve dizer isso e não pode chamá-los de oficiais.
 DA_IMPRENSA = (
@@ -102,6 +161,10 @@ DA_IMPRENSA = (
     "Quanto do orçamento próprio vai para a saúde?",
     "Quantas pessoas esperam por ortopedista em Joinville?",
     "Qual o tempo médio de espera por consulta com especialista em Joinville?",
+    "Quantos quilômetros de rua sem asfalto temos?",
+    "O que os catadores reclamam?",
+    "Como Florianópolis aumentou a compostagem?",
+    "Como o Recife aumentou o uso do aplicativo?",
 )
 _CHAMA_DE_OFICIAL = re.compile(r"(dados|registros|números|fontes|informações) oficiais", re.IGNORECASE)
 _CITA_IMPRENSA = re.compile(r"imprensa|notícia|reportage|Aconteceu em Joinville|Chuville|NSC Total", re.IGNORECASE)

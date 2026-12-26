@@ -21,6 +21,9 @@ from backend.services.biblioteca import (
 )
 
 
+PASTAS_COM_BIBLIOTECA = ("SED", "SES", "SEINFRA", "SAMA", "SITEC")
+
+
 class TestFichas(unittest.TestCase):
     def test_todas_as_fichas_seguem_o_modelo(self) -> None:
         for pasta in (p for p in BIBLIOTECA_DIR.iterdir() if p.is_dir()):
@@ -33,13 +36,13 @@ class TestFichas(unittest.TestCase):
                 self.assertTrue(ficha.id.startswith(f"{sigla}-"), ficha.id)
 
     def test_boa_pratica_declara_resultado_medido(self) -> None:
-        for ficha in (*carregar_fichas("SED"), *carregar_fichas("SES")):
+        for ficha in (f for pasta in PASTAS_COM_BIBLIOTECA for f in carregar_fichas(pasta)):
             if ficha.prateleira == "boa_pratica":
                 acao = dict(ficha.secoes)["Ação executada + Resultado medido"]
                 self.assertIn("**Resultado medido:**", acao, ficha.id)
 
     def test_fichas_nao_usam_secretarias(self) -> None:
-        for ficha in (*carregar_fichas("SED"), *carregar_fichas("SES")):
+        for ficha in (f for pasta in PASTAS_COM_BIBLIOTECA for f in carregar_fichas(pasta)):
             texto = " ".join([ficha.titulo, *(corpo for _, corpo in ficha.secoes)])
             self.assertNotIn("Secretarias", texto, ficha.id)
 
@@ -81,6 +84,23 @@ class TestBusca(unittest.TestCase):
         ):
             with self.subTest(pergunta=pergunta):
                 self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, "SES")])
+
+    def test_encontra_a_ficha_certa_de_infraestrutura_ambiente_e_tecnologia(self) -> None:
+        for pergunta, esperada in (
+            ("Quanto tempo leva para trocar uma lâmpada?", "SEINFRA-01"),
+            ("Quantos quilômetros de rua sem asfalto temos?", "SEINFRA-02"),
+            ("Por que a cidade alaga?", "SEINFRA-03"),
+            ("Como tapar buraco mais rápido?", "SEINFRA-04"),
+            ("Quanto do lixo é reciclado?", "SAMA-01"),
+            ("O que fazer com maus-tratos a animais?", "SAMA-07"),
+            ("Qual o prazo da licença ambiental?", "SAMA-08"),
+            ("Quantas pessoas usam o app?", "SITEC-01"),
+            ("Vale a pena digitalizar serviços?", "SITEC-05"),
+            ("Como melhorar o sinal de celular?", "SITEC-07"),
+        ):
+            with self.subTest(pergunta=pergunta):
+                pasta = esperada.split("-")[0]
+                self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, pasta)])
 
     def test_pergunta_sem_assunto_ou_pasta_sem_biblioteca(self) -> None:
         self.assertEqual(buscar_fichas("bom dia", "SED"), [])
@@ -141,7 +161,7 @@ class TestCitacoes(unittest.TestCase):
         self.assertIn("segundo a imprensa", enviado["system_instruction"]["parts"][0]["text"])
 
     def test_pasta_sem_biblioteca_continua_igual(self) -> None:
-        saida, enviado = self._perguntar("SEINFRA", "Resposta [1].")
+        saida, enviado = self._perguntar("PGM", "Resposta [1].")
         self.assertEqual(saida["resposta"], "Resposta [1].")
         self.assertEqual(saida["citacoes"], [])
         self.assertNotIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
