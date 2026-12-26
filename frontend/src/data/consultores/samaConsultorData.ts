@@ -24,16 +24,16 @@ export const samaConsultorData: PastaConsultorData = {
       nota: 'Indicadores vinculados à Pasta que seguem sem painel operacional entregue nem em fila na FEPESE.',
     },
     {
-      label: 'CLP 2025 · Meio Ambiente',
-      valor: '45º (74,01 · Δ -6)',
-      referencia: 'CLP 2025 · Peso 5,93%',
+      label: 'CLP 2026 · Meio Ambiente',
+      valor: '33º (79,80 · Δ +12)',
+      referencia: 'CLP 2026 · Peso 5,93%',
       status: 'atencao',
-      nota: 'Bom patamar relativo, mas com perda de 6 posições — prioridade de proteção em Q2.',
+      nota: 'Bom patamar relativo, com avanço de 12 posições; prioridade de proteção em Q2.',
     },
     {
-      label: 'CLP 2025 · Saneamento (> 100º)',
-      valor: '234º (68,31 · Δ +7)',
-      referencia: 'CLP 2025 · Peso 7,63%',
+      label: 'CLP 2026 · Saneamento (> 100º)',
+      valor: '214º (73,61 · Δ +20)',
+      referencia: 'CLP 2026 · Peso 7,63%',
       status: 'critico',
       nota: 'Pilar em alerta crítico abaixo da 100ª posição (responsabilidade compartilhada SAMA/CAJ).',
     },
@@ -49,7 +49,7 @@ export const samaConsultorData: PastaConsultorData = {
     {
       id: 'sama-residuos-solidos',
       indicador: 'Coleta regular de resíduos sólidos',
-      origem: '5 índices · Ouro (Score 100) · CLP Saneamento 234º',
+      origem: '5 índices · Ouro (Score 100) · CLP Saneamento 214º',
       quadrante: 'Q1',
       fator: 'BASICO',
       importancia: 96,
@@ -60,7 +60,7 @@ export const samaConsultorData: PastaConsultorData = {
     {
       id: 'sama-reciclagem-organicos',
       indicador: 'Destinação / Reciclagem & Orgânicos',
-      origem: 'CLP Saneamento (234º) · CSC 2026 · IPS 2026',
+      origem: 'CLP Saneamento (214º) · CSC 2026 · IPS 2026',
       quadrante: 'Q1',
       fator: 'DESEMPENHO',
       importancia: 86,
@@ -71,18 +71,18 @@ export const samaConsultorData: PastaConsultorData = {
     {
       id: 'sama-areas-verdes',
       indicador: 'Cobertura de áreas verdes / Arborização urbana',
-      origem: 'CLP Meio Ambiente 45º (Δ -6) · IPS 2026 · CSC 2026',
+      origem: 'CLP Meio Ambiente 33º (Δ +12) · IPS 2026 · CSC 2026',
       quadrante: 'Q2',
       fator: 'EXCITACAO',
       importancia: 84,
-      desempenho: 74,
+      desempenho: 80,
       acaoRecomendada:
         'Proteger o diferencial de encantamento: publicar inventário arbóreo georreferenciado e expandir corredores verdes (ISO 37123).',
     },
     {
       id: 'sama-emissoes-gee',
       indicador: 'Emissões de GEE (CO₂e)',
-      origem: 'Indicador Ouro · CSC 2026 · CLP 2025 · IPS 2026',
+      origem: 'Indicador Ouro · CSC 2026 · CLP 2026 · IPS 2026',
       quadrante: 'Q2',
       fator: 'DESEMPENHO',
       importancia: 80,
@@ -93,7 +93,7 @@ export const samaConsultorData: PastaConsultorData = {
     {
       id: 'sama-licenciamento-ambiental',
       indicador: 'Licenciamento ambiental (agilidade / SLA)',
-      origem: 'CLP Máquina Pública (89º · Δ -40) · FEPESE',
+      origem: 'CLP Máquina Pública (11º · Δ +78) · FEPESE',
       quadrante: 'CEGUEIRA',
       fator: 'DESEMPENHO',
       importancia: null,
@@ -115,7 +115,7 @@ export const samaConsultorData: PastaConsultorData = {
   ],
   playbook: [
     {
-      eixo: 'Eixo 1 · Coleta de resíduos sólidos / Saneamento (234º)',
+      eixo: 'Eixo 1 · Coleta de resíduos sólidos / Saneamento (214º)',
       titulo: 'Economia Circular & Ecopontos Inteligentes',
       prazoSugerido: 'Curto prazo (6 meses)',
       acoes: [
@@ -135,7 +135,7 @@ export const samaConsultorData: PastaConsultorData = {
       ],
     },
     {
-      eixo: 'Eixo 3 · Áreas verdes / ISO 37123 · Meio Ambiente (45º)',
+      eixo: 'Eixo 3 · Áreas verdes / ISO 37123 · Meio Ambiente (33º)',
       titulo: 'Infraestrutura Verde & Soluções Baseadas na Natureza',
       prazoSugerido: 'Contínuo (12 meses)',
       acoes: [
@@ -159,26 +159,26 @@ export const samaConsultorData: PastaConsultorData = {
     {
       cidade: 'Florianópolis',
       uf: 'SC',
-      destaque: '1º CLP 2025 · Referência em compostagem e orgânicos',
+      destaque: '2º CLP 2026 · Referência em compostagem e orgânicos',
       praticaReferencia:
         'Valorização de resíduos orgânicos com coleta seletiva ampliada, pátios descentralizados e redução direta de envio a aterros.',
-      fonte: 'CLP 2025 / Boas práticas municipais SC',
+      fonte: 'CLP 2026 / Boas práticas municipais SC',
     },
     {
       cidade: 'Curitiba',
       uf: 'PR',
-      destaque: '5º CLP 2025 · Economia circular e parques lineares',
+      destaque: '4º CLP 2026 · Economia circular e parques lineares',
       praticaReferencia:
         'Integração entre drenagem urbana, parques lineares (Soluções Baseadas na Natureza) e programas comunitários de reciclagem.',
-      fonte: 'CLP 2025',
+      fonte: 'CLP 2026',
     },
     {
       cidade: 'Maringá',
       uf: 'PR',
-      destaque: '7º CLP 2025 · Arborização urbana',
+      destaque: '7º CLP 2026 · Arborização urbana',
       praticaReferencia:
         'Inventário arbóreo georreferenciado com manejo preventivo, metas anuais de plantio e proteção da cobertura vegetal intraurbana.',
-      fonte: 'CLP 2025',
+      fonte: 'CLP 2026',
     },
     {
       cidade: 'Santos / Jundiaí',
@@ -206,7 +206,7 @@ export const samaConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q1',
       pastaSigla: 'SAMA',
       objetivo:
-        'Reduzir o descarte irregular e elevar a reciclagem e compostagem nos bairros prioritários, impactando diretamente Coleta de resíduos sólidos (Q1 · CLP Saneamento 234º).',
+        'Reduzir o descarte irregular e elevar a reciclagem e compostagem nos bairros prioritários, impactando diretamente Coleta de resíduos sólidos (Q1 · CLP Saneamento 214º).',
       keyResults: [
         'Ampliar a cobertura de ecopontos monitorados e reduzir em 30% os pontos crônicos de descarte irregular mapeados com apoio da Ouvidoria 156.',
         'Elevar em +4 pontos percentuais a taxa de recuperação de resíduos recicláveis e implantar rota piloto de compostagem de orgânicos em grandes geradores.',

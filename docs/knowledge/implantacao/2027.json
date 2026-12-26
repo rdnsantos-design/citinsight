@@ -13,7 +13,7 @@
     "pasta": "SES",
     "assunto": "Cobertura vacinal",
     "nome": null,
-    "motivo": "As fontes divergem: 2º lugar na pólio (IPS), 6º no calendário vacinal (CSC) e 27º no conjunto de vacinas (CLP).",
+    "motivo": "As fontes divergem: 2º lugar na pólio (IPS), 6º no calendário vacinal (CSC) e 9º no conjunto de vacinas (CLP).",
     "fonte": null,
     "medicao": "Cobertura média das vacinas infantis, uma vez por mês, pelo registro da Pasta SES, sempre com a mesma lista de vacinas."
   },
@@ -67,7 +67,7 @@
     "pasta": "CAJ",
     "assunto": "Coleta de esgoto",
     "nome": null,
-    "motivo": "Os índices medem coisas diferentes, de 34,0% (CLP) a 66,7% (IPS). Aqui vale a do SINISA, que mede só a coleta por rede.",
+    "motivo": "Os índices medem coisas diferentes, de 34,0% (CSC) a 66,7% (IPS), com 41,5% no CLP 2026. Aqui vale a do SINISA, que mede só a coleta por rede.",
     "fonte": null,
     "medicao": "População com coleta de esgoto por rede, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os imóveis ligados à rede."
   },

@@ -34,8 +34,8 @@ import {
 import type { AbaIndices } from './IndicesView';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/SeletorCidade';
-import { CLP_2025_JOINVILLE, PILARES_CLP_2025_ABAIXO_100 } from '../data/clp2025Data';
-import { COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
+import { CLP_2026_JOINVILLE, PILARES_CLP_2026_ABAIXO_100, formatarDeltaClp } from '../data/clp2026Data';
+import { COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
 import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 import { getPastaPorSigla } from '../data/okrsLocalStore';
@@ -489,12 +489,12 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
   }, [indice.suportaWhatIf, indicadores, overrides, cidadeAtiva]);
 
   const simulacaoClp = useMemo(() => {
-    if (indice.id !== 'clp-2025' || !cidadeAtiva.ehJoinville) return null;
+    if (indice.id !== 'clp-2026' || !cidadeAtiva.ehJoinville) return null;
 
     let deltaGeral = 0;
     let qtdPilaresSimulados = 0;
 
-    for (const pilar of PILARES_CLP_2025_ABAIXO_100) {
+    for (const pilar of PILARES_CLP_2026_ABAIXO_100) {
       const delta = clpSimulacaoDeltas[pilar.id] ?? 0;
       if (delta > 0) {
         qtdPilaresSimulados += 1;
@@ -502,16 +502,16 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
       }
     }
 
-    const notaSimulada = Math.min(100, CLP_2025_JOINVILLE.geral.nota + deltaGeral);
+    const notaSimulada = Math.min(100, CLP_2026_JOINVILLE.geral.nota + deltaGeral);
     const ganhoPosicoesEstimado =
-      deltaGeral > 0.05 ? Math.min(43, Math.round(deltaGeral / 0.35)) : 0;
+      deltaGeral > 0.05 ? Math.min(CLP_2026_JOINVILLE.geral.colocacao - 1, Math.round(deltaGeral / 0.35)) : 0;
     const colocacaoEstimada = Math.max(
       1,
-      CLP_2025_JOINVILLE.geral.colocacao - ganhoPosicoesEstimado
+      CLP_2026_JOINVILLE.geral.colocacao - ganhoPosicoesEstimado
     );
 
-    const dimensoes = CLP_2025_JOINVILLE.dimensoes.map((dim) => {
-      const pilaresDim = CLP_2025_JOINVILLE.pilares.filter((p) => p.dimensao === dim.nome);
+    const dimensoes = CLP_2026_JOINVILLE.dimensoes.map((dim) => {
+      const pilaresDim = CLP_2026_JOINVILLE.pilares.filter((p) => p.dimensao === dim.nome);
       const pesoTotalDim = pilaresDim.reduce((acc, p) => acc + p.pesoPct, 0);
       let deltaDim = 0;
       if (pesoTotalDim > 0) {
@@ -863,24 +863,28 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 )}
               </button>
             </div>
-          ) : indice.id === 'clp-2025' && cidadeAtiva.ehJoinville ? (
+          ) : indice.id === 'clp-2026' && cidadeAtiva.ehJoinville ? (
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
               <div className="lg:text-right">
                 <span className="block text-[11px] font-medium text-slate-500">
-                  Resultado Oficial · Joinville (IBGE {CLP_2025_JOINVILLE.ibge})
+                  Resultado Oficial · Joinville (IBGE {CLP_2026_JOINVILLE.ibge})
                 </span>
                 <div className="flex flex-wrap lg:justify-end items-baseline gap-2">
                   <p className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                    {CLP_2025_JOINVILLE.geral.colocacao}º lugar geral · Nota{' '}
-                    {formatarNumeroPtBr(CLP_2025_JOINVILLE.geral.nota, 2)}
+                    {CLP_2026_JOINVILLE.geral.colocacao}º lugar geral · Nota{' '}
+                    {formatarNumeroPtBr(CLP_2026_JOINVILLE.geral.nota, 2)}
                   </p>
-                  <span className="text-xs font-semibold text-rose-700 tabular-nums">
-                    (Δ {CLP_2025_JOINVILLE.geral.delta})
+                  <span
+                    className={`text-xs font-semibold tabular-nums ${
+                      CLP_2026_JOINVILLE.geral.delta < 0 ? 'text-rose-700' : 'text-emerald-700'
+                    }`}
+                  >
+                    (Δ {formatarDeltaClp(CLP_2026_JOINVILLE.geral.delta)})
                   </span>
                 </div>
                 <span className="block mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                  {CLP_2025_JOINVILLE.totalIndicadores} indicadores · {CLP_2025_JOINVILLE.totalPilares}{' '}
-                  pilares · {CLP_2025_JOINVILLE.totalMunicipios} municípios
+                  {CLP_2026_JOINVILLE.totalIndicadores} indicadores · {CLP_2026_JOINVILLE.totalPilares}{' '}
+                  pilares · {CLP_2026_JOINVILLE.totalMunicipios} municípios
                 </span>
               </div>
 
@@ -977,11 +981,11 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
           </div>
         )}
 
-        {/* Quebra compacta das 3 dimensões do CLP 2025 */}
-        {indice.id === 'clp-2025' && cidadeAtiva.ehJoinville && (
+        {/* Quebra compacta das 3 dimensões do CLP 2026 */}
+        {indice.id === 'clp-2026' && cidadeAtiva.ehJoinville && (
           <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
             {(simulacaoClp?.dimensoes ??
-              CLP_2025_JOINVILLE.dimensoes.map((d) => ({
+              CLP_2026_JOINVILLE.dimensoes.map((d) => ({
                 ...d,
                 deltaSimulado: 0,
                 notaSimulada: d.nota,
@@ -1085,12 +1089,12 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         <ComparativoIndicadoresPanel dados={COMPARATIVO_CSC_2026} />
       )}
 
-      {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2025 */}
-      {indice.id === 'clp-2025' && cidadeAtiva.ehJoinville ? (
+      {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2026 */}
+      {indice.id === 'clp-2026' && cidadeAtiva.ehJoinville ? (
         <div className="space-y-5">
-          {/* Simulador What-If dos 6 Pilares Críticos do CLP 2025 */}
+          {/* Simulador What-If dos pilares críticos do CLP 2026 */}
           <section
-            aria-label="Simulador de metas dos 6 pilares críticos do CLP 2025"
+            aria-label="Simulador de metas dos pilares críticos do CLP 2026"
             className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1098,12 +1102,13 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-teal-700 shrink-0" />
                   <h2 className="text-base font-semibold text-slate-900">
-                    Simular metas · 6 Pilares Críticos (&gt; 100ª posição)
+                    Simular metas · {PILARES_CLP_2026_ABAIXO_100.length} Pilares Críticos (&gt; 100ª posição)
                   </h2>
                 </div>
                 <p className="text-xs text-slate-600">
-                  Simule ganhos de pontuação nos 6 pilares abaixo da 100ª posição usando os pesos
-                  oficiais do CLP 2025 (cálculo local em memória; não altera a base oficial).
+                  Simule ganhos de pontuação nos {PILARES_CLP_2026_ABAIXO_100.length} pilares abaixo da 100ª
+                  posição usando os pesos
+                  oficiais do CLP 2026 (cálculo local em memória; não altera a base oficial).
                 </p>
               </div>
 
@@ -1125,25 +1130,25 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                   onClick={() =>
                     setClpSimulacaoDeltas({
                       'acesso-educacao': 15,
-                      'acesso-saude': 15,
+                      'capital-humano': 15,
                     })
                   }
                   className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-lg transition-colors"
                 >
-                  Educação + Saúde (+15)
+                  Educação + Capital humano (+15)
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     const todos: Record<string, number> = {};
-                    for (const p of PILARES_CLP_2025_ABAIXO_100) {
+                    for (const p of PILARES_CLP_2026_ABAIXO_100) {
                       todos[p.id] = 15;
                     }
                     setClpSimulacaoDeltas(todos);
                   }}
                   className="px-2.5 py-1.5 text-[11px] font-semibold text-teal-900 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors"
                 >
-                  Choque nos 6 críticos (+15)
+                  Choque nos {PILARES_CLP_2026_ABAIXO_100.length} críticos (+15)
                 </button>
                 <button
                   type="button"
@@ -1158,7 +1163,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {PILARES_CLP_2025_ABAIXO_100.map((pilar) => {
+              {PILARES_CLP_2026_ABAIXO_100.map((pilar) => {
                 const delta = clpSimulacaoDeltas[pilar.id] ?? 0;
                 const maxGanho = Math.min(35, Math.floor(100 - pilar.nota));
                 const notaSim = Math.min(100, pilar.nota + delta);
@@ -1241,19 +1246,19 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
           </section>
 
           <section
-            aria-label="13 pilares do CLP 2025"
+            aria-label="13 pilares do CLP 2026"
             className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="space-y-0.5">
                 <h2 className="text-base font-semibold text-slate-900">
-                  13 Pilares do CLP 2025 ({CLP_2025_JOINVILLE.edicao})
+                  13 Pilares do CLP 2026 ({CLP_2026_JOINVILLE.edicao})
                 </h2>
                 <p className="text-xs text-slate-600 tabular-nums">
-                  Joinville/SC (IBGE {CLP_2025_JOINVILLE.ibge}) ·{' '}
-                  {CLP_2025_JOINVILLE.totalIndicadores} indicadores ·{' '}
-                  {CLP_2025_JOINVILLE.totalDimensoes} dimensões ·{' '}
-                  {CLP_2025_JOINVILLE.totalMunicipios} municípios avaliados
+                  Joinville/SC (IBGE {CLP_2026_JOINVILLE.ibge}) ·{' '}
+                  {CLP_2026_JOINVILLE.totalIndicadores} indicadores ·{' '}
+                  {CLP_2026_JOINVILLE.totalDimensoes} dimensões ·{' '}
+                  {CLP_2026_JOINVILLE.totalMunicipios} municípios avaliados
                 </p>
               </div>
 
@@ -1267,7 +1272,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Todos ({CLP_2025_JOINVILLE.pilares.length})
+                  Todos ({CLP_2026_JOINVILLE.pilares.length})
                 </button>
                 <button
                   type="button"
@@ -1278,22 +1283,22 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                       : 'text-rose-700 hover:text-rose-900'
                   }`}
                 >
-                  Abaixo da 100ª ({PILARES_CLP_2025_ABAIXO_100.length})
+                  Abaixo da 100ª ({PILARES_CLP_2026_ABAIXO_100.length})
                 </button>
               </div>
             </div>
 
-            {/* Faixa de alerta dos 6 pilares abaixo da 100ª posição */}
+            {/* Faixa de alerta dos pilares abaixo da 100ª posição */}
             <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-900">
                 <AlertTriangle className="w-3.5 h-3.5 text-rose-700 shrink-0" aria-hidden="true" />
                 <span>
-                  {PILARES_CLP_2025_ABAIXO_100.length} pilares abaixo da 100ª posição (prioridade
+                  {PILARES_CLP_2026_ABAIXO_100.length} pilares abaixo da 100ª posição (prioridade
                   estratégica)
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {PILARES_CLP_2025_ABAIXO_100.map((pilar) => (
+                {PILARES_CLP_2026_ABAIXO_100.map((pilar) => (
                   <span
                     key={pilar.id}
                     className="inline-flex items-center gap-1 rounded border border-rose-200/90 bg-white px-2 py-0.5 text-[11px] font-medium text-rose-900 tabular-nums"
@@ -1324,8 +1329,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {(apenasPilaresClpCriticos
-                    ? PILARES_CLP_2025_ABAIXO_100
-                    : CLP_2025_JOINVILLE.pilares
+                    ? PILARES_CLP_2026_ABAIXO_100
+                    : CLP_2026_JOINVILLE.pilares
                   ).map((pilar) => {
                     const ehSitec = pilar.pastaPrincipal.includes('SITEC');
                     const critico = pilar.abaixoPosicao100;
@@ -1452,7 +1457,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
             </div>
           </section>
 
-          <ComparativoIndicadoresPanel dados={COMPARATIVO_CLP_2025} />
+          <ComparativoIndicadoresPanel dados={COMPARATIVO_CLP_2026} />
         </div>
       ) : indicadores.length === 0 ? (
         <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">

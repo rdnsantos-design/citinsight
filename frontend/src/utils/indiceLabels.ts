@@ -17,12 +17,12 @@ const INDICE_LABELS_MAP: Record<string, IndiceLabelInfo> = {
   },
   clp: {
     tituloLeigo: 'Competitividade da Cidade',
-    siglaSubtitulo: 'CLP 2025',
+    siglaSubtitulo: 'CLP 2026',
     siglaCurta: 'CLP',
   },
-  'clp-2025': {
+  'clp-2026': {
     tituloLeigo: 'Competitividade da Cidade',
-    siglaSubtitulo: 'CLP 2025',
+    siglaSubtitulo: 'CLP 2026',
     siglaCurta: 'CLP',
   },
   csc: {

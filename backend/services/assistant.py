@@ -72,15 +72,15 @@ PROMPT_BIBLIOTECA = (
 )
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-_CLP_2025: dict[str, Any] = json.loads((DATA_DIR / "clp_2025_joinville.json").read_text("utf-8"))
+_CLP_2026: dict[str, Any] = json.loads((DATA_DIR / "clp_2026_joinville.json").read_text("utf-8"))
 _CSC_JOINVILLE: dict[str, Any] = json.loads(
     (DATA_DIR / "csc_matriz_data.json").read_text("utf-8")
 )["csc"]["joinville_resumo"]
-_CLP_PILARES = {pilar["nome"]: pilar for pilar in _CLP_2025["pilares"]}
+_CLP_PILARES = {pilar["nome"]: pilar for pilar in _CLP_2026["pilares"]}
 
 
 def _clp(nome: str) -> str:
-    """Texto do pilar do CLP 2025, sempre a partir dos mesmos dados exibidos nas telas."""
+    """Texto do pilar do CLP 2026, sempre a partir dos mesmos dados exibidos nas telas."""
     pilar = _CLP_PILARES[nome]
     nota = f"{pilar['nota']:.2f}".replace(".", ",")
     return f"{pilar['colocacao']}º (nota {nota} · Δ {pilar['delta']:+d})"
@@ -107,10 +107,10 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
             "delta_posicao": f"{_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}",
             "total_indicadores": 75,
         },
-        "clp_2025": {
-            "posicao_geral": _CLP_2025["geral"]["colocacao"],
-            "nota_geral": _CLP_2025["geral"]["nota"],
-            "delta_geral": _CLP_2025["geral"]["delta"],
+        "clp_2026": {
+            "posicao_geral": _CLP_2026["geral"]["colocacao"],
+            "nota_geral": _CLP_2026["geral"]["nota"],
+            "delta_geral": _CLP_2026["geral"]["delta"],
             "pilares_abaixo_100": [
                 {
                     "pilar": pilar["nome"],
@@ -119,7 +119,7 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
                     "delta": f"{pilar['delta']:+d}",
                     "pasta": pilar["pasta"],
                 }
-                for pilar in sorted(_CLP_2025["pilares"], key=lambda p: -p["colocacao"])
+                for pilar in sorted(_CLP_2026["pilares"], key=lambda p: -p["colocacao"])
                 if pilar["colocacao"] > 100
             ],
         },
@@ -178,33 +178,33 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
         "nome": "Meio Ambiente",
         "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
         "fepese": "30 de 31 indicadores sem painel de acompanhamento e 1 em fila.",
-        "rankings": "CLP 2025 Meio Ambiente em 45º (nota 74,01 · Δ -6); Saneamento em 234º (compartilhado com CAJ); i-Amb (IEGM) sem nota municipal individual (Média de SC / TCE-SC: null).",
+        "rankings": f"CLP 2026 Meio Ambiente em {_clp('Meio ambiente')}; Saneamento em {_clp('Saneamento')} (compartilhado com CAJ); i-Amb (IEGM) sem nota municipal individual (Média de SC / TCE-SC: null).",
         "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IEGM/TCE-SC", "Consultor IPA SAMA"],
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IEGM/TCE-SC", "Consultor IPA SAMA"],
     },
     "SES": {
         "nome": "Saúde",
         "ouvidoria_2025": "10.428 processos (13,80% — 3º lugar entre as Pastas); Qualidade do serviço SES (1.459 reclamações) e Demora em consulta especializada (1.269 reclamações); 775 elogios (58,18% — 1º lugar em elogios); recorte por bairro: null.",
         "fepese": "3 perguntas prontas e 31 em fila de espera; desfechos clínicos (mortalidade infantil, pré-natal 7+ e DCNT) sem painel entregue (null).",
-        "rankings": "IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2025 Qualidade da Saúde em 15º (89,25 · Δ -9); alerta em Acesso à Saúde em 198º (51,86 · Δ -178).",
-        "prioridades": "Recuperar Acesso à Saúde (Atenção Primária, consultas especializadas e vacinação) e proteger a excelência assistencial.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IDGM 2024", "Consultor IPA SES"],
+        "rankings": f"IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2026 Qualidade da Saúde em {_clp('Qualidade da saúde')} e Acesso à Saúde em {_clp('Acesso à saúde')}.",
+        "prioridades": "Consolidar Acesso à Saúde (Atenção Primária, consultas especializadas e vacinação) e proteger a excelência assistencial.",
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "Consultor IPA SES"],
     },
     "SED": {
         "nome": "Educação",
         "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
         "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
-        "rankings": f"IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2025 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}.",
+        "rankings": f"IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2026 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}.",
         "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2025", "IDGM 2024", "Consultor IPA SED"],
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "Consultor IPA SED"],
     },
     "SITEC": {
         "nome": "Inovação e Tecnologia",
         "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
         "fepese": "0 perguntas (sem painel de acompanhamento).",
-        "rankings": "CLP 2025 Telecomunicações em 277º lugar (nota 60,95 · Δ +36 · peso 8,47% — compartilhado com Anatel e operadoras); Inovação e Dinamismo Econômico em 46º (compartilhado com SDE); i-GovTI (IEGM/TCE-SC) apenas em Média de SC (null municipal).",
+        "rankings": f"CLP 2026 Telecomunicações em {_clp('Telecomunicações')}, com peso de 8,47% e compartilhado com Anatel e operadoras; Inovação e Dinamismo Econômico em {_clp('Inovação e dinamismo econômico')} (compartilhado com SDE); i-GovTI (IEGM/TCE-SC) apenas em Média de SC (null municipal).",
         "prioridades": "Acompanhar dados abertos da Anatel (4G/5G, banda larga SCM/SMP), agilizar licenciamento de antenas e criar painel de serviços públicos digitais e i-GovTI.",
-        "fontes": ["CLP 2025", "IEGM/TCE-SC", "Joinville 360 (FEPESE)", "Consultor IPA SITEC"],
+        "fontes": ["CLP 2026", "IEGM/TCE-SC", "Joinville 360 (FEPESE)", "Consultor IPA SITEC"],
     },
     "DETRANS": {
         "nome": "Departamento de Trânsito",
@@ -215,14 +215,14 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
     "CAJ": {
         "nome": "Companhia Águas de Joinville",
         "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
-        "rankings": "CLP 2025 Saneamento em 234º (nota 68,31 · Δ +7 · peso 7,63%); tema com impacto simultâneo nos 5 rankings ativos.",
-        "fontes": ["CLP 2025", "IPS Brasil 2026", "CSC 2026", "IDGM 2024"],
+        "rankings": f"CLP 2026 Saneamento em {_clp('Saneamento')}, com peso de 7,63%; tema com impacto simultâneo nos 5 rankings ativos.",
+        "fontes": ["CLP 2026", "IPS Brasil 2026", "CSC 2026", "IDGM 2024"],
     },
     "SEFAZ": {
         "nome": "Fazenda",
         "ouvidoria_2025": "1.558 processos (2,06%); 31 elogios (2,33%); recorte por bairro: null.",
-        "rankings": f"CLP 2025 Sustentabilidade fiscal em {_clp('Sustentabilidade fiscal')}.",
-        "fontes": ["CLP 2025", "Ouvidoria 2025 (Joinville)", "IEGM/TCE-SC"],
+        "rankings": f"CLP 2026 Sustentabilidade fiscal em {_clp('Sustentabilidade fiscal')}.",
+        "fontes": ["CLP 2026", "Ouvidoria 2025 (Joinville)", "IEGM/TCE-SC"],
     },
 }
 
@@ -696,7 +696,7 @@ def _montar_contexto_e_fontes(
     fontes = [
         "IPS Brasil 2026",
         "Ranking CSC 2026",
-        "CLP 2025 (6ª Edição)",
+        "CLP 2026 (7ª Edição)",
         "IDGM 2024 (Macroplan)",
         "IEGM 2024 (Média de SC · TCE-SC)",
         "Joinville 360 (FEPESE)",
@@ -1028,7 +1028,7 @@ def _gerar_resposta_deterministica(
     if (okrs_contexto or comparativo_contexto) and any(
         k in texto for k in ("colegiado", "okr", "meta", "congress", "compar", "radar", "porte", "pauta")
     ):
-        fontes_col = ["CLP 2025 (6ª Edição)", "Ouvidoria 2025 (Joinville)"]
+        fontes_col = ["CLP 2026 (7ª Edição)", "Ouvidoria 2025 (Joinville)"]
         if prioridades_contexto:
             _anexar_fontes_unicas(fontes_col, ["Score de Prioridade IPA (45/30/25)"])
         if okrs_contexto:
@@ -1111,7 +1111,7 @@ def _gerar_resposta_deterministica(
             "piloto",
         )
     ):
-        fontes = ["CLP 2025 (6ª Edição)", "Ouvidoria 2025 (Joinville)", "Consultores IPA das Pastas"]
+        fontes = ["CLP 2026 (7ª Edição)", "Ouvidoria 2025 (Joinville)", "Consultores IPA das Pastas"]
         if prioridades_contexto:
             _anexar_fontes_unicas(fontes, ["Score de Prioridade IPA (45/30/25)"])
         if okrs_contexto:
@@ -1134,8 +1134,8 @@ def _gerar_resposta_deterministica(
             return "\n".join(linhas_resp), fontes
         return (
             f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
-            "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 234º).\n"
-            "• Destravar gargalos estruturais do CLP 2025 (44º geral): Telecomunicações em 277º na Pasta SITEC (Δ +36 · compartilhado Anatel/Operadoras), Acesso à educação em 241º (Pasta SED) e Acesso à saúde em 198º (Pasta SES · Δ -178).\n"
+            "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 214º).\n"
+            "• Destravar gargalos estruturais do CLP 2026 (19º geral): Telecomunicações em 253º na Pasta SITEC (Δ +24 · compartilhado Anatel/Operadoras), Acesso à educação em 254º (Pasta SED), Saneamento em 214º (Pastas CAJ e SAMA) e Capital humano em 197º (Pastas SED e SDE).\n"
             "• Governança de dados: eliminar o vazio de painéis em SAMA (30/31), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IEGM municipal, IGMA, REM-F e recortePorBairro).",
             fontes,
         )
@@ -1144,7 +1144,7 @@ def _gerar_resposta_deterministica(
     fontes_geral = [
         "IPS Brasil 2026",
         "Ranking CSC 2026",
-        "CLP 2025 (6ª Edição)",
+        "CLP 2026 (7ª Edição)",
         "IDGM 2024 (Macroplan)",
         "IEGM 2024 (Média de SC · TCE-SC)",
         "Ouvidoria 2025 (Joinville)",
@@ -1159,7 +1159,7 @@ def _gerar_resposta_deterministica(
         f"Agente Orquestrador da Prefeita · Visão consolidada de Joinville/SC (Pastas piloto: {pastas_piloto}):",
         "• Rankings ativos: IPS Brasil 2026 em 35º no Brasil (69,93 pts · 2º em SC), CSC 2026 em 28º no Top 100 "
         f"(Δ {_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}; nota {str(_CSC_JOINVILLE['nota2026']).replace('.', ',')}), "
-        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II, empatada com Teresina) e CLP 2025 em 44º geral (6 pilares abaixo da 100ª posição).",
+        "IDGM 2024 em 22º no Brasil (2º em Saúde e 1º no IDEB EF II, empatada com Teresina) e CLP 2026 em 19º geral (4 pilares abaixo da 100ª posição).",
         "• Ouvidoria 2025: 75.577 processos (95,21% respondidos), com SEINFRA (21.871), SAMA (17.492) e SES (10.428) concentrando 65,9% das demandas (recortePorBairro: null).",
     ]
     if okrs_contexto:
@@ -1167,7 +1167,7 @@ def _gerar_resposta_deterministica(
     if comparativo_contexto:
         blocos_geral.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
     blocos_geral.append(
-        "• Frentes integradas nas Pastas piloto: LED/drenagem preventiva (SEINFRA), resíduos/compostagem e proteção de Meio Ambiente 45º Δ -6 (SAMA), e conectividade 277º + serviços digitais ISO 37122 (SITEC). "
+        "• Frentes integradas nas Pastas piloto: LED/drenagem preventiva (SEINFRA), resíduos/compostagem e proteção de Meio Ambiente 33º Δ +12 (SAMA), e conectividade 253º + serviços digitais ISO 37122 (SITEC). "
         "Transparência: IEGM municipal, IGMA e REM-F permanecem como null."
     )
     return "\n".join(blocos_geral), fontes_geral

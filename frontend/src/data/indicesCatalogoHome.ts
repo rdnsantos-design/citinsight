@@ -5,9 +5,9 @@ import {
   CSC_METODOLOGIA,
 } from './cscRankingData';
 import { MATRIZ_UNIFICADA_RESUMO } from './matrizUnificadaData';
-import { CLP_2025_JOINVILLE } from './clp2025Data';
+import { CLP_2026_JOINVILLE, PILARES_CLP_2026_ABAIXO_100, formatarDeltaClp } from './clp2026Data';
 import {
-  COMPARATIVO_CLP_2025,
+  COMPARATIVO_CLP_2026,
   COMPARATIVO_CSC_2026,
   posicoesNoIndice,
   textoValorNoIndice,
@@ -38,7 +38,7 @@ export type IndiceHomeId =
   | 'csc-2026'
   | 'iegm-2024'
   | 'idgm-2024'
-  | 'clp-2025'
+  | 'clp-2026'
   | 'igma'
   | 'remf';
 
@@ -225,7 +225,7 @@ export function formatarValorIndicador(valor: number | null, unidade: string): s
 /** Completa o item "sem dado" quando a comparação entre cidades já traz a nota e a posição dela. */
 function comPosicaoDoComparativo(
   item: IndiceHomeCatalogoItem,
-  dados: typeof COMPARATIVO_CLP_2025,
+  dados: typeof COMPARATIVO_CLP_2026,
   totalCidades: number,
   cidade: CidadeReferencia
 ): IndiceHomeCatalogoItem {
@@ -618,44 +618,52 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
 }
 
 function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
-  const { geral, dimensoes } = CLP_2025_JOINVILLE;
+  const { geral, dimensoes } = CLP_2026_JOINVILLE;
   const resumoDimensoes = dimensoes
     .map((d) => `${d.nome} ${d.colocacao}º`)
     .join(' · ');
 
   if (cidade.ehJoinville) {
     return {
-      id: 'clp-2025',
-      nome: 'CLP 2025 (Competitividade)',
+      id: 'clp-2026',
+      nome: 'CLP 2026 (Competitividade)',
       sigla: 'CLP',
-      edicao: '6ª Edição (2025)',
+      edicao: '7ª Edição (2026)',
       fonte: 'Centro de Liderança Pública (Ranking de Competitividade dos Municípios)',
       escopo: 'Nacional',
       statusIntegracao: 'snapshot_oficial',
-      statusLabel: 'Consolidado · 6ª Edição (2025)',
-      posicaoResumo: `${geral.colocacao}º lugar geral · Nota ${formatarNumeroPtBr(geral.nota, 2)} (Δ ${geral.delta}) · ${resumoDimensoes}`,
-      posicaoGeral: { posicao: geral.colocacao, total: CLP_2025_JOINVILLE.totalMunicipios },
-      posicaoFaixa: posicoesNoIndice(COMPARATIVO_CLP_2025, cidade.nome, cidade.uf)?.faixa ?? null,
+      statusLabel: 'Consolidado · 7ª Edição (2026)',
+      posicaoResumo: `${geral.colocacao}º lugar geral · Nota ${formatarNumeroPtBr(geral.nota, 2)} (Δ ${formatarDeltaClp(geral.delta)}) · ${resumoDimensoes}`,
+      posicaoGeral: { posicao: geral.colocacao, total: CLP_2026_JOINVILLE.totalMunicipios },
+      posicaoFaixa: posicoesNoIndice(COMPARATIVO_CLP_2026, cidade.nome, cidade.uf)?.faixa ?? null,
       valorTexto: `Nota ${formatarNumeroPtBr(geral.nota, 2)}, de 0 a 100`,
       scoreOficial: geral.nota,
-      scoreTextoOficial: `${formatarNumeroPtBr(geral.nota, 2)} (Δ ${geral.delta})`,
-      escalaTexto: `${CLP_2025_JOINVILLE.totalIndicadores} indicadores · ${CLP_2025_JOINVILLE.totalPilares} pilares · ${CLP_2025_JOINVILLE.totalDimensoes} dimensões · ${CLP_2025_JOINVILLE.totalMunicipios} municípios`,
+      scoreTextoOficial: `${formatarNumeroPtBr(geral.nota, 2)} (Δ ${formatarDeltaClp(geral.delta)})`,
+      escalaTexto: `${CLP_2026_JOINVILLE.totalIndicadores} indicadores · ${CLP_2026_JOINVILLE.totalPilares} pilares · ${CLP_2026_JOINVILLE.totalDimensoes} dimensões · ${CLP_2026_JOINVILLE.totalMunicipios} municípios`,
       destaques: [
-        'Dimensões: Instituições 80º (59,65 · Δ -14) · Sociedade 75º (66,24 · Δ -12) · Economia 55º (40,23 · Δ -9)',
-        '6 pilares abaixo da 100ª posição: Telecomunicações (277º), Acesso à educação (241º), Saneamento (234º), Acesso à saúde (198º), Capital humano (158º) e Sustentabilidade fiscal (128º)',
-        'Melhores posições: Qualidade da saúde (15º) e Qualidade da educação (37º · Δ +85)',
+        `Dimensões: ${dimensoes
+          .map((d) => `${d.nome} ${d.colocacao}º (${formatarNumeroPtBr(d.nota, 2)} · Δ ${formatarDeltaClp(d.delta)})`)
+          .join(' · ')}`,
+        `${PILARES_CLP_2026_ABAIXO_100.length} pilares abaixo da 100ª posição: ${PILARES_CLP_2026_ABAIXO_100.map(
+          (p) => `${p.nome} (${p.colocacao}º)`
+        ).join(', ')}`,
+        `Melhores posições: ${[...CLP_2026_JOINVILLE.pilares]
+          .sort((x, y) => x.colocacao - y.colocacao)
+          .slice(0, 2)
+          .map((p) => `${p.nome} (${p.colocacao}º)`)
+          .join(' e ')}`,
       ],
       avisoMetodologico: null,
       suportaWhatIf: false,
-      totalIndicadoresMapeados: CLP_2025_JOINVILLE.totalIndicadores,
+      totalIndicadoresMapeados: CLP_2026_JOINVILLE.totalIndicadores,
     };
   }
 
   const semDado: IndiceHomeCatalogoItem = {
-    id: 'clp-2025',
-    nome: 'CLP 2025 (Competitividade)',
+    id: 'clp-2026',
+    nome: 'CLP 2026 (Competitividade)',
     sigla: 'CLP',
-    edicao: '6ª Edição (2025)',
+    edicao: '7ª Edição (2026)',
     fonte: 'Centro de Liderança Pública (Ranking de Competitividade dos Municípios)',
     escopo: 'Nacional',
     statusIntegracao: 'sem_dado_cidade',
@@ -666,20 +674,20 @@ function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
     valorTexto: null,
     scoreOficial: null,
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
-    escalaTexto: `${CLP_2025_JOINVILLE.totalIndicadores} indicadores · ${CLP_2025_JOINVILLE.totalPilares} pilares · ${CLP_2025_JOINVILLE.totalDimensoes} dimensões · ${CLP_2025_JOINVILLE.totalMunicipios} municípios`,
+    escalaTexto: `${CLP_2026_JOINVILLE.totalIndicadores} indicadores · ${CLP_2026_JOINVILLE.totalPilares} pilares · ${CLP_2026_JOINVILLE.totalDimensoes} dimensões · ${CLP_2026_JOINVILLE.totalMunicipios} municípios`,
     destaques: [
-      `Base consolidada do CLP 2025 carregada para o modelo-referência Joinville/SC (44º geral · nota 55,04)`,
+      `Base consolidada do CLP 2026 carregada para o modelo-referência Joinville/SC (${CLP_2026_JOINVILLE.geral.colocacao}º geral · nota ${formatarNumeroPtBr(CLP_2026_JOINVILLE.geral.nota, 2)})`,
       `Microdados específicos de ${cidade.nome}/${cidade.uf} ainda não carregados neste recorte`,
     ],
     avisoMetodologico: null,
     suportaWhatIf: false,
-    totalIndicadoresMapeados: CLP_2025_JOINVILLE.totalIndicadores,
+    totalIndicadoresMapeados: CLP_2026_JOINVILLE.totalIndicadores,
   };
 
   return comPosicaoDoComparativo(
     semDado,
-    COMPARATIVO_CLP_2025,
-    CLP_2025_JOINVILLE.totalMunicipios,
+    COMPARATIVO_CLP_2026,
+    CLP_2026_JOINVILLE.totalMunicipios,
     cidade
   );
 }
@@ -1265,7 +1273,7 @@ export function getIndicadoresDoIndiceParaCidade(
     case 'idgm-2024':
       lista = buildIdgmIndicadoresDetalhe(cidade);
       break;
-    case 'clp-2025':
+    case 'clp-2026':
     case 'igma':
     case 'remf':
       lista = [];

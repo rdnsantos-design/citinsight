@@ -23,9 +23,10 @@ import {
   type IndiceHomeId,
 } from '../../data/indicesCatalogoHome';
 import {
-  CLP_2025_JOINVILLE,
-  PILARES_CLP_2025_ABAIXO_100,
-} from '../../data/clp2025Data';
+  CLP_2026_JOINVILLE,
+  PILARES_CLP_2026_ABAIXO_100,
+  formatarDeltaClp,
+} from '../../data/clp2026Data';
 import { CSC_2026_JOINVILLE } from '../../data/csc2026Data';
 import {
   CEGUEIRA_OPERACIONAL_FEPESE,
@@ -351,7 +352,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     const extrairSama = (c: CidadeReferencia) =>
       mediaDois(c.ips2026?.componentes?.meio_ambiente, c.ips2026?.componentes?.agua_saneamento);
     const extrairClp = (c: CidadeReferencia) =>
-      c.ehJoinville ? round1(CLP_2025_JOINVILLE.geral.nota) : null;
+      c.ehJoinville ? round1(CLP_2026_JOINVILLE.geral.nota) : null;
     const extrairCsc = (c: CidadeReferencia) => {
       const nota = c.csc2026?.nota2026;
       return typeof nota === 'number' && Number.isFinite(nota) ? round1(nota) : null;
@@ -386,7 +387,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           referencia_label: refLabel,
         },
         {
-          eixo: 'Competitividade (CLP 2025)',
+          eixo: 'Competitividade (CLP 2026)',
           valor_cidade: extrairClp(cidadeAtiva),
           valor_referencia: valorRef(extrairClp),
           referencia_label: refLabel,
@@ -430,7 +431,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     const csc = indicesCidade.find((i) => i.id === 'csc-2026');
     const iegm = indicesCidade.find((i) => i.id === 'iegm-2024');
     const idgm = indicesCidade.find((i) => i.id === 'idgm-2024');
-    const clp = indicesCidade.find((i) => i.id === 'clp-2025');
+    const clp = indicesCidade.find((i) => i.id === 'clp-2026');
     const pendentes = indicesCidade.filter(
       (i) => i.statusIntegracao === 'pendente' || i.statusIntegracao === 'em_integracao'
     );
@@ -464,7 +465,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       textoCongress: lerEstadoMetas().conhecidas
         ? `${okrs.length} metas salvas · ${okrsVinculadosCongress} vinculadas ao Congress (${okrs.length - okrsVinculadosCongress} sem vínculo)`
         : 'metas ainda não carregadas',
-      totalPilaresCriticosClp: PILARES_CLP_2025_ABAIXO_100.length,
+      totalPilaresCriticosClp: PILARES_CLP_2026_ABAIXO_100.length,
     };
   }, [indicesCidade, okrs]);
 
@@ -475,8 +476,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       ...(onSelectIndice
         ? [
             {
-              label: 'Abrir CLP 2025',
-              acao: () => onSelectIndice('clp-2025'),
+              label: 'Abrir CLP 2026',
+              acao: () => onSelectIndice('clp-2026'),
               primario: true,
             },
           ]
@@ -510,8 +511,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               destaque: 'positivo',
             },
             {
-              label: 'CLP 2025 (6ª Edição)',
-              valor: `${CLP_2025_JOINVILLE.geral.colocacao}º geral · Nota ${formatarNumeroPtBr(CLP_2025_JOINVILLE.geral.nota, 2)} (Δ ${CLP_2025_JOINVILLE.geral.delta}) · ${dadosReais.totalPilaresCriticosClp} pilares > 100ª`,
+              label: 'CLP 2026 (7ª Edição)',
+              valor: `${CLP_2026_JOINVILLE.geral.colocacao}º geral · Nota ${formatarNumeroPtBr(CLP_2026_JOINVILLE.geral.nota, 2)} (Δ ${formatarDeltaClp(CLP_2026_JOINVILLE.geral.delta)}) · ${dadosReais.totalPilaresCriticosClp} pilares > 100ª`,
               destaque: 'critico',
             },
             {
@@ -542,8 +543,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               destaque: dadosReais.csc?.statusIntegracao === 'sem_dado_cidade' ? 'aviso' : 'positivo',
             },
             {
-              label: 'Referência Joinville (CLP 2025 & Metas)',
-              valor: `Joinville #${CLP_2025_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.textoOkrsAtivos} no modelo-referência`,
+              label: 'Referência Joinville (CLP 2026 & Metas)',
+              valor: `Joinville #${CLP_2026_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.textoOkrsAtivos} no modelo-referência`,
               destaque: 'neutro',
             },
           ];
@@ -617,7 +618,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     }
 
     if (topicoAtivo === 'onde_focar') {
-      const topPilaresCriticos = [...PILARES_CLP_2025_ABAIXO_100].sort(
+      const topPilaresCriticos = [...PILARES_CLP_2026_ABAIXO_100].sort(
         (a, b) => b.colocacao - a.colocacao
       );
       const q1Sama = dadosReais.sama?.matrizIpa.filter((m) => m.quadrante === 'Q1') ?? [];
@@ -625,21 +626,25 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         titulo: 'Por onde começar — Prioridades de maior impacto',
         subtitulo:
-          'Pilares do CLP 2025 abaixo da 100ª posição e indicadores prioritários (Alta Importância · Baixo Desempenho).',
+          'Pilares do CLP 2026 abaixo da 100ª posição e indicadores prioritários (Alta Importância · Baixo Desempenho).',
         linhas: [
           ...topPilaresCriticos.slice(0, 4).map((pilar) => ({
-            label: `CLP 2025 · ${pilar.nome} (${pilar.pastaPrincipal})`,
+            label: `CLP 2026 · ${pilar.nome} (${pilar.pastaPrincipal})`,
             valor: `${pilar.colocacao}º lugar · Nota ${formatarNumeroPtBr(pilar.nota, 2)} (peso ${formatarNumeroPtBr(pilar.pesoPct, 2)}% · Δ ${pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta})`,
             destaque: 'critico' as const,
           })),
-          {
-            label: 'Demais pilares > 100ª no CLP 2025',
-            valor: topPilaresCriticos
-              .slice(4)
-              .map((p) => `${p.nome} (${p.colocacao}º · ${p.pastaPrincipal})`)
-              .join(' · '),
-            destaque: 'aviso',
-          },
+          ...(topPilaresCriticos.length > 4
+            ? [
+                {
+                  label: 'Demais pilares > 100ª no CLP 2026',
+                  valor: topPilaresCriticos
+                    .slice(4)
+                    .map((p) => `${p.nome} (${p.colocacao}º · ${p.pastaPrincipal})`)
+                    .join(' · '),
+                  destaque: 'aviso' as const,
+                },
+              ]
+            : []),
           {
             label: 'Foco imediato na Pasta SAMA',
             valor:
@@ -649,7 +654,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             destaque: 'neutro',
           },
         ],
-        notaTransparencia: `Critério objetivo: 6 pilares do CLP 2025 com colocação > 100ª e priorização da Pasta SAMA (percepção cidadã pendente de calibração com Ouvidoria 156).${avisoMultiCidade}`,
+        notaTransparencia: `Critério objetivo: ${topPilaresCriticos.length} pilares do CLP 2026 com colocação > 100ª e priorização da Pasta SAMA (percepção cidadã pendente de calibração com Ouvidoria 156).${avisoMultiCidade}`,
         atalhos: atalhosBase,
       };
     }
@@ -847,7 +852,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
         resposta: `Orquestrador da Prefeita · Top 5 Prioridades da Cidade (Score IPA 0–100: 45% Performance / 30% IPA / 25% Ouvidoria, ou redistribuição 60/40 quando Ouvidoria é null):\n${top5Linhas}`,
-        fontesUsadas: ['Score de Prioridade IPA (45/30/25)', 'CLP 2025 (6ª Edição)', 'Ouvidoria 2025 (Joinville)'],
+        fontesUsadas: ['Score de Prioridade IPA (45/30/25)', 'CLP 2026 (7ª Edição)', 'Ouvidoria 2025 (Joinville)'],
       };
     }
 
@@ -855,10 +860,10 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       pergunta,
       modo: 'FALLBACK_DETERMINISTICO',
       resposta: [
-        `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2025 em #${CLP_2025_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
+        `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2026 em #${CLP_2026_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
         `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. IGMA, REM-F e nota municipal do IEGM seguem indisponíveis (null).`,
       ].join('\n'),
-      fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2025', 'Ouvidoria 2025 (Joinville)'],
+      fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2026', 'Ouvidoria 2025 (Joinville)'],
     };
   };
 
@@ -1064,9 +1069,9 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                 </strong>{' '}
                 (Δ +{CSC_2026_JOINVILLE.deltaPosicao}) e{' '}
                 <strong className="font-semibold text-slate-900">
-                  #{CLP_2025_JOINVILLE.geral.colocacao} no CLP 2025
+                  #{CLP_2026_JOINVILLE.geral.colocacao} no CLP 2026
                 </strong>{' '}
-                (Δ {CLP_2025_JOINVILLE.geral.delta}), com{' '}
+                (Δ {formatarDeltaClp(CLP_2026_JOINVILLE.geral.delta)}), com{' '}
                 <strong className="font-semibold text-rose-700">
                   {dadosReais.totalPilaresCriticosClp} pilares &gt; 100ª
                 </strong>{' '}

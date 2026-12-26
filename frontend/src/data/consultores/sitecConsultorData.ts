@@ -9,16 +9,16 @@ export const sitecConsultorData: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Competência compartilhada em Telecomunicações e escopo estadual do i-GovTI',
     descricao:
-      'O pilar Telecomunicações (277º no CLP 2025) depende de atuação conjunta com Anatel e operadoras privadas (licenciamento municipal de antenas, infraestrutura e cobertura 4G/5G). A Pasta SITEC segue sem painel de acompanhamento entregue na FEPESE (0 perguntas) e o i-GovTI (IEGM/TCE-SC) exibe apenas a Média de SC (TCE-SC), mantendo o desempenho municipal como null até carga individual.',
+      'O pilar Telecomunicações (253º no CLP 2026) depende de atuação conjunta com Anatel e operadoras privadas (licenciamento municipal de antenas, infraestrutura e cobertura 4G/5G). A Pasta SITEC segue sem painel de acompanhamento entregue na FEPESE (0 perguntas) e o i-GovTI (IEGM/TCE-SC) exibe apenas a Média de SC (TCE-SC), mantendo o desempenho municipal como null até carga individual.',
   },
   coberturaFepese: coberturaDaPasta('SITEC'),
   diagnostico: [
     {
-      label: 'CLP 2025 · Telecomunicações (> 100º)',
-      valor: '277º (60,95 · Δ +36)',
-      referencia: 'CLP 2025 · Peso 8,47%',
+      label: 'CLP 2026 · Telecomunicações (> 100º)',
+      valor: '253º (58,05 · Δ +24)',
+      referencia: 'CLP 2026 · Peso 8,47%',
       status: 'critico',
-      nota: 'Pilar em alerta abaixo da 100ª posição apesar do avanço de +36 posições; atuação compartilhada com Anatel e operadoras.',
+      nota: 'Pilar em alerta abaixo da 100ª posição apesar do avanço de +24 posições; atuação compartilhada com Anatel e operadoras.',
     },
     {
       label: 'Cobertura FEPESE (Joinville 360)',
@@ -35,22 +35,22 @@ export const sitecConsultorData: PastaConsultorData = {
       nota: 'Base atual traz apenas a Média de SC (TCE-SC), sem nota municipal individual de Joinville (valor técnico: null).',
     },
     {
-      label: 'CLP 2025 · Inovação e Dinamismo (SDE/SITEC)',
-      valor: '46º (31,59 · Δ -16)',
-      referencia: 'CLP 2025 · Peso 16,10%',
+      label: 'CLP 2026 · Inovação e Dinamismo (SDE/SITEC)',
+      valor: '42º (29,92 · Δ +4)',
+      referencia: 'CLP 2026 · Peso 16,10%',
       status: 'atencao',
-      nota: 'Pilar de alto peso compartilhado com SDE; recuo de 16 posições exige coordenação em tecnologia e serviços digitais.',
+      nota: 'Pilar de alto peso compartilhado com SDE; avanço de 4 posições, a consolidar com coordenação em tecnologia e serviços digitais.',
     },
   ],
   matrizIpa: [
     {
       id: 'sitec-telecomunicacoes-conectividade',
       indicador: 'Telecomunicações / Conectividade (4G/5G e Banda Larga)',
-      origem: 'CLP 2025: 277º (nota 60,95 · Δ +36) · Compartilhado: Anatel / Operadoras',
+      origem: 'CLP 2026: 253º (nota 58,05 · Δ +24) · Compartilhado: Anatel / Operadoras',
       quadrante: 'Q1',
       fator: 'DESEMPENHO',
       importancia: 92,
-      desempenho: 61,
+      desempenho: 58,
       acaoRecomendada:
         'Prioridade máxima: cruzar dados públicos da Anatel (SCM/SMP e cobertura 4G/5G) com gargalos municipais de licenciamento de antenas e infraestrutura de fibra.',
     },
@@ -79,7 +79,7 @@ export const sitecConsultorData: PastaConsultorData = {
   ],
   playbook: [
     {
-      eixo: 'Eixo 1 · CLP Telecomunicações (277º · Compartilhado com Anatel/Operadoras)',
+      eixo: 'Eixo 1 · CLP Telecomunicações (253º · Compartilhado com Anatel/Operadoras)',
       titulo: 'Mapeamento de Cobertura 4G/5G e Agilidade no Licenciamento de Antenas',
       prazoSugerido: 'Curto prazo (6 meses)',
       acoes: [
@@ -101,10 +101,10 @@ export const sitecConsultorData: PastaConsultorData = {
     {
       cidade: 'Florianópolis',
       uf: 'SC',
-      destaque: '1º CLP 2025 · Referência em ecossistema digital e conectividade',
+      destaque: '2º CLP 2026 · Referência em ecossistema digital e conectividade',
       praticaReferencia:
         'Legislação moderna de antenas 5G combinada a portal unificado de serviços digitais com acompanhamento de uso pela população.',
-      fonte: 'CLP 2025 / Referência SC',
+      fonte: 'CLP 2026 / Referência SC',
     },
     {
       cidade: 'Curitiba',
@@ -112,7 +112,7 @@ export const sitecConsultorData: PastaConsultorData = {
       destaque: 'Referência no Ranking CSC em Governo Digital e Tecnologia',
       praticaReferencia:
         'Padronização de protocolos eletrônicos, governança corporativa de TI e integração de dados abertos entre Pastas.',
-      fonte: 'CSC 2026 / CLP 2025',
+      fonte: 'CSC 2026 / CLP 2026',
     },
   ],
   okrsSugeridos: [
@@ -121,7 +121,7 @@ export const sitecConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q1',
       pastaSigla: 'SITEC',
       objetivo:
-        'Tirar o pilar Telecomunicações (277º no CLP 2025 · nota 60,95) da zona de alerta, estruturando o monitoramento de dados abertos da Anatel (SCM/SMP e 4G/5G) e agilizando o licenciamento local.',
+        'Tirar o pilar Telecomunicações (253º no CLP 2026 · nota 58,05) da zona de alerta, estruturando o monitoramento de dados abertos da Anatel (SCM/SMP e 4G/5G) e agilizando o licenciamento local.',
       keyResults: [
         'Publicar acompanhamento trimestral com dados oficiais da Anatel (banda larga fixa SCM, banda larga móvel SMP e cobertura 4G/5G) comparando Joinville com cidades de mesmo porte.',
         'Articular plano conjunto com operadoras e Pastas licenciadoras para reduzir o prazo de aprovação de novas antenas 5G nas regiões com menor cobertura.',

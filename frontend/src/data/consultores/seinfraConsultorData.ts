@@ -57,7 +57,7 @@ export const seinfraConsultorData: PastaConsultorData = {
     {
       id: 'seinfra-asfalto-pavimentacao',
       indicador: 'Manutenção de Asfalto / Pavimentação',
-      origem: 'Ouvidoria 2025: 2.991 reclamações (9,61%) · CSC 2026 / CLP 2025',
+      origem: 'Ouvidoria 2025: 2.991 reclamações (9,61%) · CSC 2026 / CLP 2026',
       quadrante: 'Q1',
       fator: 'BASICO',
       importancia: 38,

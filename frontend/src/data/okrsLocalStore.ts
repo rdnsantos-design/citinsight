@@ -202,15 +202,15 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
     pastaNome: 'Secretaria de Inovação e Tecnologia',
     pastaTipo: 'DIRETA',
     objetivo:
-      'Romper a cegueira operacional em conectividade e serviços digitais para tirar Telecomunicações (277º no CLP 2025) da zona crítica.',
+      'Romper a cegueira operacional em conectividade e serviços digitais para tirar Telecomunicações (253º no CLP 2026) da zona crítica.',
     cicloReferencia: '2026-Q1/Q2',
     status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Cobertura de fibra óptica, 5G e serviços públicos digitais (i-GovTI)',
     scoreAlavancagem: 92,
     statusFepese: 'INEXISTENTE',
-    indicesImpactados: ['CLP 2025', 'CSC 2026', 'IPS 2026', 'IEGM'],
-    alertaClpPilar: 'Telecomunicações (277º)',
+    indicesImpactados: ['CLP 2026', 'CSC 2026', 'IPS 2026', 'IEGM'],
+    alertaClpPilar: 'Telecomunicações (253º)',
     krs: [
       {
         id: 'kr-sitec-1',
@@ -224,7 +224,7 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
         descricao:
           'Acelerar licenciamento de antenas e digitalizar 85% dos serviços prioritários elevando o pilar Telecomunicações em +12 pts no CLP',
         progressoPct: 0,
-        metaTexto: 'Sair de 277º para Top 150 no CLP',
+        metaTexto: 'Sair de 253º para Top 150 no CLP',
       },
     ],
     criadoEm: '2026-01-15T10:00:00.000Z',
@@ -243,8 +243,8 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
     indicadorOrigem: 'Coleta e tratamento de esgoto / Perdas na distribuição de água',
     scoreAlavancagem: 100,
     statusFepese: 'INEXISTENTE',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
-    alertaClpPilar: 'Saneamento (234º)',
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
+    alertaClpPilar: 'Saneamento (214º)',
     krs: [
       {
         id: 'kr-caj-1',
@@ -256,7 +256,7 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
       {
         id: 'kr-caj-2',
         descricao:
-          'Reduzir perdas de água em 4 p.p. e ampliar cobertura de esgoto em +6 p.p., impulsionando Saneamento (234º no CLP)',
+          'Reduzir perdas de água em 4 p.p. e ampliar cobertura de esgoto em +6 p.p., impulsionando Saneamento (214º no CLP)',
         progressoPct: 0,
         metaTexto: '+6 p.p. esgoto / -4 p.p. perdas',
       },
@@ -270,15 +270,15 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
     pastaNome: 'Secretaria de Educação',
     pastaTipo: 'DIRETA',
     objetivo:
-      'Destravar o acesso à educação infantil (0–3 anos) e consolidar o desempenho do IDEB para recuperar Acesso à Educação (241º no CLP).',
+      'Destravar o acesso à educação infantil (0–3 anos) e consolidar o desempenho do IDEB para recuperar Acesso à Educação (254º no CLP).',
     cicloReferencia: '2026-Q1/Q2',
     status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Taxa de matrícula em creche (0–3 anos) e tempo integral',
     scoreAlavancagem: 88,
     statusFepese: 'BACKLOG_FEPESE',
-    indicesImpactados: ['IDGM 2024', 'CLP 2025', 'IPS 2026', 'IEGM'],
-    alertaClpPilar: 'Acesso à educação (241º)',
+    indicesImpactados: ['IDGM 2024', 'CLP 2026', 'IPS 2026', 'IEGM'],
+    alertaClpPilar: 'Acesso à educação (254º)',
     krs: [
       {
         id: 'kr-sed-1',
@@ -304,15 +304,14 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
     pastaNome: 'Secretaria da Saúde',
     pastaTipo: 'DIRETA',
     objetivo:
-      'Reverter a queda em Acesso à Saúde (-178 posições no CLP 2025) fortalecendo Atenção Primária, pré-natal e cobertura vacinal.',
+      'Consolidar a recuperação em Acesso à Saúde (71º no CLP 2026, +127 posições) fortalecendo Atenção Primária, pré-natal e cobertura vacinal.',
     cicloReferencia: '2026-Q1/Q2',
     status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Cobertura de Atenção Básica, pré-natal (7+ consultas) e mortalidade infantil',
     scoreAlavancagem: 96,
     statusFepese: 'BACKLOG_FEPESE',
-    indicesImpactados: ['IPS 2026', 'IDGM 2024', 'CLP 2025', 'IEGM'],
-    alertaClpPilar: 'Acesso à saúde (198º)',
+    indicesImpactados: ['IPS 2026', 'IDGM 2024', 'CLP 2026', 'IEGM'],
     krs: [
       {
         id: 'kr-ses-1',
@@ -338,15 +337,14 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
     pastaNome: 'Secretaria da Fazenda',
     pastaTipo: 'DIRETA',
     objetivo:
-      'Fortalecer a sustentabilidade fiscal e a autonomia de receita própria para avançar acima da 100ª posição no CLP 2025 (128º).',
+      'Fortalecer a sustentabilidade fiscal e a autonomia de receita própria para manter a posição conquistada no CLP 2026 (38º).',
     cicloReferencia: '2026-Q1/Q2',
     status: 'PLANEJADO',
     origem: 'REFERENCIA_JOINVILLE',
     indicadorOrigem: 'Sustentabilidade fiscal, autonomia de receita própria e i-Fiscal',
     scoreAlavancagem: 84,
     statusFepese: 'BACKLOG_FEPESE',
-    indicesImpactados: ['CLP 2025', 'IEGM', 'CSC 2026'],
-    alertaClpPilar: 'Sustentabilidade fiscal (128º)',
+    indicesImpactados: ['CLP 2026', 'IEGM', 'CSC 2026'],
     krs: [
       {
         id: 'kr-sefaz-1',

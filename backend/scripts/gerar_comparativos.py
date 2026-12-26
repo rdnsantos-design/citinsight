@@ -1,10 +1,10 @@
-"""Gera a comparação por indicador (CLP 2025 e CSC 2026) entre cidades do porte de Joinville.
+"""Gera a comparação por indicador (CLP 2026 e CSC 2026) entre cidades do porte de Joinville.
 
 Uso:
     python3 -m backend.scripts.gerar_comparativos
 
-CLP: planilhas oficiais da 6ª edição em `public/assets/aistudio/` e, para a evolução,
-`backend/data/clp_2024_cidades.json` (extraído da planilha oficial da 5ª edição).
+CLP: planilhas oficiais da 7ª edição em `public/assets/aistudio/` e, para a evolução,
+`backend/data/clp_2025_cidades.json` (extraído da planilha oficial da 6ª edição).
 CSC: `backend/data/csc_2026_cidades.json`, copiado da plataforma oficial do ranking.
 Nenhum valor é estimado: dado ausente vira `null`.
 """
@@ -18,11 +18,11 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PLANILHAS = REPO_ROOT / "public" / "assets" / "aistudio"
-DETALHAMENTO = PLANILHAS / "Indicadores_-_Detalhamento_8a212d1f.csv"
-PILARES = PLANILHAS / "Pilares_dimenso_es-Detalhamento_12ea0836.csv"
-GLOSSARIO = PLANILHAS / "Glossa_rio_de_indicadores_7b5bb955.csv"
+DETALHAMENTO = PLANILHAS / "CLP_2026_-_Indicadores_-_Detalhamento.csv"
+PILARES = PLANILHAS / "CLP_2026_-_Pilares_dimensoes_-_Detalhamento.csv"
+GLOSSARIO = PLANILHAS / "CLP_2026_-_Glossario_de_indicadores.csv"
 DADOS_BACKEND = REPO_ROOT / "backend" / "data"
-SAIDA_CLP = REPO_ROOT / "frontend" / "src" / "data" / "clp2025Comparativo.json"
+SAIDA_CLP = REPO_ROOT / "frontend" / "src" / "data" / "clp2026Comparativo.json"
 SAIDA_CSC = REPO_ROOT / "frontend" / "src" / "data" / "csc2026Comparativo.json"
 
 POP_MIN, POP_MAX = 500_000, 1_000_000
@@ -97,32 +97,19 @@ PASTAS: dict[str, tuple[str, ...]] = {
 }
 PASTA_POR_INDICADOR = {nome: pasta for pasta, nomes in PASTAS.items() for nome in nomes}
 
-# (indicador, IBGE) -> correção publicada pela própria fonte e não absorvida pelo CLP.
-CORRECOES: dict[tuple[str, str], dict[str, Any]] = {
-    ("Cobertura do tratamento de esgoto", "4209102"): {
-        "valor": 34.41,
-        "motivo": (
-            "O CLP 2025 usou 0%. O SINISA corrigiu o dado de Joinville para 34,41% em 14/05/2025 "
-            "(indicador IES2003); aqui vale o número corrigido."
-        ),
-        "url": (
-            "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/"
-            "sinisa/planilhas-de-informacoes-e-indicadores"
-        ),
-    },
+# (indicador, IBGE) -> valor da edição de 2025 corrigido depois pela própria fonte.
+CORRECOES_DA_EDICAO_ANTERIOR: dict[tuple[str, str], float] = {
+    ("Cobertura do tratamento de esgoto", "4209102"): 34.41,
 }
 
-# O glossário da 6ª edição avisa que estes indicadores mudaram de método ou de fonte.
-METODO_MUDOU_EM_2025 = {
-    "Cobertura da atenção primária", "Mortes por causas indeterminadas",
-    "Morbidade hospitalar por acidentes nos transportes", "Cobertura do abastecimento de água",
-    "Perdas na distribuição de água", "Perdas no faturamento de água",
-    "Cobertura da coleta de esgoto", "Cobertura do tratamento de esgoto",
-    "Cobertura da coleta de resíduos domésticos", "Destinação do lixo",
-}
+# O glossário da 7ª edição avisa que estes indicadores mudaram de método ou de fonte.
+METODO_MUDOU_EM_2026 = {"Transparência municipal", "ENEM", "Áreas recuperadas"}
 
 AVISOS = {
-    "Transparência municipal": "Dado de 2020: o CLP repete a última avaliação da CGU.",
+    "Cobertura do tratamento de esgoto": (
+        "O CLP 2025 publicou 0% para Joinville. O SINISA corrigiu esse dado de 2023 para 34,41% "
+        "(indicador IES2003, 14/05/2025), e a evolução usa o número corrigido."
+    ),
     "Tempo para abertura de empresas": (
         "Outra tabela do CitInsight mostra 14,5 horas para Joinville. Diferença a conferir."
     ),
@@ -194,9 +181,9 @@ def _arredondar(valor: float | None) -> float | None:
     return None if valor is None else float(f"{valor:.7g}")
 
 
-def _anos_da_edicao_2024() -> dict[str, str]:
-    """Ano do dado usado na 5ª edição, conforme o glossário da 6ª."""
-    return {linha[3].strip(): linha[18].strip()[:4] for linha in _ler(GLOSSARIO)[2:] if len(linha) > 18}
+def _anos_da_edicao_anterior() -> dict[str, str]:
+    """Ano do dado usado na 6ª edição, conforme o glossário da 7ª."""
+    return {linha[3].strip(): linha[19].strip()[:4] for linha in _ler(GLOSSARIO)[2:] if len(linha) > 19}
 
 
 def gerar_clp() -> dict[str, Any]:
@@ -225,44 +212,39 @@ def gerar_clp() -> dict[str, Any]:
             }
         )
 
-    edicao_2024 = json.loads((DADOS_BACKEND / "clp_2024_cidades.json").read_text("utf-8"))
-    anos_2024 = _anos_da_edicao_2024()
+    edicao_anterior = json.loads((DADOS_BACKEND / "clp_2025_cidades.json").read_text("utf-8"))
+    anos_anteriores = _anos_da_edicao_anterior()
 
     indicadores = []
     for item in _glossario():
         nome = item["nome"]
         percentual = item["unidade_oficial"] == "Porcentagem"
         valores: list[float | None] = []
-        correcoes: dict[str, Any] = {}
         for ibge in selecionadas:
             valor = _numero(linhas[ibge][colunas[nome]])
             if valor is not None and percentual:
                 valor *= 100
-            correcao = CORRECOES.get((nome, ibge))
-            if correcao:
-                correcoes[ibge] = {
-                    "valorNoIndice": valor,
-                    "motivo": correcao["motivo"],
-                    "url": correcao["url"],
-                }
-                valor = correcao["valor"]
             valores.append(_arredondar(valor))
 
         anterior = None
         sem_evolucao = None
-        if nome in METODO_MUDOU_EM_2025:
-            sem_evolucao = "O método ou a fonte mudou de 2024 para 2025, então as duas edições não se comparam."
-        elif anos_2024[nome] == item["ano"]:
-            sem_evolucao = f"A edição de 2024 já usava o mesmo dado de {item['ano']}."
+        if nome in METODO_MUDOU_EM_2026:
+            sem_evolucao = "O método ou a fonte mudou de 2025 para 2026, então as duas edições não se comparam."
+        elif anos_anteriores[nome] == item["ano"]:
+            sem_evolucao = f"A edição de 2025 já usava o mesmo dado de {item['ano']}."
         else:
-            por_ibge = dict(zip(edicao_2024["cidades"], edicao_2024["indicadores"][nome]))
+            por_ibge = dict(zip(edicao_anterior["cidades"], edicao_anterior["indicadores"][nome]))
             fator = 100 if percentual else 1
+            valores_anteriores = {
+                ibge: None if por_ibge[ibge] is None else por_ibge[ibge] * fator
+                for ibge in selecionadas
+            }
+            for (indicador, ibge), corrigido in CORRECOES_DA_EDICAO_ANTERIOR.items():
+                if indicador == nome:
+                    valores_anteriores[ibge] = corrigido
             anterior = {
-                "ano": anos_2024[nome],
-                "valores": [
-                    None if por_ibge[ibge] is None else _arredondar(por_ibge[ibge] * fator)
-                    for ibge in selecionadas
-                ],
+                "ano": anos_anteriores[nome],
+                "valores": [_arredondar(valores_anteriores[ibge]) for ibge in selecionadas],
             }
         indicadores.append(
             {
@@ -276,7 +258,7 @@ def gerar_clp() -> dict[str, Any]:
                 "fonte": item["fonte"],
                 "ano": item["ano"],
                 "aviso": AVISOS.get(nome),
-                "correcoes": correcoes,
+                "correcoes": {},
                 "valores": valores,
                 "anterior": anterior,
                 "semEvolucao": sem_evolucao,
@@ -284,8 +266,8 @@ def gerar_clp() -> dict[str, Any]:
         )
 
     return {
-        "indice": "CLP 2025",
-        "fonte": "Centro de Liderança Pública (CLP), Ranking de Competitividade dos Municípios, 6ª edição (2025)",
+        "indice": "CLP 2026",
+        "fonte": "Centro de Liderança Pública (CLP), Ranking de Competitividade dos Municípios, 7ª edição (2026)",
         "cidades": cidades,
         "indicadores": indicadores,
         "omitidos": None,

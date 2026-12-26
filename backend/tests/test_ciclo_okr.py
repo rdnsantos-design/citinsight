@@ -17,7 +17,7 @@ from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
 INDICADOR = "sed-educacao-infantil"
 RAIZ = Path(__file__).resolve().parents[2]
-PLANILHA_CLP = RAIZ / "public/assets/aistudio/Indicadores_-_Detalhamento_8a212d1f.csv"
+PLANILHA_CLP = RAIZ / "public/assets/aistudio/CLP_2026_-_Indicadores_-_Detalhamento.csv"
 PLANILHA_IPS = RAIZ / "public/assets/aistudio/IPS_Brasil_2026_-_Tabela_de_Dados_Brasil_c77d938f.csv"
 COMPARATIVO_CSC = RAIZ / "frontend/src/data/csc2026Comparativo.json"
 # Coluna de origem de cada indicador com comparação.
@@ -44,7 +44,7 @@ def _resposta(**extra):
         {
             "objetivo": "Garantir vaga para mais crianças",
             "resultados": [
-                {"descricao": "Crianças atendidas", "unidade": "x", "valor_alvo": 66, "base_do_alvo": "Hoje são 61,2%."},
+                {"descricao": "Crianças atendidas", "unidade": "x", "valor_alvo": 66, "base_do_alvo": "Hoje são 58,8%."},
                 {"descricao": "Vagas ociosas", "unidade": "vagas", "valor_alvo": 800, "base_do_alvo": "A validar."},
             ],
             "acoes": [
@@ -142,7 +142,7 @@ class TestCicloOkr(BaseMetasTeste):
     def test_ponto_de_partida_vem_do_arquivo_e_acao_sem_ficha_sai(self) -> None:
         corpo = self._propor(_resposta()).json()
         principal, outro = corpo["resultados"]
-        self.assertEqual((principal["valor_inicial"], principal["unidade"]), (61.2, "%"))
+        self.assertEqual((principal["valor_inicial"], principal["unidade"]), (58.8, "%"))
         self.assertIsNone(outro["valor_inicial"])
         self.assertEqual([a["acao"] for a in corpo["acoes"]], ["Criar fila única"])
         self.assertEqual(len(corpo["acoes"][0]["fontes"]), 1)

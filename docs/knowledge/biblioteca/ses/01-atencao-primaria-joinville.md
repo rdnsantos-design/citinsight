@@ -20,7 +20,7 @@ palavras: posto de saúde, postinho, UBS, UBSF, médico da família, ESF, equipe
 - 2º quadrimestre de 2025: cobertura de 91,14% da Estratégia Saúde da Família, sobre 654.888 habitantes, com 51 unidades básicas com Saúde da Família ([prestação de contas](https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Apresentacao-Prestacao-de-Contas-Saude-Municipio-de-Joinville-2o-quadrimestre-2025.pdf)).
 
 ## Leitura para Joinville
-- A cobertura registrada é alta. O recuo em Acesso à Saúde no CLP 2025 pede olhar também para a espera por especialista (ficha SES-02), as faltas (ficha SES-04) e a vacinação (ficha SES-06).
+- A cobertura registrada é alta. Joinville recuou em Acesso à Saúde no CLP 2025 (198º) e se recuperou no CLP 2026 (71º). Vale acompanhar também a espera por especialista (ficha SES-02), as faltas (ficha SES-04) e a vacinação (ficha SES-06).
 
 ## Limites
 - Os dois percentuais podem ter métodos diferentes. Não calcular queda entre eles.

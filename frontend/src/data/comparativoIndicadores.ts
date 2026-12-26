@@ -1,4 +1,4 @@
-import clp2025Raw from './clp2025Comparativo.json';
+import clp2026Raw from './clp2026Comparativo.json';
 import csc2026Raw from './csc2026Comparativo.json';
 
 export interface CidadeComparativo {
@@ -64,7 +64,7 @@ export interface LinhaComparativo {
   ranking: CidadeValor[];
 }
 
-export const COMPARATIVO_CLP_2025 = clp2025Raw as unknown as ComparativoIndice;
+export const COMPARATIVO_CLP_2026 = clp2026Raw as unknown as ComparativoIndice;
 export const COMPARATIVO_CSC_2026 = csc2026Raw as unknown as ComparativoIndice;
 
 const IBGE_JOINVILLE = '4209102';

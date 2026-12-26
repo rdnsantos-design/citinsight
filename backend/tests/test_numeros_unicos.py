@@ -1,4 +1,4 @@
-"""O assistente e as telas precisam citar os mesmos números do CLP 2025 e do CSC."""
+"""O assistente e as telas precisam citar os mesmos números do CLP 2026 e do CSC."""
 
 import json
 from pathlib import Path
@@ -8,8 +8,8 @@ import unittest
 from backend.services.assistant import CONTEXTO_JOINVILLE, CONTEXTO_PASTAS
 
 RAIZ = Path(__file__).resolve().parents[2]
-CLP = json.loads((RAIZ / "backend/data/clp_2025_joinville.json").read_text("utf-8"))
-TELAS_CLP = (RAIZ / "frontend/src/data/clp2025Data.ts").read_text("utf-8")
+CLP = json.loads((RAIZ / "backend/data/clp_2026_joinville.json").read_text("utf-8"))
+TELAS_CLP = (RAIZ / "frontend/src/data/clp2026Data.ts").read_text("utf-8")
 TELAS_CSC = (RAIZ / "frontend/src/data/csc2026Data.ts").read_text("utf-8")
 
 
@@ -47,8 +47,8 @@ class NumerosUnicosTest(unittest.TestCase):
         self.assertIn(f"nota2024: {csc['nota_2024']},", TELAS_CSC)
 
     def test_textos_das_pastas_usam_os_dados_do_clp(self) -> None:
-        self.assertIn("128º (nota 40,62 · Δ +10)", CONTEXTO_PASTAS["SEFAZ"]["rankings"])
-        self.assertIn("241º (nota 29,51 · Δ -4)", CONTEXTO_PASTAS["SED"]["rankings"])
+        self.assertIn("38º (nota 55,52 · Δ +90)", CONTEXTO_PASTAS["SEFAZ"]["rankings"])
+        self.assertIn("254º (nota 28,88 · Δ -13)", CONTEXTO_PASTAS["SED"]["rankings"])
 
 
 if __name__ == "__main__":

@@ -1,29 +1,29 @@
 {
-  "edicao": "6ª Edição (2025)",
+  "edicao": "7ª Edição (2026)",
   "municipio_ibge": "4209102",
   "geral": {
-    "colocacao": 44,
-    "nota": 55.04,
-    "delta": -13
+    "colocacao": 19,
+    "nota": 59.26,
+    "delta": 25
   },
   "dimensoes": [
     {
       "nome": "Instituições",
-      "colocacao": 80,
-      "nota": 59.65,
-      "delta": -14
+      "colocacao": 14,
+      "nota": 70.76,
+      "delta": 66
     },
     {
       "nome": "Sociedade",
-      "colocacao": 75,
-      "nota": 66.24,
-      "delta": -12
+      "colocacao": 34,
+      "nota": 68.72,
+      "delta": 41
     },
     {
       "nome": "Economia",
-      "colocacao": 55,
-      "nota": 40.23,
-      "delta": -9
+      "colocacao": 52,
+      "nota": 42.86,
+      "delta": 3
     }
   ],
   "pilares": [
@@ -31,117 +31,117 @@
       "nome": "Sustentabilidade fiscal",
       "dimensao": "Instituições",
       "peso_pct": 10.17,
-      "nota": 40.62,
-      "colocacao": 128,
-      "delta": 10,
+      "nota": 55.52,
+      "colocacao": 38,
+      "delta": 90,
       "pasta": "SEFAZ"
     },
     {
       "nome": "Funcionamento da máquina pública",
       "dimensao": "Instituições",
       "peso_pct": 9.32,
-      "nota": 80.4,
-      "colocacao": 89,
-      "delta": -40,
+      "nota": 87.38,
+      "colocacao": 11,
+      "delta": 78,
       "pasta": "SEGOV/SEFAZ/CGM"
     },
     {
       "nome": "Acesso à saúde",
       "dimensao": "Sociedade",
       "peso_pct": 5.08,
-      "nota": 51.86,
-      "colocacao": 198,
-      "delta": -178,
+      "nota": 58.18,
+      "colocacao": 71,
+      "delta": 127,
       "pasta": "SES"
     },
     {
       "nome": "Qualidade da saúde",
       "dimensao": "Sociedade",
       "peso_pct": 6.36,
-      "nota": 89.25,
-      "colocacao": 15,
-      "delta": -9,
+      "nota": 89.87,
+      "colocacao": 7,
+      "delta": 8,
       "pasta": "SES"
     },
     {
       "nome": "Acesso à educação",
       "dimensao": "Sociedade",
       "peso_pct": 6.36,
-      "nota": 29.51,
-      "colocacao": 241,
-      "delta": -4,
+      "nota": 28.88,
+      "colocacao": 254,
+      "delta": -13,
       "pasta": "SED"
     },
     {
       "nome": "Qualidade da educação",
       "dimensao": "Sociedade",
       "peso_pct": 5.08,
-      "nota": 59.57,
-      "colocacao": 37,
-      "delta": 85,
+      "nota": 60.07,
+      "colocacao": 36,
+      "delta": 1,
       "pasta": "SED"
     },
     {
       "nome": "Segurança",
       "dimensao": "Sociedade",
       "peso_pct": 5.93,
-      "nota": 88.52,
-      "colocacao": 56,
-      "delta": 6,
+      "nota": 87.85,
+      "colocacao": 55,
+      "delta": 1,
       "pasta": "SEPROT/DETRANS"
     },
     {
       "nome": "Saneamento",
       "dimensao": "Sociedade",
       "peso_pct": 7.63,
-      "nota": 68.31,
-      "colocacao": 234,
-      "delta": 7,
+      "nota": 73.61,
+      "colocacao": 214,
+      "delta": 20,
       "pasta": "CAJ/SAMA"
     },
     {
       "nome": "Meio ambiente",
       "dimensao": "Sociedade",
       "peso_pct": 5.93,
-      "nota": 74.01,
-      "colocacao": 45,
-      "delta": -6,
+      "nota": 79.8,
+      "colocacao": 33,
+      "delta": 12,
       "pasta": "SAMA"
     },
     {
       "nome": "Inserção Econômica",
       "dimensao": "Economia",
       "peso_pct": 5.93,
-      "nota": 48.94,
-      "colocacao": 39,
-      "delta": 5,
+      "nota": 68.12,
+      "colocacao": 19,
+      "delta": 20,
       "pasta": "SDE"
     },
     {
       "nome": "Inovação e dinamismo econômico",
       "dimensao": "Economia",
       "peso_pct": 16.1,
-      "nota": 31.59,
-      "colocacao": 46,
-      "delta": -16,
+      "nota": 29.92,
+      "colocacao": 42,
+      "delta": 4,
       "pasta": "SDE/SITEC"
     },
     {
       "nome": "Capital humano",
       "dimensao": "Economia",
       "peso_pct": 7.63,
-      "nota": 28.7,
-      "colocacao": 158,
-      "delta": -13,
+      "nota": 33.68,
+      "colocacao": 197,
+      "delta": -39,
       "pasta": "SED/SDE"
     },
     {
       "nome": "Telecomunicações",
       "dimensao": "Economia",
       "peso_pct": 8.47,
-      "nota": 60.95,
-      "colocacao": 277,
-      "delta": 36,
+      "nota": 58.05,
+      "colocacao": 253,
+      "delta": 24,
       "pasta": "SITEC"
     }
   ]

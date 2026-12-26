@@ -33,9 +33,10 @@ import {
   type FaixaSobreposicao,
 } from '../data/pesosIndicesData';
 import {
-  CLP_2025_JOINVILLE,
-  PILARES_CLP_2025_ABAIXO_100,
-} from '../data/clp2025Data';
+  CLP_2026_JOINVILLE,
+  PILARES_CLP_2026_ABAIXO_100,
+  formatarDeltaClp,
+} from '../data/clp2026Data';
 import { contextoDaSugestao, contextoDoIndicador } from '../components/metas/contextoMeta';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
 import { listarIndicadoresPropostaApi } from '../services/metasApi';
@@ -1151,7 +1152,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
                   Priorização transparente por retorno nos 5 índices de referência (4 ativos na
-                  matriz de {lacunasOperacionais.totais.totalAnalisado} indicadores + CLP 2025 — 6ª
+                  matriz de {lacunasOperacionais.totais.totalAnalisado} indicadores + CLP 2026 — 6ª
                   Edição).
                 </p>
               </div>
@@ -1177,7 +1178,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 <div
                   key={idx.id}
                   className={`rounded-lg border p-2.5 space-y-1 ${
-                    idx.id === 'clp-2025'
+                    idx.id === 'clp-2026'
                       ? 'border-teal-300 bg-teal-50/40'
                       : 'border-slate-200/90 bg-white'
                   }`}
@@ -1193,40 +1194,40 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
             </div>
           </section>
 
-          {/* ==================== CLP 2025 (6ª EDIÇÃO) — DADOS CONSOLIDADOS DE JOINVILLE ==================== */}
+          {/* ==================== CLP 2026 (6ª EDIÇÃO) — DADOS CONSOLIDADOS DE JOINVILLE ==================== */}
           <section
-            aria-label="CLP 2025 6ª Edição Dados Consolidados Joinville"
+            aria-label="CLP 2026 7ª Edição Dados Consolidados Joinville"
             className="bg-white border border-slate-200 rounded-xl overflow-hidden"
           >
             <div className="px-4 py-3.5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-sm font-semibold text-slate-900">
-                    {CLP_2025_JOINVILLE.titulo}
+                    {CLP_2026_JOINVILLE.titulo}
                   </h2>
                   <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-semibold rounded border border-teal-200 bg-teal-50 text-teal-900">
-                    5º Índice de Referência · Modelo Joinville ({CLP_2025_JOINVILLE.ibge})
+                    5º Índice de Referência · Modelo Joinville ({CLP_2026_JOINVILLE.ibge})
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 mt-0.5 tabular-nums">
-                  {CLP_2025_JOINVILLE.totalIndicadores} indicadores ·{' '}
-                  {CLP_2025_JOINVILLE.totalPilares} pilares · {CLP_2025_JOINVILLE.totalDimensoes}{' '}
-                  dimensões · {CLP_2025_JOINVILLE.totalMunicipios} municípios ·{' '}
+                  {CLP_2026_JOINVILLE.totalIndicadores} indicadores ·{' '}
+                  {CLP_2026_JOINVILLE.totalPilares} pilares · {CLP_2026_JOINVILLE.totalDimensoes}{' '}
+                  dimensões · {CLP_2026_JOINVILLE.totalMunicipios} municípios ·{' '}
                   <span className="font-semibold text-slate-900">
-                    Ranking Geral: {CLP_2025_JOINVILLE.geral.colocacao}º
+                    Ranking Geral: {CLP_2026_JOINVILLE.geral.colocacao}º
                   </span>{' '}
                   (nota{' '}
-                  {CLP_2025_JOINVILLE.geral.nota.toLocaleString('pt-BR', {
+                  {CLP_2026_JOINVILLE.geral.nota.toLocaleString('pt-BR', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}
-                  , Δ {CLP_2025_JOINVILLE.geral.delta})
+                  , Δ {formatarDeltaClp(CLP_2026_JOINVILLE.geral.delta)})
                 </p>
               </div>
 
               <div
                 role="group"
-                aria-label="Filtrar pilares do CLP 2025"
+                aria-label="Filtrar pilares do CLP 2026"
                 className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto"
               >
                 <button
@@ -1249,15 +1250,15 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Abaixo de 100º ({PILARES_CLP_2025_ABAIXO_100.length})
+                  Abaixo de 100º ({PILARES_CLP_2026_ABAIXO_100.length})
                 </button>
               </div>
             </div>
 
-            {/* 3 Dimensões + Faixa de Alerta dos 6 Pilares abaixo de 100º */}
+            {/* 3 Dimensões + Faixa de Alerta dos Pilares abaixo de 100º */}
             <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/50 space-y-2.5">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {CLP_2025_JOINVILLE.dimensoes.map((dim) => (
+                {CLP_2026_JOINVILLE.dimensoes.map((dim) => (
                   <div
                     key={dim.nome}
                     className="rounded-lg border border-slate-200 bg-white px-3 py-2 flex items-center justify-between gap-2 text-xs"
@@ -1282,9 +1283,9 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
 
               <div className="rounded-lg border border-rose-200 bg-rose-50/60 px-3 py-2 text-[11px] text-rose-950 flex flex-wrap items-center gap-1.5">
                 <span className="font-semibold">
-                  Pilares abaixo da 100ª posição ({PILARES_CLP_2025_ABAIXO_100.length}):
+                  Pilares abaixo da 100ª posição ({PILARES_CLP_2026_ABAIXO_100.length}):
                 </span>
-                {PILARES_CLP_2025_ABAIXO_100.map((p) => (
+                {PILARES_CLP_2026_ABAIXO_100.map((p) => (
                   <span
                     key={p.id}
                     className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-rose-200 bg-white font-mono text-[10px] text-rose-900"
@@ -1301,7 +1302,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-medium text-slate-500">
-                    <th className="py-2 pl-4 pr-3">Pilar (CLP 2025)</th>
+                    <th className="py-2 pl-4 pr-3">Pilar (CLP 2026)</th>
                     <th className="py-2 px-3 whitespace-nowrap">Dimensão</th>
                     <th className="py-2 px-2 text-right whitespace-nowrap">Peso</th>
                     <th className="py-2 px-2 text-right whitespace-nowrap">Ind.</th>
@@ -1313,8 +1314,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs">
                   {(apenasPilaresClpCriticos
-                    ? PILARES_CLP_2025_ABAIXO_100
-                    : CLP_2025_JOINVILLE.pilares
+                    ? PILARES_CLP_2026_ABAIXO_100
+                    : CLP_2026_JOINVILLE.pilares
                   ).map((pilar) => {
                     const ehSitec = pilar.pastaPrincipal.includes('SITEC');
                     return (
@@ -1851,7 +1852,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                 </span>
                                 {item.alavancagem.alertaClp && (
                                   <span
-                                    title={`CLP 2025: ${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º · +${item.alavancagem.alertaClp.bonusPontos} pts)`}
+                                    title={`CLP 2026: ${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º · +${item.alavancagem.alertaClp.bonusPontos} pts)`}
                                     className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
                                   >
                                     Alerta CLP
@@ -2019,7 +2020,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                     </span>
                                     {item.alavancagem.alertaClp && (
                                       <span
-                                        title={`CLP 2025: ${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º · +${item.alavancagem.alertaClp.bonusPontos} pts)`}
+                                        title={`CLP 2026: ${item.alavancagem.alertaClp.pilarNome} (${item.alavancagem.alertaClp.colocacao}º · +${item.alavancagem.alertaClp.bonusPontos} pts)`}
                                         className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900"
                                       >
                                         Alerta CLP
