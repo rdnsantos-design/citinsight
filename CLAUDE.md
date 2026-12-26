@@ -79,6 +79,9 @@ npm run build
 ## 7. Estado atual (concluído até a Fase 2.8)
 
 - **Dados:** ETL dinâmico IBGE + Siconfi (inclui Subfunção 126 TI) sem depender de disco no Render; ingestão em lote; parsers Inep/IDEB, SNIS/SINISA, DataSUS/e-Gestor AB e Anatel; catálogo dos 5.570 municípios; correção de Juiz de Fora/MG (`3136700` → `3136702`).
+- **Dados oficiais (25/12/2026):** receita, despesa, investimento e gasto em TI (Siconfi 2023) e IDEB (2019, 2021, 2023 e 2025) das 34 cidades, em `backend/data/medicoes_oficiais.json`. Backend e frontend leem esse arquivo; para refazer, `backend/scripts/gerar_medicoes_oficiais.py`. São 396 medições `validado` no Neon (backup: branch `backup-antes-carga-oficial-siconfi-ideb`).
+  - **Receita é a líquida:** sem as intra-orçamentárias e sem FUNDEB e demais deduções. A despesa é o total empenhado, com as intra-orçamentárias; não subtrair uma da outra.
+  - **População:** o IBGE não estimou 2023; o per capita de 2023 usa a de 2024 em todas as cidades.
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
 - **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2025 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC (7 dimensões, média estadual).
 - **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.
@@ -90,7 +93,7 @@ npm run build
 
 ## 8. Roadmap
 
-1. **Dados oficiais para a Proxy REM-F:** conferir o ano-base na fonte e carregar IDEB, atenção básica e esgoto das 22 cidades da faixa que ainda não têm (hoje `n = 10 / N = 32`).
+1. **Dados oficiais para a Proxy REM-F:** receita e IDEB já conferidos. Falta conferir e carregar atenção básica e esgoto das 32 cidades da faixa (hoje `n = 10 / N = 32`).
 2. **Novos consultores:** calibrar SEFAZ e CAJ em `docs/knowledge/` e em `CONSULTORES_POR_PASTA`, para simular a reunião de colegiado completa.
 3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
 
@@ -101,7 +104,7 @@ Ainda não corrigidas; remover cada item quando resolver.
 - **Regra 1:** nomes "Secretaria de..." ainda aparecem na tela via `pastaNome`, em `frontend/src/data/consultores/*ConsultorData.ts` e `frontend/src/data/okrsLocalStore.ts`; os nomes do seed em `backend/services/governanca_seed.py` têm o mesmo padrão.
 - **Regra 2:** `null` vira `0` em `frontend/src/components/indices/IpsBrasilPanel.tsx` (`valor_atual ?? 0`, na largura das barras) e em `frontend/src/data/citinsightData.ts` (`populacao_ibge ?? 0`).
 
-- **Histórico estimado (retirado do código em 24/12/2026):** o seed gerava 789 medições de 2019 em diante por multiplicador fixo e as gravava como "validado". Agora só o ano-base é gravado, com `status_workflow = "a_confirmar"`. **O banco de produção (Neon) foi limpo em 25/12/2026:** de 1.051 medições restaram 197, todas `a_confirmar`; nenhuma veio de carga oficial. Também saiu o cadastro duplicado de Juiz de Fora (`3136700`). Backup: branch `backup-antes-limpeza-estimados` no Neon. O backend anterior ao PR 3 recria as estimativas ao iniciar: nunca voltar a ele. O filtro `backend/services/series_fabricadas.py` segue na API como proteção. Nunca recriar séries por fator.
-- **Ano-base do seed:** os valores de `MUNICIPIOS_PUBLICOS_SEED` e `MUNICIPIOS_REFERENCIA` foram digitados no código e ainda precisam ser conferidos na fonte oficial.
+- **Histórico estimado (retirado do código em 24/12/2026):** o seed gerava 789 medições de 2019 em diante por multiplicador fixo e as gravava como "validado". Agora só o ano-base é gravado, com `status_workflow = "a_confirmar"`. **O banco de produção (Neon) foi limpo em 25/12/2026:** de 1.051 medições restaram 197, todas `a_confirmar`. Também saiu o cadastro duplicado de Juiz de Fora (`3136700`). Backup: branch `backup-antes-limpeza-estimados` no Neon. O backend anterior ao PR 3 recria as estimativas ao iniciar: nunca voltar a ele. O filtro `backend/services/series_fabricadas.py` segue na API como proteção. Nunca recriar séries por fator.
+- **Ainda sem conferência:** esgoto, atenção básica, transparência (TCE-SC), Anatel e RedeSIM. São 63 medições digitadas em `MUNICIPIOS_PUBLICOS_SEED` e `MUNICIPIOS_REFERENCIA`, marcadas `a_confirmar`. Os coletores `snis_inep.py`, `datasus_tcesc.py` e `anatel_redesim.py` ainda têm valores fixos que a carga gravaria como "validado": corrigir antes de usá-los.
 
 Atualizar as seções 7 e 8 ao concluir cada fase.

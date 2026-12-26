@@ -32,6 +32,8 @@ try:
 except ImportError:  # pragma: no cover - fallback stdlib quando requests não está instalado
     requests = None  # type: ignore[assignment]
 
+from ..benchmark import ANO_BASE_POPULACAO_PADRAO
+
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -88,8 +90,8 @@ POPULACAO_FALLBACK: dict[str, int] = {
 }
 
 _RE_RECEITA_REALIZADA = re.compile(r"receitas brutas realizadas|realizadas", re.IGNORECASE)
-_RE_RECEITA_TOTAL = re.compile(r"total das receitas|receitas \(exceto intra", re.IGNORECASE)
-_RE_RECEITA_CC = re.compile(r"^receitas correntes$|^receitas de capital$", re.IGNORECASE)
+_RE_RECEITA_DEDUCAO = re.compile(r"dedu[cç]", re.IGNORECASE)
+_RE_RECEITA_SEM_INTRA = re.compile(r"^receitas \(exceto intra", re.IGNORECASE)
 
 _RE_DESPESA_EMPENHADA = re.compile(r"despesas empenhadas|empenhadas", re.IGNORECASE)
 _RE_DESPESA_TOTAL = re.compile(r"total das despesas|despesas \(exceto intra", re.IGNORECASE)
@@ -369,8 +371,12 @@ def coletar_populacao_ibge(
     tamanho_lote = max(1, int(batch_size))
     for i in range(0, len(codigos_limpos), tamanho_lote):
         lote = codigos_limpos[i : i + tamanho_lote]
-        localidades = "|".join(lote)
-        periodos_tentativa = [str(ano_referencia), "-1"]
+        localidades = ",".join(lote)
+        # O IBGE não estimou todos os anos (2023, por exemplo). Nesse caso vale a estimativa do
+        # ano-base, e não a mais recente, para todas as cidades usarem o mesmo denominador.
+        periodos_tentativa = list(
+            dict.fromkeys([str(ano_referencia), str(ANO_BASE_POPULACAO_PADRAO), "-1"])
+        )
         payload_lote: Any = None
 
         for periodo in periodos_tentativa:
@@ -497,37 +503,24 @@ def _para_float(valor: Any) -> float | None:
 
 
 def _extrair_metrica_anexo_ic(items: list[dict[str, Any]]) -> float | None:
-    """Extrai Receitas Orçamentárias Realizadas (Anexo I-C); retorna `None` se ausente."""
-    if not items:
-        return None
+    """Extrai a receita líquida (Anexo I-C); retorna `None` se ausente.
 
-    totais: list[float] = []
-    correntes_capital: list[float] = []
-    todas_realizadas: list[float] = []
-
+    Parte das receitas realizadas sem as intra-orçamentárias (repasses entre órgãos do próprio
+    município, contados duas vezes no total) e subtrai FUNDEB e demais deduções. Sem essa linha,
+    não usa o total bruto no lugar: os dois valores não são comparáveis entre cidades.
+    """
+    bruta: float | None = None
+    deducoes = 0.0
     for row in items:
         valor = _para_float(row.get("valor"))
-        if valor is None:
+        if valor is None or not _RE_RECEITA_SEM_INTRA.search(str(row.get("conta") or "").strip()):
             continue
         coluna = str(row.get("coluna") or "").strip()
-        conta = str(row.get("conta") or "").strip()
-
-        if not _RE_RECEITA_REALIZADA.search(coluna):
-            continue
-
-        todas_realizadas.append(valor)
-        if _RE_RECEITA_TOTAL.search(conta):
-            totais.append(valor)
-        elif _RE_RECEITA_CC.search(conta):
-            correntes_capital.append(valor)
-
-    if totais:
-        return float(max(totais))
-    if correntes_capital:
-        return float(sum(correntes_capital))
-    if todas_realizadas:
-        return float(max(todas_realizadas))
-    return None
+        if _RE_RECEITA_DEDUCAO.search(coluna):
+            deducoes += abs(valor)
+        elif _RE_RECEITA_REALIZADA.search(coluna):
+            bruta = valor
+    return None if bruta is None else bruta - deducoes
 
 
 def _extrair_metrica_anexo_id(items: list[dict[str, Any]]) -> tuple[float | None, float | None]:

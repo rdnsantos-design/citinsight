@@ -39,6 +39,7 @@ from .models import (
     VinculoOperacionalEstrategico,
 )
 from .metas import router as metas_router
+from .services.dados_oficiais import indicadores_oficiais, listar_medicoes_oficiais
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
     BASES_PUBLICAS_ONDA1,
@@ -307,16 +308,20 @@ def seed_municipios(db: Session) -> None:
         # Popula somente o ano-base, e apenas para combinações ainda inexistentes no banco.
         # Anos anteriores dependem de carga oficial e nunca são estimados.
         existentes_mun = {
-            (row.indicador_codigo, row.ano_referencia)
-            for row in db.query(
-                MedicaoIndicador.indicador_codigo, MedicaoIndicador.ano_referencia
-            )
+            (row.indicador_codigo, row.ano_referencia): row
+            for row in db.query(MedicaoIndicador)
             .filter(MedicaoIndicador.codigo_ibge == cod)
             .all()
         }
+        # Dado oficial entra como "validado" e substitui só o valor digitado ainda não conferido.
+        for ind_codigo, ano_ref, valor, fonte in listar_medicoes_oficiais(cod):
+            atual = existentes_mun.get((ind_codigo, ano_ref))
+            if atual is None or atual.status_workflow == STATUS_SEED_A_CONFIRMAR:
+                _upsert_medicao(db, cod, ind_codigo, ano_ref, valor, fonte)
+
         agora = datetime.now(timezone.utc)
         for ind_codigo, ano_ref, valor in gerar_medicoes_ano_base_seed(item):
-            if (ind_codigo, ano_ref) in existentes_mun:
+            if ind_codigo in indicadores_oficiais() or (ind_codigo, ano_ref) in existentes_mun:
                 continue
             meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
             db.add(
@@ -994,11 +999,11 @@ def benchmark_serie_historica(
     pop_min: int = Query(default=500000, ge=0),
     pop_max: int = Query(default=1000000, ge=1),
     ano_inicio: int = Query(default=2019, ge=2015, le=2030),
-    ano_fim: int = Query(default=2024, ge=2015, le=2030),
+    ano_fim: int = Query(default=2025, ge=2015, le=2030),
     ano_base: int = Query(default=ANO_BASE_POPULACAO_PADRAO, ge=2015, le=2035),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    """Retorna série histórica anual (2019–2024) com média/mediana da faixa e amostra exata por ano."""
+    """Retorna série histórica anual (2019–2025) com média/mediana da faixa e amostra exata por ano."""
     if indicador_codigo not in INDICADORES_PUBLICOS_META:
         raise HTTPException(status_code=404, detail="Indicador público não encontrado.")
     if pop_min > pop_max or ano_inicio > ano_fim:
