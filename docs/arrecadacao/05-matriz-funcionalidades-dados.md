@@ -1,0 +1,32 @@
+# 05 Funcionalidades e disponibilidade dos dados
+
+**Pronto:** dado oficial, conferido nas 33 cidades. **Parcial:** existe, com limite declarado. **Falta:** depende de pesquisa ou da SEFAZ.
+
+| Funcionalidade | Dado | Situação | Limite | Sprint |
+| :--- | :--- | :--- | :--- | :--- |
+| Painel executivo | DCA 2025 | Pronto | Dado anual | S1 |
+| Composição por tributo | DCA | Pronto | Feira de Santana e Belford Roxo não fecham com o total | S1 |
+| Evolução nominal | DCA 2019 a 2025 | Pronto | 2015 a 2018 só conferido em Joinville | S1 |
+| Evolução real | DCA e IPCA | Pronto | IPCA é nacional | S1 |
+| Receita por habitante, 2024 e 2025 | DCA e IBGE | Pronto | | S1 |
+| Receita por habitante, série | DCA e IBGE | Parcial | Censo quebra a série em 2022; 2023 não tem estimativa | S1 |
+| Joinville x mesmo porte | DCA | Pronto | 32 de 33 na COSIP | S1 |
+| ISS, IPTU, ITBI e taxas | DCA | Pronto | Taxas reúnem cobranças diferentes em cada cidade | S1 |
+| IRRF | DCA | Pronto | Só contexto | S1 |
+| COSIP, bruto e líquido | DCA | Pronto | Deduções muito diferentes entre cidades | S1 |
+| Fontes e qualidade | Lote de coleta | Pronto | | S1 |
+| Filtro por cidades ou faixa | DCA | Parcial | S1: só as 35 cidades do cadastro. O E02-A já tem 157, para a S2 | S1 e S2 |
+| Receita mensal | MSC | Parcial | Dezembro conferido nas 33; os outros meses, só em Joinville e Blumenau (E02-B) | S2 |
+| Corrente x dívida ativa, 2025 | MSC | Pronto | 32 de 33: Belford Roxo não fecha | S2 |
+| Saldo da dívida ativa de Joinville | DCA, Anexo I-AB | Pronto | Estoque bruto, sem dizer quanto é recuperável | S2 |
+| Comparação do saldo entre cidades | DCA, Anexo I-AB | Falta | Só 11 de 33 publicaram em 2025 | sem data |
+| Receita sobre o PIB | IBGE | Parcial | PIB sai com cerca de dois anos de atraso | S2 |
+| Receita por empresa ou emprego | CEMPRE e Ministério do Trabalho | Parcial | Aproximação, não contribuinte | S2 |
+| Alíquota informada de ISS | NFS-e | Parcial | 24 de 33 cidades; não prova a lei; quase nada cobre 2025 inteiro | S3 |
+| Alíquota legal com vigência | Leis municipais | Falta | Pesquisa lei a lei | S3 |
+| Valor e tipo das taxas | Leis municipais | Falta | Idem | S3 |
+| Lançado, pago, inadimplência, isenção | SEFAZ | Falta | Só totais, sem contribuinte | S4 |
+| Comparação dessas medidas com outras cidades | | Falta | Não há fonte nacional | sem data |
+| Carga legal por perfil equivalente | Leis e perfis | Falta | Depende de homologação | S5 |
+| Potencial tributário | Modelo estatístico | Falta | Depende de homologação | S5 |
+| Efeito de mudança de política | Painel longo | Falta | Exige método causal | S5 |

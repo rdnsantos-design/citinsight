@@ -1,0 +1,59 @@
+# 04 Plano de implementação por sprint
+
+Cada PR é pequeno, pode ser desfeito e só entra com aprovação. A S1 só começa depois da homologação deste plano.
+
+## S1: painel de arrecadação com dados oficiais
+
+Usa apenas DCA, população e IPCA. Não depende de legislação, NFS-e nem dados da SEFAZ.
+
+| PR | Entrega | Mexe no que existe? |
+| :--- | :--- | :--- |
+| 1 | Grupo de 33: inclui São José do Rio Preto no cadastro e na carga oficial; corrige textos e testes com 32 | Sim: medianas de receita, despesa, investimento e TI em "Comparar Cidades" |
+| 2 | Tabelas da S1, correspondência de contas, script e arquivo de receita de 2019 a 2025, com IPCA e população | Não |
+| 3 | Rotas `/api/v1/arrecadacao/...` com testes | Não |
+| 4 | Telas Resumo e Fontes e qualidade; novo item na barra lateral | Só o menu |
+| 5 | Telas Evolução e Comparar, com o filtro extraído de "Comparar Cidades" | Extração sem mudar comportamento |
+
+### O que cada tela mostra
+
+- **Resumo:** total por habitante, participação de cada tributo e quadro com ISS, IPTU, ITBI, IRRF e taxas: valor, posição, mediana, `n / N`. A COSIP fica em bloco próprio, com bruto e líquido. O IRRF traz a explicação de que não mede competitividade.
+- **Evolução:** 2019 a 2025, nominal ou a preços de 2025, no total ou por habitante, com a quebra da população do Censo marcada. A série por habitante mostra em cada ano qual população foi usada.
+- **Comparar:** cidades do mesmo porte, cidades escolhidas ou faixa de habitantes. Ausentes são listados com o motivo. Com menos de 17 cidades com dado, não há posição.
+- **Fontes e qualidade:** fonte, ano, data da coleta, cobertura por tributo e alertas do doc 03.
+
+Filtros comuns: município, período e tributo.
+
+### Fora da S1
+
+Meta, semáforo, recomendação, nota única, alíquota, perfil de empresa, receita por contribuinte, IA e envio para Gestão.
+
+## S2 a S5, em linhas gerais
+
+| Sprint | Entrega | Depende de |
+| :--- | :--- | :--- |
+| S2 | MSC mensal (principal, multas e dívida ativa), saldo da dívida ativa, indicadores econômicos, visão da Prefeita, filtro com as 157 cidades acima de 200 mil habitantes | Conferir os 12 meses de cada cidade; homologar as unidades de comparação |
+| S3 | Legislação e alíquotas com vigência, começando pelo piloto da metodologia (6 cidades) | Pesquisa lei a lei; revisão jurídica |
+| S4 | Investigação da causa e envio do gap para Gestão | Dados da SEFAZ (lançado, inadimplência, isenções); regra de homologação do gap |
+| S5 | Perfis equivalentes, cesta e simulações | Cesta, pesos e cobertura mínima homologados |
+
+Grupos personalizados salvos e comparação por semelhança econômica entram a partir da S2, quando houver indicadores econômicos.
+
+## Testes
+
+- **Correspondência de contas:** um caso por período (2019, 2022, 2025) com respostas reais reduzidas da API.
+- **Valores conhecidos:** os 231 valores do benchmark das 33 cidades e as posições do doc 03.
+- **Ausência:** Sorocaba sem COSIP devolve `null` com motivo, e `n = 32`.
+- **Conta zerada x conta ausente:** resultados diferentes.
+- **Grupo:** exatamente 33 códigos.
+- **Preços reais:** 2025 real igual ao nominal.
+- **Grupo pequeno:** com 16 cidades com dado, a posição volta `null`.
+- **Sem alvo:** nenhuma rota do módulo devolve `status_alvo`, P80 ou recomendação.
+- **Não regressão:** suíte atual inteira, `npm run lint` e `npm run build`. As telas são conferidas em cópia local, porque o frontend não tem testes automatizados.
+
+## Migração e volta atrás
+
+1. As tabelas novas nascem pelo `create_all` ao iniciar o servidor. Nenhuma tabela atual é alterada ou apagada.
+2. Antes do PR 1 e do PR 2 irem ao ar, criar uma cópia do banco (branch no Neon), como nas cargas anteriores.
+3. A carga é repetível: rodar duas vezes não duplica.
+4. Para desfazer: reverter o PR. As tabelas novas ficam sem uso; apagá-las é decisão separada.
+5. Erro só no dado: republicar o lote anterior.
