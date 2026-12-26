@@ -25,4 +25,5 @@ palavras: LGPD, privacidade, reconhecimento facial, câmera, vazamento, encarreg
 - Reconhecimento facial e assistentes de IA pedem relatório de impacto antes do uso, com prazo de guarda e regra de acesso escritos.
 
 ## Limites
+- A fonte não diz se o reconhecimento facial é permitido neste caso. Só a Pasta PGM pode dar essa resposta.
 - O guia orienta, e não obriga. A situação atual do edital não foi conferida: há notícia de mudança no plano que não abriu.
