@@ -15,7 +15,7 @@ import {
 } from '../services/api';
 import { gerarAuditoriaOnda1Local } from '../utils/benchmarkStats';
 
-const CACHE_KEY = 'citinsight_joinville_snapshot_v6';
+const CACHE_KEY = 'citinsight_joinville_snapshot_v7';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 
@@ -57,7 +57,7 @@ function loadLocalSnapshot(): CachedSnapshot {
     municipios: MUNICIPIOS_REFERENCIA,
     medicoes: gerarMedicoesCacheLocal(MUNICIPIOS_REFERENCIA),
     syncedAt:
-      'Base aberta consolidada (32 cidades 500k–1M IBGE 2024 · Siconfi · somente ano-base, a confirmar na fonte)',
+      'Base aberta consolidada (32 cidades 500k–1M IBGE 2024 · Siconfi · Inep · demais bases a confirmar na fonte)',
   };
 }
 

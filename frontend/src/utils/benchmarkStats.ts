@@ -468,7 +468,7 @@ export function calcularSerieHistoricaLocal(
   codigoBase: string,
   codigosPares: string[],
   anoInicio = 2019,
-  anoFim = 2024
+  anoFim = 2025
 ): PontoSerieHistorica[] {
   const codigosFaixa = new Set(municipiosFaixa.map((m) => m.codigo_ibge));
   const totalFaixa = municipiosFaixa.length;

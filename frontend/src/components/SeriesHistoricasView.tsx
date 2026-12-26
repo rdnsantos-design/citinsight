@@ -94,7 +94,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
         municipioBase?.codigo_ibge ?? '4209102',
         paresAtivos.map((p) => p.codigo_ibge),
         2019,
-        2024
+        2025
       ),
     [municipiosFaixa, medicoes, indicadorMeta, municipioBase, paresAtivos]
   );
@@ -160,7 +160,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Séries Históricas (2019–2024)
+            Séries Históricas (2019–2025)
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Evolução anual de {municipioBase?.nome ?? 'Joinville'} frente a pares e à faixa
@@ -414,7 +414,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
         </div>
       </section>
 
-      {/* Gráfico Recharts 2019-2024 */}
+      {/* Gráfico Recharts 2019-2025 */}
       <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
@@ -527,7 +527,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
           <h2 className="text-base font-semibold text-slate-900">
-            Tabela Anual Auditável (2019–2024)
+            Tabela Anual Auditável (2019–2025)
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Contagem exata de municípios (<span className="font-mono">n / N</span>) que entraram na

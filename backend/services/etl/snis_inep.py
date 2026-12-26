@@ -4,9 +4,9 @@ Estratégia híbrida e auditável:
 1. Prioriza arquivos oficiais em lote depositados em `dados_brutos/` (CSV ou XLSX):
    - `snis_saneamento.csv` / `snis_saneamento.xlsx`
    - `inep_ideb_municipios.csv` / `inep_ideb_municipios.xlsx`
-2. Caso algum arquivo local não esteja presente, utiliza a série consolidada de
-   referência oficial (SNIS/SINISA + INEP/IDEB) sinalizando explicitamente a
-   origem e o ano de referência em `origem_dado`.
+2. Sem arquivo local do SNIS, utiliza a série de referência e sinaliza a origem e o
+   ano em `origem_dado`. Sem arquivo local do IDEB, a nota fica nula: os valores
+   oficiais vêm de `backend/data/medicoes_oficiais.json`.
 3. Grava a camada Silver padronizada em:
    `dados_brutos/camada_silver_torre1_snis_inep.csv`
 """
@@ -35,7 +35,7 @@ LOCAL_INEP_CANDIDATES = [
     DADOS_BRUTOS_DIR / "inep_ideb_municipios.xlsx",
 ]
 
-# Série consolidada oficial de referência (SNIS 2022/2023 + INEP/IDEB 2023 rede municipal)
+# Série de referência digitada (SNIS 2022/2023), ainda não conferida na fonte,
 # utilizada exclusivamente como fallback documentado quando não há arquivo local em lote.
 REFERENCIA_SNIS_FALLBACK: dict[str, dict[str, Any]] = {
     "4209102": {  # Joinville (SC)
@@ -61,34 +61,6 @@ REFERENCIA_SNIS_FALLBACK: dict[str, dict[str, Any]] = {
     "4305108": {  # Caxias do Sul (RS)
         "cobertura_esgoto_pct": 53.5,
         "cobertura_agua_pct": 97.8,
-        "ano_fonte": 2023,
-    },
-}
-
-REFERENCIA_INEP_FALLBACK: dict[str, dict[str, Any]] = {
-    "4209102": {  # Joinville (SC)
-        "ideb_anos_iniciais": 6.9,
-        "ideb_anos_finais": 5.9,
-        "ano_fonte": 2023,
-    },
-    "4205407": {  # Florianópolis (SC)
-        "ideb_anos_iniciais": 6.5,
-        "ideb_anos_finais": 5.4,
-        "ano_fonte": 2023,
-    },
-    "4202404": {  # Blumenau (SC)
-        "ideb_anos_iniciais": 6.8,
-        "ideb_anos_finais": 5.8,
-        "ano_fonte": 2023,
-    },
-    "4113700": {  # Londrina (PR)
-        "ideb_anos_iniciais": 6.6,
-        "ideb_anos_finais": 5.5,
-        "ano_fonte": 2023,
-    },
-    "4305108": {  # Caxias do Sul (RS)
-        "ideb_anos_iniciais": 6.4,
-        "ideb_anos_finais": 5.3,
         "ano_fonte": 2023,
     },
 }
@@ -179,10 +151,9 @@ def executar_coleta_snis_inep(ano_referencia: int = 2023) -> dict[str, Any]:
             ideb_finais = inep_local[cod]["ideb_anos_finais"]
             origem_inep = f"Inep/IDEB (arquivo local: {nome_arq_inep})"
         else:
-            ref_inep = REFERENCIA_INEP_FALLBACK[cod]
-            ideb_iniciais = float(ref_inep["ideb_anos_iniciais"])
-            ideb_finais = float(ref_inep["ideb_anos_finais"])
-            origem_inep = f"Inep/IDEB {ref_inep['ano_fonte']} (fallback consolidado)"
+            ideb_iniciais = None
+            ideb_finais = None
+            origem_inep = "Inep/IDEB (sem arquivo local)"
 
         linhas.append(
             {
@@ -192,8 +163,8 @@ def executar_coleta_snis_inep(ano_referencia: int = 2023) -> dict[str, Any]:
                 "ano_referencia": ano_referencia,
                 "cobertura_esgoto_pct": round(cobertura_esgoto, 2),
                 "cobertura_agua_pct": round(cobertura_agua, 2),
-                "ideb_anos_iniciais": round(ideb_iniciais, 2),
-                "ideb_anos_finais": round(ideb_finais, 2),
+                "ideb_anos_iniciais": ideb_iniciais,
+                "ideb_anos_finais": ideb_finais,
                 "origem_dado": f"{origem_snis} | {origem_inep}",
             }
         )

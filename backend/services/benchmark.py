@@ -11,18 +11,20 @@ import math
 from statistics import median
 from typing import Any
 
+from .dados_oficiais import indicadores_oficiais, valor_oficial
+
 ANO_BASE_POPULACAO_PADRAO = 2024
 FONTE_POPULACAO_PADRAO = "IBGE (Tabela 6579 — Estimativa Populacional)"
 
 INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
     "RECEITA_ORCAMENTARIA_PER_CAPITA": {
-        "nome": "Receita Orçamentária per Capita",
+        "nome": "Receita Orçamentária Líquida per Capita",
         "torre": "torre1",
         "base_id": "siconfi",
         "ano_competencia_padrao": 2023,
         "unidade": "R$/hab",
         "menor_e_melhor": False,
-        "fonte_padrao": "Siconfi (DCA Anexo I-C) + IBGE",
+        "fonte_padrao": "Siconfi (DCA Anexo I-C, receita líquida) + IBGE",
     },
     "DESPESA_EMPENHADA_PER_CAPITA": {
         "nome": "Despesa Empenhada per Capita",
@@ -55,7 +57,7 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
         "nome": "IDEB — Anos Iniciais (Rede Municipal)",
         "torre": "torre1",
         "base_id": "inep_ideb",
-        "ano_competencia_padrao": 2023,
+        "ano_competencia_padrao": 2025,
         "unidade": "pontos",
         "menor_e_melhor": False,
         "fonte_padrao": "Inep / MEC",
@@ -64,7 +66,7 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
         "nome": "IDEB — Anos Finais (Rede Municipal)",
         "torre": "torre1",
         "base_id": "inep_ideb",
-        "ano_competencia_padrao": 2023,
+        "ano_competencia_padrao": 2025,
         "unidade": "pontos",
         "menor_e_melhor": False,
         "fonte_padrao": "Inep / MEC",
@@ -226,15 +228,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": True,
         "populacao_2024": 654888,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 7192.4,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6785.1,
-            "INVESTIMENTO_PER_CAPITA": 812.6,
             "COLETA_ESGOTO_PCT": 50.8,
-            "IDEB_ANOS_INICIAIS": 6.9,
-            "IDEB_ANOS_FINAIS": 5.9,
             "COBERTURA_ATENCAO_BASICA_PCT": 76.1,
             "INDICE_TRANSPARENCIA_TCESC": 94.2,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.48,
             "ANATEL_SCM_POR_100_HAB": 37.96,
             "ANATEL_SMP_POR_100_HAB": 121.91,
             "REDESIM_TEMPO_ABERTURA_HORAS": 14.5,
@@ -247,15 +243,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 576361,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 8045.2,
-            "DESPESA_EMPENHADA_PER_CAPITA": 7612.8,
-            "INVESTIMENTO_PER_CAPITA": 894.3,
             "COLETA_ESGOTO_PCT": 64.2,
-            "IDEB_ANOS_INICIAIS": 6.5,
-            "IDEB_ANOS_FINAIS": 5.4,
             "COBERTURA_ATENCAO_BASICA_PCT": 89.4,
             "INDICE_TRANSPARENCIA_TCESC": 91.8,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 2.15,
             "ANATEL_SCM_POR_100_HAB": 45.32,
             "ANATEL_SMP_POR_100_HAB": 135.7,
             "REDESIM_TEMPO_ABERTURA_HORAS": 11.2,
@@ -268,15 +258,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 577318,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6190.3,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5940.1,
-            "INVESTIMENTO_PER_CAPITA": 618.4,
             "COLETA_ESGOTO_PCT": 91.4,
-            "IDEB_ANOS_INICIAIS": 6.6,
-            "IDEB_ANOS_FINAIS": 5.5,
             "COBERTURA_ATENCAO_BASICA_PCT": 78.5,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.18,
             "ANATEL_SCM_POR_100_HAB": 37.22,
             "ANATEL_SMP_POR_100_HAB": 121.68,
             "REDESIM_TEMPO_ABERTURA_HORAS": 19.4,
@@ -289,15 +273,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 724756,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 7890.5,
-            "DESPESA_EMPENHADA_PER_CAPITA": 7410.2,
-            "INVESTIMENTO_PER_CAPITA": 920.4,
             "COLETA_ESGOTO_PCT": 97.6,
-            "IDEB_ANOS_INICIAIS": 6.7,
-            "IDEB_ANOS_FINAIS": 5.7,
             "COBERTURA_ATENCAO_BASICA_PCT": 74.2,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.82,
             "ANATEL_SCM_POR_100_HAB": 42.1,
             "ANATEL_SMP_POR_100_HAB": 129.4,
             "REDESIM_TEMPO_ABERTURA_HORAS": 13.8,
@@ -310,15 +288,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 757459,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6640.8,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6310.4,
-            "INVESTIMENTO_PER_CAPITA": 745.0,
             "COLETA_ESGOTO_PCT": 98.1,
-            "IDEB_ANOS_INICIAIS": 6.4,
-            "IDEB_ANOS_FINAIS": None,
             "COBERTURA_ATENCAO_BASICA_PCT": 69.8,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.35,
             "ANATEL_SCM_POR_100_HAB": 38.9,
             "ANATEL_SMP_POR_100_HAB": 124.2,
             "REDESIM_TEMPO_ABERTURA_HORAS": 16.2,
@@ -331,15 +303,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 728400,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6920.1,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6595.0,
-            "INVESTIMENTO_PER_CAPITA": 710.2,
             "COLETA_ESGOTO_PCT": 96.4,
-            "IDEB_ANOS_INICIAIS": 6.2,
-            "IDEB_ANOS_FINAIS": 5.3,
             "COBERTURA_ATENCAO_BASICA_PCT": 71.5,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": None,
             "ANATEL_SCM_POR_100_HAB": 41.05,
             "ANATEL_SMP_POR_100_HAB": 131.6,
             "REDESIM_TEMPO_ABERTURA_HORAS": 17.1,
@@ -352,15 +318,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 754954,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6410.6,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6120.3,
-            "INVESTIMENTO_PER_CAPITA": 690.8,
             "COLETA_ESGOTO_PCT": 96.8,
-            "IDEB_ANOS_INICIAIS": 6.6,
-            "IDEB_ANOS_FINAIS": 5.6,
             "COBERTURA_ATENCAO_BASICA_PCT": 80.3,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.29,
             "ANATEL_SCM_POR_100_HAB": 36.4,
             "ANATEL_SMP_POR_100_HAB": 127.1,
             "REDESIM_TEMPO_ABERTURA_HORAS": 15.6,
@@ -373,15 +333,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 565764,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5980.4,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5740.8,
-            "INVESTIMENTO_PER_CAPITA": 540.5,
             "COLETA_ESGOTO_PCT": 88.2,
-            "IDEB_ANOS_INICIAIS": 6.1,
-            "IDEB_ANOS_FINAIS": 5.1,
             "COBERTURA_ATENCAO_BASICA_PCT": 77.9,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.04,
             "ANATEL_SCM_POR_100_HAB": 35.8,
             "ANATEL_SMP_POR_100_HAB": 119.5,
             "REDESIM_TEMPO_ABERTURA_HORAS": 21.3,
@@ -394,15 +348,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 954537,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6280.9,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6090.2,
-            "INVESTIMENTO_PER_CAPITA": 585.4,
             "COLETA_ESGOTO_PCT": 82.9,
-            "IDEB_ANOS_INICIAIS": 6.0,
-            "IDEB_ANOS_FINAIS": 5.2,
             "COBERTURA_ATENCAO_BASICA_PCT": 82.4,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.12,
             "ANATEL_SCM_POR_100_HAB": 34.7,
             "ANATEL_SMP_POR_100_HAB": 122.8,
             "REDESIM_TEMPO_ABERTURA_HORAS": 18.4,
@@ -415,15 +363,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 628849,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5840.2,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5610.5,
-            "INVESTIMENTO_PER_CAPITA": 612.0,
             "COLETA_ESGOTO_PCT": 63.1,
-            "IDEB_ANOS_INICIAIS": 5.5,
-            "IDEB_ANOS_FINAIS": None,
             "COBERTURA_ATENCAO_BASICA_PCT": 86.2,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": None,
             "ANATEL_SCM_POR_100_HAB": 31.4,
             "ANATEL_SMP_POR_100_HAB": 118.2,
             "REDESIM_TEMPO_ABERTURA_HORAS": 16.9,
@@ -436,11 +378,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "AL",
         "is_principal": False,
         "populacao_2024": 994464,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 4815.6,
-            "DESPESA_EMPENHADA_PER_CAPITA": 4592.3,
-            "INVESTIMENTO_PER_CAPITA": 528.4,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3304904",
@@ -448,11 +386,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RJ",
         "is_principal": False,
         "populacao_2024": 960631,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 2690.4,
-            "DESPESA_EMPENHADA_PER_CAPITA": 2580.1,
-            "INVESTIMENTO_PER_CAPITA": 245.8,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "2211001",
@@ -460,11 +394,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "PI",
         "is_principal": False,
         "populacao_2024": 902644,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5120.8,
-            "DESPESA_EMPENHADA_PER_CAPITA": 4910.4,
-            "INVESTIMENTO_PER_CAPITA": 462.7,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "2507507",
@@ -472,11 +402,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "PB",
         "is_principal": False,
         "populacao_2024": 888679,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 4980.3,
-            "DESPESA_EMPENHADA_PER_CAPITA": 4725.9,
-            "INVESTIMENTO_PER_CAPITA": 512.0,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3301702",
@@ -484,11 +410,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RJ",
         "is_principal": False,
         "populacao_2024": 866347,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5490.2,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5210.6,
-            "INVESTIMENTO_PER_CAPITA": 495.3,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3303500",
@@ -496,11 +418,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RJ",
         "is_principal": False,
         "populacao_2024": 843046,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 3420.5,
-            "DESPESA_EMPENHADA_PER_CAPITA": 3240.8,
-            "INVESTIMENTO_PER_CAPITA": 362.1,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3548708",
@@ -508,11 +426,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "SP",
         "is_principal": False,
         "populacao_2024": 840499,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 7412.6,
-            "DESPESA_EMPENHADA_PER_CAPITA": 7105.4,
-            "INVESTIMENTO_PER_CAPITA": 738.9,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "2408102",
@@ -520,11 +434,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RN",
         "is_principal": False,
         "populacao_2024": 785368,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5340.7,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5112.4,
-            "INVESTIMENTO_PER_CAPITA": 448.2,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3547809",
@@ -532,11 +442,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "SP",
         "is_principal": False,
         "populacao_2024": 778711,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6895.4,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6582.1,
-            "INVESTIMENTO_PER_CAPITA": 764.5,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3534401",
@@ -544,11 +450,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "SP",
         "is_principal": False,
         "populacao_2024": 756952,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 7680.2,
-            "DESPESA_EMPENHADA_PER_CAPITA": 7215.8,
-            "INVESTIMENTO_PER_CAPITA": 842.0,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "2607901",
@@ -556,11 +458,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "PE",
         "is_principal": False,
         "populacao_2024": 683285,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 3690.1,
-            "DESPESA_EMPENHADA_PER_CAPITA": 3512.7,
-            "INVESTIMENTO_PER_CAPITA": 384.6,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "5103403",
@@ -568,11 +466,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "MT",
         "is_principal": False,
         "populacao_2024": 682932,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6310.4,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6085.2,
-            "INVESTIMENTO_PER_CAPITA": 592.3,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "2910800",
@@ -580,11 +474,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "BA",
         "is_principal": False,
         "populacao_2024": 657948,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 3890.6,
-            "DESPESA_EMPENHADA_PER_CAPITA": 3715.2,
-            "INVESTIMENTO_PER_CAPITA": 410.8,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3118601",
@@ -592,11 +482,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "MG",
         "is_principal": False,
         "populacao_2024": 649975,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6125.9,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5840.3,
-            "INVESTIMENTO_PER_CAPITA": 645.1,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3205002",
@@ -604,11 +490,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "ES",
         "is_principal": False,
         "populacao_2024": 572274,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5940.5,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5618.0,
-            "INVESTIMENTO_PER_CAPITA": 785.4,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "5201405",
@@ -616,11 +498,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "GO",
         "is_principal": False,
         "populacao_2024": 550925,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 4380.2,
-            "DESPESA_EMPENHADA_PER_CAPITA": 4195.6,
-            "INVESTIMENTO_PER_CAPITA": 518.9,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3301009",
@@ -628,11 +506,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RJ",
         "is_principal": False,
         "populacao_2024": 519011,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6480.3,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6140.5,
-            "INVESTIMENTO_PER_CAPITA": 620.4,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3300456",
@@ -640,11 +514,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RJ",
         "is_principal": False,
         "populacao_2024": 518263,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 2840.7,
-            "DESPESA_EMPENHADA_PER_CAPITA": 2710.2,
-            "INVESTIMENTO_PER_CAPITA": 275.6,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3303302",
@@ -652,11 +522,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RJ",
         "is_principal": False,
         "populacao_2024": 516720,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 11240.8,
-            "DESPESA_EMPENHADA_PER_CAPITA": 10380.4,
-            "INVESTIMENTO_PER_CAPITA": 1490.2,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "1100205",
@@ -664,11 +530,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RO",
         "is_principal": False,
         "populacao_2024": 514873,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5210.4,
-            "DESPESA_EMPENHADA_PER_CAPITA": 4965.8,
-            "INVESTIMENTO_PER_CAPITA": 568.0,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "1500800",
@@ -676,11 +538,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "PA",
         "is_principal": False,
         "populacao_2024": 507838,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 3285.1,
-            "DESPESA_EMPENHADA_PER_CAPITA": 3110.4,
-            "INVESTIMENTO_PER_CAPITA": 395.2,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3205200",
@@ -688,11 +546,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "ES",
         "is_principal": False,
         "populacao_2024": 502899,
-        "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 5620.9,
-            "DESPESA_EMPENHADA_PER_CAPITA": 5290.3,
-            "INVESTIMENTO_PER_CAPITA": 712.8,
-        },
+        "medicoes": {},
     },
     # --- Pares regionais do Sul abaixo de 500 mil hab. (preservam o benchmark original) ---
     {
@@ -702,15 +556,9 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 380597,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6814.9,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6490.5,
-            "INVESTIMENTO_PER_CAPITA": 685.2,
             "COLETA_ESGOTO_PCT": 48.6,
-            "IDEB_ANOS_INICIAIS": 6.8,
-            "IDEB_ANOS_FINAIS": 5.8,
             "COBERTURA_ATENCAO_BASICA_PCT": 81.2,
             "INDICE_TRANSPARENCIA_TCESC": 92.6,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.32,
             "ANATEL_SCM_POR_100_HAB": 40.15,
             "ANATEL_SMP_POR_100_HAB": 125.3,
             "REDESIM_TEMPO_ABERTURA_HORAS": 16.8,
@@ -723,21 +571,25 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "is_principal": False,
         "populacao_2024": 464215,
         "medicoes": {
-            "RECEITA_ORCAMENTARIA_PER_CAPITA": 6542.7,
-            "DESPESA_EMPENHADA_PER_CAPITA": 6280.4,
-            "INVESTIMENTO_PER_CAPITA": 642.0,
             "COLETA_ESGOTO_PCT": 53.5,
-            "IDEB_ANOS_INICIAIS": 6.4,
-            "IDEB_ANOS_FINAIS": 5.3,
             "COBERTURA_ATENCAO_BASICA_PCT": 74.8,
             "INDICE_TRANSPARENCIA_TCESC": None,
-            "PCT_DESPESA_TI_SUBFUNCAO_126": 1.24,
             "ANATEL_SCM_POR_100_HAB": 38.0,
             "ANATEL_SMP_POR_100_HAB": 126.95,
             "REDESIM_TEMPO_ABERTURA_HORAS": 17.6,
         },
     },
 ]
+
+# Receita, despesa, investimento, TI e IDEB vêm de `backend/data/medicoes_oficiais.json`.
+# `None` = a fonte oficial não traz o dado do município.
+for _item in MUNICIPIOS_PUBLICOS_SEED:
+    for _indicador in sorted(indicadores_oficiais() & INDICADORES_PUBLICOS_META.keys()):
+        _item["medicoes"][_indicador] = valor_oficial(
+            _item["codigo_ibge"],
+            _indicador,
+            int(INDICADORES_PUBLICOS_META[_indicador]["ano_competencia_padrao"]),
+        )
 
 # Marca as medições digitadas no seed: referência inicial ainda não conferida no arquivo oficial.
 # A ingestão oficial (ETL) sobrescreve o registro e grava "validado".
@@ -1073,9 +925,9 @@ def calcular_serie_historica(
     codigo_base: str,
     codigos_pares: list[str] | None = None,
     ano_inicio: int = 2019,
-    ano_fim: int = 2024,
+    ano_fim: int = 2025,
 ) -> dict[str, Any]:
-    """Calcula a evolução histórica anual (2019–2024) preservando lacunas oficiais sem interpolar."""
+    """Calcula a evolução histórica anual (2019–2025) preservando lacunas oficiais sem interpolar."""
     meta = INDICADORES_PUBLICOS_META.get(indicador_codigo)
     if meta is None:
         raise ValueError(f"Indicador público desconhecido: {indicador_codigo}")

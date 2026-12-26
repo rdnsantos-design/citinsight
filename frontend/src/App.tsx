@@ -394,7 +394,7 @@ function AppShell() {
                   [
                     { id: 'nacional', label: 'Benchmarking Nacional' },
                     { id: 'eficiencia', label: 'Eficiência do Gasto (Proxy)' },
-                    { id: 'series', label: 'Séries Históricas (2019–2024)' },
+                    { id: 'series', label: 'Séries Históricas (2019–2025)' },
                     { id: 'duas_torres', label: 'Visão Geral (Duas Torres)' },
                   ] as const
                 ).map((tab) => (

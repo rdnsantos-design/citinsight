@@ -1,3 +1,4 @@
+import medicoesOficiais from '../../../backend/data/medicoes_oficiais.json';
 import type { ApiMedicao, ApiMunicipio } from '../services/api';
 
 export type TorreId = 'torre1' | 'torre2';
@@ -236,10 +237,10 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     key: 'receita_per_capita',
     codigoApi: 'RECEITA_ORCAMENTARIA_PER_CAPITA',
     baseId: 'siconfi',
-    label: 'Receita Orçamentária per Capita',
+    label: 'Receita Orçamentária Líquida per Capita',
     shortLabel: 'Receita/hab',
     torre: 'torre1',
-    fonte: 'Siconfi (DCA Anexo I-C) + IBGE',
+    fonte: 'Siconfi (DCA Anexo I-C, receita líquida) + IBGE',
     anoCompetencia: 2023,
     competenciaLabel: 'Exercício 2023',
     unidade: 'R$/hab',
@@ -293,8 +294,8 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     shortLabel: 'IDEB Iniciais',
     torre: 'torre1',
     fonte: 'Inep / MEC',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Edição 2023',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Edição 2025',
     unidade: 'pontos',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
@@ -306,8 +307,8 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     shortLabel: 'IDEB Finais',
     torre: 'torre1',
     fonte: 'Inep / MEC',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Edição 2023',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Edição 2025',
     unidade: 'pontos',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
@@ -396,9 +397,20 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
   },
 ];
 
+// Receita, despesa, investimento, TI e IDEB vêm do mesmo arquivo oficial que o backend usa.
+type CampoOficial =
+  | 'receita_per_capita'
+  | 'despesa_per_capita'
+  | 'investimento_per_capita'
+  | 'pct_despesa_ti_126'
+  | 'despesa_ti_per_capita'
+  | 'ideb_anos_iniciais'
+  | 'ideb_anos_finais';
+type MunicipioBase = Omit<MunicipioBenchmark, CampoOficial>;
+
 // Base consolidada exclusivamente com fontes públicas/abertas (IBGE Tabela 6579 ano-base 2024).
 // Campos `null` preservam transparência real quando uma base pública não cobre o município.
-export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
+const MUNICIPIOS_BASE: MunicipioBase[] = [
   {
     codigo_ibge: '4209102',
     nome: 'Joinville',
@@ -406,17 +418,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: true,
     populacao_estimada: 654888,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 7192.4,
-    despesa_per_capita: 6785.1,
-    investimento_per_capita: 812.6,
-    pct_despesa_ti_126: 1.48,
-    despesa_ti_per_capita: 100.42,
     banda_larga_fixa_scm_100hab: 37.96,
     banda_larga_movel_smp_100hab: 121.91,
     tempo_abertura_empresas_horas: 14.5,
     coleta_esgoto_pct: 50.8,
-    ideb_anos_iniciais: 6.9,
-    ideb_anos_finais: 5.9,
     cobertura_atencao_basica_pct: 76.1,
     indice_transparencia_tcesc: 94.2,
   },
@@ -427,17 +432,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 576361,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 8045.2,
-    despesa_per_capita: 7612.8,
-    investimento_per_capita: 894.3,
-    pct_despesa_ti_126: 2.15,
-    despesa_ti_per_capita: 163.68,
     banda_larga_fixa_scm_100hab: 45.32,
     banda_larga_movel_smp_100hab: 135.7,
     tempo_abertura_empresas_horas: 11.2,
     coleta_esgoto_pct: 64.2,
-    ideb_anos_iniciais: 6.5,
-    ideb_anos_finais: 5.4,
     cobertura_atencao_basica_pct: 89.4,
     indice_transparencia_tcesc: 91.8,
   },
@@ -448,17 +446,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 577318,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6190.3,
-    despesa_per_capita: 5940.1,
-    investimento_per_capita: 618.4,
-    pct_despesa_ti_126: 1.18,
-    despesa_ti_per_capita: 70.09,
     banda_larga_fixa_scm_100hab: 37.22,
     banda_larga_movel_smp_100hab: 121.68,
     tempo_abertura_empresas_horas: 19.4,
     coleta_esgoto_pct: 91.4,
-    ideb_anos_iniciais: 6.6,
-    ideb_anos_finais: 5.5,
     cobertura_atencao_basica_pct: 78.5,
     indice_transparencia_tcesc: null,
   },
@@ -469,17 +460,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 724756,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 7890.5,
-    despesa_per_capita: 7410.2,
-    investimento_per_capita: 920.4,
-    pct_despesa_ti_126: 1.82,
-    despesa_ti_per_capita: 134.86,
     banda_larga_fixa_scm_100hab: 42.1,
     banda_larga_movel_smp_100hab: 129.4,
     tempo_abertura_empresas_horas: 13.8,
     coleta_esgoto_pct: 97.6,
-    ideb_anos_iniciais: 6.7,
-    ideb_anos_finais: 5.7,
     cobertura_atencao_basica_pct: 74.2,
     indice_transparencia_tcesc: null,
   },
@@ -490,17 +474,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 757459,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6640.8,
-    despesa_per_capita: 6310.4,
-    investimento_per_capita: 745.0,
-    pct_despesa_ti_126: 1.35,
-    despesa_ti_per_capita: 85.19,
     banda_larga_fixa_scm_100hab: 38.9,
     banda_larga_movel_smp_100hab: 124.2,
     tempo_abertura_empresas_horas: 16.2,
     coleta_esgoto_pct: 98.1,
-    ideb_anos_iniciais: 6.4,
-    ideb_anos_finais: null,
     cobertura_atencao_basica_pct: 69.8,
     indice_transparencia_tcesc: null,
   },
@@ -511,17 +488,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 728400,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6920.1,
-    despesa_per_capita: 6595.0,
-    investimento_per_capita: 710.2,
-    pct_despesa_ti_126: null,
-    despesa_ti_per_capita: null,
     banda_larga_fixa_scm_100hab: 41.05,
     banda_larga_movel_smp_100hab: 131.6,
     tempo_abertura_empresas_horas: 17.1,
     coleta_esgoto_pct: 96.4,
-    ideb_anos_iniciais: 6.2,
-    ideb_anos_finais: 5.3,
     cobertura_atencao_basica_pct: 71.5,
     indice_transparencia_tcesc: null,
   },
@@ -532,17 +502,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 754954,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6410.6,
-    despesa_per_capita: 6120.3,
-    investimento_per_capita: 690.8,
-    pct_despesa_ti_126: 1.29,
-    despesa_ti_per_capita: 78.95,
     banda_larga_fixa_scm_100hab: 36.4,
     banda_larga_movel_smp_100hab: 127.1,
     tempo_abertura_empresas_horas: 15.6,
     coleta_esgoto_pct: 96.8,
-    ideb_anos_iniciais: 6.6,
-    ideb_anos_finais: 5.6,
     cobertura_atencao_basica_pct: 80.3,
     indice_transparencia_tcesc: null,
   },
@@ -553,17 +516,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 565764,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 5980.4,
-    despesa_per_capita: 5740.8,
-    investimento_per_capita: 540.5,
-    pct_despesa_ti_126: 1.04,
-    despesa_ti_per_capita: 59.7,
     banda_larga_fixa_scm_100hab: 35.8,
     banda_larga_movel_smp_100hab: 119.5,
     tempo_abertura_empresas_horas: 21.3,
     coleta_esgoto_pct: 88.2,
-    ideb_anos_iniciais: 6.1,
-    ideb_anos_finais: 5.1,
     cobertura_atencao_basica_pct: 77.9,
     indice_transparencia_tcesc: null,
   },
@@ -574,17 +530,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 954537,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6280.9,
-    despesa_per_capita: 6090.2,
-    investimento_per_capita: 585.4,
-    pct_despesa_ti_126: 1.12,
-    despesa_ti_per_capita: 68.21,
     banda_larga_fixa_scm_100hab: 34.7,
     banda_larga_movel_smp_100hab: 122.8,
     tempo_abertura_empresas_horas: 18.4,
     coleta_esgoto_pct: 82.9,
-    ideb_anos_iniciais: 6.0,
-    ideb_anos_finais: 5.2,
     cobertura_atencao_basica_pct: 82.4,
     indice_transparencia_tcesc: null,
   },
@@ -595,64 +544,50 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 628849,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 5840.2,
-    despesa_per_capita: 5610.5,
-    investimento_per_capita: 612.0,
-    pct_despesa_ti_126: null,
-    despesa_ti_per_capita: null,
     banda_larga_fixa_scm_100hab: 31.4,
     banda_larga_movel_smp_100hab: 118.2,
     tempo_abertura_empresas_horas: 16.9,
     coleta_esgoto_pct: 63.1,
-    ideb_anos_iniciais: 5.5,
-    ideb_anos_finais: null,
     cobertura_atencao_basica_pct: 86.2,
     indice_transparencia_tcesc: null,
   },
-  // Demais 21 municípios brasileiros da faixa 500 mil – 1 milhão hab. (IBGE 2024 + Siconfi DCA 2023).
+  // Demais 21 municípios brasileiros da faixa 500 mil – 1 milhão hab. (IBGE 2024).
   // Demais bases permanecem explicitamente nulas até ingestão oficial (sem mascarar lacunas).
   ...[
-    ['2704302', 'Maceió', 'AL', 994464, 4815.6, 4592.3, 528.4],
-    ['3304904', 'São Gonçalo', 'RJ', 960631, 2690.4, 2580.1, 245.8],
-    ['2211001', 'Teresina', 'PI', 902644, 5120.8, 4910.4, 462.7],
-    ['2507507', 'João Pessoa', 'PB', 888679, 4980.3, 4725.9, 512.0],
-    ['3301702', 'Duque de Caxias', 'RJ', 866347, 5490.2, 5210.6, 495.3],
-    ['3303500', 'Nova Iguaçu', 'RJ', 843046, 3420.5, 3240.8, 362.1],
-    ['3548708', 'São Bernardo do Campo', 'SP', 840499, 7412.6, 7105.4, 738.9],
-    ['2408102', 'Natal', 'RN', 785368, 5340.7, 5112.4, 448.2],
-    ['3547809', 'Santo André', 'SP', 778711, 6895.4, 6582.1, 764.5],
-    ['3534401', 'Osasco', 'SP', 756952, 7680.2, 7215.8, 842.0],
-    ['2607901', 'Jaboatão dos Guararapes', 'PE', 683285, 3690.1, 3512.7, 384.6],
-    ['5103403', 'Cuiabá', 'MT', 682932, 6310.4, 6085.2, 592.3],
-    ['2910800', 'Feira de Santana', 'BA', 657948, 3890.6, 3715.2, 410.8],
-    ['3118601', 'Contagem', 'MG', 649975, 6125.9, 5840.3, 645.1],
-    ['3205002', 'Serra', 'ES', 572274, 5940.5, 5618.0, 785.4],
-    ['5201405', 'Aparecida de Goiânia', 'GO', 550925, 4380.2, 4195.6, 518.9],
-    ['3301009', 'Campos dos Goytacazes', 'RJ', 519011, 6480.3, 6140.5, 620.4],
-    ['3300456', 'Belford Roxo', 'RJ', 518263, 2840.7, 2710.2, 275.6],
-    ['3303302', 'Niterói', 'RJ', 516720, 11240.8, 10380.4, 1490.2],
-    ['1100205', 'Porto Velho', 'RO', 514873, 5210.4, 4965.8, 568.0],
-    ['1500800', 'Ananindeua', 'PA', 507838, 3285.1, 3110.4, 395.2],
-    ['3205200', 'Vila Velha', 'ES', 502899, 5620.9, 5290.3, 712.8],
+    ['2704302', 'Maceió', 'AL', 994464],
+    ['3304904', 'São Gonçalo', 'RJ', 960631],
+    ['2211001', 'Teresina', 'PI', 902644],
+    ['2507507', 'João Pessoa', 'PB', 888679],
+    ['3301702', 'Duque de Caxias', 'RJ', 866347],
+    ['3303500', 'Nova Iguaçu', 'RJ', 843046],
+    ['3548708', 'São Bernardo do Campo', 'SP', 840499],
+    ['2408102', 'Natal', 'RN', 785368],
+    ['3547809', 'Santo André', 'SP', 778711],
+    ['3534401', 'Osasco', 'SP', 756952],
+    ['2607901', 'Jaboatão dos Guararapes', 'PE', 683285],
+    ['5103403', 'Cuiabá', 'MT', 682932],
+    ['2910800', 'Feira de Santana', 'BA', 657948],
+    ['3118601', 'Contagem', 'MG', 649975],
+    ['3205002', 'Serra', 'ES', 572274],
+    ['5201405', 'Aparecida de Goiânia', 'GO', 550925],
+    ['3301009', 'Campos dos Goytacazes', 'RJ', 519011],
+    ['3300456', 'Belford Roxo', 'RJ', 518263],
+    ['3303302', 'Niterói', 'RJ', 516720],
+    ['1100205', 'Porto Velho', 'RO', 514873],
+    ['1500800', 'Ananindeua', 'PA', 507838],
+    ['3205200', 'Vila Velha', 'ES', 502899],
   ].map(
-    ([cod, nome, uf, pop, rec, desp, inv]): MunicipioBenchmark => ({
+    ([cod, nome, uf, pop]): MunicipioBase => ({
       codigo_ibge: cod as string,
       nome: nome as string,
       uf: uf as string,
       is_principal: false,
       populacao_estimada: pop as number,
       ano_populacao_ibge: 2024,
-      receita_per_capita: rec as number,
-      despesa_per_capita: desp as number,
-      investimento_per_capita: inv as number,
-      pct_despesa_ti_126: null,
-      despesa_ti_per_capita: null,
       banda_larga_fixa_scm_100hab: null,
       banda_larga_movel_smp_100hab: null,
       tempo_abertura_empresas_horas: null,
       coleta_esgoto_pct: null,
-      ideb_anos_iniciais: null,
-      ideb_anos_finais: null,
       cobertura_atencao_basica_pct: null,
       indice_transparencia_tcesc: null,
     })
@@ -664,17 +599,10 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 380597,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6814.9,
-    despesa_per_capita: 6490.5,
-    investimento_per_capita: 685.2,
-    pct_despesa_ti_126: 1.32,
-    despesa_ti_per_capita: 85.67,
     banda_larga_fixa_scm_100hab: 40.15,
     banda_larga_movel_smp_100hab: 125.3,
     tempo_abertura_empresas_horas: 16.8,
     coleta_esgoto_pct: 48.6,
-    ideb_anos_iniciais: 6.8,
-    ideb_anos_finais: 5.8,
     cobertura_atencao_basica_pct: 81.2,
     indice_transparencia_tcesc: 92.6,
   },
@@ -685,21 +613,33 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = [
     is_principal: false,
     populacao_estimada: 464215,
     ano_populacao_ibge: 2024,
-    receita_per_capita: 6542.7,
-    despesa_per_capita: 6280.4,
-    investimento_per_capita: 642.0,
-    pct_despesa_ti_126: 1.24,
-    despesa_ti_per_capita: 77.88,
     banda_larga_fixa_scm_100hab: 38.0,
     banda_larga_movel_smp_100hab: 126.95,
     tempo_abertura_empresas_horas: 17.6,
     coleta_esgoto_pct: 53.5,
-    ideb_anos_iniciais: 6.4,
-    ideb_anos_finais: 5.3,
     cobertura_atencao_basica_pct: 74.8,
     indice_transparencia_tcesc: null,
   },
 ];
+
+/** Valor oficial do ano; `null` quando a fonte não traz o dado do município. */
+function valorOficial(codigoIbge: string, indicador: string, ano: number): number | null {
+  const porIndicador = (
+    medicoesOficiais.medicoes as Record<string, Record<string, Record<string, number | null>>>
+  )[codigoIbge];
+  return porIndicador?.[indicador]?.[String(ano)] ?? null;
+}
+
+export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = MUNICIPIOS_BASE.map((m) => ({
+  ...m,
+  receita_per_capita: valorOficial(m.codigo_ibge, 'RECEITA_ORCAMENTARIA_PER_CAPITA', 2023),
+  despesa_per_capita: valorOficial(m.codigo_ibge, 'DESPESA_EMPENHADA_PER_CAPITA', 2023),
+  investimento_per_capita: valorOficial(m.codigo_ibge, 'INVESTIMENTO_PER_CAPITA', 2023),
+  pct_despesa_ti_126: valorOficial(m.codigo_ibge, 'PCT_DESPESA_TI_SUBFUNCAO_126', 2023),
+  despesa_ti_per_capita: valorOficial(m.codigo_ibge, 'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA', 2023),
+  ideb_anos_iniciais: valorOficial(m.codigo_ibge, 'IDEB_ANOS_INICIAIS', 2025),
+  ideb_anos_finais: valorOficial(m.codigo_ibge, 'IDEB_ANOS_FINAIS', 2025),
+}));
 
 export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
   {
@@ -714,7 +654,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Elevar investimento municipal per capita para obras de drenagem e mobilidade',
         indicador_codigo: 'INVESTIMENTO_PER_CAPITA',
         torre: 'torre1',
-        valor_atual: 812.6,
+        valor_atual: 427.27,
         meta: 900.0,
         unidade: 'R$/hab',
         fonte: 'Siconfi (DCA Anexo I-D)',
@@ -738,7 +678,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Manter liderança estadual no IDEB dos Anos Iniciais da rede municipal',
         indicador_codigo: 'IDEB_ANOS_INICIAIS',
         torre: 'torre1',
-        valor_atual: 6.9,
+        valor_atual: 7.1,
         meta: 7.0,
         unidade: 'pontos',
         fonte: 'INEP / MEC',
@@ -758,7 +698,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Aumentar participação da Subfunção 126 (TI) no orçamento empenhado',
         indicador_codigo: 'PCT_DESPESA_TI_SUBFUNCAO_126',
         torre: 'torre2',
-        valor_atual: 1.48,
+        valor_atual: 0.3618,
         meta: 2.2,
         unidade: '% da despesa',
         fonte: 'Siconfi (DCA Anexo I-E)',
@@ -812,7 +752,8 @@ export function classificarStatusKr(kr: KeyResult): OkrStatus {
 }
 
 /**
- * Medições locais de contingência (API indisponível): somente o ano-base de cada indicador.
+ * Medições locais de contingência (API indisponível): ano-base de cada indicador e, onde há
+ * arquivo oficial, os demais anos publicados.
  * Anos anteriores nunca são estimados; sem carga oficial, permanecem ausentes.
  */
 export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMedicao[] {
@@ -842,9 +783,26 @@ export function gerarMedicoesCacheLocal(municipios: MunicipioBenchmark[]): ApiMe
         ano_referencia: meta.anoCompetencia,
         valor: valAtual,
         fonte: `${meta.fonte} · Dados Abertos`,
-        status_workflow: 'a_confirmar',
+        status_workflow: meta.codigoApi in medicoesOficiais.fontes ? 'validado' : 'a_confirmar',
         atualizado_em: timestamp,
       });
+
+      const porAno = (
+        medicoesOficiais.medicoes as Record<string, Record<string, Record<string, number | null>>>
+      )[m.codigo_ibge]?.[meta.codigoApi];
+      for (const [ano, valor] of Object.entries(porAno ?? {})) {
+        if (valor === null || Number(ano) === meta.anoCompetencia) continue;
+        rows.push({
+          id: idCounter++,
+          codigo_ibge: m.codigo_ibge,
+          indicador_codigo: meta.codigoApi,
+          ano_referencia: Number(ano),
+          valor,
+          fonte: `${meta.fonte} · Dados Abertos`,
+          status_workflow: 'validado',
+          atualizado_em: timestamp,
+        });
+      }
     }
   }
   return rows;

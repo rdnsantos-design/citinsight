@@ -59,7 +59,7 @@ def _mock_siconfi_dca(
         return [
             {
                 "coluna": "Receitas Brutas Realizadas",
-                "conta": "Total das Receitas",
+                "conta": "Receitas (Exceto Intra-Orçamentárias) (I)",
                 "valor": 3_500_000_000.0 + escala * 250_000_000.0,
             }
         ]
@@ -226,18 +226,16 @@ def test_silver_snis_inep_schema_e_faixas_validas(
     assert list(df.columns) == colunas_obrigatorias
     assert set(df["codigo_ibge"]) == CODIGOS_IBGE_ESPERADOS
     assert len(df) == 5
-    assert not df[colunas_obrigatorias].isna().any().any()
+    colunas_ideb = ["ideb_anos_iniciais", "ideb_anos_finais"]
+    assert not df[colunas_obrigatorias].drop(columns=colunas_ideb).isna().any().any()
+    # Sem arquivo local do Inep, a nota fica nula em vez de usar valor digitado.
+    assert df[colunas_ideb].isna().all().all()
+    assert df["origem_dado"].str.contains("SNIS").all()
+    assert df["origem_dado"].str.contains("Inep/IDEB").all()
 
     for col in ["cobertura_esgoto_pct", "cobertura_agua_pct"]:
         assert pd.api.types.is_numeric_dtype(df[col]), f"Coluna '{col}' deve ser numérica"
         assert ((df[col] >= 0) & (df[col] <= 100)).all(), f"Coluna '{col}' fora de [0, 100]"
-
-    for col in ["ideb_anos_iniciais", "ideb_anos_finais"]:
-        assert pd.api.types.is_numeric_dtype(df[col]), f"Coluna '{col}' deve ser numérica"
-        assert ((df[col] >= 0) & (df[col] <= 10)).all(), f"Coluna '{col}' fora de [0, 10]"
-
-    assert df["origem_dado"].str.contains("SNIS").all()
-    assert df["origem_dado"].str.contains("Inep/IDEB").all()
 
 
 def test_silver_snis_inep_prioriza_arquivo_local_lote(
@@ -606,7 +604,7 @@ def test_seed_nao_estima_anos_anteriores_ao_ano_base() -> None:
         assert len(registros) == sum(v is not None for v in m["medicoes"].values())
         for ind, ano, val in registros:
             assert ano == INDICADORES_PUBLICOS_META[ind]["ano_competencia_padrao"]
-            assert val == pytest.approx(m["medicoes"][ind])
+            assert val == pytest.approx(round(m["medicoes"][ind], 2))
             if ind == "IDEB_ANOS_INICIAIS" and m in na_faixa:
                 meds_ideb.setdefault(ano, {})[m["codigo_ibge"]] = val
 
@@ -616,10 +614,10 @@ def test_seed_nao_estima_anos_anteriores_ao_ano_base() -> None:
         indicador_codigo="IDEB_ANOS_INICIAIS",
         codigo_base="4209102",
         ano_inicio=2019,
-        ano_fim=2024,
+        ano_fim=2025,
     )
     por_ano = {p["ano"]: p for p in serie_ideb["serie"]}
-    assert por_ano[2023]["valor_base"] == pytest.approx(6.9, abs=0.01)
-    for ano in (2019, 2020, 2021, 2022, 2024):
+    assert por_ano[2025]["valor_base"] == pytest.approx(7.1, abs=0.01)
+    for ano in range(2019, 2025):
         assert por_ano[ano]["valor_base"] is None
         assert por_ano[ano]["n_municipios_calculo"] == 0

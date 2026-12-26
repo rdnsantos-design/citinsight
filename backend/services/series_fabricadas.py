@@ -8,11 +8,35 @@ apenas para reconhecer essas linhas: elas são ignoradas na leitura e podem ser 
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
-from .benchmark import INDICADORES_PUBLICOS_META, MUNICIPIOS_PUBLICOS_SEED
+# Valores digitados que serviam de base às estimativas. Ficam congelados aqui: o seed atual já
+# traz os dados oficiais e não reproduziria mais as linhas antigas.
+_VALORES_DIGITADOS: dict[str, dict[str, float | None]] = json.loads(
+    (Path(__file__).resolve().parents[1] / "data" / "seed_antigo_nao_usar.json").read_text(
+        encoding="utf-8"
+    )
+)["valores"]
+
+# Rótulo de fonte e ano-base que o seed antigo gravava.
+_FONTE_E_ANO: dict[str, tuple[str, int]] = {
+    "RECEITA_ORCAMENTARIA_PER_CAPITA": ("Siconfi (DCA Anexo I-C) + IBGE", 2023),
+    "DESPESA_EMPENHADA_PER_CAPITA": ("Siconfi (DCA Anexo I-D) + IBGE", 2023),
+    "INVESTIMENTO_PER_CAPITA": ("Siconfi (DCA Anexo I-D) + IBGE", 2023),
+    "COLETA_ESGOTO_PCT": ("SNIS / SINISA", 2023),
+    "IDEB_ANOS_INICIAIS": ("Inep / MEC", 2023),
+    "IDEB_ANOS_FINAIS": ("Inep / MEC", 2023),
+    "COBERTURA_ATENCAO_BASICA_PCT": ("DataSUS / e-Gestor AB", 2024),
+    "INDICE_TRANSPARENCIA_TCESC": ("TCE-SC (escopo SC)", 2024),
+    "PCT_DESPESA_TI_SUBFUNCAO_126": ("Siconfi (DCA Anexo I-E)", 2023),
+    "ANATEL_SCM_POR_100_HAB": ("Anatel (SCM) + IBGE", 2024),
+    "ANATEL_SMP_POR_100_HAB": ("Anatel (SMP) + IBGE", 2024),
+    "REDESIM_TEMPO_ABERTURA_HORAS": ("RedeSIM / Mapa de Empresas", 2024),
+}
 
 _HISTORICO_FATORES_ANUAIS: dict[str, dict[int, float]] = {
     "RECEITA_ORCAMENTARIA_PER_CAPITA": {2019: 0.72, 2020: 0.76, 2021: 0.85, 2022: 0.93, 2023: 1.0},
@@ -63,22 +87,20 @@ _CODIGO_IBGE_ANTIGO = {"3136702": "3136700"}
 
 
 def _calcular_valores_fabricados(
-    item_municipio: dict[str, Any],
+    cod: str,
+    valores_digitados: dict[str, float | None],
 ) -> list[tuple[str, int, float]]:
-    cod = item_municipio["codigo_ibge"]
     # Pequena variação determinística por município (<= 3%) para refletir trajetórias distintas.
     seed_offset = ((sum(ord(ch) for ch in cod) % 7) - 3) * 0.008
     registros: list[tuple[str, int, float]] = []
 
-    for ind_codigo, valor_atual in item_municipio["medicoes"].items():
+    for ind_codigo, valor_atual in valores_digitados.items():
         if valor_atual is None:
             continue
         fatores = _HISTORICO_FATORES_ANUAIS.get(ind_codigo)
-        meta = INDICADORES_PUBLICOS_META.get(ind_codigo, {})
-        ano_padrao = int(meta.get("ano_competencia_padrao", 2023))
-
         if not fatores:
             continue
+        _, ano_padrao = _FONTE_E_ANO[ind_codigo]
 
         for ano, fator in fatores.items():
             if ano == ano_padrao:
@@ -99,15 +121,13 @@ def _calcular_valores_fabricados(
 
 @lru_cache(maxsize=1)
 def _indice_valores_fabricados() -> dict[tuple[str, str, int], float]:
-    com_codigo_antigo = [
-        {**item, "codigo_ibge": _CODIGO_IBGE_ANTIGO[item["codigo_ibge"]]}
-        for item in MUNICIPIOS_PUBLICOS_SEED
-        if item["codigo_ibge"] in _CODIGO_IBGE_ANTIGO
-    ]
+    com_codigo_antigo = {
+        antigo: _VALORES_DIGITADOS[atual] for atual, antigo in _CODIGO_IBGE_ANTIGO.items()
+    }
     return {
-        (item["codigo_ibge"], ind_codigo, ano): valor
-        for item in [*MUNICIPIOS_PUBLICOS_SEED, *com_codigo_antigo]
-        for ind_codigo, ano, valor in _calcular_valores_fabricados(item)
+        (cod, ind_codigo, ano): valor
+        for cod, valores in {**_VALORES_DIGITADOS, **com_codigo_antigo}.items()
+        for ind_codigo, ano, valor in _calcular_valores_fabricados(cod, valores)
     }
 
 
@@ -118,8 +138,7 @@ def eh_medicao_fabricada(medicao: Any) -> bool:
     )
     if esperado is None or abs(float(medicao.valor) - esperado) > 1e-6:
         return False
-    meta = INDICADORES_PUBLICOS_META.get(medicao.indicador_codigo, {})
-    return medicao.fonte == meta.get("fonte_padrao")
+    return medicao.fonte == _FONTE_E_ANO[medicao.indicador_codigo][0]
 
 
 def remover_medicoes_fabricadas(medicoes: Iterable[Any]) -> list[Any]:
