@@ -9,6 +9,14 @@ import {
   ApiIegmResumoResponse,
   getIegmPlanilhaResumo,
 } from '../../services/api';
+import {
+  IEGM_CIDADES_DO_PORTE,
+  IEGM_JOINVILLE_2023,
+  IEGM_JOINVILLE_2024,
+  IEGM_MUNICIPAL_FONTE,
+  textoNotaIegm,
+  type DimensaoIegm,
+} from '../../data/iegmMunicipal';
 
 function fmtNota(valor: number | null | undefined, casas = 2): string {
   if (valor === null || valor === undefined || Number.isNaN(valor)) return '—';
@@ -135,7 +143,75 @@ export const IegmBrasilPanel: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* Aviso de transparência metodológica (granularidade UF/Tribunal) */}
+      {/* Nota de Joinville, dos dados abertos por município */}
+      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="p-5 border-b border-slate-200 space-y-1">
+          <h2 className="font-display text-base font-bold text-slate-900">
+            Joinville no IEGM 2024: {textoNotaIegm(IEGM_JOINVILLE_2024.IEGM)}
+          </h2>
+          <p className="text-xs text-slate-600">
+            {IEGM_JOINVILLE_2024.IEGM.sc.posicao}º entre {IEGM_JOINVILLE_2024.IEGM.sc.total}{' '}
+            municípios de Santa Catarina e {IEGM_JOINVILLE_2024.IEGM.porte.posicao}º entre as{' '}
+            {IEGM_JOINVILLE_2024.IEGM.porte.total} cidades de 500 mil a 1 milhão de habitantes com
+            dado (de {IEGM_CIDADES_DO_PORTE}). Em 2023:{' '}
+            {textoNotaIegm(IEGM_JOINVILLE_2023.IEGM)}, {IEGM_JOINVILLE_2023.IEGM.sc.posicao}º de{' '}
+            {IEGM_JOINVILLE_2023.IEGM.sc.total}.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead className="bg-slate-50 border-b border-slate-200">
+              <tr className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th className="py-3 px-4">Área</th>
+                <th className="py-3 px-4">Pasta</th>
+                <th className="py-3 px-4 text-right">2023</th>
+                <th className="py-3 px-4 text-right">2024</th>
+                <th className="py-3 px-4 text-right">Média SC 2024</th>
+                <th className="py-3 px-4 text-right">Lugar em SC</th>
+                <th className="py-3 px-4 text-right">Mesmo porte</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {data.sc_dimensoes_2023_2024.map((dim) => {
+                const de2023 = IEGM_JOINVILLE_2023[dim.codigo as DimensaoIegm];
+                const de2024 = IEGM_JOINVILLE_2024[dim.codigo as DimensaoIegm];
+                return (
+                  <tr key={dim.codigo} className="hover:bg-slate-50/70">
+                    <td className="py-3 px-4">
+                      <span className="font-bold text-slate-900">{dim.codigo}</span>
+                      <span className="text-slate-500 ml-2">{dim.nome}</span>
+                    </td>
+                    <td className="py-3 px-4 font-semibold text-slate-900">{dim.pasta_principal}</td>
+                    <td className="py-3 px-4 text-right tabular-nums text-slate-600">
+                      {fmtNota(de2023.nota)}{' '}
+                      <span className={corFaixaTexto(de2023.faixa)}>{de2023.faixa}</span>
+                    </td>
+                    <td className="py-3 px-4 text-right tabular-nums font-semibold text-slate-900">
+                      {fmtNota(de2024.nota)}{' '}
+                      <span className={corFaixaTexto(de2024.faixa)}>{de2024.faixa}</span>
+                    </td>
+                    <td className="py-3 px-4 text-right tabular-nums text-slate-600">
+                      {fmtNota(dim.nota_2024)}
+                    </td>
+                    <td className="py-3 px-4 text-right tabular-nums text-slate-900">
+                      {de2024.sc.posicao}º de {de2024.sc.total}
+                    </td>
+                    <td className="py-3 px-4 text-right tabular-nums text-slate-900">
+                      {de2024.porte.posicao}º de {de2024.porte.total}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="px-5 py-3.5 bg-slate-50/70 border-t border-slate-200 text-xs text-slate-600">
+          Fonte: {IEGM_MUNICIPAL_FONTE}. As posições foram contadas pelo CitInsight. O arquivo
+          oficial de 2025 para Santa Catarina ainda está vazio.
+        </p>
+      </section>
+
+      {/* Aviso sobre as planilhas por tribunal, usadas nas tabelas abaixo */}
       <div
         role="note"
         className="bg-amber-50/40 border border-amber-200 rounded-xl p-4 sm:p-5 flex items-start gap-3"
@@ -143,7 +219,7 @@ export const IegmBrasilPanel: React.FC = () => {
         <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <h2 className="text-sm font-semibold text-slate-900">
-            Granularidade Estadual (Tribunal de Contas / UF) — Sem nota municipal individual de Joinville nas planilhas anexas
+            As tabelas abaixo mostram médias por Tribunal de Contas, não a nota de Joinville
           </h2>
           <p className="text-xs text-slate-700 leading-relaxed">
             {data.aviso_transparencia}

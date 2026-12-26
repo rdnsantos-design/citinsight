@@ -1,3 +1,4 @@
+import { IEGM_JOINVILLE_2024, type DimensaoIegm } from '../data/iegmMunicipal';
 import planilhasSnapshot from '../data/planilhasIndicesSnapshot.json';
 import { CSC_JOINVILLE_RESUMO } from '../data/cscRankingData';
 
@@ -658,14 +659,16 @@ function executarAnalise(
       }
     }
   } else if (tipo === 'IEGM_MUNICIPAL' || tipo === 'IEGM_UF_TRIBUNAL') {
-    baseReferenciaLabel = 'IEGM TCE-SC 2024 (Média SC)';
-    baseJoinvilleNota = NOTA_MEDIA_SC_2024;
+    const ehMunicipal = tipo === 'IEGM_MUNICIPAL';
+    const baseTexto = ehMunicipal ? 'Joinville no IEGM 2024' : 'Média SC/TCE-SC 2024';
+    baseReferenciaLabel = ehMunicipal ? baseTexto : 'IEGM TCE-SC 2024 (Média SC)';
+    baseJoinvilleNota = ehMunicipal ? IEGM_JOINVILLE_2024.IEGM.nota : NOTA_MEDIA_SC_2024;
 
     if (joinvilleRow) {
       if (joinvilleRow.notaPrincipal !== null) {
         comparacoes.push({
           campo: colNotaPrincipal ?? 'iegm',
-          label: 'IEGM Geral (vs Média SC/TCE-SC 2024)',
+          label: `IEGM Geral (vs ${baseTexto})`,
           valorUpload: joinvilleRow.notaPrincipal,
           valorBase: baseJoinvilleNota,
           delta:
@@ -682,14 +685,17 @@ function executarAnalise(
         ]);
         if (colMatch) {
           const val = joinvilleRow.metricas[colMatch] ?? null;
+          const base = ehMunicipal
+            ? IEGM_JOINVILLE_2024[dim.codigo as DimensaoIegm].nota
+            : dim.nota_2024;
           comparacoes.push({
             campo: colMatch,
             label: `${dim.codigo} (${dim.nome})`,
             valorUpload: val,
-            valorBase: dim.nota_2024,
+            valorBase: base,
             delta:
-              val !== null && dim.nota_2024 !== null
-                ? Number((val - dim.nota_2024).toFixed(3))
+              val !== null && base !== null
+                ? Number((val - base).toFixed(3))
                 : null,
             unidade: '0–1',
           });

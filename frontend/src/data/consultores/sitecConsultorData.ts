@@ -1,3 +1,4 @@
+import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
@@ -7,9 +8,9 @@ export const sitecConsultorData: PastaConsultorData = {
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {
-    titulo: 'Competência compartilhada em Telecomunicações e escopo estadual do i-GovTI',
+    titulo: 'Competência compartilhada em Telecomunicações',
     descricao:
-      'O pilar Telecomunicações (253º no CLP 2026) depende de atuação conjunta com Anatel e operadoras privadas (licenciamento municipal de antenas, infraestrutura e cobertura 4G/5G). A Pasta SITEC segue sem painel de acompanhamento entregue na FEPESE (0 perguntas) e o i-GovTI (IEGM/TCE-SC) exibe apenas a Média de SC (TCE-SC), mantendo o desempenho municipal como null até carga individual.',
+      'O pilar Telecomunicações (253º no CLP 2026) depende de atuação conjunta com Anatel e operadoras privadas (licenciamento municipal de antenas, infraestrutura e cobertura 4G/5G). A Pasta SITEC segue sem painel de acompanhamento entregue na FEPESE (0 perguntas) e o i-GovTI (IEGM/TCE-SC) teve nota 0,43 em 2024, na faixa C.',
   },
   coberturaFepese: coberturaDaPasta('SITEC'),
   diagnostico: [
@@ -29,10 +30,10 @@ export const sitecConsultorData: PastaConsultorData = {
     },
     {
       label: 'IEGM (TCE-SC) · i-GovTI',
-      valor: null,
-      referencia: 'Média de SC (TCE-SC)',
-      status: 'sem_dado',
-      nota: 'Base atual traz apenas a Média de SC (TCE-SC), sem nota municipal individual de Joinville (valor técnico: null).',
+      valor: textoDimensaoJoinville('i-GovTI'),
+      referencia: 'IEGM 2024 (TCE-SC)',
+      status: 'atencao',
+      nota: 'Nota de Joinville nos dados abertos do IEGM. Em 2023 era 0,48.',
     },
     {
       label: 'CLP 2026 · Inovação e Dinamismo (SDE/SITEC)',
@@ -68,13 +69,13 @@ export const sitecConsultorData: PastaConsultorData = {
     {
       id: 'sitec-governanca-ti-igovti',
       indicador: 'Governança de TI (i-GovTI — IEGM/TCE-SC)',
-      origem: 'IEGM / TCE-SC · Média de SC (TCE-SC) · Sem nota municipal (null)',
-      quadrante: 'CEGUEIRA',
+      origem: `IEGM 2024 / TCE-SC · ${textoDimensaoJoinville('i-GovTI')}`,
+      quadrante: 'Q1',
       fator: 'BASICO',
       importancia: 80,
-      desempenho: null,
+      desempenho: desempenhoIegm('i-GovTI'),
       acaoRecomendada:
-        'Sem boletim municipal isolado no TCE-SC: manter checklist contínuo de segurança da informação, continuidade de sistemas e evidências exigidas no questionário i-GovTI.',
+        'A nota caiu de 0,48 em 2023 para 0,43 em 2024. Revisar as respostas do questionário i-GovTI e manter checklist de segurança da informação, continuidade de sistemas e evidências.',
     },
   ],
   playbook: [

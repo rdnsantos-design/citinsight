@@ -5,10 +5,12 @@ from pathlib import Path
 import re
 import unittest
 
+from backend.scripts.gerar_iegm_municipal import gerar as gerar_iegm
 from backend.services.assistant import CONTEXTO_JOINVILLE, CONTEXTO_PASTAS
 
 RAIZ = Path(__file__).resolve().parents[2]
 CLP = json.loads((RAIZ / "backend/data/clp_2026_joinville.json").read_text("utf-8"))
+IEGM = json.loads((RAIZ / "backend/data/iegm_municipal.json").read_text("utf-8"))
 TELAS_CLP = (RAIZ / "frontend/src/data/clp2026Data.ts").read_text("utf-8")
 TELAS_CSC = (RAIZ / "frontend/src/data/csc2026Data.ts").read_text("utf-8")
 
@@ -49,6 +51,15 @@ class NumerosUnicosTest(unittest.TestCase):
     def test_textos_das_pastas_usam_os_dados_do_clp(self) -> None:
         self.assertIn("38º (nota 55,52 · Δ +90)", CONTEXTO_PASTAS["SEFAZ"]["rankings"])
         self.assertIn("254º (nota 28,88 · Δ -13)", CONTEXTO_PASTAS["SED"]["rankings"])
+
+    def test_iegm_de_joinville_igual_ao_arquivo_oficial(self) -> None:
+        self.assertEqual(IEGM, gerar_iegm())
+        geral = IEGM["joinville"]["2024"]["IEGM"]
+        self.assertEqual((geral["nota"], geral["faixa"]), (0.538, "C+"))
+        self.assertEqual(geral["sc"], {"posicao": 41, "total": 295})
+        self.assertEqual(geral["porte"], {"posicao": 6, "total": 16})
+        self.assertIn("nota 0,43 (de 0 a 1), faixa C, 99º de 295 em SC", CONTEXTO_PASTAS["SITEC"]["rankings"])
+        self.assertIn("nota 0,55 (de 0 a 1), faixa C+, 219º de 295 em SC", CONTEXTO_PASTAS["SES"]["rankings"])
 
 
 if __name__ == "__main__":

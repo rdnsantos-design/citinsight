@@ -1,12 +1,12 @@
 # Base Documental · Pasta SITEC (TI e Inovação)
 
 - **Escopo institucional:** Pasta responsável por governança de tecnologia da informação, serviços públicos digitais, conectividade e articulação de inovação urbana (com competência compartilhada com Anatel/Operadoras em Telecomunicações e com a Pasta SDE em Inovação e Dinamismo Econômico).
-- **Regra de transparência (`null`):** Onde não houver nota municipal individual, painel operacional entregue ou resultado numérico auditado de benchmarking (`i-GovTI` municipal no TCE-SC, FEPESE ou registro nominal separado na Ouvidoria 2025), declarar explicitamente `null`.
+- **Regra de transparência (`null`):** Onde não houver nota municipal individual, painel operacional entregue ou resultado numérico auditado de benchmarking (FEPESE ou registro nominal separado na Ouvidoria 2025), declarar explicitamente `null`.
 
 ## Diagnóstico Oficial Auditado (Joinville/SC · IBGE 4209102)
 - **CLP 2026 · Telecomunicações:** **253º lugar** (nota `58,05` · **Δ +24** posições · peso `8,47%`). Alerta crítico abaixo da 100ª posição apesar do avanço de `+24` posições; **competência compartilhada com Anatel e Operadoras privadas**.
 - **CLP 2026 · Inovação e Dinamismo Econômico:** **42º lugar** (nota `29,92` · **Δ +4** posições · peso `16,10%` — compartilhado com a Pasta SDE).
-- **IEGM 2024 · `i-GovTI` (TCE-SC):** Base oficial traz exclusivamente a **Média de SC (TCE-SC)** (`nota estadual: 0,47 · Faixa C`); nota municipal individual de Joinville = `null`.
+- **IEGM 2024 · `i-GovTI` (TCE-SC):** Joinville teve nota `0,43` (de 0 a 1), faixa C, 99º de 295 municípios de SC; em 2023, `0,48`. Mede a gestão, pelo questionário respondido ao tribunal. Fonte: dados abertos do IEGM (iegm.irbcontas.org.br).
 - **Cobertura FEPESE (Joinville 360):** **0 perguntas** — Pasta sem painel de acompanhamento entregue (`valor técnico: null`).
 - **Ouvidoria 2025:** Sem registro nominal separado no consolidado anual (`null`).
 
@@ -20,7 +20,7 @@
 - **5. Alerta jurídico / Competência:** **Competência compartilhada** com **Anatel** e **Operadoras privadas** (regulação de espectro/rede é federal; o município atua no licenciamento urbanístico de antenas e infraestrutura de suporte, articulando SITEC, SDE e SEPUR). `[TCU / Nacional]` Harmonização com a legislação federal de antenas (Lei Geral das Antenas) e regras da Anatel; `[TJSC]` segurança jurídica no licenciamento urbanístico municipal (jurisprudência específica: `null`, pendente de pesquisa).
 
 ### Case 2 · Serviços Públicos Digitais (ISO 37122) e Governança de TI (`i-GovTI`)
-- **1. Problema / Indicador alvo:** Serviços Públicos Digitais & Protocolos (`Q1` sem painel / `desempenho: null`; `0` perguntas na FEPESE) e Governança de TI — **`i-GovTI`** (`Média de SC / TCE-SC`, nota municipal individual de Joinville = `null`).
+- **1. Problema / Indicador alvo:** Serviços Públicos Digitais & Protocolos (`Q1` sem painel / `desempenho: null`; `0` perguntas na FEPESE) e Governança de TI — **`i-GovTI`** (nota de Joinville em 2024: `0,43`, faixa C).
 - **2. Cidade referência + Fonte oficial:** **Curitiba (PR)** (com referência complementar de **Florianópolis (SC)** em portal unificado) · Fonte: Ranking CSC 2026 / CLP 2026.
 - **3. Ação executada + Resultado medido:** Padronização de protocolos eletrônicos, portal unificado de serviços públicos digitais, painel mensal auditável (serviços digitalizados, volume de protocolos digitais e disponibilidade dos sistemas) e rotina semestral de auditoria das evidências do questionário `i-GovTI` (segurança da informação, continuidade e planejamento de TI). **Resultado medido:** `null` (pendente de pesquisa de série numérica auditada do case). **Exemplos com resultado medido na biblioteca:** fichas SITEC-04 (Recife) e SITEC-05 (São Paulo).
 - **4. Referencial teórico / Norma:** IPA (`CEGUEIRA` / `null` prioritário), Teoria dos 3 Fatores (Fator Básico em segurança/disponibilidade e Desempenho em serviços digitais), ABNT NBR **ISO 37122** e **Balanced Scorecard Público** / **OKRs**.

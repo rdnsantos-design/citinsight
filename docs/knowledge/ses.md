@@ -9,7 +9,7 @@
 - **CLP 2026 · Acesso à Saúde:** **71º lugar** (nota `58,18` · **Δ +127** posições · peso `5,08%`). Saiu do alerta de 100ª posição; a vacinação (`88,3%`) segue abaixo da meta de `95%`, então continua prioridade Q1.
 - **Ouvidoria 2025 (1º despacho):** **10.428 processos** (`13,80%` — 3º lugar entre as Pastas); principais reclamações: *Qualidade do serviço SES* (`1.459`) e *Demora em consulta especializada* (`1.269`); **775 elogios** (`58,18%` — **1º lugar em elogios** da Prefeitura). **Recorte por bairro:** `null`.
 - **Cobertura FEPESE (Joinville 360):** `3` perguntas prontas e `31` em fila de espera (`34` perguntas mapeadas; no catálogo da Pasta: `36` indicadores — `5` prontos, `11` em backlog, `20` sem painel). *Mortalidade prematura por DCNT (30–69 anos)*, *Mortalidade infantil* e *Pré-natal (7+ consultas)* seguem fora do escopo FEPESE (`null`).
-- **IEGM 2024 · `i-Saúde` (TCE-SC):** Apenas **Média de SC (TCE-SC)** disponível (`0,47 · Faixa C` estadual); nota municipal individual de Joinville = `null`.
+- **IEGM 2024 · `i-Saúde` (TCE-SC):** Joinville teve nota `0,55` (de 0 a 1), faixa C+, 219º de 295 municípios de SC; em 2023, `0,59`. Mede a gestão, pelo questionário respondido ao tribunal. Fonte: dados abertos do IEGM (iegm.irbcontas.org.br).
 
 ## Matriz IPA, Playbook e Cases (Template de 5 Campos)
 
@@ -18,7 +18,7 @@
 - **2. Cidade referência + Fonte oficial:** **Florianópolis (SC)** — `2º` no CLP 2026 · Fonte: CLP 2026 / Referência SC.
 - **3. Ação executada + Resultado medido:** Alta cobertura de Estratégia Saúde da Família (ESF) com prontuário integrado, teleorientação, horários estendidos em UBSFs, busca ativa nominal de imunização por distrito sanitário e regulação territorializada. **Resultado medido:** `null` (pendente de pesquisa de série numérica auditada do case). **Exemplos com resultado medido na biblioteca:** fichas SES-09 (Criciúma), SES-10 (Rio Grande do Sul) e SES-18 (vacinação, municípios do Ceará).
 - **4. Referencial teórico / Norma:** IPA (`Q1` · Fator Básico pela Teoria dos 3 Fatores), *Expectancy-Disconfirmation Theory (EDT)*, ABNT NBR **ISO 37120** (saúde) e gestão por **OKRs**.
-- **5. Alerta jurídico / Competência:** Titularidade direta da Pasta **SES** na Atenção Primária, com financiamento e regulação de média/alta complexidade compartilhados no SUS (Estado/SC e União). `[TCE-SC]` Aderência documental ao `i-Saúde` (nota municipal atual: `null`) e controle de metas do Plano Municipal de Saúde; `[TCU / Nacional]` observância da LRF, pisos constitucionais da saúde e Lei 14.133/2021 (prejulgado específico: `null`, pendente de pesquisa).
+- **5. Alerta jurídico / Competência:** Titularidade direta da Pasta **SES** na Atenção Primária, com financiamento e regulação de média/alta complexidade compartilhados no SUS (Estado/SC e União). `[TCE-SC]` Aderência documental ao `i-Saúde` (nota de Joinville em 2024: `0,55`) e controle de metas do Plano Municipal de Saúde; `[TCU / Nacional]` observância da LRF, pisos constitucionais da saúde e Lei 14.133/2021 (prejulgado específico: `null`, pendente de pesquisa).
 
 ### Case 2 · Prontuário Eletrônico e Monitoramento de Desfechos Clínicos (Pré-natal, Infantil e DCNT)
 - **1. Problema / Indicador alvo:** Mortalidade infantil, Pré-natal (`7+` consultas) e Mortalidade prematura por DCNT (`30–69` anos) — faixa `Sem painel / null` (fora do escopo FEPESE), alavancando o prontuário eletrônico já entregue no Joinville 360 (`Q2`).

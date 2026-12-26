@@ -1688,8 +1688,8 @@ def montar_resumo_iegm(
             "As 4 planilhas oficiais do IEGM Brasil anexadas (exercícios 2022 a 2025) estão agregadas por "
             "Tribunal de Contas / UF e não trazem o recorte individual do município de Joinville. "
             "Santa Catarina (TCESC) consta nos exercícios de 2023 (282 municípios) e 2024 (295 municípios, 100% do estado), "
-            "e não figura nos arquivos de 2022 e 2025. Para o boletim municipal de Joinville, é necessária a planilha "
-            "nominal por município publicada diretamente pelo TCE-SC."
+            "e não figura nos arquivos de 2022 e 2025. A nota de Joinville vem de outra fonte, os dados abertos por "
+            "município do IEGM."
         ),
         "exercicio_selecionado": ex_alvo,
         "exercicios_disponiveis": anos_disponiveis,

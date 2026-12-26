@@ -14,6 +14,15 @@ import {
 } from './comparativoIndicadores';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
+  IEGM_CIDADES_DO_PORTE,
+  IEGM_JOINVILLE_2023,
+  IEGM_JOINVILLE_2024,
+  iegm2024DaCidade,
+  textoDimensaoJoinville,
+  textoNotaIegm,
+  type DimensaoIegm,
+} from './iegmMunicipal';
+import {
   CidadeReferencia,
   JOINVILLE_PADRAO,
   getMicrodadosIps2026Cidade,
@@ -45,7 +54,6 @@ export type IndiceHomeId =
 export type IndiceStatusIntegracao =
   | 'integrado_simulavel'
   | 'integrado_sem_nota_municipal'
-  | 'integrado_uf_tribunal'
   | 'snapshot_oficial'
   | 'sem_dado_cidade'
   | 'em_integracao'
@@ -65,7 +73,7 @@ export interface IndiceHomeCatalogoItem {
   sigla: string;
   edicao: string;
   fonte: string;
-  escopo: 'Nacional' | 'Nacional / Global' | 'Média de SC (TCE-SC)' | 'Média estadual (TCE)';
+  escopo: 'Nacional' | 'Nacional / Global' | 'Santa Catarina (TCE-SC)' | 'Nota do município' | 'Média estadual (TCE)';
   statusIntegracao: IndiceStatusIntegracao;
   statusLabel: string;
   posicaoResumo: string;
@@ -493,42 +501,73 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
 
 function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
   if (cidade.ehJoinville) {
+    const geral = IEGM_JOINVILLE_2024.IEGM;
+    const geral2023 = IEGM_JOINVILLE_2023.IEGM;
     return {
       id: 'iegm-2024',
       nome: 'IEGM / TCE-SC 2024',
       sigla: 'IEGM',
       edicao: '2024',
-      fonte: 'TCE-SC / IRB (CSV Brasil 2021–2024)',
-      escopo: 'Média de SC (TCE-SC)',
-      statusIntegracao: 'integrado_uf_tribunal',
-      statusLabel: 'Integrado · Média de SC (TCE-SC)',
-      posicaoResumo: `#${IEGM_SC_2024?.posicao_nacional ?? 4} nacional (de ${
-        IEGM_SC_2024?.total_tribunais ?? 19
-      } tribunais) · Faixa ${IEGM_SC_2024?.iegm_faixa ?? 'C'}`,
-      // O 4º lugar é do tribunal de SC, não de Joinville.
-      posicaoGeral: null,
-      posicaoFaixa: null,
-      valorTexto: `Média de SC: ${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota ?? 0.47, 2)}, de 0 a 1`,
-      scoreOficial: IEGM_SC_2024?.iegm_nota ?? 0.47,
-      scoreTextoOficial: `${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota ?? 0.47, 2)} · Faixa ${
-        IEGM_SC_2024?.iegm_faixa ?? 'C'
-      }`,
+      fonte: 'TCE-SC / IRB (dados abertos por município, 2023 e 2024)',
+      escopo: 'Santa Catarina (TCE-SC)',
+      statusIntegracao: 'snapshot_oficial',
+      statusLabel: 'Nota oficial de Joinville',
+      posicaoResumo: `${geral.sc.posicao}º de ${geral.sc.total} em SC · Faixa ${geral.faixa}`,
+      posicaoGeral: { ...geral.sc, grupo: `${geral.sc.total} municípios de Santa Catarina` },
+      posicaoFaixa: {
+        ...geral.porte,
+        grupo: `${geral.porte.total} cidades de 500 mil a 1 milhão de habitantes com dado`,
+      },
+      valorTexto: `Nota ${formatarNumeroPtBr(geral.nota, 3)}, de 0 a 1`,
+      scoreOficial: geral.nota,
+      scoreTextoOficial: textoNotaIegm(geral),
       escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
       destaques: [
-        `Média de SC (TCE-SC): agregado de ${IEGM_SC_2024?.qtd_municipios ?? 295} municípios`,
-        'Sem desagregação municipal individual de Joinville nos CSVs oficiais',
-        '7 dimensões vinculadas às Pastas de Joinville (inclui i-GovTI · SITEC)',
+        `Em 2023: ${textoNotaIegm(geral2023)}, ${geral2023.sc.posicao}º de ${geral2023.sc.total} em SC`,
+        `Média de SC em 2024: ${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota, 2)} (faixa ${IEGM_SC_2024?.iegm_faixa ?? '—'})`,
+        `Só ${geral.porte.total} das ${IEGM_CIDADES_DO_PORTE} cidades do mesmo porte têm dado de 2024`,
       ],
-      avisoMetodologico: IEGM.aviso_transparencia,
+      avisoMetodologico: `Nota de Joinville publicada nos dados abertos do IEGM, a partir do questionário enviado ao TCE-SC. A posição foi contada pelo CitInsight entre os ${geral.sc.total} municípios de Santa Catarina e entre as ${geral.porte.total} cidades de 500 mil a 1 milhão de habitantes com dado (de ${IEGM_CIDADES_DO_PORTE}). O arquivo oficial de 2025 para Santa Catarina ainda está vazio.`,
       abaIndicesDestino: 'iegm',
       suportaWhatIf: false,
       totalIndicadoresMapeados: IEGM.sc_dimensoes_2023_2024.length,
     };
   }
 
+  const municipal = iegm2024DaCidade(cidade.nome, cidade.uf);
+  if (municipal) {
+    return {
+      id: 'iegm-2024',
+      nome: 'IEGM 2024',
+      sigla: 'IEGM',
+      edicao: '2024',
+      fonte: 'IRB / Tribunais de Contas (dados abertos por município, 2024)',
+      escopo: 'Nota do município',
+      statusIntegracao: 'snapshot_oficial',
+      statusLabel: 'Nota oficial da cidade',
+      posicaoResumo: textoNotaIegm(municipal),
+      posicaoGeral: null,
+      posicaoFaixa: municipal.posicaoFaixa,
+      valorTexto: `Nota ${formatarNumeroPtBr(municipal.nota, 3)}, de 0 a 1`,
+      scoreOficial: municipal.nota,
+      scoreTextoOficial: textoNotaIegm(municipal),
+      escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
+      destaques: [
+        municipal.posicaoFaixa
+          ? `${municipal.posicaoFaixa.posicao}º entre as ${municipal.posicaoFaixa.total} cidades de 500 mil a 1 milhão de habitantes com dado`
+          : 'Fora da faixa de 500 mil a 1 milhão de habitantes',
+        'Só a nota geral desta cidade está nesta página',
+      ],
+      avisoMetodologico: null,
+      abaIndicesDestino: 'iegm',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: 0,
+    };
+  }
+
   const tribunalUf = getTribunalIegmUf(cidade.uf);
   const destaques = [
-    `Base IEGM Brasil carregada apenas por média estadual do Tribunal de Contas (sem boletim municipal de ${cidade.nome}/${cidade.uf})`,
+    `Nota municipal de ${cidade.nome}/${cidade.uf} não carregada`,
     tribunalUf
       ? `Recorte estadual disponível apenas agregado em ${tribunalUf.tribunal} (${tribunalUf.exercicio} · ${tribunalUf.qtdMunicipios} município(s) no tribunal)`
       : `Sem registro nominal de ${cidade.uf} nos CSVs IEGM Brasil carregados`,
@@ -551,7 +590,7 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
     destaques,
-    avisoMetodologico: `As planilhas oficiais do IEGM Brasil anexadas são agregadas por Tribunal de Contas/Estado e não trazem boletim municipal individual para ${cidade.nome}/${cidade.uf}. Por rigor metodológico, exibe-se "${SEM_DADO_OFICIAL_INDICE}" sem atribuir médias estaduais como nota do município.`,
+    avisoMetodologico: `O CitInsight só carregou a nota municipal do IEGM das cidades da comparação que têm dado oficial de 2024, e ${cidade.nome}/${cidade.uf} não está entre elas. Por isso, exibe-se "${SEM_DADO_OFICIAL_INDICE}" sem atribuir médias estaduais como nota do município.`,
     abaIndicesDestino: 'iegm',
     suportaWhatIf: false,
     totalIndicadoresMapeados: 0,
@@ -1106,22 +1145,20 @@ function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       if (tema.csc.length > 0) sobrepostosSet.add('CSC 2026');
     }
     const indicesSobrepostos = Array.from(sobrepostosSet);
-    const notaTexto =
-      dim.nota_2024 !== null
-        ? `${formatarNumeroPtBr(dim.nota_2024, 2)} · Faixa ${dim.faixa_2024 ?? '—'} (Média SC)`
-        : '—';
+    const codigo = dim.codigo as DimensaoIegm;
+    const nota2023 = IEGM_JOINVILLE_2023[codigo];
 
     return {
       id: `iegm-${dim.codigo}`,
       codigo: dim.codigo,
       nome: `${dim.codigo} — ${dim.nome}`,
-      grupo: 'Dimensões IEGM (Média de SC · TCE-SC)',
-      subgrupo: 'Agregado estadual SC (295 municípios)',
+      grupo: 'Dimensões do IEGM (TCE-SC)',
+      subgrupo: 'Nota de Joinville',
       pastaPrincipal: dim.pasta_principal,
       pastasCorresponsaveis: dim.pastas_corresponsaveis,
       escopoCompetencia: 'MUNICIPAL',
       orgaoExterno: null,
-      fonte: 'TCE-SC / IRB (IEGM Brasil 2024)',
+      fonte: 'TCE-SC / IRB (IEGM 2024, dados abertos)',
       anoReferencia: '2024',
       unidade: 'índice',
       polaridade: 'maior_melhor',
@@ -1129,13 +1166,10 @@ function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       indicesSobrepostos,
       simulavel: false,
       motivoNaoSimulavel:
-        'Sem dado numérico para simulação — base oficial com Média de SC (TCE-SC), sem nota individual municipal de Joinville.',
-      valorOficial: null,
-      valorOficialTexto: notaTexto,
-      referenciaAuxiliar:
-        dim.nota_2023 !== null
-          ? `TCE-SC 2023: ${formatarNumeroPtBr(dim.nota_2023, 2)} (${dim.faixa_2023 ?? '—'})`
-          : null,
+        'Sem simulação: a nota vem das respostas ao questionário do TCE-SC, e o CitInsight não carregou os pesos das perguntas.',
+      valorOficial: IEGM_JOINVILLE_2024[codigo].nota,
+      valorOficialTexto: textoDimensaoJoinville(codigo),
+      referenciaAuxiliar: `Joinville em 2023: ${textoNotaIegm(nota2023)} · Média de SC em 2024: ${formatarNumeroPtBr(dim.nota_2024, 2)}`,
       termometroPorte: null,
       termometroBrasil: null,
     };

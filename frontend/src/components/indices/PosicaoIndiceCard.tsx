@@ -9,7 +9,7 @@ export const PosicaoIndiceCard: React.FC<{ indice: IndiceHomeCatalogoItem }> = (
     return (
       <div className="space-y-1">
         <p className="pt-1 text-sm font-semibold text-slate-500">
-          {valorTexto ? 'Sem posição própria da cidade' : indice.scoreTextoOficial}
+          {valorTexto ?? indice.scoreTextoOficial}
         </p>
         {indice.destaques[0] && (
           <p className="text-[11px] text-slate-500 leading-relaxed">{indice.destaques[0]}</p>
@@ -33,7 +33,9 @@ export const PosicaoIndiceCard: React.FC<{ indice: IndiceHomeCatalogoItem }> = (
         {posicaoFaixa ? (
           <>
             <span className="text-base font-semibold text-slate-800">{posicaoFaixa.posicao}º</span>{' '}
-            entre {posicaoFaixa.total} cidades de 500 mil a 1 milhão de habitantes
+            entre{' '}
+            {posicaoFaixa.grupo ??
+              `${posicaoFaixa.total} cidades de 500 mil a 1 milhão de habitantes`}
           </>
         ) : (
           'Sem posição entre cidades do mesmo porte'

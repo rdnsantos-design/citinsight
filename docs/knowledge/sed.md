@@ -10,7 +10,7 @@
 - **CLP 2026 · Capital Humano:** **197º lugar** (nota `33,68` · **Δ -39** — competência compartilhada com rede estadual e Pasta SDE).
 - **Ouvidoria 2025 (1º despacho):** **3.050 processos** (`4,04%`); `571` reclamações sobre qualidade do serviço SED; **132 elogios** (`9,91%` — **2º lugar em elogios** da Prefeitura). **Recorte por bairro:** `null`.
 - **Cobertura FEPESE (Joinville 360):** `45` prontas / `4` banco / `42` backlog (`91` perguntas mapeadas; a contagem atual por Pasta está na tela da SED). Painel de fila de creches (`0–3`) mapeado em backlog; **Pré-escola (`4–5` anos)** sem painel planejado na FEPESE (`null`).
-- **IEGM 2024 · `i-Educ` (TCE-SC):** Apenas **Média de SC (TCE-SC)** disponível (`0,47 · Faixa C` estadual); nota municipal individual de Joinville = `null`.
+- **IEGM 2024 · `i-Educ` (TCE-SC):** Joinville teve nota `0,52` (de 0 a 1), faixa C+, 113º de 295 municípios de SC; em 2023, `0,34`. Mede a gestão, pelo questionário respondido ao tribunal. Fonte: dados abertos do IEGM (iegm.irbcontas.org.br).
 
 ## Matriz IPA, Playbook e Cases (Template de 5 Campos)
 
@@ -19,7 +19,7 @@
 - **2. Cidade referência + Fonte oficial:** **Curitiba (PR)** (`4º` no CLP 2026 · Fonte: CLP 2026) e **Blumenau (SC)** (Fonte: CLP 2026 / Referência SC).
 - **3. Ação executada + Resultado medido:** Expansão planejada de CEIs/CMEIs com georreferenciamento de fila de espera por microterritório, painel semanal de vagas próprias e conveniadas, ampliação gradual do tempo integral e criação de série mensal própria para Pré-escola (`4–5` anos). **Resultado medido:** `null` para Curitiba e Blumenau (pendente de pesquisa). Casos com resultado medido: Londrina (ficha SED-05) e São Paulo (ficha SED-06).
 - **4. Referencial teórico / Norma:** IPA (`Q1` · Fator Básico pela Teoria dos 3 Fatores), *Expectancy-Disconfirmation Theory (EDT)*, ABNT NBR **ISO 37120** (educação) e gestão por **OKRs**.
-- **5. Alerta jurídico / Competência:** Titularidade municipal direta da Pasta **SED** na educação infantil e ensino fundamental. `[TCE-SC]` Conformidade documental trimestral do `i-Educ` (nota municipal atual: `null`) e transparência de fila de creches; `[TJSC]` atendimento a demandas judiciais de vagas em educação infantil; `[TCU / Nacional]` regras de aplicação do FUNDEB, LDB e Lei 14.133/2021 em convênios/obras de CEIs (prejulgado específico: `null`, pendente de pesquisa).
+- **5. Alerta jurídico / Competência:** Titularidade municipal direta da Pasta **SED** na educação infantil e ensino fundamental. `[TCE-SC]` Conformidade documental trimestral do `i-Educ` (nota de Joinville em 2024: `0,52`) e transparência de fila de creches; `[TJSC]` atendimento a demandas judiciais de vagas em educação infantil; `[TCU / Nacional]` regras de aplicação do FUNDEB, LDB e Lei 14.133/2021 em convênios/obras de CEIs (prejulgado específico: `null`, pendente de pesquisa).
 
 ### Case 2 · Proteção da Liderança no IDEB EF II e Gestão Pedagógica Focada
 - **1. Problema / Indicador alvo:** Qualidade da educação · IDEB Anos Finais (`EF II`) e Iniciais — `Q2` (proteger excelência) · IDGM 2024 **1º BR, empatada com Teresina** (`5,7`) e CLP 2026 Qualidade da Educação **36º** (`60,07` · `Δ +1`).

@@ -1,3 +1,4 @@
+import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
@@ -9,7 +10,7 @@ export const sesConsultorData: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Calibração da percepção cidadã (Ouvidoria 156) e séries clínicas isoladas',
     descricao:
-      'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156, a desagregação municipal do i-Saúde (TCE-SC) e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem explicitamente como null até entrega ou integração.',
+      'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156 e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem explicitamente como null até entrega ou integração.',
   },
   coberturaFepese: coberturaDaPasta('SES'),
   diagnostico: [
@@ -112,13 +113,13 @@ export const sesConsultorData: PastaConsultorData = {
     {
       id: 'ses-isaude-iegm',
       indicador: 'Conformidade documental i-Saúde (IEGM/TCE-SC)',
-      origem: 'IEGM / TCE-SC · Escopo estadual SC · Backlog FEPESE',
+      origem: `IEGM 2024 / TCE-SC · ${textoDimensaoJoinville('i-Saúde')}`,
       quadrante: 'Q3',
       fator: 'BASICO',
       importancia: 55,
-      desempenho: null,
+      desempenho: desempenhoIegm('i-Saúde'),
       acaoRecomendada:
-        'Sem dado municipal individual publicado no TCE-SC: manter checklist trimestral de evidências do i-Saúde integrado às 31 perguntas em backlog FEPESE.',
+        'A nota caiu de 0,59 em 2023 para 0,55 em 2024. Revisar as respostas do questionário i-Saúde e manter checklist trimestral de evidências, junto com as 31 perguntas em fila na FEPESE.',
     },
   ],
   playbook: [
