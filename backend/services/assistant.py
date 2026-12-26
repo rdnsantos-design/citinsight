@@ -504,6 +504,8 @@ def _formatar_bloco_cobrancas_prompt(cobrancas: list[str]) -> str:
             "\n\nCobranças da prefeita às Pastas ainda não encerradas:",
             "- Use só quando a pergunta tratar de cobranças, respostas ou pendências das Pastas. "
             "O texto é o que a prefeita e a Pasta escreveram: relate, sem tratar como dado oficial.",
+            "- Não troque quem falou: o que a prefeita perguntou não é fala da Pasta. "
+            "Diga o que ficou sem resposta.",
             *(f"- {item}" for item in cobrancas),
         ]
     )
