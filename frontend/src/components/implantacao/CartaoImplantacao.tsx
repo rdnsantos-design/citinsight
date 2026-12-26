@@ -6,13 +6,19 @@ import {
   anoImplantacao,
   useImplantacao,
 } from '../../data/implantacaoStore';
+import { useAcompanhamento } from '../../data/acompanhamentoStore';
+import { formatarDia } from '../../data/cobrancasStore';
 
 /** Na Visão da Prefeita: convida a começar o ano ou mostra as prioridades já escolhidas. */
 export const CartaoImplantacao: React.FC<{ onAbrir: () => void }> = ({ onAbrir }) => {
   const { implantacao, leitura } = useImplantacao();
+  const acompanhamento = useAcompanhamento();
   if (leitura !== 'atualizada' || !implantacao) return null;
   const { prioridades, ativadaEm, candidatas } = implantacao;
   const ano = anoImplantacao();
+  const acompanhada = acompanhamento?.ciclo === ano;
+  // Com o primeiro resumo entregue, ele ocupa este lugar.
+  if (acompanhada && acompanhamento.resumo) return null;
   return (
     <section
       aria-label={`Prioridades de ${ano}`}
@@ -26,7 +32,9 @@ export const CartaoImplantacao: React.FC<{ onAbrir: () => void }> = ({ onAbrir }
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             {ativadaEm
-              ? 'Prioridades e regras valendo. O envio automático das cobranças ainda está em construção.'
+              ? acompanhada
+                ? `A IA já acompanha as metas confirmadas. O primeiro resumo chega em ${formatarDia(acompanhamento.proximoResumo)}, às 8h.`
+                : 'Prioridades e regras valendo.'
               : prioridades.length > 0
                 ? 'Falta terminar a implantação para começar o acompanhamento.'
                 : 'Três passos, uma vez por ano: o que importa, as metas e as regras de cobrança.'}

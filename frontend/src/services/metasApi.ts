@@ -148,6 +148,8 @@ export const listarEvolucaoApi = (id: string) =>
   chamar<PontoEvolucao[]>(`/${encodeURIComponent(id)}/historico`);
 
 export type AutorCobranca = 'PREFEITA' | 'PASTA';
+/** Quem escreveu a mensagem. A IA só escreve pelo servidor, em nome da prefeita. */
+export type AutorMensagem = AutorCobranca | 'IA';
 
 export interface Cobranca {
   id: string;
@@ -160,7 +162,7 @@ export interface Cobranca {
   atrasada: boolean;
   criadaEm: string;
   encerradaEm: string | null;
-  mensagens: Array<{ id: string; autor: AutorCobranca; texto: string; criadaEm: string }>;
+  mensagens: Array<{ id: string; autor: AutorMensagem; texto: string; criadaEm: string }>;
 }
 
 export type NovaCobranca = Pick<Cobranca, 'pastaSigla' | 'assunto' | 'metaId' | 'responderAte'> & {
@@ -319,5 +321,108 @@ export const responderPrioridadeApi = (
   chamar<Implantacao>(
     `/implantacao/${ciclo}/prioridades/${encodeURIComponent(id)}/resposta`,
     { method: 'POST', body: JSON.stringify(resposta) },
+    codigo
+  );
+
+export type SituacaoAcompanhamento =
+  | 'SEM_CONFIRMACAO'
+  | 'SEM_NUMERO'
+  | 'AGUARDA_MEDICAO'
+  | 'SEM_MEDICAO'
+  | 'NO_RITMO'
+  | 'FORA_DO_RITMO'
+  | 'VENCIDA'
+  | 'ALCANCADA';
+
+/** Uma prioridade no dia do resumo. O que não foi medido vem null, nunca 0. */
+export interface LinhaResumo {
+  id: string;
+  nome: string;
+  pastaSigla: string;
+  situacao: SituacaoAcompanhamento;
+  resultado: string | null;
+  unidade: string | null;
+  partida: number | null;
+  medido: number | null;
+  medidoEm: string | null;
+  alvo: number | null;
+  prazo: string | null;
+  andouPct: number | null;
+  esperadoPct: number | null;
+}
+
+type EnvioIA = 'PRIMEIRA' | 'SEGUNDA' | 'TERCEIRA' | 'COMPLEMENTO';
+
+export type AcaoIA =
+  | EnvioIA
+  | 'FECHAMENTO'
+  | 'CONFERIU'
+  | 'ESPERA'
+  | 'DISPENSADA'
+  | 'COLEGIADO';
+
+export interface AnaliseResposta {
+  mensagemId: string;
+  em: string;
+  /** REGRA: a IA não respondeu e só se conferiu se há número na resposta. */
+  origem: 'IA' | 'REGRA';
+  completa: boolean;
+  faltou: string[];
+  pontos: Array<{
+    disse: string;
+    registro: string;
+    leitura:
+      | 'CONFERE'
+      | 'NAO_BATE'
+      | 'MUDOU_MEDIDA'
+      | 'RAZAO_REPETIDA'
+      | 'PRAZO_ALTERADO'
+      | 'SEM_PROVA';
+  }>;
+  perguntas: string[];
+  resumo: string | null;
+}
+
+export interface CobrancaIA {
+  /** A mesma da cobrança, que só existe depois da primeira mensagem enviada. */
+  chave: string;
+  tipo: 'MEDICAO' | 'RITMO' | 'PRAZO';
+  pastaSigla: string;
+  nome: string;
+  assunto: string;
+  pendente: { envio: EnvioIA; texto: string; dias: number; casos: CasoConsulta[] } | null;
+  analises: AnaliseResposta[];
+  /** Com quem está a cobrança. */
+  fase: 'PASTA' | 'CONFERINDO' | 'PREFEITA' | 'COLEGIADO' | 'ENCERRADA';
+  motivo: 'AUTORIZAR' | 'RESPONDEU' | 'INCOMPLETA' | 'SEM_RESPOSTA' | null;
+  cobrancas: number;
+}
+
+export interface Acompanhamento {
+  ciclo: string;
+  quando: ResumoPrefeita;
+  proximoResumo: string; // AAAA-MM-DD
+  resumo: {
+    data: string;
+    quadro: LinhaResumo[];
+    feitos: Array<{ acao: AcaoIA; em: string; chave: string; pastaSigla: string; nome: string }>;
+    /** Chaves das cobranças que esperavam a prefeita quando o resumo saiu. */
+    decisoes: string[];
+  } | null;
+  itens: CobrancaIA[];
+}
+
+export type DecisaoCobranca = 'AUTORIZAR' | 'DISPENSAR' | 'COLEGIADO' | 'VOLTAR';
+
+export const lerAcompanhamentoApi = () => chamar<Acompanhamento | null>('/acompanhamento');
+
+/** Pede ao servidor que faça o que as regras mandam hoje. Repetir não cobra duas vezes. */
+export const rodarAcompanhamentoApi = () =>
+  chamar<{ mudancas: number }>('/acompanhamento/rodar', { method: 'POST' });
+
+export const decidirCobrancaApi = (chave: string, acao: DecisaoCobranca, codigo: string) =>
+  chamar<CobrancaIA>(
+    `/acompanhamento/${encodeURIComponent(chave)}/decisao`,
+    { method: 'POST', body: JSON.stringify({ acao }) },
     codigo
   );

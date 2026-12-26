@@ -1,0 +1,22 @@
+name: Acompanhamento diário
+
+# Chama a API uma vez por dia para a IA cobrar, conferir as respostas e preparar o resumo.
+# Repetir não cobra duas vezes. O endereço da API fica na variável API_URL do repositório; não é segredo.
+on:
+  schedule:
+    - cron: "17 11 * * *" # 8h17 em Joinville; o GitHub pode atrasar alguns minutos.
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rodar o acompanhamento
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          test -n "$API_URL" || { echo "Falta a variável API_URL no repositório."; exit 1; }
+          curl --fail --silent --show-error --request POST --max-time 180 \
+            --retry 4 --retry-delay 30 --retry-all-errors "$API_URL/api/v1/metas/acompanhamento/rodar"

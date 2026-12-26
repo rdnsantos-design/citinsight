@@ -122,7 +122,10 @@ def _escolher_fichas(pasta_sigla: str, indicador: dict[str, Any]) -> list[Ficha]
     return escolhidas[:MAX_FICHAS]
 
 
-def _chamar_ia(material: dict[str, Any], ciclo: str) -> str | None:
+def chamar_gemini_json(
+    instrucoes: str, pedido_texto: str, esquema: dict[str, Any], tempo_limite: int = TEMPO_LIMITE_S
+) -> str | None:
+    """Pede ao Gemini uma resposta em JSON no esquema dado. None quando não há chave ou resposta."""
     chave = _obter_chave_llm()
     if not chave:
         return None
@@ -131,23 +134,11 @@ def _chamar_ia(material: dict[str, Any], ciclo: str) -> str | None:
         GEMINI_GENERATE_CONTENT_URL_TEMPLATE.format(model=modelo),
         data=json.dumps(
             {
-                "system_instruction": {"parts": [{"text": INSTRUCOES}]},
-                "contents": [
-                    {
-                        "role": "user",
-                        "parts": [
-                            {
-                                "text": (
-                                    f"Ciclo do OKR: {ciclo}\n\nMaterial (JSON):\n"
-                                    f"{json.dumps(material, ensure_ascii=False)}"
-                                )
-                            }
-                        ],
-                    }
-                ],
+                "system_instruction": {"parts": [{"text": instrucoes}]},
+                "contents": [{"role": "user", "parts": [{"text": pedido_texto}]}],
                 "generationConfig": {
                     "responseMimeType": "application/json",
-                    "responseSchema": ESQUEMA,
+                    "responseSchema": esquema,
                 },
             }
         ).encode("utf-8"),
@@ -155,14 +146,19 @@ def _chamar_ia(material: dict[str, Any], ciclo: str) -> str | None:
         headers={"Content-Type": "application/json", "x-goog-api-key": chave},
     )
     try:
-        with urllib.request.urlopen(pedido, timeout=TEMPO_LIMITE_S) as resposta:
+        with urllib.request.urlopen(pedido, timeout=tempo_limite) as resposta:
             corpo = json.loads(resposta.read().decode("utf-8"))
         return _extrair_texto_generate_content(corpo) if isinstance(corpo, dict) else None
     except urllib.error.HTTPError as exc:
-        logger.warning("Proposta de OKR: o Gemini respondeu %s (modelo=%s).", exc.code, modelo)
+        logger.warning("O Gemini respondeu %s (modelo=%s).", exc.code, modelo)
     except (OSError, ValueError) as exc:
-        logger.warning("Proposta de OKR: falha ao chamar o Gemini (%s).", type(exc).__name__)
+        logger.warning("Falha ao chamar o Gemini (%s).", type(exc).__name__)
     return None
+
+
+def _chamar_ia(material: dict[str, Any], ciclo: str) -> str | None:
+    pedido = f"Ciclo do OKR: {ciclo}\n\nMaterial (JSON):\n{json.dumps(material, ensure_ascii=False)}"
+    return chamar_gemini_json(INSTRUCOES, pedido, ESQUEMA)
 
 
 _NUMERO = re.compile(r"\d+(?:[.,]\d+)*")

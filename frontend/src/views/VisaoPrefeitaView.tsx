@@ -33,6 +33,7 @@ import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
 import { BotaoCobrar } from '../components/cobrancas/BotaoCobrar';
+import { ResumoSemana } from '../components/acompanhamento/ResumoSemana';
 import { CartaoImplantacao } from '../components/implantacao/CartaoImplantacao';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
 import { MetasVencidas } from '../components/metas/CicloMeta';
@@ -394,6 +395,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           </div>
         </div>
 
+        <ResumoSemana onSelectPasta={onSelectPasta} onRever={onAbrirImplantacao} />
         <CartaoImplantacao onAbrir={onAbrirImplantacao} />
 
         {/* Assistente Executivo Low Poly (Fase 1 Determinística) */}

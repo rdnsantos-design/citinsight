@@ -26,7 +26,7 @@ function definir(lista: Cobranca[], novaLeitura: SituacaoLeitura = 'atualizada')
   window.dispatchEvent(new Event(COBRANCAS_UPDATED_EVENT));
 }
 
-function sincronizar(): Promise<void> {
+export function sincronizarCobrancas(): Promise<void> {
   emCurso ??= (async () => {
     try {
       let antes: number;
@@ -52,11 +52,11 @@ export function useCobrancas(): { cobrancas: Cobranca[]; leitura: SituacaoLeitur
   useEffect(() => {
     const atualizar = () => setEstado({ cobrancas, leitura });
     const aoLerMetas = () => {
-      if (leitura === 'indisponivel' && lerEstadoMetas().situacao === 'atualizada') void sincronizar();
+      if (leitura === 'indisponivel' && lerEstadoMetas().situacao === 'atualizada') void sincronizarCobrancas();
     };
     window.addEventListener(COBRANCAS_UPDATED_EVENT, atualizar);
     window.addEventListener(OKRS_UPDATED_EVENT, aoLerMetas);
-    void sincronizar();
+    void sincronizarCobrancas();
     return () => {
       window.removeEventListener(COBRANCAS_UPDATED_EVENT, atualizar);
       window.removeEventListener(OKRS_UPDATED_EVENT, aoLerMetas);
@@ -69,7 +69,7 @@ async function alterar<T>(operacao: (codigo: string) => Promise<T>): Promise<T> 
   try {
     return await gravar(operacao);
   } catch (erro) {
-    void sincronizar(); // Mostra o que ficou de fato no servidor.
+    void sincronizarCobrancas(); // Mostra o que ficou de fato no servidor.
     throw erro;
   } finally {
     gravacoes += 1;
@@ -121,13 +121,17 @@ export function descreverSituacao(c: Cobranca): string {
 export function descreverCobranca(c: Cobranca): string {
   const falas = c.mensagens.slice(-3).map((m, i) => {
     const quem =
-      m.autor === 'PASTA' ? `a Pasta ${c.pastaSigla} respondeu` : `a prefeita perguntou à Pasta`;
+      m.autor === 'PASTA'
+        ? `a Pasta ${c.pastaSigla} respondeu`
+        : m.autor === 'IA'
+          ? 'a IA, em nome da prefeita, escreveu à Pasta'
+          : 'a prefeita perguntou à Pasta';
     return `(${i + 1}) Em ${formatarDia(m.criadaEm)}, ${quem}: "${m.texto.slice(0, 350)}"`;
   });
   const prazo = c.responderAte ? `, responder até ${formatarDia(c.responderAte)}` : '';
   const pendente =
     c.situacao === 'AGUARDANDO_PASTA'
-      ? ' A última fala é da prefeita e a Pasta ainda não a respondeu.'
+      ? ' A Pasta ainda não respondeu à última fala.'
       : '';
   return `Pasta ${c.pastaSigla}, assunto "${c.assunto.slice(0, 200)}": ${descreverSituacao(c)}${prazo}. Últimas falas, em ordem: ${falas.join(' ')}${pendente}`;
 }
