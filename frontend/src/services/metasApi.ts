@@ -190,3 +190,102 @@ export const encerrarCobrancaApi = (id: string, codigo: string) =>
 
 export const excluirCobrancaApi = (id: string, codigo: string) =>
   chamar<{ ok: boolean }>(rotaCobranca(id), { method: 'DELETE' }, codigo);
+
+export type CasoConsulta =
+  | 'JUSTICA'
+  | 'IMPRENSA'
+  | 'PESSOA'
+  | 'TERCEIRA_COBRANCA'
+  | 'ENTRE_PASTAS'
+  | 'PRIMEIRA_COBRANCA';
+
+export type ResumoPrefeita = 'SEGUNDA' | 'DIAS_UTEIS';
+
+export interface CandidataPrioridade {
+  id: string;
+  pastaSigla: string;
+  nome: string;
+  /** false: indicador medido da Pasta que não entrou na lista proposta. */
+  proposta: boolean;
+  sugerida: boolean;
+  motivo: string | null;
+  fonte: string;
+  medicao: string | null;
+  indicador: IndicadorParaProposta | null;
+}
+
+export interface TermosMeta {
+  objetivo: string;
+  prazo: string | null; // AAAA-MM-DD
+  medicao: string | null;
+  alvos: Array<{
+    descricao: string;
+    de: number | null;
+    para: number | null;
+    unidade: string | null;
+  }>;
+}
+
+export interface PrioridadeImplantacao {
+  id: string;
+  metaId: string | null;
+  medicao: string | null;
+  enviadaEm: string | null;
+  situacao:
+    | 'INCOMPLETA'
+    | 'PRONTA'
+    | 'MUDOU'
+    | 'AGUARDANDO_PASTA'
+    | 'CONFIRMADA'
+    | 'AJUSTE';
+  /** O que falta para a meta poder ir à Pasta. */
+  falta: string[];
+  termos: TermosMeta | null;
+  termosEnviados: TermosMeta | null;
+  resposta: { situacao: 'CONFIRMADA' | 'AJUSTE'; texto: string | null; em: string } | null;
+}
+
+export interface Implantacao {
+  ciclo: string;
+  versao: number | null; // null: ainda não começou
+  ativadaEm: string | null;
+  candidatas: CandidataPrioridade[];
+  prioridades: PrioridadeImplantacao[];
+  consultarAntes: CasoConsulta[];
+  resumo: ResumoPrefeita;
+}
+
+export type ImplantacaoParaSalvar = Pick<Implantacao, 'versao' | 'consultarAntes' | 'resumo'> & {
+  prioridades: Array<Pick<PrioridadeImplantacao, 'id' | 'metaId' | 'medicao'>>;
+};
+
+export const lerImplantacaoApi = (ciclo: string) => chamar<Implantacao>(`/implantacao/${ciclo}`);
+
+export const salvarImplantacaoApi = (
+  ciclo: string,
+  dados: ImplantacaoParaSalvar,
+  codigo: string
+) =>
+  chamar<Implantacao>(
+    `/implantacao/${ciclo}`,
+    { method: 'PUT', body: JSON.stringify(dados) },
+    codigo
+  );
+
+export const avancarImplantacaoApi = (
+  ciclo: string,
+  acao: 'enviar' | 'ativar',
+  codigo: string
+) => chamar<Implantacao>(`/implantacao/${ciclo}/${acao}`, { method: 'POST' }, codigo);
+
+export const responderPrioridadeApi = (
+  ciclo: string,
+  id: string,
+  resposta: { situacao: 'CONFIRMADA' | 'AJUSTE'; texto: string | null; termos: TermosMeta },
+  codigo: string
+) =>
+  chamar<Implantacao>(
+    `/implantacao/${ciclo}/prioridades/${encodeURIComponent(id)}/resposta`,
+    { method: 'POST', body: JSON.stringify(resposta) },
+    codigo
+  );

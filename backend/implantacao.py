@@ -1,0 +1,306 @@
+"""Implantação do ano: a prefeita escolhe prioridades, as Pastas confirmam as metas e as regras valem."""
+
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path as Caminho
+from typing import Any, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Path
+from pydantic import Field, field_validator
+from sqlalchemy import update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from .acesso import exigir_leitura_metas
+from .database import get_db
+from .metas import PADRAO_CHAVE, _Contrato, _iso, verificar_codigo_metas
+from .models import Implantacao, OkrDetalhe, utc_now
+from .services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
+
+PROPOSTAS_DIR = INDICADORES_DIR.parent / "implantacao"
+
+# Casos em que a IA espera a prefeita antes de enviar. Os cinco foram escolhidos por Rodrigo em 26/12/2026.
+Caso = Literal["JUSTICA", "IMPRENSA", "PESSOA", "TERCEIRA_COBRANCA", "ENTRE_PASTAS", "PRIMEIRA_COBRANCA"]
+CASOS_PADRAO: list[Caso] = ["JUSTICA", "IMPRENSA", "PESSOA", "TERCEIRA_COBRANCA", "ENTRE_PASTAS"]
+Resumo = Literal["SEGUNDA", "DIAS_UTEIS"]
+
+router = APIRouter(
+    prefix="/api/v1/metas/implantacao",
+    tags=["Implantação"],
+    dependencies=[Depends(exigir_leitura_metas)],
+)
+EDICAO = [Depends(verificar_codigo_metas)]
+Ciclo = Path(pattern=r"^20\d{2}$")
+
+
+class PrioridadeIn(_Contrato):
+    id: str = Field(pattern=PADRAO_CHAVE)
+    metaId: str | None = Field(default=None, pattern=PADRAO_CHAVE)
+    medicao: str | None = Field(default=None, max_length=1000)
+
+
+class ImplantacaoIn(_Contrato):
+    # Versão lida pela tela. None cria; um número só grava se ninguém mudou antes.
+    versao: int | None = Field(default=None, ge=1)
+    prioridades: list[PrioridadeIn] = Field(max_length=20)
+    consultarAntes: list[Caso] = Field(max_length=6)
+    resumo: Resumo
+
+    @field_validator("prioridades")
+    @classmethod
+    def _sem_repeticao(cls, itens: list[PrioridadeIn]) -> list[PrioridadeIn]:
+        if len({item.id for item in itens}) != len(itens):
+            raise ValueError("prioridade repetida")
+        return itens
+
+
+class RespostaIn(_Contrato):
+    situacao: Literal["CONFIRMADA", "AJUSTE"]
+    texto: str | None = Field(default=None, max_length=2000)
+    # Termos que a Pasta leu na tela: se mudaram nesse meio tempo, a resposta não vale.
+    termos: dict[str, Any]
+
+
+@lru_cache(maxsize=8)
+def _propostas(ciclo: str) -> tuple[dict[str, Any], ...]:
+    arquivo: Caminho = PROPOSTAS_DIR / f"{ciclo}.json"
+    return tuple(json.loads(arquivo.read_text(encoding="utf-8"))) if arquivo.is_file() else ()
+
+
+@lru_cache(maxsize=8)
+def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
+    """Temas que podem virar prioridade: os propostos e os demais indicadores medidos das Pastas."""
+    medidos = {
+        item["id"]: (arquivo.stem.upper(), item)
+        for arquivo in sorted(INDICADORES_DIR.glob("*.json"))
+        for item in listar_indicadores(arquivo.stem.upper())
+    }
+    candidatas = {}
+    for p in _propostas(ciclo):
+        candidatas[p["id"]] = {
+            "id": p["id"],
+            "pastaSigla": p["pasta"],
+            "nome": p["nome"],
+            "proposta": True,
+            "sugerida": p["sugerida"],
+            "motivo": p["motivo"],
+            "fonte": p["fonte"],
+            "medicao": p["medicao"],
+            "indicador": medidos.get(p["id"], (None, None))[1],
+        }
+    for chave, (pasta, item) in medidos.items():
+        candidatas.setdefault(
+            chave,
+            {
+                "id": chave,
+                "pastaSigla": pasta,
+                "nome": item["nome"],
+                "proposta": False,
+                "sugerida": False,
+                "motivo": None,
+                "fonte": item["fonte"],
+                "medicao": None,
+                "indicador": item,
+            },
+        )
+    return candidatas
+
+
+def _termos(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str, Any] | None:
+    """O que a Pasta confirma: objetivo, alvos, prazo e forma de medir."""
+    if detalhe is None:
+        return None
+    return {
+        "objetivo": detalhe.conteudo["objetivo"],
+        "prazo": detalhe.conteudo.get("prazo"),
+        "medicao": prioridade["medicao"],
+        "alvos": [
+            {
+                "descricao": kr["descricao"],
+                "de": kr.get("valorInicial"),
+                "para": kr.get("valorAlvo"),
+                "unidade": kr.get("unidadeAlvo"),
+            }
+            for kr in detalhe.conteudo["krs"]
+        ],
+    }
+
+
+def _faltas(termos: dict[str, Any] | None) -> list[str]:
+    if termos is None:
+        return ["meta"]
+    faltas = []
+    if all(alvo["para"] is None for alvo in termos["alvos"]):
+        faltas.append("alvo")
+    if not termos["prazo"]:
+        faltas.append("prazo")
+    if not termos["medicao"]:
+        faltas.append("forma de medir")
+    return faltas
+
+
+def _situar(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str, Any]:
+    termos = _termos(prioridade, detalhe)
+    faltas = _faltas(termos)
+    enviados = prioridade["enviados"]
+    resposta = prioridade["resposta"]
+    if faltas:
+        situacao = "INCOMPLETA"
+    elif enviados is None:
+        situacao = "PRONTA"
+    elif enviados != termos:
+        # Alvo, prazo ou medida mudou: o que a Pasta respondeu valia para o texto anterior.
+        situacao = "MUDOU"
+    elif resposta is None:
+        situacao = "AGUARDANDO_PASTA"
+    else:
+        situacao = resposta["situacao"]
+    return {
+        **{campo: prioridade[campo] for campo in ("id", "metaId", "medicao", "enviadaEm")},
+        "metaId": prioridade["metaId"] if detalhe else None,
+        "situacao": situacao,
+        "falta": faltas,
+        "termos": termos,
+        "termosEnviados": enviados,
+        "resposta": resposta,
+    }
+
+
+def _serializar(db: Session, ciclo: str, item: Implantacao | None) -> dict[str, Any]:
+    conteudo = item.conteudo if item else None
+    prioridades = conteudo["prioridades"] if conteudo else []
+    chaves = [p["metaId"] for p in prioridades if p["metaId"]]
+    detalhes = {
+        d.chave: d for d in db.query(OkrDetalhe).filter(OkrDetalhe.chave.in_(chaves)).all()
+    } if chaves else {}
+    return {
+        "ciclo": ciclo,
+        "versao": item.versao if item else None,
+        "ativadaEm": _iso(item.ativada_em) if item else None,
+        "candidatas": list(listar_candidatas(ciclo).values()),
+        "prioridades": [_situar(p, detalhes.get(p["metaId"])) for p in prioridades],
+        "consultarAntes": conteudo["consultarAntes"] if conteudo else list(CASOS_PADRAO),
+        "resumo": conteudo["resumo"] if conteudo else "SEGUNDA",
+    }
+
+
+def _buscar(db: Session, ciclo: str) -> Implantacao:
+    item = db.get(Implantacao, ciclo)
+    if item is None:
+        raise HTTPException(status_code=404, detail="A implantação deste ano ainda não começou.")
+    return item
+
+
+def _gravar(db: Session, item: Implantacao, versao: int, **valores: Any) -> dict[str, Any]:
+    """Grava só se a versão ainda é a lida, para duas telas não se sobreporem."""
+    resultado = db.execute(
+        update(Implantacao)
+        .where(Implantacao.ciclo == item.ciclo, Implantacao.versao == versao)
+        .values(versao=versao + 1, **valores)
+        .execution_options(synchronize_session=False)
+    )
+    if resultado.rowcount != 1:
+        db.rollback()
+        raise HTTPException(
+            status_code=409, detail="A implantação mudou em outra tela. Confira a versão atual."
+        )
+    db.commit()
+    db.refresh(item)
+    return _serializar(db, item.ciclo, item)
+
+
+@router.get("/{ciclo}")
+def ler_implantacao(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[str, Any]:
+    return _serializar(db, ciclo, db.get(Implantacao, ciclo))
+
+
+@router.put("/{ciclo}", dependencies=EDICAO)
+def salvar_implantacao(
+    dados: ImplantacaoIn, ciclo: str = Ciclo, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Grava as escolhas da prefeita, sem perder o que as Pastas já responderam."""
+    candidatas = listar_candidatas(ciclo)
+    desconhecidas = [p.id for p in dados.prioridades if p.id not in candidatas]
+    if desconhecidas:
+        raise HTTPException(status_code=422, detail=f"Prioridade desconhecida: {desconhecidas[0]}.")
+    item = db.get(Implantacao, ciclo)
+    antes = {p["id"]: p for p in item.conteudo["prioridades"]} if item else {}
+    vazia = {"enviados": None, "enviadaEm": None, "resposta": None}
+    conteudo = {
+        "prioridades": [
+            {**vazia, **antes.get(p.id, {}), **p.model_dump(), "medicao": p.medicao or None}
+            for p in dados.prioridades
+        ],
+        "consultarAntes": dados.consultarAntes,
+        "resumo": dados.resumo,
+    }
+    if item is not None:
+        return _gravar(db, item, dados.versao or 0, conteudo=conteudo)
+    if dados.versao is not None:
+        _buscar(db, ciclo)
+    item = Implantacao(ciclo=ciclo, versao=1, conteudo=conteudo)
+    db.add(item)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409, detail="A implantação mudou em outra tela. Confira a versão atual."
+        ) from None
+    return _serializar(db, ciclo, item)
+
+
+@router.post("/{ciclo}/enviar", dependencies=EDICAO)
+def enviar_as_pastas(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Manda às Pastas as metas completas que elas ainda não receberam nesta versão."""
+    item = _buscar(db, ciclo)
+    situadas = {p["id"]: p for p in _serializar(db, ciclo, item)["prioridades"]}
+    prioridades = []
+    for p in item.conteudo["prioridades"]:
+        atual = situadas[p["id"]]
+        if atual["situacao"] in ("PRONTA", "MUDOU"):
+            p = {**p, "enviados": atual["termos"], "enviadaEm": _iso(utc_now()), "resposta": None}
+        prioridades.append(p)
+    if prioridades == item.conteudo["prioridades"]:
+        return _serializar(db, ciclo, item)
+    return _gravar(db, item, item.versao, conteudo={**item.conteudo, "prioridades": prioridades})
+
+
+@router.post("/{ciclo}/prioridades/{chave}/resposta", dependencies=EDICAO)
+def responder_prioridade(
+    dados: RespostaIn,
+    ciclo: str = Ciclo,
+    chave: str = Path(pattern=PADRAO_CHAVE),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """A Pasta confirma a meta ou pede ajuste. Sem login, quem fala é definido pela tela usada."""
+    item = _buscar(db, ciclo)
+    situadas = {p["id"]: p for p in _serializar(db, ciclo, item)["prioridades"]}
+    atual = situadas.get(chave)
+    if atual is None or atual["situacao"] not in ("AGUARDANDO_PASTA", "CONFIRMADA", "AJUSTE"):
+        raise HTTPException(status_code=409, detail="Esta meta não está esperando a Pasta.")
+    if dados.termos != atual["termos"]:
+        raise HTTPException(status_code=409, detail="A meta mudou. Confira os novos termos.")
+    if dados.situacao == "AJUSTE" and not dados.texto:
+        raise HTTPException(status_code=422, detail="Diga o que precisa mudar.")
+    resposta = {"situacao": dados.situacao, "texto": dados.texto or None, "em": _iso(utc_now())}
+    prioridades = [
+        {**p, "resposta": resposta} if p["id"] == chave else p
+        for p in item.conteudo["prioridades"]
+    ]
+    return _gravar(db, item, item.versao, conteudo={**item.conteudo, "prioridades": prioridades})
+
+
+@router.post("/{ciclo}/ativar", dependencies=EDICAO)
+def ativar(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Começa o acompanhamento. Basta uma meta confirmada; as outras seguem pendentes, à vista."""
+    item = _buscar(db, ciclo)
+    if item.ativada_em:
+        return _serializar(db, ciclo, item)
+    if not any(p["situacao"] == "CONFIRMADA" for p in _serializar(db, ciclo, item)["prioridades"]):
+        raise HTTPException(
+            status_code=409, detail="Nenhuma Pasta confirmou a meta ainda. Falta pelo menos uma."
+        )
+    return _gravar(db, item, item.versao, ativada_em=utc_now())

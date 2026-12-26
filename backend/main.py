@@ -40,6 +40,7 @@ from .models import (
     VinculoOperacionalEstrategico,
 )
 from .cobrancas import router as cobrancas_router
+from .implantacao import router as implantacao_router
 from .metas import router as metas_router
 from .services.dados_oficiais import indicadores_oficiais, listar_medicoes_oficiais
 from .services.benchmark import (
@@ -650,6 +651,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(cobrancas_router)
+app.include_router(implantacao_router)
 app.include_router(metas_router)
 
 

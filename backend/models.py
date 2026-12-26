@@ -413,6 +413,17 @@ class CobrancaMensagem(Base):
     )
 
 
+class Implantacao(Base):
+    """Prioridades do ano e regras de cobrança que a prefeita valida uma vez por ciclo."""
+
+    __tablename__ = "implantacoes"
+
+    ciclo: Mapped[str] = mapped_column(String(4), primary_key=True)
+    versao: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
+    ativada_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
 class VinculoOperacionalEstrategico(Base):
     """Vínculo entre indicadores operacionais (ex.: Joinville 360 / FEPESE) e estratégicos do CitInsight."""
 

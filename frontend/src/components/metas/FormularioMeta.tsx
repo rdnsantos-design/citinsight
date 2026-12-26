@@ -50,7 +50,7 @@ export interface FormularioMetaProps {
   contexto?: ContextoMeta;
   pastaFixa?: boolean;
   onFechar: () => void;
-  onSalvo?: () => void;
+  onSalvo?: (metaId: string) => void;
 }
 
 interface KrFormulario {
@@ -243,6 +243,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
     setSalvando(true);
     setErro(null);
     try {
+      let metaId = okr?.id;
       if (okr) {
         await atualizarOkr(
           okr.id,
@@ -257,7 +258,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
         );
       } else {
         const medido = form.proposta?.indicador;
-        await salvarOkr({
+        const salva = await salvarOkr({
           ...comuns,
           responsavel: form.responsavel,
           prazo: form.prazo,
@@ -272,8 +273,9 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
           krs,
           planoAcao,
         });
+        metaId = salva.id;
       }
-      onSalvo?.();
+      if (metaId) onSalvo?.(metaId);
       onFechar();
     } catch (falha) {
       // Mantém o formulário aberto para que nada do que foi digitado se perca.

@@ -33,6 +33,7 @@ import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
 import { BotaoCobrar } from '../components/cobrancas/BotaoCobrar';
+import { CartaoImplantacao } from '../components/implantacao/CartaoImplantacao';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
 import { MetasVencidas } from '../components/metas/CicloMeta';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
@@ -55,6 +56,7 @@ import { getIndiceLabel } from '../utils/indiceLabels';
 
 interface VisaoPrefeitaViewProps {
   servidorConectado: boolean;
+  onAbrirImplantacao: () => void;
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
   onNavigateIndicesTab?: (tab: AbaIndices) => void;
@@ -126,6 +128,7 @@ function formatarValor(valor: number | null, unidade: string): string {
 
 export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   servidorConectado,
+  onAbrirImplantacao,
   onSelectIndice,
   onSelectPasta,
   onNavigateIndicesTab,
@@ -391,6 +394,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             </div>
           </div>
         </div>
+
+        <CartaoImplantacao onAbrir={onAbrirImplantacao} />
 
         {/* Assistente Executivo Low Poly (Fase 1 Determinística) */}
         <LowPolyAssistant
