@@ -421,6 +421,43 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
             ["Cobertura vacinal média das crianças", "Mortalidade por suicídio"],
         )
 
+    def test_caj_mostra_uma_so_medida_de_esgoto_mesmo_com_alavanca(self) -> None:
+        painel = montar_painel_visao_prefeita(
+            secretarias=[{"id": 1, "sigla": "CAJ", "nome": "Águas de Joinville", "tipo": "INDIRETA"}],
+            governancas=[],
+            benchmark_faixa={
+                "indicadores": [
+                    {
+                        "indicador_codigo": "COLETA_ESGOTO_PCT",
+                        "nome": "Cobertura de Esgoto Sanitário",
+                        "status_alvo": "ABAIXO_DO_ALVO",
+                        "posicao": 10,
+                        "n_municipios_calculo": 10,
+                    }
+                ]
+            },
+            matriz_impacto={
+                "itens": [
+                    {
+                        "pasta_sigla": "CAJ",
+                        "indicador_operacional": "Ligações novas de esgoto",
+                        "status_esteira": "Entregue",
+                        "nivel_impacto": "ALTO",
+                        "indicador_estrategico_codigo": "COLETA_ESGOTO_PCT",
+                    }
+                ]
+            },
+            usar_indicadores_com_fonte=True,
+        )
+        caj = painel["semaforo_pastas"][0]
+        self.assertEqual([i["indicador_codigo"] for i in caj["indicadores"]], ["CAJ-COLETA-ESGOTO"])
+        self.assertEqual(caj["semaforo_status"], "VERMELHO")
+        self.assertEqual(
+            caj["semaforo_motivos"],
+            ["Abaixo do alvo: População atendida por coleta de esgoto (25º de 33 cidades, 2024)"],
+        )
+        self.assertEqual([c["titulo"] for c in painel["top_5_cobrancas"]], ["População atendida por coleta de esgoto"])
+
     def test_integracao_prefeita_overview_com_dados_reais_joinville(self) -> None:
         secretarias, governancas = _carregar_seed_governanca_joinville()
         municipios_faixa = [
