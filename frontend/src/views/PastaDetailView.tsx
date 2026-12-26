@@ -45,6 +45,7 @@ import { COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026 } from '../data/comparativoI
 import { listarIndicadoresPropostaApi, type IndicadorParaProposta } from '../services/metasApi';
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
 import { contextoDaSugestao, contextoDoIndicador, medidoDaArvore } from '../components/metas/contextoMeta';
+import { ConfirmarMetas } from '../components/implantacao/ConfirmarMetas';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
 import { ResultadosMeta } from '../components/metas/ResultadosMeta';
@@ -665,6 +666,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           </div>
         </div>
       </section>
+
+      <ConfirmarMetas pastaSigla={siglaNorm} />
 
       <PainelCobrancas papel="PASTA" pastaSigla={siglaNorm} />
 

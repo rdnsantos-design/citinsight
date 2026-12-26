@@ -67,6 +67,8 @@ npm run build
 - `frontend/src/components/assistant/LowPolyAssistant.tsx`: interface do assistente.
 - `frontend/src/components/metas/FormularioMeta.tsx` e `ResultadosMeta.tsx`: único formulário de meta e único lugar de medição, usados em Metas e Projetos, na página da Pasta e em Governança.
 - `frontend/src/components/cobrancas/` e `frontend/src/data/cobrancasStore.ts`: conversa de cobrança na Visão da Prefeita e na página da Pasta. Sem login por pessoa, a tela usada define quem fala (`PREFEITA` ou `PASTA`). Cobrança aberta não muda a cor do semáforo. A IA recebe as não encerradas em `cobrancas_contexto`.
+- `backend/implantacao.py`, `frontend/src/views/ImplantacaoView.tsx` e `frontend/src/data/implantacaoStore.ts`: implantação do ano (prioridades, confirmação das Pastas e regras de cobrança), aberta pela Visão da Prefeita. A Pasta responde em `components/implantacao/ConfirmarMetas.tsx`. Mudar alvo, prazo ou forma de medir depois do envio desfaz a confirmação; medir não desfaz. As regras ficam só gravadas: o envio automático ainda não existe.
+- `docs/knowledge/implantacao/<ano>.json`: prioridades propostas para o ano. Os valores vêm de `docs/knowledge/indicadores/`.
 - `frontend/src/utils/leituraPasta.ts`: leitura única da Pasta (cor e motivos) para a Visão da Prefeita, a página da Pasta e a IA. O servidor (`visao_prefeita.py`) junta indicadores, alavancas e metas vencidas; o navegador soma as prioridades críticas. Meta vencida e prioridade crítica impedem o verde, mas não geram vermelho.
 - `frontend/src/services/api.ts`: chamadas à API.
 - `frontend/src/utils/prioridadeScore.ts`: Score de Prioridade.

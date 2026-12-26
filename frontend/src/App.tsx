@@ -11,6 +11,7 @@ import { GovernancaView } from './views/GovernancaView';
 import { IndicesView, type AbaIndices } from './views/IndicesView';
 import { IndiceDetalheView } from './views/IndiceDetalheView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
+import { ImplantacaoView } from './views/ImplantacaoView';
 import { VisaoSecretarioView } from './views/VisaoSecretarioView';
 import { PastaDetailView } from './views/PastaDetailView';
 import { OkrsView } from './views/OkrsView';
@@ -49,6 +50,7 @@ function AppShell() {
   const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
   const [selectedPastaSigla, setSelectedPastaSigla] = useState<string | null>(null);
   const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
+  const [implantacaoAberta, setImplantacaoAberta] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -64,6 +66,7 @@ function AppShell() {
   }, []);
 
   const handleSelectSection = (section: NavSection) => {
+    setImplantacaoAberta(false);
     setSelectedIndiceId(null);
     setSelectedPastaSigla(null);
     setActiveSection(section);
@@ -333,8 +336,11 @@ function AppShell() {
                 onNavigateIndicesTab={handleNavigateIndicesTab}
                 onOpenPasta={handleOpenPastaFromPrefeita}
               />
+            ) : implantacaoAberta ? (
+              <ImplantacaoView onVoltar={() => setImplantacaoAberta(false)} />
             ) : (
               <VisaoPrefeitaView
+                onAbrirImplantacao={() => setImplantacaoAberta(true)}
                 servidorConectado={mode === 'live'}
                 onSelectIndice={handleSelectIndice}
                 onSelectPasta={handleOpenPastaFromPrefeita}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "sama-residuos-recuperados",
+    "arvore": [],
+    "nome": "Lixo coletado que é recuperado (recicláveis e orgânicos)",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 5.4,
+    "ano": "2024",
+    "fonte": "Instituto Água e Saneamento, com dados do SINISA 2024",
+    "ficha": "SAMA-01",
+    "comparacao": null,
+    "referencias": [
+      {"texto": "Média de Santa Catarina", "valor": 4.6, "ficha": "SAMA-01"},
+      {"texto": "Média do país", "valor": 2.2, "ficha": "SAMA-01"}
+    ],
+    "observacao": "Coletado e recuperado são coisas diferentes: não misturar com as toneladas da coleta seletiva."
+  }
+]

@@ -190,3 +190,134 @@ export const encerrarCobrancaApi = (id: string, codigo: string) =>
 
 export const excluirCobrancaApi = (id: string, codigo: string) =>
   chamar<{ ok: boolean }>(rotaCobranca(id), { method: 'DELETE' }, codigo);
+
+export type CasoConsulta =
+  | 'JUSTICA'
+  | 'IMPRENSA'
+  | 'PESSOA'
+  | 'TERCEIRA_COBRANCA'
+  | 'ENTRE_PASTAS'
+  | 'PRIMEIRA_COBRANCA';
+
+export type ResumoPrefeita = 'SEGUNDA' | 'DIAS_UTEIS';
+
+/** Nota de prioridade do assunto. Dado que falta vem null, nunca 0. */
+export interface NotaPrioridade {
+  valor: number | null;
+  /** Feita sem um dos dados, listados em `falta`. */
+  parcial: boolean;
+  falta: string[] | null;
+  distancia: number | null;
+  importancia: number | null;
+  peso: number | null;
+  classe: 'Básico' | 'Desempenho' | 'Encantamento' | 'Interno' | null;
+  justificativaClasse: string | null;
+  medido: number | null;
+  unidade: string | null;
+  ano: string | null;
+  posicao: number | null;
+  totalCidades: number | null;
+  /** Nome da medida de `medido` e `posicao`. */
+  medidaMostrada: string | null;
+  observacao: string | null;
+  /** Medição velha demais para o tema vir marcado. */
+  antiga: boolean;
+  /** A cobertura já é quase total: tema para manter, que não vem marcado. */
+  quaseAtendido: boolean | null;
+  /** O quanto a classe é segura, sem pesquisa com os cidadãos. */
+  confiancaClasse: 'Alta' | 'Média' | 'Baixa' | null;
+  competencia: string | null;
+  /** false: a Prefeitura não controla o resultado sozinha. */
+  municipal: boolean;
+}
+
+export interface CandidataPrioridade {
+  id: string;
+  pastaSigla: string;
+  nome: string;
+  /** null: tema fora da lista de notas. */
+  nota: NotaPrioridade | null;
+  sugerida: boolean;
+  motivo: string | null;
+  fonte: string;
+  medicao: string | null;
+  indicador: IndicadorParaProposta | null;
+}
+
+export interface TermosMeta {
+  objetivo: string;
+  prazo: string | null; // AAAA-MM-DD
+  medicao: string | null;
+  alvos: Array<{
+    descricao: string;
+    de: number | null;
+    para: number | null;
+    unidade: string | null;
+  }>;
+}
+
+export interface PrioridadeImplantacao {
+  id: string;
+  metaId: string | null;
+  medicao: string | null;
+  enviadaEm: string | null;
+  situacao:
+    | 'INCOMPLETA'
+    | 'PRONTA'
+    | 'MUDOU'
+    | 'AGUARDANDO_PASTA'
+    | 'CONFIRMADA'
+    | 'AJUSTE';
+  /** O que falta para a meta poder ir à Pasta. */
+  falta: string[];
+  termos: TermosMeta | null;
+  termosEnviados: TermosMeta | null;
+  resposta: { situacao: 'CONFIRMADA' | 'AJUSTE'; texto: string | null; em: string } | null;
+}
+
+export interface Implantacao {
+  ciclo: string;
+  versao: number | null; // null: ainda não começou
+  ativadaEm: string | null;
+  /** Peso de cada parte da nota, em %. null quando o ano não tem notas. */
+  pesosNota: Record<'distancia' | 'importancia' | 'peso', number> | null;
+  candidatas: CandidataPrioridade[];
+  prioridades: PrioridadeImplantacao[];
+  consultarAntes: CasoConsulta[];
+  resumo: ResumoPrefeita;
+}
+
+export type ImplantacaoParaSalvar = Pick<Implantacao, 'versao' | 'consultarAntes' | 'resumo'> & {
+  prioridades: Array<Pick<PrioridadeImplantacao, 'id' | 'metaId' | 'medicao'>>;
+};
+
+export const lerImplantacaoApi = (ciclo: string) => chamar<Implantacao>(`/implantacao/${ciclo}`);
+
+export const salvarImplantacaoApi = (
+  ciclo: string,
+  dados: ImplantacaoParaSalvar,
+  codigo: string
+) =>
+  chamar<Implantacao>(
+    `/implantacao/${ciclo}`,
+    { method: 'PUT', body: JSON.stringify(dados) },
+    codigo
+  );
+
+export const avancarImplantacaoApi = (
+  ciclo: string,
+  acao: 'enviar' | 'ativar',
+  codigo: string
+) => chamar<Implantacao>(`/implantacao/${ciclo}/${acao}`, { method: 'POST' }, codigo);
+
+export const responderPrioridadeApi = (
+  ciclo: string,
+  id: string,
+  resposta: { situacao: 'CONFIRMADA' | 'AJUSTE'; texto: string | null; termos: TermosMeta },
+  codigo: string
+) =>
+  chamar<Implantacao>(
+    `/implantacao/${ciclo}/prioridades/${encodeURIComponent(id)}/resposta`,
+    { method: 'POST', body: JSON.stringify(resposta) },
+    codigo
+  );
