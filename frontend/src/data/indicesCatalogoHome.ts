@@ -6,7 +6,12 @@ import {
 } from './cscRankingData';
 import { MATRIZ_UNIFICADA_RESUMO } from './matrizUnificadaData';
 import { CLP_2025_JOINVILLE } from './clp2025Data';
-import { COMPARATIVO_CSC_2026, textoValorNoIndice } from './comparativoIndicadores';
+import {
+  COMPARATIVO_CLP_2025,
+  COMPARATIVO_CSC_2026,
+  posicoesNoIndice,
+  textoValorNoIndice,
+} from './comparativoIndicadores';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
   CidadeReferencia,
@@ -46,6 +51,14 @@ export type IndiceStatusIntegracao =
   | 'em_integracao'
   | 'pendente';
 
+/** Lugar da cidade em um grupo. `total` é o número de cidades avaliadas no grupo. */
+export interface PosicaoIndice {
+  posicao: number;
+  total: number;
+  /** Quando o índice só avalia um recorte; sem ele, lê-se "N cidades do Brasil". */
+  grupo?: string;
+}
+
 export interface IndiceHomeCatalogoItem {
   id: IndiceHomeId;
   nome: string;
@@ -56,6 +69,12 @@ export interface IndiceHomeCatalogoItem {
   statusIntegracao: IndiceStatusIntegracao;
   statusLabel: string;
   posicaoResumo: string;
+  /** Lugar da própria cidade entre todas as avaliadas; null quando o índice não publica. */
+  posicaoGeral: PosicaoIndice | null;
+  /** Lugar entre as cidades de 500 mil a 1 milhão de habitantes; null fora da faixa ou sem dado. */
+  posicaoFaixa: PosicaoIndice | null;
+  /** Valor do índice em linguagem simples; null quando não há valor. */
+  valorTexto: string | null;
   scoreOficial: number | null;
   scoreTextoOficial: string;
   escalaTexto: string;
@@ -203,6 +222,31 @@ export function formatarValorIndicador(valor: number | null, unidade: string): s
   return `${num} ${unidade}`;
 }
 
+/** Completa o item "sem dado" quando a comparação entre cidades já traz a nota e a posição dela. */
+function comPosicaoDoComparativo(
+  item: IndiceHomeCatalogoItem,
+  dados: typeof COMPARATIVO_CLP_2025,
+  totalCidades: number,
+  cidade: CidadeReferencia
+): IndiceHomeCatalogoItem {
+  const achado = posicoesNoIndice(dados, cidade.nome, cidade.uf);
+  if (!achado || achado.geral === null || achado.nota === null) return item;
+  const nota = formatarNumeroPtBr(achado.nota, 2);
+  return {
+    ...item,
+    statusIntegracao: 'snapshot_oficial',
+    statusLabel: 'Posição e nota oficiais',
+    posicaoResumo: `${achado.geral}º lugar geral entre ${totalCidades.toLocaleString('pt-BR')} cidades`,
+    posicaoGeral: { posicao: achado.geral, total: totalCidades },
+    posicaoFaixa: achado.faixa,
+    valorTexto: `Nota ${nota}, de 0 a 100`,
+    scoreOficial: achado.nota,
+    scoreTextoOficial: `Nota ${nota}`,
+    destaques: ['Só a posição e a nota geral desta cidade estão nesta página'],
+    avisoMetodologico: null,
+  };
+}
+
 function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
   if (cidade.ehJoinville) {
     return {
@@ -215,6 +259,9 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       statusIntegracao: 'integrado_simulavel',
       statusLabel: 'Integrado · Simular metas',
       posicaoResumo: `#${IPS_RANK_BR} BR · #${IPS_RANK_SC} SC · #${IPS_RANK_PORTE} Porte 500k–1M`,
+      posicaoGeral: { posicao: IPS_RANK_BR, total: IPS_TOTAL_BR },
+      posicaoFaixa: { posicao: IPS_RANK_PORTE, total: IPS_TOTAL_PORTE },
+      valorTexto: `Nota ${formatarNumeroPtBr(IPS_SCORE_OFICIAL_2026, 2)}, de 0 a 100`,
       scoreOficial: IPS_SCORE_OFICIAL_2026,
       scoreTextoOficial: `${formatarNumeroPtBr(IPS_SCORE_OFICIAL_2026, 2)} pts`,
       escalaTexto: 'Escala 0 a 100',
@@ -247,6 +294,9 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       statusIntegracao: 'sem_dado_cidade',
       statusLabel: SEM_DADO_OFICIAL_INDICE,
       posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+      posicaoGeral: null,
+      posicaoFaixa: null,
+      valorTexto: null,
       scoreOficial: null,
       scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
       escalaTexto: 'Escala 0 a 100',
@@ -284,6 +334,12 @@ function buildIpsCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       ? 'Integrado · Simular metas'
       : 'Integrado · Score e 12 componentes oficiais',
     posicaoResumo: partesPosicao.join(' · '),
+    posicaoGeral: { posicao: ips.posicaoBrasil, total: ips.totalBrasil },
+    posicaoFaixa:
+      ips.posicaoPorte500k1m !== null && ips.totalPorte500k1m !== null
+        ? { posicao: ips.posicaoPorte500k1m, total: ips.totalPorte500k1m }
+        : null,
+    valorTexto: `Nota ${formatarNumeroPtBr(ips.ipsScore, 2)}, de 0 a 100`,
     scoreOficial: ips.ipsScore,
     scoreTextoOficial: `${formatarNumeroPtBr(ips.ipsScore, 2)} pts`,
     escalaTexto: 'Escala 0 a 100',
@@ -320,6 +376,12 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       statusIntegracao: 'snapshot_oficial',
       statusLabel: `Top 100 oficial · ${CSC_2026_JOINVILLE.posicaoTop100}º lugar`,
       posicaoResumo: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024: ${CSC_2026_JOINVILLE.posicao2024}º)`,
+      posicaoGeral: {
+        posicao: CSC_2026_JOINVILLE.posicaoTop100,
+        total: CSC_METODOLOGIA.edicao2026.universoMunicipios,
+      },
+      posicaoFaixa: posicoesNoIndice(COMPARATIVO_CSC_2026, cidade.nome, cidade.uf)?.faixa ?? null,
+      valorTexto: `Nota ${formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2026, 2)}, de 0 a 100`,
       scoreOficial: CSC_2026_JOINVILLE.nota2026,
       scoreTextoOficial: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota ${formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2026, 2)}`,
       escalaTexto: `${CSC_2026_JOINVILLE.totalIndicadores} indicadores em ${CSC_2026_JOINVILLE.totalEixos} eixos temáticos · ${CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados} (${formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%) alinhados ISO/ABNT`,
@@ -337,7 +399,7 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
 
   const csc = cidade.csc2026;
   if (!csc) {
-    return {
+    const semDado: IndiceHomeCatalogoItem = {
       id: 'csc-2026',
       nome: 'Ranking CSC 2026',
       sigla: 'CSC',
@@ -347,6 +409,9 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       statusIntegracao: 'sem_dado_cidade',
       statusLabel: SEM_DADO_OFICIAL_INDICE,
       posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+      posicaoGeral: null,
+      posicaoFaixa: null,
+      valorTexto: null,
       scoreOficial: null,
       scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
       escalaTexto: `Escala 0 a 100 · ${CSC_METODOLOGIA.edicao2026.totalIndicadores} indicadores / ${CSC_METODOLOGIA.edicao2026.totalEixos} eixos`,
@@ -359,6 +424,12 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       suportaWhatIf: false,
       totalIndicadoresMapeados: 0,
     };
+    return comPosicaoDoComparativo(
+      semDado,
+      COMPARATIVO_CSC_2026,
+      CSC_METODOLOGIA.edicao2026.universoMunicipios,
+      cidade
+    );
   }
 
   const deltaTexto =
@@ -370,6 +441,8 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
           : 'Estável vs 2024'
       : 'Entrada no Top 100 em 2026';
 
+  const noComparativo = posicoesNoIndice(COMPARATIVO_CSC_2026, cidade.nome, cidade.uf);
+  const notaCsc = csc.nota2026 ?? noComparativo?.nota ?? null;
   const temNota2026 = csc.nota2026 !== null;
   const destaques: string[] = [];
   if (csc.posicao2024 !== null && csc.nota2024 !== null) {
@@ -396,6 +469,13 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       ? 'Integrado · Nota oficial publicada (#1 BR)'
       : 'Integrado · Nota municipal restrita',
     posicaoResumo: `#${csc.posicao2026} BR · ${csc.posicaoUf2026}º ${cidade.uf} · ${deltaTexto}`,
+    posicaoGeral: {
+      posicao: csc.posicao2026,
+      total: CSC_METODOLOGIA.edicao2026.universoMunicipios,
+    },
+    posicaoFaixa: noComparativo?.faixa ?? null,
+    valorTexto:
+      notaCsc !== null ? `Nota ${formatarNumeroPtBr(notaCsc, 2)}, de 0 a 100` : null,
     scoreOficial: csc.nota2026,
     scoreTextoOficial: temNota2026
       ? `${formatarNumeroPtBr(csc.nota2026, 2)} pts`
@@ -425,6 +505,10 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
       posicaoResumo: `#${IEGM_SC_2024?.posicao_nacional ?? 4} nacional (de ${
         IEGM_SC_2024?.total_tribunais ?? 19
       } tribunais) · Faixa ${IEGM_SC_2024?.iegm_faixa ?? 'C'}`,
+      // O 4º lugar é do tribunal de SC, não de Joinville.
+      posicaoGeral: null,
+      posicaoFaixa: null,
+      valorTexto: `Média de SC: ${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota ?? 0.47, 2)}, de 0 a 1`,
       scoreOficial: IEGM_SC_2024?.iegm_nota ?? 0.47,
       scoreTextoOficial: `${formatarNumeroPtBr(IEGM_SC_2024?.iegm_nota ?? 0.47, 2)} · Faixa ${
         IEGM_SC_2024?.iegm_faixa ?? 'C'
@@ -460,6 +544,9 @@ function buildIegmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
     statusIntegracao: 'sem_dado_cidade',
     statusLabel: SEM_DADO_OFICIAL_INDICE,
     posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+    posicaoGeral: null,
+    posicaoFaixa: null,
+    valorTexto: null,
     scoreOficial: null,
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,00 a 1,00 · 7 dimensões (i-Educ, i-Saúde, i-Fiscal, i-GovTI...)',
@@ -483,6 +570,9 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
       statusIntegracao: 'snapshot_oficial',
       statusLabel: 'Resumo oficial',
       posicaoResumo: '#22 BR · 2º em Saúde · 1º em IDEB EF II',
+      posicaoGeral: { posicao: 22, total: 100, grupo: 'as 100 maiores cidades do Brasil' },
+      posicaoFaixa: null,
+      valorTexto: 'Nota 0,681, de 0 a 1',
       scoreOficial: 0.681,
       scoreTextoOficial: '0,681',
       escalaTexto: 'Escala 0,000 a 1,000 · 100 maiores municípios brasileiros',
@@ -509,6 +599,9 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
     statusIntegracao: 'sem_dado_cidade',
     statusLabel: SEM_DADO_OFICIAL_INDICE,
     posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+    posicaoGeral: null,
+    posicaoFaixa: null,
+    valorTexto: null,
     scoreOficial: null,
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,000 a 1,000 · 100 maiores municípios brasileiros',
@@ -540,6 +633,9 @@ function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       statusIntegracao: 'snapshot_oficial',
       statusLabel: 'Consolidado · 6ª Edição (2025)',
       posicaoResumo: `${geral.colocacao}º lugar geral · Nota ${formatarNumeroPtBr(geral.nota, 2)} (Δ ${geral.delta}) · ${resumoDimensoes}`,
+      posicaoGeral: { posicao: geral.colocacao, total: CLP_2025_JOINVILLE.totalMunicipios },
+      posicaoFaixa: posicoesNoIndice(COMPARATIVO_CLP_2025, cidade.nome, cidade.uf)?.faixa ?? null,
+      valorTexto: `Nota ${formatarNumeroPtBr(geral.nota, 2)}, de 0 a 100`,
       scoreOficial: geral.nota,
       scoreTextoOficial: `${formatarNumeroPtBr(geral.nota, 2)} (Δ ${geral.delta})`,
       escalaTexto: `${CLP_2025_JOINVILLE.totalIndicadores} indicadores · ${CLP_2025_JOINVILLE.totalPilares} pilares · ${CLP_2025_JOINVILLE.totalDimensoes} dimensões · ${CLP_2025_JOINVILLE.totalMunicipios} municípios`,
@@ -554,7 +650,7 @@ function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
     };
   }
 
-  return {
+  const semDado: IndiceHomeCatalogoItem = {
     id: 'clp-2025',
     nome: 'CLP 2025 (Competitividade)',
     sigla: 'CLP',
@@ -564,6 +660,9 @@ function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
     statusIntegracao: 'sem_dado_cidade',
     statusLabel: SEM_DADO_OFICIAL_INDICE,
     posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+    posicaoGeral: null,
+    posicaoFaixa: null,
+    valorTexto: null,
     scoreOficial: null,
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: `${CLP_2025_JOINVILLE.totalIndicadores} indicadores · ${CLP_2025_JOINVILLE.totalPilares} pilares · ${CLP_2025_JOINVILLE.totalDimensoes} dimensões · ${CLP_2025_JOINVILLE.totalMunicipios} municípios`,
@@ -575,6 +674,13 @@ function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
     suportaWhatIf: false,
     totalIndicadoresMapeados: CLP_2025_JOINVILLE.totalIndicadores,
   };
+
+  return comPosicaoDoComparativo(
+    semDado,
+    COMPARATIVO_CLP_2025,
+    CLP_2025_JOINVILLE.totalMunicipios,
+    cidade
+  );
 }
 
 const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
@@ -588,6 +694,9 @@ const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
     statusIntegracao: 'pendente',
     statusLabel: 'Pendente de carga oficial',
     posicaoResumo: 'Pendente de carga oficial',
+    posicaoGeral: null,
+    posicaoFaixa: null,
+    valorTexto: null,
     scoreOficial: null,
     scoreTextoOficial: 'Pendente de carga oficial',
     escalaTexto:
@@ -612,6 +721,9 @@ const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
     statusIntegracao: 'pendente',
     statusLabel: 'Pendente de carga oficial',
     posicaoResumo: 'Pendente de carga oficial',
+    posicaoGeral: null,
+    posicaoFaixa: null,
+    valorTexto: null,
     scoreOficial: null,
     scoreTextoOficial: 'Pendente de carga oficial',
     escalaTexto: 'Eficiência em Saúde, Educação, Saneamento e Receita per capita',

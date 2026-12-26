@@ -50,6 +50,7 @@ import {
   SUPERFICIE_SEMAFORO,
   carregarLeituraPastas,
 } from '../utils/leituraPasta';
+import { PosicaoIndiceCard } from '../components/indices/PosicaoIndiceCard';
 import { getIndiceLabel } from '../utils/indiceLabels';
 
 interface VisaoPrefeitaViewProps {
@@ -72,7 +73,7 @@ const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
   pendente: 'text-slate-600 bg-white border-slate-300',
 };
 
-function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem, ehJoinville: boolean): string {
+function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem): string {
   if (indice.statusIntegracao === 'sem_dado_cidade') return 'Sem dado oficial';
   if (indice.statusIntegracao === 'pendente' || indice.statusIntegracao === 'em_integracao') {
     return 'Pendente';
@@ -81,7 +82,7 @@ function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem, ehJoinville: boolea
     case 'ips-2026':
       return indice.suportaWhatIf ? 'Oficial · Simular metas' : 'Oficial IPS';
     case 'csc-2026':
-      return ehJoinville ? 'Top 100 · 28º' : 'Top 100 Oficial';
+      return 'Oficial CSC';
     case 'iegm-2024':
       return 'Média de SC (TCE-SC)';
     case 'idgm-2024':
@@ -454,7 +455,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {indicesAtivos.map((indice) => {
                     const semDadoCidade = indice.statusIntegracao === 'sem_dado_cidade';
-                    const badgeCurto = getBadgeCurtoIndice(indice, ehJoinville);
+                    const badgeCurto = getBadgeCurtoIndice(indice);
                     const labelIndice = getIndiceLabel(indice.id, indice.nome);
 
                     return (
@@ -488,29 +489,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                             />
                           </div>
 
-                          <p
-                            className={`tabular-nums leading-tight ${
-                              semDadoCidade
-                                ? 'text-sm font-semibold text-slate-500 pt-1'
-                                : indice.scoreOficial === null
-                                  ? 'text-base font-semibold text-slate-800 pt-0.5'
-                                  : 'text-2xl font-bold text-slate-900'
-                            }`}
-                          >
-                            {indice.scoreTextoOficial}
-                          </p>
-
-                          {indice.posicaoResumo !== indice.scoreTextoOficial && (
-                            <p className="text-xs font-medium text-slate-700 tabular-nums leading-snug">
-                              {indice.posicaoResumo}
-                            </p>
-                          )}
-
-                          {indice.destaques[0] && (
-                            <p className="text-[11px] text-slate-500 leading-relaxed">
-                              {indice.destaques[0]}
-                            </p>
-                          )}
+                          <PosicaoIndiceCard indice={indice} />
                         </div>
 
                         <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">

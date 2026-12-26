@@ -132,6 +132,36 @@ export function notaGeralNoIndice(
   return dados.cidades.find((c) => c.nome === nome && c.uf === uf)?.notaGeral ?? null;
 }
 
+/** Nota e colocação geral da cidade e o lugar dela entre as do mesmo porte (null fora da faixa). */
+export function posicoesNoIndice(
+  dados: ComparativoIndice,
+  nome: string,
+  uf: string
+): {
+  nota: number | null;
+  geral: number | null;
+  faixa: { posicao: number; total: number } | null;
+} | null {
+  const cidade = dados.cidades.find((c) => c.nome === nome && c.uf === uf);
+  if (!cidade) return null;
+  const { colocacaoGeral, mesmoPorte, notaGeral } = cidade;
+  if (colocacaoGeral === null || !mesmoPorte) {
+    return { nota: notaGeral, geral: colocacaoGeral, faixa: null };
+  }
+  const colocacoes = dados.cidades
+    .filter((c) => c.mesmoPorte)
+    .map((c) => c.colocacaoGeral)
+    .filter((c): c is number => c !== null);
+  return {
+    nota: notaGeral,
+    geral: colocacaoGeral,
+    faixa: {
+      posicao: colocacoes.filter((c) => c < colocacaoGeral).length + 1,
+      total: colocacoes.length,
+    },
+  };
+}
+
 /** Valor já formatado, ou null quando o índice não traz esse indicador ou essa cidade. */
 export function textoValorNoIndice(
   dados: ComparativoIndice,
