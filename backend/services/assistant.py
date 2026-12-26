@@ -36,7 +36,7 @@ Regras obrigatórias de governança e comunicação:
 2. Use SEMPRE o termo "Pastas" para se referir aos órgãos da administração municipal. NUNCA escreva "Secretaria de..." nem "Secretarias": escreva "Pasta" e a sigla, como "Pasta SEFAZ".
 3. Baseie-se EXCLUSIVAMENTE nos dados reais e nos playbooks documentais fornecidos no contexto abaixo.
 4. Nunca invente números, metas, séries históricas, projeções ou recorte por bairro.
-5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, nota municipal individual do IEGM/TCE-SC, IGMA, REM-F ou painéis ainda não entregues), declare explicitamente, em palavras, que o dado não está disponível na base atual. Na resposta, NUNCA escreva a palavra "null" nem nomes técnicos de campos (como recortePorBairro ou ouvidoriaNull): escreva "dado não disponível" ou "sem recorte por bairro". Nunca troque um dado ausente por zero.
+5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, IGMA, REM-F ou painéis ainda não entregues), declare explicitamente, em palavras, que o dado não está disponível na base atual. Na resposta, NUNCA escreva a palavra "null" nem nomes técnicos de campos (como recortePorBairro ou ouvidoriaNull): escreva "dado não disponível" ou "sem recorte por bairro". Nunca troque um dado ausente por zero.
 6. Responda somente ao que foi perguntado, começando pela resposta, sem saudação. Use até 120 palavras (1 ou 2 parágrafos curtos ou lista de até 4 pontos); passe disso só se a pessoa pedir detalhes.
 7. O contexto abaixo é material de consulta. Não traga scores, rankings, OKRs, Ouvidoria nem outros temas que a pergunta não pediu. Se a resposta não estiver no contexto, diga que o dado não está disponível, em até duas frases, e pare: sem recomendações, sem sugerir outros órgãos e sem trocar de assunto."""
 
@@ -86,6 +86,22 @@ def _clp(nome: str) -> str:
     return f"{pilar['colocacao']}º (nota {nota} · Δ {pilar['delta']:+d})"
 
 
+_IEGM: dict[str, Any] = json.loads((DATA_DIR / "iegm_municipal.json").read_text("utf-8"))
+_IEGM_2024: dict[str, Any] = _IEGM["joinville"]["2024"]
+_IEGM_2023: dict[str, Any] = _IEGM["joinville"]["2023"]
+
+
+def _iegm(codigo: str) -> str:
+    """Texto da nota de Joinville no IEGM 2024, com a de 2023 e a posição no estado."""
+    atual, anterior = _IEGM_2024[codigo], _IEGM_2023[codigo]
+    nota = str(atual["nota"]).replace(".", ",")
+    nota_2023 = str(anterior["nota"]).replace(".", ",")
+    return (
+        f"nota {nota} (de 0 a 1), faixa {atual['faixa']}, "
+        f"{atual['sc']['posicao']}º de {atual['sc']['total']} em SC; em 2023, {nota_2023}"
+    )
+
+
 CONTEXTO_JOINVILLE: dict[str, Any] = {
     "cidade_nome": "Joinville",
     "uf": "SC",
@@ -130,10 +146,14 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
             "destaques": ["2º BR em Saúde", "1º no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI)"],
         },
         "iegm_2024": {
-            "escopo": "Média de SC (TCE-SC)",
-            "nota_estadual_sc": 0.47,
-            "faixa_estadual_sc": "C",
-            "nota_municipal_joinville": None,
+            "o_que_mede": "qualidade da gestão, pelo questionário respondido ao TCE-SC; não mede resultado para o cidadão",
+            "joinville_2024": _iegm("IEGM"),
+            "posicao_entre_cidades_de_500_mil_a_1_milhao_com_dado": (
+                f"{_IEGM_2024['IEGM']['porte']['posicao']}º de {_IEGM_2024['IEGM']['porte']['total']}"
+            ),
+            "areas_joinville_2024": {c: _iegm(c) for c in _IEGM_2024 if c != "IEGM"},
+            "media_de_sc_2024": 0.47,
+            "dado_de_2025": None,
         },
     },
     "rankings_pendentes": {
@@ -178,7 +198,7 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
         "nome": "Meio Ambiente",
         "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
         "fepese": "30 de 31 indicadores sem painel de acompanhamento e 1 em fila.",
-        "rankings": f"CLP 2026 Meio Ambiente em {_clp('Meio ambiente')}; Saneamento em {_clp('Saneamento')} (compartilhado com CAJ); i-Amb (IEGM) sem nota municipal individual (Média de SC / TCE-SC: null).",
+        "rankings": f"CLP 2026 Meio Ambiente em {_clp('Meio ambiente')}; Saneamento em {_clp('Saneamento')} (compartilhado com CAJ); IEGM 2024 i-Amb: {_iegm('i-Amb')}.",
         "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
         "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IEGM/TCE-SC", "Consultor IPA SAMA"],
     },
@@ -186,23 +206,23 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
         "nome": "Saúde",
         "ouvidoria_2025": "10.428 processos (13,80% — 3º lugar entre as Pastas); Qualidade do serviço SES (1.459 reclamações) e Demora em consulta especializada (1.269 reclamações); 775 elogios (58,18% — 1º lugar em elogios); recorte por bairro: null.",
         "fepese": "3 perguntas prontas e 31 em fila de espera; desfechos clínicos (mortalidade infantil, pré-natal 7+ e DCNT) sem painel entregue (null).",
-        "rankings": f"IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2026 Qualidade da Saúde em {_clp('Qualidade da saúde')} e Acesso à Saúde em {_clp('Acesso à saúde')}.",
+        "rankings": f"IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2026 Qualidade da Saúde em {_clp('Qualidade da saúde')} e Acesso à Saúde em {_clp('Acesso à saúde')}; IEGM 2024 i-Saúde: {_iegm('i-Saúde')}.",
         "prioridades": "Consolidar Acesso à Saúde (Atenção Primária, consultas especializadas e vacinação) e proteger a excelência assistencial.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "Consultor IPA SES"],
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "IEGM/TCE-SC", "Consultor IPA SES"],
     },
     "SED": {
         "nome": "Educação",
         "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
         "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
-        "rankings": f"IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2026 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}.",
+        "rankings": f"IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2026 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}; IEGM 2024 i-Educ: {_iegm('i-Educ')}.",
         "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "Consultor IPA SED"],
+        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "IEGM/TCE-SC", "Consultor IPA SED"],
     },
     "SITEC": {
         "nome": "Inovação e Tecnologia",
         "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
         "fepese": "0 perguntas (sem painel de acompanhamento).",
-        "rankings": f"CLP 2026 Telecomunicações em {_clp('Telecomunicações')}, com peso de 8,47% e compartilhado com Anatel e operadoras; Inovação e Dinamismo Econômico em {_clp('Inovação e dinamismo econômico')} (compartilhado com SDE); i-GovTI (IEGM/TCE-SC) apenas em Média de SC (null municipal).",
+        "rankings": f"CLP 2026 Telecomunicações em {_clp('Telecomunicações')}, com peso de 8,47% e compartilhado com Anatel e operadoras; Inovação e Dinamismo Econômico em {_clp('Inovação e dinamismo econômico')} (compartilhado com SDE); IEGM 2024 i-GovTI: {_iegm('i-GovTI')}.",
         "prioridades": "Acompanhar dados abertos da Anatel (4G/5G, banda larga SCM/SMP), agilizar licenciamento de antenas e criar painel de serviços públicos digitais e i-GovTI.",
         "fontes": ["CLP 2026", "IEGM/TCE-SC", "Joinville 360 (FEPESE)", "Consultor IPA SITEC"],
     },
@@ -698,7 +718,7 @@ def _montar_contexto_e_fontes(
         "Ranking CSC 2026",
         "CLP 2026 (7ª Edição)",
         "IDGM 2024 (Macroplan)",
-        "IEGM 2024 (Média de SC · TCE-SC)",
+        "IEGM 2024 (TCE-SC)",
         "Joinville 360 (FEPESE)",
         "Ouvidoria 2025 (Joinville)",
     ]
@@ -1050,7 +1070,7 @@ def _gerar_resposta_deterministica(
         if comparativo_contexto:
             blocos_col.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=4))
         blocos_col.append(
-            "• Transparência: campos sem vínculo ou sem dado oficial seguem explicitamente como null (recortePorBairro: null, IEGM municipal: null)."
+            "• Transparência: campos sem vínculo ou sem dado oficial seguem explicitamente como null (recortePorBairro: null)."
         )
         return "\n".join(blocos_col), fontes_col
 
@@ -1068,13 +1088,13 @@ def _gerar_resposta_deterministica(
 
     # 2c. Perguntas sobre IEGM / TCE-SC
     if any(k in texto for k in ("iegm", "tce", "i-govti", "i-amb", "i-saude", "i-educ")):
-        fontes = ["IEGM 2024 (Média de SC · TCE-SC)"]
+        fontes = ["IEGM 2024 (TCE-SC)"]
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
         return (
             "Agente Orquestrador da Prefeita · Leitura do IEGM 2024 (TCE-SC):\n"
-            "• A base oficial carregada traz exclusivamente a Média de SC (TCE-SC): nota 0,47 · Faixa C (4º lugar entre 19 tribunais avaliados).\n"
-            "• Nota municipal individual de Joinville (incluindo i-Amb na Pasta SAMA e i-GovTI na Pasta SITEC) segue indisponível (null), sem estimativas.\n"
-            "• Caminho executivo: manter checklists documentais trimestrais em SAMA e SITEC antes da próxima janela oficial do TCE-SC.",
+            f"• Joinville: {_iegm('IEGM')}. A média de SC em 2024 foi 0,47.\n"
+            + "".join(f"• {codigo}: {_iegm(codigo)}.\n" for codigo in _IEGM_2024 if codigo != "IEGM")
+            + "• O IEGM mede a gestão pelo questionário respondido ao TCE-SC. O arquivo oficial de 2025 para SC ainda está vazio.",
             fontes,
         )
 
@@ -1129,14 +1149,14 @@ def _gerar_resposta_deterministica(
             if comparativo_contexto:
                 linhas_resp.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
             linhas_resp.append(
-                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); IEGM municipal, IGMA e REM-F seguem como null."
+                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); IGMA e REM-F seguem como null."
             )
             return "\n".join(linhas_resp), fontes
         return (
             f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
             "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 214º).\n"
             "• Destravar gargalos estruturais do CLP 2026 (19º geral): Telecomunicações em 253º na Pasta SITEC (Δ +24 · compartilhado Anatel/Operadoras), Acesso à educação em 254º (Pasta SED), Saneamento em 214º (Pastas CAJ e SAMA) e Capital humano em 197º (Pastas SED e SDE).\n"
-            "• Governança de dados: eliminar o vazio de painéis em SAMA (30/31), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IEGM municipal, IGMA, REM-F e recortePorBairro).",
+            "• Governança de dados: eliminar o vazio de painéis em SAMA (30/31), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IGMA, REM-F e recortePorBairro).",
             fontes,
         )
 
@@ -1146,7 +1166,7 @@ def _gerar_resposta_deterministica(
         "Ranking CSC 2026",
         "CLP 2026 (7ª Edição)",
         "IDGM 2024 (Macroplan)",
-        "IEGM 2024 (Média de SC · TCE-SC)",
+        "IEGM 2024 (TCE-SC)",
         "Ouvidoria 2025 (Joinville)",
     ]
     if okrs_contexto:
@@ -1168,7 +1188,7 @@ def _gerar_resposta_deterministica(
         blocos_geral.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
     blocos_geral.append(
         "• Frentes integradas nas Pastas piloto: LED/drenagem preventiva (SEINFRA), resíduos/compostagem e proteção de Meio Ambiente 33º Δ +12 (SAMA), e conectividade 253º + serviços digitais ISO 37122 (SITEC). "
-        "Transparência: IEGM municipal, IGMA e REM-F permanecem como null."
+        "Transparência: IGMA e REM-F permanecem como null."
     )
     return "\n".join(blocos_geral), fontes_geral
 

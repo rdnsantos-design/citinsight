@@ -1,4 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  IEGM_CIDADES_DO_PORTE,
+  IEGM_JOINVILLE_2023,
+  IEGM_JOINVILLE_2024,
+  textoDimensaoJoinville,
+  textoNotaIegm,
+} from '../../data/iegmMunicipal';
 import { CodigoConsultor } from './CodigoConsultor';
 import { TextoResposta } from './TextoResposta';
 import {
@@ -517,8 +524,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             },
             {
               label: 'IEGM 2024 (TCE-SC)',
-              valor: `${dadosReais.iegm?.scoreTextoOficial ?? '—'} · Média de SC (TCE-SC) — sem nota individual da cidade`,
-              destaque: 'aviso',
+              valor: `${dadosReais.iegm?.scoreTextoOficial ?? '—'} · ${IEGM_JOINVILLE_2024.IEGM.sc.posicao}º de ${IEGM_JOINVILLE_2024.IEGM.sc.total} em Santa Catarina`,
+              destaque: 'neutro',
             },
             {
               label: 'Metas e Projetos ativos (Joinville)',
@@ -556,7 +563,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         subtitulo:
           'Dados oficiais dos 5 rankings integrados, alertas abaixo da 100ª posição e carteira de metas.',
         linhas,
-        notaTransparencia: `IGMA e REM-F seguem aguardando base oficial (valor técnico: null). O IEGM 2024 mostra a Média de SC (TCE-SC), sem nota municipal individual.${avisoMultiCidade}`,
+        notaTransparencia: `IGMA e REM-F seguem aguardando base oficial (valor técnico: null).${avisoMultiCidade}`,
         atalhos: atalhosBase,
       };
     }
@@ -596,7 +603,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           {
             label: 'Pasta SAMA (Referência)',
             valor: samaCob
-              ? `${samaCob.semDado} / ${samaCob.totalIndicadores} indicadores sem painel de acompanhamento · i-Amb (IEGM) sem recorte municipal (Média de SC / TCE-SC)`
+              ? `${samaCob.semDado} / ${samaCob.totalIndicadores} indicadores sem painel de acompanhamento · i-Amb (IEGM): ${textoDimensaoJoinville('i-Amb')}`
               : 'Sem dados calibrados',
             destaque: 'aviso',
           },
@@ -662,25 +669,25 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     // escopo_iegm
     return {
       titulo: 'Como funciona a nota do IEGM 2024 (TCE-SC)',
-      subtitulo: 'Transparência sobre a Média de SC (TCE-SC) disponível na base oficial.',
+      subtitulo: 'Nota de Joinville nos dados abertos do IEGM, publicados pelos tribunais de contas.',
       linhas: [
         {
-          label: 'Agregado publicado na base atual',
-          valor: `${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'} (Média de SC — TCE-SC)`,
-          destaque: 'aviso',
-        },
-        {
-          label: 'Recorte disponível',
-          valor: 'Média de SC (TCE-SC) — sem nota individual de Joinville na base atual (null)',
-          destaque: 'critico',
-        },
-        {
-          label: 'Impacto na Pasta SAMA (i-Amb)',
-          valor: 'i-Amb mantido sem dado municipal (null) até importação do boletim individual do TCE-SC',
+          label: 'Nota geral de Joinville',
+          valor: `${textoDimensaoJoinville('IEGM')} (em 2023: ${textoNotaIegm(IEGM_JOINVILLE_2023.IEGM)})`,
           destaque: 'neutro',
         },
+        {
+          label: 'Entre cidades de 500 mil a 1 milhão de habitantes',
+          valor: `${IEGM_JOINVILLE_2024.IEGM.porte.posicao}º entre as ${IEGM_JOINVILLE_2024.IEGM.porte.total} que têm dado de 2024 (de ${IEGM_CIDADES_DO_PORTE})`,
+          destaque: 'neutro',
+        },
+        {
+          label: 'Pontos de atenção',
+          valor: `Saúde: ${textoDimensaoJoinville('i-Saúde')} · Tecnologia: ${textoDimensaoJoinville('i-GovTI')}`,
+          destaque: 'aviso',
+        },
       ],
-      notaTransparencia: `O CitInsight não substitui a Média de SC (TCE-SC) por nota municipal estimada.${avisoMultiCidade}`,
+      notaTransparencia: `O arquivo oficial de 2025 para Santa Catarina ainda está vazio; 2024 é o dado mais recente.${avisoMultiCidade}`,
       atalhos: atalhosBase,
     };
   }, [
@@ -831,8 +838,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Orquestrador da Prefeita · No IEGM 2024, a base oficial traz apenas a Média de SC (TCE-SC): ${dadosReais.iegm?.scoreTextoOficial ?? '0,47 · Faixa C'}. Não há nota municipal individual de Joinville disponível na base atual (null).`,
-        fontesUsadas: ['IEGM 2024 (Média de SC · TCE-SC)'],
+        resposta: `Orquestrador da Prefeita · No IEGM 2024, Joinville teve nota ${textoDimensaoJoinville('IEGM')}. Em 2023 era ${textoNotaIegm(IEGM_JOINVILLE_2023.IEGM)}. Saúde: ${textoDimensaoJoinville('i-Saúde')}. Tecnologia: ${textoDimensaoJoinville('i-GovTI')}.`,
+        fontesUsadas: ['IEGM 2024 (TCE-SC)'],
       };
     }
 
@@ -861,7 +868,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       modo: 'FALLBACK_DETERMINISTICO',
       resposta: [
         `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2026 em #${CLP_2026_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
-        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. IGMA, REM-F e nota municipal do IEGM seguem indisponíveis (null).`,
+        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. IGMA e REM-F seguem indisponíveis (null).`,
       ].join('\n'),
       fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2026', 'Ouvidoria 2025 (Joinville)'],
     };

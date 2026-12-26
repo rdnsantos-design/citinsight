@@ -1,3 +1,4 @@
+import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
@@ -10,9 +11,9 @@ export const samaConsultorData: PastaConsultorData = {
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {
-    titulo: 'Calibração da percepção cidadã (Ouvidoria 156 / TCE-SC)',
+    titulo: 'Calibração da percepção cidadã (Ouvidoria 156)',
     descricao:
-      'A classificação de percepção cidadã nesta PoC utiliza a matriz estrutural inicial dos 3 Fatores (Básico, Desempenho e Excitação/Encantamento), pronta para ser calibrada com os volumes reais de demandas e satisfação da Ouvidoria 156 pós-recesso e com a desagregação municipal do i-Amb (TCE-SC).',
+      'A classificação de percepção cidadã nesta PoC utiliza a matriz estrutural inicial dos 3 Fatores (Básico, Desempenho e Excitação/Encantamento), pronta para ser calibrada com os volumes reais de demandas e satisfação da Ouvidoria 156 pós-recesso.',
   },
   coberturaFepese: COBERTURA_SAMA,
   diagnostico: [
@@ -39,10 +40,10 @@ export const samaConsultorData: PastaConsultorData = {
     },
     {
       label: 'IEGM (TCE-SC) · i-Amb',
-      valor: null,
-      referencia: 'Média de SC (TCE-SC)',
-      status: 'sem_dado',
-      nota: 'Sem dado municipal individual na base pública atual (apenas média estadual SC).',
+      valor: textoDimensaoJoinville('i-Amb'),
+      referencia: 'IEGM 2024 (TCE-SC)',
+      status: 'bom',
+      nota: 'Nota de Joinville nos dados abertos do IEGM. Em 2023 era 0,55.',
     },
   ],
   matrizIpa: [
@@ -104,13 +105,13 @@ export const samaConsultorData: PastaConsultorData = {
     {
       id: 'sama-iamb-conformidade',
       indicador: 'Conformidade documental i-Amb (IEGM/TCE-SC)',
-      origem: 'IEGM / TCE-SC · Escopo estadual SC (Q3 estrutural)',
+      origem: `IEGM 2024 / TCE-SC · ${textoDimensaoJoinville('i-Amb')}`,
       quadrante: 'Q3',
       fator: 'BASICO',
       importancia: 45,
-      desempenho: null,
+      desempenho: desempenhoIegm('i-Amb'),
       acaoRecomendada:
-        'Sem dado municipal individual publicado: estruturar boletim interno trimestral de aderência aos quesitos do i-Amb.',
+        'Estruturar boletim interno trimestral de aderência aos quesitos do i-Amb, para subir da faixa C+ para a B.',
     },
   ],
   playbook: [

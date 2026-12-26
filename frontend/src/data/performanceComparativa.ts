@@ -1,3 +1,4 @@
+import { IEGM_JOINVILLE_2024, textoNotaIegm } from './iegmMunicipal';
 import { CLP_2026_JOINVILLE, type PilarClp2026 } from './clp2026Data';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
@@ -217,10 +218,10 @@ export function resolverPerformanceComparativaJoinville(
     const indIegm = buscarIndicadorPorNome(getIndicadoresIegm(), item.nome);
     return {
       fonteIndice: 'IEGM / TCE-SC 2024',
-      posicaoOficial: '#4 nacional (19 tribunais) · Média de SC (TCE-SC)',
+      posicaoOficial: `${IEGM_JOINVILLE_2024.IEGM.sc.posicao}º de ${IEGM_JOINVILLE_2024.IEGM.sc.total} em SC (nota geral)`,
       deltaEdicaoAnterior: indIegm?.referenciaAuxiliar ?? null,
-      notaScoreOficial: indIegm?.valorOficialTexto ?? '0,47 · Faixa C (Média SC)',
-      faixaEscopo: 'Média de SC (TCE-SC — dado estadual sem recorte municipal isolado)',
+      notaScoreOficial: indIegm?.valorOficialTexto ?? `Nota geral ${textoNotaIegm(IEGM_JOINVILLE_2024.IEGM)}`,
+      faixaEscopo: 'Municípios de Santa Catarina (TCE-SC)',
       gapReferencia: null,
       clpVinculado,
     };

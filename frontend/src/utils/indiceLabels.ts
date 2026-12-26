@@ -46,12 +46,12 @@ const INDICE_LABELS_MAP: Record<string, IndiceLabelInfo> = {
     siglaCurta: 'IDGM',
   },
   iegm: {
-    tituloLeigo: 'Efetividade da Gestão (Média SC)',
+    tituloLeigo: 'Efetividade da Gestão',
     siglaSubtitulo: 'IEGM · TCE-SC',
     siglaCurta: 'IEGM',
   },
   'iegm-2024': {
-    tituloLeigo: 'Efetividade da Gestão (Média SC)',
+    tituloLeigo: 'Efetividade da Gestão',
     siglaSubtitulo: 'IEGM · TCE-SC',
     siglaCurta: 'IEGM',
   },

@@ -1,3 +1,4 @@
+import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
@@ -9,7 +10,7 @@ export const sedConsultorData: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Calibração da percepção cidadã (Ouvidoria 156) e lacunas de Acesso (Pré-escola)',
     descricao:
-      'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156, o painel operacional de Pré-escola (4–5 anos) e a nota municipal desagregada do i-Educ (TCE-SC) permanecem explicitamente como null até integração.',
+      'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156 e o painel operacional de Pré-escola (4–5 anos) permanecem explicitamente como null até integração.',
   },
   coberturaFepese: coberturaDaPasta('SED'),
   diagnostico: [
@@ -101,13 +102,13 @@ export const sedConsultorData: PastaConsultorData = {
     {
       id: 'sed-ieduc-iegm',
       indicador: 'Conformidade documental i-Educ (IEGM/TCE-SC)',
-      origem: 'IEGM / TCE-SC · Escopo estadual SC · 45 perguntas prontas FEPESE',
+      origem: `IEGM 2024 / TCE-SC · ${textoDimensaoJoinville('i-Educ')}`,
       quadrante: 'Q3',
       fator: 'BASICO',
       importancia: 52,
-      desempenho: null,
+      desempenho: desempenhoIegm('i-Educ'),
       acaoRecomendada:
-        'Sem nota municipal isolada publicada no recorte estadual TCE-SC: aproveitar a forte base pronta no Joinville 360 para auditoria trimestral do i-Educ.',
+        'A nota subiu de 0,34 em 2023 para 0,52 em 2024. Usar a base pronta no Joinville 360 para auditoria trimestral do i-Educ.',
     },
   ],
   playbook: [

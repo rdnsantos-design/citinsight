@@ -17,7 +17,7 @@ Instruções permanentes para qualquer sessão de desenvolvimento neste reposit�
 2. **Zero dados inventados; `null` explícito.** Dado ausente permanece `null` e nunca vira `0`. Casos ativos:
    - Ouvidoria 2025: `recortePorBairro: null`.
    - REM-F (Folha de S.Paulo): `nota_oficial_remf: null` (paywall).
-   - IEGM (TCE-SC): só existe a média estadual `UF_TRIBUNAL` de SC; a nota nominal de Joinville está pendente. Nunca apresentar a média estadual como nota de Joinville.
+   - IEGM (TCE-SC): a nota de Joinville existe para 2023 e 2024 (`backend/data/iegm_municipal.json`). O arquivo oficial de SC de 2025 está vazio. Nunca apresentar a média estadual como nota de Joinville.
    - IDEB (Inep): ciclo bienal (2019, 2021, 2023, 2025). Proibido interpolar anos pares.
 3. **Competências externas separadas.** Indicadores fora do controle direto da Prefeitura (TJSC, CNJ, INSS, ENEM/rede estadual, operadoras Anatel) nunca penalizam os contadores da Pasta.
 4. **`n / N` e `safra_referencia` sempre visíveis** junto de médias e medianas. Valores de escala são comparados sempre *per capita* (R$/hab).
@@ -91,7 +91,7 @@ npm run build
   - **Receita é a líquida:** sem as intra-orçamentárias e sem FUNDEB e demais deduções. A despesa é o total empenhado, com as intra-orçamentárias; não subtrair uma da outra.
   - **População:** o IBGE não estimou 2023; o per capita de 2023 usa a de 2024 em todas as cidades.
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
-- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2026 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC (7 dimensões, média estadual).
+- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2026 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC 2024 (7 dimensões, nota de Joinville 0,538, 41º de 295 em SC; para refazer, `backend/scripts/gerar_iegm_municipal.py`).
 - **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.
 - **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
 - **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`). Recebe também prazo, responsável, avanço e resultados das metas, `semaforo_contexto` (cor e motivos) e `historico` (últimas 4 trocas).

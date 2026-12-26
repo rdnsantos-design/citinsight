@@ -68,7 +68,6 @@ interface VisaoPrefeitaViewProps {
 const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
   integrado_simulavel: 'text-teal-800 bg-teal-50 border-teal-200',
   integrado_sem_nota_municipal: 'text-slate-700 bg-slate-50 border-slate-200',
-  integrado_uf_tribunal: 'text-amber-800 bg-amber-50 border-amber-200',
   snapshot_oficial: 'text-slate-700 bg-slate-50 border-slate-200',
   sem_dado_cidade: 'text-slate-600 bg-slate-100 border-slate-200',
   em_integracao: 'text-slate-600 bg-white border-slate-300',
@@ -86,7 +85,7 @@ function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem): string {
     case 'csc-2026':
       return 'Oficial CSC';
     case 'iegm-2024':
-      return 'Média de SC (TCE-SC)';
+      return 'Oficial TCE';
     case 'idgm-2024':
       return 'Resumo oficial';
     case 'clp-2026':
