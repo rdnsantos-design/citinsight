@@ -192,6 +192,7 @@ def montar_prefeita_overview(
     key_results: list[dict[str, Any]] | None = None,
     benchmark_faixa: dict[str, Any] | None = None,
     matriz_impacto: dict[str, Any] | None = None,
+    usar_indicadores_com_fonte: bool = False,
 ) -> dict[str, Any]:
     """Consolida visão executiva da Prefeitura de Joinville destacando lacunas, semáforo e Top 5."""
     from .visao_prefeita import montar_painel_visao_prefeita
@@ -234,6 +235,7 @@ def montar_prefeita_overview(
         key_results=key_results,
         benchmark_faixa=benchmark_faixa,
         matriz_impacto=matriz_impacto,
+        usar_indicadores_com_fonte=usar_indicadores_com_fonte,
     )
 
     return {

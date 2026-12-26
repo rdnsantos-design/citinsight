@@ -1,0 +1,179 @@
+[
+  {
+    "id": "ses-cobertura-vacinal",
+    "arvore": ["csc-csc_sau_imunizacao_total"],
+    "nome": "Cobertura vacinal média das crianças",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 72.0,
+    "ano": "2024",
+    "fonte": "CLP 2025, com dados do Datasus (planilha Indicadores - Detalhamento)",
+    "ficha": "SES-06",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 27,
+      "total": 33,
+      "mediana": 80.9,
+      "p80": 90.2,
+      "melhores": [
+        { "cidade": "São José do Rio Preto (SP)", "valor": 103.9 },
+        { "cidade": "Uberlândia (MG)", "valor": 101.1 },
+        { "cidade": "Londrina (PR)", "valor": 97.0 }
+      ]
+    },
+    "referencias": [
+      { "texto": "Meta de cobertura usada pela Prefeitura", "valor": 95, "ficha": "SES-06" }
+    ],
+    "observacao": "Média simples de 11 vacinas. Pode passar de 100% quando há mais doses do que crianças estimadas. A Prefeitura mede por idade e chega a números mais altos, que não devem ser misturados com este."
+  },
+  {
+    "id": "ses-polio",
+    "arvore": ["ips-cobertura_vacinal_polio"],
+    "nome": "Cobertura da vacina contra a poliomielite",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 89.8,
+    "ano": "2024",
+    "fonte": "Prefeitura de Joinville, Relatório Anual de Gestão da Saúde 2024, p. 35 e 36",
+    "ficha": "SES-06",
+    "comparacao": null,
+    "referencias": [
+      { "texto": "Meta de cobertura usada pela Prefeitura", "valor": 95, "ficha": "SES-06" }
+    ],
+    "observacao": null
+  },
+  {
+    "id": "ses-fila-reumatologia",
+    "arvore": [],
+    "nome": "Pessoas à espera da primeira consulta com reumatologista",
+    "sentido": "menor_melhor",
+    "unidade": "pessoas",
+    "valor": 2716,
+    "ano": "2026",
+    "fonte": "Notícia do site Aconteceu em Joinville (9 de setembro de 2026), com números da gerência de regulação da Pasta",
+    "ficha": "SES-02",
+    "comparacao": null,
+    "referencias": [],
+    "observacao": "Número lido na imprensa, a confirmar com a Pasta. Entram 58 pessoas por mês e são feitas cerca de 20 consultas."
+  },
+  {
+    "id": "ses-fila-pequenas-cirurgias",
+    "arvore": [],
+    "nome": "Pessoas à espera do primeiro atendimento para pequenas cirurgias",
+    "sentido": "menor_melhor",
+    "unidade": "pessoas",
+    "valor": 4552,
+    "ano": "2026",
+    "fonte": "Notícia do site Aconteceu em Joinville (9 de setembro de 2026), com números da gerência de regulação da Pasta",
+    "ficha": "SES-02",
+    "comparacao": null,
+    "referencias": [],
+    "observacao": "Número lido na imprensa, a confirmar com a Pasta. Entram 425 pessoas por mês e são feitos cerca de 148 procedimentos."
+  },
+  {
+    "id": "ses-faltas-atencao-primaria",
+    "arvore": [],
+    "nome": "Faltas em consultas da atenção primária",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 18.89,
+    "ano": "2024",
+    "fonte": "Prefeitura de Joinville, Plano Municipal de Saúde 2026-2029, p. 37, Tabela 6",
+    "ficha": "SES-04",
+    "comparacao": null,
+    "referencias": [],
+    "observacao": null
+  },
+  {
+    "id": "ses-pre-natal",
+    "arvore": ["idgm-sau-pre-natal-7"],
+    "nome": "Gestantes com sete ou mais consultas de pré-natal",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 84.3,
+    "ano": "2023",
+    "fonte": "CLP 2025, com dados do Datasus (planilha Indicadores - Detalhamento)",
+    "ficha": "SES-19",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 8,
+      "total": 33,
+      "mediana": 72.8,
+      "p80": 84.4,
+      "melhores": [
+        { "cidade": "Uberlândia (MG)", "valor": 92.8 },
+        { "cidade": "São José do Rio Preto (SP)", "valor": 90.4 },
+        { "cidade": "Ribeirão Preto (SP)", "valor": 88.4 }
+      ]
+    },
+    "referencias": [],
+    "observacao": "Conta os nascidos vivos cuja mãe fez sete ou mais consultas, na rede pública ou particular."
+  },
+  {
+    "id": "ses-mortalidade-infantil",
+    "arvore": ["idgm-sau-mortalidade-infantil"],
+    "nome": "Mortalidade infantil (menores de 1 ano)",
+    "sentido": "menor_melhor",
+    "unidade": "por mil nascidos vivos",
+    "valor": 8.5,
+    "ano": "2024",
+    "fonte": "Prefeitura de Joinville, Plano Municipal de Saúde 2026-2029, p. 51 a 53, Tabela 16",
+    "ficha": "SES-05",
+    "comparacao": null,
+    "referencias": [
+      { "texto": "Meta de Joinville para 2024 (ficar abaixo)", "valor": 8, "ficha": "SES-05" }
+    ],
+    "observacao": "São poucas dezenas de óbitos por ano, e a taxa oscila bastante. Olhar também a média de três anos."
+  },
+  {
+    "id": "ses-mortalidade-ate-5-anos",
+    "arvore": ["ips-mortalidade_infantil_5_anos", "csc-csc_sau_mortalidade_menores_5"],
+    "nome": "Mortalidade de crianças até 5 anos",
+    "sentido": "menor_melhor",
+    "unidade": "por mil nascidos vivos",
+    "valor": 7.8,
+    "ano": "2023",
+    "fonte": "CLP 2025, com dados do Datasus (planilha Indicadores - Detalhamento)",
+    "ficha": "SES-05",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 1,
+      "total": 33,
+      "mediana": 14.0,
+      "p80": 11.6,
+      "melhores": [
+        { "cidade": "Joinville (SC)", "valor": 7.8 },
+        { "cidade": "Florianópolis (SC)", "valor": 7.9 },
+        { "cidade": "São José do Rio Preto (SP)", "valor": 10.2 }
+      ]
+    },
+    "referencias": [],
+    "observacao": "É de 2023. A taxa de menores de 1 ano subiu em 2024, em outra fonte: não calcular variação entre as duas."
+  },
+  {
+    "id": "ses-atencao-primaria",
+    "arvore": ["idgm-sau-atencao-basica"],
+    "substitui": "COBERTURA_ATENCAO_BASICA_PCT",
+    "nome": "Cobertura potencial da atenção primária",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 97.3,
+    "ano": "2024",
+    "fonte": "CLP 2025, com dados do e-Gestor Atenção Primária à Saúde (planilha Indicadores - Detalhamento)",
+    "ficha": "SES-01",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 6,
+      "total": 33,
+      "mediana": 75.9,
+      "p80": 95.8,
+      "melhores": [
+        { "cidade": "Juiz de Fora (MG)", "valor": 149.8 },
+        { "cidade": "Belford Roxo (RJ)", "valor": 113.8 },
+        { "cidade": "Florianópolis (SC)", "valor": 110.3 }
+      ]
+    },
+    "referencias": [],
+    "observacao": "Mede quantas pessoas as equipes poderiam atender, por isso passa de 100%. Não mede espera nem qualidade. Resta pouco espaço para subir até 100%."
+  }
+]

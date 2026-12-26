@@ -79,6 +79,8 @@ class TestBusca(unittest.TestCase):
             ("Quantos pacientes faltam às consultas?", "SES-04"),
             ("Quantos bebês morreram em 2024?", "SES-05"),
             ("As crianças estão com a vacina em dia?", "SES-06"),
+            ("Como outras cidades aumentaram a vacinação?", "SES-18"),
+            ("Como trazer mais gestantes ao pré-natal?", "SES-19"),
             ("Como outra cidade reduziu a fila de especialistas?", "SES-09"),
             ("O que muda no dinheiro do Ministério da Saúde em 2027?", "SES-15"),
         ):

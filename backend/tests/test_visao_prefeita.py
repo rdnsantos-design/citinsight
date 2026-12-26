@@ -122,7 +122,7 @@ class TestVisaoPrefeitaSemaforo(unittest.TestCase):
             alavancas_pasta=[{"nivel_impacto": "ALTO", "status_esteira": "Bloqueado"}],
         )
         self.assertEqual(st_bloq, "VERMELHO")
-        self.assertEqual(mot_bloq, ["1 alavanca de alto impacto bloqueada"])
+        self.assertEqual(mot_bloq, ["1 alavanca de alto impacto bloqueada", "No alvo: IDEB_ANOS_INICIAIS"])
 
         # AMARELO por indicador próximo do alvo (entre P50 e P80)
         st_prox, _ = _classificar_semaforo_pasta(
@@ -381,6 +381,43 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
         ):
             pasta = pasta_sed("ACIMA_DO_ALVO", prazo, status)
             self.assertEqual((pasta["semaforo_status"], pasta["total_metas_vencidas"]), ("VERDE", 0))
+
+    def test_indicador_com_fonte_entra_no_semaforo_e_tira_o_nao_conferido(self) -> None:
+        nao_conferido = {
+            "indicador_codigo": "COBERTURA_ATENCAO_BASICA_PCT",
+            "nome": "Cobertura da Atenção Básica",
+            "status_alvo": "ABAIXO_DO_ALVO",
+            "posicao": 7,
+            "n_municipios_calculo": 10,
+        }
+
+        def painel_ses(**extra) -> dict:
+            return montar_painel_visao_prefeita(
+                secretarias=[{"id": 1, "sigla": "SES", "nome": "Saúde", "tipo": "DIRETA"}],
+                governancas=[],
+                benchmark_faixa={"indicadores": [nao_conferido]},
+                **extra,
+            )
+
+        # Outra cidade ou outra faixa de população: só o banco vale.
+        antes = painel_ses()["semaforo_pastas"][0]
+        self.assertEqual([i["indicador_codigo"] for i in antes["indicadores"]], ["COBERTURA_ATENCAO_BASICA_PCT"])
+
+        painel = painel_ses(usar_indicadores_com_fonte=True)
+        ses = painel["semaforo_pastas"][0]
+        self.assertNotIn("COBERTURA_ATENCAO_BASICA_PCT", [i["indicador_codigo"] for i in ses["indicadores"]])
+        self.assertEqual(ses["semaforo_status"], "VERMELHO")
+        self.assertEqual(
+            ses["semaforo_motivos"],
+            [
+                "Abaixo do alvo: Cobertura vacinal média das crianças (27º de 33 cidades, 2024)",
+                "No alvo: Mortalidade de crianças até 5 anos (1º de 33 cidades, 2023), "
+                "Cobertura potencial da atenção primária (6º de 33 cidades, 2024)",
+            ],
+        )
+        self.assertEqual(
+            [c["titulo"] for c in painel["top_5_cobrancas"]], ["Cobertura vacinal média das crianças"]
+        )
 
     def test_integracao_prefeita_overview_com_dados_reais_joinville(self) -> None:
         secretarias, governancas = _carregar_seed_governanca_joinville()
