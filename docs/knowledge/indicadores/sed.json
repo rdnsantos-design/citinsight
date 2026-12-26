@@ -1,0 +1,69 @@
+[
+  {
+    "id": "sed-educacao-infantil",
+    "nome": "Crianças de 0 a 5 anos atendidas na educação infantil",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 61.2,
+    "ano": "2024",
+    "fonte": "CLP 2025, com dados do Inep (planilha Indicadores - Detalhamento)",
+    "ficha": null,
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 11,
+      "total": 33,
+      "mediana": 49.0,
+      "melhores": [
+        { "cidade": "São José dos Campos (SP)", "valor": 71.2 },
+        { "cidade": "Florianópolis (SC)", "valor": 70.4 },
+        { "cidade": "São Bernardo do Campo (SP)", "valor": 69.8 }
+      ]
+    },
+    "referencias": [],
+    "observacao": "Soma creche e pré-escola. A série da Prefeitura para creche usa outro cálculo e não deve ser misturada com esta."
+  },
+  {
+    "id": "sed-creche",
+    "nome": "Crianças de 0 a 3 anos atendidas em creche",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 38.01,
+    "ano": "2025",
+    "fonte": "Prefeitura de Joinville, Diagnóstico da Educação Pública (versão preliminar, 2026), p. 5 a 8",
+    "ficha": "SED-01",
+    "comparacao": null,
+    "referencias": [
+      { "texto": "Plano Nacional de Educação: pelo menos 60% até 2036, no país", "valor": 60, "ficha": "SED-12" }
+    ],
+    "observacao": "O mesmo documento traz 46% para 2024, com outro cálculo."
+  },
+  {
+    "id": "sed-fila-creche",
+    "nome": "Crianças na fila de espera por creche",
+    "sentido": "menor_melhor",
+    "unidade": "crianças",
+    "valor": 4713,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, Diagnóstico da Educação Pública (versão preliminar, 2026), p. 7, Quadro 5",
+    "ficha": "SED-02",
+    "comparacao": null,
+    "referencias": [],
+    "observacao": "O mês de referência não é informado, e outras medições de 2026 dão números diferentes."
+  },
+  {
+    "id": "sed-alfabetizacao",
+    "nome": "Crianças alfabetizadas ao fim do 2º ano",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 66,
+    "ano": "2025",
+    "fonte": "Prefeitura de Joinville, Diagnóstico da Educação Pública (versão preliminar, 2026), p. 24, 25, 53 e 54",
+    "ficha": "SED-03",
+    "comparacao": null,
+    "referencias": [
+      { "texto": "Meta de Joinville para 2025", "valor": 70.4, "ficha": "SED-03" },
+      { "texto": "Plano Nacional de Educação: pelo menos 80% até o quinto ano do plano", "valor": 80, "ficha": "SED-12" }
+    ],
+    "observacao": null
+  }
+]

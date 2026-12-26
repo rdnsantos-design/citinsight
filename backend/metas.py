@@ -7,7 +7,7 @@ from datetime import date
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Path, Query
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -20,7 +20,14 @@ from .acesso import (
     exigir_leitura_metas,
 )
 from .database import get_db
-from .models import Okr, OkrDetalhe, OkrKeyResult, Secretaria, utc_now
+from .models import Okr, OkrDetalhe, OkrHistorico, OkrKeyResult, Secretaria, utc_now
+from .services.limite_uso import limite_assistente
+from .services.proposta_okr import (
+    IndicadorDesconhecido,
+    PropostaIndisponivel,
+    listar_indicadores,
+    propor_okr,
+)
 
 LIMITE_TITULO = 200
 PADRAO_CHAVE = r"^[A-Za-z0-9_-]{1,80}$"
@@ -82,6 +89,40 @@ class KeyResultIn(_Contrato):
     baselineTexto: str | None = Field(default=None, max_length=1000)
     valorAlvo: float | None = Field(default=None, allow_inf_nan=False)
     unidadeAlvo: str | None = Field(default=None, max_length=40)
+    # Com ponto de partida, alvo e medição, o progresso é calculado; sem eles, é informado à mão.
+    valorInicial: float | None = Field(default=None, allow_inf_nan=False)
+    valorAtual: float | None = Field(default=None, allow_inf_nan=False)
+    medidoEm: date | None = None
+
+    @model_validator(mode="after")
+    def _calcular_progresso(self) -> KeyResultIn:
+        if None in (self.valorInicial, self.valorAlvo) or self.valorInicial == self.valorAlvo:
+            return self
+        if self.valorAtual is None:
+            self.progressoPct = 0
+            return self
+        avanco = (self.valorAtual - self.valorInicial) / (self.valorAlvo - self.valorInicial)
+        self.progressoPct = max(0.0, min(100.0, round(avanco * 100, 1)))
+        return self
+
+
+class FonteIn(_Contrato):
+    titulo: str = Field(min_length=1, max_length=300)
+    url: str = Field(max_length=1000, pattern=r"^https://")
+    situacao: Literal["aguardando_revisao", "revisada"] = "aguardando_revisao"
+
+
+class AcaoIn(_Contrato):
+    """Ação proposta, sem prazo nem responsável: a execução fica no sistema de projetos."""
+
+    acao: str = Field(min_length=1, max_length=2000)
+    fontes: list[FonteIn] = Field(default_factory=list, max_length=10)
+
+
+class PropostaIn(_Contrato):
+    pastaSigla: str = Field(min_length=1, max_length=20)
+    indicadorId: str = Field(min_length=1, max_length=80)
+    cicloReferencia: str = Field(min_length=1, max_length=32)
 
 
 class MetaIn(_Contrato):
@@ -106,6 +147,7 @@ class MetaIn(_Contrato):
     alertaClpPilar: str | None = Field(default=None, max_length=300)
     congressLink: CongressLinkIn | None = None
     krs: list[KeyResultIn] = Field(max_length=20)
+    planoAcao: list[AcaoIn] | None = Field(default=None, max_length=20)
 
 
 # Campos que têm coluna própria em `okrs`; os demais ficam em `okr_detalhes.conteudo`.
@@ -188,6 +230,22 @@ def _avancar_versao(db: Session, detalhe: OkrDetalhe, versao: int | None) -> Non
     db.refresh(detalhe)
 
 
+def _registrar_evolucao(okr: Okr) -> None:
+    """Guarda um ponto do histórico quando o status ou alguma medição mudou."""
+    krs = [
+        {campo: kr.get(campo) for campo in ("id", "descricao", "progressoPct", "valorAtual", "unidadeAlvo", "medidoEm")}
+        for kr in okr.detalhe.conteudo["krs"]
+    ]
+
+    def _medidas(itens: list[dict[str, Any]]) -> list[tuple[Any, ...]]:
+        return [(k["id"], k["progressoPct"], k["valorAtual"], k["medidoEm"]) for k in itens]
+
+    ultimo = okr.historico[-1] if okr.historico else None
+    if ultimo and ultimo.status == okr.status and _medidas(ultimo.krs) == _medidas(krs):
+        return
+    okr.historico.append(OkrHistorico(status=okr.status, krs=krs))
+
+
 @router.get("")
 def listar_metas(db: Session = Depends(get_db)) -> dict[str, Any]:
     """Lista todas as metas."""
@@ -203,6 +261,39 @@ def listar_metas(db: Session = Depends(get_db)) -> dict[str, Any]:
 def conferir_acesso() -> dict[str, bool]:
     """Confere o código da equipe central sem gravar nada."""
     return {"ok": True}
+
+
+@router.get("/indicadores/{sigla}")
+def listar_indicadores_da_pasta(sigla: str = Path(max_length=20)) -> list[dict[str, Any]]:
+    """Indicadores com valor e fonte a partir dos quais a IA pode propor um OKR."""
+    return list(listar_indicadores(sigla.upper()))
+
+
+@router.post("/proposta", dependencies=[Depends(verificar_codigo_metas)])
+def propor_meta(dados: PropostaIn) -> dict[str, Any]:
+    """Rascunho de OKR e plano de ação feito pela IA. Não grava nada."""
+    if not limite_assistente.permitir("proposta-okr"):
+        raise HTTPException(status_code=429, detail="Limite de uso da IA atingido. Tente mais tarde.")
+    try:
+        return propor_okr(dados.pastaSigla.upper(), dados.indicadorId, dados.cicloReferencia)
+    except IndicadorDesconhecido as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except PropostaIndisponivel as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/{chave}/historico")
+def listar_evolucao(
+    chave: str = Path(pattern=PADRAO_CHAVE), db: Session = Depends(get_db)
+) -> list[dict[str, Any]]:
+    """Evolução da meta, da medição mais antiga para a mais recente."""
+    detalhe = _buscar_detalhe(db, chave)
+    if detalhe is None:
+        raise HTTPException(status_code=404, detail="Esta meta foi excluída.")
+    return [
+        {"registradoEm": _iso(item.registrado_em), "status": item.status, "krs": item.krs}
+        for item in detalhe.okr.historico
+    ]
 
 
 @router.put("/{chave}", dependencies=[Depends(verificar_codigo_metas)])
@@ -246,6 +337,9 @@ def salvar_meta(
         "origem": dados.origem,
         **dados.model_dump(mode="json", exclude=_CAMPOS_EM_OKRS, exclude_unset=True),
     }
+    for kr, lido in zip(detalhe.conteudo["krs"], dados.krs, strict=True):
+        kr["progressoPct"] = lido.progressoPct
+    _registrar_evolucao(okr)
     try:
         db.commit()
     except IntegrityError:

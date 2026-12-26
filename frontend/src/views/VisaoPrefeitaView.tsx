@@ -33,6 +33,7 @@ import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFall
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
+import { MetasVencidas } from '../components/metas/CicloMeta';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import {
   ROTULO_FAIXA_PRIORIDADE,
@@ -682,6 +683,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             </section>
           )
         )}
+
+        <MetasVencidas onSelectPasta={onSelectPasta} />
 
         {/* Card compacto Top 5 Prioridades da Cidade (Score IPA 45/30/25 ou 60/40) */}
         <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">

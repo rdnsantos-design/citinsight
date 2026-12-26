@@ -6,8 +6,10 @@ import {
   conferirCodigoMetasApi,
   excluirMetaApi,
   listarMetasApi,
+  proporMetaApi,
   salvarMetaApi,
   type MetaParaSalvar,
+  type PropostaOkr,
 } from '../services/metasApi';
 import { definirCodigoEdicaoMetas } from '../services/api';
 
@@ -67,6 +69,15 @@ export interface KeyResultSalvo {
   baselineTexto?: string | null; // Preserva null explícito quando sem baseline
   valorAlvo?: number | null;
   unidadeAlvo?: string | null;
+  valorInicial?: number | null;
+  valorAtual?: number | null;
+  medidoEm?: string | null; // AAAA-MM-DD
+}
+
+/** Ação proposta para mover o indicador. A execução fica no sistema de projetos. */
+export interface AcaoPlano {
+  acao: string;
+  fontes: Array<{ titulo: string; url: string; situacao: 'aguardando_revisao' | 'revisada' }>;
 }
 
 export interface OkrSalvoPasta {
@@ -91,6 +102,7 @@ export interface OkrSalvoPasta {
   alertaClpPilar?: string | null;
   congressLink?: CongressLink;
   krs: KeyResultSalvo[];
+  planoAcao?: AcaoPlano[] | null;
   criadoEm: string;
   atualizadoEm: string;
 }
@@ -561,7 +573,18 @@ export interface NovoOkrInput {
     baselineTexto?: string | null;
     valorAlvo?: number | null;
     unidadeAlvo?: string;
+    valorInicial?: number | null;
   }>;
+  planoAcao?: AcaoPlano[];
+}
+
+/** Rascunho feito pela IA. Nada é gravado até a pessoa conferir e salvar. */
+export function proporOkrComIA(
+  pastaSigla: string,
+  indicadorId: string,
+  cicloReferencia: string
+): Promise<PropostaOkr> {
+  return gravar((c) => proporMetaApi({ pastaSigla, indicadorId, cicloReferencia }, c));
 }
 
 export async function salvarOkr(input: NovoOkrInput): Promise<OkrSalvoPasta> {
@@ -603,7 +626,11 @@ export async function salvarOkr(input: NovoOkrInput): Promise<OkrSalvoPasta> {
             : null,
         valorAlvo: kr.valorAlvo ?? null,
         unidadeAlvo: kr.unidadeAlvo?.trim() || null,
+        ...(kr.valorInicial === null || kr.valorInicial === undefined
+          ? {}
+          : { valorInicial: kr.valorInicial }),
       })),
+    ...(input.planoAcao?.length ? { planoAcao: input.planoAcao } : {}),
     criadoEm: agora,
     atualizadoEm: agora,
   };

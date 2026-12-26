@@ -1,4 +1,4 @@
-import type { OkrSalvoPasta } from '../data/okrsLocalStore';
+import type { AcaoPlano, OkrSalvoPasta } from '../data/okrsLocalStore';
 import { cabecalhoCodigoAcesso, getConfiguredApiBase } from './api';
 
 // O servidor pode levar cerca de um minuto para acordar depois de um período sem uso.
@@ -69,3 +69,61 @@ export const excluirMetaApi = (id: string, versao: number, codigo: string) =>
     { method: 'DELETE' },
     codigo
   );
+
+export interface IndicadorParaProposta {
+  id: string;
+  nome: string;
+  unidade: string;
+  valor: number;
+  ano: string;
+  fonte: string;
+  comparacao: {
+    grupo: string;
+    posicao: number;
+    total: number;
+    mediana: number;
+    melhores: Array<{ cidade: string; valor: number }>;
+  } | null;
+  referencias: Array<{ texto: string; valor: number; ficha: string }>;
+  observacao: string | null;
+}
+
+export interface PropostaOkr {
+  indicador: IndicadorParaProposta;
+  objetivo: string;
+  resultados: Array<{
+    descricao: string;
+    unidade: string;
+    valor_inicial: number | null;
+    valor_alvo: number;
+    base_do_alvo: string;
+    ponto_de_partida: string | null;
+  }>;
+  acoes: AcaoPlano[];
+  numeros_a_conferir: string[];
+}
+
+export interface PontoEvolucao {
+  registradoEm: string;
+  status: OkrSalvoPasta['status'];
+  krs: Array<{
+    id: string;
+    descricao: string;
+    progressoPct: number | null;
+    valorAtual: number | null;
+    unidadeAlvo: string | null;
+    medidoEm: string | null;
+  }>;
+}
+
+export const listarIndicadoresPropostaApi = (pastaSigla: string) =>
+  chamar<IndicadorParaProposta[]>(`/indicadores/${encodeURIComponent(pastaSigla)}`);
+
+export const proporMetaApi = (
+  pedido: { pastaSigla: string; indicadorId: string; cicloReferencia: string },
+  codigo: string
+) =>
+  chamar<PropostaOkr>('/proposta', { method: 'POST', body: JSON.stringify(pedido) }, codigo);
+
+export const listarEvolucaoApi = (id: string) =>
+  chamar<PontoEvolucao[]>(`/${encodeURIComponent(id)}/historico`);

@@ -28,7 +28,7 @@ export function formatarPrazo(prazo: string): string {
   return prazo.split('-').reverse().join('/');
 }
 
-function prazoVencido(okr: OkrSalvoPasta): boolean {
+export function prazoVencido(okr: OkrSalvoPasta): boolean {
   if (!okr.prazo || okr.status === 'CONCLUIDO') return false;
   const hoje = new Date();
   const mes = String(hoje.getMonth() + 1).padStart(2, '0');
@@ -36,11 +36,14 @@ function prazoVencido(okr: OkrSalvoPasta): boolean {
   return okr.prazo < `${hoje.getFullYear()}-${mes}-${dia}`;
 }
 
+export function comUnidade(valor: number, unidade: string | null | undefined): string {
+  const separador = unidade && unidade !== '%' ? ' ' : '';
+  return `${escreverNumeroPtBr(valor)}${separador}${unidade ?? ''}`;
+}
+
 export function descreverAlvo(kr: KeyResultSalvo): string | null {
   if (kr.valorAlvo !== null && kr.valorAlvo !== undefined) {
-    const unidade = kr.unidadeAlvo ?? '';
-    const separador = unidade && unidade !== '%' ? ' ' : '';
-    return `${escreverNumeroPtBr(kr.valorAlvo)}${separador}${unidade}`;
+    return comUnidade(kr.valorAlvo, kr.unidadeAlvo);
   }
   return kr.metaTexto || null;
 }

@@ -267,6 +267,11 @@ class Okr(Base):
         cascade="all, delete-orphan",
         uselist=False,
     )
+    historico: Mapped[list["OkrHistorico"]] = relationship(
+        back_populates="okr",
+        cascade="all, delete-orphan",
+        order_by="OkrHistorico.id",
+    )
 
     __table_args__ = (
         CheckConstraint(
@@ -332,6 +337,29 @@ class OkrDetalhe(Base):
     conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
 
     okr: Mapped["Okr"] = relationship(back_populates="detalhe")
+
+
+class OkrHistorico(Base):
+    """Evolução de uma meta: um registro a cada mudança de status ou de medição."""
+
+    __tablename__ = "okr_historico"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    okr_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("okrs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    registrado_em: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+    )
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    krs: Mapped[list[dict]] = mapped_column(JSON, nullable=False)
+
+    okr: Mapped["Okr"] = relationship(back_populates="historico")
 
 
 class VinculoOperacionalEstrategico(Base):
