@@ -5,6 +5,7 @@
       "idgm-san-coleta-esgoto",
       "csc-csc_san_coleta_esgoto"
     ],
+    "substitui": "COLETA_ESGOTO_PCT",
     "nome": "População atendida por coleta de esgoto",
     "sentido": "maior_melhor",
     "unidade": "%",

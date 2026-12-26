@@ -304,6 +304,7 @@ def montar_painel_visao_prefeita(
         for cod, titular in PASTA_TITULAR_INDICADOR_PUBLICO.items():
             if titular == sigla and cod not in codigos_avaliados:
                 codigos_avaliados.append(cod)
+        substituidos: set[str] = set()
         if usar_indicadores_com_fonte:
             com_fonte, substituidos = indicadores_com_fonte(sigla)
             codigos_avaliados = [cod for cod in codigos_avaliados if cod not in substituidos]
@@ -313,7 +314,7 @@ def montar_painel_visao_prefeita(
         codigos_unicos: list[str] = list(codigos_avaliados)
         for alav in alavancas_pasta:
             cod_est = str(alav.get("indicador_estrategico_codigo", "")).strip().upper()
-            if cod_est and cod_est not in codigos_unicos:
+            if cod_est and cod_est not in codigos_unicos and cod_est not in substituidos:
                 codigos_unicos.append(cod_est)
 
         indicadores_pasta_detalhe: list[dict[str, Any]] = []
