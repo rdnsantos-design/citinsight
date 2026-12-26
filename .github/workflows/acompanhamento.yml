@@ -1,7 +1,8 @@
 name: Acompanhamento diário
 
 # Chama a API uma vez por dia para a IA cobrar, conferir as respostas e preparar o resumo.
-# Repetir não cobra duas vezes. O endereço da API fica na variável API_URL do repositório; não é segredo.
+# Repetir não cobra duas vezes. O endereço da API fica no segredo API_URL: este repositório e os registros
+# das execuções são públicos, e a API aceita edição sem código enquanto EXIGIR_CODIGOS estiver vazio.
 on:
   schedule:
     - cron: "17 11 * * *" # 8h17 em Joinville; o GitHub pode atrasar alguns minutos.
@@ -15,8 +16,8 @@ jobs:
     steps:
       - name: Rodar o acompanhamento
         env:
-          API_URL: ${{ vars.API_URL }}
+          API_URL: ${{ secrets.API_URL }}
         run: |
-          test -n "$API_URL" || { echo "Falta a variável API_URL no repositório."; exit 1; }
+          test -n "$API_URL" || { echo "::warning::Falta o segredo API_URL. O acompanhamento só roda ao abrir as telas."; exit 0; }
           curl --fail --silent --show-error --request POST --max-time 180 \
             --retry 4 --retry-delay 30 --retry-all-errors "$API_URL/api/v1/metas/acompanhamento/rodar"
