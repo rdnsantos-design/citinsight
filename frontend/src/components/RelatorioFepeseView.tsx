@@ -96,7 +96,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
         cod,
         [],
         2019,
-        2024
+        2025
       );
       const porAno = Object.fromEntries(pontos.map((p) => [p.ano, p]));
       const validos = pontos.filter((p) => p.valorBase !== null);
@@ -310,11 +310,11 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
           </div>
         </section>
 
-        {/* Seção 2: Evolução Histórica 2019–2024 */}
+        {/* Seção 2: Evolução Histórica 2019–2025 */}
         <section className="space-y-3">
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              2. Evolução Histórica de {municipioBase?.nome} (2019–2024)
+              2. Evolução Histórica de {municipioBase?.nome} (2019–2025)
             </h2>
             <p className="text-xs text-slate-500">
               Principais marcos anuais das Duas Torres — células com &ldquo;—&rdquo; indicam anos
@@ -331,6 +331,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
                   <th className="py-2.5 px-3 text-right">2021</th>
                   <th className="py-2.5 px-3 text-right">2023</th>
                   <th className="py-2.5 px-3 text-right">2024</th>
+                  <th className="py-2.5 px-3 text-right">2025</th>
                   <th className="py-2.5 pl-3 pr-4 text-right">Δ Período</th>
                 </tr>
               </thead>
@@ -341,7 +342,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
                       <span className="font-medium text-slate-900">{meta.shortLabel}</span>
                       <span className="ml-1.5 text-[11px] text-slate-500">({meta.fonte})</span>
                     </td>
-                    {[2019, 2021, 2023, 2024].map((ano) => {
+                    {[2019, 2021, 2023, 2024, 2025].map((ano) => {
                       const val = porAno[ano]?.valorBase ?? null;
                       return (
                         <td

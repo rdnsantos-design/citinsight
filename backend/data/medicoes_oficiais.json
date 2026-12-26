@@ -1,0 +1,1021 @@
+{
+ "coletado_em": "2026-12-25",
+ "fontes": {
+  "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+   "fonte": "Siconfi (DCA 2023, Anexo I-C, receita líquida) + população IBGE 2024",
+   "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
+  },
+  "DESPESA_EMPENHADA_PER_CAPITA": {
+   "fonte": "Siconfi (DCA 2023, Anexo I-D) + população IBGE 2024",
+   "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
+  },
+  "INVESTIMENTO_PER_CAPITA": {
+   "fonte": "Siconfi (DCA 2023, Anexo I-D) + população IBGE 2024",
+   "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
+  },
+  "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+   "fonte": "Siconfi (DCA 2023, Anexo I-E) + população IBGE 2024",
+   "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
+  },
+  "PCT_DESPESA_TI_SUBFUNCAO_126": {
+   "fonte": "Siconfi (DCA 2023, Anexos I-D e I-E)",
+   "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
+  },
+  "IDEB_ANOS_INICIAIS": {
+   "fonte": "Inep (planilha oficial IDEB 2025, rede municipal)",
+   "url": "https://download.inep.gov.br/ideb/resultados/"
+  },
+  "IDEB_ANOS_FINAIS": {
+   "fonte": "Inep (planilha oficial IDEB 2025, rede municipal)",
+   "url": "https://download.inep.gov.br/ideb/resultados/"
+  }
+ },
+ "medicoes": {
+  "4209102": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5256.11
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5573.44
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 427.27
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 20.17
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.3618
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 7.2,
+    "2021": 6.8,
+    "2023": 7.0,
+    "2025": 7.1
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 6.2,
+    "2021": 5.9,
+    "2023": 6.0,
+    "2025": 6.0
+   }
+  },
+  "4205407": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5570.38
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6509.61
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 676.17
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.0,
+    "2021": 5.9,
+    "2023": 5.8,
+    "2025": 6.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.9,
+    "2021": 5.2,
+    "2023": 4.6,
+    "2025": 5.4
+   }
+  },
+  "4113700": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5195.3
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6083.93
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 428.48
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 20.74
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.3409
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.8,
+    "2021": 6.4,
+    "2023": 6.9,
+    "2025": 6.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": null,
+    "2021": null,
+    "2023": null,
+    "2025": null
+   }
+  },
+  "3549904": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5453.07
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6203.02
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 443.32
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 7.1,
+    "2021": 6.8,
+    "2023": 6.8,
+    "2025": 6.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 5.9,
+    "2021": 5.7,
+    "2023": 5.8,
+    "2025": 6.0
+   }
+  },
+  "3552205": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5681.7
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5829.26
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 260.6
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 4.37
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.0749
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.6,
+    "2021": 6.2,
+    "2023": 6.2,
+    "2025": 6.5
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 5.7,
+    "2021": 6.0,
+    "2023": 5.8,
+    "2025": 5.7
+   }
+  },
+  "3543402": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5474.13
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5883.15
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 337.19
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.0,
+    "2021": 5.4,
+    "2023": 5.9,
+    "2025": 5.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.8,
+    "2021": 5.4,
+    "2023": 4.8,
+    "2025": 4.5
+   }
+  },
+  "3170206": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5068.99
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5620.45
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 341.02
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 12.92
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.2298
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.0,
+    "2021": 5.9,
+    "2023": 5.8,
+    "2025": 5.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.7,
+    "2021": 5.5,
+    "2023": 4.7,
+    "2025": 5.0
+   }
+  },
+  "3136702": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4582.18
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 4918.92
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 275.53
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 27.41
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.5573
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.1,
+    "2021": null,
+    "2023": 4.9,
+    "2025": 5.3
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.2,
+    "2021": null,
+    "2023": 4.2,
+    "2025": 4.4
+   }
+  },
+  "5002704": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5532.24
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5878.56
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 447.01
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 26.43
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.4497
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.7,
+    "2021": 5.4,
+    "2023": 5.3,
+    "2025": 5.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 5.0,
+    "2021": 5.2,
+    "2023": 4.8,
+    "2025": 4.9
+   }
+  },
+  "2800308": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4529.59
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5264.71
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 650.61
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 23.27
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.4421
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.8,
+    "2021": 5.0,
+    "2023": 5.2,
+    "2025": 5.8
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.9,
+    "2021": 4.4,
+    "2023": 4.3,
+    "2025": 4.4
+   }
+  },
+  "2704302": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4571.84
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 4432.0
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 785.04
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 1.11
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.0251
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.4,
+    "2021": 4.8,
+    "2023": 5.3,
+    "2025": 5.6
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.3,
+    "2021": 4.4,
+    "2023": 4.1,
+    "2025": 4.3
+   }
+  },
+  "3304904": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 2080.68
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 2989.59
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 197.91
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.6,
+    "2021": 5.2,
+    "2023": 4.5,
+    "2025": 4.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.7,
+    "2021": 4.2,
+    "2023": 3.9,
+    "2025": 4.2
+   }
+  },
+  "2211001": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4835.62
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5361.75
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 480.2
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 11.31
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.211
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 7.4,
+    "2021": 6.3,
+    "2023": 6.4,
+    "2025": 6.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 6.3,
+    "2021": 5.6,
+    "2023": 5.8,
+    "2025": 5.9
+   }
+  },
+  "2507507": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4377.5
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 4242.58
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 431.5
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 7.85
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.185
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.4,
+    "2021": 5.0,
+    "2023": 5.2,
+    "2025": 5.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.3,
+    "2021": 4.5,
+    "2023": 4.1,
+    "2025": 4.5
+   }
+  },
+  "3301702": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4831.25
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5271.12
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 320.14
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 0.46
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.0087
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.7,
+    "2021": 4.3,
+    "2023": 4.5,
+    "2025": 4.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.7,
+    "2021": 3.8,
+    "2023": 3.7,
+    "2025": 4.0
+   }
+  },
+  "3303500": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 2893.71
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 3257.38
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 223.66
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.6,
+    "2021": 4.7,
+    "2023": 4.6,
+    "2025": 5.0
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.8,
+    "2021": 4.6,
+    "2023": 4.1,
+    "2025": 4.1
+   }
+  },
+  "3548708": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 6824.76
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 7184.28
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 706.08
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 29.32
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.4081
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.9,
+    "2021": 6.4,
+    "2023": 6.7,
+    "2025": 6.8
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": null,
+    "2021": null,
+    "2023": null,
+    "2025": null
+   }
+  },
+  "2408102": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4794.07
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5370.45
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 450.89
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 1.66
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.0309
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.9,
+    "2021": 4.3,
+    "2023": 4.5,
+    "2025": 4.8
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.5,
+    "2021": 4.1,
+    "2023": 3.3,
+    "2025": 3.7
+   }
+  },
+  "3547809": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4604.63
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5318.53
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 319.1
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 0.32
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.006
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.3,
+    "2021": 6.0,
+    "2023": 6.5,
+    "2025": 6.5
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": null,
+    "2021": null,
+    "2023": null,
+    "2025": null
+   }
+  },
+  "3534401": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5718.18
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6189.88
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 261.45
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 108.1
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 1.7465
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.3,
+    "2021": 5.9,
+    "2023": 6.3,
+    "2025": 6.3
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": null,
+    "2021": null,
+    "2023": null,
+    "2025": null
+   }
+  },
+  "2607901": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 2971.68
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 2826.95
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 164.01
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 4.28
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.1512
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.3,
+    "2021": 5.0,
+    "2023": 5.3,
+    "2025": 5.5
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.6,
+    "2021": 4.8,
+    "2023": 4.5,
+    "2025": 4.6
+   }
+  },
+  "5103403": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5652.6
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6198.75
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 335.43
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 46.18
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.7449
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.8,
+    "2021": 5.6,
+    "2023": 5.8,
+    "2025": 6.1
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 5.0,
+    "2021": 5.1,
+    "2023": 5.0,
+    "2025": 4.8
+   }
+  },
+  "2910800": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 2915.91
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 3080.07
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 259.62
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 9.99
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.3244
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.8,
+    "2021": null,
+    "2023": 4.4,
+    "2025": 4.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.7,
+    "2021": null,
+    "2023": 3.5,
+    "2025": 3.7
+   }
+  },
+  "3118601": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4810.29
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5186.34
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 638.58
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.9,
+    "2021": 5.8,
+    "2023": 5.6,
+    "2025": 5.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.8,
+    "2021": null,
+    "2023": 4.8,
+    "2025": 4.8
+   }
+  },
+  "3205002": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4406.17
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 4619.78
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 1022.29
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.6,
+    "2021": 5.6,
+    "2023": 5.5,
+    "2025": 5.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.4,
+    "2021": 4.7,
+    "2023": 4.5,
+    "2025": 4.9
+   }
+  },
+  "5201405": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 3629.81
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 3958.71
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 261.26
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.6,
+    "2021": 5.4,
+    "2023": 5.6,
+    "2025": 5.9
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.1,
+    "2021": 4.1,
+    "2023": 4.1,
+    "2025": 4.5
+   }
+  },
+  "3301009": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5574.93
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6414.25
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 542.24
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 8.68
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.1354
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": null,
+    "2021": 4.7,
+    "2023": 5.4,
+    "2025": 5.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": null,
+    "2021": 4.0,
+    "2023": 4.2,
+    "2025": 4.2
+   }
+  },
+  "3300456": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 2295.6
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 2911.04
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 481.94
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 6.22
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.2137
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 4.7,
+    "2021": 4.8,
+    "2023": 4.8,
+    "2025": 4.8
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 3.7,
+    "2021": 4.1,
+    "2023": 3.9,
+    "2025": 4.0
+   }
+  },
+  "3303302": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 11256.34
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 10263.66
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 1465.46
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 34.74
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.3385
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.5,
+    "2021": 5.6,
+    "2023": 5.0,
+    "2025": 5.5
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.1,
+    "2021": 5.0,
+    "2023": 3.9,
+    "2025": 4.3
+   }
+  },
+  "1100205": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 4414.3
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 4890.06
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 537.0
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 17.13
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.3503
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.3,
+    "2021": 5.3,
+    "2023": 5.3,
+    "2025": 5.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": null,
+    "2021": null,
+    "2023": null,
+    "2025": 3.7
+   }
+  },
+  "1500800": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 2807.96
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 2927.27
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 788.28
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.5,
+    "2021": 5.5,
+    "2023": 6.1,
+    "2025": 6.1
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 5.0,
+    "2021": 5.1,
+    "2023": 5.3,
+    "2025": 5.1
+   }
+  },
+  "3205200": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 3914.91
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 3746.53
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 502.76
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 47.34
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 1.2636
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 5.8,
+    "2021": 5.8,
+    "2023": 6.1,
+    "2025": 6.6
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.7,
+    "2021": 4.9,
+    "2023": 5.2,
+    "2025": 5.2
+   }
+  },
+  "4202404": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 6645.67
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6636.23
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 419.29
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": 15.42
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": 0.2324
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.4,
+    "2021": 6.8,
+    "2023": 6.6,
+    "2025": 6.7
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 5.2,
+    "2021": 5.8,
+    "2023": 5.7,
+    "2025": 5.7
+   }
+  },
+  "4305108": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5977.83
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 6210.07
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 284.21
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.2,
+    "2021": 6.2,
+    "2023": 6.0,
+    "2025": 6.1
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.8,
+    "2021": 5.5,
+    "2023": 5.0,
+    "2025": 5.0
+   }
+  }
+ }
+}

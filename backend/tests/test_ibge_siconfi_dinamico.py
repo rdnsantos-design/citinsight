@@ -49,7 +49,7 @@ def _payload_siconfi_por_anexo(codigo_ibge: str, anexo: str) -> list[dict[str, A
         return [
             {
                 "coluna": "Receitas Brutas Realizadas",
-                "conta": "Total das Receitas",
+                "conta": "Receitas (Exceto Intra-Orçamentárias) (I)",
                 "valor": 3_000_000_000.0 + fator * 150_000_000.0,
             }
         ]

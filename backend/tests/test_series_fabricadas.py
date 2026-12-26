@@ -7,11 +7,12 @@ from types import SimpleNamespace
 import pytest
 
 from backend.services.benchmark import (
-    INDICADORES_PUBLICOS_META,
     MUNICIPIOS_PUBLICOS_SEED,
     gerar_medicoes_ano_base_seed,
 )
 from backend.services.series_fabricadas import (
+    _FONTE_E_ANO,
+    _VALORES_DIGITADOS,
     _calcular_valores_fabricados,
     eh_medicao_fabricada,
     remover_medicoes_fabricadas,
@@ -34,9 +35,7 @@ def test_reconhece_valores_que_o_seed_antigo_gravava() -> None:
 
 
 def test_reconhece_linhas_do_codigo_ibge_antigo_de_juiz_de_fora() -> None:
-    juiz_de_fora = next(m for m in MUNICIPIOS_PUBLICOS_SEED if m["codigo_ibge"] == "3136702")
-    antiga = {**juiz_de_fora, "codigo_ibge": "3136700"}
-    linhas = _calcular_valores_fabricados(antiga)
+    linhas = _calcular_valores_fabricados("3136700", _VALORES_DIGITADOS["3136702"])
     assert linhas
     for indicador, ano, valor in linhas:
         assert eh_medicao_fabricada(
@@ -45,7 +44,7 @@ def test_reconhece_linhas_do_codigo_ibge_antigo_de_juiz_de_fora() -> None:
                 indicador_codigo=indicador,
                 ano_referencia=ano,
                 valor=valor,
-                fonte=INDICADORES_PUBLICOS_META[indicador]["fonte_padrao"],
+                fonte=_FONTE_E_ANO[indicador][0],
             )
         )
 
