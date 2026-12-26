@@ -33,10 +33,11 @@ const ItemCobranca: React.FC<{
   cobranca: Cobranca;
   papel: AutorCobranca;
   onSelectPasta?: (sigla: string) => void;
-}> = ({ cobranca, papel, onSelectPasta }) => {
+  onAbrirMeta?: (metaId: string) => void;
+}> = ({ cobranca, papel, onSelectPasta, onAbrirMeta }) => {
   const { podeEditar } = useEstadoMetas();
-  const analises =
-    useAcompanhamento()?.itens.find((i) => i.chave === cobranca.id)?.analises ?? [];
+  const daIA = useAcompanhamento()?.itens.find((i) => i.chave === cobranca.id);
+  const analises = daIA?.analises ?? [];
   const [escrevendo, setEscrevendo] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
   const [idMensagem, setIdMensagem] = useState(novoId);
@@ -79,6 +80,10 @@ const ItemCobranca: React.FC<{
   };
 
   const encerrada = cobranca.situacao === 'ENCERRADA';
+  // A cobrança de medição só fecha com o número na meta, então o caminho até ela vem primeiro.
+  const pedeMedicao = Boolean(
+    papel === 'PASTA' && !encerrada && daIA?.tipo === 'MEDICAO' && cobranca.metaId && onAbrirMeta
+  );
   const podeEscrever = podeEditar && (papel === 'PREFEITA' || !encerrada);
 
   return (
@@ -192,11 +197,20 @@ const ItemCobranca: React.FC<{
       ) : (
         podeEscrever && (
           <div className="flex flex-wrap items-center gap-2">
+            {pedeMedicao && (
+              <button
+                type="button"
+                onClick={() => cobranca.metaId && onAbrirMeta?.(cobranca.metaId)}
+                className={BOTAO_PRINCIPAL}
+              >
+                Registrar a medição
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setEscrevendo(true)}
               className={
-                papel === 'PASTA' && cobranca.situacao === 'AGUARDANDO_PASTA' ? BOTAO_PRINCIPAL : BOTAO
+                !pedeMedicao && papel === 'PASTA' && cobranca.situacao === 'AGUARDANDO_PASTA' ? BOTAO_PRINCIPAL : BOTAO
               }
             >
               {papel === 'PASTA'
@@ -249,7 +263,8 @@ export const PainelCobrancas: React.FC<{
   papel: AutorCobranca;
   pastaSigla?: string;
   onSelectPasta?: (sigla: string) => void;
-}> = ({ papel, pastaSigla, onSelectPasta }) => {
+  onAbrirMeta?: (metaId: string) => void;
+}> = ({ papel, pastaSigla, onSelectPasta, onAbrirMeta }) => {
   const { cobrancas, leitura } = useCobrancas();
   const { podeEditar } = useEstadoMetas();
   const [criando, setCriando] = useState(false);
@@ -266,7 +281,7 @@ export const PainelCobrancas: React.FC<{
   const lista = (itens: Cobranca[]) => (
     <ul className="divide-y divide-slate-200">
       {itens.map((c) => (
-        <ItemCobranca key={c.id} cobranca={c} papel={papel} onSelectPasta={onSelectPasta} />
+        <ItemCobranca key={c.id} cobranca={c} papel={papel} onSelectPasta={onSelectPasta} onAbrirMeta={onAbrirMeta} />
       ))}
     </ul>
   );

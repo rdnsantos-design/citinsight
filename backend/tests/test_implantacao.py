@@ -148,6 +148,21 @@ class TestImplantacao(BaseMetasTeste):
         self.assertEqual(mudou["termosEnviados"]["prazo"], "2027-06-30")
         self.assertEqual(self._responder(termos).status_code, 409)
 
+    def test_primeira_medicao_preenche_a_partida_sem_desfazer_a_confirmacao(self) -> None:
+        sem_partida = {**KR, "id": "kr-2", "descricao": "Contatos", "valorInicial": None, "valorAlvo": 70}
+        self._gravar()
+        self._meta(krs=[KR, sem_partida])
+        self._responder(self._acao("enviar").json()["prioridades"][0]["termos"])
+        medido = {**sem_partida, "valorInicial": 40, "valorAtual": 40, "medidoEm": "2027-01-31"}
+        self._meta(versao=1, krs=[KR, medido])
+        prioridade = self._prioridade()
+        self.assertEqual(prioridade["situacao"], "CONFIRMADA")
+        self.assertEqual(prioridade["termos"]["alvos"][1]["de"], 40)
+        self._meta(versao=2, krs=[KR, {**medido, "valorAlvo": 60}])
+        self.assertEqual(self._prioridade()["situacao"], "MUDOU")
+        self._meta(versao=3, krs=[{**KR, "valorInicial": 4000}, medido])
+        self.assertEqual(self._prioridade()["situacao"], "MUDOU")
+
     def test_gravar_de_novo_mantem_a_resposta_e_versao_velha_e_recusada(self) -> None:
         self._gravar()
         self._meta()

@@ -232,6 +232,15 @@ def _faltas(termos: dict[str, Any] | None) -> list[str]:
     return faltas
 
 
+def _mudou(enviados: dict[str, Any], termos: dict[str, Any]) -> bool:
+    """Diz se o combinado mudou. Preencher a partida que faltava, com a 1ª medição, não é mudança."""
+    alvos = [
+        {**atual, "de": None} if enviado["de"] is None else atual
+        for enviado, atual in zip(enviados["alvos"], termos["alvos"])
+    ]
+    return enviados != {**termos, "alvos": alvos + termos["alvos"][len(alvos) :]}
+
+
 def _situar(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str, Any]:
     termos = _termos(prioridade, detalhe)
     faltas = _faltas(termos)
@@ -241,7 +250,7 @@ def _situar(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str,
         situacao = "INCOMPLETA"
     elif enviados is None:
         situacao = "PRONTA"
-    elif enviados != termos:
+    elif _mudou(enviados, termos):
         # Alvo, prazo ou medida mudou: o que a Pasta respondeu valia para o texto anterior.
         situacao = "MUDOU"
     elif resposta is None:

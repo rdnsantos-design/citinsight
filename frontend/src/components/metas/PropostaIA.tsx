@@ -126,7 +126,10 @@ export const PropostaIA: React.FC<{
           </p>
           {proposta.resultados.map((r, idx) => (
             <p key={r.descricao}>
-              <strong>Por que o alvo do KR{idx + 1}:</strong> {r.base_do_alvo}
+              <strong>
+                {r.valor_alvo === null ? `KR${idx + 1}, sem alvo:` : `Por que o alvo do KR${idx + 1}:`}
+              </strong>{' '}
+              {r.base_do_alvo}
             </p>
           ))}
           {proposta.numeros_a_conferir.length > 0 && (

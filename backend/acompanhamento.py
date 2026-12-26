@@ -190,6 +190,11 @@ def _situar_cobranca(
             return "PREFEITA", "INCOMPLETA"
         return "PASTA", None
     atrasada = bool(cobranca.responder_ate) and cobranca.responder_ate < hoje.isoformat()
+    if ultima.autor == "PREFEITA" and c.get("medidaApos") == ultima.chave:
+        return "PREFEITA", "MEDIU"
+    if ultima.autor == "PREFEITA" and atrasada:
+        # A IA não cobra mais neste assunto: sem isto, o prazo da prefeita passaria em silêncio.
+        return "PREFEITA", "SEM_RESPOSTA"
     if ultima.autor == "IA" and atrasada:
         if ultima.chave.endswith(SUFIXO["COMPLEMENTO"]):
             return "PREFEITA", "INCOMPLETA"
@@ -317,6 +322,10 @@ def _avancar(rodada: _Rodada, registro: CobrancaIA, prioridade: dict[str, Any]) 
         return
 
     ultima = falas[-1]
+    if medida and ultima.autor == "PREFEITA" and c.get("medidaApos") != ultima.chave:
+        # Quem encerra é a prefeita, mas ela precisa saber que o número chegou.
+        _mudar(registro, None, agora, medidaApos=ultima.chave)
+        return
     if ultima.autor == "PASTA" and _analise_de(c, ultima.chave) is None:
         _conferir_resposta(rodada, registro, cobranca, prioridade)
         c = registro.conteudo

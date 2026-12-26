@@ -19,13 +19,16 @@ const BOTAO =
 const PRINCIPAL =
   'px-3 py-2 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg';
 
-function titulo(item: CobrancaIA): string {
+function titulo(item: CobrancaIA, falou: boolean): string {
   if (item.motivo === 'AUTORIZAR') {
     return item.pendente?.envio === 'TERCEIRA'
       ? 'duas cobranças sem resposta'
       : 'a mensagem está pronta e espera o seu sim';
   }
-  if (item.motivo === 'SEM_RESPOSTA') return `${item.cobrancas} cobranças sem resposta`;
+  if (item.motivo === 'MEDIU') return 'a medição chegou e já está na meta';
+  if (item.motivo === 'SEM_RESPOSTA') {
+    return falou ? 'a Pasta não respondeu à sua mensagem no prazo' : `${item.cobrancas} cobranças sem resposta`;
+  }
   return item.motivo === 'INCOMPLETA' ? 'a resposta ficou incompleta' : 'a Pasta respondeu';
 }
 
@@ -75,7 +78,7 @@ export const CartaoDecisao: React.FC<{
           >
             {item.pastaSigla}
           </button>
-          {item.nome}: {titulo(item)}
+          {item.nome}: {titulo(item, cobranca?.mensagens.some((m) => m.autor === 'PREFEITA') ?? false)}
         </h3>
         <p className="mt-1 text-sm text-slate-700">
           {pendente

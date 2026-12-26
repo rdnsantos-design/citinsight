@@ -114,7 +114,7 @@ export interface PropostaOkr {
     descricao: string;
     unidade: string;
     valor_inicial: number | null;
-    valor_alvo: number;
+    valor_alvo: number | null;
     base_do_alvo: string;
     ponto_de_partida: string | null;
   }>;
@@ -386,15 +386,18 @@ export interface AnaliseResposta {
 export interface CobrancaIA {
   /** A mesma da cobrança, que só existe depois da primeira mensagem enviada. */
   chave: string;
+  /** Mês (AAAA-MM) na medição e no ritmo; data do prazo no vencimento. */
+  periodo: string;
   tipo: 'MEDICAO' | 'RITMO' | 'PRAZO';
   pastaSigla: string;
   nome: string;
   assunto: string;
+  metaId: string | null;
   pendente: { envio: EnvioIA; texto: string; dias: number; casos: CasoConsulta[] } | null;
   analises: AnaliseResposta[];
   /** Com quem está a cobrança. */
   fase: 'PASTA' | 'CONFERINDO' | 'PREFEITA' | 'COLEGIADO' | 'ENCERRADA';
-  motivo: 'AUTORIZAR' | 'RESPONDEU' | 'INCOMPLETA' | 'SEM_RESPOSTA' | null;
+  motivo: 'AUTORIZAR' | 'RESPONDEU' | 'INCOMPLETA' | 'SEM_RESPOSTA' | 'MEDIU' | null;
   cobrancas: number;
 }
 

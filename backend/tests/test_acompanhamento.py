@@ -89,16 +89,16 @@ class TestAcompanhamento(BaseMetasTeste):
         self.assertEqual(resposta.status_code, 200)
         return resposta.json()["mudancas"]
 
-    def _meta(self, **kr):
+    def _meta(self, krs=None, **kr):
         resposta = self._salvar(
-            pastaSigla="SED", prazo="2027-06-30", krs=[{**KR, **kr}], versao=self.versao
+            pastaSigla="SED", prazo="2027-06-30", krs=krs or [{**KR, **kr}], versao=self.versao
         )
         self.assertEqual(resposta.status_code, 200)
         self.versao = resposta.json()["versao"]
 
-    def _ativar(self, casos=CASOS_PADRAO, medicao="Contagem uma vez por mês", ativada="2027-01-04"):
+    def _ativar(self, casos=CASOS_PADRAO, medicao="Contagem uma vez por mês", ativada="2027-01-04", krs=None):
         base = f"{METAS}/implantacao/2027"
-        self._meta()
+        self._meta(krs=krs)
         corpo = {
             "versao": None,
             "prioridades": [{"id": "sed-fila-creche", "metaId": "m1", "medicao": medicao}],
@@ -124,9 +124,9 @@ class TestAcompanhamento(BaseMetasTeste):
     def _ler(self):
         return self.client.get(ROTA, headers=CABECALHO).json()
 
-    def _responder(self, texto, id="r1", autor="PASTA"):
+    def _responder(self, texto, id="r1", autor="PASTA", **extra):
         chave = self._cobrancas()[0]["id"]
-        dados = {"id": id, "autor": autor, "texto": texto}
+        dados = {"id": id, "autor": autor, "texto": texto, **extra}
         r = self.client.post(f"{METAS}/cobrancas/{chave}/mensagens", json=dados, headers=CABECALHO)
         self.assertEqual(r.status_code, 200)
 
@@ -178,6 +178,43 @@ class TestAcompanhamento(BaseMetasTeste):
         self.assertEqual(cobranca["situacao"], "ENCERRADA")
         self.assertEqual([m["autor"] for m in cobranca["mensagens"]], ["IA", "IA"])
         self.assertEqual(self._rodar("2027-02-04"), 0)
+
+    def test_numero_do_mes_pode_ser_de_resultado_sem_alvo(self) -> None:
+        mensal = {"id": "kr-2", "descricao": "Imóveis ligados", "progressoPct": None, "unidadeAlvo": "imóveis"}
+        self._ativar(krs=[KR, mensal])
+        self._rodar("2027-02-01")
+        self.assertEqual(self._cobrancas()[0]["situacao"], "AGUARDANDO_PASTA")
+        medido = {**mensal, "valorInicial": 90, "valorAtual": 90, "medidoEm": "2027-01-31"}
+        self._meta(krs=[KR, medido])
+        self._rodar("2027-02-02")
+        self.assertEqual(self._cobrancas()[0]["situacao"], "ENCERRADA")
+        self._rodar("2027-03-01")
+        self.assertIn("fevereiro", self._cobrancas()[0]["assunto"])
+
+    def test_meta_sem_partida_tambem_e_cobrada(self) -> None:
+        sem_partida = {**KR, "valorInicial": None}
+        self._ativar(krs=[sem_partida])
+        self._rodar("2027-02-01")
+        self.assertIn("Medição de janeiro", self._cobrancas()[0]["assunto"])
+        self._rodar("2027-07-01")
+        vencida = next(c for c in self._cobrancas() if "Prazo vencido" in c["assunto"])
+        self.assertIn("Não há medição registrada", vencida["mensagens"][0]["texto"])
+
+    def test_prazo_da_prefeita_vencido_volta_para_ela(self) -> None:
+        self._ativar()
+        self._rodar("2027-02-01")
+        self._responder("Preciso do número.", "p1", "PREFEITA", responderAte="2027-02-05")
+        self._rodar("2027-02-05")
+        self.assertEqual(self._ler()["itens"][0]["fase"], "PASTA")
+        self._rodar("2027-02-08")
+        item = self._ler()["itens"][0]
+        self.assertEqual((item["fase"], item["motivo"]), ("PREFEITA", "SEM_RESPOSTA"))
+        self.assertIn(item["chave"], self._ler()["resumo"]["decisoes"])
+        # O número chegou sem resposta escrita: a prefeita é avisada e decide se encerra.
+        self._meta(valorAtual=4600, medidoEm="2027-01-31")
+        self._rodar("2027-02-09")
+        self.assertEqual(self._ler()["itens"][0]["motivo"], "MEDIU")
+        self.assertEqual(self._cobrancas()[0]["situacao"], "AGUARDANDO_PASTA")
 
     def test_responder_sem_registrar_pede_complemento_uma_vez(self) -> None:
         self._ativar()

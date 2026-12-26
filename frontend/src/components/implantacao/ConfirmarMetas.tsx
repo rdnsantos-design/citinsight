@@ -12,10 +12,11 @@ import { CLASSE_CAMPO } from '../cobrancas/FormularioCobranca';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
 import { TermosMetaResumo } from './TermosMetaResumo';
 
-const ItemConfirmar: React.FC<{ prioridade: PrioridadeImplantacao; nome: string }> = ({
-  prioridade,
-  nome,
-}) => {
+const ItemConfirmar: React.FC<{
+  prioridade: PrioridadeImplantacao;
+  nome: string;
+  onAbrirMeta: (metaId: string) => void;
+}> = ({ prioridade, nome, onAbrirMeta }) => {
   const { podeEditar } = useEstadoMetas();
   const [pedindo, setPedindo] = useState(false);
   const [texto, setTexto] = useState('');
@@ -115,6 +116,15 @@ const ItemConfirmar: React.FC<{ prioridade: PrioridadeImplantacao; nome: string 
             >
               Pedir ajuste
             </button>
+            {situacao === 'CONFIRMADA' && prioridade.metaId && (
+              <button
+                type="button"
+                onClick={() => prioridade.metaId && onAbrirMeta(prioridade.metaId)}
+                className="px-3 py-2 text-sm font-semibold text-teal-800 bg-white border border-teal-200 hover:bg-teal-50 rounded-lg"
+              >
+                Ver medições e plano
+              </button>
+            )}
           </div>
         ))}
       <ErroAoSalvarMeta mensagem={erro} />
@@ -123,7 +133,10 @@ const ItemConfirmar: React.FC<{ prioridade: PrioridadeImplantacao; nome: string 
 };
 
 /** Na página da Pasta: metas das prioridades da prefeita que a Pasta confirma ou pede para ajustar. */
-export const ConfirmarMetas: React.FC<{ pastaSigla: string }> = ({ pastaSigla }) => {
+export const ConfirmarMetas: React.FC<{
+  pastaSigla: string;
+  onAbrirMeta: (metaId: string) => void;
+}> = ({ pastaSigla, onAbrirMeta }) => {
   const { implantacao } = useImplantacao();
   const nomes = new Map(
     implantacao?.candidatas.filter((c) => c.pastaSigla === pastaSigla).map((c) => [c.id, c.nome])
@@ -143,7 +156,7 @@ export const ConfirmarMetas: React.FC<{ pastaSigla: string }> = ({ pastaSigla })
       </h2>
       <ul className="divide-y divide-slate-200">
         {recebidas.map((p) => (
-          <ItemConfirmar key={p.id} prioridade={p} nome={nomes.get(p.id) ?? ''} />
+          <ItemConfirmar key={p.id} prioridade={p} nome={nomes.get(p.id) ?? ''} onAbrirMeta={onAbrirMeta} />
         ))}
       </ul>
     </section>

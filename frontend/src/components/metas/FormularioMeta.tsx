@@ -43,6 +43,8 @@ export interface ContextoMeta {
   resultados?: string[];
   /** Sem ele, vale o semestre corrente. */
   ciclo?: string;
+  /** Prazo já preenchido, que a pessoa pode mudar. */
+  prazo?: string;
 }
 
 export interface FormularioMetaProps {
@@ -102,7 +104,7 @@ function formularioVazio(pastaSigla: string, contexto?: ContextoMeta): EstadoFor
     objetivo: contexto?.objetivo ?? '',
     cicloReferencia: contexto?.ciclo ?? cicloPadrao(),
     responsavel: '',
-    prazo: '',
+    prazo: contexto?.prazo ?? '',
     status: 'PLANEJADO',
     congressProjetoId: '',
     congressUrl: '',

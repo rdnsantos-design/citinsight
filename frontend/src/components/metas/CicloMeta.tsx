@@ -28,15 +28,17 @@ const ROTULO_STATUS: Record<OkrSalvoPasta['status'], string> = {
   CONCLUIDO: 'Concluído',
 };
 
-/** Com ponto de partida e alvo, o avanço é calculado pela medição, e não informado à mão. */
-export function krTemMedicao(
-  kr: KeyResultSalvo
-): kr is KeyResultSalvo & { valorInicial: number; valorAlvo: number } {
-  return (
-    typeof kr.valorInicial === 'number' &&
-    typeof kr.valorAlvo === 'number' &&
-    kr.valorInicial !== kr.valorAlvo
-  );
+/** Com alvo ou unidade, o resultado recebe valor e data. Só o que é texto livre tem avanço à mão. */
+export function krTemMedicao(kr: KeyResultSalvo): boolean {
+  if (typeof kr.valorInicial === 'number' && kr.valorInicial === kr.valorAlvo) return false;
+  return typeof kr.valorAlvo === 'number' || Boolean(kr.unidadeAlvo);
+}
+
+/** Avanço de 0 a 100. null sem alvo ou sem ponto de partida. */
+function calcularAvanco(medido: number, partida: number, alvo: number | null | undefined): number | null {
+  if (typeof alvo !== 'number' || alvo === partida) return null;
+  const avanco = ((medido - partida) / (alvo - partida)) * 100;
+  return Math.max(0, Math.min(100, Math.round(avanco * 10) / 10));
 }
 
 function hojeIso(): string {
@@ -45,30 +47,44 @@ function hojeIso(): string {
   return `${hoje.getFullYear()}-${mes}-${String(hoje.getDate()).padStart(2, '0')}`;
 }
 
+function ultimoDiaDoMes(mes: string): string {
+  const [ano, numero] = mes.split('-').map(Number);
+  return `${mes}-${new Date(ano, numero, 0).getDate()}`;
+}
+
 export const MedicaoKr: React.FC<{
   kr: KeyResultSalvo;
   rotulo: string;
   desativado: boolean;
+  /** Mês cobrado (AAAA-MM): a data já vem no último dia dele, e não em hoje. */
+  mesCobrado?: string;
   onGravar: (
-    progresso: number,
-    medicao: { valorAtual: number; medidoEm: string }
+    progresso: number | null,
+    medicao: { valorInicial: number; valorAtual: number; medidoEm: string }
   ) => Promise<void>;
-}> = ({ kr, rotulo, desativado, onGravar }) => {
+}> = ({ kr, rotulo, desativado, mesCobrado, onGravar }) => {
+  const dataInicial = mesCobrado ? ultimoDiaDoMes(mesCobrado) : (kr.medidoEm ?? hojeIso());
   const [valor, setValor] = useState(escreverNumeroPtBr(kr.valorAtual));
-  const [data, setData] = useState(kr.medidoEm ?? hojeIso());
+  const [data, setData] = useState(dataInicial);
   useEffect(() => setValor(escreverNumeroPtBr(kr.valorAtual)), [kr.valorAtual]);
-  useEffect(() => setData(kr.medidoEm ?? hojeIso()), [kr.medidoEm]);
+  useEffect(() => setData(dataInicial), [dataInicial]);
 
   if (!krTemMedicao(kr)) return null;
   const lido = lerNumeroPtBr(valor);
   const mudou = lido !== null && (lido !== kr.valorAtual || data !== kr.medidoEm);
+  const primeira = typeof kr.valorInicial !== 'number';
+  const jaNoAlvo = primeira && lido !== null && lido === kr.valorAlvo;
 
   const gravar = () => {
     if (lido === null || !data) return;
-    const avanco = ((lido - kr.valorInicial) / (kr.valorAlvo - kr.valorInicial)) * 100;
-    const progresso = Math.max(0, Math.min(100, Math.round(avanco * 10) / 10));
+    // Sem ponto de partida, a primeira medição passa a ser ele.
+    const valorInicial = kr.valorInicial ?? lido;
     // A falha aparece no aviso da página.
-    onGravar(progresso, { valorAtual: lido, medidoEm: data }).catch(() => undefined);
+    onGravar(calcularAvanco(lido, valorInicial, kr.valorAlvo), {
+      valorInicial,
+      valorAtual: lido,
+      medidoEm: data,
+    }).catch(() => undefined);
   };
 
   return (
@@ -92,14 +108,26 @@ export const MedicaoKr: React.FC<{
           <input
             type="date"
             aria-label={`Data da medição do ${rotulo}`}
+            title="Data a que o número se refere, e não a de hoje"
             value={data}
             max={hojeIso()}
             onChange={(e) => setData(e.target.value)}
             className="px-2 py-1 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
           />
-          <button type="button" onClick={gravar} disabled={!mudou || !data} className={CLASSE_BOTAO}>
+          <button type="button" onClick={gravar} disabled={!mudou || !data || jaNoAlvo} className={CLASSE_BOTAO}>
             Registrar medição
           </button>
+          {primeira && (
+            <p className={`w-full text-[11px] ${jaNoAlvo ? 'text-amber-900' : 'text-slate-600'}`}>
+              {jaNoAlvo
+                ? 'Este valor já é o alvo. Combine um alvo novo antes de registrar.'
+                : lido === null || typeof kr.valorAlvo !== 'number'
+                  ? 'A primeira medição vira o ponto de partida.'
+                  : `Esta medição vira o ponto de partida: a meta será ${
+                      kr.valorAlvo > lido ? 'subir' : 'baixar'
+                    } de ${comUnidade(lido, kr.unidadeAlvo)} para ${comUnidade(kr.valorAlvo, kr.unidadeAlvo)}. Se não for isso, ajuste o alvo antes.`}
+            </p>
+          )}
         </>
       )}
     </div>
