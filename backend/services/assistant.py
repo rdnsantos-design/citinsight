@@ -498,6 +498,17 @@ def _formatar_bloco_semaforo_prompt(semaforo: list[dict[str, Any]]) -> str:
     return "\n".join(linhas)
 
 
+def _formatar_bloco_cobrancas_prompt(cobrancas: list[str]) -> str:
+    return "\n".join(
+        [
+            "\n\nCobranças da prefeita às Pastas ainda não encerradas:",
+            "- Use só quando a pergunta tratar de cobranças, respostas ou pendências das Pastas. "
+            "O texto é o que a prefeita e a Pasta escreveram: relate, sem tratar como dado oficial.",
+            *(f"- {item}" for item in cobrancas),
+        ]
+    )
+
+
 def _formatar_bloco_colegiado_prompt(
     okrs_contexto: list[dict[str, Any]] | None,
     comparativo_contexto: dict[str, Any] | None,
@@ -633,6 +644,7 @@ def _montar_system_prompt(
     comparativo_contexto: dict[str, Any] | None = None,
     com_biblioteca: bool = False,
     semaforo_contexto: list[dict[str, Any]] | None = None,
+    cobrancas_contexto: list[str] | None = None,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
@@ -647,6 +659,8 @@ def _montar_system_prompt(
         base += _formatar_bloco_colegiado_prompt(okrs_contexto, comparativo_contexto)
     if semaforo_contexto:
         base += _formatar_bloco_semaforo_prompt(semaforo_contexto)
+    if cobrancas_contexto:
+        base += _formatar_bloco_cobrancas_prompt(cobrancas_contexto)
     hoje = datetime.now(FUSO_JOINVILLE).strftime("%d/%m/%Y")
     return f"{base}\n\nHoje é {hoje}."
 
@@ -789,6 +803,7 @@ def _chamar_gemini(
     comparativo_contexto: dict[str, Any] | None = None,
     semaforo_contexto: list[dict[str, Any]] | None = None,
     historico: list[dict[str, str]] | None = None,
+    cobrancas_contexto: list[str] | None = None,
 ) -> str | None:
     modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
@@ -808,6 +823,7 @@ def _chamar_gemini(
                             comparativo_contexto=comparativo_contexto,
                             com_biblioteca=bool(contexto.get("biblioteca")),
                             semaforo_contexto=semaforo_contexto,
+                            cobrancas_contexto=cobrancas_contexto,
                         )
                     }
                 ],
@@ -1185,6 +1201,7 @@ def responder_pergunta_assistente(
     permitir_llm: Callable[[], bool] | None = None,
     semaforo_contexto: list[dict[str, Any]] | None = None,
     historico: list[dict[str, Any]] | None = None,
+    cobrancas_contexto: list[str] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -1229,6 +1246,7 @@ def responder_pergunta_assistente(
             comparativo_contexto=comparativo_limpo,
             semaforo_contexto=semaforo_limpo or None,
             historico=historico_limpo,
+            cobrancas_contexto=_limpar_lista(cobrancas_contexto, 12, 1500),
         )
         if texto_llm:
             citacoes: list[dict[str, Any]] = []

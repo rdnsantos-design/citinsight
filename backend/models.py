@@ -375,6 +375,44 @@ class IndicadorOperacionalPasta(Base):
     )
 
 
+class Cobranca(Base):
+    """Cobrança da prefeita a uma Pasta. A conversa fica nas mensagens."""
+
+    __tablename__ = "cobrancas"
+
+    chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    pasta_sigla: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    assunto: Mapped[str] = mapped_column(String(300), nullable=False)
+    # Sem chave estrangeira: a cobrança continua legível se a meta for excluída.
+    meta_chave: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    responder_ate: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    criada_em: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utc_now
+    )
+    encerrada_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    mensagens: Mapped[list["CobrancaMensagem"]] = relationship(
+        cascade="all, delete-orphan", order_by="CobrancaMensagem.id"
+    )
+
+
+class CobrancaMensagem(Base):
+    """Fala da prefeita ou da Pasta em uma cobrança."""
+
+    __tablename__ = "cobranca_mensagens"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    chave: Mapped[str] = mapped_column(String(80), nullable=False, unique=True)
+    cobranca_chave: Mapped[str] = mapped_column(
+        String(80), ForeignKey("cobrancas.chave", ondelete="CASCADE"), nullable=False, index=True
+    )
+    autor: Mapped[str] = mapped_column(String(10), nullable=False)
+    texto: Mapped[str] = mapped_column(Text, nullable=False)
+    criada_em: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utc_now
+    )
+
+
 class VinculoOperacionalEstrategico(Base):
     """Vínculo entre indicadores operacionais (ex.: Joinville 360 / FEPESE) e estratégicos do CitInsight."""
 

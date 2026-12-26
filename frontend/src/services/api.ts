@@ -1256,6 +1256,7 @@ export interface AssistantChatPayload {
   okrs_contexto?: AssistantOkrContextoItem[];
   comparativo_contexto?: AssistantComparativoContexto;
   semaforo_contexto?: AssistantSemaforoContextoItem[];
+  cobrancas_contexto?: string[];
   historico?: AssistantTrocaConversa[];
 }
 
@@ -1345,6 +1346,9 @@ export async function enviarPerguntaAssistente(
       corpo.comparativo_contexto = payload.comparativo_contexto;
     }
     if (payload.semaforo_contexto?.length) corpo.semaforo_contexto = payload.semaforo_contexto;
+    if (payload.cobrancas_contexto?.length) {
+      corpo.cobrancas_contexto = payload.cobrancas_contexto;
+    }
     if (payload.historico?.length) corpo.historico = payload.historico;
 
     const res = await fetch(`${base}/api/v1/assistant/chat`, {

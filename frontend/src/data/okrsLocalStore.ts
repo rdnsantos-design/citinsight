@@ -541,9 +541,10 @@ export function sairDaEquipeCentral(): void {
   emitirAtualizacaoOkrs();
 }
 
-async function gravar<T>(operacao: (codigoAtual: string) => Promise<T>): Promise<T> {
+/** Grava com o código da equipe central, quando ele é exigido. */
+export async function gravar<T>(operacao: (codigoAtual: string) => Promise<T>): Promise<T> {
   if (!codigo && !edicaoLivre) {
-    throw new ErroMetas('Só a equipe central edita as metas. Informe o código para salvar.', 401);
+    throw new ErroMetas('Só a equipe central grava. Informe o código para salvar.', 401);
   }
   try {
     return await operacao(codigo ?? '');

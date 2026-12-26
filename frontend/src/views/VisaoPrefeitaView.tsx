@@ -32,6 +32,8 @@ import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFall
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
+import { BotaoCobrar } from '../components/cobrancas/BotaoCobrar';
+import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
 import { MetasVencidas } from '../components/metas/CicloMeta';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import {
@@ -669,6 +671,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           )
         )}
 
+        <PainelCobrancas papel="PREFEITA" onSelectPasta={onSelectPasta} />
+
         <MetasVencidas onSelectPasta={onSelectPasta} />
 
         {/* Card compacto Top 5 Prioridades da Cidade (Score IPA 45/30/25 ou 60/40) */}
@@ -933,6 +937,13 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                             <p className="mt-0.5 text-[11px] text-slate-500">
                               {item.status_esteira ?? ROTULO_STATUS_ALVO[item.status_alvo]}
                             </p>
+                            <BotaoCobrar
+                              contexto={{
+                                pastaSigla: item.pasta_sigla,
+                                assunto: item.titulo,
+                                metaId: null,
+                              }}
+                            />
                           </td>
                         </tr>
                       );

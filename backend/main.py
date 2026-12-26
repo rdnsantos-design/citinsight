@@ -39,6 +39,7 @@ from .models import (
     Secretaria,
     VinculoOperacionalEstrategico,
 )
+from .cobrancas import router as cobrancas_router
 from .metas import router as metas_router
 from .services.dados_oficiais import indicadores_oficiais, listar_medicoes_oficiais
 from .services.benchmark import (
@@ -648,6 +649,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(cobrancas_router)
 app.include_router(metas_router)
 
 
@@ -1951,6 +1953,11 @@ class AssistantChatRequest(BaseModel):
         max_length=30,
         description="Cor e motivos de cada Pasta, como aparecem na tela.",
     )
+    cobrancas_contexto: list[str] | None = Field(
+        default=None,
+        max_length=20,
+        description="Cobranças da prefeita ainda não encerradas, uma por texto.",
+    )
     historico: list[TrocaConversa] | None = Field(
         default=None,
         max_length=10,
@@ -2036,6 +2043,7 @@ def conversar_assistente(payload: AssistantChatRequest, request: Request) -> dic
             okrs_contexto=okrs,
             comparativo_contexto=comparativo,
             semaforo_contexto=[item.model_dump() for item in payload.semaforo_contexto or []],
+            cobrancas_contexto=payload.cobrancas_contexto,
             historico=[item.model_dump() for item in payload.historico or []],
             permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),
         )
