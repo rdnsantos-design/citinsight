@@ -84,6 +84,18 @@ class TestImplantacao(BaseMetasTeste):
                 fora = fora or nota["antiga"] or nota["quaseAtendido"]
                 self.assertTrue(fora or c["pastaSigla"] in pastas, c["id"])
 
+    def test_sugeridas_tem_indicador_e_lugar_da_mesma_medida(self) -> None:
+        for c in listar_candidatas("2027").values():
+            if c["sugerida"]:
+                self.assertIsNotNone(c["indicador"], c["id"])
+                self.assertTrue(c["medicao"], c["id"])
+            if c["nota"] and c["indicador"] and c["indicador"]["comparacao"]:
+                lugar = c["indicador"]["comparacao"]
+                self.assertEqual(
+                    (c["nota"]["posicao"], c["nota"]["totalCidades"], c["fonte"]),
+                    (lugar["posicao"], lugar["total"], c["indicador"]["fonte"]),
+                )
+
     def test_nota_que_falta_vem_nula_e_diz_o_que_falta(self) -> None:
         notas = [c["nota"] for c in listar_candidatas("2027").values() if c["nota"]]
         self.assertTrue(any(n["valor"] is None for n in notas))
