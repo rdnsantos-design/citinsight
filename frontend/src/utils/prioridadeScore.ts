@@ -1,4 +1,4 @@
-import { CLP_2025_JOINVILLE, type PilarClp2025 } from '../data/clp2025Data';
+import { CLP_2026_JOINVILLE, type PilarClp2026 } from '../data/clp2026Data';
 import { CONSULTORES_POR_PASTA } from '../data/consultores';
 import {
   OUVIDORIA_2025_RESUMO,
@@ -53,7 +53,7 @@ export interface IndicadorPrioridadeRankingItem {
   pesosAplicados: PesosPrioridade;
   ouvidoriaNull: boolean;
   faixaPrioridade: FaixaPrioridade;
-  fonteCalculo: 'CONSULTOR_IPA' | 'CLP_2025_PILAR';
+  fonteCalculo: 'CONSULTOR_IPA' | 'CLP_2026_PILAR';
 }
 
 export const PESOS_COM_OUVIDORIA: Readonly<PesosPrioridade> = {
@@ -81,9 +81,9 @@ export const MAX_VOLUME_OUVIDORIA_2025: number = Math.max(
   ...reclamacoesParaIndicadores.map((d) => d.quantidade)
 );
 
-const MAX_PESO_CLP_2025: number = Math.max(
+const MAX_PESO_CLP_2026: number = Math.max(
   1,
-  ...CLP_2025_JOINVILLE.pilares.map((p) => p.pesoPct)
+  ...CLP_2026_JOINVILLE.pilares.map((p) => p.pesoPct)
 );
 
 const DEMANDAS_POR_ID = new Map<string, DemandaParaIndicador>(
@@ -217,7 +217,7 @@ const VINCULO_OUVIDORIA_POR_IPA_ID: Record<string, readonly string[]> = {
 };
 
 /**
- * Vínculo auditado de demandas da Ouvidoria 2025 para pilares CLP 2025 adicionais
+ * Vínculo auditado de demandas da Ouvidoria 2025 para pilares CLP 2026 adicionais
  * (Pastas ainda fora dos 5 consultores calibrados).
  */
 const VINCULO_OUVIDORIA_POR_PILAR_CLP_ID: Record<string, readonly string[]> = {
@@ -325,17 +325,17 @@ function extrairPosicaoOficialCurta(origem: string): string {
   return origem;
 }
 
-function construirItemDePilarClp(pilar: PilarClp2025): IndicadorPrioridadeRankingItem {
+function construirItemDePilarClp(pilar: PilarClp2026): IndicadorPrioridadeRankingItem {
   const pastaPrimaria = pilar.pastaPrincipal.split('/')[0].trim().toUpperCase();
   const gapPerformance = arredondar1Casa(
     clamp(
-      ((pilar.colocacao - 1) / Math.max(1, CLP_2025_JOINVILLE.totalMunicipios - 1)) * 100,
+      ((pilar.colocacao - 1) / Math.max(1, CLP_2026_JOINVILLE.totalMunicipios - 1)) * 100,
       0,
       100
     )
   );
   const importanciaIpa = arredondar1Casa(
-    clamp((pilar.pesoPct / MAX_PESO_CLP_2025) * 100, 0, 100)
+    clamp((pilar.pesoPct / MAX_PESO_CLP_2026) * 100, 0, 100)
   );
   const vinculo = resolverVinculoOuvidoria(VINCULO_OUVIDORIA_POR_PILAR_CLP_ID[pilar.id]);
   const resultado = calcularScorePrioridade({
@@ -348,14 +348,14 @@ function construirItemDePilarClp(pilar: PilarClp2025): IndicadorPrioridadeRankin
 
   return {
     id: `clp-pilar-${pilar.id}`,
-    indicador: `CLP 2025 · Pilar ${pilar.nome}`,
+    indicador: `CLP 2026 · Pilar ${pilar.nome}`,
     pastaSigla: pastaPrimaria,
     pastaTitularRaw: pilar.pastaPrincipal,
     pastaNome: NOMES_PASTAS_CLP[pastaPrimaria] ?? `Pasta ${pastaPrimaria}`,
-    origem: `CLP 2025 (${pilar.colocacao}º/${CLP_2025_JOINVILLE.totalMunicipios} · peso ${pilar.pesoPct
+    origem: `CLP 2026 (${pilar.colocacao}º/${CLP_2026_JOINVILLE.totalMunicipios} · peso ${pilar.pesoPct
       .toFixed(2)
       .replace('.', ',')}%)`,
-    posicaoOficial: `${pilar.colocacao}º no CLP 2025 (Δ ${deltaLabel})`,
+    posicaoOficial: `${pilar.colocacao}º no CLP 2026 (Δ ${deltaLabel})`,
     quadranteIpa: null,
     gapPerformance,
     importanciaIpa,
@@ -363,7 +363,7 @@ function construirItemDePilarClp(pilar: PilarClp2025): IndicadorPrioridadeRankin
     pressaoOuvidoria: vinculo.pressaoOuvidoria,
     demandasOuvidoria: vinculo.demandasOrigem,
     ...resultado,
-    fonteCalculo: 'CLP_2025_PILAR',
+    fonteCalculo: 'CLP_2026_PILAR',
   };
 }
 
@@ -396,7 +396,7 @@ function construirRankingPrioridadeIndicadores(): readonly IndicadorPrioridadeRa
     })
   );
 
-  const itensClpAdicionais: IndicadorPrioridadeRankingItem[] = CLP_2025_JOINVILLE.pilares
+  const itensClpAdicionais: IndicadorPrioridadeRankingItem[] = CLP_2026_JOINVILLE.pilares
     .filter((pilar) => !PILARES_CLP_COBERTOS_POR_CONSULTOR.has(pilar.id))
     .map(construirItemDePilarClp);
 

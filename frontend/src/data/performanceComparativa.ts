@@ -1,4 +1,4 @@
-import { CLP_2025_JOINVILLE, type PilarClp2025 } from './clp2025Data';
+import { CLP_2026_JOINVILLE, type PilarClp2026 } from './clp2026Data';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
   avaliarTermometroPorte,
@@ -16,7 +16,7 @@ export interface PerformanceComparativaJoinville {
   faixaEscopo: string;
   /** null preserva ausência explícita: UI exibe "Sem comparativo municipal disponível (null)" */
   gapReferencia: string | null;
-  clpVinculado: PilarClp2025 | null;
+  clpVinculado: PilarClp2026 | null;
 }
 
 function normalizar(texto: string): string {
@@ -114,9 +114,9 @@ const PALAVRAS_PILAR_CLP: Record<string, string[]> = {
 function encontrarPilarClpVinculado(
   item: ItemCoberturaPastaDetalhe,
   pastaSigla: string
-): PilarClp2025 | null {
+): PilarClp2026 | null {
   if (item.alavancagem.alertaClp) {
-    const porAlerta = CLP_2025_JOINVILLE.pilares.find(
+    const porAlerta = CLP_2026_JOINVILLE.pilares.find(
       (p) => normalizar(p.nome) === normalizar(item.alavancagem.alertaClp!.pilarNome)
     );
     if (porAlerta) return porAlerta;
@@ -125,7 +125,7 @@ function encontrarPilarClpVinculado(
   const texto = normalizar(`${item.nome} ${item.grupo}`);
   const sigla = pastaSigla.trim().toUpperCase();
 
-  for (const pilar of CLP_2025_JOINVILLE.pilares) {
+  for (const pilar of CLP_2026_JOINVILLE.pilares) {
     const termos = PALAVRAS_PILAR_CLP[pilar.id];
     if (!termos) continue;
     const bateTermo = termos.some((t) => texto.includes(t));

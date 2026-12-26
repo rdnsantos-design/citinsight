@@ -5,20 +5,20 @@
     "nome": "Crianças de 0 a 5 anos atendidas na educação infantil",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 61.2,
-    "ano": "2024",
-    "fonte": "CLP 2025, com dados do Inep (planilha Indicadores - Detalhamento)",
+    "valor": 58.8,
+    "ano": "2025",
+    "fonte": "CLP 2026, com dados do Inep (planilha Indicadores - Detalhamento)",
     "ficha": null,
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
       "posicao": 11,
       "total": 33,
-      "mediana": 49.0,
-      "p80": 65.7,
+      "mediana": 48.6,
+      "p80": 63.1,
       "melhores": [
-        { "cidade": "São José dos Campos (SP)", "valor": 71.2 },
-        { "cidade": "Florianópolis (SC)", "valor": 70.4 },
-        { "cidade": "São Bernardo do Campo (SP)", "valor": 69.8 }
+        { "cidade": "São José dos Campos (SP)", "valor": 67.0 },
+        { "cidade": "Osasco (SP)", "valor": 66.5 },
+        { "cidade": "São Bernardo do Campo (SP)", "valor": 66.0 }
       ]
     },
     "referencias": [],

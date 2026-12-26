@@ -89,8 +89,8 @@ function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem): string {
       return 'Média de SC (TCE-SC)';
     case 'idgm-2024':
       return 'Resumo oficial';
-    case 'clp-2025':
-      return '6ª Ed. 2025';
+    case 'clp-2026':
+      return '7ª Ed. 2026';
     default:
       return indice.statusLabel;
   }

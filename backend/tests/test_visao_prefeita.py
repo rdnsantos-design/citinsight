@@ -410,15 +410,14 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
         self.assertEqual(
             ses["semaforo_motivos"],
             [
-                "Abaixo do alvo: Cobertura vacinal média das crianças (27º de 33 cidades, 2024), "
-                "Mortalidade por suicídio (26º de 33 cidades, 2024)",
-                "No alvo: Mortalidade de crianças até 5 anos (1º de 33 cidades, 2023), "
-                "Cobertura potencial da atenção primária (6º de 33 cidades, 2024)",
+                "Abaixo do alvo: Mortalidade por suicídio (26º de 33 cidades, 2024)",
+                "No alvo: Mortalidade de crianças até 5 anos (2º de 33 cidades, 2024), "
+                "Cobertura potencial da atenção primária (4º de 33 cidades, 2025)",
             ],
         )
         self.assertEqual(
             [c["titulo"] for c in painel["top_5_cobrancas"]],
-            ["Cobertura vacinal média das crianças", "Mortalidade por suicídio"],
+            ["Mortalidade por suicídio"],
         )
 
     def test_caj_mostra_uma_so_medida_de_esgoto_mesmo_com_alavanca(self) -> None:

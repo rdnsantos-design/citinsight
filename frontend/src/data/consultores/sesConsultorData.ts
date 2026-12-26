@@ -9,7 +9,7 @@ export const sesConsultorData: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Calibração da percepção cidadã (Ouvidoria 156) e séries clínicas isoladas',
     descricao:
-      'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2025. A percepção cidadã da Ouvidoria 156, a desagregação municipal do i-Saúde (TCE-SC) e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem explicitamente como null até entrega ou integração.',
+      'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156, a desagregação municipal do i-Saúde (TCE-SC) e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem explicitamente como null até entrega ou integração.',
   },
   coberturaFepese: coberturaDaPasta('SES'),
   diagnostico: [
@@ -21,18 +21,18 @@ export const sesConsultorData: PastaConsultorData = {
       nota: '2º melhor desempenho nacional em Saúde entre os 100 maiores municípios avaliados.',
     },
     {
-      label: 'CLP 2025 · Qualidade da Saúde',
-      valor: '15º (89,25 · Δ -9)',
-      referencia: 'CLP 2025 · Peso 6,36%',
+      label: 'CLP 2026 · Qualidade da Saúde',
+      valor: '7º (89,87 · Δ +8)',
+      referencia: 'CLP 2026 · Peso 6,36%',
       status: 'bom',
-      nota: 'Excelência nacional em Q2, mas com recuo de 9 posições exigindo proteção contínua.',
+      nota: 'Excelência nacional em Q2, com avanço de 8 posições; manter a proteção contínua.',
     },
     {
-      label: 'CLP 2025 · Acesso à Saúde (> 100º)',
-      valor: '198º (51,86 · Δ -178)',
-      referencia: 'CLP 2025 · Peso 5,08%',
-      status: 'critico',
-      nota: 'Pilar em alerta crítico abaixo da 100ª posição com queda de 178 colocações — prioridade máxima Q1.',
+      label: 'CLP 2026 · Acesso à Saúde',
+      valor: '71º (58,18 · Δ +127)',
+      referencia: 'CLP 2026 · Peso 5,08%',
+      status: 'atencao',
+      nota: 'Subiu 127 posições e saiu do alerta de 100ª posição. A vacinação (88,3%) segue abaixo da meta de 95%.',
     },
     {
       label: 'Mortalidade DCNT / Painéis FEPESE',
@@ -46,18 +46,18 @@ export const sesConsultorData: PastaConsultorData = {
     {
       id: 'ses-acesso-saude-aps',
       indicador: 'Acesso à saúde · Cobertura de Atenção Básica (APS)',
-      origem: 'CLP 2025 Acesso à Saúde (198º · Δ -178) · IDGM 2024 · IPS 2026',
+      origem: 'CLP 2026 Acesso à Saúde (71º · Δ +127) · IDGM 2024 · IPS 2026',
       quadrante: 'Q1',
       fator: 'BASICO',
       importancia: 95,
-      desempenho: 52,
+      desempenho: 58,
       acaoRecomendada:
-        'Prioridade máxima: reverter a queda no CLP Acesso à Saúde (198º) ampliando cobertura de equipes ESF, horários estendidos em UBSFs e redução de filas na regulação.',
+        'Prioridade máxima: consolidar a recuperação no CLP Acesso à Saúde (71º) ampliando cobertura de equipes ESF, horários estendidos em UBSFs e redução de filas na regulação.',
     },
     {
       id: 'ses-vacinacao-imunizacao',
       indicador: 'Cobertura vacinal e imunização completa',
-      origem: 'CLP Acesso à Saúde (198º) · CSC 2026 · IPS 2026 · Backlog FEPESE',
+      origem: 'CLP Acesso à Saúde (71º) · CSC 2026 · IPS 2026 · Backlog FEPESE',
       quadrante: 'Q1',
       fator: 'BASICO',
       importancia: 88,
@@ -68,13 +68,13 @@ export const sesConsultorData: PastaConsultorData = {
     {
       id: 'ses-qualidade-saude',
       indicador: 'Qualidade da saúde · Desempenho assistencial (IDGM / CLP)',
-      origem: 'IDGM 2024 (2º BR · 0,665) · CLP Qualidade da Saúde (15º · 89,25 · Δ -9)',
+      origem: 'IDGM 2024 (2º BR · 0,665) · CLP Qualidade da Saúde (7º · 89,87 · Δ +8)',
       quadrante: 'Q2',
       fator: 'DESEMPENHO',
       importancia: 92,
-      desempenho: 89,
+      desempenho: 90,
       acaoRecomendada:
-        'Proteger a liderança nacional (2º IDGM · 15º CLP) monitorando desfechos hospitalares e estancando a perda de 9 posições no pilar.',
+        'Proteger a liderança nacional (2º IDGM · 7º CLP) monitorando desfechos hospitalares e consolidando o avanço de 8 posições no pilar.',
     },
     {
       id: 'ses-prontuario-eletronico',
@@ -123,8 +123,8 @@ export const sesConsultorData: PastaConsultorData = {
   ],
   playbook: [
     {
-      eixo: 'Eixo 1 · CLP Acesso à Saúde (198º · Δ -178)',
-      titulo: 'Recuperação da Atenção Primária, Vacinação e Regulação',
+      eixo: 'Eixo 1 · CLP Acesso à Saúde (71º · Δ +127)',
+      titulo: 'Consolidação da Atenção Primária, Vacinação e Regulação',
       prazoSugerido: 'Curto prazo (6 meses)',
       acoes: [
         'Priorizar o fechamento das lacunas de cobertura ESF/APS nos territórios de maior crescimento populacional.',
@@ -142,12 +142,12 @@ export const sesConsultorData: PastaConsultorData = {
       ],
     },
     {
-      eixo: 'Eixo 3 · Proteção de Liderança (IDGM 2º BR · CLP Qualidade 15º)',
+      eixo: 'Eixo 3 · Proteção de Liderança (IDGM 2º BR · CLP Qualidade 7º)',
       titulo: 'Blindagem da Qualidade Assistencial e Redução de CSAP',
       prazoSugerido: 'Contínuo (12 meses)',
       acoes: [
         'Monitorar internações por Condições Sensíveis à Atenção Primária (CSAP) como indicador antecedente do pilar Qualidade da Saúde.',
-        'Alinhar protocolos entre UBSFs, UPAs e rede hospitalar para evitar regressão adicional no pilar (Δ -9).',
+        'Alinhar protocolos entre UBSFs, UPAs e rede hospitalar para evitar regressão no pilar (Δ +8).',
       ],
     },
   ],
@@ -155,26 +155,26 @@ export const sesConsultorData: PastaConsultorData = {
     {
       cidade: 'Florianópolis',
       uf: 'SC',
-      destaque: '1º CLP 2025 · Referência em Atenção Primária (APS)',
+      destaque: '2º CLP 2026 · Referência em Atenção Primária (APS)',
       praticaReferencia:
         'Alta cobertura de Estratégia Saúde da Família com prontuário integrado, teleorientação e regulação territorializada.',
-      fonte: 'CLP 2025 / Referência SC',
+      fonte: 'CLP 2026 / Referência SC',
     },
     {
       cidade: 'Curitiba',
       uf: 'PR',
-      destaque: '5º CLP 2025 · Prontuário digital e saúde preventiva',
+      destaque: '4º CLP 2026 · Prontuário digital e saúde preventiva',
       praticaReferencia:
         'Integração entre aplicativo cidadão, histórico clínico unificado e programas contínuos de acompanhamento de crônicos e gestantes.',
-      fonte: 'CLP 2025',
+      fonte: 'CLP 2026',
     },
     {
       cidade: 'Maringá',
       uf: 'PR',
-      destaque: '7º CLP 2025 · Desempenho consistente em Saúde (IDGM)',
+      destaque: '7º CLP 2026 · Desempenho consistente em Saúde (IDGM)',
       praticaReferencia:
         'Gestão orientada a indicadores clínicos por território com acompanhamento próximo de vacinação e atenção materno-infantil.',
-      fonte: 'CLP 2025 / IDGM 2024',
+      fonte: 'CLP 2026 / IDGM 2024',
     },
   ],
   okrsSugeridos: [
@@ -183,7 +183,7 @@ export const sesConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q1',
       pastaSigla: 'SES',
       objetivo:
-        'Reverter o alerta crítico em Acesso à Saúde (CLP 2025: 198º · Δ -178), ampliando a cobertura efetiva da Atenção Primária e a vacinação infantil com monitoramento operacional contínuo.',
+        'Consolidar a recuperação em Acesso à Saúde (CLP 2026: 71º · Δ +127), ampliando a cobertura efetiva da Atenção Primária e a vacinação infantil com monitoramento operacional contínuo.',
       keyResults: [
         'Colocar em produção os painéis prioritários em backlog da FEPESE (cobertura APS/ESF, vacinação e filas de regulação) com atualização mensal por distrito sanitário.',
         'Implantar protocolo de busca ativa nominal via prontuário eletrônico para ampliar cobertura vacinal e reduzir faltas em consultas de Atenção Primária.',
@@ -194,7 +194,7 @@ export const sesConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q2',
       pastaSigla: 'SES',
       objetivo:
-        'Proteger a excelência nacional da SES (IDGM 2º BR · CLP Qualidade 15º) eliminando a cegueira operacional sobre pré-natal (7+), mortalidade infantil e DCNT (30–69 anos).',
+        'Proteger a excelência nacional da SES (IDGM 2º BR · CLP Qualidade 7º) eliminando a cegueira operacional sobre pré-natal (7+), mortalidade infantil e DCNT (30–69 anos).',
       keyResults: [
         'Publicar painel mensal próprio de desfechos clínicos (pré-natal 7+ consultas, mortalidade infantil e DCNT) cobrindo 100% dos distritos sanitários.',
         'Reduzir internações por Condições Sensíveis à Atenção Primária (CSAP) com acompanhamento trimestral de hipertensos e diabéticos nas UBSFs.',

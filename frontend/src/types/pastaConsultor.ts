@@ -8,7 +8,7 @@ export type FatorTresFatores =
 export interface DiagnosticoMetrica {
   label: string;
   valor: string | number | null; // Preserva null explícito
-  referencia?: string; // Ex: "CLP 2025", "TCE-SC"
+  referencia?: string; // Ex: "CLP 2026", "TCE-SC"
   status: 'critico' | 'atencao' | 'bom' | 'sem_dado';
   nota?: string;
 }
@@ -16,7 +16,7 @@ export interface DiagnosticoMetrica {
 export interface IpaItem {
   id: string;
   indicador: string;
-  origem: string; // Ex: "CLP 2025", "FEPESE", "CSC 2026"
+  origem: string; // Ex: "CLP 2026", "FEPESE", "CSC 2026"
   quadrante: IpaQuadrant;
   fator: FatorTresFatores;
   importancia: number | null; // 0–100 (null se cegueira/sem dado)

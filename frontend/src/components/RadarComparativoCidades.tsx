@@ -16,7 +16,7 @@ import {
   type CidadeReferencia,
 } from '../data/cidadesCatalogo';
 import {
-  COMPARATIVO_CLP_2025,
+  COMPARATIVO_CLP_2026,
   COMPARATIVO_CSC_2026,
   notaGeralNoIndice,
 } from '../data/comparativoIndicadores';
@@ -128,10 +128,10 @@ const EIXOS_RADAR: readonly DefinicaoEixoRadar[] = [
     id: 'competitividade',
     labelChip: 'Competitividade',
     labelEixo: 'Competitividade',
-    pastaTag: 'CLP 2025',
-    fonte: 'Competitividade da Cidade · CLP 2025 (0–100)',
+    pastaTag: 'CLP 2026',
+    fonte: 'Competitividade da Cidade · CLP 2026 (0–100)',
     extrairValorCidade: (c) => {
-      const nota = notaGeralNoIndice(COMPARATIVO_CLP_2025, c.nome, c.uf);
+      const nota = notaGeralNoIndice(COMPARATIVO_CLP_2026, c.nome, c.uf);
       return nota === null ? null : arredondar1(nota);
     },
   },

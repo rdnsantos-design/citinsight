@@ -86,11 +86,12 @@ npm run build
 ## 7. Estado atual (concluído até a Fase 2.8)
 
 - **Dados:** ETL dinâmico IBGE + Siconfi (inclui Subfunção 126 TI) sem depender de disco no Render; ingestão em lote; parsers Inep/IDEB, SNIS/SINISA, DataSUS/e-Gestor AB e Anatel; catálogo dos 5.570 municípios; correção de Juiz de Fora/MG (`3136700` → `3136702`).
+- **CLP 2026 (7ª edição, 423 municípios):** Joinville 19º, nota 59,26. Os textos, o comparativo e os indicadores de SED e SES usam a 7ª edição; `backend/data/clp_2025_cidades.json` guarda a edição anterior para a evolução. `docs/knowledge/implantacao/2027-notas.json` ainda foi calculado com o CLP 2025. Transparência, ENEM e áreas recuperadas mudaram de método ou fonte e não se comparam com 2025.
 - **Dados oficiais (25/12/2026):** receita, despesa, investimento e gasto em TI (Siconfi 2023) e IDEB (2019, 2021, 2023 e 2025) das 34 cidades, em `backend/data/medicoes_oficiais.json`. Backend e frontend leem esse arquivo; para refazer, `backend/scripts/gerar_medicoes_oficiais.py`. São 396 medições `validado` no Neon (backup: branch `backup-antes-carga-oficial-siconfi-ideb`).
   - **Receita é a líquida:** sem as intra-orçamentárias e sem FUNDEB e demais deduções. A despesa é o total empenhado, com as intra-orçamentárias; não subtrair uma da outra.
   - **População:** o IBGE não estimou 2023; o per capita de 2023 usa a de 2024 em todas as cidades.
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
-- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2025 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC (7 dimensões, média estadual).
+- **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2026 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC (7 dimensões, média estadual).
 - **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.
 - **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
 - **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`). Recebe também prazo, responsável, avanço e resultados das metas, `semaforo_contexto` (cor e motivos) e `historico` (últimas 4 trocas).

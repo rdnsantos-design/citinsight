@@ -9,7 +9,7 @@ export const sedConsultorData: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Calibração da percepção cidadã (Ouvidoria 156) e lacunas de Acesso (Pré-escola)',
     descricao:
-      'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2025. A percepção cidadã da Ouvidoria 156, o painel operacional de Pré-escola (4–5 anos) e a nota municipal desagregada do i-Educ (TCE-SC) permanecem explicitamente como null até integração.',
+      'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156, o painel operacional de Pré-escola (4–5 anos) e a nota municipal desagregada do i-Educ (TCE-SC) permanecem explicitamente como null até integração.',
   },
   coberturaFepese: coberturaDaPasta('SED'),
   diagnostico: [
@@ -21,18 +21,18 @@ export const sedConsultorData: PastaConsultorData = {
       nota: '1º lugar entre as 100 maiores cidades no IDEB dos Anos Finais da rede pública (nota 5,7), empatada com Teresina (PI).',
     },
     {
-      label: 'CLP 2025 · Qualidade da Educação',
-      valor: '37º (59,57 · Δ +85)',
-      referencia: 'CLP 2025 · Peso 5,08%',
+      label: 'CLP 2026 · Qualidade da Educação',
+      valor: '36º (60,07 · Δ +1)',
+      referencia: 'CLP 2026 · Peso 5,08%',
       status: 'bom',
-      nota: 'Salto expressivo de +85 posições no ranking nacional — diferencial estratégico em Q2.',
+      nota: 'Posição mantida depois do salto de 85 colocações na edição anterior (o CLP repete o Ideb 2023); diferencial estratégico em Q2.',
     },
     {
-      label: 'CLP 2025 · Acesso à Educação (> 100º)',
-      valor: '241º (29,51 · Δ -4)',
-      referencia: 'CLP 2025 · Peso 6,36%',
+      label: 'CLP 2026 · Acesso à Educação (> 100º)',
+      valor: '254º (28,88 · Δ -13)',
+      referencia: 'CLP 2026 · Peso 6,36%',
       status: 'critico',
-      nota: 'Pilar em alerta crítico abaixo da 100ª colocação (creche 0–3, pré-escola e tempo integral) — prioridade máxima Q1.',
+      nota: 'Pilar em alerta crítico, com queda de 13 posições (creche 0–3, pré-escola e tempo integral) — prioridade máxima Q1.',
     },
     {
       label: 'Pré-escola (4–5) / Ouvidoria 156',
@@ -46,29 +46,29 @@ export const sedConsultorData: PastaConsultorData = {
     {
       id: 'sed-acesso-educacao-creche',
       indicador: 'Acesso à educação · Creche (0–3 anos) e vagas em CEIs',
-      origem: 'CLP 2025 Acesso à Educação (241º · Δ -4) · IDGM 2024 · CSC 2026',
+      origem: 'CLP 2026 Acesso à Educação (254º · Δ -13) · IDGM 2024 · CSC 2026',
       quadrante: 'Q1',
       fator: 'BASICO',
       importancia: 96,
-      desempenho: 30,
+      desempenho: 29,
       acaoRecomendada:
-        'Prioridade máxima: atacar o gargalo de Acesso à Educação (241º) tirando do backlog FEPESE o painel semanal de fila de creche (0–3) e expandindo vagas por microterritório.',
+        'Prioridade máxima: atacar o gargalo de Acesso à Educação (254º) tirando do backlog FEPESE o painel semanal de fila de creche (0–3) e expandindo vagas por microterritório.',
     },
     {
       id: 'sed-capital-humano-em',
       indicador: 'Capital humano e permanência escolar (Ensino Médio / Superior)',
-      origem: 'CLP 2025 Capital Humano (158º · Δ -13) · IPS 2026',
+      origem: 'CLP 2026 Capital Humano (197º · Δ -39) · IPS 2026',
       quadrante: 'Q1',
       fator: 'DESEMPENHO',
       importancia: 86,
-      desempenho: 29,
+      desempenho: 34,
       acaoRecomendada:
         'Articular com rede estadual e SDE programas de permanência juvenil, orientação profissional e combate ao abandono/distorção idade-série.',
     },
     {
       id: 'sed-ideb-qualidade',
       indicador: 'Qualidade da educação · IDEB Anos Finais (EF II) e Iniciais',
-      origem: 'IDGM 2024 (1º BR · 5,7) · CLP Qualidade da Educação (37º · 59,57 · Δ +85)',
+      origem: 'IDGM 2024 (1º BR · 5,7) · CLP Qualidade da Educação (36º · 60,07 · Δ +1)',
       quadrante: 'Q2',
       fator: 'EXCITACAO',
       importancia: 94,
@@ -112,7 +112,7 @@ export const sedConsultorData: PastaConsultorData = {
   ],
   playbook: [
     {
-      eixo: 'Eixo 1 · CLP Acesso à Educação (241º · Δ -4)',
+      eixo: 'Eixo 1 · CLP Acesso à Educação (254º · Δ -13)',
       titulo: 'Expansão Territorial de Creches (0–3) e Tempo Integral',
       prazoSugerido: 'Curto prazo (6 meses)',
       acoes: [
@@ -131,7 +131,7 @@ export const sedConsultorData: PastaConsultorData = {
       ],
     },
     {
-      eixo: 'Eixo 3 · Proteção de Excelência (IDGM 1º BR IDEB EF II · CLP Qualidade 37º)',
+      eixo: 'Eixo 3 · Proteção de Excelência (IDGM 1º BR IDEB EF II · CLP Qualidade 36º)',
       titulo: 'Sustentação da Liderança Pedagógica e Infraestrutura Digital',
       prazoSugerido: 'Contínuo (12 meses)',
       acoes: [
@@ -152,10 +152,10 @@ export const sedConsultorData: PastaConsultorData = {
     {
       cidade: 'Curitiba',
       uf: 'PR',
-      destaque: '5º CLP 2025 · Educação infantil e tempo integral',
+      destaque: '4º CLP 2026 · Educação infantil e tempo integral',
       praticaReferencia:
         'Expansão territorial planejada de CMEIs com georreferenciamento de fila e programas de educação integral.',
-      fonte: 'CLP 2025',
+      fonte: 'CLP 2026',
     },
     {
       cidade: 'Blumenau',
@@ -163,7 +163,7 @@ export const sedConsultorData: PastaConsultorData = {
       destaque: 'Referência catarinense em cobertura infantil e rede básica',
       praticaReferencia:
         'Planejamento regional de vagas em CEIs integrado ao acompanhamento contínuo de indicadores de aprendizagem.',
-      fonte: 'CLP 2025 / Referência SC',
+      fonte: 'CLP 2026 / Referência SC',
     },
   ],
   okrsSugeridos: [
@@ -172,7 +172,7 @@ export const sedConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q1',
       pastaSigla: 'SED',
       objetivo:
-        'Superar o gargalo de Acesso à Educação (CLP 2025: 241º · Δ -4), ampliando a transparência da fila de creche (0–3 anos) e instrumentando a cobertura da Pré-escola (4–5 anos).',
+        'Superar o gargalo de Acesso à Educação (CLP 2026: 254º · Δ -13), ampliando a transparência da fila de creche (0–3 anos) e instrumentando a cobertura da Pré-escola (4–5 anos).',
       keyResults: [
         'Colocar em produção o painel de fila e vagas de creche (0–3 anos) hoje em backlog FEPESE e criar série mensal própria para cobertura da Pré-escola (4–5 anos).',
         'Expandir a oferta planejada de vagas de educação infantil nos bairros com maior demanda reprimida e ampliar matrículas em tempo integral.',
@@ -183,7 +183,7 @@ export const sedConsultorData: PastaConsultorData = {
       quadranteOrigem: 'Q2',
       pastaSigla: 'SED',
       objetivo:
-        'Sustentar a liderança nacional no IDEB EF II (1º BR · 5,7) e consolidar o avanço em Qualidade da Educação (CLP 37º · Δ +85) com conectividade escolar e acompanhamento bimestral.',
+        'Sustentar a liderança nacional no IDEB EF II (1º BR · 5,7) e consolidar a posição em Qualidade da Educação (CLP 36º · Δ +1) com conectividade escolar e acompanhamento bimestral.',
       keyResults: [
         'Manter 100% das unidades de Ensino Fundamental com ciclo bimestral de avaliação diagnóstica e intervenção pedagógica focal via Joinville 360.',
         'Ampliar a cobertura de banda larga pedagógica e dispositivos digitais em parceria com a SITEC para sustentar o desempenho no CSC 2026.',

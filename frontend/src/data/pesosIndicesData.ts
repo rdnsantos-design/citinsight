@@ -1,11 +1,11 @@
 import type { IndiceLacunaId, StatusCoberturaOperacional } from './lacunasOperacionaisData';
-import { PILARES_CLP_2025_ABAIXO_100 } from './clp2025Data';
+import { PILARES_CLP_2026_ABAIXO_100 } from './clp2026Data';
 
 export type PesoRelativoNivel = 'ALTO' | 'MEDIO' | 'BAIXO';
 export type FaixaSobreposicao = 'OURO_5' | 'CRITICO_4' | 'ALTO_2_3' | 'PONTUAL_1';
 
 export interface MetodologiaIndiceResumo {
-  id: IndiceLacunaId | 'clp-2025';
+  id: IndiceLacunaId | 'clp-2026';
   nome: string;
   organizacao: string;
   estrutura: string;
@@ -52,10 +52,10 @@ export const METODOLOGIA_INDICES_V01: readonly MetodologiaIndiceResumo[] = [
     totalIndicadores: 15,
   },
   {
-    id: 'clp-2025',
-    nome: 'CLP 2025 (6ª Ed.)',
+    id: 'clp-2026',
+    nome: 'CLP 2026 (7ª Ed.)',
     organizacao: 'CLP — Centro de Liderança Pública',
-    estrutura: '3 dimensões → 13 pilares → 65 indicadores (418 municípios)',
+    estrutura: '3 dimensões → 13 pilares → 65 indicadores (423 municípios)',
     metodoCalculo: 'Média ponderada pelos pesos oficiais dos 13 pilares (100%)',
     escala: '0–100',
     totalIndicadores: 65,
@@ -90,7 +90,7 @@ export const FORMULA_ALAVANCAGEM_RESUMO = {
     },
     {
       rotulo: 'Status FEPESE + Alerta CLP (>100º)',
-      detalhe: 'Cegueira (×1,00) · Backlog (×0,85) · Pronto (×0,55) · +10 pts (teto 100) nos 6 pilares > 100º',
+      detalhe: 'Cegueira (×1,00) · Backlog (×0,85) · Pronto (×0,55) · +10 pts (teto 100) nos pilares do CLP > 100º',
     },
   ],
 } as const;
@@ -126,7 +126,7 @@ interface RegraTemaAlavancagem {
 }
 
 const MAPA_PILARES_CLP_CRITICOS = new Map(
-  PILARES_CLP_2025_ABAIXO_100.map((p) => [p.id, p] as const)
+  PILARES_CLP_2026_ABAIXO_100.map((p) => [p.id, p] as const)
 );
 
 const REGRAS_TEMA_ALAVANCAGEM: readonly RegraTemaAlavancagem[] = [
@@ -134,116 +134,116 @@ const REGRAS_TEMA_ALAVANCAGEM: readonly RegraTemaAlavancagem[] = [
   {
     padrao: /abastecimento de água|acesso.*água|domicílios.*água|rede de água|água potável/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
     pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /perdas? de água|perda na distribuição|perdas? hídric/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
     pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /coleta de esgoto|tratamento de esgoto|esgotamento sanit|esgoto tratado|esgoto adequado/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
     pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /resíduos sólidos|coleta de lixo|coleta seletiva|aterro|i-amb/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
     pilarClpCriticoId: 'saneamento',
   },
   {
     padrao: /mortalidade infantil|mortalidade de crianças/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
   },
   {
     padrao: /atenção básica|atenção primária|csap|i-saúde/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
     pilarClpCriticoId: 'acesso-saude',
   },
   {
     padrao: /ideb|i-educ/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
   },
 
-  // ===== INDICADORES OURO / CRÍTICO (4 ÍNDICES — INCLUINDO CLP 2025) =====
+  // ===== INDICADORES OURO / CRÍTICO (4 ÍNDICES — INCLUINDO CLP 2026) =====
   {
     padrao: /homicíd|assassinat|feminicíd/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
   },
   {
     padrao: /mortes.*trânsito|acidente.*transporte/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IDGM 2024', 'CLP 2026'],
     indicadorOuro: true,
   },
   {
     padrao: /banda larga|internet móvel|4g|5g|serviços? digita|governo digital|cibersegurança|i-govti|conectividade|fibra|telecom/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2026'],
     pilarClpCriticoId: 'telecomunicacoes',
   },
   {
     padrao: /creche|0–3 anos|0 a 3|educação infantil|pré-escola/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['CSC 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     pilarClpCriticoId: 'acesso-educacao',
   },
   {
     padrao: /pré-natal|dcnt|doenças crônicas não transmissíveis/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'IEGM', 'IDGM 2024', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'IEGM', 'IDGM 2024', 'CLP 2026'],
     pilarClpCriticoId: 'acesso-saude',
   },
   {
     padrao: /vacinal|imunização|polio/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2026'],
     pilarClpCriticoId: 'acesso-saude',
   },
   {
     padrao: /emissões|gases de efeito estufa|gee|desmatamento|áreas verdes|queimadas|clima|energia renovável/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'IEGM', 'CLP 2026'],
   },
 
   // ===== 2–3 ÍNDICES — ALTA SOBREPOSIÇÃO =====
   {
     padrao: /capag|receita|orçament|despesas de capital|i-fiscal|i-plan|sustentabilidade fiscal/i,
     pesoNivel: 'ALTO',
-    indicesImpactados: ['CSC 2026', 'IEGM', 'CLP 2025'],
+    indicesImpactados: ['CSC 2026', 'IEGM', 'CLP 2026'],
     pilarClpCriticoId: 'sustentabilidade-fiscal',
   },
   {
     padrao: /ensino superior|empregados.*superior|qualificação|capital humano|pós-gradua/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2026'],
     pilarClpCriticoId: 'capital-humano',
   },
   {
     padrao: /abandono|matrícula|idade escolar|dispositivos digitais|escolas.*banda larga/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2026'],
     pilarClpCriticoId: 'acesso-educacao',
   },
   {
     padrao: /leitos|médicos|enfermagem|prontuário/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2026'],
     pilarClpCriticoId: 'acesso-saude',
   },
   {
@@ -254,7 +254,7 @@ const REGRAS_TEMA_ALAVANCAGEM: readonly RegraTemaAlavancagem[] = [
   {
     padrao: /emprego|empresas|renda|pib|produto per capita|abertura de empresas|inovação|economia criativa/i,
     pesoNivel: 'MEDIO',
-    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2025'],
+    indicesImpactados: ['IPS 2026', 'CSC 2026', 'CLP 2026'],
   },
   {
     padrao: /violência.*mulher|cadúnico|situação de rua|sem-teto|vulnerabilidade|ivcad|serviços sociais/i,
@@ -303,15 +303,15 @@ export function calcularAlavancagemIndicador(params: {
     }
   }
 
-  // Fallback seguro por Pasta para os 6 pilares CLP > 100º quando tema for da mesma Pasta
+  // Fallback seguro por Pasta para os pilares CLP > 100º quando tema for da mesma Pasta
   if (!pilarClpCriticoId && params.pastaPrincipal) {
     if (params.pastaPrincipal === 'SITEC') pilarClpCriticoId = 'telecomunicacoes';
     else if (params.pastaPrincipal === 'CAJ') pilarClpCriticoId = 'saneamento';
     else if (params.pastaPrincipal === 'SEFAZ') pilarClpCriticoId = 'sustentabilidade-fiscal';
   }
 
-  if (pilarClpCriticoId && !indicesImpactados.includes('CLP 2025')) {
-    indicesImpactados = [...indicesImpactados, 'CLP 2025'];
+  if (pilarClpCriticoId && !indicesImpactados.includes('CLP 2026')) {
+    indicesImpactados = [...indicesImpactados, 'CLP 2026'];
   }
 
   // Limita ao máximo real de 5 índices de referência (IPS, CSC, IEGM, IDGM, CLP)

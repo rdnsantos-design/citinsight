@@ -2,7 +2,13 @@
 
 import json
 
-from backend.scripts.gerar_comparativos import SAIDA_CLP, SAIDA_CSC, gerar_clp, gerar_csc
+from backend.scripts.gerar_comparativos import (
+    SAIDA_CLP,
+    SAIDA_CSC,
+    _numero,
+    gerar_clp,
+    gerar_csc,
+)
 
 JOINVILLE = "4209102"
 BELFORD_ROXO = "3300456"
@@ -29,34 +35,38 @@ def test_cobertura_de_cidades_e_indicadores():
 
 def test_valores_conferidos_na_planilha():
     dados = gerar_clp()
-    assert _valor(dados, "Cobertura da coleta de esgoto", JOINVILLE) == 34.03
-    assert _valor(dados, "Tempo para abertura de empresas", JOINVILLE) == 41.7
+    assert _valor(dados, "Cobertura da coleta de esgoto", JOINVILLE) == 41.45
+    assert _valor(dados, "Tempo para abertura de empresas", JOINVILLE) == 23.8
     joinville = next(c for c in dados["cidades"] if c["ibge"] == JOINVILLE)
-    assert joinville["colocacaoGeral"] == 44
-    assert round(joinville["notaGeral"], 2) == 55.04
+    assert joinville["colocacaoGeral"] == 19
+    assert round(joinville["notaGeral"], 2) == 59.26
 
 
 def test_dado_ausente_fica_nulo():
     dados = gerar_clp()
-    assert _valor(dados, "Dependência fiscal", BELFORD_ROXO) is None
-    ausentes = sum(v is None for i in dados["indicadores"] for v in i["valores"])
-    assert ausentes == 4
+    posicao = [c["ibge"] for c in dados["cidades"]].index(BELFORD_ROXO)
+    dependencia = next(i for i in dados["indicadores"] if i["nome"] == "Dependência fiscal")
+    assert dependencia["valores"][posicao] is not None
+    assert dependencia["anterior"]["valores"][posicao] is None
+    assert _numero(".n") is None and _numero("") is None
 
 
-def test_tratamento_de_esgoto_usa_a_correcao_do_sinisa_e_mostra_o_original():
+def test_evolucao_do_tratamento_de_esgoto_parte_do_valor_corrigido_pelo_sinisa():
     dados = gerar_clp()
     nome = "Cobertura do tratamento de esgoto"
-    assert _valor(dados, nome, JOINVILLE) == 34.41
     indicador = next(i for i in dados["indicadores"] if i["nome"] == nome)
-    assert indicador["correcoes"][JOINVILLE]["valorNoIndice"] == 0
+    posicao = [c["ibge"] for c in dados["cidades"]].index(JOINVILLE)
+    assert _valor(dados, nome, JOINVILLE) == 38.88
+    assert indicador["anterior"]["valores"][posicao] == 34.41
+    assert "34,41%" in indicador["aviso"]
 
 
 def test_evolucao_so_aparece_quando_as_edicoes_se_comparam():
     indicadores = {i["nome"]: i for i in gerar_clp()["indicadores"]}
     posicao = [c["ibge"] for c in gerar_clp()["cidades"]].index(JOINVILLE)
     tempo = indicadores["Tempo para abertura de empresas"]["anterior"]
-    assert (tempo["ano"], tempo["valores"][posicao]) == ("2023", 30.4)
-    for nome in ("Cobertura da coleta de esgoto", "ENEM"):
+    assert (tempo["ano"], tempo["valores"][posicao]) == ("2024", 41.7)
+    for nome in ("Transparência municipal", "ENEM", "IDEB - Ensino médio"):
         assert indicadores[nome]["anterior"] is None
         assert indicadores[nome]["semEvolucao"]
 

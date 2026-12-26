@@ -5,20 +5,20 @@
     "nome": "Cobertura vacinal média das crianças",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 72.0,
-    "ano": "2024",
-    "fonte": "CLP 2025, com dados do Datasus (planilha Indicadores - Detalhamento)",
+    "valor": 88.3,
+    "ano": "2025",
+    "fonte": "CLP 2026, com dados do Datasus (planilha Indicadores - Detalhamento)",
     "ficha": "SES-06",
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
-      "posicao": 27,
+      "posicao": 9,
       "total": 33,
-      "mediana": 80.9,
-      "p80": 90.2,
+      "mediana": 83.5,
+      "p80": 88.4,
       "melhores": [
-        { "cidade": "São José do Rio Preto (SP)", "valor": 103.9 },
-        { "cidade": "Uberlândia (MG)", "valor": 101.1 },
-        { "cidade": "Londrina (PR)", "valor": 97.0 }
+        { "cidade": "Uberlândia (MG)", "valor": 102.3 },
+        { "cidade": "São José do Rio Preto (SP)", "valor": 99.2 },
+        { "cidade": "Londrina (PR)", "valor": 96.7 }
       ]
     },
     "referencias": [
@@ -90,20 +90,20 @@
     "nome": "Gestantes com sete ou mais consultas de pré-natal",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 84.3,
-    "ano": "2023",
-    "fonte": "CLP 2025, com dados do Datasus (planilha Indicadores - Detalhamento)",
+    "valor": 85.1,
+    "ano": "2024",
+    "fonte": "CLP 2026, com dados do Datasus (planilha Indicadores - Detalhamento)",
     "ficha": "SES-19",
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
-      "posicao": 8,
+      "posicao": 9,
       "total": 33,
-      "mediana": 72.8,
-      "p80": 84.4,
+      "mediana": 76.1,
+      "p80": 85.9,
       "melhores": [
-        { "cidade": "Uberlândia (MG)", "valor": 92.8 },
-        { "cidade": "São José do Rio Preto (SP)", "valor": 90.4 },
-        { "cidade": "Ribeirão Preto (SP)", "valor": 88.4 }
+        { "cidade": "Uberlândia (MG)", "valor": 92.7 },
+        { "cidade": "São José do Rio Preto (SP)", "valor": 89.2 },
+        { "cidade": "Ribeirão Preto (SP)", "valor": 87.8 }
       ]
     },
     "referencias": [],
@@ -131,24 +131,24 @@
     "nome": "Mortalidade de crianças até 5 anos",
     "sentido": "menor_melhor",
     "unidade": "por mil nascidos vivos",
-    "valor": 7.8,
-    "ano": "2023",
-    "fonte": "CLP 2025, com dados do Datasus (planilha Indicadores - Detalhamento)",
+    "valor": 9.9,
+    "ano": "2024",
+    "fonte": "CLP 2026, com dados do Datasus (planilha Indicadores - Detalhamento)",
     "ficha": "SES-05",
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
-      "posicao": 1,
+      "posicao": 2,
       "total": 33,
-      "mediana": 14.0,
-      "p80": 11.6,
+      "mediana": 14.8,
+      "p80": 12.4,
       "melhores": [
-        { "cidade": "Joinville (SC)", "valor": 7.8 },
-        { "cidade": "Florianópolis (SC)", "valor": 7.9 },
-        { "cidade": "São José do Rio Preto (SP)", "valor": 10.2 }
+        { "cidade": "Florianópolis (SC)", "valor": 8.2 },
+        { "cidade": "Joinville (SC)", "valor": 9.9 },
+        { "cidade": "São José dos Campos (SP)", "valor": 10.0 }
       ]
     },
     "referencias": [],
-    "observacao": "É de 2023. A taxa de menores de 1 ano subiu em 2024, em outra fonte: não calcular variação entre as duas."
+    "observacao": "É de 2024; em 2023 era 7,8 pela mesma fonte. A taxa de menores de 1 ano vem de outra fonte: não calcular variação entre as duas."
   },
   {
     "id": "ses-atencao-primaria",
@@ -157,20 +157,20 @@
     "nome": "Cobertura potencial da atenção primária",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 97.3,
-    "ano": "2024",
-    "fonte": "CLP 2025, com dados do e-Gestor Atenção Primária à Saúde (planilha Indicadores - Detalhamento)",
+    "valor": 95.0,
+    "ano": "2025",
+    "fonte": "CLP 2026, com dados do e-Gestor Atenção Primária à Saúde (planilha Indicadores - Detalhamento)",
     "ficha": "SES-01",
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
-      "posicao": 6,
+      "posicao": 4,
       "total": 33,
-      "mediana": 75.9,
-      "p80": 95.8,
+      "mediana": 74.5,
+      "p80": 86.4,
       "melhores": [
-        { "cidade": "Juiz de Fora (MG)", "valor": 149.8 },
-        { "cidade": "Belford Roxo (RJ)", "valor": 113.8 },
-        { "cidade": "Florianópolis (SC)", "valor": 110.3 }
+        { "cidade": "Juiz de Fora (MG)", "valor": 147.1 },
+        { "cidade": "Florianópolis (SC)", "valor": 103.0 },
+        { "cidade": "Teresina (PI)", "valor": 102.5 }
       ]
     },
     "referencias": [],

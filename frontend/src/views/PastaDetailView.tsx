@@ -41,7 +41,7 @@ import {
   getIndicadoresCoberturaPorPasta,
   type ItemCoberturaPastaDetalhe,
 } from '../data/lacunasOperacionaisData';
-import { COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
+import { COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
 import { listarIndicadoresPropostaApi, type IndicadorParaProposta } from '../services/metasApi';
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
 import { contextoDaSugestao, contextoDoIndicador, medidoDaArvore } from '../components/metas/contextoMeta';
@@ -261,7 +261,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   const comparativosDaPasta = useMemo(
     () =>
-      [COMPARATIVO_CLP_2025, COMPARATIVO_CSC_2026].filter((dados) =>
+      [COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026].filter((dados) =>
         dados.indicadores.some((indicador) => indicador.pasta === siglaNorm)
       ),
     [siglaNorm]
@@ -1099,7 +1099,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                   }`}
                                 >
                                   <span className="font-semibold">
-                                    CLP 2025 · Pilar {performance.clpVinculado.nome}
+                                    CLP 2026 · Pilar {performance.clpVinculado.nome}
                                   </span>
                                   <span className="font-mono tabular-nums">
                                     <strong>{performance.clpVinculado.colocacao}º</strong> · Nota{' '}
@@ -1346,7 +1346,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         <div className="space-y-4">
           {comparativosDaPasta.length === 0 && (
             <p className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-700">
-              O CLP 2025 e o CSC 2026 não têm indicadores ligados à Pasta {siglaNorm}.
+              O CLP 2026 e o CSC 2026 não têm indicadores ligados à Pasta {siglaNorm}.
             </p>
           )}
           {comparativosDaPasta.map((dados) => (

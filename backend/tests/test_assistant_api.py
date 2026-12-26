@@ -91,10 +91,10 @@ class TestAssistantServiceFallback(unittest.TestCase):
     def test_especialistas_pastas_piloto_carregam_knowledge_em_fontes_usadas(self) -> None:
         casos = [
             ("SAMA", "docs/knowledge/sama.md", "17.492"),
-            ("SED", "docs/knowledge/sed.md", "241"),
+            ("SED", "docs/knowledge/sed.md", "254"),
             ("SEINFRA", "docs/knowledge/seinfra.md", "21.871"),
-            ("SES", "docs/knowledge/ses.md", "198"),
-            ("SITEC", "docs/knowledge/sitec.md", "277"),
+            ("SES", "docs/knowledge/ses.md", "71º"),
+            ("SITEC", "docs/knowledge/sitec.md", "253"),
         ]
         with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
             for sigla, arquivo_esperado, trecho_esperado in casos:
@@ -226,7 +226,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
                 "score_final": 78.0,
                 "faixa": "Crítica",
                 "pesos_aplicados": "45/30/25",
-                "posicao_oficial": "CLP 2025: 241º",
+                "posicao_oficial": "CLP 2026: 254º",
             },
             {
                 "indicador": "Capital humano (Ensino Médio)",
@@ -234,7 +234,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
                 "score_final": 77.0,
                 "faixa": "Crítica",
                 "pesos_aplicados": "60/40 · ouvidoria null",
-                "posicao_oficial": "CLP 2025: 158º",
+                "posicao_oficial": "CLP 2026: 197º",
             },
         ]
 
@@ -507,13 +507,13 @@ class TestAssistantApiEndpoint(unittest.TestCase):
                 json={
                     "cidade_ibge": MUNICIPIO_IBGE_JOINVILLE,
                     "pasta_sigla": "SITEC",
-                    "pergunta": "Como está a Pasta SITEC no CLP 2025 e no IEGM?",
+                    "pergunta": "Como está a Pasta SITEC no CLP 2026 e no IEGM?",
                 },
             )
             self.assertEqual(resp_sitec.status_code, 200)
             body_sitec = resp_sitec.json()
             self.assertEqual(body_sitec["modo"], "FALLBACK_DETERMINISTICO")
-            self.assertIn("277", body_sitec["resposta"])
+            self.assertIn("253", body_sitec["resposta"])
             self.assertIn("docs/knowledge/sitec.md", body_sitec["fontes_usadas"])
 
             resp_prefeita = client.post(
@@ -547,7 +547,7 @@ class TestAssistantApiEndpoint(unittest.TestCase):
                             "score_final": 78.0,
                             "faixa": "Crítica",
                             "pesos_aplicados": "45/30/25",
-                            "posicao_oficial": "CLP 2025: 241º",
+                            "posicao_oficial": "CLP 2026: 254º",
                         },
                         {
                             "indicador": "Capital humano (Ensino Médio)",
@@ -555,7 +555,7 @@ class TestAssistantApiEndpoint(unittest.TestCase):
                             "score_final": 77.0,
                             "faixa": "Crítica",
                             "pesos_aplicados": "60/40 · ouvidoria null",
-                            "posicao_oficial": "CLP 2025: 158º",
+                            "posicao_oficial": "CLP 2026: 197º",
                         },
                     ],
                 },
