@@ -82,12 +82,26 @@ export const CamposResponsavelPrazo: React.FC<{
 
 export const CamposAlvo: React.FC<{
   rotulo: string;
+  inicial: string;
   valor: string;
   unidade: string;
+  onInicial: (valor: string) => void;
   onValor: (valor: string) => void;
   onUnidade: (valor: string) => void;
-}> = ({ rotulo, valor, unidade, onValor, onUnidade }) => (
-  <div className="grid grid-cols-2 gap-2">
+}> = ({ rotulo, inicial, valor, unidade, onInicial, onValor, onUnidade }) => (
+  <div className="grid grid-cols-3 gap-2">
+    <input
+      type="text"
+      inputMode="decimal"
+      maxLength={20}
+      pattern={PADRAO_NUMERO}
+      title="Valor de hoje. Com ele e o alvo, o avanço é calculado a cada medição"
+      aria-label={`Valor atual do ${rotulo}`}
+      value={inicial}
+      onChange={(e) => onInicial(e.target.value)}
+      placeholder="Valor hoje"
+      className={CLASSE_CAMPO_KR}
+    />
     <input
       type="text"
       inputMode="decimal"
@@ -97,7 +111,7 @@ export const CamposAlvo: React.FC<{
       aria-label={`Valor-alvo do ${rotulo}`}
       value={valor}
       onChange={(e) => onValor(e.target.value)}
-      placeholder="Valor-alvo (opcional)"
+      placeholder="Valor-alvo"
       className={CLASSE_CAMPO_KR}
     />
     <input

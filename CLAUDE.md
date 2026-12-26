@@ -65,6 +65,8 @@ npm run build
 - `backend/services/{governanca,governanca_seed,okrs,visao_prefeita,indices,planilhas_indices,matriz_impacto}.py`: governança, OKRs e índices.
 - `frontend/src/views/`: telas (`VisaoPrefeitaView`, `PastaDetailView`, `GovernancaView`, `IndicesView`...).
 - `frontend/src/components/assistant/LowPolyAssistant.tsx`: interface do assistente.
+- `frontend/src/components/metas/FormularioMeta.tsx` e `ResultadosMeta.tsx`: único formulário de meta e único lugar de medição, usados em Metas e Projetos, na página da Pasta e em Governança.
+- `frontend/src/utils/leituraPasta.ts`: leitura única da Pasta (cor e motivos) para a Visão da Prefeita, a página da Pasta e a IA. O servidor (`visao_prefeita.py`) junta indicadores, alavancas e metas vencidas; o navegador soma as prioridades críticas. Meta vencida e prioridade crítica impedem o verde, mas não geram vermelho.
 - `frontend/src/services/api.ts`: chamadas à API.
 - `frontend/src/utils/prioridadeScore.ts`: Score de Prioridade.
 - `frontend/src/data/consultores/`: `CONSULTORES_POR_PASTA`, a calibragem por Pasta.
@@ -88,7 +90,7 @@ npm run build
 - **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2025 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC (7 dimensões, média estadual).
 - **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.
 - **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
-- **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`).
+- **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`). Recebe também prazo, responsável, avanço e resultados das metas, `semaforo_contexto` (cor e motivos) e `historico` (últimas 4 trocas).
 - **Pastas piloto calibradas (5):** SAMA, SEINFRA, SITEC, SES e SED.
 - **Eficiência do Gasto (Fase 2.8):** `frontend/src/utils/eficienciaProxy.ts` + `EficienciaGastoView.tsx`, em Comparar Cidades. Pontos de entrega (média de IDEB anos iniciais ÷ 10, atenção básica ÷ 100 e esgoto ÷ 100) por R$ 1.000 de receita/hab. Escala fixa, mesmo ano-base para todas as cidades e `null` se faltar qualquer insumo. `nota_oficial_remf` é sempre `null`. Ainda não alimenta o Assistente IA.
 - **UX:** índices em linguagem leiga, mantendo sigla e ano-base, e Radar Comparativo por temas/Pastas.

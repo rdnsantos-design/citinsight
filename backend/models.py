@@ -362,6 +362,19 @@ class OkrHistorico(Base):
     okr: Mapped["Okr"] = relationship(back_populates="historico")
 
 
+class IndicadorOperacionalPasta(Base):
+    """Indicador que a equipe da Pasta escolheu acompanhar para mover um indicador estratégico."""
+
+    __tablename__ = "indicadores_operacionais_pasta"
+
+    chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    pasta_sigla: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
+    criado_em: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utc_now
+    )
+
+
 class VinculoOperacionalEstrategico(Base):
     """Vínculo entre indicadores operacionais (ex.: Joinville 360 / FEPESE) e estratégicos do CitInsight."""
 

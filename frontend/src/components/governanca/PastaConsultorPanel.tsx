@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowUpRight,
   Award,
   BookOpen,
   BookmarkPlus,
@@ -27,15 +26,14 @@ import {
   type FaixaPrioridade,
   type PrioridadeIpaItemDetalhe,
 } from '../../utils/prioridadeScore';
-import { mensagemDeErro } from '../../data/okrsLocalStore';
-import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
+import { AcessoMetas, useEstadoMetas } from '../metas/AcessoMetas';
 
 export interface PastaConsultorPanelProps {
   data: PastaConsultorData;
-  onSaveOkr: (okr: OkrSugerido) => Promise<void>;
+  /** Abre o formulário de meta com a sugestão preenchida. */
+  onUsarOkr: (okr: OkrSugerido) => void;
   municipioReferencia?: string; // Ex: "Joinville" — exibe aviso discreto se trocar de cidade
   ocultarAvisoCidadeReferencia?: boolean;
-  onNavigateOkrs?: (pastaSigla?: string) => void;
 }
 
 const FATOR_META: Record<
@@ -172,21 +170,15 @@ const CardIndicadorIpa: React.FC<{
 
 export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
   data,
-  onSaveOkr,
+  onUsarOkr,
   municipioReferencia = 'Joinville',
   ocultarAvisoCidadeReferencia = false,
-  onNavigateOkrs,
 }) => {
   const [okrsCopiados, setOkrsCopiados] = useState(false);
-  const [okrsSalvosIds, setOkrsSalvosIds] = useState<Record<string, boolean>>({});
-  const [salvandoId, setSalvandoId] = useState<string | null>(null);
-  const [erroAoSalvar, setErroAoSalvar] = useState<string | null>(null);
   const { podeEditar } = useEstadoMetas();
 
   useEffect(() => {
     setOkrsCopiados(false);
-    setOkrsSalvosIds({});
-    setErroAoSalvar(null);
   }, [data.pastaSigla]);
 
   const itensComPrioridade = data.matrizIpa
@@ -254,19 +246,6 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
     }
     setOkrsCopiados(true);
     window.setTimeout(() => setOkrsCopiados(false), 2200);
-  };
-
-  const handleSalvar = async (okr: OkrSugerido) => {
-    setSalvandoId(okr.id);
-    setErroAoSalvar(null);
-    try {
-      await onSaveOkr(okr);
-      setOkrsSalvosIds((prev) => ({ ...prev, [okr.id]: true }));
-    } catch (falha) {
-      setErroAoSalvar(mensagemDeErro(falha));
-    } finally {
-      setSalvandoId(null);
-    }
   };
 
   return (
@@ -760,11 +739,9 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
         </div>
 
         {!podeEditar && <AcessoMetas />}
-        <ErroAoSalvarMeta mensagem={erroAoSalvar} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {data.okrsSugeridos.map((okr, idx) => {
-            const salvo = Boolean(okrsSalvosIds[okr.id]);
             return (
               <article
                 key={okr.id}
@@ -800,34 +777,15 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-teal-200/70">
-                  {salvo ? (
-                    <>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-                        <Check className="w-3.5 h-3.5" />
-                        Salvo na aba OKRs
-                      </span>
-                      {onNavigateOkrs && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigateOkrs(okr.pastaSigla)}
-                          className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-teal-900 bg-white border border-teal-300 hover:bg-teal-50 rounded-md transition-colors"
-                        >
-                          Abrir OKRs
-                          <ArrowUpRight className="w-3 h-3" />
-                        </button>
-                      )}
-                    </>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={!podeEditar || salvandoId !== null}
-                      onClick={() => void handleSalvar(okr)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-900 bg-white border border-teal-300 hover:bg-teal-100/70 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap"
-                    >
-                      <BookmarkPlus className="w-3.5 h-3.5" />
-                      {salvandoId === okr.id ? 'Salvando…' : 'Salvar na aba OKRs'}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    disabled={!podeEditar}
+                    onClick={() => onUsarOkr(okr)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-900 bg-white border border-teal-300 hover:bg-teal-100/70 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap"
+                  >
+                    <BookmarkPlus className="w-3.5 h-3.5" />
+                    Usar como rascunho de meta
+                  </button>
                 </div>
               </article>
             );

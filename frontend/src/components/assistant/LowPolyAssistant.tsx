@@ -34,9 +34,11 @@ import {
 import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
+  calcularProgressoOkr,
   carregarOkrs,
   getPastaPorSigla,
   lerEstadoMetas,
+  type KeyResultSalvo,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
 import {
@@ -52,6 +54,7 @@ import {
   type AssistantComparativoContexto,
   type AssistantOkrContextoItem,
   type AssistantPrioridadeContextoItem,
+  type ApiPrefeitaSemaforoPasta,
 } from '../../services/api';
 import {
   CIDADES_OFICIAIS_CATALOGO,
@@ -64,6 +67,8 @@ import {
   TOP_5_PRIORIDADES_CIDADE,
   formatarScorePrioridade,
 } from '../../utils/prioridadeScore';
+import { ROTULO_SEMAFORO_CURTO } from '../../utils/leituraPasta';
+import { comUnidade, formatarPrazo, prazoVencido } from '../metas/CamposMeta';
 
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
@@ -75,6 +80,22 @@ export interface LowPolyAssistantProps {
   onSelectPasta?: (pastaSigla: string) => void;
   onNavigateOuvidoria?: () => void;
   pastaSigla?: string | null;
+  /** Mesma leitura mostrada na tela, para a IA explicar a cor pelo motivo certo. */
+  semaforo?: ApiPrefeitaSemaforoPasta[];
+}
+
+function descreverResultado(kr: KeyResultSalvo): string {
+  const valor = (n: number) => comUnidade(n, kr.unidadeAlvo);
+  const partes = [kr.descricao.slice(0, 160)];
+  if (typeof kr.valorInicial === 'number') partes.push(`ponto de partida ${valor(kr.valorInicial)}`);
+  if (typeof kr.valorAlvo === 'number') partes.push(`alvo ${valor(kr.valorAlvo)}`);
+  partes.push(
+    typeof kr.valorAtual === 'number'
+      ? `última medição ${valor(kr.valorAtual)}${kr.medidoEm ? ` em ${formatarPrazo(kr.medidoEm)}` : ''}`
+      : 'ainda sem medição'
+  );
+  if (kr.progressoPct !== null) partes.push(`avanço ${kr.progressoPct}%`);
+  return partes.join(', ');
 }
 
 interface MensagemSessaoAssistente {
@@ -180,6 +201,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   onSelectPasta,
   onNavigateOuvidoria,
   pastaSigla = null,
+  semaforo,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const siglaPastaNorm = pastaSigla ? pastaSigla.trim().toUpperCase() : null;
@@ -269,8 +291,17 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       ? okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaPastaNorm)
       : okrs;
 
-    return filtrados.slice(0, 12).map((okr) => ({
-      titulo: okr.objetivo,
+    const vencidasPrimeiro = [...filtrados].sort(
+      (a, b) => Number(prazoVencido(b)) - Number(prazoVencido(a))
+    );
+
+    return vencidasPrimeiro.slice(0, 12).map((okr) => ({
+      titulo: okr.objetivo.slice(0, 260),
+      prazo: okr.prazo || null,
+      vencida: prazoVencido(okr),
+      responsavel: okr.responsavel?.slice(0, 120) || null,
+      avanco_pct: calcularProgressoOkr(okr),
+      resultados: okr.krs.slice(0, 6).map(descreverResultado),
       pasta: okr.pastaSigla,
       status: okr.status,
       congress_id:
@@ -849,6 +880,20 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           prioridadesContexto.length > 0 ? prioridadesContexto : undefined,
         okrs_contexto: okrsContexto.length > 0 ? okrsContexto : undefined,
         comparativo_contexto: comparativoContexto,
+        semaforo_contexto: ehJoinville
+          ? semaforo
+              ?.filter((pasta) => pasta.semaforo_status !== 'SEM_DADOS')
+              .map((pasta) => ({
+                pasta: pasta.sigla,
+                cor: ROTULO_SEMAFORO_CURTO[pasta.semaforo_status],
+                motivos: pasta.semaforo_motivos,
+              }))
+          : undefined,
+        // O resumo sem IA não responde à pergunta, então não conta como conversa.
+        historico: historicoConversa
+          .filter((troca) => troca.modo === 'LLM')
+          .slice(-4)
+          .map(({ pergunta, resposta }) => ({ pergunta, resposta })),
       });
       setHistoricoConversa((prev) => [
         ...prev,

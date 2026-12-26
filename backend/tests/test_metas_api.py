@@ -105,7 +105,10 @@ class TestMetasApi(BaseMetasTeste):
 
     def test_leitura_local_livre_e_vazia_sem_metas(self) -> None:
         corpo = self.client.get("/api/v1/metas").json()
-        self.assertEqual(corpo, {"edicao_disponivel": True, "edicao_livre": False, "metas": []})
+        self.assertEqual(
+            corpo,
+            {"edicao_disponivel": True, "edicao_livre": False, "metas": [], "operacionais": []},
+        )
 
     def test_edicao_exige_o_codigo_certo(self) -> None:
         for headers in ({}, {"X-Metas-Codigo": "errado"}, {"X-Metas-Codigo": "c%C3%B3digo"}):

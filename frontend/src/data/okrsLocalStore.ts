@@ -5,9 +5,11 @@ import {
   ErroMetas,
   conferirCodigoMetasApi,
   excluirMetaApi,
+  excluirOperacionalApi,
   listarMetasApi,
   proporMetaApi,
   salvarMetaApi,
+  salvarOperacionalApi,
   type MetaParaSalvar,
   type PropostaOkr,
 } from '../services/metasApi';
@@ -145,7 +147,9 @@ const METAS_ANTIGAS_STORAGE_KEY = 'citinsight_okrs_pastas_v1';
 const METAS_CACHE_STORAGE_KEY = 'citinsight_metas_servidor_v1';
 const METAS_CODIGO_SESSION_KEY = 'citinsight_metas_codigo';
 export const OKRS_UPDATED_EVENT = 'citinsight-okrs-updated';
-export const OPERACIONAIS_DERIVADOS_STORAGE_KEY = 'citinsight_operacionais_derivados_v1';
+/** Indicadores operacionais gravados só neste navegador por versões antigas. */
+const OPERACIONAIS_ANTIGOS_STORAGE_KEY = 'citinsight_operacionais_derivados_v1';
+const OPERACIONAIS_CACHE_STORAGE_KEY = 'citinsight_operacionais_servidor_v1';
 export const OPERACIONAIS_UPDATED_EVENT = 'citinsight-operacionais-updated';
 
 export function getPastaPorSigla(sigla: string): PastaCatalogoItem {
@@ -176,8 +180,17 @@ export function calcularProgressoMedio(okrs: OkrSalvoPasta[]): number | null {
   return Math.round(valores.reduce((acc, valor) => acc + valor, 0) / valores.length);
 }
 
-/** Semestre corrente, no formato já usado nas metas. */
-export function cicloPadrao(data = new Date()): string {
+/** Só conclui quando todos os resultados foram medidos e chegaram ao alvo. */
+export function statusPeloProgresso(krs: KeyResultSalvo[]): OkrStatusApi {
+  if (krs.length > 0 && krs.every((kr) => kr.progressoPct === 100)) return 'CONCLUIDO';
+  return krs.some((kr) => (kr.progressoPct ?? 0) > 0 || typeof kr.valorAtual === 'number')
+    ? 'EM_ANDAMENTO'
+    : 'PLANEJADO';
+}
+
+/** Semestre em que a meta será trabalhada: no último mês de um semestre, já sugere o próximo. */
+export function cicloPadrao(hoje = new Date()): string {
+  const data = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 1);
   return `${data.getFullYear()}-${data.getMonth() < 6 ? 'Q1/Q2' : 'Q3/Q4'}`;
 }
 
@@ -371,17 +384,17 @@ function ehModeloAntigoSemEdicao(okr: OkrSalvoPasta): boolean {
   );
 }
 
-function lerLista(chave: string): OkrSalvoPasta[] | null {
+function lerLista<T = OkrSalvoPasta>(chave: string): T[] | null {
   try {
     const raw = window.localStorage.getItem(chave);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
-    return Array.isArray(parsed) ? (parsed as OkrSalvoPasta[]) : null;
+    return Array.isArray(parsed) ? (parsed as T[]) : null;
   } catch {
     return null;
   }
 }
 
-function gravarLista(chave: string, lista: OkrSalvoPasta[]): void {
+function gravarLista(chave: string, lista: unknown[]): void {
   try {
     window.localStorage.setItem(chave, JSON.stringify(lista));
   } catch {
@@ -402,6 +415,11 @@ export interface EstadoMetas {
   edicaoLivre: boolean | null;
 }
 
+function lerOperacionais(chave: string): IndicadorOperacionalDerivado[] {
+  return lerLista<IndicadorOperacionalDerivado>(chave) ?? [];
+}
+
+let operacionais = lerOperacionais(OPERACIONAIS_CACHE_STORAGE_KEY);
 let metas: OkrSalvoPasta[] | null = lerLista(METAS_CACHE_STORAGE_KEY);
 let situacao: SituacaoMetas = 'carregando';
 let edicaoDisponivel = true;
@@ -470,6 +488,7 @@ async function lerDoServidor(): Promise<void> {
     situacao = 'atualizada';
     edicaoDisponivel = resposta.edicao_disponivel;
     edicaoLivre = resposta.edicao_livre ?? false;
+    definirOperacionais(resposta.operacionais ?? []);
     definirMetas(resposta.metas);
   } catch (erro) {
     if (erro instanceof ErroMetas && erro.status === 401) {
@@ -486,7 +505,9 @@ async function lerDoServidor(): Promise<void> {
 /** Sem código, a cópia guardada neste navegador também não pode aparecer. */
 function esquecerMetas(): void {
   metas = null;
+  operacionais = [];
   try {
+    window.localStorage.removeItem(OPERACIONAIS_CACHE_STORAGE_KEY);
     window.localStorage.removeItem(METAS_CACHE_STORAGE_KEY);
   } catch {
     // Sem armazenamento, não há cópia para apagar.
@@ -572,7 +593,7 @@ export interface NovoOkrInput {
     metaTexto?: string | null;
     baselineTexto?: string | null;
     valorAlvo?: number | null;
-    unidadeAlvo?: string;
+    unidadeAlvo?: string | null;
     valorInicial?: number | null;
   }>;
   planoAcao?: AcaoPlano[];
@@ -618,7 +639,7 @@ export async function salvarOkr(input: NovoOkrInput): Promise<OkrSalvoPasta> {
       .map((kr, idx) => ({
         id: `kr-${Date.now()}-${idx}`,
         descricao: kr.descricao.trim(),
-        progressoPct: Math.max(0, Math.min(100, kr.progressoPct ?? 0)),
+        progressoPct: kr.progressoPct ?? null,
         metaTexto: kr.metaTexto?.trim() || undefined,
         baselineTexto:
           kr.baselineTexto && kr.baselineTexto.trim().length > 0
@@ -693,26 +714,35 @@ function emitirAtualizacaoOperacionais(): void {
   }
 }
 
-export function carregarOperacionaisDerivados(): IndicadorOperacionalDerivado[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(OPERACIONAIS_DERIVADOS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as IndicadorOperacionalDerivado[];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+function definirOperacionais(lista: IndicadorOperacionalDerivado[]): void {
+  operacionais = lista;
+  gravarLista(OPERACIONAIS_CACHE_STORAGE_KEY, lista);
+  emitirAtualizacaoOperacionais();
 }
 
-function persistirOperacionaisDerivados(lista: IndicadorOperacionalDerivado[]): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(OPERACIONAIS_DERIVADOS_STORAGE_KEY, JSON.stringify(lista));
-    emitirAtualizacaoOperacionais();
-  } catch {
-    // Ignora quota/storage indisponível em modo restrito
-  }
+export function carregarOperacionaisDerivados(): IndicadorOperacionalDerivado[] {
+  return operacionais;
+}
+
+/** Os que nunca chegaram ao servidor. A pessoa escolhe enviar ou apagar cada um. */
+export function listarOperacionaisDoNavegador(): IndicadorOperacionalDerivado[] {
+  return lerOperacionais(OPERACIONAIS_ANTIGOS_STORAGE_KEY);
+}
+
+export function apagarOperacionalDoNavegador(id: string): void {
+  gravarLista(
+    OPERACIONAIS_ANTIGOS_STORAGE_KEY,
+    listarOperacionaisDoNavegador().filter((item) => item.id !== id)
+  );
+  emitirAtualizacaoOperacionais();
+}
+
+export async function enviarOperacionalDoNavegador(id: string): Promise<void> {
+  const item = listarOperacionaisDoNavegador().find((op) => op.id === id);
+  if (!item) return;
+  const salvo = await gravar((c) => salvarOperacionalApi(item, c));
+  definirOperacionais([salvo, ...operacionais.filter((op) => op.id !== id)]);
+  apagarOperacionalDoNavegador(id);
 }
 
 export interface NovoOperacionalDerivadoInput {
@@ -728,10 +758,9 @@ export interface NovoOperacionalDerivadoInput {
   okrIdVinculado?: string | null;
 }
 
-export function salvarOperacionalDerivado(
+export async function salvarOperacionalDerivado(
   input: NovoOperacionalDerivadoInput
-): IndicadorOperacionalDerivado {
-  const atual = carregarOperacionaisDerivados();
+): Promise<void> {
   const pasta = getPastaPorSigla(input.pastaSigla);
   const novo: IndicadorOperacionalDerivado = {
     id: `op-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -748,12 +777,11 @@ export function salvarOperacionalDerivado(
     okrIdVinculado: input.okrIdVinculado ?? null,
     criadoEm: new Date().toISOString(),
   };
-  persistirOperacionaisDerivados([novo, ...atual]);
-  return novo;
+  const salvo = await gravar((c) => salvarOperacionalApi(novo, c));
+  definirOperacionais([salvo, ...operacionais]);
 }
 
-export function excluirOperacionalDerivado(id: string): IndicadorOperacionalDerivado[] {
-  const proximo = carregarOperacionaisDerivados().filter((item) => item.id !== id);
-  persistirOperacionaisDerivados(proximo);
-  return proximo;
+export async function excluirOperacionalDerivado(id: string): Promise<void> {
+  await gravar((c) => excluirOperacionalApi(id, c));
+  definirOperacionais(operacionais.filter((item) => item.id !== id));
 }

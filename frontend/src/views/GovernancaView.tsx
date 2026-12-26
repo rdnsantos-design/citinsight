@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, ArrowUpRight, BookmarkPlus, Building2, Check, Copy, FileText, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Building2, FileText, RefreshCw, Search, X } from 'lucide-react';
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import {
@@ -30,15 +30,15 @@ import {
 import {
   FORMULA_ALAVANCAGEM_RESUMO,
   METODOLOGIA_INDICES_V01,
-  gerarRascunhoOkrIndicador,
   type FaixaSobreposicao,
 } from '../data/pesosIndicesData';
 import {
   CLP_2025_JOINVILLE,
   PILARES_CLP_2025_ABAIXO_100,
 } from '../data/clp2025Data';
-import { cicloPadrao, mensagemDeErro, salvarOkr } from '../data/okrsLocalStore';
-import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
+import { contextoDaSugestao, contextoDoIndicador } from '../components/metas/contextoMeta';
+import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
+import { listarIndicadoresPropostaApi } from '../services/metasApi';
 import {
   buildPrefeitaOverviewLocalFallback,
   buildSecretariasResumoLocalFallback,
@@ -50,7 +50,6 @@ import {
 } from '../data/consultores';
 import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
 import { useCidadeAtiva } from '../context/CidadeContext';
-import type { OkrSugerido } from '../types/pastaConsultor';
 import { PastaDetailView } from './PastaDetailView';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO' | 'CONSULTOR_PASTA';
@@ -133,107 +132,16 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
   const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState<boolean>(false);
   const [pastaDetalheSigla, setPastaDetalheSigla] = useState<string | null>(null);
 
-  const [okrModalItem, setOkrModalItem] = useState<ItemLacunaOperacional | null>(null);
-  const [okrObjetivo, setOkrObjetivo] = useState<string>('');
-  const [okrKr1, setOkrKr1] = useState<string>('');
-  const [okrKr2, setOkrKr2] = useState<string>('');
-  const [okrCopiado, setOkrCopiado] = useState<boolean>(false);
-  const [okrSalvoSucesso, setOkrSalvoSucesso] = useState<boolean>(false);
-  const [okrSalvando, setOkrSalvando] = useState<boolean>(false);
-  const [okrErro, setOkrErro] = useState<string | null>(null);
-  const { podeEditar } = useEstadoMetas();
+  const [formulario, setFormulario] = useState<Omit<FormularioMetaProps, 'onFechar'> | null>(null);
 
-  const abrirModalOkr = useCallback((item: ItemLacunaOperacional) => {
-    const rascunho = gerarRascunhoOkrIndicador(item);
-    setOkrModalItem(item);
-    setOkrObjetivo(rascunho.objetivo);
-    setOkrKr1(rascunho.kr1);
-    setOkrKr2(rascunho.kr2);
-    setOkrCopiado(false);
-    setOkrSalvoSucesso(false);
-    setOkrErro(null);
+  const abrirMeta = useCallback(async (item: ItemLacunaOperacional) => {
+    // Sem a lista de indicadores medidos, a meta ainda pode ser escrita à mão.
+    const medidos = await listarIndicadoresPropostaApi(item.pastaPrincipal).catch(() => []);
+    setFormulario({
+      pastaSigla: item.pastaPrincipal,
+      contexto: contextoDoIndicador(item, medidos),
+    });
   }, []);
-
-  const restaurarSugestaoOkr = useCallback(() => {
-    if (!okrModalItem) return;
-    const rascunho = gerarRascunhoOkrIndicador(okrModalItem);
-    setOkrObjetivo(rascunho.objetivo);
-    setOkrKr1(rascunho.kr1);
-    setOkrKr2(rascunho.kr2);
-    setOkrCopiado(false);
-    setOkrSalvoSucesso(false);
-  }, [okrModalItem]);
-
-  const salvarRascunhoNaAbaOkrs = useCallback(async () => {
-    if (!okrModalItem || !okrObjetivo.trim()) return;
-    setOkrSalvando(true);
-    setOkrErro(null);
-    setOkrSalvoSucesso(false);
-    try {
-      await salvarOkr({
-        pastaSigla: okrModalItem.pastaPrincipal,
-        objetivo: okrObjetivo,
-        cicloReferencia: cicloPadrao(),
-        status: 'PLANEJADO',
-        origem: 'ALAVANCA_RANKING',
-        indicadorOrigem: `${okrModalItem.nome} (${okrModalItem.indiceNome})`,
-        scoreAlavancagem: okrModalItem.alavancagem.scoreAlavancagem,
-        statusFepese: okrModalItem.status,
-        indicesImpactados: okrModalItem.alavancagem.indicesImpactados,
-        alertaClpPilar: okrModalItem.alavancagem.alertaClp
-          ? `${okrModalItem.alavancagem.alertaClp.pilarNome} (${okrModalItem.alavancagem.alertaClp.colocacao}º)`
-          : undefined,
-        krs: [
-          { descricao: okrKr1, progressoPct: 0 },
-          { descricao: okrKr2, progressoPct: 0 },
-        ],
-      });
-      setOkrSalvoSucesso(true);
-    } catch (falha) {
-      setOkrErro(mensagemDeErro(falha));
-    } finally {
-      setOkrSalvando(false);
-    }
-  }, [okrModalItem, okrObjetivo, okrKr1, okrKr2]);
-
-  const copiarRascunhoOkr = useCallback(async () => {
-    if (!okrModalItem) return;
-    const texto = [
-      `Indicador: ${okrModalItem.nome} (${okrModalItem.indiceNome})`,
-      `Pasta responsável: ${okrModalItem.pastaPrincipal}`,
-      `Alavancagem: ${okrModalItem.alavancagem.scoreAlavancagem}/100 (${okrModalItem.alavancagem.tagSobreposicao})`,
-      `Status FEPESE: ${okrModalItem.status}`,
-      '',
-      `Objetivo: ${okrObjetivo}`,
-      `KR1: ${okrKr1}`,
-      `KR2: ${okrKr2}`,
-    ].join('\n');
-    try {
-      await navigator.clipboard.writeText(texto);
-      setOkrCopiado(true);
-      window.setTimeout(() => setOkrCopiado(false), 2000);
-    } catch {
-      const area = document.createElement('textarea');
-      area.value = texto;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand('copy');
-      document.body.removeChild(area);
-      setOkrCopiado(true);
-      window.setTimeout(() => setOkrCopiado(false), 2000);
-    }
-  }, [okrModalItem, okrObjetivo, okrKr1, okrKr2]);
-
-  useEffect(() => {
-    if (!okrModalItem) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOkrModalItem(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [okrModalItem]);
 
   const carregarGovernanca = useCallback(async () => {
     setLoading(true);
@@ -997,34 +905,20 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
             <PastaConsultorPanel
               data={CONSULTORES_POR_PASTA[pastaConsultorAtiva]}
               municipioReferencia={cidadeAtiva.nome}
-              onNavigateOkrs={onNavigateOkrs}
-              onSaveOkr={async (okr: OkrSugerido) => {
-                await salvarOkr({
-                  pastaSigla: okr.pastaSigla,
-                  objetivo: okr.objetivo,
-                  cicloReferencia: cicloPadrao(),
-                  status: 'PLANEJADO',
-                  origem: 'CONSULTOR_PASTA',
-                  indicadorOrigem: `Consultor da Pasta ${okr.pastaSigla} (${okr.quadranteOrigem})`,
-                  krs: okr.keyResults.map((kr) => ({
-                    descricao: kr,
-                    progressoPct: 0,
-                  })),
-                });
-              }}
+              onUsarOkr={(okr) =>
+                setFormulario({ pastaSigla: okr.pastaSigla, contexto: contextoDaSugestao(okr) })
+              }
             />
           ) : (
             <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
               <Building2 className="w-8 h-8 text-slate-300 mx-auto" />
               <div className="space-y-1 max-w-md mx-auto">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  Consultor ainda não calibrado para esta Pasta ({pastaConsultorAtiva})
+                  O consultor da Pasta {pastaConsultorAtiva} ainda não foi preparado
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Nenhum diagnóstico genérico foi inventado. Para habilitar esta Pasta, basta
-                  adicionar seu arquivo de dados seguindo o contrato{' '}
-                  <code className="font-mono text-slate-800">PastaConsultorData</code> e
-                  registrá-lo em <code className="font-mono text-slate-800">consultores/index.ts</code>.
+                  Por enquanto, abra a página da Pasta para ver a comparação com outras cidades e
+                  criar as metas à mão.
                 </p>
               </div>
               {PASTAS_COM_CONSULTOR[0] && (
@@ -2005,7 +1899,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                               <div className="mt-1.5">
                                 <button
                                   type="button"
-                                  onClick={() => abrirModalOkr(item)}
+                                  onClick={() => void abrirMeta(item)}
                                   className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
                                 >
                                   <FileText className="w-3 h-3" />
@@ -2181,7 +2075,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                   <div className="mt-1.5">
                                     <button
                                       type="button"
-                                      onClick={() => abrirModalOkr(item)}
+                                      onClick={() => void abrirMeta(item)}
                                       className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
                                     >
                                       <FileText className="w-3 h-3" />
@@ -2564,204 +2458,13 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
         </div>
       )}
 
-      {/* Modal compacto: Rascunho de OKR com Peso e Impacto no Ranking */}
-      {okrModalItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="okr-modal-titulo"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setOkrModalItem(null)}
-        >
-          <div
-            className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
-              <div className="space-y-1">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-                  Rascunho de OKR · Impacto no Ranking
-                </p>
-                <h2 id="okr-modal-titulo" className="text-sm font-bold text-slate-900 leading-snug">
-                  {okrModalItem.nome}
-                </h2>
-                <p className="text-xs text-slate-600">
-                  Pasta responsável:{' '}
-                  <span className="font-mono font-bold text-slate-900">
-                    {okrModalItem.pastaPrincipal}
-                  </span>{' '}
-                  · {okrModalItem.indiceNome} ({okrModalItem.grupo})
-                </p>
-              </div>
-              <button
-                type="button"
-                aria-label="Fechar modal de rascunho de OKR"
-                onClick={() => setOkrModalItem(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 space-y-4">
-              {/* Resumo de Score, Sobreposição e Status FEPESE */}
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-teal-200 bg-teal-50 font-mono font-bold text-teal-900 tabular-nums">
-                  Alavancagem: {okrModalItem.alavancagem.scoreAlavancagem}/100
-                </span>
-                <span
-                  className={`inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border ${classeTagSobreposicao(
-                    okrModalItem.alavancagem.faixaSobreposicao
-                  )}`}
-                >
-                  {okrModalItem.alavancagem.tagSobreposicao}
-                </span>
-                {okrModalItem.alavancagem.alertaClp && (
-                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-rose-300 bg-rose-50 text-rose-900">
-                    Alerta CLP · {okrModalItem.alavancagem.alertaClp.pilarNome} (
-                    {okrModalItem.alavancagem.alertaClp.colocacao}º)
-                  </span>
-                )}
-                {okrModalItem.status === 'PRONTO' ? (
-                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800">
-                    PRONTO · Painel entregue FEPESE
-                  </span>
-                ) : okrModalItem.status === 'BACKLOG_FEPESE' ? (
-                  <span className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-amber-300 bg-amber-50 text-amber-900">
-                    BACKLOG_FEPESE · Mapeado sem painel
-                  </span>
-                ) : (
-                  <span
-                    title="Status técnico: INEXISTENTE (painel operacional = null)"
-                    className="inline-flex items-center px-2 py-1 text-[11px] font-semibold rounded-md border border-rose-200 bg-rose-50 text-rose-800"
-                  >
-                    Sem painel de acompanhamento
-                  </span>
-                )}
-              </div>
-
-              <p className="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 leading-relaxed">
-                <span className="font-semibold text-slate-800">Base do cálculo:</span> Peso{' '}
-                {okrModalItem.alavancagem.pesoNivel} ({okrModalItem.alavancagem.pesoValor}) ×{' '}
-                {okrModalItem.alavancagem.qtdIndicesSobrepostos} índice(s) (
-                {okrModalItem.alavancagem.indicesImpactados.join(', ')})
-                {okrModalItem.alavancagem.alertaClp
-                  ? ` + Alerta CLP (+${okrModalItem.alavancagem.bonusClp} pts · ${okrModalItem.alavancagem.alertaClp.pilarNome} ${okrModalItem.alavancagem.alertaClp.colocacao}º)`
-                  : ''}{' '}
-                · {okrModalItem.notaCobertura}
-              </p>
-
-              {/* Campos editáveis do OKR */}
-              <div className="space-y-3">
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">Objetivo (editável)</span>
-                  <textarea
-                    rows={2}
-                    value={okrObjetivo}
-                    onChange={(e) => setOkrObjetivo(e.target.value)}
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 leading-relaxed"
-                  />
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">
-                    KR1 — Entrega operacional / governança (editável)
-                  </span>
-                  <textarea
-                    rows={2}
-                    value={okrKr1}
-                    onChange={(e) => setOkrKr1(e.target.value)}
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 leading-relaxed"
-                  />
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">
-                    KR2 — Meta / benchmark no ranking (editável)
-                  </span>
-                  <textarea
-                    rows={2}
-                    value={okrKr2}
-                    onChange={(e) => setOkrKr2(e.target.value)}
-                    className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 leading-relaxed"
-                  />
-                </label>
-              </div>
-            </div>
-
-            <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 space-y-2.5">
-              {!podeEditar && <AcessoMetas />}
-              <ErroAoSalvarMeta mensagem={okrErro} />
-              {okrSalvoSucesso && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
-                  <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <Check className="w-4 h-4 text-emerald-700" />
-                    OKR salvo com sucesso na Pasta {okrModalItem.pastaPrincipal}!
-                  </span>
-                  {onNavigateOkrs && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const sigla = okrModalItem.pastaPrincipal;
-                        setOkrModalItem(null);
-                        onNavigateOkrs(sigla);
-                      }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-teal-900 bg-white border border-emerald-300 hover:bg-emerald-100/60 rounded-md transition-colors"
-                    >
-                      Abrir aba OKRs
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={restaurarSugestaoOkr}
-                  className="text-xs font-medium text-slate-600 hover:text-slate-900"
-                >
-                  Restaurar sugestão padrão
-                </button>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setOkrModalItem(null)}
-                    className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
-                  >
-                    Fechar
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void copiarRascunhoOkr()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors"
-                  >
-                    {okrCopiado ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-700" />
-                        Copiado!
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        Copiar texto
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void salvarRascunhoNaAbaOkrs()}
-                    disabled={!okrObjetivo.trim() || okrSalvando}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg transition-colors"
-                  >
-                    <BookmarkPlus className="w-3.5 h-3.5" />
-                    {okrSalvando ? 'Salvando…' : okrSalvoSucesso ? 'Salvar nova cópia' : 'Salvar na aba OKRs'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      {formulario && (
+        <FormularioMeta
+          {...formulario}
+          pastaFixa
+          onFechar={() => setFormulario(null)}
+          onSalvo={() => onNavigateOkrs?.(formulario.pastaSigla)}
+        />
       )}
     </div>
   );
