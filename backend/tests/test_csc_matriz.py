@@ -25,7 +25,7 @@ class CscMatrizServiceTest(unittest.TestCase):
         self.assertEqual(joinville["uf"], "SC")
         self.assertEqual(joinville["ibge"], "4209102")
         self.assertEqual(joinville["posicao_2026"], 28)
-        self.assertIsNone(joinville["nota_2026"])
+        self.assertEqual(joinville["nota_2026"], 55.87)
         self.assertEqual(joinville["posicao_2024"], 36)
         self.assertAlmostEqual(joinville["nota_2024"], 32.342, places=3)
         self.assertEqual(joinville["posicao_sc_2026"], 5)

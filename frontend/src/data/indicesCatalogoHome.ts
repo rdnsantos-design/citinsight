@@ -6,6 +6,7 @@ import {
 } from './cscRankingData';
 import { MATRIZ_UNIFICADA_RESUMO } from './matrizUnificadaData';
 import { CLP_2025_JOINVILLE } from './clp2025Data';
+import { COMPARATIVO_CSC_2026, textoValorNoIndice } from './comparativoIndicadores';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
   CidadeReferencia,
@@ -320,7 +321,7 @@ function buildCscCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
       statusLabel: `Top 100 oficial · ${CSC_2026_JOINVILLE.posicaoTop100}º lugar`,
       posicaoResumo: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar no Top 100 (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs 2024: ${CSC_2026_JOINVILLE.posicao2024}º)`,
       scoreOficial: CSC_2026_JOINVILLE.nota2026,
-      scoreTextoOficial: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota não publicada`,
+      scoreTextoOficial: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota ${formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2026, 2)}`,
       escalaTexto: `${CSC_2026_JOINVILLE.totalIndicadores} indicadores em ${CSC_2026_JOINVILLE.totalEixos} eixos temáticos · ${CSC_2026_JOINVILLE.alinhamentoIsoAbnt.totalAlinhados} (${formatarNumeroPtBr(CSC_2026_JOINVILLE.alinhamentoIsoAbnt.percentualAlinhados, 1)}%) alinhados ISO/ABNT`,
       destaques: [
         `Evolução de +${CSC_2026_JOINVILLE.deltaPosicao} posições: ${CSC_2026_JOINVILLE.posicao2024}º no CSC 2024 (nota ${nota2024Fmt}) → ${CSC_2026_JOINVILLE.posicaoTop100}º no CSC 2026`,
@@ -958,9 +959,10 @@ function buildCscIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
       sobreposto: sobrepostos.length > 0,
       indicesSobrepostos: sobrepostos,
       simulavel: false,
-      motivoNaoSimulavel: `Sem dado numérico para simulação — o PDF oficial CSC 2026 não publica valores individuais por indicador para ${cidade.nome}/${cidade.uf}.`,
+      motivoNaoSimulavel: 'O CSC 2026 não publica a nota de cada indicador; por isso não há simulação.',
       valorOficial: null,
-      valorOficialTexto: 'Restrita / PDF sem nota',
+      valorOficialTexto:
+        textoValorNoIndice(COMPARATIVO_CSC_2026, ind.nome, cidade.nome, cidade.uf) ?? 'sem dado',
       referenciaAuxiliar: ind.valorReferencia
         ? `Referência normativa CSC: ${ind.valorReferencia}`
         : null,

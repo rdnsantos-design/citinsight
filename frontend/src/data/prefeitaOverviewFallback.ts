@@ -171,8 +171,8 @@ export function buildPrefeitaOverviewLocalFallback(
         gap_para_p80: null,
         status_alvo: 'SEM_DADOS',
         posicao_joinville: item.alavancagem.alertaClp?.colocacao ?? null,
-        n_municipios_calculo: 429,
-        total_municipios_faixa: 429,
+        n_municipios_calculo: 418,
+        total_municipios_faixa: 418,
         ano_competencia: 2026,
         prioridade_score: item.alavancagem.scoreAlavancagem,
       };

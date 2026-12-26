@@ -15,7 +15,11 @@ import {
   JOINVILLE_PADRAO,
   type CidadeReferencia,
 } from '../data/cidadesCatalogo';
-import { CLP_2025_JOINVILLE } from '../data/clp2025Data';
+import {
+  COMPARATIVO_CLP_2025,
+  COMPARATIVO_CSC_2026,
+  notaGeralNoIndice,
+} from '../data/comparativoIndicadores';
 
 type ModoComparacaoRadar = 'porte' | 'cidade';
 
@@ -115,7 +119,8 @@ const EIXOS_RADAR: readonly DefinicaoEixoRadar[] = [
     pastaTag: 'CSC 2026',
     fonte: 'Cidade Inteligente e Conectada · CSC 2026 (0–100)',
     extrairValorCidade: (c) => {
-      const nota = c.csc2026?.nota2026;
+      const nota =
+        notaGeralNoIndice(COMPARATIVO_CSC_2026, c.nome, c.uf) ?? c.csc2026?.nota2026;
       return typeof nota === 'number' && Number.isFinite(nota) ? arredondar1(nota) : null;
     },
   },
@@ -125,8 +130,10 @@ const EIXOS_RADAR: readonly DefinicaoEixoRadar[] = [
     labelEixo: 'Competitividade',
     pastaTag: 'CLP 2025',
     fonte: 'Competitividade da Cidade · CLP 2025 (0–100)',
-    extrairValorCidade: (c) =>
-      c.ehJoinville ? arredondar1(CLP_2025_JOINVILLE.geral.nota) : null,
+    extrairValorCidade: (c) => {
+      const nota = notaGeralNoIndice(COMPARATIVO_CLP_2025, c.nome, c.uf);
+      return nota === null ? null : arredondar1(nota);
+    },
   },
   {
     id: 'seguranca',

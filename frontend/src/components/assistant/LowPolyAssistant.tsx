@@ -473,7 +473,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
             },
             {
               label: 'CSC 2026 (Top 100 nacional)',
-              valor: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota não publicada (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs ${CSC_2026_JOINVILLE.posicao2024}º em 2024)`,
+              valor: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota ${formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2026, 2)} (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs ${CSC_2026_JOINVILLE.posicao2024}º em 2024)`,
               destaque: 'positivo',
             },
             {

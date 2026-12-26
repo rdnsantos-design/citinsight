@@ -38,10 +38,10 @@ class NumerosUnicosTest(unittest.TestCase):
         )
         self.assertAlmostEqual(media, geral["nota"], delta=0.05)
 
-    def test_csc_2026_sem_nota_e_com_posicoes_iguais_as_das_telas(self) -> None:
+    def test_csc_2026_com_nota_e_posicoes_iguais_as_das_telas(self) -> None:
         csc = CONTEXTO_JOINVILLE["rankings_ativos"]["csc_2026"]
-        self.assertIsNone(csc["nota_2026"])
-        self.assertIn("nota2026: null", TELAS_CSC)
+        self.assertEqual(csc["nota_2026"], 55.87)
+        self.assertIn("nota2026: 55.87,", TELAS_CSC)
         self.assertIn(f"posicaoTop100: {csc['posicao_top100']},", TELAS_CSC)
         self.assertIn(f"posicao2024: {csc['posicao_2024']},", TELAS_CSC)
         self.assertIn(f"nota2024: {csc['nota_2024']},", TELAS_CSC)
