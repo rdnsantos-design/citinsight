@@ -35,8 +35,8 @@ from .services.receitas_tributarias import COMPONENTES, TOTAL
 
 # A matriz mensal só vale se a soma dos 12 meses bater com a declaração anual (T-21).
 TOLERANCIA_REAIS = 1.0
-MOTIVO_NAO_COLETADO = "A receita mês a mês desta cidade ainda não foi coletada"
 MOTIVO_NAO_ENVIADO = "A cidade não enviou todos os meses do período"
+MOTIVO_REPETIDO = "A cidade enviou os mesmos valores em meses diferentes"
 MOTIVO_NAO_CONFERE = "A soma dos meses do último ano fechado difere da declaração anual"
 # Variação do saldo da dívida ativa que pede explicação da cidade antes de qualquer leitura.
 SALTO_SALDO_PCT = 40
@@ -78,6 +78,7 @@ class Mensal:
     consulta: Consulta
     cidades: dict[str, dict[str, Any]]
     ipca: dict[str, float]
+    repetidas: frozenset[str] = frozenset()
 
     def partes(self, codigo: str, ano: int, mes: int, tributo: str) -> list[float] | None:
         periodo = self.cidades.get(codigo, {}).get(f"{ano}-{mes:02d}")
@@ -93,8 +94,7 @@ class Mensal:
 
     def mes_da_comparacao(self, ano: int, ate: int) -> int:
         """Último mês, até o da cidade, que quase todo o grupo já enviou."""
-        # Cidade ainda não coletada não conta como atraso.
-        grupo = [c for c in self.consulta.grupo if c in self.cidades]
+        grupo = self.consulta.grupo
         envios = [u for c in grupo if (u := self.ultimo(c))]
         for mes in range(ate, 0, -1):
             if sum(u >= (ano, mes) for u in envios) >= PARTE_MINIMA_DO_GRUPO * len(grupo):
@@ -152,8 +152,8 @@ class Mensal:
         for c in self.consulta.grupo:
             if self.variacao(c, ano, ate, tributo) is not None:
                 continue
-            if c not in self.cidades:
-                motivo = MOTIVO_NAO_COLETADO
+            if c in self.repetidas:
+                motivo = MOTIVO_REPETIDO
             elif any(self.acumulado(c, a, ate, tributo) is None for a in (ano, ano - 1)):
                 motivo = MOTIVO_NAO_ENVIADO
                 if self.acumulado(c, ano, ate, TOTAL) is not None:
@@ -165,9 +165,31 @@ class Mensal:
         return lista
 
 
+def meses_validos(
+    cidades: dict[str, dict[str, Any]], ano_fechado: int
+) -> tuple[dict[str, dict[str, Any]], frozenset[str]]:
+    """Tira do ano aberto o mês enviado vazio ou repetido e diz quais cidades repetiram.
+
+    O ano fechado é conferido com a declaração anual. No aberto, um mês sem ISS nem IPTU não quer
+    dizer receita zero: a cidade enviou o arquivo incompleto.
+    """
+    validos: dict[str, dict[str, Any]] = {}
+    repetidas = set()
+    for codigo, meses in cidades.items():
+        abertos = {p: v for p, v in meses.items() if v and int(p[:4]) > ano_fechado}
+        vazios = {p for p, v in abertos.items() if v["ISS"] is None and v["IPTU"] is None}
+        cheios = [v for p, v in abertos.items() if p not in vazios]
+        repetidos = {p for p, v in abertos.items() if p not in vazios and cheios.count(v) > 1}
+        if repetidos:
+            repetidas.add(codigo)
+        validos[codigo] = {p: None if p in vazios | repetidos else v for p, v in meses.items()}
+    return validos, frozenset(repetidas)
+
+
 def obter_mensal(consulta: Consulta = Depends(obter_consulta)) -> Mensal:
     doc = ler(CAMINHO_MENSAL)
-    return Mensal(consulta, doc["cidades"], doc["ipca"])
+    cidades, repetidas = meses_validos(doc["cidades"], consulta.dados.anos[-1])
+    return Mensal(consulta, cidades, doc["ipca"], repetidas)
 
 
 def _quadro_acumulado(m: Mensal, tributo: str, ano: int, ate: int) -> dict[str, Any]:
@@ -192,7 +214,7 @@ def _divida(m: Mensal) -> dict[str, Any]:
 
     def saldo(ano: int, cidade: str = codigo) -> float | None:
         """Curto e longo prazo somados. Com uma das contas ausente, a soma seria só uma parte."""
-        partes = list(saldos.get(cidade, {}).get(str(ano), {}).values())
+        partes = list((saldos.get(cidade, {}).get(str(ano)) or {}).values())
         return None if not partes or None in partes else sum(partes)
 
     ultimo = m.consulta.dados.anos[-1]
