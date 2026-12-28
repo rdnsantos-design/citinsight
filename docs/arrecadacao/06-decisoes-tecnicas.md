@@ -1,0 +1,28 @@
+# 06 Registro de decisões técnicas
+
+Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (aguarda homologação junto com o plano).
+
+| Nº | Decisão | Motivo | Situação |
+| :--- | :--- | :--- | :--- |
+| T-01 | O módulo fica dentro do CitInsight | Filtro, coleta, estatística e navegação já existem | Regra |
+| T-02 | Metas, ações e cobranças só em Gestão; o módulo envia o gap e lê a situação | Um só lugar para cada meta | Regra |
+| T-03 | Grupo padrão de 33 cidades, com Joinville | IBGE 2024 e 2025 | Regra |
+| T-04 | Grupo congelado pela população de 2025; revisão anual anunciada | Em 2026 são 34, com Boa Vista; mudar sozinho alteraria posições | Proposta |
+| T-05 | Tabelas novas; nenhuma existente é alterada | Sem ferramenta de migração, é o caminho reversível. Diverge do E02-A, que reaproveita `medicoes_indicadores` | Proposta |
+| T-06 | Lote com data e hash; leitura só do lote publicado | Retificações e volta atrás | Proposta |
+| T-07 | Guardar bruto, deduções e líquido | Pedido do E02-A e do E02-B | Proposta |
+| T-08 | Mostrar o líquido por padrão e avisar quando a dedução passar de 10% | Definição do E02-A; a receita do sistema já é líquida | Proposta |
+| T-09 | COSIP fora do total e em bloco próprio | É contribuição com destino definido | Regra |
+| T-10 | IRRF com explicação e fora de leitura de competitividade | É retenção, em boa parte da própria folha | Regra |
+| T-11 | Série começa em 2019 | Conferida nas 33 cidades | Proposta |
+| T-12 | Preço real pela média anual do IPCA, em preços do último ano | A receita entra ao longo do ano | Proposta |
+| T-13 | Mostrar mediana e `n / N`; média só se pedida | Poucas cidades altas puxam a média | Proposta |
+| T-14 | Sem alvo, cor ou P80 nos tributos | Não estabelecer meta sem homologação. O P80 vinha da especificação-base e do E02-A | Proposta, ver D-08 |
+| T-15 | Posição por tributo, sem nota única. "1º" é só o maior valor | Ordenar um dado não é ranking sintético | Proposta |
+| T-16 | Valor atípico recebe alerta e continua como na fonte | Corrigir seria inventar | Regra |
+| T-17 | Arquivo oficial gerado no Git; bruto fora | Mesmo padrão do sistema; repositório leve | Proposta |
+| T-18 | Alíquota informada à NFS-e separada da alíquota legal | Parâmetro não é prova da lei | Proposta |
+| T-19 | Tabelas de legislação e perfis não são criadas na S1 | Metodologia não homologada | Regra |
+| T-20 | Posição só com 17 ou mais cidades com dado | Regra da especificação-base, repetida no E02-A | Proposta |
+| T-21 | MSC só é publicada onde o acumulado fecha com a DCA, com diferença de até R$ 1 | Critério do E02-B | Proposta |
+| T-22 | Nenhum dado de contribuinte; dado da SEFAZ entra só agregado | Privacidade e sigilo fiscal | Regra |
