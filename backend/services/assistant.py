@@ -72,6 +72,19 @@ PROMPT_BIBLIOTECA = (
     "- Só mencione Pastas e siglas que estejam no contexto."
 )
 
+PROMPT_INVESTIGACOES = (
+    "\n\nInvestigações de arrecadação (campo 'investigacoes_arrecadacao' do contexto): casos com o que se "
+    "vê, o que pode explicar, o que falta saber e caminhos usados em outras cidades.\n"
+    "- Explique o caso em palavras simples. Separe o que tem indício do que ainda não tem dado.\n"
+    "- 'Pode explicar' é hipótese: nunca a apresente como causa confirmada.\n"
+    "- Não decida nem recomende aumentar ou reduzir imposto, taxa ou alíquota. Se perguntarem, mostre os "
+    "dois lados que estão no caso e diga que a decisão é da Prefeitura e da Câmara.\n"
+    "- Diferença para a mediana não é dinheiro garantido. Não some nem projete ganho.\n"
+    "- Diga o ano do número e quantas cidades têm o dado.\n"
+    "- Nas alíquotas, cada serviço tem o próprio percentual: confira na lista antes de juntar dois na mesma "
+    "frase. A mediana de cada região usa só as cidades contadas em 'cidades_na_mediana'."
+)
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 _CLP_2026: dict[str, Any] = json.loads((DATA_DIR / "clp_2026_joinville.json").read_text("utf-8"))
 _CSC_JOINVILLE: dict[str, Any] = json.loads(
@@ -685,6 +698,7 @@ def _montar_system_prompt(
     com_biblioteca: bool = False,
     semaforo_contexto: list[dict[str, Any]] | None = None,
     cobrancas_contexto: list[str] | None = None,
+    com_investigacoes: bool = False,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
@@ -693,6 +707,8 @@ def _montar_system_prompt(
     )
     if com_biblioteca:
         base += PROMPT_BIBLIOTECA
+    if com_investigacoes:
+        base += PROMPT_INVESTIGACOES
     if prioridades_contexto:
         base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
     if okrs_contexto or comparativo_contexto:
@@ -863,6 +879,7 @@ def _chamar_gemini(
                             okrs_contexto=okrs_contexto,
                             comparativo_contexto=comparativo_contexto,
                             com_biblioteca=bool(contexto.get("biblioteca")),
+                            com_investigacoes=bool(contexto.get("investigacoes_arrecadacao")),
                             semaforo_contexto=semaforo_contexto,
                             cobrancas_contexto=cobrancas_contexto,
                         )
@@ -1243,6 +1260,7 @@ def responder_pergunta_assistente(
     semaforo_contexto: list[dict[str, Any]] | None = None,
     historico: list[dict[str, Any]] | None = None,
     cobrancas_contexto: list[str] | None = None,
+    investigacoes: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -1266,6 +1284,10 @@ def responder_pergunta_assistente(
         okrs_contexto=okrs_limpos or None,
         comparativo_contexto=comparativo_limpo,
     )
+
+    if investigacoes:
+        contexto["investigacoes_arrecadacao"] = investigacoes
+        _anexar_fontes_unicas(fontes_contexto, ["Contas oficiais de arrecadação (Tesouro Nacional)"])
 
     fichas = _buscar_na_biblioteca(ibge_limpo, pasta_limpa, pergunta_limpa)
     if not fichas and historico_limpo:

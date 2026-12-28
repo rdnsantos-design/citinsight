@@ -40,7 +40,7 @@ from .models import (
     VinculoOperacionalEstrategico,
 )
 from .acompanhamento import router as acompanhamento_router
-from .arrecadacao_aliquotas import router as arrecadacao_router
+from .arrecadacao_investigacoes import casos_para_ia, router as arrecadacao_router
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router
 from .metas import router as metas_router
@@ -2036,7 +2036,9 @@ def verificar_codigo_assistente(
     tags=["Assistente"],
     dependencies=[Depends(verificar_codigo_assistente)],
 )
-def conversar_assistente(payload: AssistantChatRequest, request: Request) -> dict[str, Any]:
+def conversar_assistente(
+    payload: AssistantChatRequest, request: Request, db: Session = Depends(get_db)
+) -> dict[str, Any]:
     """Responde perguntas livres contextualizadas por cidade/Pasta com LLM ou fallback determinístico."""
     try:
         prioridades = (
@@ -2064,6 +2066,11 @@ def conversar_assistente(payload: AssistantChatRequest, request: Request) -> dic
             semaforo_contexto=[item.model_dump() for item in payload.semaforo_contexto or []],
             cobrancas_contexto=payload.cobrancas_contexto,
             historico=[item.model_dump() for item in payload.historico or []],
+            investigacoes=(
+                casos_para_ia(db)
+                if payload.cidade_ibge == "4209102" and (payload.pasta_sigla or "").upper() == "SEFAZ"
+                else None
+            ),
             permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),
         )
     except ValueError as exc:
