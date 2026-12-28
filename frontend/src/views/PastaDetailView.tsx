@@ -44,6 +44,7 @@ import {
 import { COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
 import { listarIndicadoresPropostaApi, type IndicadorParaProposta } from '../services/metasApi';
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
+import { DADOS_OFICIAIS_RECENTES } from '../data/dadosOficiaisRecentes';
 import { contextoDaSugestao, contextoDoIndicador, medidoDaArvore } from '../components/metas/contextoMeta';
 import { ConfirmarMetas } from '../components/implantacao/ConfirmarMetas';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
@@ -271,7 +272,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   const comparativosDaPasta = useMemo(
     () =>
-      [COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026].filter((dados) =>
+      [DADOS_OFICIAIS_RECENTES, COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026].filter((dados) =>
         dados.indicadores.some((indicador) => indicador.pasta === siglaNorm)
       ),
     [siglaNorm]
@@ -1364,6 +1365,14 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               key={`${dados.indice}-${siglaNorm}`}
               dados={dados}
               pastaFixa={siglaNorm}
+              titulo={
+                dados === DADOS_OFICIAIS_RECENTES ? 'Dados oficiais mais novos que os dos índices' : undefined
+              }
+              descricao={
+                dados === DADOS_OFICIAIS_RECENTES
+                  ? 'Vêm direto das bases oficiais. O mesmo assunto pode aparecer nas tabelas abaixo com o ano que o índice usou.'
+                  : undefined
+              }
             />
           ))}
         </div>

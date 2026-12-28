@@ -37,6 +37,7 @@ import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/Seleto
 import { CLP_2026_JOINVILLE, PILARES_CLP_2026_ABAIXO_100, formatarDeltaClp } from '../data/clp2026Data';
 import { COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
+import { PAINEIS_DADOS_RECENTES } from '../data/dadosOficiaisRecentes';
 import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 import { getPastaPorSigla } from '../data/okrsLocalStore';
 import {
@@ -1087,6 +1088,10 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
 
       {indice.id === 'csc-2026' && cidadeAtiva.ehJoinville && (
         <ComparativoIndicadoresPanel dados={COMPARATIVO_CSC_2026} />
+      )}
+
+      {cidadeAtiva.ehJoinville && PAINEIS_DADOS_RECENTES[indice.id] && (
+        <ComparativoIndicadoresPanel key={indice.id} {...PAINEIS_DADOS_RECENTES[indice.id]} />
       )}
 
       {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2026 */}

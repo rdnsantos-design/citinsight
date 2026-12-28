@@ -35,6 +35,8 @@ export interface IndicadorComparativo {
   /** Edição anterior do índice, só quando o método é o mesmo e o dado é de outro ano. */
   anterior: { ano: string; valores: Array<number | null> } | null;
   semEvolucao: string | null;
+  /** Gasto, por exemplo: a posição vai do maior ao menor, sem dizer o que é melhor. */
+  semJuizo?: boolean;
 }
 
 export interface ComparativoIndice {
