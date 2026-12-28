@@ -134,7 +134,7 @@ class TestInepParserEIngestaoLote(unittest.TestCase):
         self.assertEqual(por_chave[("4209102", 2021)]["ideb_anos_finais"], 5.7)
         self.assertEqual(por_chave[("4209102", 2023)]["ideb_anos_finais"], 5.9)
 
-        # Maceió (fora dos 5 antigos, parte das 32 cidades 500k–1M)
+        # Maceió (fora dos 5 antigos, parte das 33 cidades 500k–1M)
         self.assertEqual(por_chave[("2704302", 2023)]["ideb_anos_iniciais"], 5.4)
         self.assertEqual(por_chave[("2704302", 2023)]["ideb_anos_finais"], 4.6)
 
@@ -250,11 +250,11 @@ codigo_ibge,municipio,uf,ano_referencia,ideb_anos_iniciais,ideb_anos_finais
         self.assertEqual(args.tamanho_lote, 200)
         self.assertTrue(args.dry_run)
 
-        codigos_32 = ingestao_lote.resolver_filtro_codigos_ibge(args.codigos_ibge)
-        self.assertIsNotNone(codigos_32)
-        self.assertEqual(len(codigos_32), 32)
-        self.assertIn("4209102", codigos_32)
-        self.assertIn("2704302", codigos_32)
+        codigos_33 = ingestao_lote.resolver_filtro_codigos_ibge(args.codigos_ibge)
+        self.assertIsNotNone(codigos_33)
+        self.assertEqual(len(codigos_33), 33)
+        self.assertIn("4209102", codigos_33)
+        self.assertIn("2704302", codigos_33)
 
         self.assertIsNone(ingestao_lote.resolver_filtro_codigos_ibge(None))
         self.assertEqual(

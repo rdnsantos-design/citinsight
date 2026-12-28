@@ -162,7 +162,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "snis_inep",
         "tabela_populacao": False,
         "indicadores": ["COLETA_ESGOTO_PCT", "COBERTURA_AGUA_PCT"],
-        "escopo_observacao": "Carregado para os 10 municípios prioritários da faixa 500k–1M + 2 pares do Sul; demais 21 cidades pendentes de lote SNIS.",
+        "escopo_observacao": "Carregado para os 10 municípios prioritários da faixa 500k–1M + 2 pares do Sul; demais 23 cidades pendentes de lote SNIS.",
     },
     {
         "id": "inep_ideb",
@@ -172,7 +172,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "snis_inep",
         "tabela_populacao": False,
         "indicadores": ["IDEB_ANOS_INICIAIS", "IDEB_ANOS_FINAIS"],
-        "escopo_observacao": "Edições bienais (2019, 2021, 2023 e 2025) das 34 cidades; sem nota onde a rede municipal não tem resultado.",
+        "escopo_observacao": "Edições bienais (2019, 2021, 2023 e 2025) das 35 cidades; sem nota onde a rede municipal não tem resultado.",
     },
     {
         "id": "datasus",
@@ -202,7 +202,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "anatel_redesim",
         "tabela_populacao": False,
         "indicadores": ["ANATEL_SCM_POR_100_HAB", "ANATEL_SMP_POR_100_HAB"],
-        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; expansão para demais 21 cidades pendente.",
+        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; expansão para demais 23 cidades pendente.",
     },
     {
         "id": "redesim",
@@ -212,13 +212,13 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "anatel_redesim",
         "tabela_populacao": False,
         "indicadores": ["REDESIM_TEMPO_ABERTURA_HORAS"],
-        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; expansão para demais 21 cidades pendente.",
+        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; expansão para demais 23 cidades pendente.",
     },
 ]
 
-# Todos os 31 municípios brasileiros na faixa 500 mil – 1 milhão hab. (IBGE Tabela 6579, 2024)
+# Todos os 33 municípios brasileiros na faixa 500 mil – 1 milhão hab. (IBGE Tabela 6579, 2024)
 # + 2 pares regionais do Sul (Blumenau e Caxias do Sul) para preservar o benchmark original.
-# Para as 21 cidades recém-incorporadas à faixa nacional, apenas IBGE + Siconfi fiscal (DCA I-C/I-D)
+# Para as 23 cidades recém-incorporadas à faixa nacional, apenas IBGE + Siconfi fiscal (DCA I-C/I-D)
 # estão preenchidos; indicadores de outras bases permanecem explicitamente `None` (nunca mascarados).
 MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
     {
@@ -371,7 +371,7 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
             "REDESIM_TEMPO_ABERTURA_HORAS": 16.9,
         },
     },
-    # --- Demais 21 municípios brasileiros na faixa 500 mil – 1 milhão hab. (IBGE 2024 + Siconfi DCA 2023) ---
+    # --- Demais 23 municípios brasileiros na faixa 500 mil – 1 milhão hab. (IBGE 2024 + Siconfi DCA 2023) ---
     {
         "codigo_ibge": "2704302",
         "nome": "Maceió",
@@ -530,6 +530,14 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "uf": "RO",
         "is_principal": False,
         "populacao_2024": 514873,
+        "medicoes": {},
+    },
+    {
+        "codigo_ibge": "3549805",
+        "nome": "São José do Rio Preto",
+        "uf": "SP",
+        "is_principal": False,
+        "populacao_2024": 501597,
         "medicoes": {},
     },
     {

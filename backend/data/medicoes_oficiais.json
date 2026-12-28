@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-25",
+ "coletado_em": "2026-12-28",
  "fontes": {
   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
    "fonte": "Siconfi (DCA 2023, Anexo I-C, receita líquida) + população IBGE 2024",
@@ -899,6 +899,35 @@
     "2021": null,
     "2023": null,
     "2025": 3.7
+   }
+  },
+  "3549805": {
+   "RECEITA_ORCAMENTARIA_PER_CAPITA": {
+    "2023": 5494.67
+   },
+   "DESPESA_EMPENHADA_PER_CAPITA": {
+    "2023": 5935.81
+   },
+   "INVESTIMENTO_PER_CAPITA": {
+    "2023": 584.96
+   },
+   "DESPESA_TI_SUBFUNCAO_126_PER_CAPITA": {
+    "2023": null
+   },
+   "PCT_DESPESA_TI_SUBFUNCAO_126": {
+    "2023": null
+   },
+   "IDEB_ANOS_INICIAIS": {
+    "2019": 6.7,
+    "2021": 6.2,
+    "2023": 6.4,
+    "2025": 6.6
+   },
+   "IDEB_ANOS_FINAIS": {
+    "2019": 4.7,
+    "2021": 4.9,
+    "2023": 4.5,
+    "2025": 4.3
    }
   },
   "1500800": {

@@ -168,7 +168,7 @@ class TestIbgeLocalidadesEJuizDeFora(unittest.TestCase):
         codigos_seed = {m["codigo_ibge"] for m in MUNICIPIOS_PUBLICOS_SEED}
         self.assertNotIn("3136700", codigos_seed)
 
-        # Todos os 34 municípios do seed agora batem 100% com o DV oficial do IBGE
+        # Todos os 35 municípios do seed agora batem 100% com o DV oficial do IBGE
         for mun in MUNICIPIOS_PUBLICOS_SEED:
             cod7 = mun["codigo_ibge"]
             calc7, foi_6 = snis_parser.converter_ibge_6_para_7(cod7[:6])

@@ -574,6 +574,7 @@ const MUNICIPIOS_BASE: MunicipioBase[] = [
     ['3300456', 'Belford Roxo', 'RJ', 518263],
     ['3303302', 'Niterói', 'RJ', 516720],
     ['1100205', 'Porto Velho', 'RO', 514873],
+    ['3549805', 'São José do Rio Preto', 'SP', 501597],
     ['1500800', 'Ananindeua', 'PA', 507838],
     ['3205200', 'Vila Velha', 'ES', 502899],
   ].map(

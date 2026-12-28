@@ -1,4 +1,4 @@
-"""Testes automatizados do PR A — ETL dinâmico IBGE + Siconfi (32/32 + modo sem disco)."""
+"""Testes automatizados do PR A — ETL dinâmico IBGE + Siconfi (33/33 + modo sem disco)."""
 
 from __future__ import annotations
 
@@ -125,21 +125,21 @@ class TestIbgeSiconfiDinamico(unittest.TestCase):
             self.assertGreater(por_cod["2704302"]["pct_despesa_subfuncao_126_ti"], 0)
             self.assertGreater(por_cod["4209102"]["despesa_ti_per_capita"], 0)
 
-    def test_escopo_padrao_32_cidades_500k_1m_coleta_subfuncao_126_sem_disco_no_render(self) -> None:
-        esperados_32 = [
+    def test_escopo_padrao_33_cidades_500k_1m_coleta_subfuncao_126_sem_disco_no_render(self) -> None:
+        esperados_33 = [
             m["codigo_ibge"]
             for m in MUNICIPIOS_PUBLICOS_SEED
             if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
         ]
-        self.assertEqual(len(esperados_32), 32)
-        pops_32 = {
+        self.assertEqual(len(esperados_33), 33)
+        pops_33 = {
             m["codigo_ibge"]: int(m["populacao_2024"])
             for m in MUNICIPIOS_PUBLICOS_SEED
             if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
         }
 
         def fake_pop(cods: list[str], **_kwargs: Any) -> tuple[dict[str, int], dict[str, Any]]:
-            return {c: pops_32[c] for c in cods if c in pops_32}, {"fonte": "mock"}
+            return {c: pops_33[c] for c in cods if c in pops_33}, {"fonte": "mock"}
 
         def fake_siconfi(cod: str, _ano: int, anexo: str, **_kwargs: Any) -> list[dict[str, Any]]:
             return _payload_siconfi_por_anexo(cod, anexo)
@@ -157,15 +157,15 @@ class TestIbgeSiconfiDinamico(unittest.TestCase):
                 os.environ.pop("ETL_SALVAR_DISCO", None)
                 self.assertFalse(ibge_siconfi.deve_salvar_em_disco_padrao())
 
-                # Sem passar codigos_ibge -> deve resolver automaticamente as 32 cidades da faixa 500k–1M
+                # Sem passar codigos_ibge -> deve resolver automaticamente as 33 cidades da faixa 500k–1M
                 res = ibge_siconfi.executar_coleta_ibge_siconfi(
                     ano_referencia=2023,
                     pausa_siconfi_segundos=0.0,
                 )
 
-            self.assertEqual(res["registros"], 32)
-            self.assertEqual(res["cobertura_subfuncao_126"], 32)
-            self.assertEqual(set(res["codigos_coletados"]), set(esperados_32))
+            self.assertEqual(res["registros"], 33)
+            self.assertEqual(res["cobertura_subfuncao_126"], 33)
+            self.assertEqual(set(res["codigos_coletados"]), set(esperados_33))
             self.assertFalse(res["salvou_em_disco"])
             self.assertFalse(pasta_render.exists())
             for row in res["linhas"]:

@@ -198,7 +198,7 @@ def resolver_municipios_alvo(
     Prioridade:
     1. `codigos_ibge` explícitos (qualquer lista de códigos IBGE válidos de 7 dígitos).
     2. Municípios cadastrados no banco (quando `db` é fornecido e possui registros).
-    3. Escopo `faixa_500k_1m` (32 municípios brasileiros de 500 mil – 1 milhão hab.).
+    3. Escopo `faixa_500k_1m` (33 municípios brasileiros de 500 mil – 1 milhão hab.).
     """
     catalogo_seed = _carregar_catalogo_seed()
     municipios_db = _carregar_municipios_do_banco(db)
@@ -243,7 +243,7 @@ def resolver_municipios_alvo(
                 return na_faixa_db
         return municipios_db
 
-    # Fallback sem sessão de banco: usa a faixa nacional 500k–1M (32 cidades).
+    # Fallback sem sessão de banco: usa a faixa nacional 500k–1M (33 cidades).
     return [
         {
             "codigo_ibge": m["codigo_ibge"],
@@ -620,7 +620,7 @@ def executar_coleta_ibge_siconfi(
     """Executa coleta dinâmica IBGE + Siconfi (Anexos I-C, I-D e I-E / Subfunção 126).
 
     - `codigos_ibge`: lista dinâmica de códigos IBGE (7 dígitos). Quando omitida, usa
-      os municípios cadastrados no banco (`db`) ou o escopo `faixa_500k_1m` (32 cidades).
+      os municípios cadastrados no banco (`db`) ou o escopo `faixa_500k_1m` (33 cidades).
     - `salvar_em_disco`: quando `False` (padrão no Render/produção), não toca em
       `dados_brutos/` e devolve os registros estruturados em `resultado["linhas"]` para
       persistência direta no banco de dados.

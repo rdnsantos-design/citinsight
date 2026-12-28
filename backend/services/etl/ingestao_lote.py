@@ -51,7 +51,7 @@ def resolver_filtro_codigos_ibge(codigos_arg: str | None) -> list[str] | None:
     """Interpreta `--codigos-ibge` da CLI.
 
     - `None` ou vazio: sem filtro (processa todos os códigos IBGE encontrados no arquivo).
-    - `faixa_500k_1m`: filtra exatamente para os 32 municípios brasileiros de 500k–1M hab.
+    - `faixa_500k_1m`: filtra exatamente para os 33 municípios brasileiros de 500k–1M hab.
     - Lista separada por vírgula (ex.: `4209102,4205407`): valida códigos de 7 dígitos.
     """
     if codigos_arg is None or not codigos_arg.strip():

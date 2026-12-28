@@ -36,7 +36,7 @@ Também não existem índice de preços, indicadores econômicos (PIB, empresas,
 
 O documento E02-A sugere reaproveitar `medicoes_indicadores` para o valor anual e guardar as ausências à parte. O E02-B pede bruto, dedução, líquido, versão e tipo da receita, o que não cabe nela. Este plano segue o E02-B: a tabela nova é a única origem do número, e `medicoes_indicadores` só recebe uma cópia do indicador quando ele virar meta em Gestão (S4), para não haver dois valores para a mesma coisa.
 
-**Grupo de comparação incompleto.** O cadastro inicial (`MUNICIPIOS_PUBLICOS_SEED`) tem 34 cidades, das quais 32 na faixa de 500 mil a 1 milhão. Falta **São José do Rio Preto (3549805)**. O IBGE confirma 33 cidades em 2024 e em 2025. Os comparativos do CLP e do CSC já usam 33; o Siconfi e "Comparar Cidades" usam 32. O número 32 também está fixo em textos e em `backend/tests/test_etl_silver.py`.
+**Grupo de comparação incompleto (corrigido no PR 1 da S1).** O cadastro inicial (`MUNICIPIOS_PUBLICOS_SEED`) tem 34 cidades, das quais só 32 na faixa de 500 mil a 1 milhão. Falta **São José do Rio Preto (3549805)**. O IBGE confirma 33 cidades em 2024 e em 2025. Os comparativos do CLP e do CSC já usam 33; o Siconfi e "Comparar Cidades" usam 32. O número 32 também está fixo em textos e em `backend/tests/test_etl_silver.py`.
 
 ## 4. Rotas e telas necessárias
 
