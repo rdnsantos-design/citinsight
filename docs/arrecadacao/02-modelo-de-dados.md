@@ -30,11 +30,16 @@ A leitura usa o lote `publicado` de cada conjunto. Voltar atrás é republicar o
 | `conta_codigo` | texto | Código original |
 | `valor_bruto`, `deducao_fundeb`, `outras_deducoes`, `valor_liquido` | numérico, aceita `null` | |
 | `situacao_dado` | texto | `informado`, `nao_informado_na_dca`, `nao_coletado` |
-| `alertas` | texto | Ex.: `variacao_atipica`, `deducao_alta`, `soma_nao_fecha` |
+
+Os alertas (`variacao_atipica`, `deducao_alta`, `soma_nao_fecha`) são calculados na consulta, e não gravados: mudar um limite não exige nova carga.
 
 Chave única: `lote_id + codigo_ibge + periodo + tributo + origem`. O período é texto porque, no PostgreSQL, uma chave com mês `null` aceitaria linhas repetidas.
 
 `TOTAL_IMPOSTOS_TAXAS` é a conta 1.1, impostos, taxas e contribuições de melhoria. **Não inclui a COSIP**, que é contribuição e aparece separada.
+
+### `arrecadacao_populacao`
+
+`lote_id`, `codigo_ibge`, `ano`, `populacao`. Mudança em relação ao plano, que previa usar `populacao_ibge`: a carga do Siconfi lê de lá a população mais recente, e incluir 2025 alteraria os valores por habitante de 2023 já publicados.
 
 ### `indices_precos`
 
@@ -76,7 +81,7 @@ O último dígito da natureza da receita diz a origem: 1 principal; 2, 5 e 6 mul
 | Imóveis e domicílios | Censo e SEFAZ | aproximação ou oficial, conforme a origem |
 | Contribuintes ativos e pagantes | SEFAZ, só totais | oficial interno |
 
-`natureza` vale `oficial`, `aproximacao`, `estimativa` ou `simulacao`, e a tela sempre mostra. A divisão só usa receita e unidade do **mesmo ano**. População continua em `populacao_ibge`.
+`natureza` vale `oficial`, `aproximacao`, `estimativa` ou `simulacao`, e a tela sempre mostra. A divisão só usa receita e unidade do **mesmo ano**. População: `arrecadacao_populacao`.
 
 ## 3. Legislação, alíquotas e vigência (S3: desenho, sem criar agora)
 
@@ -94,4 +99,4 @@ Perfis de empresa, pesos e resultados simulados (`tax_profile`, `reference_weigh
 
 ## 4. Volume
 
-S1: 33 cidades × 7 anos × 7 tributos = 1.617 linhas por lote. MSC mensal: 33 × 12 × 6 tributos × 3 origens = 7.128 linhas por ano. Ambos cabem no banco atual.
+S1: 35 cidades (as 33, Blumenau e Caxias do Sul) × 7 anos × 7 tributos = 1.715 linhas por lote. MSC mensal: 33 × 12 × 6 tributos × 3 origens = 7.128 linhas por ano. Ambos cabem no banco atual.
