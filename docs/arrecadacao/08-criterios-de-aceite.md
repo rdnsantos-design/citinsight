@@ -171,6 +171,6 @@ CP-01: CONFORME. Finalidade P0. Nenhum caso mudou de evidência nesta entrega: s
 - [x] A conta recusa pago maior que devido, base zero, regime especial, arquivo incompleto e coluna fora do contrato, como CPF.
 - [x] Trocar a cidade não exige mudar o código, e nenhum caso de Joinville aparece em outra.
 - [ ] Dados e permissões separados por cidade. Depende do login por pessoa.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 CP-01: CONFORME. Finalidade: a matriz e a separação do imposto são P1, complementares; o caso do ISS segue P0. Evidência E1. CP-02: PARCIAL, falta separar dados e permissões por cidade. CP-03: CONFORME no que tem dado público; os modos com pagadores e com regras iguais estão BLOQUEADOS por falta de dado.
