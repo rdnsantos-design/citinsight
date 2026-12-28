@@ -120,8 +120,8 @@ def gerar_divida() -> None:
     _gravar(CAMINHO_DIVIDA, fontes, saida)
 
 
-def _ler_mes(codigo: str, ano: int, mes: int) -> dict[str, list[float] | None] | None:
-    """Receita do mês, ou `None` se a cidade ainda não enviou a matriz."""
+def ler_itens_do_mes(codigo: str, ano: int, mes: int) -> list[dict[str, Any]]:
+    """Linhas de receita da matriz do mês; lista vazia se a cidade ainda não a enviou."""
     itens: list[dict[str, Any]] = []
     while True:
         pagina = _executar_com_retry(
@@ -144,7 +144,12 @@ def _ler_mes(codigo: str, ano: int, mes: int) -> dict[str, list[float] | None] |
         time.sleep(1)
         # As contas vêm em ordem: depois da 6213 não há mais receita.
         if not pagina["hasMore"] or itens[-1]["conta_contabil"] > "6214":
-            return extrair_mes(itens) if itens else None
+            return itens
+
+
+def _ler_mes(codigo: str, ano: int, mes: int) -> dict[str, list[float] | None] | None:
+    itens = ler_itens_do_mes(codigo, ano, mes)
+    return extrair_mes(itens) if itens else None
 
 
 def gerar_mensal(cache: Path) -> None:

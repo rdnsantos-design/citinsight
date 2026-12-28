@@ -35,6 +35,8 @@ export interface ContextoMeta {
   indiceNome?: string;
   /** Indicador medido que a IA pode usar; null quando ainda não há nenhum. */
   indicadorPropostaId?: string | null;
+  /** A meta não é sobre um indicador medido: o formulário não oferece proposta da IA. */
+  semPropostaIa?: boolean;
   scoreAlavancagem?: number;
   statusFepese?: StatusCoberturaOperacional;
   indicesImpactados?: string[];
@@ -369,14 +371,14 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             </p>
           )}
 
-          {!okr && semMedicao && (
+          {!okr && semMedicao && !contexto?.semPropostaIa && (
             <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
               A proposta com IA ainda não está pronta para este indicador, porque falta o valor
               atual com fonte. Você pode escrever a meta à mão.
             </p>
           )}
 
-          {!okr && podeEditar && !semMedicao && (
+          {!okr && podeEditar && !semMedicao && !contexto?.semPropostaIa && (
             <PropostaIA
               key={form.pastaSigla}
               pastaSigla={form.pastaSigla}

@@ -12,6 +12,7 @@
 | Receita por habitante, série | DCA e IBGE | Parcial | Censo quebra a série em 2022; 2023 não tem estimativa | S1 |
 | Joinville x mesmo porte | DCA | Pronto | 32 de 33 na COSIP | S1 |
 | ISS, IPTU, ITBI e taxas | DCA | Pronto | Taxas reúnem cobranças diferentes em cada cidade | S1 |
+| Taxas por tipo | DCA e MSC | Pronto | Só desde 2022, quando os códigos mudaram; 11 de 33 cidades informam o lixo como taxa | Investigações |
 | IRRF | DCA | Pronto | Só contexto | S1 |
 | COSIP, bruto e líquido | DCA | Pronto | Deduções muito diferentes entre cidades | S1 |
 | Fontes e qualidade | Lote de coleta | Pronto | | S1 |
@@ -23,6 +24,7 @@
 | Receita sobre o PIB | IBGE | Pronto | PIB sai com cerca de dois anos de atraso | S2 |
 | Receita por estabelecimento ou pessoa ocupada | CEMPRE | Pronto | Aproximação, não contribuinte | S2 |
 | Alíquota informada de ISS | NFS-e | Parcial, na tela | 24 de 33 cidades no cadastro, 22 com lista em vigor; não prova a lei; quase nada cobre 2025 inteiro | S3 |
+| Alíquota informada no estado e no país | NFS-e | Pronto | 5.264 cidades com lista; 2.416 repetem a mesma alíquota | Investigações |
 | Alíquota legal com vigência | Leis municipais | Falta | Pesquisa lei a lei | S3 |
 | Valor e tipo das taxas | Leis municipais | Falta | Idem | S3 |
 | Lançado, pago, inadimplência, isenção | SEFAZ | Falta | Só totais, sem contribuinte | S4 |

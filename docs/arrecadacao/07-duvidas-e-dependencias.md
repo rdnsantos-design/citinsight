@@ -42,6 +42,8 @@ Quem decide: **Rodrigo** (rumo do produto), **Metodologia** (especificação fei
 | P-09 | Totais de lançado, pago, inadimplência, isenção e contribuintes ativos | SEFAZ | S4 |
 | P-10 | Efeito do IBS: ISS reduzido de 2029 a 2032 e extinto em 2033 (EC 132/2023) | Metodologia e PGM | Horizonte das simulações |
 
+Desde 28/12/2026, dado que só a Prefeitura tem aparece como lacuna no caso e não trava o trabalho.
+
 ## 4. O que não se pode concluir com os dados atuais
 
 - Que Joinville é mais ou menos eficiente na cobrança.

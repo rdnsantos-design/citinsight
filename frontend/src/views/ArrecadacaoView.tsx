@@ -11,9 +11,11 @@ import { AliquotasArrecadacao } from '../components/arrecadacao/AliquotasArrecad
 import { CompararArrecadacao } from '../components/arrecadacao/CompararArrecadacao';
 import { EconomiaArrecadacao } from '../components/arrecadacao/EconomiaArrecadacao';
 import { EvolucaoArrecadacao } from '../components/arrecadacao/EvolucaoArrecadacao';
+import { InvestigacoesArrecadacao } from '../components/arrecadacao/InvestigacoesArrecadacao';
 import { MensalArrecadacao } from '../components/arrecadacao/MensalArrecadacao';
 import { QualidadeArrecadacao } from '../components/arrecadacao/QualidadeArrecadacao';
 import { ResumoArrecadacao } from '../components/arrecadacao/ResumoArrecadacao';
+import { PRIMEIRO_ANO_TAXAS, TaxasArrecadacao } from '../components/arrecadacao/TaxasArrecadacao';
 import { CARTAO, SemResposta, Selecao } from '../components/arrecadacao/comuns';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import {
@@ -24,7 +26,15 @@ import {
   type Tributo,
 } from '../services/arrecadacaoApi';
 
-type Aba = 'resumo' | 'mensal' | 'evolucao' | 'comparar' | 'economia' | 'aliquotas' | 'qualidade';
+type Aba =
+  | 'resumo'
+  | 'mensal'
+  | 'evolucao'
+  | 'comparar'
+  | 'economia'
+  | 'aliquotas'
+  | 'investigacoes'
+  | 'qualidade';
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: 'resumo', label: 'Resumo' },
@@ -33,6 +43,7 @@ const ABAS: { id: Aba; label: string }[] = [
   { id: 'comparar', label: 'Comparar' },
   { id: 'economia', label: 'Economia' },
   { id: 'aliquotas', label: 'Alíquotas' },
+  { id: 'investigacoes', label: 'Investigações' },
   { id: 'qualidade', label: 'Fontes e qualidade' },
 ];
 // Anos do arquivo oficial. O servidor recusa um ano sem dados.
@@ -152,7 +163,12 @@ const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba 
         </p>
       ) : (
         <>
-          {aba === 'resumo' && <ResumoArrecadacao filtros={{ ...filtros, ano }} />}
+          {aba === 'resumo' && (
+            <>
+              <ResumoArrecadacao filtros={{ ...filtros, ano }} />
+              {ano >= PRIMEIRO_ANO_TAXAS && <TaxasArrecadacao filtros={{ ...filtros, ano }} />}
+            </>
+          )}
           {aba === 'mensal' && (
             <MensalArrecadacao
               filtros={filtros}
@@ -183,6 +199,7 @@ const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba 
           )}
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
           {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
+          {aba === 'investigacoes' && <InvestigacoesArrecadacao filtros={filtros} />}
           {aba === 'qualidade' && <QualidadeArrecadacao filtros={filtros} />}
         </>
       )}

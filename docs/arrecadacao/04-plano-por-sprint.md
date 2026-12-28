@@ -46,6 +46,17 @@ Pedida por Rodrigo em 28/12/2026, com a tela de alíquotas logo depois.
 
 Um PR, só de leitura, sem banco. Usa o cadastro nacional da NFS-e de 03/09/2026: 22 das 33 cidades têm lista em vigor. Mostra a alíquota de cada um dos 199 serviços ao lado da mediana, as mudanças de Joinville desde 2017 e uma conta de equilíbrio marcada como simulação. A conferência lei a lei segue na S3.
 
+## Investigações (primeira parte da S4, só com dados públicos)
+
+Pedido de Rodrigo em 28/12/2026: avançar sem depender de dado da Prefeitura, deixar em Gestão o que é de Gestão e procurar melhorias por processo, gestão, treinamento ou ferramenta. Rever uma alíquota muito abaixo do país, sem justificativa econômica, continua possível.
+
+- **Resumo:** taxas separadas entre fiscalização e serviços, com o aviso sobre o lixo cobrado como tarifa e o pico do segundo semestre de 2025.
+- **Alíquotas:** cada serviço ao lado de Santa Catarina (293 cidades) e do Brasil (5.264), com e sem as que repetem a mesma alíquota.
+- **Investigações:** sete casos de Joinville, com situação, números, explicações possíveis, o que falta saber, próximo passo e caminhos usados em outras cidades.
+- **Ligação com Gestão:** o caso abre o formulário de metas já preenchido. Nada é gravado sem a confirmação da pessoa.
+- **IA:** o consultor da SEFAZ recebe os casos e explica. Não decide, não muda a situação e não cria meta.
+- **Fora daqui:** o valor de cada taxa em outras cidades é pesquisa lei a lei, em tarefa própria.
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |

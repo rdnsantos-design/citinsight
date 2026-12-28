@@ -305,6 +305,17 @@ export interface AliquotasIss {
     por_aliquota: { aliquota: number; cidades: string[] }[];
     ausentes: { cidade: string; motivo: string }[];
   };
+  /** Estado da cidade, quando há contagem dele, e Brasil. */
+  regioes: {
+    sigla: string;
+    nome: string;
+    cidades: number;
+    repetidas: number;
+    resumo: Record<SituacaoAliquota, number>;
+    mediana: number | null;
+    n: number;
+    por_aliquota: { aliquota: number; cidades: number }[];
+  }[];
   /** Só existe para as cidades com as leis conferidas. */
   historico: {
     base: { ato: string; url: string; aumentos: number };
@@ -318,5 +329,91 @@ export interface AliquotasIss {
       observacao_url: string | null;
     }[];
   } | null;
+  fontes: FonteReceita[];
+}
+
+export type TipoTaxa =
+  | 'fiscalizacao'
+  | 'inspecao'
+  | 'sanitaria'
+  | 'ambiental'
+  | 'servicos'
+  | 'residuos';
+
+export interface TaxasPorTipo {
+  ano: number;
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  tipos: (MedidaComparada & {
+    tipo: TipoTaxa;
+    nome: string;
+    /** Conta que já contém esta: as duas não se somam. */
+    dentro_de: TipoTaxa | null;
+    total: number | null;
+  })[];
+  lixo: { cidades: number; N: number; cidade_informa: boolean };
+  historico: { ano: number; fiscalizacao: number | null; servicos: number | null }[];
+  /** Vazio nas cidades sem a matriz mensal coletada. */
+  semestres: {
+    ano: number;
+    semestre: 1 | 2;
+    ate: number;
+    inspecao: number;
+    fiscalizacao: number;
+    servicos: number;
+  }[];
+  fontes: FonteReceita[];
+}
+
+export type SituacaoCaso = 'em_investigacao' | 'falta_dado' | 'causa_confirmada' | 'descartado';
+
+export interface CasoArrecadacao {
+  id: string;
+  titulo: string;
+  situacao: SituacaoCaso;
+  pergunta: string;
+  numeros: (MedidaComparada & {
+    nome: string;
+    unidade: 'reais' | 'pct' | 'numero';
+    ano: number;
+  })[];
+  explicacoes: { texto: string; apoio: 'tem_indicio' | 'sem_dado' }[];
+  falta: string[];
+  proximo_passo: string;
+  caminhos: {
+    tipo: 'processo' | 'gestao' | 'treinamento' | 'ferramenta';
+    texto: string;
+    fonte?: string;
+    url?: string;
+  }[];
+  cuidado?: string;
+  meta: { objetivo: string; resultados: string[] } | null;
+}
+
+export interface AliquotasARever {
+  data_do_cadastro: string;
+  distancia_minima: number;
+  cidades_grupo: number;
+  cidades_estado: number;
+  cidades_pais: number;
+  servicos: {
+    codigo: string;
+    nome: string;
+    aliquota: number;
+    mediana_grupo: number;
+    mediana_estado: number;
+    mediana_pais: number;
+    /** O ISS é pago onde a obra acontece, e não na sede da empresa. */
+    pago_no_local: boolean;
+  }[];
+}
+
+export interface Investigacoes {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  escrito_em: string;
+  /** Vazio nas cidades sem casos escritos. */
+  casos: CasoArrecadacao[];
+  aliquotas_a_rever: AliquotasARever | null;
   fontes: FonteReceita[];
 }

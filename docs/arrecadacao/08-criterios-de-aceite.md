@@ -78,4 +78,15 @@
 - [x] As duas leituras, com e sem as cidades que repetem a mesma alíquota, aparecem juntas.
 - [x] As 22 reduções de Joinville explicam toda a diferença entre a lista da LC 484/2017 e o cadastro de 2026.
 - [x] A conta de equilíbrio aparece como simulação, sem recomendar alíquota.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Investigações
+
+- [x] Taxas de fiscalização e de serviços somam o total de taxas; os semestres somam o ano.
+- [x] A coleta de lixo de Joinville aparece sem dado, e não zero.
+- [x] Cada caso mostra ano, mediana e cobertura; com menos de 17 cidades, não há posição.
+- [x] Todo número de outra cidade tem link para a fonte.
+- [x] O que tem indício fica separado do que ainda não tem dado, e nenhum caso está como causa confirmada.
+- [x] A meta só é gravada quando a pessoa confirma no formulário de Gestão.
+- [x] A IA explica sem recomendar aumento ou redução.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.

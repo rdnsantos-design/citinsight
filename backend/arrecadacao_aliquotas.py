@@ -5,6 +5,7 @@ Só leitura. A tela mostra a diferença entre cidades; não diz se a alíquota d
 
 from __future__ import annotations
 
+from collections import Counter
 from statistics import median
 from typing import Any
 
@@ -15,6 +16,7 @@ from .arrecadacao_s2 import _fontes, router
 from .services.arrecadacao_aliquotas import (
     CAMINHO_ALIQUOTAS,
     CAMINHO_MUDANCAS,
+    CAMINHO_REGIOES,
     CAMINHO_SERVICOS,
 )
 from .services.arrecadacao_complementos import ler
@@ -26,14 +28,67 @@ PARTE_REPETIDA = 0.95
 SERVICO_INICIAL = "17.01"
 
 
-def _uma(aliquotas: list[float] | None) -> float | None:
+def uma_aliquota(aliquotas: list[float] | None) -> float | None:
     """A alíquota do serviço, ou nulo quando falta ou quando há mais de uma."""
     return aliquotas[0] if aliquotas and len(aliquotas) == 1 else None
 
 
-def _repete(servicos: dict[str, list[float]]) -> bool:
-    valores = [_uma(v) for v in servicos.values()]
+def repete(servicos: dict[str, list[float]]) -> bool:
+    valores = [uma_aliquota(v) for v in servicos.values()]
     return max(valores.count(v) for v in set(valores)) >= PARTE_REPETIDA * len(valores)
+
+
+def mediana_da_contagem(contagem: dict[str, int]) -> float | None:
+    """Mediana de `{alíquota: quantas cidades}`."""
+    valores = Counter({float(a): n for a, n in contagem.items()})
+    return median(valores.elements()) if valores else None
+
+
+def regioes(uf: str) -> dict[str, dict[str, Any]]:
+    """Brasil e, quando há contagem dele, o estado da cidade."""
+    todas = ler(CAMINHO_REGIOES)["regioes"]
+    return {sigla: todas[sigla] for sigla in (uf, "BR") if sigla in todas}
+
+
+def _comparar_regioes(
+    uf: str, nomes: dict[str, str], atuais: dict[str, list[float]], conjunto: str, servico: str
+) -> list[dict[str, Any]]:
+    """A cidade ao lado do estado e do país: total por situação e o serviço escolhido."""
+    saida = []
+    for sigla, regiao in regioes(uf).items():
+        dados = regiao[conjunto]
+        resumo = {"abaixo": 0, "igual": 0, "acima": 0, "sem_comparacao": 0}
+        for codigo in nomes:
+            resumo[
+                _situacao(
+                    uma_aliquota(atuais.get(codigo)),
+                    mediana_da_contagem(dados["servicos"][codigo]),
+                )
+            ] += 1
+        contagem = dados["servicos"][servico]
+        saida.append(
+            {
+                "sigla": sigla,
+                "nome": regiao["nome"],
+                "cidades": dados["cidades"],
+                "repetidas": regiao["todas"]["cidades"] - regiao["sem_repetidas"]["cidades"],
+                "resumo": resumo,
+                "mediana": mediana_da_contagem(contagem),
+                "n": sum(contagem.values()),
+                "por_aliquota": [
+                    {"aliquota": float(a), "cidades": n} for a, n in contagem.items()
+                ],
+            }
+        )
+    return saida
+
+
+def _situacao(propria: float | None, mediana: float | None) -> str:
+    if propria is None or mediana is None:
+        return "sem_comparacao"
+    if propria == mediana:
+        return "igual"
+    return "abaixo" if propria < mediana else "acima"
 
 
 def _comparar(
@@ -43,15 +98,10 @@ def _comparar(
     lista = []
     resumo = {"abaixo": 0, "igual": 0, "acima": 0, "sem_comparacao": 0}
     for codigo, nome in nomes.items():
-        valores = [a for v in grupo.values() if (a := _uma(v.get(codigo))) is not None]
-        propria = _uma(atuais.get(codigo))
+        valores = [a for v in grupo.values() if (a := uma_aliquota(v.get(codigo))) is not None]
+        propria = uma_aliquota(atuais.get(codigo))
         mediana = median(valores) if valores else None
-        if propria is None or mediana is None:
-            situacao = "sem_comparacao"
-        elif propria == mediana:
-            situacao = "igual"
-        else:
-            situacao = "abaixo" if propria < mediana else "acima"
+        situacao = _situacao(propria, mediana)
         resumo[situacao] += 1
         lista.append(
             {
@@ -81,7 +131,7 @@ def _mudancas(codigo: str, nomes: dict[str, str], atuais: dict[str, list[float]]
                         "codigo": s,
                         "nome": nomes[s],
                         "antes": anteriores[s],
-                        "depois": _uma(atuais.get(s)),
+                        "depois": uma_aliquota(atuais.get(s)),
                     }
                     for s in m["servicos"]
                 ],
@@ -111,7 +161,7 @@ def aliquotas(
 
     completas = {c: v for c, v in doc["cidades"].items() if len(v) >= MINIMO_DE_SERVICOS}
     com_cadastro = {c: completas[c] for c in consulta.grupo if c in completas}
-    repetidas = [c for c, v in com_cadastro.items() if _repete(v)]
+    repetidas = [c for c, v in com_cadastro.items() if repete(v)]
     variadas = {c: v for c, v in com_cadastro.items() if c not in repetidas}
     do_grupo = com_cadastro if incluir_repetidas else variadas
     atuais = completas.get(consulta.codigo_base, {})
@@ -122,7 +172,7 @@ def aliquotas(
     por_aliquota: dict[float, list[str]] = {}
     sem_uma = []
     for codigo, servicos in do_grupo.items():
-        aliquota = _uma(servicos.get(servico))
+        aliquota = uma_aliquota(servicos.get(servico))
         if aliquota is None:
             sem_uma.append(
                 {
@@ -166,6 +216,13 @@ def aliquotas(
             ],
             "ausentes": sorted(sem_uma, key=lambda x: x["cidade"]),
         },
+        "regioes": _comparar_regioes(
+            cidades[consulta.codigo_base].uf,
+            nomes,
+            atuais,
+            "todas" if incluir_repetidas else "sem_repetidas",
+            servico,
+        ),
         "historico": _mudancas(consulta.codigo_base, nomes, atuais),
         "fontes": _fontes(CAMINHO_ALIQUOTAS),
     }

@@ -34,10 +34,12 @@ URL_AGREGADOS = "https://servicodados.ibge.gov.br/api/v3/agregados"
 ANOS_ESTIMATIVA = (2019, 2020, 2021, 2024, 2025)
 
 
-def _series_ibge(caminho: str, localidades: str) -> dict[str, dict[str, str]]:
+def _series_ibge(
+    caminho: str, localidades: str, filtros: dict[str, str] | None = None
+) -> dict[str, dict[str, str]]:
     dados = _executar_com_retry(
         lambda: _http_get_json(
-            f"{URL_AGREGADOS}/{caminho}", {"localidades": localidades}, timeout=60
+            f"{URL_AGREGADOS}/{caminho}", {"localidades": localidades, **(filtros or {})}, timeout=60
         ),
         contexto=f"IBGE {caminho}",
     )

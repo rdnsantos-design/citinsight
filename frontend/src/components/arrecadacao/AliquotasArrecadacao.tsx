@@ -21,6 +21,63 @@ const SITUACOES: { id: SituacaoAliquota; nome: string }[] = [
   { id: 'igual', nome: 'Na mediana' },
 ];
 
+const inteiro = (n: number) => n.toLocaleString('pt-BR');
+
+/** O mesmo serviço nas cidades do estado e do país, em número de cidades por alíquota. */
+const EstadoEPais: React.FC<{ dados: AliquotasIss }> = ({ dados }) => {
+  const propria = dados.servicos.find((s) => s.codigo === dados.escolhido.codigo)?.aliquota ?? null;
+  return (
+    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-slate-200 pt-5">
+      {dados.regioes.map((r) => {
+        // As alíquotas com casas quebradas são raras: aparecem juntas, para a lista ficar legível.
+        const comuns = r.por_aliquota.filter(
+          (p) => p.cidades / r.n >= 0.01 || p.aliquota === propria
+        );
+        const outras = r.n - comuns.reduce((soma, p) => soma + p.cidades, 0);
+        const maior = Math.max(1, ...comuns.map((p) => p.cidades));
+        return (
+          <div key={r.sigla}>
+            <h3 className="text-sm font-semibold text-slate-900">{r.nome}</h3>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Mediana: <strong>{percentual(r.mediana)}</strong>, com {inteiro(r.n)} cidades.
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              {comuns.map((p) => (
+                <li
+                  key={p.aliquota}
+                  className="grid grid-cols-[3rem_1fr] items-center gap-x-3 text-xs"
+                >
+                  <span className="font-semibold tabular-nums text-slate-900">
+                    {percentual(p.aliquota)}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={`h-3 rounded-r ${
+                        p.aliquota === propria ? 'bg-teal-700' : 'bg-slate-400'
+                      }`}
+                      style={{ width: `${(p.cidades / maior) * 65}%` }}
+                      aria-hidden="true"
+                    />
+                    <span className="text-slate-600 whitespace-nowrap">
+                      {inteiro(p.cidades)}
+                      {p.aliquota === propria && `, como ${dados.cidade.nome}`}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {outras > 0 && (
+              <p className="mt-1.5 text-xs text-slate-500">
+                Outras alíquotas: {inteiro(outras)} {outras === 1 ? 'cidade' : 'cidades'}.
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Historico: React.FC<{ dados: AliquotasIss }> = ({ dados }) => {
   const { historico, cidade } = dados;
   if (!historico) return null;
@@ -168,7 +225,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
         <section className={CARTAO}>
           <h2 className="text-base font-semibold text-slate-900">{atual.nome}</h2>
           <p className="mt-1 text-sm text-slate-700">
-            {cidade.nome}: <strong>{percentual(atual.aliquota)}</strong>. Mediana do grupo:{' '}
+            {cidade.nome}: <strong>{percentual(atual.aliquota)}</strong>. Mediana do grupo escolhido:{' '}
             <strong>{percentual(atual.mediana)}</strong>, com {atual.n} de {dados.N} cidades.
           </p>
           <ul className="mt-4 space-y-3">
@@ -211,6 +268,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
               </ul>
             </details>
           )}
+          <EstadoEPais dados={dados} />
         </section>
       )}
 
@@ -245,9 +303,25 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
                     <td className="py-2 pl-2">{resumo[c.id].acima}</td>
                   </tr>
                 ))}
+                {dados.regioes.map((r) => (
+                  <tr key={r.sigla}>
+                    <th className="py-2 pr-3 text-left font-[inherit]">
+                      {r.nome} ({inteiro(r.cidades)}
+                      {conjunto === 'sem_repetidas' && ', sem as que repetem'})
+                    </th>
+                    <td className="py-2 px-2">{r.resumo.abaixo}</td>
+                    <td className="py-2 px-2">{r.resumo.igual}</td>
+                    <td className="py-2 pl-2">{r.resumo.acima}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
+          <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+            No Brasil, {inteiro(dados.regioes.find((r) => r.sigla === 'BR')?.repetidas ?? 0)} cidades
+            repetem a mesma alíquota em quase todos os serviços, a maioria 5%. Escolha
+            &ldquo;{CONJUNTOS[1].nome}&rdquo;, no alto da tela, para ver a comparação sem elas.
+          </p>
           {dados.cidades_repetidas.length > 0 && (
             <p className="mt-2 text-xs text-slate-600 leading-relaxed">
               O resultado depende das cidades que informaram a mesma alíquota em quase todos os

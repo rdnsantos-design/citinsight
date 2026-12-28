@@ -34,3 +34,7 @@ Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (a
 | T-28 | Comparação do acumulado entre cidades até o último mês que ao menos 80% do grupo já enviou; o acumulado da própria cidade vai até o último mês dela | Em 28/12/2026, novembro só tinha 14 de 33 cidades; outubro tem 32 | Proposta |
 | T-29 | Alíquotas em duas leituras: com e sem as 7 cidades que informaram a mesma alíquota em 95% ou mais dos serviços | Com elas, Joinville não fica acima da mediana em nenhum serviço; sem elas, fica em 22. Não há como saber, pelo cadastro, se é a lei ou preenchimento padrão | Proposta |
 | T-30 | Serviço com mais de uma alíquota na mesma cidade fica fora da mediana, com o motivo na tela | Escolher uma delas seria inventar | Proposta |
+| T-31 | Casos de investigação em arquivo do repositório, com números calculados pelo servidor. Um teste avisa se o dado mudar a ponto de contrariar o texto | Texto é interpretação e precisa de revisão; número não pode ser digitado | Proposta |
+| T-32 | Lista de alíquotas a rever: pelo menos 2 pontos abaixo da mediana do país, abaixo também do estado e do grupo, e sem mudança desde 2017 | Triagem simples e à vista na tela. Não é recomendação de aumento | Proposta |
+| T-33 | Medianas do estado e do país guardadas como contagem de cidades por alíquota, e não cidade a cidade | O cadastro completo é grande; a contagem basta para a mediana e o gráfico | Proposta |
+| T-34 | Peso dos setores na economia usa o PIB de 2021 | O IBGE ainda não abriu 2022 e 2023 por setor nas cidades | Proposta |

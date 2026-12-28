@@ -1,0 +1,227 @@
+{
+ "coletado_em": "2026-12-28",
+ "fontes": {
+  "CEMPRE": {
+   "fonte": "IBGE (Cadastro Central de Empresas, Tabela 9510)",
+   "url": "https://sidra.ibge.gov.br/tabela/9510"
+  },
+  "PIB": {
+   "fonte": "IBGE (PIB dos Municípios, Tabela 5938)",
+   "url": "https://sidra.ibge.gov.br/tabela/5938"
+  }
+ },
+ "ano_setores": 2024,
+ "ano_pib": 2021,
+ "cidades": {
+  "4209102": {
+   "construcao": {"estabelecimentos": 4789, "pessoas_ocupadas": 14395},
+   "imobiliarias": {"estabelecimentos": 2243, "pessoas_ocupadas": 5081},
+   "seguros_e_corretagem": {"estabelecimentos": 484, "pessoas_ocupadas": 1855},
+   "valor_adicionado": {"total": 33662189000, "industria": 11937738000, "servicos_privados": 18178228000}
+  },
+  "4205407": {
+   "construcao": {"estabelecimentos": 4074, "pessoas_ocupadas": 14364},
+   "imobiliarias": {"estabelecimentos": 4058, "pessoas_ocupadas": 8597},
+   "seguros_e_corretagem": {"estabelecimentos": 767, "pessoas_ocupadas": 2779},
+   "valor_adicionado": {"total": 19824084000, "industria": 1668679000, "servicos_privados": 15084989000}
+  },
+  "4113700": {
+   "construcao": {"estabelecimentos": 3321, "pessoas_ocupadas": 14684},
+   "imobiliarias": {"estabelecimentos": 2480, "pessoas_ocupadas": 5878},
+   "seguros_e_corretagem": {"estabelecimentos": 539, "pessoas_ocupadas": 1269},
+   "valor_adicionado": {"total": 20564263000, "industria": 4346561000, "servicos_privados": 12880750000}
+  },
+  "3549904": {
+   "construcao": {"estabelecimentos": 3020, "pessoas_ocupadas": 15196},
+   "imobiliarias": {"estabelecimentos": 1472, "pessoas_ocupadas": 3351},
+   "seguros_e_corretagem": {"estabelecimentos": 571, "pessoas_ocupadas": 2979},
+   "valor_adicionado": {"total": 38827489000, "industria": 16459171000, "servicos_privados": 19457996000}
+  },
+  "3552205": {
+   "construcao": {"estabelecimentos": 3946, "pessoas_ocupadas": 14839},
+   "imobiliarias": {"estabelecimentos": 1898, "pessoas_ocupadas": 4497},
+   "seguros_e_corretagem": {"estabelecimentos": 575, "pessoas_ocupadas": 1595},
+   "valor_adicionado": {"total": 35129681000, "industria": 11416524000, "servicos_privados": 20709422000}
+  },
+  "3543402": {
+   "construcao": {"estabelecimentos": 4426, "pessoas_ocupadas": 19650},
+   "imobiliarias": {"estabelecimentos": 2759, "pessoas_ocupadas": 6892},
+   "seguros_e_corretagem": {"estabelecimentos": 1037, "pessoas_ocupadas": 2646},
+   "valor_adicionado": {"total": 35032882000, "industria": 5374493000, "servicos_privados": 26672691000}
+  },
+  "3170206": {
+   "construcao": {"estabelecimentos": 5291, "pessoas_ocupadas": 18259},
+   "imobiliarias": {"estabelecimentos": 2049, "pessoas_ocupadas": 5273},
+   "seguros_e_corretagem": {"estabelecimentos": 639, "pessoas_ocupadas": 2087},
+   "valor_adicionado": {"total": 33830279000, "industria": 10480987000, "servicos_privados": 19165044000}
+  },
+  "3136702": {
+   "construcao": {"estabelecimentos": 1988, "pessoas_ocupadas": 10944},
+   "imobiliarias": {"estabelecimentos": 1298, "pessoas_ocupadas": 3040},
+   "seguros_e_corretagem": {"estabelecimentos": 275, "pessoas_ocupadas": 832},
+   "valor_adicionado": {"total": 17440025000, "industria": 4526246000, "servicos_privados": 10190643000}
+  },
+  "5002704": {
+   "construcao": {"estabelecimentos": 4007, "pessoas_ocupadas": 19163},
+   "imobiliarias": {"estabelecimentos": 1672, "pessoas_ocupadas": 4031},
+   "seguros_e_corretagem": {"estabelecimentos": 702, "pessoas_ocupadas": 1489},
+   "valor_adicionado": {"total": 29974139000, "industria": 4733467000, "servicos_privados": 17725191000}
+  },
+  "2800308": {
+   "construcao": {"estabelecimentos": 2215, "pessoas_ocupadas": 17146},
+   "imobiliarias": {"estabelecimentos": 1193, "pessoas_ocupadas": 3300},
+   "seguros_e_corretagem": {"estabelecimentos": 389, "pessoas_ocupadas": 1407},
+   "valor_adicionado": {"total": 16049035000, "industria": 1850431000, "servicos_privados": 10683342000}
+  },
+  "2704302": {
+   "construcao": {"estabelecimentos": 2624, "pessoas_ocupadas": 23000},
+   "imobiliarias": {"estabelecimentos": 1370, "pessoas_ocupadas": 5807},
+   "seguros_e_corretagem": {"estabelecimentos": 390, "pessoas_ocupadas": 1063},
+   "valor_adicionado": {"total": 23180286000, "industria": 4406294000, "servicos_privados": 14292783000}
+  },
+  "3304904": {
+   "construcao": {"estabelecimentos": 1608, "pessoas_ocupadas": 9409},
+   "imobiliarias": {"estabelecimentos": 294, "pessoas_ocupadas": 736},
+   "seguros_e_corretagem": {"estabelecimentos": 214, "pessoas_ocupadas": 331},
+   "valor_adicionado": {"total": 18481323000, "industria": 2003953000, "servicos_privados": 8725171000}
+  },
+  "2211001": {
+   "construcao": {"estabelecimentos": 2950, "pessoas_ocupadas": 20040},
+   "imobiliarias": {"estabelecimentos": 823, "pessoas_ocupadas": 2385},
+   "seguros_e_corretagem": {"estabelecimentos": 399, "pessoas_ocupadas": 3040},
+   "valor_adicionado": {"total": 20615666000, "industria": 3540780000, "servicos_privados": 12461692000}
+  },
+  "2507507": {
+   "construcao": {"estabelecimentos": 6885, "pessoas_ocupadas": 21897},
+   "imobiliarias": {"estabelecimentos": 1730, "pessoas_ocupadas": 4309},
+   "seguros_e_corretagem": {"estabelecimentos": 555, "pessoas_ocupadas": 1233},
+   "valor_adicionado": {"total": 18719277000, "industria": 3251253000, "servicos_privados": 11135922000}
+  },
+  "3301702": {
+   "construcao": {"estabelecimentos": 1541, "pessoas_ocupadas": 7673},
+   "imobiliarias": {"estabelecimentos": 315, "pessoas_ocupadas": 922},
+   "seguros_e_corretagem": {"estabelecimentos": 163, "pessoas_ocupadas": 352},
+   "valor_adicionado": {"total": 44333354000, "industria": 14779160000, "servicos_privados": 22667493000}
+  },
+  "3303500": {
+   "construcao": {"estabelecimentos": 1162, "pessoas_ocupadas": 4667},
+   "imobiliarias": {"estabelecimentos": 297, "pessoas_ocupadas": 837},
+   "seguros_e_corretagem": {"estabelecimentos": 205, "pessoas_ocupadas": 473},
+   "valor_adicionado": {"total": 16072310000, "industria": 1523118000, "servicos_privados": 8460464000}
+  },
+  "3548708": {
+   "construcao": {"estabelecimentos": 2459, "pessoas_ocupadas": 13483},
+   "imobiliarias": {"estabelecimentos": 1342, "pessoas_ocupadas": 3215},
+   "seguros_e_corretagem": {"estabelecimentos": 868, "pessoas_ocupadas": 3606},
+   "valor_adicionado": {"total": 46541309000, "industria": 13216248000, "servicos_privados": 29662760000}
+  },
+  "2408102": {
+   "construcao": {"estabelecimentos": 3625, "pessoas_ocupadas": 21650},
+   "imobiliarias": {"estabelecimentos": 1589, "pessoas_ocupadas": 4456},
+   "seguros_e_corretagem": {"estabelecimentos": 574, "pessoas_ocupadas": 1342},
+   "valor_adicionado": {"total": 20775502000, "industria": 2556518000, "servicos_privados": 13347894000}
+  },
+  "3547809": {
+   "construcao": {"estabelecimentos": 2960, "pessoas_ocupadas": 14965},
+   "imobiliarias": {"estabelecimentos": 1427, "pessoas_ocupadas": 3386},
+   "seguros_e_corretagem": {"estabelecimentos": 1000, "pessoas_ocupadas": 2339},
+   "valor_adicionado": {"total": 27925688000, "industria": 7782625000, "servicos_privados": 17322922000}
+  },
+  "3534401": {
+   "construcao": {"estabelecimentos": 2161, "pessoas_ocupadas": 9004},
+   "imobiliarias": {"estabelecimentos": 786, "pessoas_ocupadas": 1867},
+   "seguros_e_corretagem": {"estabelecimentos": 518, "pessoas_ocupadas": 2980},
+   "valor_adicionado": {"total": 66916874000, "industria": 4963982000, "servicos_privados": 58664576000}
+  },
+  "2607901": {
+   "construcao": {"estabelecimentos": 874, "pessoas_ocupadas": 5742},
+   "imobiliarias": {"estabelecimentos": 304, "pessoas_ocupadas": 1013},
+   "seguros_e_corretagem": {"estabelecimentos": 99, "pessoas_ocupadas": 229},
+   "valor_adicionado": {"total": 12825773000, "industria": 2312757000, "servicos_privados": 7568042000}
+  },
+  "5103403": {
+   "construcao": {"estabelecimentos": 4142, "pessoas_ocupadas": 16930},
+   "imobiliarias": {"estabelecimentos": 1505, "pessoas_ocupadas": 3298},
+   "seguros_e_corretagem": {"estabelecimentos": 736, "pessoas_ocupadas": 1773},
+   "valor_adicionado": {"total": 24780532000, "industria": 4673683000, "servicos_privados": 15660070000}
+  },
+  "2910800": {
+   "construcao": {"estabelecimentos": 1745, "pessoas_ocupadas": 11033},
+   "imobiliarias": {"estabelecimentos": 882, "pessoas_ocupadas": 2192},
+   "seguros_e_corretagem": {"estabelecimentos": 213, "pessoas_ocupadas": 530},
+   "valor_adicionado": {"total": 14310191000, "industria": 3699325000, "servicos_privados": 8594182000}
+  },
+  "3118601": {
+   "construcao": {"estabelecimentos": 1793, "pessoas_ocupadas": 9046},
+   "imobiliarias": {"estabelecimentos": 855, "pessoas_ocupadas": 2308},
+   "seguros_e_corretagem": {"estabelecimentos": 307, "pessoas_ocupadas": 583},
+   "valor_adicionado": {"total": 29628361000, "industria": 9128035000, "servicos_privados": 17512659000}
+  },
+  "3205002": {
+   "construcao": {"estabelecimentos": 1864, "pessoas_ocupadas": 20249},
+   "imobiliarias": {"estabelecimentos": 518, "pessoas_ocupadas": 1172},
+   "seguros_e_corretagem": {"estabelecimentos": 112, "pessoas_ocupadas": 313},
+   "valor_adicionado": {"total": 28808111000, "industria": 13151398000, "servicos_privados": 13219110000}
+  },
+  "5201405": {
+   "construcao": {"estabelecimentos": 2139, "pessoas_ocupadas": 14151},
+   "imobiliarias": {"estabelecimentos": 375, "pessoas_ocupadas": 802},
+   "seguros_e_corretagem": {"estabelecimentos": 146, "pessoas_ocupadas": 289},
+   "valor_adicionado": {"total": 14411257000, "industria": 3572576000, "servicos_privados": 8176960000}
+  },
+  "3301009": {
+   "construcao": {"estabelecimentos": 1247, "pessoas_ocupadas": 5785},
+   "imobiliarias": {"estabelecimentos": 329, "pessoas_ocupadas": 846},
+   "seguros_e_corretagem": {"estabelecimentos": 110, "pessoas_ocupadas": 225},
+   "valor_adicionado": {"total": 35749766000, "industria": 20380240000, "servicos_privados": 10854517000}
+  },
+  "3300456": {
+   "construcao": {"estabelecimentos": 429, "pessoas_ocupadas": 1302},
+   "imobiliarias": {"estabelecimentos": 37, "pessoas_ocupadas": 62},
+   "seguros_e_corretagem": {"estabelecimentos": 35, "pessoas_ocupadas": 82},
+   "valor_adicionado": {"total": 7801327000, "industria": 1047938000, "servicos_privados": 3073705000}
+  },
+  "3303302": {
+   "construcao": {"estabelecimentos": 2420, "pessoas_ocupadas": 13676},
+   "imobiliarias": {"estabelecimentos": 1299, "pessoas_ocupadas": 3411},
+   "seguros_e_corretagem": {"estabelecimentos": 823, "pessoas_ocupadas": 1666},
+   "valor_adicionado": {"total": 63382953000, "industria": 37156047000, "servicos_privados": 21273203000}
+  },
+  "1100205": {
+   "construcao": {"estabelecimentos": 1238, "pessoas_ocupadas": 5394},
+   "imobiliarias": {"estabelecimentos": 363, "pessoas_ocupadas": 957},
+   "seguros_e_corretagem": {"estabelecimentos": 247, "pessoas_ocupadas": 634},
+   "valor_adicionado": {"total": 17204969000, "industria": 4625035000, "servicos_privados": 7555290000}
+  },
+  "3549805": {
+   "construcao": {"estabelecimentos": 2816, "pessoas_ocupadas": 13751},
+   "imobiliarias": {"estabelecimentos": 1956, "pessoas_ocupadas": 5507},
+   "seguros_e_corretagem": {"estabelecimentos": 575, "pessoas_ocupadas": 1543},
+   "valor_adicionado": {"total": 18571991000, "industria": 2145380000, "servicos_privados": 14508307000}
+  },
+  "1500800": {
+   "construcao": {"estabelecimentos": 935, "pessoas_ocupadas": 5582},
+   "imobiliarias": {"estabelecimentos": 172, "pessoas_ocupadas": 569},
+   "seguros_e_corretagem": {"estabelecimentos": 81, "pessoas_ocupadas": 127},
+   "valor_adicionado": {"total": 7560290000, "industria": 1035308000, "servicos_privados": 4679395000}
+  },
+  "3205200": {
+   "construcao": {"estabelecimentos": 1803, "pessoas_ocupadas": 8757},
+   "imobiliarias": {"estabelecimentos": 1050, "pessoas_ocupadas": 2548},
+   "seguros_e_corretagem": {"estabelecimentos": 374, "pessoas_ocupadas": 812},
+   "valor_adicionado": {"total": 12703670000, "industria": 2493630000, "servicos_privados": 8047895000}
+  },
+  "4202404": {
+   "construcao": {"estabelecimentos": 3007, "pessoas_ocupadas": 10294},
+   "imobiliarias": {"estabelecimentos": 2471, "pessoas_ocupadas": 5991},
+   "seguros_e_corretagem": {"estabelecimentos": 382, "pessoas_ocupadas": 1339},
+   "valor_adicionado": {"total": 17395077000, "industria": 4729190000, "servicos_privados": 10521313000}
+  },
+  "4305108": {
+   "construcao": {"estabelecimentos": 2793, "pessoas_ocupadas": 7586},
+   "imobiliarias": {"estabelecimentos": 1236, "pessoas_ocupadas": 3177},
+   "seguros_e_corretagem": {"estabelecimentos": 385, "pessoas_ocupadas": 915},
+   "valor_adicionado": {"total": 26416748000, "industria": 9594399000, "servicos_privados": 13646712000}
+  }
+ }
+}
