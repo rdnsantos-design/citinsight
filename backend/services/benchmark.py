@@ -48,10 +48,10 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
         "nome": "Cobertura de Esgoto Sanitário",
         "torre": "torre1",
         "base_id": "snis",
-        "ano_competencia_padrao": 2024,
+        "ano_competencia_padrao": 2025,
         "unidade": "%",
         "menor_e_melhor": False,
-        "fonte_padrao": "SINISA, via CLP 2026",
+        "fonte_padrao": "SINISA 2026",
     },
     "IDEB_ANOS_INICIAIS": {
         "nome": "IDEB — Anos Iniciais (Rede Municipal)",

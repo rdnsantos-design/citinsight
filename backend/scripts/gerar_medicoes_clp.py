@@ -21,6 +21,14 @@ from backend.services.receitas_tributarias import CAMINHO_RECEITAS
 
 URL_CLP = "https://plataforma.clp.org.br/ranking-2026"
 
+# O SINISA 2026 traz a mesma medida (IES0001) um ano à frente do CLP.
+CODIGO_ESGOTO = "COLETA_ESGOTO_PCT"
+NOME_ESGOTO_RECENTE = "Esgoto: população atendida pela rede de coleta"
+URL_SINISA = (
+    "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/"
+    "resultados-sinisa/2026"
+)
+
 # código do CitInsight -> nome do indicador na planilha do CLP
 INDICADORES_CLP = {
     "COLETA_ESGOTO_PCT": "Cobertura da coleta de esgoto",
@@ -59,10 +67,30 @@ def incorporar_clp(documento: dict[str, Any]) -> dict[str, Any]:
     return documento
 
 
+def incorporar_esgoto_recente(documento: dict[str, Any]) -> dict[str, Any]:
+    """Acrescenta o ano do SINISA 2026 à coleta de esgoto e guarda o ano que veio do CLP."""
+    recentes = json.loads(
+        SAIDA_CLP.with_name("dadosOficiaisRecentes.json").read_text(encoding="utf-8")
+    )
+    indicador = next(i for i in recentes["indicadores"] if i["nome"] == NOME_ESGOTO_RECENTE)
+    por_ibge = dict(zip((c["ibge"] for c in recentes["cidades"]), indicador["valores"], strict=True))
+    ano = indicador["ano"]
+    fonte = f"SINISA 2026, com dados de {ano}"
+    (ano_clp,) = next(iter(documento["medicoes"].values()))[CODIGO_ESGOTO]
+    documento["fontes"][CODIGO_ESGOTO] = {
+        "fonte": fonte,
+        "fonte_por_ano": {ano_clp: documento["fontes"][CODIGO_ESGOTO]["fonte"], ano: fonte},
+        "url": URL_SINISA,
+    }
+    for ibge, medicoes in documento["medicoes"].items():
+        medicoes[CODIGO_ESGOTO][ano] = por_ibge[ibge]
+    return documento
+
+
 def main() -> None:
     documento = json.loads(CAMINHO_MEDICOES_OFICIAIS.read_text(encoding="utf-8"))
     CAMINHO_MEDICOES_OFICIAIS.write_text(
-        json.dumps(incorporar_clp(documento), ensure_ascii=False, indent=1) + "\n",
+        json.dumps(incorporar_esgoto_recente(incorporar_clp(documento)), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     print(f"{len(documento['populacao'])} municípios atualizados em {CAMINHO_MEDICOES_OFICIAIS}")

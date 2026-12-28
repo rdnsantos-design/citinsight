@@ -453,7 +453,7 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
         self.assertEqual(caj["semaforo_status"], "VERMELHO")
         self.assertEqual(
             caj["semaforo_motivos"],
-            ["Abaixo do alvo: População atendida por coleta de esgoto (25º de 33 cidades, 2024)"],
+            ["Abaixo do alvo: População atendida por coleta de esgoto (25º de 33 cidades, 2025)"],
         )
         self.assertEqual([c["titulo"] for c in painel["top_5_cobrancas"]], ["População atendida por coleta de esgoto"])
 

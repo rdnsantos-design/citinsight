@@ -20,6 +20,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 PLANILHA_CLP = RAIZ / "public/assets/aistudio/CLP_2026_-_Indicadores_-_Detalhamento.csv"
 PLANILHA_IPS = RAIZ / "public/assets/aistudio/IPS_Brasil_2026_-_Tabela_de_Dados_Brasil_c77d938f.csv"
 COMPARATIVO_CSC = RAIZ / "frontend/src/data/csc2026Comparativo.json"
+DADOS_RECENTES = RAIZ / "frontend/src/data/dadosOficiaisRecentes.json"
 # Coluna de origem de cada indicador com comparação.
 COLUNAS_CLP = {
     "sed-educacao-infantil": "Taxa de atendimento - Educação infantil",
@@ -29,9 +30,9 @@ COLUNAS_CLP = {
     "ses-atencao-primaria": "Cobertura da atenção primária",
 }
 COLUNAS_CSC = {
-    "caj-coleta-esgoto": "% da população atendida por coleta e afastamento de esgoto",
     "seprot-populacao-alto-risco": "% da população exposta a alto risco de ameaças naturais",
 }
+COLUNAS_RECENTES = {"caj-coleta-esgoto": "Esgoto: população atendida pela rede de coleta"}
 COLUNAS_IPS = {
     "sas-situacao-de-rua": "Famílias em Situação de Rua",
     "seinfra-energia-com-medidor": "Domicílios com Iluminação Elétrica Adequada",
@@ -115,6 +116,19 @@ class TestCicloOkr(BaseMetasTeste):
                 valores = {n: origem[n] for n in nomes if n in grupo and origem[n] is not None}
                 self._conferir_comparacao(medidos[chave], valores)
 
+    def test_comparacao_do_esgoto_confere_com_o_sinisa(self) -> None:
+        recentes = json.loads(DADOS_RECENTES.read_text(encoding="utf-8"))
+        medidos = {i["id"]: i for i in listar_indicadores("CAJ")}
+        for chave, nome in COLUNAS_RECENTES.items():
+            indicador = next(i for i in recentes["indicadores"] if i["nome"] == nome)
+            valores = {
+                f"{c['nome']} ({c['uf']})": valor
+                for c, valor in zip(recentes["cidades"], indicador["valores"])
+                if c["mesmoPorte"] and valor is not None
+            }
+            self.assertEqual(medidos[chave]["ano"], indicador["ano"])
+            self._conferir_comparacao(medidos[chave], valores)
+
     def test_toda_comparacao_e_conferida_em_algum_teste(self) -> None:
         com_comparacao = {
             i["id"]
@@ -122,7 +136,7 @@ class TestCicloOkr(BaseMetasTeste):
             for i in listar_indicadores(arquivo.stem.upper())
             if i["comparacao"]
         }
-        self.assertEqual(com_comparacao, {*COLUNAS_CLP, *COLUNAS_CSC, *COLUNAS_IPS})
+        self.assertEqual(com_comparacao, {*COLUNAS_CLP, *COLUNAS_CSC, *COLUNAS_IPS, *COLUNAS_RECENTES})
 
     def _conferir_comparacao(self, item, valores) -> None:
         """Refaz posição, mediana, p80 e melhores cidades a partir da planilha de origem."""

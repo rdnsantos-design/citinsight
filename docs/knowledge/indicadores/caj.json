@@ -9,16 +9,16 @@
     "nome": "População atendida por coleta de esgoto",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 41.45,
-    "ano": "2024",
-    "fonte": "SINISA 2024, no Ranking Connected Smart Cities 2026",
+    "valor": 46.44,
+    "ano": "2025",
+    "fonte": "SINISA 2026, com dados de 2025",
     "ficha": "CAJ-02",
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
       "posicao": 25,
       "total": 33,
-      "mediana": 77.83,
-      "p80": 97.57,
+      "mediana": 86.97,
+      "p80": 98.84,
       "melhores": [
         {
           "cidade": "Juiz de Fora (MG)",
@@ -29,8 +29,8 @@
           "valor": 100
         },
         {
-          "cidade": "Osasco (SP)",
-          "valor": 99.81
+          "cidade": "Aracaju (SE)",
+          "valor": 100
         }
       ]
     },
@@ -56,7 +56,7 @@
         "ficha": "CAJ-05"
       }
     ],
-    "observacao": "Usar só a medida do SINISA. O percentual de 52% divulgado em 2026 e o de 66,7% do IPS seguem outras contas e não servem de ponto de partida nem de alvo.",
+    "observacao": "Usar só a medida do SINISA. Em 2024 eram 41,45%. O percentual de 52% divulgado em 2026 e o de 66,7% do IPS seguem outras contas e não servem de ponto de partida nem de alvo.",
     "medida_mensal": { "descricao": "Imóveis ligados à rede de esgoto", "unidade": "imóveis" }
   }
 ]

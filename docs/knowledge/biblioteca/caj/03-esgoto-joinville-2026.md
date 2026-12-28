@@ -13,7 +13,7 @@ palavras: esgoto, obra, ETE Jardim Paraíso, ETE Vila Nova, tratamento, ligaçã
 ---
 
 ## O que a fonte mostra
-- Segundo a notícia, o atendimento com tratamento de esgoto chegou a 52%, contra 40% em 2021. O prefeito espera 75% até 2028. O número comparável com outras cidades é outro: 41,45% de coleta em 2024 (ficha CAJ-02).
+- Segundo a notícia, o atendimento com tratamento de esgoto chegou a 52%, contra 40% em 2021. O prefeito espera 75% até 2028. O número comparável com outras cidades é outro: 46,44% de coleta em 2025 (ficha CAJ-02).
 - A estação Jardim Paraíso custou R$ 26,8 milhões e deve atender cerca de 30 mil moradores. A estação Vila Nova custou R$ 40 milhões e começa com 27 mil pessoas.
 - No entorno do Jardim Paraíso há 62 km de rede instalada. 18 km foram reformados ou trocados e estão em operação, e o resto está sendo recuperado.
 
@@ -25,5 +25,5 @@ palavras: esgoto, obra, ETE Jardim Paraíso, ETE Vila Nova, tratamento, ligaçã
 - São duas frentes: levar rede aos bairros sem coleta e fazer os imóveis que já têm rede na rua se ligarem direito.
 
 ## Limites
-- Os 52% são de divulgação e não seguem a mesma conta do SINISA, que dá 41,45% em 2024 (ficha CAJ-02). Não misturar.
+- Os 52% são de divulgação e não seguem a mesma conta do SINISA, que dá 46,44% em 2025 (ficha CAJ-02). Não misturar.
 - Os números de vistoria são de 2022. Não foi localizado se o subsídio foi implantado nem quantos imóveis seguem sem ligação. Confirmar com a Pasta.
