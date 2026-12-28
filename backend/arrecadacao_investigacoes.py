@@ -47,7 +47,12 @@ from .services.arrecadacao_complementos import (
     CAMINHO_MENSAL,
     ler,
 )
-from .services.arrecadacao_investigacoes import CAMINHO_CASOS, CAMINHO_SETORES, CAMINHO_TAXAS
+from .services.arrecadacao_investigacoes import (
+    CAMINHO_CASOS,
+    CAMINHO_SETORES,
+    CAMINHO_SIMPLES,
+    CAMINHO_TAXAS,
+)
 from .services.clausula_cp01 import (
     IDENTIFICACAO,
     conformidade,
@@ -326,6 +331,35 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
     }
 
 
+def _simples_nacional(consulta: Consulta) -> dict[str, Any]:
+    """Repasse do Simples ao lado do ISS total, nas cidades com o dado. Sem posição nem mediana.
+
+    São duas fontes que não foram conciliadas: não subtrair uma da outra para achar o ISS das
+    empresas fora do Simples.
+    """
+    documento, dados = ler(CAMINHO_SIMPLES), consulta.dados
+    ano = documento["ano"]
+    cidades = []
+    for codigo, meses in documento["cidades"].items():
+        repasse = sum(meses.values())
+        cidades.append(
+            {
+                **consulta.cidade(codigo),
+                "repasse": _r(repasse),
+                "repasse_por_habitante": _r(
+                    repasse / dados.populacao[codigo][dados.ano_populacao(ano)]
+                ),
+                "iss_por_habitante": _r(dados.por_habitante(codigo, ano, "ISS", "liquida")),
+            }
+        )
+    return {
+        "ano": ano,
+        "conferencia": documento["conferencia"],
+        "cidades": sorted(cidades, key=lambda c: -c["repasse_por_habitante"]),
+        "limites": documento["limites"],
+    }
+
+
 def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
     """Os números de cada caso, sempre com ano, mediana, posição e cobertura."""
     consulta, dados, codigo = m.consulta, m.consulta.dados, m.consulta.codigo_base
@@ -464,19 +498,21 @@ def montar(m: Mensal) -> dict[str, Any]:
         "diretriz": IDENTIFICACAO,
         "casos": [],
         "aliquotas_a_rever": None,
+        "simples_nacional": None,
         "fontes": [],
     }
     # Os textos foram escritos para uma cidade. Para outra, não há caso, e não um texto genérico.
     if consulta.codigo_base != documento["cidade"]:
         return resposta
     numeros = _numeros(m)
-    arquivos = (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_SETORES, CAMINHO_ALIQUOTAS)
+    arquivos = (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_SETORES, CAMINHO_SIMPLES, CAMINHO_ALIQUOTAS)
     return {
         **resposta,
         "casos": _casos_conformes(
             [{**caso, "numeros": numeros[caso["id"]]} for caso in documento["casos"]]
         ),
         "aliquotas_a_rever": _aliquotas_a_rever(consulta),
+        "simples_nacional": _simples_nacional(consulta),
         "fontes": [_fonte(consulta.dados), *(f for a in arquivos for f in _fontes(a))],
     }
 
@@ -501,6 +537,7 @@ def casos_para_ia(db: Session) -> dict[str, Any] | None:
     return {
         "grupo": resposta["grupo"]["descricao"],
         "casos": casos,
+        "simples_nacional": resposta["simples_nacional"],
         "aliquotas_a_rever": {
             "data_do_cadastro": rever["data_do_cadastro"],
             "cidades_na_mediana": {

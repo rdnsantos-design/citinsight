@@ -187,6 +187,12 @@
      "apoio": "tem_indicio"
     },
     {
+     "texto": "No Simples Nacional, em que uma tabela do país define quanto a empresa paga, Joinville recebeu em 2025 mais por habitante do que as outras cinco cidades com esse dado. No ISS total por habitante, em que Joinville fica acima da mediana das 33 cidades, três dessas cinco recebem mais. Isso sugere procurar a diferença nas empresas fora do Simples, em geral as maiores.",
+     "apoio": "tem_indicio",
+     "fonte": "Banco do Brasil, demonstrativo de repasses",
+     "url": "https://demonstrativos.apps.bb.com.br/arrecadacao-federal"
+    },
+    {
      "texto": "Parte dos serviços tem alíquota menor do que a mediana do país. Veja o caso das alíquotas.",
      "apoio": "tem_indicio",
      "finalidade": "P2"
@@ -198,6 +204,8 @@
    ],
    "falta": [
     "ISS por serviço em Joinville. Só a Prefeitura tem.",
+    "O repasse do Simples nas outras 27 cidades do mesmo porte. Está no site do Banco do Brasil.",
+    "O ISS separado entre empresas do Simples e as demais. Só a Prefeitura tem.",
     "Quantas empresas emitem nota e não pagam, ou pagam menos do que a nota indica. Só a Prefeitura tem."
    ],
    "proximo_passo": "Procurar o ISS por serviço em relatórios publicados pela Prefeitura. Sem ele, não dá para separar o efeito das alíquotas menores do efeito de serviço não declarado.",
@@ -239,7 +247,7 @@
     "finalidade": "P0",
     "origem": "COMPARACAO",
     "tributo": "ISS",
-    "regime": "Todos, sem separar o Simples",
+    "regime": "Todos; o repasse do Simples aparece à parte em seis cidades",
     "atividade": "Todos os serviços",
     "evidencia": "E1",
     "dimensoes": [
@@ -267,6 +275,12 @@
       "situacao": "falta_dado",
       "evidencia": "E1",
       "motivo": "Primeiro registro com a CP-01."
+     },
+     {
+      "data": "2026-12-28",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "Entrou o repasse do Simples Nacional de seis cidades. É um sinal a mais, e não confirma a causa."
      }
     ]
    }

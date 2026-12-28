@@ -461,6 +461,18 @@ export interface AliquotasARever {
   }[];
 }
 
+/** Repasse do Simples ao lado do ISS total. Poucas cidades: não há posição. */
+export interface SimplesNacional {
+  ano: number;
+  conferencia: string;
+  cidades: (CidadeResumida & {
+    repasse: number;
+    repasse_por_habitante: number;
+    iss_por_habitante: number | null;
+  })[];
+  limites: string[];
+}
+
 export interface Investigacoes {
   cidade: CidadeResumida;
   grupo: GrupoComparacao;
@@ -470,5 +482,7 @@ export interface Investigacoes {
   diretriz?: string;
   casos: CasoArrecadacao[];
   aliquotas_a_rever: AliquotasARever | null;
+  /** Ausente enquanto o servidor publicado for anterior. */
+  simples_nacional?: SimplesNacional | null;
   fontes: FonteReceita[];
 }

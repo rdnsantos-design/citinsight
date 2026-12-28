@@ -83,7 +83,13 @@ PROMPT_INVESTIGACOES = (
     "- Diferença para a mediana não é dinheiro garantido. Não some nem projete ganho.\n"
     "- Diga o ano do número e quantas cidades têm o dado.\n"
     "- Nas alíquotas, cada serviço tem o próprio percentual: confira na lista antes de juntar dois na mesma "
-    "frase. A mediana de cada região usa só as cidades contadas em 'cidades_na_mediana'."
+    "frase. A mediana de cada região usa só as cidades contadas em 'cidades_na_mediana'.\n"
+    "- 'simples_nacional' traz só seis cidades: compare os valores, sem dar posição entre as 33, e não "
+    "subtraia o repasse do ISS total. Diga um dos 'limites' quando usar esse dado.\n"
+    "- Antes de dizer que a cidade está acima ou abaixo da mediana, confira 'valor' e 'mediana' da mesma "
+    "linha em 'numeros'. As seis cidades de 'simples_nacional' não têm mediana.\n"
+    "- Falta de dado aqui não prova nada: não diga que a Prefeitura não tem o dado nem negue o que ele "
+    "mostraria. Diga que não há como saber com a base atual."
 )
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
