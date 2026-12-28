@@ -57,7 +57,7 @@ function loadLocalSnapshot(): CachedSnapshot {
     municipios: MUNICIPIOS_REFERENCIA,
     medicoes: gerarMedicoesCacheLocal(MUNICIPIOS_REFERENCIA),
     syncedAt:
-      'Base aberta consolidada (32 cidades 500k–1M IBGE 2024 · Siconfi · Inep · demais bases a confirmar na fonte)',
+      'Base aberta consolidada (33 cidades 500k–1M IBGE 2024 · Siconfi · Inep · demais bases a confirmar na fonte)',
   };
 }
 

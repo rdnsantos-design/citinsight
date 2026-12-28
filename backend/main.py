@@ -150,7 +150,7 @@ class ExecutarEtlRequest(BaseModel):
     )
     escopo_ibge_siconfi: Literal["faixa_500k_1m", "todos_banco", "benchmark_5"] = Field(
         default="faixa_500k_1m",
-        description="Escopo padrão quando codigos_ibge não é informado: 32 cidades (500k–1M), todos no banco ou 5 de referência.",
+        description="Escopo padrão quando codigos_ibge não é informado: 33 cidades (500k–1M), todos no banco ou 5 de referência.",
     )
     codigos_ibge: list[str] | None = Field(
         default=None,

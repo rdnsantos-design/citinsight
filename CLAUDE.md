@@ -90,7 +90,7 @@ npm run build
 
 - **Dados:** ETL dinâmico IBGE + Siconfi (inclui Subfunção 126 TI) sem depender de disco no Render; ingestão em lote; parsers Inep/IDEB, SNIS/SINISA, DataSUS/e-Gestor AB e Anatel; catálogo dos 5.570 municípios; correção de Juiz de Fora/MG (`3136700` → `3136702`).
 - **CLP 2026 (7ª edição, 423 municípios):** Joinville 19º, nota 59,26. Os textos, o comparativo e os indicadores de SED e SES usam a 7ª edição; `backend/data/clp_2025_cidades.json` guarda a edição anterior para a evolução. `docs/knowledge/implantacao/2027-notas.json` ainda foi calculado com o CLP 2025. Transparência, ENEM e áreas recuperadas mudaram de método ou fonte e não se comparam com 2025.
-- **Dados oficiais (25/12/2026):** receita, despesa, investimento e gasto em TI (Siconfi 2023) e IDEB (2019, 2021, 2023 e 2025) das 34 cidades, em `backend/data/medicoes_oficiais.json`. Backend e frontend leem esse arquivo; para refazer, `backend/scripts/gerar_medicoes_oficiais.py`. São 396 medições `validado` no Neon (backup: branch `backup-antes-carga-oficial-siconfi-ideb`).
+- **Dados oficiais (25/12/2026):** receita, despesa, investimento e gasto em TI (Siconfi 2023) e IDEB (2019, 2021, 2023 e 2025) das 35 cidades, em `backend/data/medicoes_oficiais.json`. Backend e frontend leem esse arquivo; para refazer, `backend/scripts/gerar_medicoes_oficiais.py`. Joinville e outras 32 cidades formam a faixa de 500 mil a 1 milhão. São José do Rio Preto (`3549805`) entrou em 28/12/2026; as medições das outras 34 cidades (396, `validado`) estão no Neon desde 25/12 (backup: branch `backup-antes-carga-oficial-siconfi-ideb`).
   - **Receita é a líquida:** sem as intra-orçamentárias e sem FUNDEB e demais deduções. A despesa é o total empenhado, com as intra-orçamentárias; não subtrair uma da outra.
   - **População:** o IBGE não estimou 2023; o per capita de 2023 usa a de 2024 em todas as cidades.
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
@@ -104,7 +104,7 @@ npm run build
 
 ## 8. Roadmap
 
-1. **Dados oficiais para a Proxy REM-F:** receita e IDEB já conferidos. Falta conferir e carregar atenção básica e esgoto das 32 cidades da faixa (hoje `n = 10 / N = 32`).
+1. **Dados oficiais para a Proxy REM-F:** receita e IDEB já conferidos. Falta conferir e carregar atenção básica e esgoto das 33 cidades da faixa (hoje `n = 10 / N = 33`).
 2. **Novos consultores:** calibrar SEFAZ e CAJ em `docs/knowledge/` e em `CONSULTORES_POR_PASTA`, para simular a reunião de colegiado completa.
 3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
 

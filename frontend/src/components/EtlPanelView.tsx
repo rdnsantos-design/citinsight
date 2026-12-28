@@ -253,7 +253,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
             >
               <option value="faixa_500k_1m">
-                Todas as 32 cidades brasileiras 500 mil – 1 milhão hab. (IBGE + Siconfi)
+                Todas as 33 cidades brasileiras 500 mil – 1 milhão hab. (IBGE + Siconfi)
               </option>
               <option value="benchmark_5">
                 Benchmark Sul rápido (5 cidades: Joinville, Florianópolis, Blumenau, Londrina,

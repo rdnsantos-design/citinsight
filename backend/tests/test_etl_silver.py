@@ -490,7 +490,7 @@ def test_database_url_normalizacao_postgresql_e_fallback_sqlite() -> None:
 
 
 def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
-    """Valida média, mediana, posição, percentil e cobertura exata n/N na faixa 500k–1M (32 cidades)."""
+    """Valida média, mediana, posição, percentil e cobertura exata n/N na faixa 500k–1M (33 cidades)."""
     from backend.services.benchmark import (
         MUNICIPIOS_PUBLICOS_SEED,
         calcular_benchmark_faixa,
@@ -509,7 +509,7 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
         for m in MUNICIPIOS_PUBLICOS_SEED
         if pop_min <= m["populacao_2024"] <= pop_max
     ]
-    assert len(na_faixa) == 32
+    assert len(na_faixa) == 33
 
     medicoes_por_indicador: dict[str, dict[str, float | None]] = {}
     for m in MUNICIPIOS_PUBLICOS_SEED:
@@ -526,23 +526,23 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
     )
 
     assert resultado["ano_base_ibge"] == 2024
-    assert resultado["total_municipios_faixa"] == 32
+    assert resultado["total_municipios_faixa"] == 33
     assert resultado["base_dentro_da_faixa"] is True
 
     por_ind = {item["indicador_codigo"]: item for item in resultado["indicadores"]}
 
-    # Siconfi Receita per Capita tem cobertura total (32/32) -> Amostra boa (seguro FEPESE)
+    # Siconfi Receita per Capita tem cobertura total (33/33) -> Amostra boa (seguro FEPESE)
     receita = por_ind["RECEITA_ORCAMENTARIA_PER_CAPITA"]
-    assert receita["n_municipios_calculo"] == 32
-    assert receita["total_municipios_faixa"] == 32
+    assert receita["n_municipios_calculo"] == 33
+    assert receita["total_municipios_faixa"] == 33
     assert receita["cobertura_pct"] == 100.0
     assert receita["confianca_amostral"]["nivel"] == "boa"
     assert receita["confianca_amostral"]["seguro_fepese"] is True
 
-    # TCE-SC tem escopo estadual (2/32 em SC) -> Cobertura baixa/pendente (nunca zerado fora de SC)
+    # TCE-SC tem escopo estadual (2/33 em SC) -> Cobertura baixa/pendente (nunca zerado fora de SC)
     tce = por_ind["INDICE_TRANSPARENCIA_TCESC"]
     assert tce["n_municipios_calculo"] == 2
-    assert tce["total_municipios_faixa"] == 32
+    assert tce["total_municipios_faixa"] == 33
     assert tce["confianca_amostral"]["nivel"] == "baixa"
     assert tce["media"] == pytest.approx((94.2 + 91.8) / 2, rel=1e-4)
 
