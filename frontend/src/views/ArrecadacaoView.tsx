@@ -7,6 +7,7 @@ import {
   type CidadeFiltro,
   type GrupoCidades,
 } from '../components/FiltroGrupoCidades';
+import { AliquotasArrecadacao } from '../components/arrecadacao/AliquotasArrecadacao';
 import { CompararArrecadacao } from '../components/arrecadacao/CompararArrecadacao';
 import { EconomiaArrecadacao } from '../components/arrecadacao/EconomiaArrecadacao';
 import { EvolucaoArrecadacao } from '../components/arrecadacao/EvolucaoArrecadacao';
@@ -23,7 +24,7 @@ import {
   type Tributo,
 } from '../services/arrecadacaoApi';
 
-type Aba = 'resumo' | 'mensal' | 'evolucao' | 'comparar' | 'economia' | 'qualidade';
+type Aba = 'resumo' | 'mensal' | 'evolucao' | 'comparar' | 'economia' | 'aliquotas' | 'qualidade';
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: 'resumo', label: 'Resumo' },
@@ -31,6 +32,7 @@ const ABAS: { id: Aba; label: string }[] = [
   { id: 'evolucao', label: 'Evolução' },
   { id: 'comparar', label: 'Comparar' },
   { id: 'economia', label: 'Economia' },
+  { id: 'aliquotas', label: 'Alíquotas' },
   { id: 'qualidade', label: 'Fontes e qualidade' },
 ];
 // Anos do arquivo oficial. O servidor recusa um ano sem dados.
@@ -180,6 +182,7 @@ const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba 
             />
           )}
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
+          {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
           {aba === 'qualidade' && <QualidadeArrecadacao filtros={filtros} />}
         </>
       )}

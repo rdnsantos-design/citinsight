@@ -32,3 +32,5 @@ Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (a
 | T-26 | Empregos pelo CEMPRE (pessoal ocupado), e não pelo Ministério do Trabalho | Mesma fonte e mesmo ano dos estabelecimentos | Proposta |
 | T-27 | Na Visão da Prefeita, a diferença para a mediana aparece com o aviso de que não é meta nem dinheiro a recuperar | Regra contra meta tributária sem homologação | Proposta |
 | T-28 | Comparação do acumulado entre cidades até o último mês que ao menos 80% do grupo já enviou; o acumulado da própria cidade vai até o último mês dela | Em 28/12/2026, novembro só tinha 14 de 33 cidades; outubro tem 32 | Proposta |
+| T-29 | Alíquotas em duas leituras: com e sem as 7 cidades que informaram a mesma alíquota em 95% ou mais dos serviços | Com elas, Joinville não fica acima da mediana em nenhum serviço; sem elas, fica em 22. Não há como saber, pelo cadastro, se é a lei ou preenchimento padrão | Proposta |
+| T-30 | Serviço com mais de uma alíquota na mesma cidade fica fora da mediana, com o motivo na tela | Escolher uma delas seria inventar | Proposta |

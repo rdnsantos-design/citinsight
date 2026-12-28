@@ -22,7 +22,7 @@
 | Comparação do saldo entre cidades | DCA, Anexo I-AB | Falta | Só 11 de 33 publicaram em 2025 | sem data |
 | Receita sobre o PIB | IBGE | Pronto | PIB sai com cerca de dois anos de atraso | S2 |
 | Receita por estabelecimento ou pessoa ocupada | CEMPRE | Pronto | Aproximação, não contribuinte | S2 |
-| Alíquota informada de ISS | NFS-e | Parcial | 24 de 33 cidades; não prova a lei; quase nada cobre 2025 inteiro | S3 |
+| Alíquota informada de ISS | NFS-e | Parcial, na tela | 24 de 33 cidades no cadastro, 22 com lista em vigor; não prova a lei; quase nada cobre 2025 inteiro | S3 |
 | Alíquota legal com vigência | Leis municipais | Falta | Pesquisa lei a lei | S3 |
 | Valor e tipo das taxas | Leis municipais | Falta | Idem | S3 |
 | Lançado, pago, inadimplência, isenção | SEFAZ | Falta | Só totais, sem contribuinte | S4 |
