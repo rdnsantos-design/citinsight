@@ -11,9 +11,18 @@ import {
   type SimplesNacional,
   type SituacaoCaso,
 } from '../../services/arrecadacaoApi';
-import { OKRS_UPDATED_EVENT, carregarOkrs } from '../../data/okrsLocalStore';
+import { fimDoCicloPadrao, type OkrSalvoPasta } from '../../data/okrsLocalStore';
+import { okrParaIa } from '../assistant/okrParaIa';
 import { useEstadoMetas } from '../metas/AcessoMetas';
 import { FormularioMeta } from '../metas/FormularioMeta';
+import {
+  PASTA_ARRECADACAO,
+  andamentoDaMeta,
+  nomeDaInvestigacao,
+  numeroPrincipal,
+  useMetaDoCaso,
+  valorDoNumero,
+} from './CasosEmGestao';
 import {
   CARTAO,
   RodapeFontes,
@@ -24,7 +33,6 @@ import {
   posicaoTexto,
 } from './comuns';
 
-const PASTA = 'SEFAZ';
 const SITUACOES: Record<SituacaoCaso, { nome: string; explica: string; classe: string }> = {
   em_investigacao: {
     nome: 'Em investigação',
@@ -66,17 +74,6 @@ const EVIDENCIAS: Record<ContratoCp01['evidencia'], string> = {
   E3: 'Causa confirmada em Joinville.',
   E4: 'Resultado da ação já medido.',
 };
-
-const nomeDaInvestigacao = (caso: CasoArrecadacao) => `Investigação: ${caso.titulo}`;
-
-function valorDoNumero(
-  unidade: CasoArrecadacao['numeros'][number]['unidade'],
-  valor: number | null
-): string {
-  if (unidade === 'reais') return moeda(valor);
-  if (unidade === 'pct') return percentual(valor);
-  return valor === null ? 'Sem dado' : valor.toLocaleString('pt-BR');
-}
 
 const Etiqueta: React.FC<{ situacao: SituacaoCaso }> = ({ situacao }) => (
   <span
@@ -265,10 +262,11 @@ interface TrocaComIa {
 }
 
 /** A IA fala do caso com o mesmo material da tela. Ela não muda a situação nem cria meta. */
-const PerguntaAIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = ({
-  caso,
-  codigoIbge,
-}) => {
+const PerguntaAIa: React.FC<{
+  caso: CasoArrecadacao;
+  codigoIbge: string;
+  meta: OkrSalvoPasta | null;
+}> = ({ caso, codigoIbge, meta }) => {
   const [trocas, setTrocas] = useState<TrocaComIa[]>([]);
   const [texto, setTexto] = useState('');
   const [estado, setEstado] = useState<'parada' | 'buscando' | 'falhou'>('parada');
@@ -279,8 +277,9 @@ const PerguntaAIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = ({
     try {
       const resposta = await enviarPerguntaAssistente({
         cidade_ibge: codigoIbge,
-        pasta_sigla: PASTA,
+        pasta_sigla: PASTA_ARRECADACAO,
         pergunta,
+        okrs_contexto: meta ? [okrParaIa(meta)] : undefined,
         historico: trocas.slice(-3).map(({ pergunta, resposta }) => ({ pergunta, resposta })),
       });
       // Sem a IA, o servidor devolve um resumo que não fala deste caso.
@@ -362,9 +361,6 @@ const PerguntaAIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = ({
   );
 };
 
-// O número que dá nome ao caso, quando não é o primeiro da lista.
-const NUMERO_DO_RESUMO: Record<string, string> = { iss: 'ISS por empresa, de todos os setores' };
-
 /** Um caso por linha: a situação, um número e o próximo passo. */
 const ResumoDosCasos: React.FC<{
   dados: Investigacoes;
@@ -374,9 +370,7 @@ const ResumoDosCasos: React.FC<{
     if (caso.id === 'aliquotas' && dados.aliquotas_a_rever) {
       return `${dados.aliquotas_a_rever.servicos.length} serviços com alíquota bem abaixo do país`;
     }
-    const n = caso.numeros.find((x) => x.nome === NUMERO_DO_RESUMO[caso.id]) ?? caso.numeros[0];
-    if (!n) return 'Sem dado';
-    return `${n.nome} (${n.ano}): ${valorDoNumero(n.unidade, n.valor)}, contra ${valorDoNumero(n.unidade, n.mediana)} na mediana`;
+    return numeroPrincipal(caso);
   };
   return (
     <div className="mt-4 overflow-x-auto">
@@ -421,7 +415,8 @@ const Caso: React.FC<{
   simples: SimplesNacional | null;
   aberto: boolean;
   onAlternar: () => void;
-  metaExistente: string | null;
+  meta: OkrSalvoPasta | null;
+  onAbrirMetas: () => void;
   podeCriar: boolean;
   onPrepararMeta: () => void;
 }> = ({
@@ -431,7 +426,8 @@ const Caso: React.FC<{
   simples,
   aberto,
   onAlternar,
-  metaExistente,
+  meta,
+  onAbrirMetas,
   podeCriar,
   onPrepararMeta,
 }) => {
@@ -550,14 +546,25 @@ const Caso: React.FC<{
             </p>
           )}
 
-          <PerguntaAIa caso={caso} codigoIbge={cidade.codigo_ibge} />
+          <PerguntaAIa caso={caso} codigoIbge={cidade.codigo_ibge} meta={meta} />
 
           {caso.meta && (
             <div className="border-t border-slate-200 pt-4">
-              {metaExistente ? (
-                <p className="text-sm text-slate-700">
-                  Já existe uma meta desta investigação em Gestão: <strong>{metaExistente}</strong>
-                </p>
+              {meta ? (
+                <div className="space-y-1 text-sm text-slate-700">
+                  <p>
+                    Esta investigação já é uma meta da Pasta {meta.pastaSigla}:{' '}
+                    <strong>{meta.objetivo}</strong>
+                  </p>
+                  <p className="text-xs text-slate-600">{andamentoDaMeta(meta)}.</p>
+                  <button
+                    type="button"
+                    onClick={onAbrirMetas}
+                    className="font-semibold text-teal-800 underline"
+                  >
+                    Abrir em Metas e Projetos
+                  </button>
+                </div>
               ) : podeCriar ? (
                 <>
                   <button
@@ -568,7 +575,7 @@ const Caso: React.FC<{
                     Preparar meta de investigação
                   </button>
                   <p className="mt-1.5 text-xs text-slate-500">
-                    Abre o formulário de Gestão já preenchido. Nada é gravado até você confirmar.
+                    Abre o formulário de Gestão já preenchido, com o próximo passo como ação. Nada é gravado até você confirmar.
                   </p>
                 </>
               ) : (
@@ -584,23 +591,30 @@ const Caso: React.FC<{
   );
 };
 
-export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ filtros }) => {
+export const InvestigacoesArrecadacao: React.FC<{
+  filtros: FiltrosArrecadacao;
+  /** Caso que já abre, quando a pessoa vem de uma tela de Gestão. */
+  casoInicial: string | null;
+  onAbrirMetas: (pastaSigla: string) => void;
+}> = ({ filtros, casoInicial, onAbrirMetas }) => {
   const { dados, carregando } = useArrecadacao<Investigacoes>('investigacoes', filtros);
   const { podeEditar } = useEstadoMetas();
-  const [okrs, setOkrs] = useState(() => carregarOkrs());
+  const metaDoCaso = useMetaDoCaso();
   const [preparando, setPreparando] = useState<CasoArrecadacao | null>(null);
-  const [abertos, setAbertos] = useState<string[]>([]);
+  const [abertos, setAbertos] = useState<string[]>(() => (casoInicial ? [casoInicial] : []));
 
   const abrir = (id: string) => {
     setAbertos((antes) => (antes.includes(id) ? antes : [...antes, id]));
     document.getElementById(`caso-${id}`)?.scrollIntoView({ block: 'start' });
   };
 
+  // O caso só existe na tela depois que os dados chegam.
+  const carregou = dados !== null;
   useEffect(() => {
-    const atualizar = () => setOkrs(carregarOkrs());
-    window.addEventListener(OKRS_UPDATED_EVENT, atualizar);
-    return () => window.removeEventListener(OKRS_UPDATED_EVENT, atualizar);
-  }, []);
+    if (carregou && casoInicial) {
+      document.getElementById(`caso-${casoInicial}`)?.scrollIntoView({ block: 'start' });
+    }
+  }, [carregou, casoInicial]);
 
   if (!dados) return <SemResposta carregando={carregando} />;
   const { cidade, casos } = dados;
@@ -655,9 +669,8 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
               antes.includes(caso.id) ? antes.filter((id) => id !== caso.id) : [...antes, caso.id]
             )
           }
-          metaExistente={
-            okrs.find((o) => o.indicadorOrigem === nomeDaInvestigacao(caso))?.objetivo ?? null
-          }
+          meta={metaDoCaso(caso)}
+          onAbrirMetas={() => onAbrirMetas(metaDoCaso(caso)?.pastaSigla ?? PASTA_ARRECADACAO)}
           podeCriar={podeEditar}
           onPrepararMeta={() => setPreparando(caso)}
         />
@@ -671,13 +684,17 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
 
       {preparando?.meta && (
         <FormularioMeta
-          pastaSigla={PASTA}
+          pastaSigla={PASTA_ARRECADACAO}
           contexto={{
             origem: 'MANUAL',
             indicadorNome: nomeDaInvestigacao(preparando),
             semPropostaIa: true,
             objetivo: preparando.meta.objetivo,
             resultados: preparando.meta.resultados,
+            // A CP-01 só libera plano de melhoria com a causa confirmada; a ação aqui é buscar o dado.
+            planoAcao: [{ acao: preparando.proximo_passo, fontes: [] }],
+            // Sem prazo, a meta nunca apareceria como vencida para a prefeita.
+            prazo: fimDoCicloPadrao(),
           }}
           onFechar={() => setPreparando(null)}
         />

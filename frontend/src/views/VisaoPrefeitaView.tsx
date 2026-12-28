@@ -67,6 +67,8 @@ interface VisaoPrefeitaViewProps {
   onNavigateRelatorioFepese?: () => void;
   onNavigateOuvidoria?: () => void;
   onAbrirArrecadacao: () => void;
+  onAbrirCaso: (casoId: string) => void;
+  onAbrirMetas: (pastaSigla: string) => void;
 }
 
 const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
@@ -139,6 +141,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onNavigateRelatorioFepese,
   onNavigateOuvidoria,
   onAbrirArrecadacao,
+  onAbrirCaso,
+  onAbrirMetas,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const indicesCatalogo = useMemo(
@@ -954,6 +958,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           <ArrecadacaoDaPrefeita
             codigoIbge={cidadeAtiva.codigoIbge}
             onAbrirArrecadacao={onAbrirArrecadacao}
+            onAbrirCaso={onAbrirCaso}
+            onAbrirMetas={onAbrirMetas}
             onSelectPasta={onSelectPasta}
           />
         )}

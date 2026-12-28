@@ -48,6 +48,7 @@ import { listarIndicadoresPropostaApi, type IndicadorParaProposta } from '../ser
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
 import { DADOS_OFICIAIS_RECENTES } from '../data/dadosOficiaisRecentes';
 import { contextoDaSugestao, contextoDoIndicador, medidoDaArvore } from '../components/metas/contextoMeta';
+import { CasosEmGestao, PASTA_ARRECADACAO } from '../components/arrecadacao/CasosEmGestao';
 import { ConfirmarMetas } from '../components/implantacao/ConfirmarMetas';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
@@ -103,6 +104,8 @@ export interface PastaDetailViewProps {
   onVoltar: () => void;
   onNavigateOkrs?: (pastaSigla?: string) => void;
   onNavigateOuvidoria?: () => void;
+  /** Abre um caso no módulo de Arrecadação. */
+  onAbrirCaso?: (casoId: string) => void;
   breadcrumbPrefix?: string;
 }
 
@@ -134,6 +137,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   onVoltar,
   onNavigateOkrs,
   onNavigateOuvidoria,
+  onAbrirCaso,
   breadcrumbPrefix = 'Governança / Pastas',
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
@@ -683,6 +687,17 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       <ConfirmarMetas pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
 
       <PainelCobrancas papel="PASTA" pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
+
+      {siglaNorm === PASTA_ARRECADACAO && cidadeAtiva.codigoIbge && onAbrirCaso && (
+        <div className="bg-white border border-slate-200 rounded-xl p-5 empty:hidden">
+          <CasosEmGestao
+            codigoIbge={cidadeAtiva.codigoIbge}
+            papel="PASTA"
+            onAbrirCaso={onAbrirCaso}
+            onAbrirMeta={abrirMeta}
+          />
+        </div>
+      )}
 
       {/* Aviso discreto de modelo-referência se cidade ativa != Joinville */}
       <AvisoModeloReferenciaBanner />

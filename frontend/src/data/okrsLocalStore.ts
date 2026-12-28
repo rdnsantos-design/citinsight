@@ -196,6 +196,12 @@ export function cicloPadrao(hoje = new Date()): string {
   return `${data.getFullYear()}-${data.getMonth() < 6 ? 'Q1/Q2' : 'Q3/Q4'}`;
 }
 
+/** Último dia do ciclo padrão (AAAA-MM-DD). */
+export function fimDoCicloPadrao(): string {
+  const [ano, semestre] = cicloPadrao().split('-');
+  return `${ano}-${semestre === 'Q1/Q2' ? '06-30' : '12-31'}`;
+}
+
 /** Modelos de redação, usados só para preencher o formulário. Não representam metas pactuadas nem avanço real. */
 const OKRS_MODELO: OkrSalvoPasta[] = [
   {

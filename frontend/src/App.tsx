@@ -54,6 +54,7 @@ function AppShell() {
   const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
   const [selectedPastaSigla, setSelectedPastaSigla] = useState<string | null>(null);
   const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
+  const [casoArrecadacao, setCasoArrecadacao] = useState<string | null>(null);
   const [implantacaoAberta, setImplantacaoAberta] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   // null: fechada. O conteúdo de antes fica montado, para a volta cair no mesmo lugar.
@@ -87,7 +88,13 @@ function AppShell() {
     setImplantacaoAberta(false);
     setSelectedIndiceId(null);
     setSelectedPastaSigla(null);
+    setCasoArrecadacao(null);
     setActiveSection(section);
+  };
+
+  const handleAbrirCaso = (casoId: string) => {
+    handleSelectSection('arrecadacao');
+    setCasoArrecadacao(casoId);
   };
 
   const handleSelectIndice = useCallback((indiceId: IndiceHomeId) => {
@@ -118,6 +125,12 @@ function AppShell() {
     setPastaOkrInicial(pastaSigla ?? null);
     setActiveSection('okrs');
   }, []);
+
+  // Quem vem de um caso está no meio da página.
+  const handleAbrirMetasDoCaso = (pastaSigla: string) => {
+    handleNavigateOkrs(pastaSigla);
+    window.scrollTo({ top: 0 });
+  };
 
   const handleLimparPastaOkrInicial = useCallback(() => {
     setPastaOkrInicial(null);
@@ -359,6 +372,7 @@ function AppShell() {
                 }
                 onVoltar={() => setSelectedPastaSigla(null)}
                 onNavigateOkrs={handleNavigateOkrs}
+                onAbrirCaso={handleAbrirCaso}
                 onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
               />
             ) : selectedIndiceId ? (
@@ -381,6 +395,8 @@ function AppShell() {
                 onNavigateRelatorioFepese={() => handleNavigateTecnico('relatorio')}
                 onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
                 onAbrirArrecadacao={() => handleSelectSection('arrecadacao')}
+                onAbrirCaso={handleAbrirCaso}
+                onAbrirMetas={handleAbrirMetasDoCaso}
               />
             ))}
 
@@ -391,6 +407,7 @@ function AppShell() {
                 breadcrumbPrefix="Visão do Secretário / Pastas"
                 onVoltar={() => setSelectedPastaSigla(null)}
                 onNavigateOkrs={handleNavigateOkrs}
+                onAbrirCaso={handleAbrirCaso}
                 onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
               />
             ) : (
@@ -404,6 +421,7 @@ function AppShell() {
                 breadcrumbPrefix="Ouvidoria (Voz do Cidadão) / Pastas"
                 onVoltar={() => setSelectedPastaSigla(null)}
                 onNavigateOkrs={handleNavigateOkrs}
+                onAbrirCaso={handleAbrirCaso}
                 onNavigateOuvidoria={() => setSelectedPastaSigla(null)}
               />
             ) : (
@@ -416,6 +434,7 @@ function AppShell() {
             <GovernancaView
               servidorConectado={mode === 'live'}
               onNavigateOkrs={handleNavigateOkrs}
+              onAbrirCaso={handleAbrirCaso}
             />
           )}
 
@@ -426,7 +445,9 @@ function AppShell() {
             />
           )}
 
-          {activeSection === 'arrecadacao' && <ArrecadacaoView />}
+          {activeSection === 'arrecadacao' && (
+            <ArrecadacaoView casoInicial={casoArrecadacao} onAbrirMetas={handleAbrirMetasDoCaso} />
+          )}
 
           {activeSection === 'benchmarking' && (
             <div className="space-y-6">

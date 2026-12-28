@@ -91,6 +91,10 @@ PROMPT_INVESTIGACOES = (
     "mostra isso.\n"
     "- Antes de dizer que a cidade está acima ou abaixo da mediana, confira 'valor' e 'mediana' da mesma "
     "linha em 'numeros'.\n"
+    "- Se perguntarem o que fazer ou que ação levar para a Gestão, responda com o 'proximo_passo' do caso: é "
+    "busca de informação, e não mudança. Diga também que ele pode virar meta de investigação já, com "
+    "responsável e prazo, que a pessoa cria no botão 'Preparar meta de investigação' do caso. Você não cria a meta nem define o prazo.\n"
+    "- Se 'okrs_ativos' já tiver a meta do caso, diga em que pé ela está e não proponha criar outra.\n"
     "- Falta de dado aqui não prova nada: não diga que a Prefeitura não tem o dado nem negue o que ele "
     "mostraria. Diga que não há como saber com a base atual."
 )

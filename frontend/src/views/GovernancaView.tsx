@@ -98,11 +98,13 @@ function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
 interface GovernancaViewProps {
   servidorConectado: boolean;
   onNavigateOkrs?: (pastaSigla?: string) => void;
+  onAbrirCaso?: (casoId: string) => void;
 }
 
 export const GovernancaView: React.FC<GovernancaViewProps> = ({
   servidorConectado,
   onNavigateOkrs,
+  onAbrirCaso,
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
@@ -291,6 +293,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
         pastaSigla={pastaDetalheSigla}
         onVoltar={() => setPastaDetalheSigla(null)}
         onNavigateOkrs={onNavigateOkrs}
+        onAbrirCaso={onAbrirCaso}
       />
     );
   }

@@ -22,7 +22,7 @@ import { BotaoCobrar } from '../cobrancas/BotaoCobrar';
 const CLASSE_BOTAO =
   'inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 rounded-lg';
 
-const ROTULO_STATUS: Record<OkrSalvoPasta['status'], string> = {
+export const ROTULO_STATUS: Record<OkrSalvoPasta['status'], string> = {
   PLANEJADO: 'Planejado',
   EM_ANDAMENTO: 'Em andamento',
   CONCLUIDO: 'Concluído',

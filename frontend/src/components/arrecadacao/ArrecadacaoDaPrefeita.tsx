@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useArrecadacao, type ArrecadacaoPrefeita } from '../../services/arrecadacaoApi';
+import { CasosEmGestao, PASTA_ARRECADACAO } from './CasosEmGestao';
 import {
   MESES,
   RodapeFontes,
@@ -15,6 +16,8 @@ import {
 interface Props {
   codigoIbge: string;
   onAbrirArrecadacao: () => void;
+  onAbrirCaso: (casoId: string) => void;
+  onAbrirMetas: (pastaSigla: string) => void;
   onSelectPasta?: (sigla: string) => void;
 }
 
@@ -30,10 +33,12 @@ const Fato: React.FC<{ rotulo: string; valor: string; children: React.ReactNode 
   </div>
 );
 
-/** Arrecadação na Visão da Prefeita. Mostra os mesmos números do módulo, e não abre cobrança. */
+/** Arrecadação na Visão da Prefeita. Mostra os mesmos números do módulo e os casos a cobrar da SEFAZ. */
 export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
   codigoIbge,
   onAbrirArrecadacao,
+  onAbrirCaso,
+  onAbrirMetas,
   onSelectPasta,
 }) => {
   const { dados } = useArrecadacao<ArrecadacaoPrefeita>('prefeita', { codigo_base: codigoIbge });
@@ -61,7 +66,7 @@ export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
           {onSelectPasta && (
             <button
               type="button"
-              onClick={() => onSelectPasta('SEFAZ')}
+              onClick={() => onSelectPasta(PASTA_ARRECADACAO)}
               className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg whitespace-nowrap"
             >
               Metas e cobranças da SEFAZ
@@ -128,6 +133,14 @@ export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
           A diferença não é meta nem dinheiro a recuperar. Ela pode vir de imposto menor, de serviço
           cobrado fora da Prefeitura ou de cobrança a melhorar.
         </p>
+        <div className="border-t border-slate-200 pt-4 empty:hidden">
+          <CasosEmGestao
+            codigoIbge={codigoIbge}
+            papel="PREFEITA"
+            onAbrirCaso={onAbrirCaso}
+            onAbrirMeta={() => onAbrirMetas(PASTA_ARRECADACAO)}
+          />
+        </div>
         <RodapeFontes fontes={dados.fontes} />
       </div>
     </section>

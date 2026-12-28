@@ -7,6 +7,7 @@ import {
   textoNotaIegm,
 } from '../../data/iegmMunicipal';
 import { CodigoConsultor } from './CodigoConsultor';
+import { okrParaIa } from './okrParaIa';
 import { TextoResposta } from './TextoResposta';
 import {
   AlertTriangle,
@@ -42,11 +43,9 @@ import {
 import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
-  calcularProgressoOkr,
   carregarOkrs,
   getPastaPorSigla,
   lerEstadoMetas,
-  type KeyResultSalvo,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
 import {
@@ -77,7 +76,7 @@ import {
 } from '../../utils/prioridadeScore';
 import { descreverCobranca, useCobrancas } from '../../data/cobrancasStore';
 import { ROTULO_SEMAFORO_CURTO } from '../../utils/leituraPasta';
-import { comUnidade, formatarPrazo, prazoVencido } from '../metas/CamposMeta';
+import { prazoVencido } from '../metas/CamposMeta';
 
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
@@ -91,20 +90,6 @@ export interface LowPolyAssistantProps {
   pastaSigla?: string | null;
   /** Mesma leitura mostrada na tela, para a IA explicar a cor pelo motivo certo. */
   semaforo?: ApiPrefeitaSemaforoPasta[];
-}
-
-function descreverResultado(kr: KeyResultSalvo): string {
-  const valor = (n: number) => comUnidade(n, kr.unidadeAlvo);
-  const partes = [kr.descricao.slice(0, 160)];
-  if (typeof kr.valorInicial === 'number') partes.push(`ponto de partida ${valor(kr.valorInicial)}`);
-  if (typeof kr.valorAlvo === 'number') partes.push(`alvo ${valor(kr.valorAlvo)}`);
-  partes.push(
-    typeof kr.valorAtual === 'number'
-      ? `última medição ${valor(kr.valorAtual)}${kr.medidoEm ? ` em ${formatarPrazo(kr.medidoEm)}` : ''}`
-      : 'ainda sem medição'
-  );
-  if (kr.progressoPct !== null) partes.push(`avanço ${kr.progressoPct}%`);
-  return partes.join(', ');
 }
 
 interface MensagemSessaoAssistente {
@@ -305,20 +290,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       (a, b) => Number(prazoVencido(b)) - Number(prazoVencido(a))
     );
 
-    return vencidasPrimeiro.slice(0, 12).map((okr) => ({
-      titulo: okr.objetivo.slice(0, 260),
-      prazo: okr.prazo || null,
-      vencida: prazoVencido(okr),
-      responsavel: okr.responsavel?.slice(0, 120) || null,
-      avanco_pct: calcularProgressoOkr(okr),
-      resultados: okr.krs.slice(0, 6).map(descreverResultado),
-      pasta: okr.pastaSigla,
-      status: okr.status,
-      congress_id:
-        okr.congressLink && okr.congressLink.congressProjetoId
-          ? okr.congressLink.congressProjetoId
-          : null,
-    }));
+    return vencidasPrimeiro.slice(0, 12).map(okrParaIa);
   }, [ehJoinville, okrs, siglaPastaNorm]);
 
   const comparativoContexto = useMemo<AssistantComparativoContexto>(() => {

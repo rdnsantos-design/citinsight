@@ -45,6 +45,8 @@ export interface ContextoMeta {
   resultados?: string[];
   /** Sem ele, vale o semestre corrente. */
   ciclo?: string;
+  /** Ações já escritas, que a pessoa pode mudar ou tirar. */
+  planoAcao?: AcaoPlano[];
   /** Prazo já preenchido, que a pessoa pode mudar. */
   prazo?: string;
 }
@@ -111,7 +113,7 @@ function formularioVazio(pastaSigla: string, contexto?: ContextoMeta): EstadoFor
     congressProjetoId: '',
     congressUrl: '',
     krs: resultados.map((descricao, idx) => krVazio(`kr-novo-${idx + 1}`, descricao)),
-    planoAcao: [],
+    planoAcao: contexto?.planoAcao ?? [],
     proposta: null,
   };
 }
