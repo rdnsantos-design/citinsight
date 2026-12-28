@@ -15,6 +15,7 @@ const VERMELHO = 'border-rose-200 bg-rose-50 text-rose-800';
 const CINZA = 'border-slate-300 bg-slate-50 text-slate-700';
 
 export const SITUACAO: Record<SituacaoAcompanhamento, { rotulo: string; cor: string }> = {
+  CONGELADA: { rotulo: 'Congelada: dado desatualizado', cor: CINZA },
   NO_RITMO: { rotulo: 'No ritmo', cor: VERDE },
   ALCANCADA: { rotulo: 'Alvo cumprido', cor: VERDE },
   FORA_DO_RITMO: { rotulo: 'Fora do ritmo', cor: AMARELO },

@@ -15,6 +15,7 @@ import {
   getIpsPlanilhaRanking,
   getIpsPlanilhaResumo,
 } from '../../services/api';
+import { SeloDesatualizado } from '../dados/DadoDesatualizado';
 
 function fmtNum(valor: number | null | undefined, casas = 2): string {
   if (valor === null || valor === undefined || Number.isNaN(valor)) return '—';
@@ -923,6 +924,7 @@ export const IpsBrasilPanel: React.FC = () => {
                         </span>
                       )}
                     </p>
+                    <SeloDesatualizado chave={`ips-${ind.codigo}`} />
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       {ind.dimensao} · {ind.componente} · {ind.unidade} ·{' '}
                       {ind.polaridade === 'maior_melhor' ? '↑ maior melhor' : '↓ menor melhor'}

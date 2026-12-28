@@ -19,6 +19,7 @@ import {
 } from '../../data/cscRankingData';
 import { CSC_2026_JOINVILLE } from '../../data/csc2026Data';
 import { AvisoModeloReferenciaBanner } from '../SeletorCidade';
+import { SeloDesatualizado } from '../dados/DadoDesatualizado';
 
 type CscSubTab = 'top100' | 'eixos' | 'catalogo';
 type RecorteRapido = 'todos' | 'sc' | 'sul' | 'destaques';
@@ -690,6 +691,7 @@ export const CscRankingPanel: React.FC = () => {
                       </td>
                       <td className="py-2.5 px-3">
                         <div className="font-medium text-slate-900 leading-snug">{ind.nome}</div>
+                        <SeloDesatualizado chave={`csc-${ind.id}`} />
                         <div className="text-[11px] text-slate-500 mt-0.5">Unidade: {ind.unidade}</div>
                       </td>
                       <td className="py-2.5 px-3 text-slate-700">{ind.eixo}</td>

@@ -28,7 +28,7 @@ export const SUPERFICIE_SEMAFORO: Record<SemaforoPastaStatus, string> = {
 };
 
 export const REGRA_SEMAFORO =
-  'Vermelho: indicador medido abaixo do alvo ou alavanca de alto impacto parada. Amarelo: perto do alvo, meta com prazo vencido ou prioridade crítica. Verde: no alvo e sem nenhum desses avisos.';
+  'Vermelho: indicador medido abaixo do alvo ou alavanca de alto impacto parada. Amarelo: perto do alvo, meta com prazo vencido ou prioridade crítica. Verde: no alvo e sem nenhum desses avisos. Dado desatualizado não entra na cor.';
 
 function lerPasta(pasta: ApiPrefeitaSemaforoPasta): ApiPrefeitaSemaforoPasta {
   const motivos = pasta.semaforo_motivos ?? [];
@@ -37,12 +37,13 @@ function lerPasta(pasta: ApiPrefeitaSemaforoPasta): ApiPrefeitaSemaforoPasta {
   );
   if (criticas.length === 0) return { ...pasta, semaforo_motivos: motivos };
   const semMedida = pasta.semaforo_status === 'SEM_DADOS';
+  const foraDaCor = pasta.indicadores.some((ind) => ind.desatualizado);
   return {
     ...pasta,
     semaforo_status: pasta.semaforo_status === 'VERMELHO' ? 'VERMELHO' : 'AMARELO',
     semaforo_motivos: [
       ...criticas.map((item) => `Prioridade crítica: ${item.indicador}`),
-      ...(semMedida ? ['Ainda sem indicador medido para comparar com outras cidades'] : motivos),
+      ...(semMedida && !foraDaCor ? ['Ainda sem indicador medido para comparar com outras cidades'] : motivos),
     ],
   };
 }

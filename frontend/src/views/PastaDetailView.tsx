@@ -24,6 +24,8 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { dadoCongelado } from '../data/dadosDesatualizados';
+import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
@@ -1027,8 +1029,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                             </div>
                           </button>
 
-                          <div className="flex items-center gap-2 shrink-0 pl-6 lg:pl-0">
-                            {podeEditar && (
+                          <div className="flex flex-wrap items-center gap-2 lg:justify-end pl-6 lg:pl-0">
+                            <SeloDesatualizado chave={item.id} />
+                            <AcoesCongeladas chave={item.id} />
+                            {podeEditar && !dadoCongelado(item.id) && (
                               <button
                                 type="button"
                                 onClick={() => abrirMetaDoIndicador(item)}
@@ -1131,7 +1135,8 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                   <Activity className="w-3.5 h-3.5 text-teal-700" />
                                   Indicadores Operacionais Vinculados (Nossos)
                                 </span>
-                                {podeEditar && (
+                                <AcoesCongeladas chave={item.id} />
+                                {podeEditar && !dadoCongelado(item.id) && (
                                 <button
                                   type="button"
                                   onClick={() => abrirDrawerOperacional(item)}

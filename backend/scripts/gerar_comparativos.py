@@ -6,6 +6,7 @@ Uso:
 CLP: planilhas oficiais da 7ª edição em `public/assets/aistudio/` e, para a evolução,
 `backend/data/clp_2025_cidades.json` (extraído da planilha oficial da 6ª edição).
 CSC: `backend/data/csc_2026_cidades.json`, copiado da plataforma oficial do ranking.
+A situação de rua vem do IPS Brasil 2026 (Cadastro Único de 2025), e não do CSC, que usa 2021.
 Nenhum valor é estimado: dado ausente vira `null`.
 """
 
@@ -19,6 +20,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PLANILHAS = REPO_ROOT / "public" / "assets" / "aistudio"
 DETALHAMENTO = PLANILHAS / "CLP_2026_-_Indicadores_-_Detalhamento.csv"
+PLANILHA_IPS = PLANILHAS / "IPS_Brasil_2026_-_Tabela_de_Dados_Brasil_c77d938f.csv"
 PILARES = PLANILHAS / "CLP_2026_-_Pilares_dimensoes_-_Detalhamento.csv"
 GLOSSARIO = PLANILHAS / "CLP_2026_-_Glossario_de_indicadores.csv"
 DADOS_BACKEND = REPO_ROOT / "backend" / "data"
@@ -309,6 +311,30 @@ CSC_FRACAO = {54}
 # Valores passam de 400% "do orçamento": a unidade publicada não corresponde ao número.
 CSC_UNIDADE_INCONSISTENTE = {29}
 
+# O CSC 2026 ainda usa a população de rua de 2021; Rodrigo decidiu em 28/12/2026 usar o dado de 2025.
+CSC_SITUACAO_DE_RUA = 26
+
+
+def _situacao_de_rua_2025(cidades: list[dict[str, Any]]) -> dict[str, Any]:
+    """Campos do indicador com o Cadastro Único de 2025, da planilha oficial do IPS Brasil 2026."""
+    with PLANILHA_IPS.open(encoding="utf-8-sig", newline="") as arquivo:
+        por_cidade = {
+            (linha["Município"], linha["UF"]): _numero(linha["Famílias em Situação de Rua"])
+            for linha in csv.DictReader(arquivo)
+        }
+    return {
+        "nome": "Famílias em situação de rua no Cadastro Único",
+        "descricao": "Famílias em situação de rua a cada 10 mil famílias do Cadastro Único.",
+        "unidade": "a cada 10 mil famílias",
+        "fonte": "Cadastro Único, no IPS Brasil 2026",
+        "ano": "2025",
+        "aviso": (
+            "O CSC 2026 publica outro número, de 2021 (107,29 pessoas por 100 mil habitantes em "
+            "Joinville), e a nota do ranking continua usando esse. Aqui a comparação usa o de 2025."
+        ),
+        "valores": [_arredondar(por_cidade[(c["nome"], c["uf"])]) for c in cidades],
+    }
+
 
 def _valor_csc(numero: int, valor: float | None) -> float | None:
     if valor is None:
@@ -363,6 +389,8 @@ def gerar_csc(cidades_clp: list[dict[str, Any]]) -> dict[str, Any]:
                 "semEvolucao": None,
             }
         )
+        if numero == CSC_SITUACAO_DE_RUA:
+            indicadores[-1] |= _situacao_de_rua_2025(cidades)
 
     return {
         "indice": "CSC 2026",

@@ -7,6 +7,7 @@ import {
   montarLinhas,
   valorDaCidade,
 } from '../../data/comparativoIndicadores';
+import { SeloDesatualizado } from '../dados/DadoDesatualizado';
 
 interface ComparativoIndicadoresPanelProps {
   dados: ComparativoIndice;
@@ -223,6 +224,9 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                         )}
                         <span>{indicador.nome}</span>
                       </button>
+                      <div className="pl-5">
+                        <SeloDesatualizado chave={`${dados.indice}:${indicador.nome}`} />
+                      </div>
                       <p className="pl-5 text-[11px] text-slate-500">
                         {indicador.semJuizo
                           ? 'Posição do maior para o menor'

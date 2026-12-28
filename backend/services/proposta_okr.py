@@ -23,6 +23,7 @@ from .assistant import (
     _sanitizar_modelo_gemini,
 )
 from .biblioteca import Ficha, buscar_fichas, carregar_fichas, fichas_para_contexto
+from .dados_desatualizados import aviso_congelado, dado_congelado
 from .indicadores_pasta import listar_indicadores
 
 logger = logging.getLogger(__name__)
@@ -79,6 +80,10 @@ ESQUEMA = {
 
 class IndicadorDesconhecido(LookupError):
     """A Pasta não tem esse indicador preparado para a proposta."""
+
+
+class IndicadorCongelado(RuntimeError):
+    """O dado está desatualizado e não pode originar uma proposta."""
 
 
 class PropostaIndisponivel(RuntimeError):
@@ -233,8 +238,14 @@ def _medida_mensal(indicador: dict[str, Any], outros: list[dict[str, Any]]) -> l
 def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any]:
     """Rascunho de OKR com plano de ação. Levanta PropostaIndisponivel quando não há IA."""
     indicador = _buscar_indicador(pasta_sigla, indicador_id)
+    if congelado := dado_congelado(indicador_id):
+        raise IndicadorCongelado(aviso_congelado(congelado))
     fichas = _escolher_fichas(pasta_sigla, indicador)
-    medidos = {i["id"]: i for i in listar_indicadores(pasta_sigla) if i["id"] != indicador_id}
+    medidos = {
+        i["id"]: i
+        for i in listar_indicadores(pasta_sigla)
+        if i["id"] != indicador_id and not dado_congelado(i["id"])
+    }
     para_ia = {campo: v for campo, v in indicador.items() if campo not in CAMPOS_INTERNOS}
     if para_ia["comparacao"]:
         # "Percentil 80" é jargão e acabava no texto da proposta.

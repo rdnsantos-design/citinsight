@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarClock, UserRound } from 'lucide-react';
 import type { KeyResultSalvo, OkrSalvoPasta } from '../../data/okrsLocalStore';
+import { dadoCongelado } from '../../data/dadosDesatualizados';
 
 const CLASSE_CAMPO =
   'w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600';
@@ -29,6 +30,8 @@ export function formatarPrazo(prazo: string): string {
 }
 
 export function prazoVencido(okr: OkrSalvoPasta): boolean {
+  // Meta de dado desatualizado está congelada: o prazo não corre como cobrança.
+  if (dadoCongelado(okr.indicadorEstrategicoId)) return false;
   if (!okr.prazo || okr.status === 'CONCLUIDO') return false;
   const hoje = new Date();
   const mes = String(hoje.getMonth() + 1).padStart(2, '0');
