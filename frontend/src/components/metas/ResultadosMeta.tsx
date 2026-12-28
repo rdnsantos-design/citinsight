@@ -8,6 +8,8 @@ import {
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
 import { useAcompanhamento } from '../../data/acompanhamentoStore';
+import { dadoCongelado } from '../../data/dadosDesatualizados';
+import { AcoesCongeladas, SeloDesatualizado } from '../dados/DadoDesatualizado';
 import { ControleProgresso, ErroAoSalvarMeta } from './AcessoMetas';
 import { comUnidade, descreverAlvo } from './CamposMeta';
 import { EvolucaoMeta, MedicaoKr, PlanoDeAcao, krTemMedicao } from './CicloMeta';
@@ -21,12 +23,13 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
   const [erro, setErro] = useState<string | null>(null);
   const progresso = calcularProgressoOkr(okr);
   const mesCobrado = useAcompanhamento()?.itens.find(
-    (i) => i.metaId === okr.id && i.tipo === 'MEDICAO' && i.fase !== 'ENCERRADA'
+    (i) => i.metaId === okr.id && i.tipo === 'MEDICAO' && i.fase !== 'ENCERRADA' && i.fase !== 'CONGELADA'
   )?.periodo;
   const medidos = okr.krs.filter(
     (kr) => kr.progressoPct !== null || typeof kr.valorAtual === 'number'
   ).length;
-  const desativado = !editavel || salvando;
+  const congelada = dadoCongelado(okr.indicadorEstrategicoId) !== null;
+  const desativado = !editavel || salvando || congelada;
 
   const gravar = async (
     krId: string,
@@ -48,6 +51,12 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
 
   return (
     <>
+      {congelada && (
+        <div className="flex flex-wrap items-center gap-2">
+          <SeloDesatualizado chave={okr.indicadorEstrategicoId} />
+          <AcoesCongeladas chave={okr.indicadorEstrategicoId} />
+        </div>
+      )}
       <div className="space-y-1">
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-slate-600">

@@ -11,7 +11,15 @@ from sqlalchemy.orm import Session, selectinload
 
 from .acesso import exigir_leitura_metas
 from .database import get_db
-from .metas import PADRAO_CHAVE, _buscar_pasta, _Contrato, _iso, verificar_codigo_metas
+from .metas import (
+    PADRAO_CHAVE,
+    _buscar_detalhe,
+    _buscar_pasta,
+    _Contrato,
+    _iso,
+    exigir_dado_atual,
+    verificar_codigo_metas,
+)
 from .models import Cobranca, CobrancaMensagem, utc_now
 from .services.visao_prefeita import FUSO_JOINVILLE
 
@@ -95,6 +103,8 @@ def criar_cobranca(
     pasta = _buscar_pasta(db, dados.pastaSigla)
     cobranca = db.get(Cobranca, chave)
     if cobranca is None:
+        meta = _buscar_detalhe(db, dados.metaId) if dados.metaId else None
+        exigir_dado_atual(meta.conteudo.get("indicadorEstrategicoId") if meta else None)
         cobranca = Cobranca(
             chave=chave,
             pasta_sigla=pasta.sigla,

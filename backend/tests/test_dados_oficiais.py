@@ -23,6 +23,7 @@ def test_valores_de_joinville_conferem_com_a_fonte() -> None:
     assert valor_oficial("4209102", "IDEB_ANOS_INICIAIS", 2025) == 7.1
     assert valor_oficial("4209102", "IDEB_ANOS_INICIAIS", 2024) is None
     assert valor_oficial("4209102", "COLETA_ESGOTO_PCT", 2024) == 41.45
+    assert valor_oficial("4209102", "COLETA_ESGOTO_PCT", 2025) == 46.44
     assert valor_oficial("4209102", "REDESIM_TEMPO_ABERTURA_HORAS", 2025) == 23.8
     assert populacao_oficial("4209102", 2025) == 664541
     # O CLP traz 630.932 para Aracaju; vale a estimativa do IBGE.

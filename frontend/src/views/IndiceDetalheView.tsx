@@ -46,6 +46,8 @@ import {
 } from '../components/governanca/IpaScoreBadge';
 import { encontrarIpaItemParaIndicador } from '../data/consultores';
 import { getIndiceLabel } from '../utils/indiceLabels';
+import { dadoCongelado, dadoDesatualizado } from '../data/dadosDesatualizados';
+import { AcoesCongeladas, AtencaoIndice, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
 
 type ModoVisualizacaoIndice = 'AGRUPADO' | 'LISTA';
 
@@ -219,6 +221,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold text-slate-900 leading-snug">{ind.nome}</h3>
+            <SeloDesatualizado chave={ind.id} />
             {ipaItem ? (
               <IpaScoreBadge
                 importancia={ipaItem.importancia}
@@ -285,7 +288,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
           <p className="text-xs text-slate-600 leading-relaxed">
             <span>{ind.grupo}</span>
             {ind.subgrupo && <span> · {ind.subgrupo}</span>}
-            <span> · Ano ref.: {ind.anoReferencia}</span>
+            <span> · Ano ref.: {dadoDesatualizado(ind.id)?.ano ?? ind.anoReferencia}</span>
             <span> · Fonte: {ind.fonte}</span>
             {ind.pastasCorresponsaveis.length > 0 && (
               <span> · Co-responsáveis: {ind.pastasCorresponsaveis.join(', ')}</span>
@@ -337,7 +340,12 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
       </div>
 
       {/* Controle What-If ou aviso de não simulável */}
-      {ind.simulavel &&
+      {dadoCongelado(ind.id) ? (
+        <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+          <AcoesCongeladas chave={ind.id} />
+          <span>Simulação e metas param até sair um número mais novo.</span>
+        </div>
+      ) : ind.simulavel &&
       ind.valorOficial !== null &&
       valorAtual !== null &&
       ind.sliderMin !== undefined &&
@@ -792,6 +800,11 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                   Dados oficiais
                 </span>
               )}
+              <AtencaoIndice
+                indiceId={indice.id}
+                totalIndicadores={indice.totalIndicadoresMapeados}
+                className="px-2.5 py-1 rounded-lg"
+              />
             </div>
 
             <p className="text-xs text-slate-600">

@@ -29,8 +29,10 @@ from .models import (
     Secretaria,
     utc_now,
 )
+from .services.dados_desatualizados import aviso_congelado, dado_congelado
 from .services.limite_uso import limite_assistente
 from .services.proposta_okr import (
+    IndicadorCongelado,
     IndicadorDesconhecido,
     PropostaIndisponivel,
     listar_indicadores,
@@ -251,6 +253,12 @@ def _conflito(mensagem: str) -> HTTPException:
     return HTTPException(status_code=409, detail=mensagem)
 
 
+def exigir_dado_atual(*chaves: str | None) -> None:
+    """Recusa a ação que parte de um dado desatualizado. Ler e excluir seguem livres."""
+    if item := dado_congelado(*chaves):
+        raise _conflito(aviso_congelado(item))
+
+
 def _buscar_detalhe(db: Session, chave: str) -> OkrDetalhe | None:
     return db.query(OkrDetalhe).filter(OkrDetalhe.chave == chave).first()
 
@@ -323,6 +331,8 @@ def propor_meta(dados: PropostaIn) -> dict[str, Any]:
         return propor_okr(dados.pastaSigla.upper(), dados.indicadorId, dados.cicloReferencia)
     except IndicadorDesconhecido as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except IndicadorCongelado as exc:
+        raise _conflito(str(exc)) from exc
     except PropostaIndisponivel as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
@@ -334,6 +344,7 @@ def salvar_operacional(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Grava um indicador operacional. Repetir o envio atualiza o mesmo registro."""
+    exigir_dado_atual(dados.indicadorEstrategicoId)
     pasta = _buscar_pasta(db, dados.pastaSigla)
     item = db.get(IndicadorOperacionalPasta, chave)
     if item is None:
@@ -381,6 +392,10 @@ def salvar_meta(
     """Cria (sem `versao`) ou atualiza (com a `versao` lida) uma meta."""
     pasta = _buscar_pasta(db, dados.pastaSigla)
     detalhe = _buscar_detalhe(db, chave)
+    exigir_dado_atual(
+        dados.indicadorEstrategicoId,
+        detalhe.conteudo.get("indicadorEstrategicoId") if detalhe else None,
+    )
     if dados.versao is None:
         if detalhe is not None:
             raise _conflito("Esta meta já está gravada.")

@@ -37,6 +37,8 @@ import {
   PILARES_CLP_2026_ABAIXO_100,
   formatarDeltaClp,
 } from '../data/clp2026Data';
+import { dadoCongelado } from '../data/dadosDesatualizados';
+import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
 import { contextoDaSugestao, contextoDoIndicador } from '../components/metas/contextoMeta';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
 import { listarIndicadoresPropostaApi } from '../services/metasApi';
@@ -1898,14 +1900,18 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                   : ''}
                               </p>
                               <div className="mt-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => void abrirMeta(item)}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
-                                >
-                                  <FileText className="w-3 h-3" />
-                                  Gerar rascunho de OKR
-                                </button>
+                                <SeloDesatualizado chave={item.id} />
+                                <AcoesCongeladas chave={item.id} />
+                                {!dadoCongelado(item.id) && (
+                                  <button
+                                    type="button"
+                                    onClick={() => void abrirMeta(item)}
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
+                                  >
+                                    <FileText className="w-3 h-3" />
+                                    Gerar rascunho de OKR
+                                  </button>
+                                )}
                               </div>
                             </td>
                           </tr>
@@ -2074,14 +2080,18 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                     </ul>
                                   )}
                                   <div className="mt-1.5">
-                                    <button
-                                      type="button"
-                                      onClick={() => void abrirMeta(item)}
-                                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
-                                    >
-                                      <FileText className="w-3 h-3" />
-                                      Gerar rascunho de OKR
-                                    </button>
+                                    <SeloDesatualizado chave={item.id} />
+                                    <AcoesCongeladas chave={item.id} />
+                                    {!dadoCongelado(item.id) && (
+                                      <button
+                                        type="button"
+                                        onClick={() => void abrirMeta(item)}
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
+                                      >
+                                        <FileText className="w-3 h-3" />
+                                        Gerar rascunho de OKR
+                                      </button>
+                                    )}
                                   </div>
                                 </td>
                               </tr>

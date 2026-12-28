@@ -33,6 +33,7 @@ import {
 } from '../components/metas/AcessoMetas';
 import { ResponsavelPrazo } from '../components/metas/CamposMeta';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
+import { dadoCongelado } from '../data/dadosDesatualizados';
 import { ResultadosMeta } from '../components/metas/ResultadosMeta';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
@@ -573,6 +574,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
             okrsFiltrados.map((okr) => {
               const metaStatus = STATUS_META[okr.status];
               const editavel = podeEditar && Boolean(okr.versao);
+              const congelada = dadoCongelado(okr.indicadorEstrategicoId) !== null;
               return (
                 <article
                   key={okr.id}
@@ -674,7 +676,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <select
                         aria-label="Status do OKR"
-                        disabled={!editavel || salvando}
+                        disabled={!editavel || salvando || congelada}
                         value={okr.status}
                         onChange={(e) =>
                           handleAtualizarStatus(okr.id, e.target.value as OkrStatusApi)
@@ -686,7 +688,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         <option value="CONCLUIDO">Concluído</option>
                       </select>
 
-                      {editavel && (
+                      {editavel && !congelada && (
                       <button
                         type="button"
                         onClick={() => setFormulario({ pastaSigla: okr.pastaSigla, okr })}

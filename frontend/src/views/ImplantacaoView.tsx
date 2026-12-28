@@ -23,6 +23,7 @@ import { TermosMetaResumo } from '../components/implantacao/TermosMetaResumo';
 import { CLASSE_CAMPO } from '../components/cobrancas/FormularioCobranca';
 import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
 import { comUnidade } from '../components/metas/CamposMeta';
+import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
 import { FormularioMeta } from '../components/metas/FormularioMeta';
 
 const PASSOS = ['O que importa', 'Metas', 'Regras de cobrança'] as const;
@@ -148,11 +149,18 @@ const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () 
 }) => {
   const { nota } = tema;
   const numero = numeroDoTema(tema);
+  // Dado desatualizado não vira prioridade nova; a que já estava escolhida pode ser desmarcada.
+  const travado = tema.congelado && !marcada;
   return (
-    <label className="flex flex-wrap gap-x-6 gap-y-3 px-5 py-5 border-t border-slate-200 cursor-pointer hover:bg-slate-50/70">
+    <label
+      className={`flex flex-wrap gap-x-6 gap-y-3 px-5 py-5 border-t border-slate-200 ${
+        travado ? 'bg-slate-50/70' : 'cursor-pointer hover:bg-slate-50/70'
+      }`}
+    >
       <input
         type="checkbox"
         checked={marcada}
+        disabled={travado}
         onChange={onMudar}
         className="mt-0.5 w-5 h-5 shrink-0 accent-teal-700"
       />
@@ -163,6 +171,10 @@ const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () 
         </span>
         <span className="block text-sm text-slate-600">
           {numero ? `Hoje: ${numero.valor} (${numero.ano})` : 'Ainda não há número de Joinville'}
+        </span>
+        <span className="flex flex-wrap gap-1.5">
+          <SeloDesatualizado chave={tema.id} />
+          <AcoesCongeladas chave={tema.id} />
         </span>
       </span>
       <span className="flex-1 basis-28 min-w-0">
@@ -259,7 +271,7 @@ const PassoPrioridades: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, ex
       <section aria-label="Prioridades propostas" className={`${CARTAO} overflow-hidden`}>
         <div className="px-5 py-3 bg-slate-50 space-y-1">
           <p className="text-sm font-semibold text-slate-900">
-            {sugeridas.length} sugeridas: as maiores notas, uma por Pasta, só do que a Prefeitura pode mudar. Marque ou desmarque como quiser.
+            {sugeridas.length} sugeridas: as maiores notas, uma por Pasta, só do que a Prefeitura pode mudar e já tem número atual e forma de medir. Marque ou desmarque como quiser.
           </p>
           {pesos && (
             <p className="text-sm text-slate-600">
@@ -386,7 +398,13 @@ const CartaoMeta: React.FC<
             A Pasta escreveu: <strong>{resposta.texto}</strong>
           </p>
         )}
-        {podeEditar && (
+        {tema.congelado && (
+          <span className="flex flex-wrap gap-1.5">
+            <SeloDesatualizado chave={tema.id} />
+            <AcoesCongeladas chave={tema.id} />
+          </span>
+        )}
+        {podeEditar && !tema.congelado && (
           <button type="button" onClick={() => setAberto(true)} className={SECUNDARIO}>
             {meta ? 'Ajustar a meta' : indicador ? 'Criar a meta com a IA' : 'Escrever a meta'}
           </button>

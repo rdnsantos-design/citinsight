@@ -10,6 +10,7 @@ Consolida exclusivamente dados reais já existentes no CitInsight:
 Regras de integridade:
 - Pastas sem indicador, OKR ou alavanca vinculada recebem explicitamente status `SEM_DADOS`.
 - Nunca inventa notas, valores financeiros ou status artificiais.
+- Dado desatualizado segue visível, mas não define cor, não conta como abaixo do alvo e não vira cobrança.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from .benchmark import calcular_gap_para_alvo
+from .dados_desatualizados import dado_congelado
 from .indicadores_pasta import listar_indicadores
 
 # Joinville não tem horário de verão desde 2019.
@@ -87,6 +89,8 @@ def indicadores_com_fonte(pasta_sigla: str) -> tuple[list[dict[str, Any]], set[s
                 ),
             }
         )
+        if dado_congelado(ind["id"]):
+            itens[-1] |= {"status_alvo": "SEM_DADOS", "desatualizado": True}
         if ind.get("substitui"):
             substituidos.add(ind["substitui"])
     return itens, substituidos
@@ -95,7 +99,9 @@ def indicadores_com_fonte(pasta_sigla: str) -> tuple[list[dict[str, Any]], set[s
 def _meta_vencida(okr: dict[str, Any], hoje: date) -> bool:
     """O prazo é o último dia para concluir: a meta só vence no dia seguinte."""
     prazo = okr.get("prazo")
-    return bool(prazo) and okr.get("status") != "CONCLUIDO" and str(prazo) < hoje.isoformat()
+    if not prazo or okr.get("congelada") or okr.get("status") == "CONCLUIDO":
+        return False
+    return str(prazo) < hoje.isoformat()
 
 
 def _nomear_indicadores(indicadores: list[dict[str, Any]]) -> str:
@@ -117,7 +123,13 @@ def _classificar_semaforo_pasta(
     metas_vencidas: int = 0,
 ) -> tuple[str, list[str]]:
     """Cor e motivos da Pasta. Meta vencida impede o verde, sem esconder o que vai bem."""
-    status, motivos = _classificar_evidencias(indicadores_bench, okrs_pasta, alavancas_pasta)
+    ativos = [okr for okr in okrs_pasta if not okr.get("congelada")]
+    status, motivos = _classificar_evidencias(indicadores_bench, ativos, alavancas_pasta)
+    velhos = [ind for ind in indicadores_bench if ind.get("desatualizado")]
+    if velhos:
+        fora = ", ".join(f"{ind['nome']} (dado de {ind['ano_competencia']})" for ind in velhos)
+        aviso_velhos = f"Fora da cor, por estar desatualizado: {fora}"
+        motivos = [aviso_velhos] if status == "SEM_DADOS" else [*motivos, aviso_velhos]
     if not metas_vencidas:
         return status, motivos
     plural = "s" if metas_vencidas > 1 else ""
@@ -275,6 +287,7 @@ def montar_painel_visao_prefeita(
                     "status": str(okr.get("status", "PLANEJADO")),
                     "total_key_results": len(krs_por_okr.get(int(okr["id"]), [])),
                     "vencida": _meta_vencida(okr, hoje),
+                    "congelada": bool(okr.get("congelada")),
                 }
             )
 
@@ -335,6 +348,7 @@ def montar_painel_visao_prefeita(
                     "gap_para_mediana": bench.get("gap_para_mediana"),
                     "gap_para_p80": bench.get("gap_para_p80"),
                     "status_alvo": bench.get("status_alvo", "SEM_DADOS"),
+                    "desatualizado": bool(bench.get("desatualizado")),
                     "posicao": bench.get("posicao"),
                     "n_municipios_calculo": bench.get("n_municipios_calculo", 0),
                     "total_municipios_faixa": bench.get("total_municipios_faixa", 0),

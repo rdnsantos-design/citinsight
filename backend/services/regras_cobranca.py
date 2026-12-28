@@ -97,6 +97,8 @@ def ler_meta(
         "resultado": None, "prazo": conteudo.get("prazo") if conteudo else None,
         "andouPct": None, "esperadoPct": None, "mesFaltando": None, "ultimaMedicao": None,
     }  # fmt: skip
+    if prioridade["situacao"] == "CONGELADA":
+        return {**leitura, "situacao": "CONGELADA"}
     if conteudo is None or prioridade["situacao"] != "CONFIRMADA":
         return {**leitura, "situacao": "SEM_CONFIRMACAO"}
 

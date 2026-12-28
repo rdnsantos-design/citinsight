@@ -32,6 +32,7 @@ import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFall
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
+import { AtencaoIndice } from '../components/dados/DadoDesatualizado';
 import { BotaoCobrar } from '../components/cobrancas/BotaoCobrar';
 import { ResumoSemana } from '../components/acompanhamento/ResumoSemana';
 import { CartaoImplantacao } from '../components/implantacao/CartaoImplantacao';
@@ -468,11 +469,11 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                     const labelIndice = getIndiceLabel(indice.id, indice.nome);
 
                     return (
+                      <div key={indice.id} className="flex flex-col gap-1.5">
                       <button
-                        key={indice.id}
                         type="button"
                         onClick={() => onSelectIndice?.(indice.id)}
-                        className={`group text-left border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                        className={`group flex-1 text-left border rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
                           semDadoCidade
                             ? 'bg-slate-50/70 border-slate-200 hover:border-slate-400'
                             : 'bg-white border-slate-200 hover:border-teal-600 shadow-2xs'
@@ -514,6 +515,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                           </span>
                         </div>
                       </button>
+                      <AtencaoIndice
+                        indiceId={indice.id}
+                        totalIndicadores={indice.totalIndicadoresMapeados}
+                        className="px-4 py-2 rounded-xl"
+                      />
+                      </div>
                     );
                   })}
                 </div>

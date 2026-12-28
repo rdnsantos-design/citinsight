@@ -127,6 +127,7 @@ export const responderPrioridade = (
   alterar((codigo) => responderPrioridadeApi(anoImplantacao(), id, resposta, codigo));
 
 export const ROTULO_SITUACAO: Record<PrioridadeImplantacao['situacao'], string> = {
+  CONGELADA: 'Congelada: dado desatualizado',
   INCOMPLETA: 'Incompleta',
   PRONTA: 'Pronta para enviar à Pasta',
   MUDOU: 'Mudou depois do envio: enviar de novo',
@@ -136,6 +137,7 @@ export const ROTULO_SITUACAO: Record<PrioridadeImplantacao['situacao'], string> 
 };
 
 export const COR_SITUACAO: Record<PrioridadeImplantacao['situacao'], string> = {
+  CONGELADA: 'border-amber-300 bg-amber-50 text-amber-900',
   INCOMPLETA: 'border-slate-300 bg-slate-50 text-slate-700',
   PRONTA: 'border-teal-200 bg-teal-50 text-teal-900',
   MUDOU: 'border-amber-200 bg-amber-50 text-amber-900',

@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from .acesso import exigir_leitura_metas
 from .database import get_db
 from .implantacao import _situar, listar_candidatas
-from .metas import PADRAO_CHAVE, _Contrato, _iso, verificar_codigo_metas
+from .metas import PADRAO_CHAVE, _Contrato, _iso, exigir_dado_atual, verificar_codigo_metas
 from .models import (
     Cobranca,
     CobrancaIA,
@@ -31,6 +31,7 @@ from .models import (
 )
 from .services import regras_cobranca as regras
 from .services.conferencia_ia import conferir, conferir_por_regra
+from .services.dados_desatualizados import dado_congelado
 from .services.limite_uso import limite_assistente
 from .services.visao_prefeita import FUSO_JOINVILLE
 
@@ -172,6 +173,8 @@ def _situar_cobranca(
     c = registro.conteudo
     if cobranca is not None and cobranca.encerrada_em:
         return "ENCERRADA", None
+    if dado_congelado(registro.prioridade_id):
+        return "CONGELADA", None
     if c["pendente"]:
         return "PREFEITA", "AUTORIZAR"
     if cobranca is None:
@@ -492,6 +495,8 @@ def executar(db: Session, agora: datetime) -> int:
 
         def _passo(p: dict[str, Any] = prioridade) -> None:
             lida = rodada.ler(p)
+            if lida["leitura"]["situacao"] == "CONGELADA":
+                return
             abertas = set()
             for registro in _registros(db, item.ciclo):
                 if registro.prioridade_id != p["id"]:
@@ -574,6 +579,7 @@ def decidir(
             if pendente is None or (cobranca is not None and cobranca.encerrada_em):
                 raise HTTPException(status_code=409, detail="Esta cobrança já foi decidida.")
             if dados.acao == "AUTORIZAR":
+                exigir_dado_atual(registro.prioridade_id)
                 _enviar(db, registro, pendente["envio"], pendente["texto"], pendente["dias"], agora)
             else:
                 dispensados = [*c["dispensados"], pendente["envio"]]

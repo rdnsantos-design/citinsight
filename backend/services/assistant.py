@@ -15,6 +15,7 @@ from datetime import datetime
 from typing import Any, Literal
 
 from .biblioteca import FichaInvalida, buscar_fichas, conferir_citacoes, fichas_para_contexto
+from .dados_desatualizados import ITENS
 from .visao_prefeita import FUSO_JOINVILLE, PREFIXO_NO_ALVO
 
 logger = logging.getLogger(__name__)
@@ -532,6 +533,22 @@ def _formatar_bloco_semaforo_prompt(semaforo: list[dict[str, Any]]) -> str:
     return "\n".join(linhas)
 
 
+def _bloco_dados_desatualizados() -> str:
+    linhas = [
+        "\n\nDados desatualizados:",
+        "- Ao citar um deles, diga o ano e que está desatualizado.",
+        "- Não proponha meta, ação, cobrança nem prioridade a partir deles: essas ações estão "
+        "congeladas até sair um dado mais novo. Se pedirem, explique isso e diga o que falta.",
+    ]
+    for item in ITENS:
+        if item["situacao"] == "CONGELADO":
+            linhas.append(
+                f"- {item['assunto']} (Pasta {item['pasta']}): dado de {item['ano']}. "
+                f"O que falta: {item['comoResolver']}"
+            )
+    return "\n".join(linhas)
+
+
 def _formatar_bloco_cobrancas_prompt(cobrancas: list[str]) -> str:
     return "\n".join(
         [
@@ -700,6 +717,7 @@ def _montar_system_prompt(
         base += _formatar_bloco_semaforo_prompt(semaforo_contexto)
     if cobrancas_contexto:
         base += _formatar_bloco_cobrancas_prompt(cobrancas_contexto)
+    base += _bloco_dados_desatualizados()
     hoje = datetime.now(FUSO_JOINVILLE).strftime("%d/%m/%Y")
     return f"{base}\n\nHoje é {hoje}."
 
