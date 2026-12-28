@@ -59,6 +59,8 @@ Chave única: `lote_id + codigo_ibge + periodo + tributo + origem`. O período �
 
 De 2019 a 2025, conferida nas 33 cidades. De 2015 a 2018, só em Joinville: por isso a S1 começa em 2019. Até 2017, multas, juros e dívida ativa ficavam em contas separadas (família 1.9): usar só a conta da tabela criaria um salto falso em 2018. O E02-A soma essas contas, mas marca o resultado como provisório.
 
+> **Mudança na S2 (28/12/2026, T-23):** receita mensal, saldo da dívida ativa e indicadores econômicos ficam em arquivos de `backend/data/`, lidos direto pela API. As tabelas abaixo ficam como desenho para quando houver dado da SEFAZ ou volume maior.
+
 ### MSC mensal (S2): mesma tabela, outras origens
 
 O último dígito da natureza da receita diz a origem: 1 principal; 2, 5 e 6 multas e juros; 3 principal da dívida ativa; 4, 7 e 8 multas e juros da dívida ativa. Conta 6212 soma, 6213 deduz. O fluxo do mês (`period_change`) pode ser somado; o saldo acumulado (`ending_balance`), nunca.

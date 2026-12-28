@@ -16,12 +16,12 @@
 | COSIP, bruto e líquido | DCA | Pronto | Deduções muito diferentes entre cidades | S1 |
 | Fontes e qualidade | Lote de coleta | Pronto | | S1 |
 | Filtro por cidades ou faixa | DCA | Parcial | S1: só as 35 cidades do cadastro. O E02-A já tem 157, para a S2 | S1 e S2 |
-| Receita mensal | MSC | Parcial | Dezembro conferido nas 33; os outros meses, só em Joinville e Blumenau (E02-B) | S2 |
+| Receita mensal | MSC | Pronto | 32 de 33 batem com a declaração anual de 2025: Belford Roxo não. Meses de 2026 podem ser corrigidos | S2 |
 | Corrente x dívida ativa, 2025 | MSC | Pronto | 32 de 33: Belford Roxo não fecha | S2 |
 | Saldo da dívida ativa de Joinville | DCA, Anexo I-AB | Pronto | Estoque bruto, sem dizer quanto é recuperável | S2 |
 | Comparação do saldo entre cidades | DCA, Anexo I-AB | Falta | Só 11 de 33 publicaram em 2025 | sem data |
-| Receita sobre o PIB | IBGE | Parcial | PIB sai com cerca de dois anos de atraso | S2 |
-| Receita por empresa ou emprego | CEMPRE e Ministério do Trabalho | Parcial | Aproximação, não contribuinte | S2 |
+| Receita sobre o PIB | IBGE | Pronto | PIB sai com cerca de dois anos de atraso | S2 |
+| Receita por estabelecimento ou pessoa ocupada | CEMPRE | Pronto | Aproximação, não contribuinte | S2 |
 | Alíquota informada de ISS | NFS-e | Parcial | 24 de 33 cidades; não prova a lei; quase nada cobre 2025 inteiro | S3 |
 | Alíquota legal com vigência | Leis municipais | Falta | Pesquisa lei a lei | S3 |
 | Valor e tipo das taxas | Leis municipais | Falta | Idem | S3 |
