@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import unittest
 
+from backend.arrecadacao_s2 import meses_validos
 from backend.models import Municipio
-from backend.services.arrecadacao_complementos import ler
+from backend.services.arrecadacao_complementos import CAMINHO_DIVIDA, CAMINHO_MENSAL, ler
 from backend.services.cidades_arrecadacao import (
     CAMINHO_CIDADES_MAIORES,
     CODIGOS_CADASTRO,
@@ -14,6 +15,7 @@ from backend.services.cidades_arrecadacao import (
 from backend.tests.test_arrecadacao_api import JOINVILLE_2025, TestArrecadacaoApi
 
 SAO_PAULO, VOLTA_REDONDA, BRASILIA = "3550308", "3306305", "5300108"
+LONDRINA, NITEROI = "4113700", "3303302"
 
 
 class TestCidadesMaiores(TestArrecadacaoApi):
@@ -48,16 +50,28 @@ class TestCidadesMaiores(TestArrecadacaoApi):
         self.assertIsNone(dados["total"]["valor"])
         self.assertIn("não enviou", dados["total"]["motivo_ausencia"])
 
-    def test_receita_mensal_ainda_nao_coletada_diz_o_motivo(self) -> None:
-        dados = self._get("mensal", codigos_pares=f"{SAO_PAULO},4205407")
-        self.assertEqual(dados["divida"]["N"], 2)
-        self.assertIn(
-            "ainda não foi coletada",
-            next(
-                a["motivo"] for a in dados["comparacao"]["ausentes"] if "São Paulo" in a["cidade"]
-            ),
-        )
-        self.assertIsNone(self._get("mensal", codigo_base=SAO_PAULO)["ultimo_mes"])
+    def test_receita_mensal_cobre_as_cidades_novas(self) -> None:
+        dados = self._get("mensal", codigo_base=SAO_PAULO, pop_min=0, pop_max=50_000_000)
+        self.assertEqual(dados["divida"]["N"], 157)
+        self.assertIsNotNone(dados["ultimo_mes"])
+        for caminho in (CAMINHO_MENSAL, CAMINHO_DIVIDA):
+            self.assertEqual(set(ler(caminho)["cidades"]), set(codigos_do_modulo()))
+
+    def test_mes_vazio_ou_repetido_no_ano_aberto_fica_fora(self) -> None:
+        cidades = ler(CAMINHO_MENSAL)["cidades"]
+        validos, repetidas = meses_validos(cidades, 2025)
+        # Londrina enviou os arquivos desde abril de 2026 sem ISS nem IPTU: não é receita zero.
+        self.assertIsNotNone(cidades[LONDRINA]["2026-05"])
+        self.assertIsNone(validos[LONDRINA]["2026-05"])
+        self.assertIsNotNone(validos[LONDRINA]["2026-03"])
+        # Niterói enviou janeiro e fevereiro de 2026 com valores idênticos.
+        self.assertEqual(repetidas, {NITEROI})
+        self.assertIsNone(validos[NITEROI]["2026-01"])
+
+        ausentes = self._get("mensal")["comparacao"]["ausentes"]
+        motivos = {a["cidade"]: a["motivo"] for a in ausentes}
+        self.assertIn("não enviou", motivos["Londrina (PR)"])
+        self.assertIn("mesmos valores", motivos["Niterói (RJ)"])
 
     def test_todas_as_consultas_aceitam_cidade_nova_e_grupo_inteiro(self) -> None:
         for rota in (

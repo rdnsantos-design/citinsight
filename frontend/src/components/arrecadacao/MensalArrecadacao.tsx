@@ -87,7 +87,7 @@ const DividaAtiva: React.FC<{ dados: ReceitaMensal }> = ({ dados }) => {
               </p>
             ))}
           <p className="mt-2 text-xs text-slate-500">
-            Não há posição para o saldo: só {divida.cidades_com_saldo} de {divida.N} cidades coletadas do
+            Não há posição para o saldo: só {divida.cidades_com_saldo} de {divida.N} cidades do
             grupo informaram as duas partes dele, de curto e de longo prazo, em {parte.ano}.
           </p>
         </div>

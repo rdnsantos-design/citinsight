@@ -372,7 +372,7 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
         return None if receita is None or not empresas else receita / empresas
 
     def saldo(c: str, ano_: int) -> float | None:
-        partes = list(saldos.get(c, {}).get(str(ano_), {}).values())
+        partes = list((saldos.get(c, {}).get(str(ano_)) or {}).values())
         return None if not partes or None in partes else sum(partes)
 
     def alta_do_saldo(c: str) -> float | None:
