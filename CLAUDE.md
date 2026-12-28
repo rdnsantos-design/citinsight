@@ -24,6 +24,12 @@ Instruções permanentes para qualquer sessão de desenvolvimento neste reposit�
 5. **Fluxo seguro.** PRs pequenos, reversíveis e não destrutivos. Rodar todas as verificações da seção 4 antes de concluir.
 6. **Comunicação com o responsável pelo projeto:** em português, linguagem direta, jargão só com explicação, opções claras e uma recomendação objetiva a cada etapa.
 
+7. **Arrecadação: Cláusula Pétrea CP-01 v1.0** (aprovada em 28/12/2026). Ler `docs/governance/CitInsight_Arrecadacao_Clausula_Petrea_v1.0.md` antes de qualquer trabalho no módulo e ao retomá-lo.
+   - Propósito permanente: achar oportunidades de melhorar a arrecadação por processos, práticas, ferramentas, treinamento e informação (P0). Competitividade (P1) e política tributária (P2) são complementares, sem recomendação automática.
+   - Ordem: comparar números → igualar condições → escolher cidades candidatas → estudar como trabalham → conferir em Joinville → propor ação. Sem dado, `BUSCAR_DADOS`; nunca ganho estimado a partir da diferença.
+   - Nenhuma decisão técnica muda o propósito sem aprovação explícita do responsável. Contradição se aponta, não se resolve em silêncio.
+   - Cada entrega registra `CP-01: CONFORME / PARCIAL / BLOQUEADO / NÃO APLICÁVEL`, a finalidade, a evidência e o que falta.
+
 ## 3. Segredos e variáveis de ambiente
 
 Nunca commitar, exibir valores nem expor no frontend. Se faltar alguma, informar apenas o nome.
@@ -86,6 +92,7 @@ npm run build
 - `backend/arrecadacao_aliquotas.py` e `backend/services/arrecadacao_aliquotas.py`: ISS por serviço no cadastro nacional da NFS-e (`backend/data/aliquotas_iss.json`; para refazer, `backend/scripts/gerar_aliquotas_iss.py`). O cadastro não prova a lei. A conclusão muda conforme entram ou não as cidades que repetem a mesma alíquota: mostrar sempre as duas leituras. As mudanças de Joinville, com as leis, ficam em `mudancas_aliquota_iss.json`. O mesmo script grava `aliquotas_iss_regioes.json`, com a contagem de cidades por alíquota em Santa Catarina e no Brasil.
 - `backend/services/cidades_arrecadacao.py` e `backend/data/arrecadacao_cidades_maiores.json`: 122 cidades acima de 200 mil habitantes que só a Arrecadação usa (157 no total). Não vão para a tabela `municipios`. Para refazer: `backend/scripts/gerar_cidades_arrecadacao.py`.
 - `backend/arrecadacao_investigacoes.py` e `backend/data/investigacoes_arrecadacao.json`: taxas por tipo e casos de Joinville. Os textos ficam no arquivo, e os números são calculados; se um teste acusar que o dado contraria o texto, rever o texto. Dado que só a Prefeitura tem entra como lacuna e não trava. A meta abre no formulário de Gestão; a IA (consultor da SEFAZ) só explica. Para refazer os dados: `backend/scripts/gerar_investigacoes_arrecadacao.py`.
+- `docs/governance/` e `backend/services/clausula_cp01.py`: texto da CP-01 (não editar: um teste confere) e as regras que o servidor aplica. Todo caso de investigação tem o bloco `cp01`; caso que descumpre a cláusula não aparece na tela nem vai para a IA. Mudança de situação ou de evidência entra em `historico`. A diretriz vai para a IA em toda pergunta da SEFAZ ou sobre arrecadação, e a versão volta em `diretriz`. Os 12 testes estão em `backend/tests/test_clausula_cp01.py`.
 - `GET /api/v1/arrecadacao/base` e `BaseArrecadacao.tsx` (aba Evolução): variação por habitante de cada tributo e taxa, sem inflação, de 2022 ao último ano. Todo indicador novo de arrecadação precisa de uma medida relativa como esta. Só o ISS separa quantidade (empresas do IBGE) de valor por empresa; nos outros, a contagem de pagadores só a Prefeitura tem.
 - `frontend/src/components/FiltroGrupoCidades.tsx`: filtro de cidades (faixa de habitantes ou escolha livre), usado em Comparar Cidades e em Arrecadação.
 - `docs/knowledge/`: base documental. `FONTES_E_METODOLOGIAS.md` é normativo (4 prateleiras, template de 5 campos, tags de jurisdição).

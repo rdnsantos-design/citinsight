@@ -7,6 +7,7 @@ números são calculados aqui. Meta, cobrança e resultado ficam em Gestão.
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from typing import Any
 
@@ -15,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from .arrecadacao import (
     JOINVILLE,
+    MINIMO_PARA_POSICAO,
     NOMES,
     POP_MAX_PADRAO,
     POP_MIN_PADRAO,
@@ -46,7 +48,15 @@ from .services.arrecadacao_complementos import (
     ler,
 )
 from .services.arrecadacao_investigacoes import CAMINHO_CASOS, CAMINHO_SETORES, CAMINHO_TAXAS
+from .services.clausula_cp01 import (
+    IDENTIFICACAO,
+    conformidade,
+    selecionar_candidatas,
+    validar_caso,
+)
 from .services.receitas_tributarias import TOTAL
+
+logger = logging.getLogger(__name__)
 
 NOMES_TAXAS = {
     "fiscalizacao": "Fiscalização e licenças",
@@ -426,12 +436,32 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
     }
 
 
+def _casos_conformes(casos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Só os casos que cumprem a CP-01, com a eficiência interna (P0) na frente."""
+    aceitos = []
+    for caso in casos:
+        if erros := validar_caso(caso):
+            logger.error("Caso %s fora da %s: %s", caso["id"], IDENTIFICACAO, "; ".join(erros))
+            continue
+        cp01 = {**caso["cp01"], "conformidade": conformidade(caso)}
+        if cp01["normalizacao"]["estado"] == "BLOQUEADO_DADOS":
+            cp01["normalizacao"] = selecionar_candidatas(
+                JOINVILLE, [], MINIMO_PARA_POSICAO, bloqueio=cp01["normalizacao"]["motivo"]
+            )
+        aceitos.append({**caso, "cp01": cp01})
+    ordem = {"P0": 0, "HABILITADORA": 1, "P1": 2, "P2": 3}
+    return sorted(
+        aceitos, key=lambda c: (c["situacao"] == "descartado", ordem[c["cp01"]["finalidade"]])
+    )
+
+
 def montar(m: Mensal) -> dict[str, Any]:
     consulta, documento = m.consulta, ler(CAMINHO_CASOS)
     resposta: dict[str, Any] = {
         "cidade": consulta.cidade(consulta.codigo_base),
         "grupo": consulta.resumo_grupo(),
         "escrito_em": documento["escrito_em"],
+        "diretriz": IDENTIFICACAO,
         "casos": [],
         "aliquotas_a_rever": None,
         "fontes": [],
@@ -443,7 +473,9 @@ def montar(m: Mensal) -> dict[str, Any]:
     arquivos = (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_SETORES, CAMINHO_ALIQUOTAS)
     return {
         **resposta,
-        "casos": [{**caso, "numeros": numeros[caso["id"]]} for caso in documento["casos"]],
+        "casos": _casos_conformes(
+            [{**caso, "numeros": numeros[caso["id"]]} for caso in documento["casos"]]
+        ),
         "aliquotas_a_rever": _aliquotas_a_rever(consulta),
         "fontes": [_fonte(consulta.dados), *(f for a in arquivos for f in _fontes(a))],
     }

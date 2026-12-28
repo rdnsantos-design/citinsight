@@ -110,4 +110,12 @@
 - [x] Cada tributo e taxa mostra a variação por habitante, sem inflação, com mediana, posição e cobertura.
 - [x] No ISS, empresas e valor por empresa, juntos, explicam a variação da receita.
 - [x] Onde não há contagem pública de pagadores, a tela diz quem tem o dado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Cláusula Pétrea CP-01
+
+- [x] Texto da cláusula em `docs/governance/`, idêntico ao aprovado, com referência em `CLAUDE.md` e `AGENTS.md`.
+- [x] A IA recebe a diretriz em toda pergunta da SEFAZ ou sobre arrecadação, e a resposta registra a versão.
+- [x] Os sete casos cumprem o contrato; caso fora dele não aparece.
+- [x] Os 12 testes da cláusula passam.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.

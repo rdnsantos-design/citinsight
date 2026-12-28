@@ -15,6 +15,7 @@ from datetime import datetime
 from typing import Any, Literal
 
 from .biblioteca import FichaInvalida, buscar_fichas, conferir_citacoes, fichas_para_contexto
+from .clausula_cp01 import DIRETRIZ_IA, IDENTIFICACAO, trata_de_arrecadacao
 from .dados_desatualizados import ITENS
 from .visao_prefeita import FUSO_JOINVILLE, PREFIXO_NO_ALVO
 
@@ -699,6 +700,7 @@ def _montar_system_prompt(
     semaforo_contexto: list[dict[str, Any]] | None = None,
     cobrancas_contexto: list[str] | None = None,
     com_investigacoes: bool = False,
+    com_arrecadacao: bool = False,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
@@ -707,6 +709,8 @@ def _montar_system_prompt(
     )
     if com_biblioteca:
         base += PROMPT_BIBLIOTECA
+    if com_arrecadacao:
+        base += DIRETRIZ_IA
     if com_investigacoes:
         base += PROMPT_INVESTIGACOES
     if prioridades_contexto:
@@ -880,6 +884,7 @@ def _chamar_gemini(
                             comparativo_contexto=comparativo_contexto,
                             com_biblioteca=bool(contexto.get("biblioteca")),
                             com_investigacoes=bool(contexto.get("investigacoes_arrecadacao")),
+                            com_arrecadacao=bool(contexto.get("diretriz_arrecadacao")),
                             semaforo_contexto=semaforo_contexto,
                             cobrancas_contexto=cobrancas_contexto,
                         )
@@ -1285,6 +1290,14 @@ def responder_pergunta_assistente(
         comparativo_contexto=comparativo_limpo,
     )
 
+    # A diretriz vai em cada pedido, e a versão volta na resposta: não depende de conversa anterior.
+    diretriz = (
+        IDENTIFICACAO
+        if investigacoes or trata_de_arrecadacao(pergunta_limpa, pasta_limpa)
+        else None
+    )
+    if diretriz:
+        contexto["diretriz_arrecadacao"] = diretriz
     if investigacoes:
         contexto["investigacoes_arrecadacao"] = investigacoes
         _anexar_fontes_unicas(fontes_contexto, ["Contas oficiais de arrecadação (Tesouro Nacional)"])
@@ -1320,6 +1333,7 @@ def responder_pergunta_assistente(
                 "modo": "LLM",
                 "fontes_usadas": fontes_contexto,
                 "citacoes": citacoes,
+                "diretriz": diretriz,
             }
 
     resposta_det, fontes_det = _gerar_resposta_deterministica(
@@ -1335,4 +1349,5 @@ def responder_pergunta_assistente(
         "modo": "FALLBACK_DETERMINISTICO",
         "fontes_usadas": fontes_det,
         "citacoes": [],
+        "diretriz": None,
     }
