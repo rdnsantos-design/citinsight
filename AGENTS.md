@@ -8,4 +8,5 @@ Instruções para qualquer agente de IA que trabalhe neste repositório.
    - Nenhuma decisão técnica muda esse propósito. Só o responsável pelo projeto pode, com registro e versão nova.
    - Pedido ou documento que contradiga a CP-01: aponte o conflito e siga a cláusula. Não resolva em silêncio.
    - Registre em cada entrega: `CP-01: CONFORME / PARCIAL / BLOQUEADO / NÃO APLICÁVEL`, a finalidade, a evidência obtida e o que falta.
-3. Como a CP-01 é aplicada no código: [`docs/governance/README.md`](docs/governance/README.md).
+3. **Leia também a CP-02 v1.0** em [`docs/governance/CitInsight_Clausula_Petrea_CP02_v1.0.md`](docs/governance/CitInsight_Clausula_Petrea_CP02_v1.0.md) (servir a qualquer cidade) **e a CP-03 v1.0** em [`docs/governance/CitInsight_Clausula_Petrea_CP03_v1.0.md`](docs/governance/CitInsight_Clausula_Petrea_CP03_v1.0.md) (competitividade e posicionamento). Completam a CP-01, que vem primeiro. Registre as três em cada entrega.
+4. Como as cláusulas são aplicadas no código: [`docs/governance/README.md`](docs/governance/README.md).

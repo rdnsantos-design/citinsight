@@ -60,8 +60,8 @@ class TestAliquotasApi(TestArrecadacaoApi):
         dados = self._aliquotas(incluir_repetidas="false")
         self.assertEqual(len(dados["cidades_repetidas"]), 7)
         self.assertEqual(dados["resumo"]["todas"]["acima"], 0)
-        self.assertEqual(dados["resumo"]["sem_repetidas"]["acima"], 22)
-        self.assertEqual(sum(s["situacao"] == "acima" for s in dados["servicos"]), 22)
+        self.assertEqual(dados["resumo"]["sem_repetidas"]["acima"], 37)
+        self.assertEqual(sum(s["situacao"] == "acima" for s in dados["servicos"]), 37)
         self.assertEqual(max(s["n"] for s in dados["servicos"]), 15)
 
     def test_cidade_sem_cadastro_nao_recebe_aliquota(self) -> None:

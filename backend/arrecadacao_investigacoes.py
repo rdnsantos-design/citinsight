@@ -29,6 +29,7 @@ from .arrecadacao import (
 )
 from .arrecadacao_aliquotas import (
     MINIMO_DE_SERVICOS,
+    aliquota_na_contagem,
     mediana_da_contagem,
     regioes,
     repete,
@@ -59,6 +60,7 @@ from .services.clausula_cp01 import (
     selecionar_candidatas,
     validar_caso,
 )
+from .services.medidas_arrecadacao import MEDIDAS, Ordem
 from .services.receitas_tributarias import TOTAL
 
 logger = logging.getLogger(__name__)
@@ -89,8 +91,12 @@ NOMES_SETORES = {
 }
 
 
+def _anos_taxas() -> list[int]:
+    return sorted({int(a) for v in ler(CAMINHO_TAXAS)["cidades"].values() for a in v})
+
+
 def _ultimo_ano_taxas() -> int:
-    return max(int(a) for a in ler(CAMINHO_TAXAS)["cidades"][JOINVILLE])
+    return max(_anos_taxas())
 
 
 def _taxa_por_habitante(consulta: Consulta, tipo: str, ano: int) -> Callable[[str], float | None]:
@@ -130,7 +136,7 @@ def _semestres(codigo: str) -> list[dict[str, Any]]:
 def taxas(consulta: Consulta = Depends(obter_consulta), ano: int | None = None) -> dict[str, Any]:
     """Taxas separadas entre fiscalização e serviços, em valor líquido."""
     documento, codigo = ler(CAMINHO_TAXAS), consulta.codigo_base
-    anos = [int(a) for a in documento["cidades"][JOINVILLE]]
+    anos = _anos_taxas()
     ano = ano or anos[-1]
     if ano not in anos:
         raise HTTPException(422, f"Há taxas por tipo de {anos[0]} a {anos[-1]}.")
@@ -199,9 +205,12 @@ def base(consulta: Consulta = Depends(obter_consulta)) -> dict[str, Any]:
     dados, codigo = consulta.dados, consulta.codigo_base
     taxas_cidades = ler(CAMINHO_TAXAS)["cidades"]
     economia = ler(CAMINHO_ECONOMIA)["cidades"]
-    inicio, fim = min(int(a) for a in taxas_cidades[JOINVILLE]), dados.anos[-1]
+    inicio, fim = min(_anos_taxas()), dados.anos[-1]
     fim_empresas = max(
-        int(a) for a, v in economia[JOINVILLE].items() if v.get("estabelecimentos") is not None
+        int(a)
+        for anos in economia.values()
+        for a, v in anos.items()
+        if v.get("estabelecimentos") is not None
     )
 
     def receita(c: str, ano: int, tipo: str) -> float | None:
@@ -279,7 +288,8 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
         c: v for c, v in documento["cidades"].items() if len(v) >= MINIMO_DE_SERVICOS
     }
     atuais = completas.get(codigo, {})
-    do_grupo = [completas[c] for c in consulta.grupo if c in completas]
+    # As outras cidades: a avaliada não entra na mediana.
+    do_grupo = [completas[c] for c in consulta.grupo if c in completas and c != codigo]
     variadas = [v for v in do_grupo if not repete(v)]
     por_regiao = regioes(consulta.dados.cidades[codigo].uf)
     mudou = {
@@ -298,7 +308,10 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
         propria = uma_aliquota(atuais.get(servico))
         # Sem as cidades que repetem a mesma alíquota, que puxam a mediana do país para 5%.
         medianas = {
-            sigla: mediana_da_contagem(r["sem_repetidas"]["servicos"][servico])
+            sigla: mediana_da_contagem(
+                r["sem_repetidas"]["servicos"][servico],
+                aliquota_na_contagem(atuais, servico, sem_repetidas=True),
+            )
             for sigla, r in por_regiao.items()
         }
         leituras = [
@@ -324,7 +337,7 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
     return {
         "data_do_cadastro": documento["data_do_cadastro"],
         "distancia_minima": DISTANCIA_DO_PAIS,
-        "cidades_grupo": len(variadas),
+        "cidades_grupo": len(variadas) + (bool(atuais) and not repete(atuais)),
         "cidades_estado": por_regiao["SC"]["sem_repetidas"]["cidades"],
         "cidades_pais": por_regiao["BR"]["sem_repetidas"]["cidades"],
         "servicos": servicos,
@@ -381,10 +394,15 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
     saldos = ler(CAMINHO_DIVIDA)["cidades"]
 
     def linha(
-        nome: str, unidade: str, ano_: int, medir: Callable[[str], float | None]
+        nome: str,
+        unidade: str,
+        ano_: int,
+        medir: Callable[[str], float | None],
+        ordem: Ordem = "maior",
     ) -> dict[str, Any]:
         casas = 1 if unidade == "pct" else 2
-        return {"nome": nome, "unidade": unidade, "ano": ano_, **_comparar(consulta, medir, casas)}
+        comparacao = _comparar(consulta, medir, casas, ordem)
+        return {"nome": nome, "unidade": unidade, "ano": ano_, **comparacao}
 
     def por_habitante(tributo: str, base: str = "liquida") -> dict[str, Any]:
         sufixo = " antes do desconto" if base == "bruta" else ""
@@ -460,7 +478,13 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
                 anos_simples[-1],
                 crescimento_do_simples,
             ),
-            linha("ISS por empresa, de todos os setores", "reais", ano_setores, iss_por_empresa),
+            linha(
+                "ISS por empresa, de todos os setores",
+                "reais",
+                ano_setores,
+                iss_por_empresa,
+                MEDIDAS["iss_estabelecimento"].ordem,
+            ),
             linha(
                 "ISS sobre o valor produzido pelos serviços privados",
                 "pct",
@@ -500,7 +524,7 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
     }
 
 
-def _casos_conformes(casos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _casos_conformes(casos: list[dict[str, Any]], cidade: str = JOINVILLE) -> list[dict[str, Any]]:
     """Só os casos que cumprem a CP-01, com a eficiência interna (P0) na frente."""
     aceitos = []
     for caso in casos:
@@ -510,7 +534,7 @@ def _casos_conformes(casos: list[dict[str, Any]]) -> list[dict[str, Any]]:
         cp01 = {**caso["cp01"], "conformidade": conformidade(caso)}
         if cp01["normalizacao"]["estado"] == "BLOQUEADO_DADOS":
             cp01["normalizacao"] = selecionar_candidatas(
-                JOINVILLE, [], MINIMO_PARA_POSICAO, bloqueio=cp01["normalizacao"]["motivo"]
+                cidade, [], MINIMO_PARA_POSICAO, bloqueio=cp01["normalizacao"]["motivo"]
             )
         aceitos.append({**caso, "cp01": cp01})
     ordem = {"P0": 0, "HABILITADORA": 1, "P1": 2, "P2": 3}
@@ -539,7 +563,8 @@ def montar(m: Mensal) -> dict[str, Any]:
     return {
         **resposta,
         "casos": _casos_conformes(
-            [{**caso, "numeros": numeros[caso["id"]]} for caso in documento["casos"]]
+            [{**caso, "numeros": numeros[caso["id"]]} for caso in documento["casos"]],
+            consulta.codigo_base,
         ),
         "aliquotas_a_rever": _aliquotas_a_rever(consulta),
         "simples_nacional": _simples_nacional(consulta),
@@ -553,22 +578,31 @@ def investigacoes(m: Mensal = Depends(obter_mensal)) -> dict[str, Any]:
     return montar(m)
 
 
-def casos_para_ia(db: Session) -> dict[str, Any] | None:
-    """Os casos com o grupo padrão, para o consultor da SEFAZ. Nulo enquanto não há carga."""
+def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None:
+    """Os casos com o grupo padrão, para o consultor da SEFAZ. Nulo enquanto não há carga.
+
+    Só Joinville tem casos escritos. As outras cidades recebem a posição delas, sem caso emprestado.
+    """
+    # Importação tardia: a matriz usa as rotas deste arquivo.
+    from .arrecadacao_posicao import posicionamento_para_ia
+
     try:
         dados = obter_dados(db)
+        consulta = obter_consulta(dados, cidade, POP_MIN_PADRAO, POP_MAX_PADRAO, None, "liquida")
     except HTTPException:
         return None
-    consulta = obter_consulta(dados, JOINVILLE, POP_MIN_PADRAO, POP_MAX_PADRAO, None, "liquida")
     resposta = montar(obter_mensal(consulta))
     # A meta sugerida fica fora: quem a cria é a pessoa, no formulário de Gestão.
     casos = [{k: v for k, v in c.items() if k != "meta"} for c in resposta["casos"]]
     rever = resposta["aliquotas_a_rever"]
     return {
+        "cidade": resposta["cidade"]["nome"],
         "grupo": resposta["grupo"]["descricao"],
         "casos": casos,
         "simples_nacional": resposta["simples_nacional"],
-        "aliquotas_a_rever": {
+        "posicionamento": posicionamento_para_ia(consulta),
+        "aliquotas_a_rever": rever
+        and {
             "data_do_cadastro": rever["data_do_cadastro"],
             "cidades_na_mediana": {
                 "mesmo_porte": rever["cidades_grupo"],

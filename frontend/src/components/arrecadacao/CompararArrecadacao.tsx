@@ -65,8 +65,8 @@ export const CompararArrecadacao: React.FC<Props> = ({
               {dados.nome} por habitante em {dados.ano}
             </h2>
             <p className="mt-1 text-sm text-slate-700">
-              {dados.cidade.nome}: <strong>{moeda(base?.por_habitante ?? null)}</strong>. Mediana do
-              grupo: <strong>{moeda(dados.mediana)}</strong>.
+              {dados.cidade.nome}: <strong>{moeda(base?.por_habitante ?? null)}</strong>. Mediana das
+              outras cidades: <strong>{moeda(dados.mediana)}</strong>.
               {dados.posicao !== null && (
                 <>
                   {' '}
@@ -82,7 +82,8 @@ export const CompararArrecadacao: React.FC<Props> = ({
         </div>
         <div className="mt-2 space-y-1 text-xs text-slate-500 leading-relaxed">
           <p>
-            Do maior para o menor valor, sem juízo de bom ou ruim. O traço escuro marca a mediana.
+            Do maior para o menor valor, sem juízo de bom ou ruim. O traço escuro marca a mediana,
+            sem contar {dados.cidade.nome}.
             População de {dados.ano_populacao}.
           </p>
           {dados.n < dados.grupo.minimo_para_posicao && (

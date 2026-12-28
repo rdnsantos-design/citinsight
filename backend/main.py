@@ -40,7 +40,8 @@ from .models import (
     VinculoOperacionalEstrategico,
 )
 from .acompanhamento import router as acompanhamento_router
-from .arrecadacao_investigacoes import casos_para_ia, router as arrecadacao_router
+from .arrecadacao_investigacoes import casos_para_ia
+from .arrecadacao_posicao import router as arrecadacao_router
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router
 from .metas import router as metas_router
@@ -2072,9 +2073,8 @@ def conversar_assistente(
             cobrancas_contexto=payload.cobrancas_contexto,
             historico=[item.model_dump() for item in payload.historico or []],
             investigacoes=(
-                casos_para_ia(db)
-                if payload.cidade_ibge == MUNICIPIO_IBGE_JOINVILLE
-                and (payload.pasta_sigla or "SEFAZ").upper() == "SEFAZ"
+                casos_para_ia(db, payload.cidade_ibge)
+                if (payload.pasta_sigla or "SEFAZ").upper() == "SEFAZ"
                 and trata_de_arrecadacao(payload.pergunta, (payload.pasta_sigla or "").upper())
                 else None
             ),

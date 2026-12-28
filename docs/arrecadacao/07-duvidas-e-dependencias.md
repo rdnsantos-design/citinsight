@@ -7,7 +7,6 @@ Quem decide: **Rodrigo** (rumo do produto), **Metodologia** (especificação fei
 | Nº | Divergência | Efeito medido | Recomendação | Quem decide | Trava a S1? |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | D-01 | O E02-C manda integrar só depois da etapa E02-D; o E02-B prevê antes uma etapa E03; o pedido da S1 é construir já | A S1 usa só receita oficial, sem legislação | Construir a S1 já e deixar legislação e perfis para depois | Rodrigo | **Sim** |
-| D-02 | A mediana **inclui** Joinville no sistema e no E02-A, e **exclui** no E02-B e no E02-C | Até 2% (total: R$ 1.675 com, R$ 1.663 sem) | Incluir, como no restante do site | Rodrigo | Não |
 | D-03 | População para a receita de **2023**: o sistema usa a de 2024; o E02-A usa a do Censo 2022 | Joinville: R$ 1.564 ou R$ 1.662 por habitante; a posição é a mesma (13º) | Manter a de 2024, com aviso, para não ter dois números no site | Rodrigo | Não |
 | D-04 | População de 2019 a 2021 é estimativa anterior ao Censo, e nenhum documento trata disso | De 2021 para 2022 ela **cai** em 24 das 33 cidades, até 18,4%: a receita por habitante sobe sem a receita subir | Marcar a quebra; não medir crescimento por habitante através de 2022 | Metodologia | Não |
 | D-05 | "Intensidade arrecadatória" em um texto, "pressão tributária" em outro | São medidas diferentes: a primeira também sobe quando se cobra melhor | Definir uma medida para cada termo | Rodrigo e Metodologia | Não |
@@ -21,6 +20,8 @@ Quem decide: **Rodrigo** (rumo do produto), **Metodologia** (especificação fei
 | Assunto | Como ficou |
 | :--- | :--- |
 | Receita bruta (E01) ou líquida (E02-A em diante) | **Líquida**, com bruto e deduções guardados. A escolha muda pouco, menos na COSIP: 4º lugar no bruto, 21º no líquido |
+| D-02: mediana com ou sem Joinville | **Sem** a cidade avaliada, em todo o módulo (28/12/2026) |
+| P-12: lei que reduziu o ISS de armazenagem, portos, aeroportos e terminais | Lei Complementar 733/2025, publicada em 20/10/2025, com efeito desde 01/01/2026 |
 | Grupo de 32, 33 ou 10 cidades | **33**. O sistema e a especificação-base deste projeto usavam 32 por falta de São José do Rio Preto no cadastro; o PR 1 corrige |
 | ISS de 2025 ao lado de "R$ 9.681 por unidade local" (E02-C) | O valor é ISS de **2024** sobre empresas de 2024, como o E02-B explica. Na tela, os dois anos aparecem no rótulo |
 | PIB de 2023 com receita de 2025 | Não usar. Só receita e PIB do mesmo ano |
@@ -38,7 +39,6 @@ Quem decide: **Rodrigo** (rumo do produto), **Metodologia** (especificação fei
 | P-07 | Alta de 81% nas taxas em 2025, e quais serviços são cobrados fora da Prefeitura, como o lixo | SEFAZ | Interpretação das taxas |
 | P-08 | Motivo da alta de 38,9% no saldo da dívida ativa em 2025: novas inscrições, correção ou reclassificação | SEFAZ e PGM | Interpretação da dívida ativa |
 | P-11 | Queda do saldo da dívida ativa de R$ 898 milhões em 2020 para R$ 353 milhões em 2021 | SEFAZ e PGM | Interpretação da dívida ativa |
-| P-12 | Lei que reduziu o ISS de armazenagem, portos, aeroportos e terminais de 5% para 2% em 01/01/2026 | SEFAZ | Fonte legal na aba Alíquotas |
 | P-09 | Totais de lançado, pago, inadimplência, isenção e contribuintes ativos | SEFAZ | S4 |
 | P-10 | Efeito do IBS: ISS reduzido de 2029 a 2032 e extinto em 2033 (EC 132/2023) | Metodologia e PGM | Horizonte das simulações |
 

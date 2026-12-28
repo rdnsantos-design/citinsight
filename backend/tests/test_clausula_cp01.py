@@ -25,6 +25,7 @@ from backend.services.clausula_cp01 import (
     trata_de_arrecadacao,
     validar_caso,
 )
+from backend.services.clausulas_produto import DIRETRIZES_ARRECADACAO
 from backend.tests.test_arrecadacao_api import TestArrecadacaoApi
 
 RAIZ = DOCUMENTO.parents[2]
@@ -301,7 +302,7 @@ class TestCp01NaApi(TestArrecadacaoApi):
                 resposta = self.client.post(
                     "/api/v1/assistant/chat", json={"pergunta": pergunta, "pasta_sigla": pasta}
                 ).json()
-                self.assertEqual(resposta["diretriz"], IDENTIFICACAO if recebe else None)
+                self.assertEqual(resposta["diretriz"], DIRETRIZES_ARRECADACAO if recebe else None)
                 # Sem Pasta escolhida, a IA também recebe os casos.
                 self.assertEqual("investigacoes_arrecadacao" in chamada.call_args.args[1], recebe)
 

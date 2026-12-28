@@ -64,7 +64,7 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
         fiscalizacao, servicos = tipos["fiscalizacao"], tipos["servicos"]
         self.assertEqual(
             (fiscalizacao["valor"], fiscalizacao["mediana"], fiscalizacao["posicao"]),
-            (32.8, 46.16, 21),
+            (32.8, 46.28, 21),
         )
         self.assertEqual((servicos["valor"], servicos["posicao"], servicos["n"]), (5.8, 30, 31))
         # O lixo é tarifa em Joinville: sem dado, e não zero.
@@ -172,7 +172,7 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
         dados = self._get("base")
         linhas = {linha["tipo"]: linha for linha in dados["linhas"]}
         self.assertEqual((dados["ano_inicio"], dados["ano_fim"]), (2022, 2025))
-        self.assertEqual((linhas["ISS"]["valor"], linhas["ISS"]["mediana"]), (24.6, 19.9))
+        self.assertEqual((linhas["ISS"]["valor"], linhas["ISS"]["mediana"]), (24.6, 19.8))
         self.assertEqual((linhas["IPTU"]["valor"], linhas["IPTU"]["n"]), (1.9, 33))
         self.assertEqual(linhas["sanitaria"]["valor"], -35.8)
         self.assertNotIn("residuos", linhas)

@@ -23,6 +23,9 @@
 | Comparação do saldo entre cidades | DCA, Anexo I-AB | Falta | Só 11 de 33 publicaram em 2025 | sem data |
 | Receita sobre o PIB | IBGE | Pronto | PIB sai com cerca de dois anos de atraso | S2 |
 | Receita por estabelecimento ou pessoa ocupada | CEMPRE | Pronto | Aproximação, não contribuinte | S2 |
+| Posição em dois eixos | DCA e CEMPRE | Pronto só no ISS | 33 de 33 cidades, 2024. Empresa registrada não é pagador; nos outros tributos falta a contagem | Posição |
+| Imposto principal, multas e juros, dívida ativa | MSC | Pronto | 32 de 33: Belford Roxo não fecha | Posição |
+| Receita com a mesma regra em todas as cidades | Dados internos de cada Prefeitura | Falta | 0 de 33 | Posição |
 | Alíquota informada de ISS | NFS-e | Parcial, na tela | 24 de 33 cidades no cadastro, 22 com lista em vigor; não prova a lei; quase nada cobre 2025 inteiro | S3 |
 | Repasse do Simples Nacional | Banco do Brasil | Pronto | 33 de 33 cidades, 2022 e 2025. Não conciliado com a DCA; parte do ISS do Simples é retida e não passa pelo banco | Investigações |
 | Alíquota informada no estado e no país | NFS-e | Pronto | 5.264 cidades com lista; 2.416 repetem a mesma alíquota | Investigações |

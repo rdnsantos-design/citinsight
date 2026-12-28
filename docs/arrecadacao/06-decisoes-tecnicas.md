@@ -42,3 +42,8 @@ Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (a
 | T-36 | A leitura da base começa em 2022 e usa empresas e filiais do IBGE só no ISS | É o ano do Censo, da divisão atual das taxas e da contagem atual de empresas. A renovação anual da licença acabou em 2010, então dividir taxas por empresa não mede pagadores | Proposta |
 | T-37 | Todo caso de investigação cumpre a Cláusula Pétrea CP-01; o que não cumpre fica fora da tela e da IA | Propósito do módulo aprovado em 28/12/2026. Ver [docs/governance](../governance/README.md) | Regra |
 | T-38 | Repasse do Simples Nacional nas 33 cidades, ao lado do ISS total e sem subtração. Crédito por optante fica fora | São duas fontes não conciliadas; o número de optantes pode incluir MEI | Proposta |
+| T-39 | Mediana sempre das outras cidades, sem a avaliada, em todo o módulo. Resolve a D-02 | CP-02 e aceite do responsável em 28/12/2026. As posições não mudam. Nas alíquotas, sem as cidades repetidas, os serviços de Joinville acima da mediana passam de 22 para 37 (T-29) | Regra |
+| T-40 | ISS por empresa e por pessoa ocupada em ordem crescente, sem chamar o menor de melhor | CP-03: são aproximações, e não pagadores. Joinville passa de 21º do maior para o menor a 13º do menor para o maior | Regra |
+| T-41 | Matriz só no ISS, com três formas de contar. Eixos em escala que dobra | Só o ISS tem aproximação pública; Osasco espremeria as outras cidades numa escala comum | Proposta |
+| T-42 | A conta em condições iguais existe no código, mas nenhuma rota devolve o valor | 0 de 33 cidades com base, devido e pago. Publicar daria um número inventado | Regra |
+| T-43 | Cobertura mínima de 95% da receita e tolerância de R$ 1 para aceitar um arquivo | Proposta do ISS-04D | Proposta |
