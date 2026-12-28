@@ -20,8 +20,13 @@ def _documento() -> dict[str, Any]:
 def listar_medicoes_oficiais(codigo_ibge: str) -> list[tuple[str, int, float, str]]:
     """Retorna `(indicador_codigo, ano_referencia, valor, fonte)`; omite o que é `null` na fonte."""
     doc = _documento()
+
+    def fonte(indicador: str, ano: str) -> str:
+        info = doc["fontes"][indicador]
+        return info.get("fonte_por_ano", {}).get(ano, info["fonte"])
+
     return [
-        (indicador, int(ano), float(valor), doc["fontes"][indicador]["fonte"])
+        (indicador, int(ano), float(valor), fonte(indicador, ano))
         for indicador, por_ano in doc["medicoes"].get(codigo_ibge, {}).items()
         for ano, valor in por_ano.items()
         if valor is not None

@@ -5,6 +5,8 @@ export type TorreId = 'torre1' | 'torre2';
 export type OkrStatus = 'no_prazo' | 'atencao' | 'critico';
 
 export const ANO_BASE_IBGE_PADRAO = 2025;
+/** Exercício das contas do Siconfi usadas nas telas; o mesmo ano para todas as cidades. */
+export const ANO_SICONFI = 2025;
 export const FAIXA_POP_MIN_PADRAO = 500_000;
 export const FAIXA_POP_MAX_PADRAO = 1_000_000;
 export const FONTE_POPULACAO_IBGE = 'IBGE (Tabela 6579 — Estimativa Populacional)';
@@ -241,8 +243,8 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     shortLabel: 'Receita/hab',
     torre: 'torre1',
     fonte: 'Siconfi (DCA Anexo I-C, receita líquida) + IBGE',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Exercício 2023',
+    anoCompetencia: ANO_SICONFI,
+    competenciaLabel: `Exercício ${ANO_SICONFI}`,
     unidade: 'R$/hab',
     format: formatarMoeda,
   },
@@ -254,8 +256,8 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     shortLabel: 'Despesa/hab',
     torre: 'torre1',
     fonte: 'Siconfi (DCA Anexo I-D) + IBGE',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Exercício 2023',
+    anoCompetencia: ANO_SICONFI,
+    competenciaLabel: `Exercício ${ANO_SICONFI}`,
     unidade: 'R$/hab',
     format: formatarMoeda,
   },
@@ -267,8 +269,8 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     shortLabel: 'Invest./hab',
     torre: 'torre1',
     fonte: 'Siconfi (DCA Anexo I-D) + IBGE',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Exercício 2023',
+    anoCompetencia: ANO_SICONFI,
+    competenciaLabel: `Exercício ${ANO_SICONFI}`,
     unidade: 'R$/hab',
     format: formatarMoeda,
   },
@@ -348,8 +350,8 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     shortLabel: 'TI 126 (%)',
     torre: 'torre2',
     fonte: 'Siconfi (DCA Anexo I-E)',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Exercício 2023',
+    anoCompetencia: ANO_SICONFI,
+    competenciaLabel: `Exercício ${ANO_SICONFI}`,
     unidade: '%',
     format: (v) =>
       `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
@@ -460,11 +462,11 @@ export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = CIDADES_BASE.map(([co
   is_principal: codigo === '4209102',
   populacao_estimada: populacaoOficial(codigo),
   ano_populacao_ibge: ANO_BASE_IBGE_PADRAO,
-  receita_per_capita: valorOficial(codigo, 'RECEITA_ORCAMENTARIA_PER_CAPITA', 2023),
-  despesa_per_capita: valorOficial(codigo, 'DESPESA_EMPENHADA_PER_CAPITA', 2023),
-  investimento_per_capita: valorOficial(codigo, 'INVESTIMENTO_PER_CAPITA', 2023),
-  pct_despesa_ti_126: valorOficial(codigo, 'PCT_DESPESA_TI_SUBFUNCAO_126', 2023),
-  despesa_ti_per_capita: valorOficial(codigo, 'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA', 2023),
+  receita_per_capita: valorOficial(codigo, 'RECEITA_ORCAMENTARIA_PER_CAPITA', ANO_SICONFI),
+  despesa_per_capita: valorOficial(codigo, 'DESPESA_EMPENHADA_PER_CAPITA', ANO_SICONFI),
+  investimento_per_capita: valorOficial(codigo, 'INVESTIMENTO_PER_CAPITA', ANO_SICONFI),
+  pct_despesa_ti_126: valorOficial(codigo, 'PCT_DESPESA_TI_SUBFUNCAO_126', ANO_SICONFI),
+  despesa_ti_per_capita: valorOficial(codigo, 'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA', ANO_SICONFI),
   banda_larga_fixa_scm_100hab: valorOficial(codigo, 'ANATEL_SCM_POR_100_HAB', 2025),
   banda_larga_movel_smp_100hab: valorOficial(codigo, 'ANATEL_SMP_POR_100_HAB', 2025),
   tempo_abertura_empresas_horas: valorOficial(codigo, 'REDESIM_TEMPO_ABERTURA_HORAS', 2025),
@@ -488,7 +490,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Elevar investimento municipal per capita para obras de drenagem e mobilidade',
         indicador_codigo: 'INVESTIMENTO_PER_CAPITA',
         torre: 'torre1',
-        valor_atual: 427.27,
+        valor_atual: 701.22,
         meta: 900.0,
         unidade: 'R$/hab',
         fonte: 'Siconfi (DCA Anexo I-D)',
@@ -532,7 +534,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Aumentar participação da Subfunção 126 (TI) no orçamento empenhado',
         indicador_codigo: 'PCT_DESPESA_TI_SUBFUNCAO_126',
         torre: 'torre2',
-        valor_atual: 0.3618,
+        valor_atual: 0.4023,
         meta: 2.2,
         unidade: '% da despesa',
         fonte: 'Siconfi (DCA Anexo I-E)',
