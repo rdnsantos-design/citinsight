@@ -77,6 +77,7 @@ from .services.matriz_impacto import (
     normalizar_nivel_impacto,
 )
 from .services.series_fabricadas import remover_medicoes_fabricadas
+from .services.receitas_tributarias import carregar_receitas
 from .services.okrs import montar_lista_okrs, montar_matriz_okrs
 from .services.csc_matriz import (
     montar_matriz_unificada,
@@ -622,6 +623,12 @@ async def lifespan(_app: FastAPI):
         seed_secretarias(db)
         seed_indices(db)
         seed_governanca_indicadores_canonicos(db)
+        try:
+            carregar_receitas(db)
+        except Exception:  # noqa: BLE001
+            # Sem esta carga, só o módulo de Arrecadação fica fora: o resto do site sobe.
+            db.rollback()
+            logger.exception("Falha ao carregar as receitas tributárias")
     finally:
         db.close()
     yield

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from decimal import Decimal
 
 from sqlalchemy import (
     JSON,
@@ -13,6 +14,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    Numeric,
     String,
     Text,
 )
@@ -572,3 +574,102 @@ class IndiceIndicador(Base):
     )
 
 
+
+
+class ArrecadacaoLote(Base):
+    """Coleta oficial do módulo de Arrecadação. As consultas usam só o lote `publicado`."""
+
+    __tablename__ = "arrecadacao_lotes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    conjunto: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    fonte: Mapped[str] = mapped_column(String(200), nullable=False)
+    url: Mapped[str] = mapped_column(String(300), nullable=False)
+    coletado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    metodo_versao: Mapped[str] = mapped_column(String(20), nullable=False)
+    situacao: Mapped[str] = mapped_column(String(20), nullable=False, default="carregado")
+
+    __table_args__ = (
+        Index("ix_arrecadacao_lote_unico", "conjunto", "sha256", unique=True),
+        CheckConstraint(
+            "situacao IN ('carregado', 'publicado', 'substituido')",
+            name="ck_arrecadacao_lote_situacao",
+        ),
+    )
+
+
+class ReceitaTributaria(Base):
+    """Receita de um tributo, por cidade e período. Sem conta na fonte, os valores ficam nulos."""
+
+    __tablename__ = "receitas_tributarias"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    lote_id: Mapped[int] = mapped_column(ForeignKey("arrecadacao_lotes.id"), nullable=False)
+    codigo_ibge: Mapped[str] = mapped_column(
+        String(7), ForeignKey("municipios.codigo_ibge", ondelete="CASCADE"), nullable=False
+    )
+    # Texto para caber o ano (2025) e, no futuro, o mês (2025-12).
+    periodo: Mapped[str] = mapped_column(String(7), nullable=False)
+    tributo: Mapped[str] = mapped_column(String(30), nullable=False)
+    origem: Mapped[str] = mapped_column(String(20), nullable=False, default="total")
+    conta_codigo: Mapped[str] = mapped_column(String(20), nullable=False)
+    valor_bruto: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
+    deducao_fundeb: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
+    outras_deducoes: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
+    valor_liquido: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
+    situacao_dado: Mapped[str] = mapped_column(String(30), nullable=False)
+
+    __table_args__ = (
+        Index(
+            "ix_receita_tributaria_unica",
+            "lote_id",
+            "codigo_ibge",
+            "periodo",
+            "tributo",
+            "origem",
+            unique=True,
+        ),
+        CheckConstraint(
+            "situacao_dado IN ('informado', 'nao_informado_na_dca', 'nao_coletado')",
+            name="ck_receita_tributaria_situacao",
+        ),
+    )
+
+
+class ArrecadacaoPopulacao(Base):
+    """População de cada ano para a receita por habitante.
+
+    Fica fora de `populacao_ibge`, porque a carga do Siconfi lê de lá a população mais recente:
+    um ano novo mudaria os valores por habitante de 2023.
+    """
+
+    __tablename__ = "arrecadacao_populacao"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    lote_id: Mapped[int] = mapped_column(ForeignKey("arrecadacao_lotes.id"), nullable=False)
+    codigo_ibge: Mapped[str] = mapped_column(
+        String(7), ForeignKey("municipios.codigo_ibge", ondelete="CASCADE"), nullable=False
+    )
+    ano: Mapped[int] = mapped_column(Integer, nullable=False)
+    populacao: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    __table_args__ = (
+        Index("ix_arrecadacao_populacao_unica", "lote_id", "codigo_ibge", "ano", unique=True),
+    )
+
+
+class IndicePreco(Base):
+    """Número-índice mensal de preços, para mostrar valores reais."""
+
+    __tablename__ = "indices_precos"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    lote_id: Mapped[int] = mapped_column(ForeignKey("arrecadacao_lotes.id"), nullable=False)
+    indice: Mapped[str] = mapped_column(String(20), nullable=False)
+    periodo: Mapped[str] = mapped_column(String(7), nullable=False)
+    numero_indice: Mapped[float] = mapped_column(Float, nullable=False)
+
+    __table_args__ = (
+        Index("ix_indice_preco_unico", "lote_id", "indice", "periodo", unique=True),
+    )
