@@ -38,6 +38,7 @@ import { CLP_2026_JOINVILLE, PILARES_CLP_2026_ABAIXO_100, formatarDeltaClp } fro
 import { COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026 } from '../data/comparativoIndicadores';
 import { ComparativoIndicadoresPanel } from '../components/indices/ComparativoIndicadoresPanel';
 import { PAINEIS_DADOS_RECENTES } from '../data/dadosOficiaisRecentes';
+import { IgmaPilaresPanel } from '../components/indices/IgmaPilaresPanel';
 import { CSC_2026_JOINVILLE } from '../data/csc2026Data';
 import { getPastaPorSigla } from '../data/okrsLocalStore';
 import {
@@ -208,6 +209,8 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
   const ehSitec =
     ind.pastaPrincipal === 'SITEC' || ind.pastasCorresponsaveis.includes('SITEC');
   const siglaPastaPrincipal = extrairSiglaPrincipalPasta(ind.pastaPrincipal);
+  // Os indicadores do IGMA não entram na prioridade: sem selo de IPA.
+  const doIgma = ind.id.startsWith('igma-');
   const ipaItem = encontrarIpaItemParaIndicador(ind.pastaPrincipal, ind.nome);
 
   return (
@@ -222,7 +225,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold text-slate-900 leading-snug">{ind.nome}</h3>
             <SeloDesatualizado chave={ind.id} />
-            {ipaItem ? (
+            {doIgma ? null : ipaItem ? (
               <IpaScoreBadge
                 importancia={ipaItem.importancia}
                 desempenho={ipaItem.desempenho}
@@ -294,6 +297,8 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               <span> · Co-responsáveis: {ind.pastasCorresponsaveis.join(', ')}</span>
             )}
           </p>
+
+          {ind.observacao && <p className="text-xs text-slate-700">{ind.observacao}</p>}
 
           {ind.sobreposto && ind.indicesSobrepostos.length > 0 && (
             <p className="text-xs text-indigo-800">
@@ -392,7 +397,9 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
         </div>
       ) : (
         <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span className="font-medium text-slate-600">Sem dado numérico para simulação</span>
+          <span className="font-medium text-slate-600">
+            {doIgma ? 'Sem simulação neste índice' : 'Sem dado numérico para simulação'}
+          </span>
           {ind.motivoNaoSimulavel && (
             <span className="text-slate-500">{ind.motivoNaoSimulavel}</span>
           )}
@@ -954,7 +961,9 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 {indice.scoreTextoOficial}
               </p>
               <span className="block mt-0.5 text-[11px] text-slate-500">
-                Sem dado numérico municipal para simulação de metas
+                {indice.id === 'igma'
+                  ? `${indicadores.length} indicadores em 6 pilares`
+                  : 'Sem dado numérico municipal para simulação de metas'}
               </span>
             </div>
           )}
@@ -1106,6 +1115,8 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
       {cidadeAtiva.ehJoinville && PAINEIS_DADOS_RECENTES[indice.id] && (
         <ComparativoIndicadoresPanel key={indice.id} {...PAINEIS_DADOS_RECENTES[indice.id]} />
       )}
+
+      {indice.id === 'igma' && cidadeAtiva.ehJoinville && <IgmaPilaresPanel />}
 
       {/* Simulador What-If + Tabela consolidada dos 13 pilares do CLP 2026 */}
       {indice.id === 'clp-2026' && cidadeAtiva.ehJoinville ? (

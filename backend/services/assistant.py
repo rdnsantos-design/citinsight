@@ -39,7 +39,7 @@ Regras obrigatórias de governança e comunicação:
 2. Use SEMPRE o termo "Pastas" para se referir aos órgãos da administração municipal. NUNCA escreva "Secretaria de..." nem "Secretarias": escreva "Pasta" e a sigla, como "Pasta SEFAZ".
 3. Baseie-se EXCLUSIVAMENTE nos dados reais e nos playbooks documentais fornecidos no contexto abaixo.
 4. Nunca invente números, metas, séries históricas, projeções ou recorte por bairro.
-5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, IGMA, REM-F ou painéis ainda não entregues), declare explicitamente, em palavras, que o dado não está disponível na base atual. Na resposta, NUNCA escreva a palavra "null" nem nomes técnicos de campos (como recortePorBairro ou ouvidoriaNull): escreva "dado não disponível" ou "sem recorte por bairro". Nunca troque um dado ausente por zero.
+5. Quando um dado não estiver disponível ou aparecer como null (por exemplo: recortePorBairro: null na Ouvidoria 2025, REM-F ou painéis ainda não entregues), declare explicitamente, em palavras, que o dado não está disponível na base atual. Na resposta, NUNCA escreva a palavra "null" nem nomes técnicos de campos (como recortePorBairro ou ouvidoriaNull): escreva "dado não disponível" ou "sem recorte por bairro". Nunca troque um dado ausente por zero.
 6. Responda somente ao que foi perguntado, começando pela resposta, sem saudação. Use até 120 palavras (1 ou 2 parágrafos curtos ou lista de até 4 pontos); passe disso só se a pessoa pedir detalhes.
 7. O contexto abaixo é material de consulta. Não traga scores, rankings, OKRs, Ouvidoria nem outros temas que a pergunta não pediu. Se a resposta não estiver no contexto, diga que o dado não está disponível, em até duas frases, e pare: sem recomendações, sem sugerir outros órgãos e sem trocar de assunto."""
 
@@ -141,6 +141,45 @@ def _iegm(codigo: str) -> str:
     )
 
 
+_IGMA: dict[str, Any] = json.loads((DATA_DIR / "igma_2026.json").read_text("utf-8"))
+
+
+def _igma(item: dict[str, Any]) -> str:
+    """Texto da nota geral ou de um pilar de Joinville no IGMA 2026."""
+    nota = f"{item['nota']:.2f}".replace(".", ",")
+    brasil = f"{_IGMA['totalBrasil']:,}".replace(",", ".")
+    return (
+        f"nota {nota} (de 0 a 100), {item['posicaoBrasil']}º de {brasil} no Brasil, "
+        f"{item['posicaoSc']}º de {_IGMA['totalSc']} em SC e {item['posicaoFaixa']['posicao']}º de "
+        f"{item['posicaoFaixa']['total']} entre as cidades de 500 mil a 1 milhão de habitantes"
+    )
+
+
+def indicadores_igma_para_contexto() -> dict[str, Any]:
+    """Os 98 indicadores do IGMA, enviados à IA só quando a pergunta cita o índice."""
+    return {
+        "aviso": (
+            "Valores de Joinville no IGMA. A plataforma não informa o ano. "
+            "Se o CitInsight tiver um dado mais novo, use o dele. Item sem valor não tem dado."
+        ),
+        "itens": [
+            {
+                "indicador": i["nome"],
+                "pilar": i["pilar"],
+                "valor": i["valor"],
+                "unidade": i["unidade"],
+                "posicao_no_brasil": i["posicaoBrasil"],
+                "melhor_quando": i["melhorQuando"],
+                "pasta": i["pasta"],
+                "fora_do_controle_da_prefeitura": i["competencia"] == "EXTERNA",
+                "fonte": i["fonteOriginal"],
+                "no_citinsight": i["noCitInsight"],
+            }
+            for i in _IGMA["indicadores"]
+        ],
+    }
+
+
 CONTEXTO_JOINVILLE: dict[str, Any] = {
     "cidade_nome": "Joinville",
     "uf": "SC",
@@ -194,9 +233,13 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
             "media_de_sc_2024": 0.47,
             "dado_de_2025": None,
         },
+        "igma_2026": {
+            "o_que_mede": "gestão e resultados da cidade em 6 pilares, com dados públicos reunidos pelo Instituto Aquila",
+            "nota_geral": _igma(_IGMA["geral"]),
+            "pilares": {p["nome"]: _igma(p) for p in _IGMA["pilares"]},
+        },
     },
     "rankings_pendentes": {
-        "igma": None,
         "remf": None,
     },
     "fepese_joinville_360": {
@@ -1163,15 +1206,27 @@ def _gerar_resposta_deterministica(
             fontes,
         )
 
+    # Perguntas sobre o IGMA
+    if "igma" in texto:
+        fontes = ["IGMA 2026 (Instituto Aquila)"]
+        _anexar_fontes_unicas(fontes, arquivos_knowledge)
+        return (
+            "Agente Orquestrador da Prefeita · Leitura do IGMA 2026 (Instituto Aquila):\n"
+            f"• Joinville: {_igma(_IGMA['geral'])}.\n"
+            + "".join(f"• {p['nome']}: {_igma(p)}.\n" for p in _IGMA["pilares"])
+            + "• O IGMA reúne dados públicos e não informa o ano de cada um.",
+            fontes,
+        )
+
     # 2d. Perguntas sobre FEPESE / painéis / lacunas / atenção
-    if any(k in texto for k in ("fepese", "painel", "cegueira", "lacuna", "pendenc", "atencao", "igma", "rem-f", "remf")):
+    if any(k in texto for k in ("fepese", "painel", "cegueira", "lacuna", "pendenc", "atencao", "rem-f", "remf")):
         fontes = ["Joinville 360 (FEPESE)", "Ouvidoria 2025 (Joinville)", "Catálogo de Rankings CitInsight"]
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
         return (
             "Agente Orquestrador da Prefeita · Pontos de atenção intersetoriais:\n"
             "• Painéis operacionais (FEPESE): 16 de 25 Pastas seguem fora do escopo inicial (22 perguntas prontas e 146 em fila); nas Pastas piloto, SAMA (30/31), SEINFRA (0 perguntas) e SITEC (0 perguntas) estão sem painel entregue.\n"
             "• Ouvidoria 2025: SEINFRA, SAMA e SES concentram 65,9% dos 75.577 processos (recortePorBairro: null).\n"
-            "• Rankings pendentes: IGMA e REM-F aguardam base oficial (null).",
+            "• Ranking pendente: o REM-F aguarda base oficial (null).",
             fontes,
         )
 
@@ -1214,14 +1269,14 @@ def _gerar_resposta_deterministica(
             if comparativo_contexto:
                 linhas_resp.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
             linhas_resp.append(
-                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); IGMA e REM-F seguem como null."
+                "• Transparência: Ouvidoria 2025 concentra 65,9% dos 75.577 processos em SEINFRA, SAMA e SES (recortePorBairro: null); o REM-F segue como null."
             )
             return "\n".join(linhas_resp), fontes
         return (
             f"Agente Orquestrador da Prefeita · Caminho executivo intersetorial (Pastas piloto: {pastas_piloto}):\n"
             "• Alívio imediato ao cidadão (Ouvidoria 2025 — SEINFRA, SAMA e SES = 65,9% dos 75.577 processos; recortePorBairro: null): atuar em iluminação LED/telegestão e drenagem preventiva na Pasta SEINFRA (21.871 processos) e em resíduos/reciclagem na Pasta SAMA (17.492 processos · CLP Saneamento 214º).\n"
             "• Destravar gargalos estruturais do CLP 2026 (19º geral): Telecomunicações em 253º na Pasta SITEC (Δ +24 · compartilhado Anatel/Operadoras), Acesso à educação em 254º (Pasta SED), Saneamento em 214º (Pastas CAJ e SAMA) e Capital humano em 197º (Pastas SED e SDE).\n"
-            "• Governança de dados: eliminar o vazio de painéis em SAMA (30/31), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (IGMA, REM-F e recortePorBairro).",
+            "• Governança de dados: eliminar o vazio de painéis em SAMA (30/31), SEINFRA (0) e SITEC (0), mantendo transparência explícita sobre dados null (REM-F e recortePorBairro).",
             fontes,
         )
 
@@ -1253,7 +1308,7 @@ def _gerar_resposta_deterministica(
         blocos_geral.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
     blocos_geral.append(
         "• Frentes integradas nas Pastas piloto: LED/drenagem preventiva (SEINFRA), resíduos/compostagem e proteção de Meio Ambiente 33º Δ +12 (SAMA), e conectividade 253º + serviços digitais ISO 37122 (SITEC). "
-        "Transparência: IGMA e REM-F permanecem como null."
+        "Transparência: o REM-F permanece como null."
     )
     return "\n".join(blocos_geral), fontes_geral
 
@@ -1326,6 +1381,10 @@ def responder_pergunta_assistente(
     if investigacoes:
         contexto["investigacoes_arrecadacao"] = investigacoes
         _anexar_fontes_unicas(fontes_contexto, ["Contas oficiais de arrecadação (Tesouro Nacional)"])
+
+    if ibge_limpo == MUNICIPIO_IBGE_JOINVILLE and "igma" in _normalizar_texto(pergunta_limpa):
+        contexto["indicadores_igma"] = indicadores_igma_para_contexto()
+        _anexar_fontes_unicas(fontes_contexto, ["IGMA 2026 (Instituto Aquila)"])
 
     fichas = _buscar_na_biblioteca(ibge_limpo, pasta_limpa, pergunta_limpa)
     if not fichas and historico_limpo:

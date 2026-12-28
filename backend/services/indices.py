@@ -72,7 +72,7 @@ CATALOGO_INDICES_OFICIAIS: tuple[dict[str, Any], ...] = (
         "escopo": "NACIONAL",
         "descricao": (
             "Avalia eficiência da gestão pública municipal no Brasil em 6 pilares "
-            "(Governança, Educação, Saúde, Infraestrutura, Sustentabilidade e Desenvolvimento)."
+            "(Governança, Educação, Saúde, Infraestrutura e Sustentabilidade, Segurança e Desenvolvimento)."
         ),
     },
     {
