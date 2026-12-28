@@ -75,8 +75,13 @@ export function dataBr(iso: string): string {
   return iso.split('-').reverse().join('/');
 }
 
-export function posicaoTexto(q: { posicao: number | null; n: number }): string {
-  return q.posicao === null ? 'Sem posição' : `${q.posicao}º de ${q.n}`;
+export function posicaoTexto(q: {
+  posicao: number | null;
+  n: number;
+  ordem?: 'maior' | 'menor';
+}): string {
+  if (q.posicao === null) return 'Sem posição';
+  return `${q.posicao}º de ${q.n}${q.ordem === 'menor' ? ' (do menor para o maior)' : ''}`;
 }
 
 export const Alertas: React.FC<{ alertas: AlertaReceita[] }> = ({ alertas }) => (

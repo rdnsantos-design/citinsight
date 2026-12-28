@@ -29,7 +29,8 @@ export const EconomiaArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({
         </h2>
         <p className="mt-0.5 text-xs text-slate-500">
           {dados.grupo.descricao}. Cada linha usa receita e economia do mesmo ano. A posição 1 é o
-          maior valor, sem juízo de bom ou ruim. O IBGE publica o PIB com cerca de dois anos de atraso.
+          maior valor, menos onde está escrito que a ordem vai do menor para o maior. Nenhuma das duas
+          diz o que é bom ou ruim. O IBGE publica o PIB com cerca de dois anos de atraso.
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm tabular-nums whitespace-nowrap">
@@ -37,7 +38,7 @@ export const EconomiaArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({
               <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
                 <th className="py-2 pr-3 text-left font-medium">Medida</th>
                 <th className="py-2 px-3 font-medium">{cidade.nome}</th>
-                <th className="py-2 px-3 font-medium">Mediana do grupo</th>
+                <th className="py-2 px-3 font-medium">Mediana das outras</th>
                 <th className="py-2 px-3 font-medium">Posição</th>
                 <th className="py-2 pl-3 font-medium">Com dado</th>
               </tr>

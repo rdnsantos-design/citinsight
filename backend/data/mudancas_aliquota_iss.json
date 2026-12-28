@@ -1,6 +1,7 @@
 {
  "4209102": {
   "base": {
+   "desde": "2018-01-01",
    "ato": "Lei Complementar 484/2017, que republicou a lista de serviços com as alíquotas",
    "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/dfc6bea989da0bf821797f9aa498177d.pdf",
    "aumentos": 0
@@ -28,9 +29,9 @@
     "desde": "2026-01-01",
     "titulo": "Armazenagem, portos, aeroportos e terminais",
     "servicos": ["11.04", "20.01", "20.02", "20.03"],
-    "ato": null,
-    "url": "https://www.gov.br/nfse/pt-br/biblioteca/aliquotas",
-    "observacao": "A mudança e a data vêm do cadastro nacional da NFS-e. O texto da lei ainda não foi localizado.",
+    "ato": "Lei Complementar 733/2025",
+    "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/5844352b82fc545ac29bf41579f2a62f.pdf#page=12",
+    "observacao": "Publicada em 20/10/2025, vale para serviços prestados desde 01/01/2026. Por isso, não explica a receita de 2025.",
     "observacao_url": null
    }
   ],

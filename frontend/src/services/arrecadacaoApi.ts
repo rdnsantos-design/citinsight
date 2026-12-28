@@ -46,8 +46,10 @@ export interface FonteReceita {
   coletado_em: string;
 }
 
-/** `null` significa sem dado na fonte, e nunca zero. */
+/** `null` significa sem dado na fonte, e nunca zero. A mediana não conta a cidade avaliada. */
 interface PosicaoNoGrupo {
+  /** `menor`: a posição 1 é o menor valor. Ausente: a posição 1 é o maior. */
+  ordem?: 'maior' | 'menor';
   mediana: number | null;
   posicao: number | null;
   n: number;
@@ -498,5 +500,84 @@ export interface Investigacoes {
   aliquotas_a_rever: AliquotasARever | null;
   /** Ausente enquanto o servidor publicado for anterior. */
   simples_nacional?: SimplesNacional | null;
+  fontes: FonteReceita[];
+}
+
+export type UnidadeMatriz = 'estabelecimento' | 'empresa_servicos' | 'ocupado';
+export type TributoMatriz = 'ISS' | 'IPTU' | 'ITBI' | 'TAXAS';
+export type Quadrante =
+  | 'MAIS_HABITANTE_MENOS_UNIDADE'
+  | 'MAIS_HABITANTE_MAIS_UNIDADE'
+  | 'MENOS_HABITANTE_MENOS_UNIDADE'
+  | 'MENOS_HABITANTE_MAIS_UNIDADE'
+  | 'LIMIAR';
+
+export interface PontoMatriz extends CidadeResumida {
+  por_habitante: number;
+  por_unidade: number;
+  unidades_por_mil_habitantes: number;
+  diferenca_habitante_pct: number | null;
+  diferenca_unidade_pct: number | null;
+  posicao_habitante: number | null;
+  posicao_unidade: number | null;
+  quadrante: Quadrante | null;
+}
+
+export interface Posicionamento {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  tributo: TributoMatriz;
+  nome: string;
+  unidade: { id: UnidadeMatriz; nome: string; rotulo: string; por: string; explica: string };
+  unidades: { id: UnidadeMatriz; nome: string }[];
+  quadrantes: Record<Quadrante, { titulo: string; leitura: string }>;
+  aviso: string;
+  /** Nulo quando falta a contagem de quem paga o tributo. */
+  matriz: {
+    ano: number;
+    n: number;
+    N: number;
+    mediana_habitante: number | null;
+    mediana_unidade: number | null;
+    pontos: PontoMatriz[];
+    sem_dado: string[];
+  } | null;
+  motivo_sem_matriz: string | null;
+  fontes: FonteReceita[];
+}
+
+type ParteDoImposto = 'total' | 'principal' | 'multas_e_juros' | 'divida_ativa';
+
+export interface PrincipalETotal {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  tributo: Tributo;
+  nome: string;
+  ano: number;
+  medidas: Record<ParteDoImposto, MedidaComparada>;
+  linhas: (CidadeResumida &
+    Record<ParteDoImposto, number> & { parte_principal_pct: number | null })[];
+  sem_dado: { cidade: string; motivo: string }[];
+  fontes: FonteReceita[];
+}
+
+export interface CondicoesIguais {
+  cidade: CidadeResumida;
+  ano: number;
+  cidades_prontas: number;
+  N: number;
+  requisitos: {
+    id: 'regra' | 'total' | 'base' | 'devido' | 'pago' | 'pagadores';
+    nome: string;
+    estado: 'pronto' | 'parcial' | 'falta';
+    n: number;
+    nota: string;
+  }[];
+  regras_que_mudaram_depois: {
+    desde: string;
+    ato: string | null;
+    url: string;
+    servicos: { codigo: string; nome: string }[];
+  }[];
   fontes: FonteReceita[];
 }

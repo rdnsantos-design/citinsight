@@ -1,7 +1,8 @@
 """Consultas do módulo de Arrecadação: receita por tributo, com comparação entre cidades.
 
 Só leitura e só contas oficiais. Não há alvo, cor de desempenho nem recomendação: a posição 1 é o
-maior valor, sem juízo de bom ou ruim. Metas e cobranças ficam em Gestão.
+maior valor, sem juízo de bom ou ruim. Metas e cobranças ficam em Gestão. A mediana é a das outras
+cidades do grupo: a cidade avaliada não entra na própria referência (CP-02).
 """
 
 from __future__ import annotations
@@ -9,7 +10,6 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
-from statistics import median
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -26,6 +26,7 @@ from .models import (
 from .services.arrecadacao_complementos import ler
 from .services.benchmark import classificar_confianca_amostral
 from .services.cidades_arrecadacao import CAMINHO_CIDADES_MAIORES
+from .services.medidas_arrecadacao import mediana_das_outras, posicao
 from .services.receitas_tributarias import COMPONENTES, TOTAL, TRIBUTOS, montar_receita
 
 router = APIRouter(prefix="/api/v1/arrecadacao", tags=["Arrecadação"])
@@ -87,7 +88,7 @@ class Dados:
 
     def ano_populacao(self, ano: int) -> int:
         """Ano da população usada. O IBGE não publicou 2023: vale a de 2024, como no Siconfi."""
-        return min(a for a in self.populacao[JOINVILLE] if a >= ano)
+        return min(a for a in next(iter(self.populacao.values())) if a >= ano)
 
     def por_habitante(self, codigo: str, ano: int, tributo: str, base: str) -> float | None:
         valor = self.valor(codigo, ano, tributo, base)
@@ -184,7 +185,7 @@ class Consulta:
         }
 
     def comparar(self, ano: int, tributo: str) -> dict[str, Any]:
-        """Mediana, posição e cobertura por habitante. A cidade de referência entra na mediana."""
+        """Mediana das outras cidades, posição e cobertura por habitante."""
         valores = {
             c: v
             for c in self.grupo
@@ -192,12 +193,12 @@ class Consulta:
         }
         n, total = len(valores), len(self.grupo)
         proprio = valores.get(self.codigo_base)
-        posicao = None
+        lugar = None
         if proprio is not None and n >= MINIMO_PARA_POSICAO:
-            posicao = sum(v > proprio for v in valores.values()) + 1
+            lugar = posicao(list(valores.values()), proprio, "maior")
         return {
-            "mediana": median(valores.values()) if n else None,
-            "posicao": posicao,
+            "mediana": mediana_das_outras(valores, self.codigo_base),
+            "posicao": lugar,
             "n": n,
             "N": total,
             "confianca": classificar_confianca_amostral(n, total),
@@ -347,8 +348,8 @@ def resumo(
         participacao = participacao_mediana = None
         if tributo in COMPONENTES:
             participacao = _pct(valor, dados.valor(codigo, ano, TOTAL, consulta.base))
-            pesos = [
-                p
+            pesos = {
+                c: p
                 for c in consulta.grupo
                 if (
                     p := _pct(
@@ -357,8 +358,8 @@ def resumo(
                     )
                 )
                 is not None
-            ]
-            participacao_mediana = median(pesos) if pesos else None
+            }
+            participacao_mediana = mediana_das_outras(pesos, codigo)
         return {
             "tributo": tributo,
             "nome": NOMES[tributo],

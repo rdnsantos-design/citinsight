@@ -51,7 +51,7 @@ const LinhaTributo: React.FC<{ q: QuadroTributo }> = ({ q }) => (
       <Campo rotulo="Por habitante">
         <strong>{moeda(q.por_habitante)}</strong>
       </Campo>
-      <Campo rotulo="Mediana do grupo">{moeda(q.mediana)}</Campo>
+      <Campo rotulo="Mediana das outras">{moeda(q.mediana)}</Campo>
       <Campo rotulo="Posição">
         {posicaoTexto(q)}
         <span className="block text-xs text-slate-500">
@@ -91,7 +91,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
           detalhe={`População de ${dados.ano_populacao}`}
         />
         <Numero
-          rotulo="Mediana do grupo"
+          rotulo="Mediana das outras"
           valor={moeda(total.mediana)}
           detalhe="Metade das cidades arrecada mais, metade menos"
         />
@@ -119,7 +119,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
         >
           <span>Tributo</span>
           <span>Por habitante</span>
-          <span>Mediana do grupo</span>
+          <span>Mediana das outras</span>
           <span>Posição</span>
           <span>Total no ano</span>
         </div>
@@ -188,7 +188,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
                   dados.base === 'liquida' ? 'Líquido por habitante' : 'Bruto por habitante',
                   moeda(cosip.por_habitante),
                 ],
-                ['Mediana do grupo', moeda(cosip.mediana)],
+                ['Mediana das outras', moeda(cosip.mediana)],
                 ['Posição', `${posicaoTexto(cosip)} (${cosip.n} de ${cosip.N} com dado)`],
                 [
                   'Parte deduzida do bruto',

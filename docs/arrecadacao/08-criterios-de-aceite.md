@@ -147,3 +147,18 @@
 - [x] Se o servidor não responde, a tela de Arrecadação tenta de novo sozinha.
 
 CP-01: CONFORME. Finalidade P0; a evidência dos casos não mudou (E0 a E1). A meta criada é de investigação, e a ação é de busca de dados. Falta o caminho de volta do achado.
+
+## Cláusulas CP-02 e CP-03: posição estratégica e condições iguais
+
+- [x] Textos em `docs/governance/`, idênticos aos aprovados, com referência em `CLAUDE.md` e `AGENTS.md`. A IA recebe a regra das duas.
+- [x] A mediana não conta a cidade avaliada em nenhuma tela do módulo.
+- [x] ISS por empresa e por pessoa ocupada aparecem do menor para o maior, com a ordem escrita ao lado e sem a palavra "melhor" como elogio.
+- [x] A matriz usa as mesmas cidades nos dois eixos, mostra cobertura e ano, e tem lista equivalente ao gráfico.
+- [x] Imposto do ano e total usam as mesmas cidades.
+- [x] Nenhum valor em condições iguais aparece. A tela diz o que falta e em quantas cidades.
+- [x] A conta recusa pago maior que devido, base zero, regime especial, arquivo incompleto e coluna fora do contrato, como CPF.
+- [x] Trocar a cidade não exige mudar o código, e nenhum caso de Joinville aparece em outra.
+- [ ] Dados e permissões separados por cidade. Depende do login por pessoa.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: CONFORME. Finalidade: a matriz e a separação do imposto são P1, complementares; o caso do ISS segue P0. Evidência E1. CP-02: PARCIAL, falta separar dados e permissões por cidade. CP-03: CONFORME no que tem dado público; os modos com pagadores e com regras iguais estão BLOQUEADOS por falta de dado.

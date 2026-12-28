@@ -225,7 +225,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
         <section className={CARTAO}>
           <h2 className="text-base font-semibold text-slate-900">{atual.nome}</h2>
           <p className="mt-1 text-sm text-slate-700">
-            {cidade.nome}: <strong>{percentual(atual.aliquota)}</strong>. Mediana do grupo escolhido:{' '}
+            {cidade.nome}: <strong>{percentual(atual.aliquota)}</strong>. Mediana das outras cidades do grupo:{' '}
             <strong>{percentual(atual.mediana)}</strong>, com {atual.n} de {dados.N} cidades.
           </p>
           <ul className="mt-4 space-y-3">
@@ -355,7 +355,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
                   <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
                     <th className="py-2 pr-3 text-left font-medium">Serviço</th>
                     <th className="py-2 px-2 font-medium">{cidade.nome}</th>
-                    <th className="py-2 px-2 font-medium">Mediana</th>
+                    <th className="py-2 px-2 font-medium">Mediana das outras</th>
                     <th className="py-2 pl-2 font-medium">Com dado</th>
                   </tr>
                 </thead>

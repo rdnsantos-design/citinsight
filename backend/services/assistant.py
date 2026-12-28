@@ -15,7 +15,8 @@ from datetime import datetime
 from typing import Any, Literal
 
 from .biblioteca import FichaInvalida, buscar_fichas, conferir_citacoes, fichas_para_contexto
-from .clausula_cp01 import DIRETRIZ_IA, IDENTIFICACAO, trata_de_arrecadacao
+from .clausula_cp01 import DIRETRIZ_IA, trata_de_arrecadacao
+from .clausulas_produto import DIRETRIZ_CIDADE, DIRETRIZ_CP03, DIRETRIZES_ARRECADACAO
 from .dados_desatualizados import ITENS
 from .visao_prefeita import FUSO_JOINVILLE, PREFIXO_NO_ALVO
 
@@ -89,6 +90,8 @@ PROMPT_INVESTIGACOES = (
     "- Receber mais por habitante não prova que a cidade cobra melhor: pode ter mais empresas ou mais "
     "atividade. Se perguntarem se cobra melhor ou pior, não responda sim nem não; diga que o número não "
     "mostra isso.\n"
+    "- 'posicionamento' mostra a cidade em dois eixos, ISS por habitante e por empresa. Use com o "
+    "'aviso' dele. Sem casos na lista, não há investigação escrita para a cidade: não use a de outra.\n"
     "- Antes de dizer que a cidade está acima ou abaixo da mediana, confira 'valor' e 'mediana' da mesma "
     "linha em 'numeros'.\n"
     "- Se perguntarem o que fazer ou que ação levar para a Gestão, responda com o 'proximo_passo' do caso: é "
@@ -720,10 +723,11 @@ def _montar_system_prompt(
         if pasta_sigla
         else SYSTEM_PROMPT + PROMPT_MODO_ORQUESTRADOR
     )
+    base += DIRETRIZ_CIDADE
     if com_biblioteca:
         base += PROMPT_BIBLIOTECA
     if com_arrecadacao:
-        base += DIRETRIZ_IA
+        base += DIRETRIZ_IA + DIRETRIZ_CP03
     if com_investigacoes:
         base += PROMPT_INVESTIGACOES
     if prioridades_contexto:
@@ -1305,7 +1309,7 @@ def responder_pergunta_assistente(
 
     # A diretriz vai em cada pedido, e a versão volta na resposta: não depende de conversa anterior.
     diretriz = (
-        IDENTIFICACAO
+        DIRETRIZES_ARRECADACAO
         if investigacoes or trata_de_arrecadacao(pergunta_limpa, pasta_limpa)
         else None
     )

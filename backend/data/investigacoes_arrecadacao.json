@@ -266,7 +266,7 @@
      "escopo": "Totais por serviço, regime e mês, sem nome de empresa",
      "criterio": "Base, imposto devido e imposto pago do mesmo ano, somando o total declarado ao Tesouro"
     },
-    "limites": "A indústria pesa mais em Joinville e não paga ISS. Os números não separam alíquota, tipo de serviço e falta de declaração.",
+    "limites": "A indústria pesa mais em Joinville e não paga ISS. Os números não separam alíquota, tipo de serviço e falta de declaração. Pagar menos por empresa pode ser bom, se vier de imposto menor, ou ruim, se vier de imposto devido que não foi pago.",
     "gatilho": "Aprofundar quando houver ISS por serviço, ou quando o cruzamento de notas da Prefeitura mostrar diferença.",
     "historico": [
      {
@@ -286,6 +286,12 @@
       "situacao": "falta_dado",
       "evidencia": "E1",
       "motivo": "O repasse do Simples passou de seis para as 33 cidades do mesmo porte, e o sinal se manteve. Não confirma a causa."
+     },
+     {
+      "data": "2026-12-28",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "Correção da leitura: ISS menor por empresa pode ser imposto menor ou imposto devido que não foi pago. O número sozinho não diz qual, então a hipótese de falta de recolhimento segue sem prova."
      }
     ]
    }

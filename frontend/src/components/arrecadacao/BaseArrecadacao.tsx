@@ -54,7 +54,7 @@ export const BaseArrecadacaoSecao: React.FC<{ filtros: FiltrosArrecadacao }> = (
               <th className="py-2 px-2 font-medium">{inicio}</th>
               <th className="py-2 px-2 font-medium">{iss.ano_fim}</th>
               <th className="py-2 px-2 font-medium">Variação</th>
-              <th className="py-2 px-2 font-medium">Mediana</th>
+              <th className="py-2 px-2 font-medium">Mediana das outras</th>
               <th className="py-2 px-2 font-medium">Posição</th>
               <th className="py-2 px-2 font-medium">Com dado</th>
             </tr>
@@ -87,7 +87,7 @@ export const BaseArrecadacaoSecao: React.FC<{ filtros: FiltrosArrecadacao }> = (
               <th className="py-2 px-2 font-medium">{inicio}</th>
               <th className="py-2 px-2 font-medium">{fim}</th>
               <th className="py-2 px-2 font-medium">Variação</th>
-              <th className="py-2 px-2 font-medium">Mediana</th>
+              <th className="py-2 px-2 font-medium">Mediana das outras</th>
               <th className="py-2 px-2 font-medium">Posição</th>
               <th className="py-2 px-2 font-medium">Com dado</th>
               <th className="py-2 pl-3 text-left font-medium">O que é a base</th>

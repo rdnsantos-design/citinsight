@@ -36,6 +36,12 @@ ANOS = (2022, 2023, 2024, 2025)
 INICIO_MENSAL = (2024, 1)
 # Categorias da CNAE na Tabela 9510 do IBGE.
 SETORES = {"construcao": 117329, "imobiliarias": 117667, "seguros_e_corretagem": 117654}
+# Seções da CNAE em que quase toda empresa presta serviço sujeito ao ISS: construção, informação,
+# atividades profissionais e administrativas, educação, saúde, cultura e outros serviços. Transporte,
+# bancos, hotéis e imobiliárias ficam fora do recorte, embora também paguem ISS.
+SECOES_SERVICOS = {
+    "F": 117329, "J": 117555, "M": 117673, "N": 117714, "P": 117788, "Q": 117810, "R": 117838, "S": 117861,
+}
 ANO_SETORES = "2024"
 # Valor de cada setor no PIB, em mil reais (Tabela 5938 do IBGE). O IBGE não abriu 2022 e 2023 por setor.
 VALOR_ADICIONADO = {"total": 498, "industria": 517, "servicos_privados": 6575}
@@ -101,6 +107,21 @@ def gerar_setores() -> None:
                 # O IBGE usa "X", "..." e "-" para dado sigiloso, ausente ou inexistente.
                 valor = serie[ANO_SETORES]
                 saida[codigo].setdefault(setor, {})[medida] = int(valor) if valor.isdigit() else None
+    for codigo in codigos:
+        saida[codigo]["servicos"] = {"estabelecimentos": 0, "pessoas_ocupadas": 0}
+    for categoria in SECOES_SERVICOS.values():
+        for medida, variavel in (("estabelecimentos", 706), ("pessoas_ocupadas", 707)):
+            series = _series_ibge(
+                f"9510/periodos/{ANO_SETORES}/variaveis/{variavel}",
+                cidades,
+                {"classificacao": f"12762[{categoria}]"},
+            )
+            for codigo in codigos:
+                valor = series.get(codigo, {}).get(ANO_SETORES, "...")
+                soma = saida[codigo]["servicos"]
+                # Uma seção sem dado anula a soma: o total ficaria parcial.
+                if soma[medida] is not None:
+                    soma[medida] = soma[medida] + int(valor) if valor.isdigit() else None
     for medida, variavel in VALOR_ADICIONADO.items():
         series = _series_ibge(f"5938/periodos/{ANO_PIB}/variaveis/{variavel}", cidades)
         for codigo, serie in series.items():

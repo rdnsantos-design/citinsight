@@ -1,14 +1,13 @@
 """Consultas da S2 de Arrecadação: mês a mês, dívida ativa, economia da cidade e visão da prefeita.
 
 Como na S1, só leitura de contas oficiais, sem alvo, cor de desempenho nem recomendação. A mediana
-inclui a cidade de referência.
+é a das outras cidades do grupo.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from statistics import median
 from typing import Any
 
 from fastapi import Depends
@@ -31,6 +30,7 @@ from .services.arrecadacao_complementos import (
     ler,
 )
 from .services.benchmark import classificar_confianca_amostral
+from .services.medidas_arrecadacao import MEDIDAS, Ordem, mediana_das_outras, posicao
 from .services.receitas_tributarias import COMPONENTES, TOTAL
 
 # A matriz mensal só vale se a soma dos 12 meses bater com a declaração anual (T-21).
@@ -53,18 +53,22 @@ def _fontes(caminho: Any) -> list[dict[str, str]]:
 
 
 def _comparar(
-    consulta: Consulta, medir: Callable[[str], float | None], casas: int = 2
+    consulta: Consulta,
+    medir: Callable[[str], float | None],
+    casas: int = 2,
+    ordem: Ordem = "maior",
 ) -> dict[str, Any]:
     """Valor da cidade, mediana, posição e cobertura de uma medida no grupo."""
     valores = {c: v for c in consulta.grupo if (v := medir(c)) is not None}
     proprio = medir(consulta.codigo_base)
-    posicao = None
+    lugar = None
     if consulta.codigo_base in valores and len(valores) >= MINIMO_PARA_POSICAO:
-        posicao = sum(v > valores[consulta.codigo_base] for v in valores.values()) + 1
+        lugar = posicao(list(valores.values()), valores[consulta.codigo_base], ordem)
     return {
         "valor": _r(proprio, casas),
-        "mediana": _r(median(valores.values()), casas) if valores else None,
-        "posicao": posicao,
+        "mediana": _r(mediana_das_outras(valores, consulta.codigo_base), casas),
+        "posicao": lugar,
+        "ordem": ordem,
         "n": len(valores),
         "N": len(consulta.grupo),
         "confianca": classificar_confianca_amostral(len(valores), len(consulta.grupo)),
@@ -372,7 +376,13 @@ def _economia(consulta: Consulta) -> list[dict[str, Any]]:
             "ano": ano,
             # O cadastro do IBGE conta todos os setores, e não quem paga o imposto.
             "natureza": "oficial" if id_ == "receita_pib" or id_ == "iss_pib" else "aproximacao",
-            **_comparar(consulta, medir, 2 if unidade == "pct" else 1 if unidade == "numero" else 0),
+            "polaridade": MEDIDAS[id_].polaridade,
+            **_comparar(
+                consulta,
+                medir,
+                2 if unidade == "pct" else 1 if unidade == "numero" else 0,
+                MEDIDAS[id_].ordem,
+            ),
         }
         for id_, nome, unidade, ano, medir in medidas
     ]

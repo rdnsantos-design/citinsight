@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from statistics import median
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -16,13 +17,13 @@ from backend.services.receitas_tributarias import carregar_receitas
 ROTA = "/api/v1/arrecadacao"
 # Tributo: por habitante, posição, mediana e n, em 2025, valor líquido.
 JOINVILLE_2025 = {
-    "TOTAL_IMPOSTOS_TAXAS": (1998.38, 13, 1674.71, 33),
-    "ISS": (866.23, 12, 766.64, 33),
-    "IRRF": (473.59, 2, 262.88, 33),
-    "IPTU": (441.84, 16, 385.39, 33),
-    "ITBI": (178.11, 10, 127.51, 33),
-    "COSIP": (89.86, 21, 109.79, 32),
-    "TAXAS": (38.60, 31, 113.09, 33),
+    "TOTAL_IMPOSTOS_TAXAS": (1998.38, 13, 1663.34, 33),
+    "ISS": (866.23, 12, 761.38, 33),
+    "IRRF": (473.59, 2, 259.38, 33),
+    "IPTU": (441.84, 16, 382.26, 33),
+    "ITBI": (178.11, 10, 124.91, 33),
+    "COSIP": (89.86, 21, 110.08, 32),
+    "TAXAS": (38.60, 31, 115.23, 33),
 }
 TOTAL_MILHOES = {2019: 612.0, 2020: 647.8, 2021: 766.0, 2022: 872.9, 2023: 1024.6, 2024: 1178.5}
 TOTAL_REAL_MILHOES = {2019: 857.0, 2020: 879.0, 2021: 959.6, 2022: 1000.7, 2023: 1123.0}
@@ -120,7 +121,9 @@ class TestArrecadacaoApi(unittest.TestCase):
     def test_cidade_fora_da_faixa_nao_entra_na_mediana(self) -> None:
         padrao = self._get("comparacao")
         blumenau = self._get("comparacao", codigo_base="4202404")
-        self.assertEqual(blumenau["mediana"], padrao["mediana"])
+        # As 33 do grupo, Joinville entre elas, sem Blumenau.
+        do_grupo = [linha["por_habitante"] for linha in padrao["linhas"]]
+        self.assertEqual((len(do_grupo), blumenau["mediana"]), (33, median(do_grupo)))
         self.assertEqual((blumenau["n"], blumenau["posicao"]), (33, None))
         self.assertIn("4202404", [linha["codigo_ibge"] for linha in blumenau["linhas"]])
 

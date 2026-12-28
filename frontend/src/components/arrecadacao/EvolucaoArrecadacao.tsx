@@ -171,7 +171,7 @@ export const EvolucaoArrecadacao: React.FC<Props> = ({
                 {porHabitante && (
                   <Line
                     dataKey="mediana"
-                    name="Mediana do grupo"
+                    name="Mediana das outras"
                     stroke="#64748B"
                     strokeWidth={2}
                     strokeDasharray="6 4"
@@ -216,7 +216,7 @@ export const EvolucaoArrecadacao: React.FC<Props> = ({
                   <th className="py-2 pr-3 text-left font-medium">Ano</th>
                   <th className="py-2 px-3 font-medium">Total da cidade</th>
                   <th className="py-2 px-3 font-medium">Por habitante</th>
-                  <th className="py-2 px-3 font-medium">Mediana</th>
+                  <th className="py-2 px-3 font-medium">Mediana das outras</th>
                   <th className="py-2 px-3 font-medium">Posição</th>
                   <th className="py-2 px-3 font-medium">Com dado</th>
                   <th className="py-2 pl-3 font-medium">População usada</th>

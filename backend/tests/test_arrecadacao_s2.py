@@ -71,8 +71,8 @@ class TestConsultasS2(TestArrecadacaoApi):
     def test_economia_usa_o_mesmo_ano_nos_dois_numeros(self) -> None:
         medidas = {m["id"]: m for m in self._get("economia")["medidas"]}
         iss = medidas["iss_estabelecimento"]
-        # Conferido com o relatório E02-C.2B: 21º de 33, ISS de 2024 sobre cadastro de 2024.
-        self.assertEqual((iss["valor"], iss["posicao"], iss["n"], iss["ano"]), (9681, 21, 33, 2024))
+        # Relatório E02-C.2B: 21º do maior para o menor. Pela CP-03, a ordem é do menor para o maior.
+        self.assertEqual((iss["valor"], iss["posicao"], iss["n"], iss["ano"]), (9681, 13, 33, 2024))
         mil = medidas["estabelecimentos_mil"]
         self.assertEqual((mil["valor"], mil["posicao"]), (80.2, 7))
         self.assertEqual(iss["natureza"], "aproximacao")

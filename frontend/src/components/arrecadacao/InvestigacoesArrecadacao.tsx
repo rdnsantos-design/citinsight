@@ -90,7 +90,7 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
         <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
           <th className="py-2 pr-3 text-left font-medium">O que se vê</th>
           <th className="py-2 px-2 font-medium">{cidade}</th>
-          <th className="py-2 px-2 font-medium">Mediana</th>
+          <th className="py-2 px-2 font-medium">Mediana das outras</th>
           <th className="py-2 px-2 font-medium">Posição</th>
           <th className="py-2 pl-2 font-medium">Com dado</th>
         </tr>

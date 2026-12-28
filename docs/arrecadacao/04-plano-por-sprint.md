@@ -57,6 +57,15 @@ Pedido de Rodrigo em 28/12/2026: avançar sem depender de dado da Prefeitura, de
 - **IA:** o consultor da SEFAZ recebe os casos e explica. Não decide, não muda a situação e não cria meta.
 - **Fora daqui:** o valor de cada taxa em outras cidades é pesquisa lei a lei, em tarefa própria.
 
+## Posição estratégica e condições iguais (28/12/2026)
+
+Pedido de Rodrigo na rodada v1.8, com as cláusulas CP-02 e CP-03. Só leitura, sem banco.
+
+- **Comparar, Posição estratégica:** ISS por habitante e por empresa, empresa de serviços ou pessoa ocupada, com ficha de cada cidade e ligação com o caso do ISS.
+- **Comparar, Imposto do ano e total:** separa imposto, multas e juros, e dívida ativa, nas mesmas cidades.
+- **Condições iguais:** a conta e a conferência do arquivo estão prontas e testadas com números inventados. A tela mostra só o que falta, porque nenhuma cidade tem o dado.
+- **Próximo passo, quando houver dado:** totais de base, devido, pago e pagadores por serviço, mês e regime, sem contribuinte; lei de 2025 conferida; escolha da alíquota de referência e da cobertura mínima (95% é proposta).
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |
