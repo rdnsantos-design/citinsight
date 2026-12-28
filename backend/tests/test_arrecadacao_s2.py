@@ -100,9 +100,12 @@ class TestConsultasS2(TestArrecadacaoApi):
         comparacao = dados["comparacao"]
         self.assertEqual((dados["ultimo_mes"]["mes"], comparacao["ate"]), (11, 10))
         real = comparacao["tributos"][0]["variacao_real"]
-        self.assertEqual((real["n"], real["N"]), (32, 33))
+        self.assertEqual((real["n"], real["N"]), (30, 33))
         self.assertIsNotNone(real["posicao"])
-        self.assertEqual([a["cidade"] for a in comparacao["ausentes"]], ["Belford Roxo (RJ)"])
+        self.assertEqual(
+            {a["cidade"] for a in comparacao["ausentes"]},
+            {"Belford Roxo (RJ)", "Londrina (PR)", "Niterói (RJ)"},
+        )
         self.assertEqual(self._get("prefeita")["comparacao"]["variacao_real"], real)
 
     def test_divida_ativa_de_joinville(self) -> None:

@@ -63,7 +63,7 @@
 
 - [x] A soma dos meses de 2025 de Joinville bate com a declaração anual em todos os tributos (diferença de até R$ 1).
 - [x] O acumulado compara só meses iguais, e a falta de um mês não aparece como queda.
-- [x] A comparação entre cidades usa o último mês que quase todas enviaram (32 de 33 até outubro de 2026).
+- [x] A comparação entre cidades usa o último mês que quase todas enviaram (30 de 33 até outubro de 2026).
 - [x] Receita e economia de cada medida são do mesmo ano.
 - [x] ISS por estabelecimento confere com o relatório E02-C.2B (R$ 9.681, 21º de 33).
 - [x] Estabelecimentos e pessoas ocupadas aparecem como aproximação, e não como contribuintes.
@@ -96,7 +96,13 @@
 - [x] O grupo padrão de 33 cidades e os números dele não mudam.
 - [x] Nenhuma cidade nova entra no cadastro do banco nem em outra tela.
 - [x] Cidade sem declaração aparece sem dado, com o motivo.
-- [x] Receita mês a mês ainda não coletada não aparece como falta da cidade.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Mês a mês e dívida ativa nas 157 cidades
+
+- [x] As 157 cidades estão nos dois arquivos, e os dados das 35 já publicadas são os mesmos.
+- [x] Cidade que não enviou o mês, ou cuja soma não bate com a declaração anual, fica fora com o motivo.
+- [x] No ano aberto, mês vazio ou repetido não é lido como receita (Londrina e Niterói, em 2026). As duas saem da comparação do acumulado de 2026, que passa de 32 para 30 das 33 cidades.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
 
 ## A base está crescendo?

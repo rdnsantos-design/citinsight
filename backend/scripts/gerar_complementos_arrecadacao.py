@@ -1,18 +1,21 @@
 """Gera os arquivos da S2 de Arrecadação em `backend/data/`.
 
     python3 -m backend.scripts.gerar_complementos_arrecadacao economia   # IBGE, segundos
-    python3 -m backend.scripts.gerar_complementos_arrecadacao divida     # Siconfi, minutos
-    python3 -m backend.scripts.gerar_complementos_arrecadacao mensal     # Siconfi, cerca de 1 hora
+    python3 -m backend.scripts.gerar_complementos_arrecadacao divida     # Siconfi, meia hora
+    python3 -m backend.scripts.gerar_complementos_arrecadacao mensal     # Siconfi, algumas horas
 
-`mensal` guarda cada mês já lido em `--cache`, para continuar de onde parou. O Siconfi aceita uma
-consulta por segundo: não rodar `divida` e `mensal` ao mesmo tempo.
+`divida` e `mensal` guardam o que já leram em `--cache`, para continuar de onde pararam. O Siconfi
+aceita uma consulta por segundo: não rodar os dois ao mesmo tempo.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import threading
 import time
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -24,9 +27,9 @@ from backend.services.arrecadacao_complementos import (
     CAMINHO_MENSAL,
     extrair_divida,
     extrair_mes,
+    ler,
 )
-from backend.services.cidades_arrecadacao import codigos_do_modulo
-from backend.services.benchmark import MUNICIPIOS_PUBLICOS_SEED
+from backend.services.cidades_arrecadacao import CAMINHO_CIDADES_MAIORES, codigos_do_modulo
 from backend.services.etl.ibge_siconfi import (
     SICONFI_DCA_URL,
     _executar_com_retry,
@@ -42,7 +45,33 @@ JOINVILLE = "4209102"
 INICIO_JOINVILLE = 2022
 INICIO_DEMAIS = 2025
 
-CODIGOS = [m["codigo_ibge"] for m in MUNICIPIOS_PUBLICOS_SEED]
+# Cada resposta leva alguns segundos: consultas em paralelo, mas uma nova por segundo no máximo.
+CONSULTAS_EM_PARALELO = 4
+INTERVALO_SEGUNDOS = 1.0
+_fila = threading.Lock()
+
+
+def _esperar_a_vez() -> None:
+    with _fila:
+        time.sleep(INTERVALO_SEGUNDOS)
+
+
+def _com_cache(tarefas: dict[Path, Callable[[], Any]]) -> None:
+    """Lê do Siconfi o que ainda não está em arquivo. Falha numa consulta interrompe a coleta."""
+    faltam = {arquivo: ler_fonte for arquivo, ler_fonte in tarefas.items() if not arquivo.exists()}
+    print(f"{len(faltam)} de {len(tarefas)} consultas a fazer", flush=True)
+
+    def gravar(arquivo: Path, ler_fonte: Callable[[], Any]) -> None:
+        arquivo.write_text(json.dumps(ler_fonte()), encoding="utf-8")
+
+    with ThreadPoolExecutor(CONSULTAS_EM_PARALELO) as executor:
+        futuros = [executor.submit(gravar, *tarefa) for tarefa in faltam.items()]
+        try:
+            for futuro in futuros:
+                futuro.result()
+        except BaseException:
+            executor.shutdown(wait=False, cancel_futures=True)
+            raise
 
 
 def _gravar(
@@ -99,18 +128,25 @@ def gerar_economia() -> None:
     _gravar(CAMINHO_ECONOMIA, fontes, saida)
 
 
-def gerar_divida() -> None:
-    saida: dict[str, dict[str, Any]] = {}
+def _ler_divida(codigo: str, ano: int) -> dict[str, float | None] | None:
+    _esperar_a_vez()
+    itens = coletar_siconfi_dca(codigo, ano, "DCA-Anexo I-AB")
+    return extrair_divida(itens) if itens else None
+
+
+def gerar_divida(cache: Path) -> None:
+    codigos = codigos_do_modulo()
+    arquivos = {(c, a): cache / f"divida-{c}-{a}.json" for c in codigos for a in ANOS}
+    _com_cache({f: lambda c=c, a=a: _ler_divida(c, a) for (c, a), f in arquivos.items()})
+    saida: dict[str, dict[str, Any]] = {c: {} for c in codigos}
     vazios: list[str] = []
-    for codigo in CODIGOS:
-        saida[codigo] = {}
-        for ano in ANOS:
-            itens = coletar_siconfi_dca(codigo, ano, "DCA-Anexo I-AB")
-            # Balanço vazio é falha de coleta ou cidade que não enviou, e não conta ausente.
-            if not itens:
-                vazios.append(f"{codigo}/{ano}")
-            saida[codigo][str(ano)] = extrair_divida(itens)
-        print(codigo, flush=True)
+    receitas = ler(CAMINHO_CIDADES_MAIORES)["receitas"]
+    for (codigo, ano), arquivo in arquivos.items():
+        saldo = json.loads(arquivo.read_text(encoding="utf-8"))
+        # Balanço vazio é falha de coleta, a não ser que a cidade não tenha enviado a declaração.
+        if saldo is None and receitas.get(codigo, {}).get(str(ano), {}) is not None:
+            vazios.append(f"{codigo}/{ano}")
+        saida[codigo][str(ano)] = saldo
     if vazios:
         raise SystemExit(f"Balanço vazio, nada gravado: {vazios}")
     fontes = {
@@ -126,6 +162,7 @@ def ler_itens_do_mes(codigo: str, ano: int, mes: int) -> list[dict[str, Any]]:
     """Linhas de receita da matriz do mês; lista vazia se a cidade ainda não a enviou."""
     itens: list[dict[str, Any]] = []
     while True:
+        _esperar_a_vez()
         pagina = _executar_com_retry(
             lambda: _http_get_json(
                 URL_MSC,
@@ -143,7 +180,6 @@ def ler_itens_do_mes(codigo: str, ano: int, mes: int) -> list[dict[str, Any]]:
             contexto=f"MSC {codigo} {ano}-{mes:02d}",
         )
         itens += pagina["items"]
-        time.sleep(1)
         # As contas vêm em ordem: depois da 6213 não há mais receita.
         if not pagina["hasMore"] or itens[-1]["conta_contabil"] > "6214":
             return itens
@@ -155,20 +191,20 @@ def _ler_mes(codigo: str, ano: int, mes: int) -> dict[str, list[float] | None] |
 
 
 def gerar_mensal(cache: Path) -> None:
-    cache.mkdir(parents=True, exist_ok=True)
     hoje = date.today()
+    arquivos = {
+        (codigo, ano, mes): cache / f"{codigo}-{ano}-{mes:02d}.json"
+        for codigo in sorted(codigos_do_modulo(), key=lambda c: c != JOINVILLE)
+        for ano in range(INICIO_JOINVILLE if codigo == JOINVILLE else INICIO_DEMAIS, hoje.year + 1)
+        for mes in range(1, 13)
+        if (ano, mes) < (hoje.year, hoje.month)
+    }
+    _com_cache({f: lambda chave=chave: _ler_mes(*chave) for chave, f in arquivos.items()})
     saida: dict[str, dict[str, Any]] = {}
-    for codigo in sorted(CODIGOS, key=lambda c: c != JOINVILLE):
-        saida[codigo] = {}
-        for ano in range(INICIO_JOINVILLE if codigo == JOINVILLE else INICIO_DEMAIS, hoje.year + 1):
-            for mes in range(1, 13):
-                if (ano, mes) >= (hoje.year, hoje.month):
-                    break
-                arquivo = cache / f"{codigo}-{ano}-{mes:02d}.json"
-                if not arquivo.exists():
-                    arquivo.write_text(json.dumps(_ler_mes(codigo, ano, mes)), encoding="utf-8")
-                saida[codigo][f"{ano}-{mes:02d}"] = json.loads(arquivo.read_text(encoding="utf-8"))
-        print(codigo, flush=True)
+    for (codigo, ano, mes), arquivo in arquivos.items():
+        saida.setdefault(codigo, {})[f"{ano}-{mes:02d}"] = json.loads(
+            arquivo.read_text(encoding="utf-8")
+        )
     fontes = {
         "MSC": {
             "fonte": "Siconfi, Tesouro Nacional (Matriz de Saldos Contábeis)",
@@ -192,7 +228,8 @@ if __name__ == "__main__":
     parser.add_argument("conjunto", choices=["economia", "divida", "mensal"])
     parser.add_argument("--cache", type=Path, default=Path("/tmp/msc_mensal"))
     args = parser.parse_args()
-    if args.conjunto == "mensal":
-        gerar_mensal(args.cache)
+    args.cache.mkdir(parents=True, exist_ok=True)
+    if args.conjunto == "economia":
+        gerar_economia()
     else:
-        {"economia": gerar_economia, "divida": gerar_divida}[args.conjunto]()
+        {"divida": gerar_divida, "mensal": gerar_mensal}[args.conjunto](args.cache)

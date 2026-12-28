@@ -16,7 +16,7 @@
 | IRRF | DCA | Pronto | Só contexto | S1 |
 | COSIP, bruto e líquido | DCA | Pronto | Deduções muito diferentes entre cidades | S1 |
 | Fontes e qualidade | Lote de coleta | Pronto | | S1 |
-| Filtro por cidades ou faixa | DCA | Pronto | 157 cidades; mês a mês e dívida ativa só em 35. Volta Redonda não enviou 2025 | S1 e S2 |
+| Filtro por cidades ou faixa | DCA | Pronto | 157 cidades, também no mês a mês e na dívida ativa. Volta Redonda não enviou 2025 | S1 e S2 |
 | Receita mensal | MSC | Pronto | 32 de 33 batem com a declaração anual de 2025: Belford Roxo não. Meses de 2026 podem ser corrigidos | S2 |
 | Corrente x dívida ativa, 2025 | MSC | Pronto | 32 de 33: Belford Roxo não fecha | S2 |
 | Saldo da dívida ativa de Joinville | DCA, Anexo I-AB | Pronto | Estoque bruto, sem dizer quanto é recuperável | S2 |
