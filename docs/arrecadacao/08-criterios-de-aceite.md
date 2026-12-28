@@ -143,6 +143,7 @@
 - [x] A meta leva o próximo passo como ação e um prazo, e a pessoa pode mudar os dois antes de gravar.
 - [x] Do caso se chega à meta. Vencido o prazo, ela aparece para a prefeita.
 - [ ] O que a equipe descobrir volta para o caso. Hoje a situação do caso só muda no arquivo de textos.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+- [x] Se o servidor não responde, a tela de Arrecadação tenta de novo sozinha.
 
 CP-01: CONFORME. Finalidade P0; a evidência dos casos não mudou (E0 a E1). A meta criada é de investigação, e a ação é de busca de dados. Falta o caminho de volta do achado.
