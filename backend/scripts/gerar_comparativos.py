@@ -297,7 +297,9 @@ CSC_AVISOS = {
     27: _SENTIDO_DO_RELATORIO,
     47: "Estimativa do CSC com a média nacional de geração de plástico; por isso pode passar de 100%.",
     52: "Perda negativa informada por uma cidade foi tratada como sem dado.",
-    56: _SENTIDO_DO_RELATORIO,
+    56: _SENTIDO_DO_RELATORIO
+    + " Em conferência: a nota técnica da Casa Civil de 2023 traz 2.555 pessoas em áreas de risco"
+    " mapeadas em Joinville, 0,41% da população. Não sabemos por que o CSC mostra 15,71%.",
 }
 
 # A plataforma grava esta porcentagem como fração (0,63 = 63%): só assim a nota do eixo

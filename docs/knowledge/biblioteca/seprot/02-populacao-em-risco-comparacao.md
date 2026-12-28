@@ -24,6 +24,7 @@ palavras: alto risco, área de risco, população exposta, ranking, comparação
 - A diferença para as outras cidades é tão grande que a primeira tarefa é conferir a conta com o mapeamento novo de 2026 (ficha SEPROT-01).
 
 ## Limites
+- Conflito em conferência: a Nota Técnica 1/2023 da Casa Civil traz 2.555 pessoas em áreas de risco mapeadas em Joinville, 0,41% da população. Não sabemos por que o ranking mostra 15,71%.
 - 14 das 33 cidades do porte não têm dado.
 - Cidade com mapeamento mais completo pode aparecer pior do que cidade que mapeou pouco.
 - O número é de 2022 e não mostra o efeito de obras recentes.

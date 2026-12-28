@@ -1344,7 +1344,8 @@ const IDGM_AREAS_JOINVILLE: IndicadorIndiceDetalhe[] = [
       'Sem dado numérico para simulação — notas desagregadas por indicador pendentes de importação oficial.',
     valorOficial: null,
     valorOficialTexto: 'Microdados pendentes',
-    referenciaAuxiliar: 'Nenhuma nota desagregada foi estimada',
+    referenciaAuxiliar:
+      'Nenhuma nota foi estimada. Dados oficiais mais novos dos mesmos assuntos estão nesta página',
     termometroPorte: null,
     termometroBrasil: null,
   },

@@ -12,6 +12,8 @@ interface ComparativoIndicadoresPanelProps {
   dados: ComparativoIndice;
   /** Mostra só os indicadores desta Pasta, sem o filtro. */
   pastaFixa?: string;
+  titulo?: string;
+  descricao?: string;
 }
 
 type Ordem = 'pior' | 'melhor' | 'indice';
@@ -47,6 +49,8 @@ function descreverEvolucao(linha: LinhaComparativo): { texto: string; classe: st
 export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelProps> = ({
   dados,
   pastaFixa,
+  titulo,
+  descricao,
 }) => {
   const [cidadeIbge, setCidadeIbge] = useState('');
   const [pasta, setPasta] = useState(pastaFixa ?? '');
@@ -89,13 +93,14 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
 
   return (
     <section
-      aria-label={`Comparação por indicador do ${dados.indice}`}
+      aria-label={titulo ?? `Comparação por indicador do ${dados.indice}`}
       className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
     >
       <div className="space-y-0.5">
         <h2 className="text-base font-semibold text-slate-900">
-          Comparar cada indicador com outras cidades ({dados.indice})
+          {titulo ?? `Comparar cada indicador com outras cidades (${dados.indice})`}
         </h2>
+        {descricao && <p className="text-xs text-slate-700">{descricao}</p>}
         <p className="text-xs text-slate-600">
           A posição e a mediana consideram as {totalGrupo} cidades de 500 mil a 1 milhão de
           habitantes, contando Joinville. Clique em um indicador para ver todas.
@@ -219,9 +224,11 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                         <span>{indicador.nome}</span>
                       </button>
                       <p className="pl-5 text-[11px] text-slate-500">
-                        {indicador.polaridade === 'maior_melhor'
-                          ? 'Quanto maior, melhor'
-                          : 'Quanto menor, melhor'}
+                        {indicador.semJuizo
+                          ? 'Posição do maior para o menor'
+                          : indicador.polaridade === 'maior_melhor'
+                            ? 'Quanto maior, melhor'
+                            : 'Quanto menor, melhor'}
                         {['%', 'R$'].includes(indicador.unidade) ? '' : ` · ${indicador.unidade}`} ·{' '}
                         {indicador.ano}
                       </p>
@@ -284,10 +291,11 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                         <span className="text-slate-500">sem dado</span>
                       ) : (
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded font-bold border tabular-nums ${classePosicao(
-                            linha.posicaoFoco,
-                            linha.comDado
-                          )}`}
+                          className={`inline-flex items-center px-2 py-0.5 rounded font-bold border tabular-nums ${
+                            indicador.semJuizo
+                              ? 'bg-slate-100 border-slate-200 text-slate-800'
+                              : classePosicao(linha.posicaoFoco, linha.comDado)
+                          }`}
                         >
                           {linha.posicaoFoco}º de {linha.comDado}
                         </span>
