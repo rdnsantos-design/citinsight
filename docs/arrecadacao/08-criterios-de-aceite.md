@@ -118,7 +118,7 @@
 - [x] Os 12 meses de 2022 e de 2025 estão nas 33 cidades, e a soma dos dias bate com o total do banco em cada mês.
 - [x] Os valores das seis cidades são iguais aos da coleta anterior.
 - [x] O caso mostra repasse por habitante e variação sem inflação, com mediana, posição e cobertura.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 ## A base está crescendo?
 
@@ -134,3 +134,15 @@
 - [x] Os sete casos cumprem o contrato; caso fora dele não aparece.
 - [x] Os 12 testes da cláusula passam.
 - [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Jornada da oportunidade até a meta
+
+- [x] A prefeita vê os casos na tela dela, abre o caso direto e cobra a SEFAZ por ele.
+- [x] A página da SEFAZ mostra os mesmos casos, com a meta de cada um ou o aviso de que não há.
+- [x] A IA diz qual é o próximo passo e, se já houver meta, em que pé ela está.
+- [x] A meta leva o próximo passo como ação e um prazo, e a pessoa pode mudar os dois antes de gravar.
+- [x] Do caso se chega à meta. Vencido o prazo, ela aparece para a prefeita.
+- [ ] O que a equipe descobrir volta para o caso. Hoje a situação do caso só muda no arquivo de textos.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: CONFORME. Finalidade P0; a evidência dos casos não mudou (E0 a E1). A meta criada é de investigação, e a ação é de busca de dados. Falta o caminho de volta do achado.

@@ -62,7 +62,18 @@ function classeBotao(ativo: boolean): string {
   }`;
 }
 
-const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba }) => {
+export interface ArrecadacaoViewProps {
+  /** Caso que já abre em Investigações. Sem ele, a tela começa no Resumo. */
+  casoInicial: string | null;
+  onAbrirMetas: (pastaSigla: string) => void;
+}
+
+const Painel: React.FC<ArrecadacaoViewProps & { cidades: CidadeFiltro[]; aba: Aba }> = ({
+  cidades,
+  aba,
+  casoInicial,
+  onAbrirMetas,
+}) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const inicial =
     cidades.find((c) => c.codigo_ibge === cidadeAtiva.codigoIbge) ??
@@ -203,7 +214,13 @@ const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba 
           )}
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
           {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
-          {aba === 'investigacoes' && <InvestigacoesArrecadacao filtros={filtros} />}
+          {aba === 'investigacoes' && (
+            <InvestigacoesArrecadacao
+              filtros={filtros}
+              casoInicial={casoInicial}
+              onAbrirMetas={onAbrirMetas}
+            />
+          )}
           {aba === 'qualidade' && <QualidadeArrecadacao filtros={filtros} />}
         </>
       )}
@@ -211,9 +228,9 @@ const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba 
   );
 };
 
-export const ArrecadacaoView: React.FC = () => {
+export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({ casoInicial, onAbrirMetas }) => {
   const consulta = useArrecadacao<CidadeArrecadacao[]>('cidades');
-  const [aba, setAba] = useState<Aba>('resumo');
+  const [aba, setAba] = useState<Aba>(casoInicial ? 'investigacoes' : 'resumo');
   const cidades = useMemo<CidadeFiltro[]>(
     () =>
       (consulta.dados ?? []).map((c) => ({
@@ -256,7 +273,12 @@ export const ArrecadacaoView: React.FC = () => {
       {cidades.length === 0 ? (
         <SemResposta carregando={consulta.carregando} />
       ) : (
-        <Painel cidades={cidades} aba={aba} />
+        <Painel
+          cidades={cidades}
+          aba={aba}
+          casoInicial={casoInicial}
+          onAbrirMetas={onAbrirMetas}
+        />
       )}
     </div>
   );

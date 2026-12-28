@@ -12,7 +12,8 @@ export const BotaoCobrar: React.FC<{ contexto: ContextoCobranca }> = ({ contexto
     (c) =>
       c.situacao !== 'ENCERRADA' &&
       c.pastaSigla === contexto.pastaSigla &&
-      (contexto.metaId ? c.metaId === contexto.metaId : c.assunto === contexto.assunto)
+      // A cobrança pode ter sido aberta antes de a meta existir: aí o que as liga é o assunto.
+      ((contexto.metaId !== null && c.metaId === contexto.metaId) || c.assunto === contexto.assunto)
   );
   if (emAberto) {
     return (
