@@ -4,6 +4,8 @@
 
 O módulo de Arrecadação é o segundo dos três módulos do CitInsight (Gestão, Arrecadação e Cidadão). Ele compara a receita tributária de Joinville com a de cidades do mesmo porte, mostra a diferença e ajuda a investigar a causa. Metas, ações e cobranças continuam só em Gestão.
 
+O propósito do módulo está na [Cláusula Pétrea CP-01](../governance/README.md), que prevalece sobre estes documentos.
+
 | Documento | O que responde |
 | :--- | :--- |
 | [01 Diagnóstico arquitetural](01-diagnostico-arquitetural.md) | O que o sistema já tem, o que falta, integrações e riscos técnicos |

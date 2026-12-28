@@ -40,3 +40,4 @@ Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (a
 | T-34 | Peso dos setores na economia usa o PIB de 2021 | O IBGE ainda não abriu 2022 e 2023 por setor nas cidades | Proposta |
 | T-35 | As 122 cidades novas ficam em arquivo, fora da tabela `municipios`. Brasília não entra | O cadastro alimenta Comparar Cidades, que não tem dados delas; Brasília soma impostos de estado e de cidade | Proposta |
 | T-36 | A leitura da base começa em 2022 e usa empresas e filiais do IBGE só no ISS | É o ano do Censo, da divisão atual das taxas e da contagem atual de empresas. A renovação anual da licença acabou em 2010, então dividir taxas por empresa não mede pagadores | Proposta |
+| T-37 | Todo caso de investigação cumpre a Cláusula Pétrea CP-01; o que não cumpre fica fora da tela e da IA | Propósito do módulo aprovado em 28/12/2026. Ver [docs/governance](../governance/README.md) | Regra |

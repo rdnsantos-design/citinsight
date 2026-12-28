@@ -395,6 +395,22 @@ export interface BaseArrecadacao {
 
 export type SituacaoCaso = 'em_investigacao' | 'falta_dado' | 'causa_confirmada' | 'descartado';
 
+/** O que a Cláusula Pétrea CP-01 exige de cada caso. O servidor confere antes de enviar. */
+export interface ContratoCp01 {
+  finalidade: 'P0' | 'P1' | 'P2' | 'HABILITADORA';
+  justificativa?: string;
+  evidencia: 'E0' | 'E1' | 'E2' | 'E3' | 'E4';
+  normalizacao: { estado: string; motivo?: string | null };
+  busca: {
+    fonte: string;
+    responsavel_proposto: string;
+    escopo: string;
+    criterio: string;
+  } | null;
+  limites: string;
+  gatilho: string;
+}
+
 export interface CasoArrecadacao {
   id: string;
   titulo: string;
@@ -405,7 +421,14 @@ export interface CasoArrecadacao {
     unidade: 'reais' | 'pct' | 'numero';
     ano: number;
   })[];
-  explicacoes: { texto: string; apoio: 'tem_indicio' | 'sem_dado'; fonte?: string; url?: string }[];
+  explicacoes: {
+    texto: string;
+    apoio: 'tem_indicio' | 'sem_dado';
+    fonte?: string;
+    url?: string;
+    /** Só quando a explicação trata da regra do imposto, e não do trabalho da Prefeitura. */
+    finalidade?: 'P2';
+  }[];
   falta: string[];
   proximo_passo: string;
   caminhos: {
@@ -416,6 +439,8 @@ export interface CasoArrecadacao {
   }[];
   cuidado?: string;
   meta: { objetivo: string; resultados: string[] } | null;
+  /** Ausente enquanto o servidor publicado for anterior à cláusula. */
+  cp01?: ContratoCp01;
 }
 
 export interface AliquotasARever {
@@ -441,6 +466,8 @@ export interface Investigacoes {
   grupo: GrupoComparacao;
   escrito_em: string;
   /** Vazio nas cidades sem casos escritos. */
+  /** Versão da diretriz permanente do módulo, como "CP-01 v1.0". */
+  diretriz?: string;
   casos: CasoArrecadacao[];
   aliquotas_a_rever: AliquotasARever | null;
   fontes: FonteReceita[];

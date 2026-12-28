@@ -1277,6 +1277,8 @@ export interface AssistantChatResponse {
   fontes_usadas: string[];
   /** Ausente enquanto o servidor publicado for anterior à biblioteca. */
   citacoes?: AssistantCitacao[];
+  /** Versão da diretriz de Arrecadação enviada à IA. Nulo quando a pergunta é de outro assunto. */
+  diretriz?: string | null;
 }
 
 export class ErroAssistente extends Error {

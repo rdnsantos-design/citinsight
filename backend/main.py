@@ -44,6 +44,7 @@ from .arrecadacao_investigacoes import casos_para_ia, router as arrecadacao_rout
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router
 from .metas import router as metas_router
+from .services.clausula_cp01 import trata_de_arrecadacao
 from .services.dados_desatualizados import dado_congelado
 from .services.dados_oficiais import indicadores_oficiais, listar_medicoes_oficiais
 from .services.benchmark import (
@@ -2001,6 +2002,10 @@ class AssistantChatResponse(BaseModel):
         default_factory=list,
         description="Fichas da biblioteca citadas na resposta; `numero` corresponde ao [n] do texto.",
     )
+    diretriz: str | None = Field(
+        default=None,
+        description="Versão da diretriz de Arrecadação enviada à IA nesta resposta. Nulo quando não se aplica.",
+    )
 
 
 def _identificar_visitante(request: Request) -> str:
@@ -2068,7 +2073,9 @@ def conversar_assistente(
             historico=[item.model_dump() for item in payload.historico or []],
             investigacoes=(
                 casos_para_ia(db)
-                if payload.cidade_ibge == "4209102" and (payload.pasta_sigla or "").upper() == "SEFAZ"
+                if payload.cidade_ibge == MUNICIPIO_IBGE_JOINVILLE
+                and (payload.pasta_sigla or "SEFAZ").upper() == "SEFAZ"
+                and trata_de_arrecadacao(payload.pergunta, (payload.pasta_sigla or "").upper())
                 else None
             ),
             permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),

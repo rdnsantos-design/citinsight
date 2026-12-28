@@ -8,12 +8,35 @@
    "situacao": "em_investigacao",
    "pergunta": "Por que Joinville recebe menos em taxas do que as cidades do mesmo porte?",
    "explicacoes": [
-    {"texto": "A coleta de lixo não entra nesta conta. Em Joinville ela é cobrada como tarifa pela empresa que faz a coleta; em parte das outras cidades é uma taxa da Prefeitura.", "apoio": "tem_indicio"},
-    {"texto": "A receita de 2025 teve um pico no segundo semestre, quase todo na taxa de inspeção e fiscalização, e recuou em parte em 2026. A posição de 2025 pode parecer melhor do que a de um ano comum.", "apoio": "tem_indicio"},
-    {"texto": "As taxas de fiscalização já vinham caindo: a receita diminuiu em 2023 e de novo em 2024, antes do pico de 2025.", "apoio": "tem_indicio"},
-    {"texto": "Joinville deixou de cobrar a renovação anual da licença de funcionamento em 2010, por lei, para apoiar pequenos negócios. A empresa comum paga só na abertura e em mudanças.", "apoio": "tem_indicio", "fonte": "Diário oficial de Joinville, lei de dezembro de 2009", "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/03065a8c055206c399107cabdd558c56.pdf"},
-    {"texto": "A taxa de publicidade, de letreiros e painéis, tem valor único por painel eletrônico, sem depender do tamanho. Pode ser um caso de tabela que ninguém reviu.", "apoio": "tem_indicio", "fonte": "Prefeitura de Joinville, licença de comunicação visual", "url": "https://www.joinville.sc.gov.br/servicos/requerer-licenca-para-veiculacao-de-comunicacao-visual/"},
-    {"texto": "Pode haver painel, obra ou atividade sem licença ou sem cobrança, por falha no cadastro ou na ligação entre a licença e a guia.", "apoio": "sem_dado"}
+    {
+     "texto": "A coleta de lixo não entra nesta conta. Em Joinville ela é cobrada como tarifa pela empresa que faz a coleta; em parte das outras cidades é uma taxa da Prefeitura.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "A receita de 2025 teve um pico no segundo semestre, quase todo na taxa de inspeção e fiscalização, e recuou em parte em 2026. A posição de 2025 pode parecer melhor do que a de um ano comum.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "As taxas de fiscalização já vinham caindo: a receita diminuiu em 2023 e de novo em 2024, antes do pico de 2025.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Joinville deixou de cobrar a renovação anual da licença de funcionamento em 2010, por lei, para apoiar pequenos negócios. A empresa comum paga só na abertura e em mudanças.",
+     "apoio": "tem_indicio",
+     "fonte": "Diário oficial de Joinville, lei de dezembro de 2009",
+     "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/03065a8c055206c399107cabdd558c56.pdf"
+    },
+    {
+     "texto": "A taxa de publicidade, de letreiros e painéis, tem valor único por painel eletrônico, sem depender do tamanho. Pode ser um caso de tabela que ninguém reviu.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, licença de comunicação visual",
+     "url": "https://www.joinville.sc.gov.br/servicos/requerer-licenca-para-veiculacao-de-comunicacao-visual/",
+     "finalidade": "P2"
+    },
+    {
+     "texto": "Pode haver painel, obra ou atividade sem licença ou sem cobrança, por falha no cadastro ou na ligação entre a licença e a guia.",
+     "apoio": "sem_dado"
+    }
    ],
    "falta": [
     "O valor de cada taxa em outras cidades, calculado para o mesmo exemplo de empresa ou imóvel. Está nas leis publicadas.",
@@ -22,14 +45,54 @@
    ],
    "proximo_passo": "Concluir a comparação do valor das taxas em cerca de seis cidades, com o mesmo exemplo de empresa ou imóvel, começando pela publicidade.",
    "caminhos": [
-    {"tipo": "processo", "texto": "Gerar a cobrança da taxa junto com a licença, sem depender de um segundo pedido."},
-    {"tipo": "gestao", "texto": "Conferir uma vez por ano os painéis e as obras da cidade com a lista de quem tem licença e recebeu a cobrança."}
+    {
+     "tipo": "processo",
+     "texto": "Gerar a cobrança da taxa junto com a licença, sem depender de um segundo pedido."
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Conferir uma vez por ano os painéis e as obras da cidade com a lista de quem tem licença e recebeu a cobrança."
+    }
    ],
    "meta": {
     "objetivo": "Descobrir por que as taxas de Joinville rendem menos do que nas cidades do mesmo porte",
     "resultados": [
      "Taxas de fiscalização comparadas com outras cidades, com o mesmo exemplo de empresa",
      "Painéis e obras conferidos com a lista de quem tem licença e recebeu a cobrança"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "Taxas",
+    "regime": "Todos",
+    "atividade": "Licenças e fiscalização",
+    "evidencia": "E1",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "As cidades cobram por serviços diferentes, com valores diferentes, e parte delas põe o lixo na conta. Falta o valor de cada taxa para o mesmo exemplo de empresa ou imóvel."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Leis de taxas publicadas pelas cidades e, depois, os cadastros de licenças da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Valor por tipo de taxa e totais, sem nome de contribuinte",
+     "criterio": "O mesmo exemplo de empresa ou imóvel calculado em pelo menos seis cidades, com a lei e o ano"
+    },
+    "limites": "A posição usa a receita recebida, que mistura quantidade de licenças, valor cobrado e falha de cobrança.",
+    "gatilho": "Aprofundar quando os valores das taxas forem parecidos e a receita continuar menor, ou quando a Prefeitura achar licença sem cobrança.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "em_investigacao",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro com a CP-01."
+     }
     ]
    }
   },
@@ -39,11 +102,26 @@
    "situacao": "em_investigacao",
    "pergunta": "Há serviço com alíquota bem abaixo do país só porque ninguém olhou para isso?",
    "explicacoes": [
-    {"texto": "A alíquota baixa pode ter sido uma escolha para atrair ou manter empresas. A favor dessa leitura: construção e imobiliárias têm mais empresas por habitante em Joinville do que na cidade do meio. Isso não prova que a alíquota foi a causa.", "apoio": "tem_indicio"},
-    {"texto": "Na maioria destes serviços, a distância para as cidades catarinenses é menor do que para o país. Parte da diferença pode ser costume do estado.", "apoio": "tem_indicio"},
-    {"texto": "Na construção, o ISS é pago onde a obra acontece. A alíquota menor não traz para cá uma empresa que faria a obra em outra cidade; ela muda o custo de construir aqui.", "apoio": "tem_indicio"},
-    {"texto": "Cartório não muda de cidade para pagar menos imposto. O argumento de atrair empresas não vale para esse serviço.", "apoio": "tem_indicio"},
-    {"texto": "A alíquota pode apenas ter ficado como estava. Nos serviços da tabela, ela não muda desde 2017, pelo menos.", "apoio": "sem_dado"}
+    {
+     "texto": "A alíquota baixa pode ter sido uma escolha para atrair ou manter empresas. A favor dessa leitura: construção e imobiliárias têm mais empresas por habitante em Joinville do que na cidade do meio. Isso não prova que a alíquota foi a causa.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Na maioria destes serviços, a distância para as cidades catarinenses é menor do que para o país. Parte da diferença pode ser costume do estado.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Na construção, o ISS é pago onde a obra acontece. A alíquota menor não traz para cá uma empresa que faria a obra em outra cidade; ela muda o custo de construir aqui.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Cartório não muda de cidade para pagar menos imposto. O argumento de atrair empresas não vale para esse serviço.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "A alíquota pode apenas ter ficado como estava. Nos serviços da tabela, ela não muda desde 2017, pelo menos.",
+     "apoio": "sem_dado"
+    }
    ],
    "falta": [
     "O motivo registrado na lei ou no projeto que fixou cada alíquota. É pesquisa em documentos públicos.",
@@ -52,7 +130,10 @@
    ],
    "proximo_passo": "Procurar o motivo de cada alíquota nas leis e nos projetos publicados. Sem motivo, o serviço vai para decisão com o impacto calculado.",
    "caminhos": [
-    {"tipo": "gestao", "texto": "Rever a lista de alíquotas em data fixa e registrar o motivo de cada uma que fique abaixo do país."}
+    {
+     "tipo": "gestao",
+     "texto": "Rever a lista de alíquotas em data fixa e registrar o motivo de cada uma que fique abaixo do país."
+    }
    ],
    "cuidado": "Mudar alíquota é decisão política e depende de lei, que só vale no ano seguinte. A reforma tributária reduz o ISS a partir de 2029 e o encerra em 2033, então o efeito de uma mudança dura poucos anos.",
    "meta": {
@@ -60,6 +141,38 @@
     "resultados": [
      "Serviços da lista com o motivo da alíquota localizado ou declarado inexistente",
      "Serviços sem motivo com o impacto calculado e levados à decisão"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P2",
+    "justificativa": "Trata da regra do imposto, e não do trabalho da Prefeitura. Fica como estudo complementar: serve para saber se a alíquota tem um motivo econômico, e não para propor aumento.",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Geral, fora do Simples",
+    "atividade": "Nove serviços da lista",
+    "evidencia": "E1",
+    "dimensoes": [],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "O cadastro mostra a alíquota informada, e não quanto cada serviço movimenta nem quem paga pelo Simples. Sem isso, não dá para igualar as cidades."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Leis e projetos publicados e, depois, o ISS por serviço da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Por serviço, sem nome de empresa",
+     "criterio": "Motivo de cada alíquota localizado ou declarado inexistente, com a lei"
+    },
+    "limites": "Alíquota menor não prova perda de receita nem atração de empresas.",
+    "gatilho": "Levar à decisão da Prefeitura quando a pesquisa das leis terminar, com o impacto calculado.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "em_investigacao",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro com a CP-01."
+     }
     ]
    }
   },
@@ -69,9 +182,19 @@
    "situacao": "falta_dado",
    "pergunta": "Por que Joinville tem mais empresas por habitante e recebe menos ISS por empresa?",
    "explicacoes": [
-    {"texto": "A indústria pesa mais na economia de Joinville do que na cidade do meio, e ela paga ICMS ao estado, e não ISS à cidade. Isso explica só uma parte: medido apenas sobre os serviços, o ISS também fica abaixo da mediana.", "apoio": "tem_indicio"},
-    {"texto": "Parte dos serviços tem alíquota menor do que a mediana do país. Veja o caso das alíquotas.", "apoio": "tem_indicio"},
-    {"texto": "Pode haver serviço prestado e não declarado, ou declarado em outra cidade.", "apoio": "sem_dado"}
+    {
+     "texto": "A indústria pesa mais na economia de Joinville do que na cidade do meio, e ela paga ICMS ao estado, e não ISS à cidade. Isso explica só uma parte: medido apenas sobre os serviços, o ISS também fica abaixo da mediana.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Parte dos serviços tem alíquota menor do que a mediana do país. Veja o caso das alíquotas.",
+     "apoio": "tem_indicio",
+     "finalidade": "P2"
+    },
+    {
+     "texto": "Pode haver serviço prestado e não declarado, ou declarado em outra cidade.",
+     "apoio": "sem_dado"
+    }
    ],
    "falta": [
     "ISS por serviço em Joinville. Só a Prefeitura tem.",
@@ -79,16 +202,72 @@
    ],
    "proximo_passo": "Procurar o ISS por serviço em relatórios publicados pela Prefeitura. Sem ele, não dá para separar o efeito das alíquotas menores do efeito de serviço não declarado.",
    "caminhos": [
-    {"tipo": "processo", "texto": "Avisar a empresa da diferença e dar prazo para corrigir antes de multar. De janeiro a agosto de 2025, Porto Alegre orientou 693 empresas e informou R$ 14,5 milhões regularizados; o texto não separa o que foi pago do que foi parcelado.", "fonte": "Prefeitura de Porto Alegre", "url": "https://www.prefeitura.poa.br/node/44588"},
-    {"tipo": "ferramenta", "texto": "Cruzar notas, declarações e pagamentos para achar diferenças. Em um só caso, divulgado em fevereiro de 2026, Porto Alegre achou R$ 31,8 milhões em serviços não tributados, com R$ 2,2 milhões de ISS.", "fonte": "Prefeitura de Porto Alegre", "url": "https://prefeitura.poa.br/smf/noticias/inteligencia-fiscal-identifica-r-318-milhoes-em-receita-tributavel"},
-    {"tipo": "gestao", "texto": "Escolher um setor por vez para fiscalizar. Na construção civil, Porto Alegre informou cerca de R$ 2,5 milhões em ISS cobrado, em notícia de setembro de 2026.", "fonte": "Prefeitura de Porto Alegre", "url": "https://prefeitura.poa.br/smf/noticias/fiscalizacao-da-construcao-civil-movimenta-r-25-milhoes-em-creditos-de-iss"},
-    {"tipo": "treinamento", "texto": "Formar a equipe fiscal dentro de um programa maior. Cidades que já tinham recebido metade do dinheiro do PNAFM III, programa federal de modernização, tiveram ISS e IPTU por habitante 27,3% maiores do que cidades parecidas. O estudo mede o programa inteiro e não separa o efeito do treinamento.", "fonte": "Banco Interamericano de Desenvolvimento", "url": "https://blogs.iadb.org/gestion-fiscal/pt-br/pnafm-modernizacao-gestao-fiscal-municipal"}
+    {
+     "tipo": "processo",
+     "texto": "Avisar a empresa da diferença e dar prazo para corrigir antes de multar. De janeiro a agosto de 2025, Porto Alegre orientou 693 empresas e informou R$ 14,5 milhões regularizados; o texto não separa o que foi pago do que foi parcelado.",
+     "fonte": "Prefeitura de Porto Alegre",
+     "url": "https://www.prefeitura.poa.br/node/44588"
+    },
+    {
+     "tipo": "ferramenta",
+     "texto": "Cruzar notas, declarações e pagamentos para achar diferenças. Em um só caso, divulgado em fevereiro de 2026, Porto Alegre achou R$ 31,8 milhões em serviços não tributados, com R$ 2,2 milhões de ISS.",
+     "fonte": "Prefeitura de Porto Alegre",
+     "url": "https://prefeitura.poa.br/smf/noticias/inteligencia-fiscal-identifica-r-318-milhoes-em-receita-tributavel"
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Escolher um setor por vez para fiscalizar. Na construção civil, Porto Alegre informou cerca de R$ 2,5 milhões em ISS cobrado, em notícia de setembro de 2026.",
+     "fonte": "Prefeitura de Porto Alegre",
+     "url": "https://prefeitura.poa.br/smf/noticias/fiscalizacao-da-construcao-civil-movimenta-r-25-milhoes-em-creditos-de-iss"
+    },
+    {
+     "tipo": "treinamento",
+     "texto": "Formar a equipe fiscal dentro de um programa maior. Cidades que já tinham recebido metade do dinheiro do PNAFM III, programa federal de modernização, tiveram ISS e IPTU por habitante 27,3% maiores do que cidades parecidas. O estudo mede o programa inteiro e não separa o efeito do treinamento.",
+     "fonte": "Banco Interamericano de Desenvolvimento",
+     "url": "https://blogs.iadb.org/gestion-fiscal/pt-br/pnafm-modernizacao-gestao-fiscal-municipal"
+    }
    ],
    "meta": {
     "objetivo": "Descobrir por que o ISS por empresa em Joinville é menor do que na cidade do meio",
     "resultados": [
      "Setores de serviço com notas, declarações e pagamentos cruzados",
      "Empresas com diferença orientadas a corrigir antes da multa"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Todos, sem separar o Simples",
+    "atividade": "Todos os serviços",
+    "evidencia": "E1",
+    "dimensoes": [
+     "PROCESSO",
+     "FERRAMENTA_TECNOLOGIA",
+     "CAPACITACAO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Falta o ISS por serviço e por regime. Empresa registrada não é o mesmo que empresa que paga ISS, e dividir o total por uma alíquota média daria um número falso."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Relatórios publicados e, depois, notas, declarações e pagamentos da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por serviço, regime e mês, sem nome de empresa",
+     "criterio": "Base, imposto devido e imposto pago do mesmo ano, somando o total declarado ao Tesouro"
+    },
+    "limites": "A indústria pesa mais em Joinville e não paga ISS. Os números não separam alíquota, tipo de serviço e falta de declaração.",
+    "gatilho": "Aprofundar quando houver ISS por serviço, ou quando o cruzamento de notas da Prefeitura mostrar diferença.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro com a CP-01."
+     }
     ]
    }
   },
@@ -98,8 +277,14 @@
    "situacao": "falta_dado",
    "pergunta": "O cadastro de imóveis mostra a cidade como ela é hoje?",
    "explicacoes": [
-    {"texto": "A receita por habitante está perto da cidade do meio. Os dados públicos não indicam um problema, mas também não mostram se há construção fora do cadastro.", "apoio": "tem_indicio"},
-    {"texto": "Pode haver imóvel ampliado ou construído que ainda paga como terreno ou como casa menor.", "apoio": "sem_dado"}
+    {
+     "texto": "A receita por habitante está perto da cidade do meio. Os dados públicos não indicam um problema, mas também não mostram se há construção fora do cadastro.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Pode haver imóvel ampliado ou construído que ainda paga como terreno ou como casa menor.",
+     "apoio": "sem_dado"
+    }
    ],
    "falta": [
     "Data da última atualização do cadastro e diferença entre a área cadastrada e a construída. Só a Prefeitura tem.",
@@ -107,13 +292,52 @@
    ],
    "proximo_passo": "Localizar, em contratos e editais publicados, quando foi feito o último levantamento aéreo da cidade.",
    "caminhos": [
-    {"tipo": "ferramenta", "texto": "Comparar imagens aéreas com o cadastro. São José dos Campos, cidade do mesmo grupo, analisou 81.805 imóveis em 2026: 74.360 a regularizar e 7.445 com redução do imposto. O resultado em dinheiro ainda não foi publicado.", "fonte": "Prefeitura de São José dos Campos", "url": "https://www.sjc.sp.gov.br/noticias/2026/novembro/26/prefeitura-quer-regularizar-cadastro-de-81-mil-imoveis/"}
+    {
+     "tipo": "ferramenta",
+     "texto": "Comparar imagens aéreas com o cadastro. São José dos Campos, cidade do mesmo grupo, analisou 81.805 imóveis em 2026: 74.360 a regularizar e 7.445 com redução do imposto. O resultado em dinheiro ainda não foi publicado.",
+     "fonte": "Prefeitura de São José dos Campos",
+     "url": "https://www.sjc.sp.gov.br/noticias/2026/novembro/26/prefeitura-quer-regularizar-cadastro-de-81-mil-imoveis/"
+    }
    ],
    "meta": {
     "objetivo": "Saber se o cadastro de imóveis de Joinville mostra a cidade de hoje",
     "resultados": [
      "Amostra de imóveis com a área cadastrada comparada com a imagem aérea",
      "IPTU lançado e IPTU pago no prazo informados por ano"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Imóveis urbanos",
+    "evidencia": "E0",
+    "dimensoes": [
+     "FERRAMENTA_TECNOLOGIA",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Falta a quantidade de imóveis tributáveis e o valor de mercado deles nas cidades comparadas."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Contratos e editais publicados e, depois, o cadastro de imóveis da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais e amostra, sem nome de proprietário",
+     "criterio": "Data do último levantamento e área cadastrada comparada com a construída em uma amostra"
+    },
+    "limites": "A receita está perto da mediana. Não há sinal de problema nos dados públicos, só uma pergunta em aberto.",
+    "gatilho": "Aprofundar quando a amostra mostrar construção fora do cadastro.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro com a CP-01."
+     }
     ]
    }
   },
@@ -123,8 +347,14 @@
    "situacao": "em_investigacao",
    "pergunta": "Por que o saldo a receber cresceu tanto em 2025?",
    "explicacoes": [
-    {"texto": "Pode ter havido inscrição de dívidas antigas de uma vez, mudança na forma de registrar ou aumento da falta de pagamento. O dado público mostra só o saldo.", "apoio": "sem_dado"},
-    {"texto": "A cobrança não parece ser o ponto fraco: a parte do saldo recebida no ano fica acima da mediana das poucas cidades com dado.", "apoio": "tem_indicio"}
+    {
+     "texto": "Pode ter havido inscrição de dívidas antigas de uma vez, mudança na forma de registrar ou aumento da falta de pagamento. O dado público mostra só o saldo.",
+     "apoio": "sem_dado"
+    },
+    {
+     "texto": "A cobrança não parece ser o ponto fraco: a parte do saldo recebida no ano fica acima da mediana das poucas cidades com dado.",
+     "apoio": "tem_indicio"
+    }
    ],
    "falta": [
     "Quanto entrou de dívida nova, quanto foi pago, perdoado ou cancelado em 2025. Só a Prefeitura tem.",
@@ -132,15 +362,64 @@
    ],
    "proximo_passo": "Ler as notas explicativas do balanço de 2025, que são públicas, para ver se a Prefeitura explica o salto.",
    "caminhos": [
-    {"tipo": "processo", "texto": "Protestar a dívida em cartório antes de ir à Justiça. De março de 2024 a junho de 2025, as cidades brasileiras protestaram 6,8 milhões de títulos, com recuperação de 30%. O relatório não diz se os 30% são de títulos ou de valor.", "fonte": "Conselho Nacional de Justiça, relatório de 2025, página 26", "url": "https://www.cnj.jus.br/wp-content/uploads/2025/09/relatorio-eficiencia-judicial.pdf"},
-    {"tipo": "gestao", "texto": "Separar a dívida que ainda vale cobrar da que não tem retorno. Em Salvador, os processos caíram 51% e a arrecadação subiu 87% entre 2023 e 2024, segundo o CNJ. Salvador é bem maior do que Joinville.", "fonte": "Conselho Nacional de Justiça, relatório de 2025, página 29", "url": "https://www.cnj.jus.br/wp-content/uploads/2025/09/relatorio-eficiencia-judicial.pdf"},
-    {"tipo": "processo", "texto": "Manter os mutirões de acordo, que Joinville já faz: em outubro de 2026 foram 278 audiências e R$ 2 milhões em acordos.", "fonte": "Tribunal de Justiça de Santa Catarina", "url": "https://www.tjsc.jus.br/web/imprensa/-/cejusc-de-joinville-realiza-278-audiencias-e-viabiliza-r-2-milhoes-em-acordos-tributarios"}
+    {
+     "tipo": "processo",
+     "texto": "Protestar a dívida em cartório antes de ir à Justiça. De março de 2024 a junho de 2025, as cidades brasileiras protestaram 6,8 milhões de títulos, com recuperação de 30%. O relatório não diz se os 30% são de títulos ou de valor.",
+     "fonte": "Conselho Nacional de Justiça, relatório de 2025, página 26",
+     "url": "https://www.cnj.jus.br/wp-content/uploads/2025/09/relatorio-eficiencia-judicial.pdf"
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Separar a dívida que ainda vale cobrar da que não tem retorno. Em Salvador, os processos caíram 51% e a arrecadação subiu 87% entre 2023 e 2024, segundo o CNJ. Salvador é bem maior do que Joinville.",
+     "fonte": "Conselho Nacional de Justiça, relatório de 2025, página 29",
+     "url": "https://www.cnj.jus.br/wp-content/uploads/2025/09/relatorio-eficiencia-judicial.pdf"
+    },
+    {
+     "tipo": "processo",
+     "texto": "Manter os mutirões de acordo, que Joinville já faz: em outubro de 2026 foram 278 audiências e R$ 2 milhões em acordos.",
+     "fonte": "Tribunal de Justiça de Santa Catarina",
+     "url": "https://www.tjsc.jus.br/web/imprensa/-/cejusc-de-joinville-realiza-278-audiencias-e-viabiliza-r-2-milhoes-em-acordos-tributarios"
+    }
    ],
    "meta": {
     "objetivo": "Explicar o salto da dívida ativa em 2025 e separar o que ainda pode ser cobrado",
     "resultados": [
      "Aumento do saldo de 2025 explicado por origem",
      "Dívidas separadas por idade e chance de recebimento"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "Dívida ativa",
+    "regime": "Todos",
+    "atividade": "Todos os tributos",
+    "evidencia": "E1",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "As cidades não informam a idade nem a origem da dívida, e menos de 17 têm o saldo completo."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Notas explicativas do balanço de 2025 e, depois, a carteira da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por ano de origem, sem nome de devedor",
+     "criterio": "Saldo inicial, inscrições, pagamentos, perdões e cancelamentos que fechem com o saldo final"
+    },
+    "limites": "Saldo não é dinheiro recuperável, e o valor recebido no ano pode ser de dívidas de qualquer idade.",
+    "gatilho": "Aprofundar quando a origem do aumento de 2025 for conhecida.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "em_investigacao",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro com a CP-01."
+     }
     ]
    }
   },
@@ -150,15 +429,59 @@
    "situacao": "falta_dado",
    "pergunta": "Por que quase metade da COSIP aparece descontada em 2025?",
    "explicacoes": [
-    {"texto": "O valor antes do desconto não é baixo. A posição cai por causa do desconto informado ao Tesouro, e não pelo que foi cobrado.", "apoio": "tem_indicio"},
-    {"texto": "O desconto pode ser um repasse, uma devolução ou só a forma de registrar a parte do dinheiro que a lei deixa usar livremente.", "apoio": "sem_dado"}
+    {
+     "texto": "O valor antes do desconto não é baixo. A posição cai por causa do desconto informado ao Tesouro, e não pelo que foi cobrado.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "O desconto pode ser um repasse, uma devolução ou só a forma de registrar a parte do dinheiro que a lei deixa usar livremente.",
+     "apoio": "sem_dado"
+    }
    ],
-   "falta": ["O motivo do desconto. Só a Prefeitura tem."],
+   "falta": [
+    "O motivo do desconto. Só a Prefeitura tem."
+   ],
    "proximo_passo": "Ler as notas explicativas do balanço de 2025. Se a explicação for só o registro, o caso é descartado.",
    "caminhos": [],
    "meta": {
     "objetivo": "Explicar o desconto na COSIP de 2025",
-    "resultados": ["Motivo do desconto da COSIP de 2025 documentado"]
+    "resultados": [
+     "Motivo do desconto da COSIP de 2025 documentado"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "HABILITADORA",
+    "justificativa": "Serve para entender um registro contábil. Ainda não aponta melhoria de processo, ferramenta, treinamento ou informação.",
+    "origem": "COMPARACAO",
+    "tributo": "COSIP",
+    "regime": "Não se aplica",
+    "atividade": "Iluminação pública",
+    "evidencia": "E1",
+    "dimensoes": [
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Sem o motivo do desconto, o valor líquido de Joinville não se compara com o das outras cidades."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Notas explicativas do balanço de 2025",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Valor e motivo do desconto",
+     "criterio": "Motivo escrito em documento da Prefeitura, com o valor de 2025"
+    },
+    "limites": "O desconto não é perda nem dinheiro a recuperar.",
+    "gatilho": "Virar oportunidade só se o desconto não for apenas forma de registro.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro com a CP-01."
+     }
+    ]
    }
   },
   {
@@ -167,12 +490,42 @@
    "situacao": "descartado",
    "pergunta": "O imposto na venda de imóveis rende menos do que nas cidades do mesmo porte?",
    "explicacoes": [
-    {"texto": "Não. A receita por habitante fica acima da cidade do meio.", "apoio": "tem_indicio"}
+    {
+     "texto": "Não. A receita por habitante fica acima da cidade do meio.",
+     "apoio": "tem_indicio"
+    }
    ],
    "falta": [],
    "proximo_passo": "Nenhum. O caso reabre se a receita por habitante cair abaixo da mediana.",
    "caminhos": [],
-   "meta": null
+   "meta": null,
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "HABILITADORA",
+    "justificativa": "O sinal procurado não apareceu, então não há melhoria a propor.",
+    "origem": "COMPARACAO",
+    "tributo": "ITBI",
+    "regime": "Não se aplica",
+    "atividade": "Venda de imóveis",
+    "evidencia": "E1",
+    "dimensoes": [],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Falta a quantidade e o valor das vendas de imóveis em cada cidade."
+    },
+    "encaminhamento": "SEM_ACAO",
+    "busca": null,
+    "limites": "Receita acima da mediana pode refletir o mercado de imóveis, e não um trabalho melhor.",
+    "gatilho": "Reabrir se a receita por habitante cair abaixo da mediana.",
+    "historico": [
+     {
+      "data": "2026-12-28",
+      "situacao": "descartado",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro com a CP-01."
+     }
+    ]
+   }
   }
  ]
 }

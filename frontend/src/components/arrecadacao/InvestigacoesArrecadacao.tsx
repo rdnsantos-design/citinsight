@@ -5,6 +5,7 @@ import {
   useArrecadacao,
   type AliquotasARever,
   type CasoArrecadacao,
+  type ContratoCp01,
   type FiltrosArrecadacao,
   type Investigacoes,
   type SituacaoCaso,
@@ -50,6 +51,19 @@ const CAMINHOS: Record<CasoArrecadacao['caminhos'][number]['tipo'], string> = {
   gestao: 'Gestão',
   treinamento: 'Treinamento',
   ferramenta: 'Ferramenta',
+};
+const FINALIDADES: Record<ContratoCp01['finalidade'], string> = {
+  P0: 'Melhoria do trabalho da Prefeitura',
+  P1: 'Economia e concorrência entre cidades: estudo complementar',
+  P2: 'Regra do imposto: estudo complementar',
+  HABILITADORA: 'Pesquisa de apoio',
+};
+const EVIDENCIAS: Record<ContratoCp01['evidencia'], string> = {
+  E0: 'Só uma pergunta. Os dados públicos não mostram sinal de problema.',
+  E1: 'Sinal nos números. A causa não foi confirmada.',
+  E2: 'Mais de uma fonte aponta na mesma direção. Falta confirmar em Joinville.',
+  E3: 'Causa confirmada em Joinville.',
+  E4: 'Resultado da ação já medido.',
 };
 
 const nomeDaInvestigacao = (caso: CasoArrecadacao) => `Investigação: ${caso.titulo}`;
@@ -154,6 +168,41 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
   </div>
 );
 
+/** O contrato da CP-01 em palavras simples: o que falta e por que ainda não dá para concluir. */
+const Certeza: React.FC<{ cp01: ContratoCp01 }> = ({ cp01 }) => {
+  const linhas: [string, string | null | undefined][] = [
+    ['O que já se sabe', EVIDENCIAS[cp01.evidencia]],
+    ['Cuidado ao ler', cp01.limites],
+    [
+      'Comparação em condições iguais',
+      cp01.normalizacao.estado === 'BLOQUEADO_DADOS'
+        ? `Ainda não é possível. ${cp01.normalizacao.motivo}`
+        : cp01.normalizacao.motivo,
+    ],
+    ['Onde buscar o dado', cp01.busca && `${cp01.busca.fonte}. ${cp01.busca.escopo}.`],
+    ['O dado basta quando houver', cp01.busca?.criterio],
+    ['Pasta proposta para a busca', cp01.busca?.responsavel_proposto],
+    ['Quando retomar o caso', cp01.gatilho],
+    ['Por que não é prioridade', cp01.justificativa],
+  ];
+  return (
+    <div>
+      <h4 className="text-sm font-semibold text-slate-900">Até onde dá para afirmar</h4>
+      <dl className="mt-2 space-y-2 text-sm leading-relaxed">
+        {linhas.map(
+          ([nome, texto]) =>
+            texto && (
+              <div key={nome} className="sm:grid sm:grid-cols-[13rem_1fr] sm:gap-4">
+                <dt className="font-medium text-slate-900">{nome}</dt>
+                <dd className="text-slate-700">{texto}</dd>
+              </div>
+            )
+        )}
+      </dl>
+    </div>
+  );
+};
+
 /** A IA explica o caso com o mesmo material da tela. Ela não muda a situação nem cria meta. */
 const ExplicacaoDaIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = ({
   caso,
@@ -161,6 +210,7 @@ const ExplicacaoDaIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = 
 }) => {
   const [estado, setEstado] = useState<'parada' | 'buscando' | 'pronta' | 'falhou'>('parada');
   const [texto, setTexto] = useState('');
+  const [diretriz, setDiretriz] = useState<string | null>(null);
 
   const pedir = async () => {
     setEstado('buscando');
@@ -173,6 +223,7 @@ const ExplicacaoDaIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = 
       // Sem a IA, o servidor devolve um resumo que não fala deste caso.
       if (resposta.modo !== 'LLM') throw new Error('sem IA');
       setTexto(resposta.resposta);
+      setDiretriz(resposta.diretriz ?? null);
       setEstado('pronta');
     } catch {
       setEstado('falhou');
@@ -201,6 +252,7 @@ const ExplicacaoDaIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = 
           <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
             <p className="text-xs font-medium text-slate-500">
               Explicação escrita pela IA. Ela não decide nem muda o caso.
+              {diretriz && ` Recebeu a diretriz ${diretriz} do módulo.`}
             </p>
             <p className="mt-1.5 text-sm text-slate-800 leading-relaxed whitespace-pre-line">
               {texto.replace(/\*\*/g, '')}
@@ -230,7 +282,12 @@ const Caso: React.FC<{
         className="w-full flex items-start justify-between gap-4 text-left"
       >
         <span className="space-y-1.5">
-          <Etiqueta situacao={caso.situacao} />
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <Etiqueta situacao={caso.situacao} />
+            {caso.cp01 && (
+              <span className="text-xs text-slate-600">{FINALIDADES[caso.cp01.finalidade]}</span>
+            )}
+          </span>
           <span className="block text-base font-semibold text-slate-900">{caso.titulo}</span>
           <span className="block text-sm text-slate-700">{caso.pergunta}</span>
         </span>
@@ -254,6 +311,11 @@ const Caso: React.FC<{
                     {e.apoio === 'tem_indicio' ? 'Há indício: ' : 'Ainda sem dado: '}
                   </strong>
                   {e.texto}{' '}
+                  {e.finalidade === 'P2' && (
+                    <span className="text-xs text-slate-500">
+                      Trata da regra do imposto: estudo complementar.{' '}
+                    </span>
+                  )}
                   {e.url && (
                     <a
                       href={e.url}
@@ -268,6 +330,8 @@ const Caso: React.FC<{
               ))}
             </ul>
           </div>
+
+          {caso.cp01 && <Certeza cp01={caso.cp01} />}
 
           {caso.falta.length > 0 && (
             <div>
@@ -384,8 +448,8 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
         <h2 className="text-base font-semibold text-slate-900">Onde {cidade.nome} pode melhorar</h2>
         <p className="mt-1 text-sm text-slate-700">
           Cada caso junta o que os dados públicos mostram, o que pode explicar e o que falta saber. O
-          foco é processo, gestão, treinamento e ferramenta. A diferença para a mediana não é dinheiro
-          garantido.
+          foco é processo, gestão, treinamento e ferramenta; mudar a regra do imposto é estudo complementar.
+          A diferença para a mediana não é dinheiro garantido.
         </p>
         <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
           {(Object.keys(SITUACOES) as SituacaoCaso[]).map((id) => {
@@ -420,6 +484,7 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
       <RodapeFontes fontes={dados.fontes}>
         Textos escritos em {dataBr(dados.escrito_em)} para a comparação com cidades de 500 mil a 1 milhão
         de habitantes. Se você mudar as cidades, os números mudam, e os textos não.
+        {dados.diretriz && ` Casos conferidos pela diretriz ${dados.diretriz} do módulo.`}
       </RodapeFontes>
 
       {preparando?.meta && (
