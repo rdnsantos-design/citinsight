@@ -28,7 +28,7 @@ CollectorFn = Callable[[], dict[str, Any]]
 
 
 def executar_todos_coletores(
-    ano_referencia_siconfi: int = 2023,
+    ano_referencia_siconfi: int = 2025,
     ano_referencia_snis_inep: int = 2023,
     ano_referencia_datasus_tcesc: int = 2024,
     ano_referencia_torre2: int = 2024,

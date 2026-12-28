@@ -162,7 +162,7 @@ class ExecutarEtlRequest(BaseModel):
         default=None,
         description="Controla gravação opcional em dados_brutos/. Em produção (Render), o padrão é False.",
     )
-    ano_referencia_siconfi: int = Field(default=2023, ge=2018, le=2030)
+    ano_referencia_siconfi: int = Field(default=2025, ge=2018, le=2030)
     ano_referencia_snis_inep: int = Field(default=2023, ge=2018, le=2030)
     ano_referencia_datasus_tcesc: int = Field(default=2024, ge=2018, le=2030)
     ano_referencia_torre2: int = Field(default=2024, ge=2018, le=2030)

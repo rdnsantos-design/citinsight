@@ -29,6 +29,33 @@ def test_valores_de_joinville_conferem_com_a_fonte() -> None:
     assert populacao_oficial("2800308", 2025) == 621408
 
 
+def test_contas_de_2025_cobrem_as_cidades_e_preservam_2023() -> None:
+    assert valor_oficial("4209102", "RECEITA_ORCAMENTARIA_PER_CAPITA", 2025) == 6876.91
+    assert valor_oficial("4209102", "INVESTIMENTO_PER_CAPITA", 2025) == 701.22
+    for municipio in MUNICIPIOS_PUBLICOS_SEED:
+        for indicador in (
+            "RECEITA_ORCAMENTARIA_PER_CAPITA",
+            "DESPESA_EMPENHADA_PER_CAPITA",
+            "INVESTIMENTO_PER_CAPITA",
+        ):
+            assert municipio["medicoes"][indicador] == valor_oficial(
+                municipio["codigo_ibge"], indicador, 2025
+            )
+            assert municipio["medicoes"][indicador] is not None
+    # Cada exercício leva a própria fonte: 2023 usa a população de 2024.
+    fontes = {
+        ano: fonte
+        for indicador, ano, _, fonte in listar_medicoes_oficiais("4209102")
+        if indicador == "RECEITA_ORCAMENTARIA_PER_CAPITA"
+    }
+    assert fontes == {
+        2023: "Siconfi (DCA 2023, Anexo I-C, receita líquida) + população IBGE 2024",
+        2025: "Siconfi (DCA 2025, Anexo I-C, receita líquida) + população IBGE 2025",
+    }
+    # Florianópolis segue sem informar gasto em TI: fica nulo, nunca zero.
+    assert valor_oficial("4205407", "PCT_DESPESA_TI_SUBFUNCAO_126", 2025) is None
+
+
 def test_indicadores_do_clp_cobrem_todas_as_cidades() -> None:
     for municipio in MUNICIPIOS_PUBLICOS_SEED:
         for indicador in INDICADORES_CLP:

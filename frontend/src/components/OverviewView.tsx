@@ -12,6 +12,7 @@ import {
 import { ChevronRight, ShieldCheck } from 'lucide-react';
 import {
   ANO_BASE_IBGE_PADRAO,
+  ANO_SICONFI,
   BenchmarkMetricKey,
   INDICADORES_PUBLICOS,
   MunicipioBenchmark,
@@ -277,7 +278,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <ConfiancaBadge confianca={confiancaFiscalChart} compact />
               </div>
               <p className="text-xs text-slate-500">
-                Fonte: Siconfi DCA Anexo I-C + IBGE · Exercício 2023 · Amostra:{' '}
+                Fonte: Siconfi DCA Anexo I-C + IBGE · Exercício {ANO_SICONFI} · Amostra:{' '}
                 {chartFiscal.length} / {faixaPadrao.length} municípios
               </p>
             </div>
@@ -343,7 +344,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <ConfiancaBadge confianca={confiancaTiChart} compact />
               </div>
               <p className="text-xs text-slate-500">
-                Fonte: Siconfi DCA Anexo I-E · Exercício 2023 · Amostra:{' '}
+                Fonte: Siconfi DCA Anexo I-E · Exercício {ANO_SICONFI} · Amostra:{' '}
                 <span className="text-amber-700 font-medium">
                   {chartTorre2.length} / {faixaPadrao.length} municípios
                 </span>
