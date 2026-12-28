@@ -35,6 +35,7 @@ from .services.receitas_tributarias import COMPONENTES, TOTAL
 
 # A matriz mensal só vale se a soma dos 12 meses bater com a declaração anual (T-21).
 TOLERANCIA_REAIS = 1.0
+MOTIVO_NAO_COLETADO = "A receita mês a mês desta cidade ainda não foi coletada"
 MOTIVO_NAO_ENVIADO = "A cidade não enviou todos os meses do período"
 MOTIVO_NAO_CONFERE = "A soma dos meses do último ano fechado difere da declaração anual"
 # Variação do saldo da dívida ativa que pede explicação da cidade antes de qualquer leitura.
@@ -92,7 +93,8 @@ class Mensal:
 
     def mes_da_comparacao(self, ano: int, ate: int) -> int:
         """Último mês, até o da cidade, que quase todo o grupo já enviou."""
-        grupo = self.consulta.grupo
+        # Cidade ainda não coletada não conta como atraso.
+        grupo = [c for c in self.consulta.grupo if c in self.cidades]
         envios = [u for c in grupo if (u := self.ultimo(c))]
         for mes in range(ate, 0, -1):
             if sum(u >= (ano, mes) for u in envios) >= PARTE_MINIMA_DO_GRUPO * len(grupo):
@@ -150,7 +152,9 @@ class Mensal:
         for c in self.consulta.grupo:
             if self.variacao(c, ano, ate, tributo) is not None:
                 continue
-            if any(self.acumulado(c, a, ate, tributo) is None for a in (ano, ano - 1)):
+            if c not in self.cidades:
+                motivo = MOTIVO_NAO_COLETADO
+            elif any(self.acumulado(c, a, ate, tributo) is None for a in (ano, ano - 1)):
                 motivo = MOTIVO_NAO_ENVIADO
                 if self.acumulado(c, ano, ate, TOTAL) is not None:
                     motivo = "A cidade não informou esta conta"
@@ -222,7 +226,8 @@ def _divida(m: Mensal) -> dict[str, Any]:
             ],
         },
         "cidades_com_saldo": publicaram,
-        "N": len(m.consulta.grupo),
+        # Só as cidades com o balanço já coletado.
+        "N": sum(c in saldos for c in m.consulta.grupo),
         "fontes": _fontes(CAMINHO_DIVIDA),
     }
 

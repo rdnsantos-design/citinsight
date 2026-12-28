@@ -40,7 +40,7 @@ Pedida por Rodrigo em 28/12/2026, com a tela de alíquotas logo depois.
 - **Dívida ativa:** saldo de 2019 a 2025, valor recebido e parte da receita que veio dela.
 - **Economia:** receita sobre o PIB, estabelecimentos e pessoas ocupadas, ISS por estabelecimento e por pessoa ocupada. Receita e economia sempre do mesmo ano.
 - **Visão da Prefeita:** acumulado do ano, posição por habitante, dívida ativa e tributos abaixo da mediana. Metas e cobranças abrem na Pasta, em Gestão.
-- **Adiado:** filtro com as 157 cidades acima de 200 mil habitantes, que exige ampliar o cadastro.
+- **Depois:** o filtro passou de 35 para 157 cidades acima de 200 mil habitantes, a pedido de Rodrigo em 28/12/2026. As novas ficam em arquivo e só neste módulo. Falta coletar nelas a receita mês a mês e a dívida ativa.
 
 ## Alíquotas de ISS por serviço (primeira parte da S3)
 

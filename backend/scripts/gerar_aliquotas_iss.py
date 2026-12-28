@@ -22,7 +22,7 @@ from backend.services.arrecadacao_aliquotas import (
     CAMINHO_SERVICOS,
     extrair_vigentes,
 )
-from backend.services.benchmark import MUNICIPIOS_PUBLICOS_SEED
+from backend.services.cidades_arrecadacao import codigos_do_modulo
 
 PAGINA = "https://www.gov.br/nfse/pt-br/biblioteca/aliquotas"
 URL = f"{PAGINA}/aliquotas-municipios-20260903-extr1.zip/@@download/file"
@@ -69,7 +69,7 @@ def _gravar_regioes(cabecalho: dict, cidades: dict[str, Aliquotas], nomes: dict[
 def main() -> None:
     resposta = requests.get(URL, timeout=300)
     resposta.raise_for_status()
-    codigos = {m["codigo_ibge"] for m in MUNICIPIOS_PUBLICOS_SEED}
+    codigos = set(codigos_do_modulo())
     todas: dict[str, Aliquotas] = {}
     with zipfile.ZipFile(io.BytesIO(resposta.content)) as pacote:
         for nome in sorted(pacote.namelist()):

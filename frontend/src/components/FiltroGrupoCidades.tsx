@@ -287,7 +287,17 @@ export const FiltroGrupoCidades: React.FC<FiltroGrupoCidadesProps> = ({
               </span>
               <button
                 type="button"
-                onClick={() => applyPresetFaixa(0, 5_000_000)}
+                onClick={() => applyPresetFaixa(1_000_000, 50_000_000)}
+                className="text-teal-700 hover:text-teal-900 font-medium whitespace-nowrap"
+              >
+                Acima de 1 milhão
+              </button>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={() => applyPresetFaixa(0, 50_000_000)}
                 className="text-teal-700 hover:text-teal-900 font-medium whitespace-nowrap"
               >
                 Todos os {municipios.length} municípios

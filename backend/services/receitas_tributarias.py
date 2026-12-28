@@ -89,6 +89,28 @@ def _dinheiro(valor: float) -> Decimal:
     return Decimal(str(valor)).quantize(Decimal("0.01"))
 
 
+def montar_receita(
+    codigo: str, ano: str, tributo: str, valores: list[float] | None, ausencia: str
+) -> ReceitaTributaria:
+    """Linha de um tributo no ano. Sem `valores`, fica nula, com o motivo em `ausencia`."""
+    linha = ReceitaTributaria(
+        codigo_ibge=codigo,
+        periodo=ano,
+        tributo=tributo,
+        origem="total",
+        conta_codigo=contas_do_ano(int(ano))[tributo],
+        situacao_dado=ausencia,
+    )
+    if valores is not None:
+        bruto, fundeb, outras = (_dinheiro(v) for v in valores)
+        linha.valor_bruto = bruto
+        linha.deducao_fundeb = fundeb
+        linha.outras_deducoes = outras
+        linha.valor_liquido = bruto - fundeb - outras
+        linha.situacao_dado = "informado"
+    return linha
+
+
 def carregar_receitas(db: Session, caminho: Path = CAMINHO_RECEITAS) -> bool:
     """Publica o arquivo como novo lote e aposenta o anterior. Repetir a carga não muda nada."""
     # Hash do conteúdo, e não dos bytes: o fim de linha pode mudar conforme o sistema.
@@ -120,24 +142,15 @@ def carregar_receitas(db: Session, caminho: Path = CAMINHO_RECEITAS) -> bool:
         if codigo not in cadastrados:
             continue
         for ano, tributos in por_ano.items():
-            for tributo, conta in contas_do_ano(int(ano)).items():
-                valores = tributos[tributo] if tributos is not None else None
-                linha = ReceitaTributaria(
-                    lote_id=lotes["DCA_IC"].id,
-                    codigo_ibge=codigo,
-                    periodo=ano,
-                    tributo=tributo,
-                    origem="total",
-                    conta_codigo=conta,
-                    situacao_dado="nao_coletado" if tributos is None else "nao_informado_na_dca",
+            for tributo in TRIBUTOS:
+                linha = montar_receita(
+                    codigo,
+                    ano,
+                    tributo,
+                    None if tributos is None else tributos[tributo],
+                    ausencia="nao_coletado" if tributos is None else "nao_informado_na_dca",
                 )
-                if valores is not None:
-                    bruto, fundeb, outras = (_dinheiro(v) for v in valores)
-                    linha.valor_bruto = bruto
-                    linha.deducao_fundeb = fundeb
-                    linha.outras_deducoes = outras
-                    linha.valor_liquido = bruto - fundeb - outras
-                    linha.situacao_dado = "informado"
+                linha.lote_id = lotes["DCA_IC"].id
                 db.add(linha)
         for ano, populacao in doc["populacao"][codigo].items():
             db.add(

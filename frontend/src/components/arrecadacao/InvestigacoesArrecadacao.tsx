@@ -253,7 +253,17 @@ const Caso: React.FC<{
                   <strong className="font-medium text-slate-900">
                     {e.apoio === 'tem_indicio' ? 'Há indício: ' : 'Ainda sem dado: '}
                   </strong>
-                  {e.texto}
+                  {e.texto}{' '}
+                  {e.url && (
+                    <a
+                      href={e.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs text-teal-800 underline"
+                    >
+                      {e.fonte}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

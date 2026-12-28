@@ -25,6 +25,7 @@ from backend.services.arrecadacao_complementos import (
     extrair_divida,
     extrair_mes,
 )
+from backend.services.cidades_arrecadacao import codigos_do_modulo
 from backend.services.benchmark import MUNICIPIOS_PUBLICOS_SEED
 from backend.services.etl.ibge_siconfi import (
     SICONFI_DCA_URL,
@@ -69,14 +70,15 @@ def _gravar(
 
 
 def gerar_economia() -> None:
-    cidades = f"N6[{','.join(CODIGOS)}]"
+    codigos = codigos_do_modulo()
+    cidades = f"N6[{','.join(codigos)}]"
     # O PIB sai em mil reais.
     series = {
         "pib": ("5938/periodos/2019|2020|2021|2022|2023/variaveis/37", 1000),
         "estabelecimentos": ("9509/periodos/2022|2023|2024/variaveis/706", 1),
         "pessoas_ocupadas": ("9509/periodos/2022|2023|2024/variaveis/707", 1),
     }
-    saida: dict[str, dict[str, Any]] = {c: {} for c in CODIGOS}
+    saida: dict[str, dict[str, Any]] = {c: {} for c in codigos}
     for indicador, (caminho, fator) in series.items():
         for codigo, serie in _series_ibge(caminho, cidades).items():
             for ano, valor in serie.items():

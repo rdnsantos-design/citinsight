@@ -89,4 +89,12 @@
 - [x] O que tem indício fica separado do que ainda não tem dado, e nenhum caso está como causa confirmada.
 - [x] A meta só é gravada quando a pessoa confirma no formulário de Gestão.
 - [x] A IA explica sem recomendar aumento ou redução.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## 157 cidades
+
+- [x] O grupo padrão de 33 cidades e os números dele não mudam.
+- [x] Nenhuma cidade nova entra no cadastro do banco nem em outra tela.
+- [x] Cidade sem declaração aparece sem dado, com o motivo.
+- [x] Receita mês a mês ainda não coletada não aparece como falta da cidade.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.

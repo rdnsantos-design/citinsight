@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+from functools import lru_cache
 from statistics import median
 from typing import Any, Literal
 
@@ -22,8 +23,10 @@ from .models import (
     Municipio,
     ReceitaTributaria,
 )
+from .services.arrecadacao_complementos import ler
 from .services.benchmark import classificar_confianca_amostral
-from .services.receitas_tributarias import COMPONENTES, TOTAL, TRIBUTOS
+from .services.cidades_arrecadacao import CAMINHO_CIDADES_MAIORES
+from .services.receitas_tributarias import COMPONENTES, TOTAL, TRIBUTOS, montar_receita
 
 router = APIRouter(prefix="/api/v1/arrecadacao", tags=["Arrecadação"])
 
@@ -52,6 +55,7 @@ NOMES = {
 MOTIVOS = {
     "nao_informado_na_dca": "A cidade não informou esta conta ao Tesouro",
     "nao_coletado": "Declaração da cidade não coletada",
+    "nao_enviada": "A cidade não enviou a declaração do ano ao Tesouro",
 }
 
 Tributo = Literal["ISS", "IPTU", "ITBI", "IRRF", "TAXAS", "COSIP", "TOTAL_IMPOSTOS_TAXAS"]
@@ -61,7 +65,7 @@ Precos = Literal["nominal", "real"]
 
 @dataclass
 class Dados:
-    """Lotes publicados, já em memória: são cerca de 1.700 linhas."""
+    """Lotes publicados e as cidades que só existem em arquivo, já em memória."""
 
     lotes: dict[str, ArrecadacaoLote]
     cidades: dict[str, Municipio]
@@ -93,6 +97,29 @@ class Dados:
         return self.ipca[self.anos[-1]] / self.ipca[ano] if precos == "real" else 1.0
 
 
+@lru_cache(maxsize=1)
+def _cidades_maiores() -> tuple[
+    dict[str, Municipio], dict[tuple[str, int, str], ReceitaTributaria], dict[str, dict[int, int]]
+]:
+    """Cidades que só este módulo usa, lidas do arquivo oficial. Nunca vão para o banco."""
+    doc = ler(CAMINHO_CIDADES_MAIORES)
+    cidades = {
+        c: Municipio(codigo_ibge=c, nome=v["nome"], uf=v["uf"], is_principal=False)
+        for c, v in doc["cidades"].items()
+    }
+    receitas = {
+        (codigo, int(ano), tributo): montar_receita(
+            codigo, ano, tributo, None if tributos is None else tributos[tributo],
+            ausencia="nao_enviada" if tributos is None else "nao_informado_na_dca",
+        )
+        for codigo, por_ano in doc["receitas"].items()
+        for ano, tributos in por_ano.items()
+        for tributo in TRIBUTOS
+    }
+    populacao = {c: {int(a): p for a, p in v.items()} for c, v in doc["populacao"].items()}
+    return cidades, receitas, populacao
+
+
 def obter_dados(db: Session = Depends(get_db)) -> Dados:
     lotes = {
         lote.conjunto: lote
@@ -117,11 +144,12 @@ def obter_dados(db: Session = Depends(get_db)) -> Dados:
         m.codigo_ibge: m
         for m in db.query(Municipio).filter(Municipio.codigo_ibge.in_(populacao))
     }
+    demais, receitas_demais, populacao_demais = _cidades_maiores()
     return Dados(
         lotes=lotes,
-        cidades=cidades,
-        receitas=receitas,
-        populacao=populacao,
+        cidades={**demais, **cidades},
+        receitas={**receitas_demais, **receitas},
+        populacao={**populacao_demais, **populacao},
         ipca={ano: sum(v) / len(v) for ano, v in meses.items()},
         anos=sorted({ano for _, ano, _ in receitas}),
     )

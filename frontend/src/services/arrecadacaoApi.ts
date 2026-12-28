@@ -377,7 +377,7 @@ export interface CasoArrecadacao {
     unidade: 'reais' | 'pct' | 'numero';
     ano: number;
   })[];
-  explicacoes: { texto: string; apoio: 'tem_indicio' | 'sem_dado' }[];
+  explicacoes: { texto: string; apoio: 'tem_indicio' | 'sem_dado'; fonte?: string; url?: string }[];
   falta: string[];
   proximo_passo: string;
   caminhos: {
