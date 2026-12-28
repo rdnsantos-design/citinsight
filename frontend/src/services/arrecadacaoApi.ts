@@ -277,3 +277,46 @@ export interface ArrecadacaoPrefeita {
   }[];
   fontes: FonteReceita[];
 }
+
+export type SituacaoAliquota = 'abaixo' | 'igual' | 'acima' | 'sem_comparacao';
+
+export interface ServicoIss {
+  codigo: string;
+  nome: string;
+  aliquota: number | null;
+  mediana: number | null;
+  n: number;
+  situacao: SituacaoAliquota;
+}
+
+type ResumoAliquotas = { cidades: number } & Record<SituacaoAliquota, number>;
+
+export interface AliquotasIss {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  data_do_cadastro: string;
+  N: number;
+  /** Cidades com a mesma alíquota em quase todos os serviços: pode ser preenchimento padrão. */
+  cidades_repetidas: string[];
+  resumo: { todas: ResumoAliquotas; sem_repetidas: ResumoAliquotas };
+  servicos: ServicoIss[];
+  escolhido: {
+    codigo: string;
+    por_aliquota: { aliquota: number; cidades: string[] }[];
+    ausentes: { cidade: string; motivo: string }[];
+  };
+  /** Só existe para as cidades com as leis conferidas. */
+  historico: {
+    base: { ato: string; url: string; aumentos: number };
+    mudancas: {
+      desde: string;
+      titulo: string;
+      servicos: { codigo: string; nome: string; antes: number; depois: number | null }[];
+      ato: string | null;
+      url: string;
+      observacao: string | null;
+      observacao_url: string | null;
+    }[];
+  } | null;
+  fontes: FonteReceita[];
+}

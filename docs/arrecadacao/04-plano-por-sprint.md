@@ -42,6 +42,10 @@ Pedida por Rodrigo em 28/12/2026, com a tela de alíquotas logo depois.
 - **Visão da Prefeita:** acumulado do ano, posição por habitante, dívida ativa e tributos abaixo da mediana. Metas e cobranças abrem na Pasta, em Gestão.
 - **Adiado:** filtro com as 157 cidades acima de 200 mil habitantes, que exige ampliar o cadastro.
 
+## Alíquotas de ISS por serviço (primeira parte da S3)
+
+Um PR, só de leitura, sem banco. Usa o cadastro nacional da NFS-e de 03/09/2026: 22 das 33 cidades têm lista em vigor. Mostra a alíquota de cada um dos 199 serviços ao lado da mediana, as mudanças de Joinville desde 2017 e uma conta de equilíbrio marcada como simulação. A conferência lei a lei segue na S3.
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |

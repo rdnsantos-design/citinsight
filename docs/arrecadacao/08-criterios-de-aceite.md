@@ -57,7 +57,7 @@
 
 - [x] Suíte do backend, `npm run lint` e `npm run build` sem erro.
 - [ ] Cópia do banco criada antes da publicação.
-- [ ] Cada PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] Cada PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 ## Sprint S2
 
@@ -69,4 +69,13 @@
 - [x] Estabelecimentos e pessoas ocupadas aparecem como aproximação, e não como contribuintes.
 - [x] O bloco da Visão da Prefeita mostra os mesmos números do módulo e avisa que a diferença não é meta.
 - [x] Nenhum alvo, cor de desempenho ou recomendação de tributo.
-- [ ] Cada PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] Cada PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Alíquotas de ISS por serviço
+
+- [x] A alíquota aparece como informada ao cadastro da NFS-e, e não como a da lei.
+- [x] Cidade sem cadastro, com poucos serviços ou com mais de uma alíquota fica fora, com o motivo.
+- [x] As duas leituras, com e sem as cidades que repetem a mesma alíquota, aparecem juntas.
+- [x] As 22 reduções de Joinville explicam toda a diferença entre a lista da LC 484/2017 e o cadastro de 2026.
+- [x] A conta de equilíbrio aparece como simulação, sem recomendar alíquota.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.

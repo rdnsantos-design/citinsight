@@ -38,6 +38,7 @@ Quem decide: **Rodrigo** (rumo do produto), **Metodologia** (especificação fei
 | P-07 | Alta de 81% nas taxas em 2025, e quais serviços são cobrados fora da Prefeitura, como o lixo | SEFAZ | Interpretação das taxas |
 | P-08 | Motivo da alta de 38,9% no saldo da dívida ativa em 2025: novas inscrições, correção ou reclassificação | SEFAZ e PGM | Interpretação da dívida ativa |
 | P-11 | Queda do saldo da dívida ativa de R$ 898 milhões em 2020 para R$ 353 milhões em 2021 | SEFAZ e PGM | Interpretação da dívida ativa |
+| P-12 | Lei que reduziu o ISS de armazenagem, portos, aeroportos e terminais de 5% para 2% em 01/01/2026 | SEFAZ | Fonte legal na aba Alíquotas |
 | P-09 | Totais de lançado, pago, inadimplência, isenção e contribuintes ativos | SEFAZ | S4 |
 | P-10 | Efeito do IBS: ISS reduzido de 2029 a 2032 e extinto em 2033 (EC 132/2023) | Metodologia e PGM | Horizonte das simulações |
 
