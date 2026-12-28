@@ -150,6 +150,10 @@ interface Consulta<T> {
   erro: boolean;
 }
 
+// Uma consulta perdida, como na troca de versão do servidor, não pode prender a pessoa no erro.
+const ESPERA_NOVA_TENTATIVA_MS = 8_000;
+const TENTATIVAS = 12;
+
 /** Busca uma consulta do módulo e repete quando os filtros mudam ou o servidor volta. */
 export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}): Consulta<T> {
   const parametros = new URLSearchParams();
@@ -165,13 +169,22 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
 
   useEffect(() => {
     let atual = true;
+    let restantes = TENTATIVAS;
+    let novaTentativa: number | undefined;
     const buscar = () => {
+      window.clearTimeout(novaTentativa);
       // O dado anterior continua na tela, esmaecido, até a resposta chegar.
       setEstado((anterior) => ({ ...anterior, carregando: true }));
       fetchJson<T>(caminho)
         .then((dados) => atual && setEstado({ dados, carregando: false, erro: false }))
         // Sem resposta, some o número antigo: ele não corresponde mais aos filtros.
-        .catch(() => atual && setEstado({ dados: null, carregando: false, erro: true }));
+        .catch(() => {
+          if (!atual) return;
+          setEstado({ dados: null, carregando: false, erro: true });
+          window.clearTimeout(novaTentativa);
+          restantes -= 1;
+          if (restantes > 0) novaTentativa = window.setTimeout(buscar, ESPERA_NOVA_TENTATIVA_MS);
+        });
     };
     // Espera a digitação da faixa de habitantes terminar antes de consultar.
     const espera = window.setTimeout(buscar, 250);
@@ -179,6 +192,7 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
     return () => {
       atual = false;
       window.clearTimeout(espera);
+      window.clearTimeout(novaTentativa);
       window.removeEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
     };
   }, [caminho]);
