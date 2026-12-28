@@ -1,0 +1,73 @@
+import React from 'react';
+import { Info } from 'lucide-react';
+import { formatarMoeda } from '../../data/citinsightData';
+import type { AlertaReceita, FonteReceita } from '../../services/arrecadacaoApi';
+
+export const CARTAO = 'bg-white border border-slate-200 rounded-xl p-5';
+
+export const EXPLICACAO_IRRF =
+  'O imposto de renda retido vem, em boa parte, da folha da própria Prefeitura. Ele não mede se a cidade é competitiva para empresas.';
+
+export function moeda(valor: number | null): string {
+  return valor === null ? 'Sem dado' : formatarMoeda(valor);
+}
+
+export function milhoes(valor: number | null): string {
+  if (valor === null) return 'Sem dado';
+  return `R$ ${(valor / 1e6).toLocaleString('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })} milhões`;
+}
+
+export function percentual(valor: number | null): string {
+  return valor === null ? 'Sem dado' : `${valor.toLocaleString('pt-BR')}%`;
+}
+
+export function dataBr(iso: string): string {
+  return iso.split('-').reverse().join('/');
+}
+
+export function posicaoTexto(q: { posicao: number | null; n: number }): string {
+  return q.posicao === null ? 'Sem posição' : `${q.posicao}º de ${q.n}`;
+}
+
+export const Alertas: React.FC<{ alertas: AlertaReceita[] }> = ({ alertas }) => (
+  <>
+    {alertas.map((a) => (
+      <p key={`${a.ano}-${a.tributo}-${a.tipo}`} className="text-xs text-amber-800 leading-snug">
+        Atenção: {a.texto.charAt(0).toLowerCase() + a.texto.slice(1)}
+      </p>
+    ))}
+  </>
+);
+
+export const RodapeFonte: React.FC<{ fonte: FonteReceita; children?: React.ReactNode }> = ({
+  fonte,
+  children,
+}) => (
+  <p className="flex items-start gap-2 text-xs text-slate-500 leading-relaxed">
+    <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+    <span>
+      Fonte:{' '}
+      <a href={fonte.url} target="_blank" rel="noreferrer" className="underline">
+        {fonte.fonte}
+      </a>
+      , coletada em {dataBr(fonte.coletado_em)}. {children}
+    </span>
+  </p>
+);
+
+/** Enquanto não há resposta, a tela não mostra número nenhum. */
+export const SemResposta: React.FC<{ carregando: boolean }> = ({ carregando }) => (
+  <div className={`${CARTAO} py-14 text-center`} role="status">
+    <p className="text-sm font-semibold text-slate-900">
+      {carregando ? 'Buscando os dados de arrecadação...' : 'Não foi possível buscar os dados'}
+    </p>
+    <p className="mt-1 text-xs text-slate-500">
+      {carregando
+        ? 'O servidor pode levar cerca de um minuto para iniciar.'
+        : 'O servidor não respondeu. A tela se atualiza sozinha quando ele voltar.'}
+    </p>
+  </div>
+);

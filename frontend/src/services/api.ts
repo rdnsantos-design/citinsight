@@ -36,7 +36,7 @@ export function getConfiguredApiBase(): string {
   return API_BASE || 'http://localhost:8000';
 }
 
-async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
+export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   const base = getConfiguredApiBase();
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 6000);
@@ -695,7 +695,7 @@ export async function getIndicesCatalogo(filtros?: {
 // Planilhas Oficiais: IPS Brasil (2024–2026) e IEGM Brasil (2022–2025)
 // ---------------------------------------------------------------------------
 
-async function fetchJsonFast<T>(path: string, timeoutMs = 1800): Promise<T> {
+export async function fetchJsonFast<T>(path: string, timeoutMs = 1800): Promise<T> {
   const base = getConfiguredApiBase();
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);

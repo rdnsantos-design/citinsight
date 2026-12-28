@@ -3,6 +3,7 @@ import {
   Briefcase,
   Building2,
   ClipboardCheck,
+  Landmark,
   Layers,
   MessageSquareText,
   Scale,
@@ -19,6 +20,7 @@ export type NavSection =
   | 'okrs'
   | 'ouvidoria'
   | 'benchmarking'
+  | 'arrecadacao'
   | 'tecnico';
 
 interface SidebarProps {
@@ -47,6 +49,10 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'indices', label: 'Rankings e Temas em Comum', icon: Layers },
       { id: 'okrs', label: 'Metas e Projetos', icon: Target },
     ],
+  },
+  {
+    title: 'Finanças',
+    items: [{ id: 'arrecadacao', label: 'Arrecadação', icon: Landmark }],
   },
   {
     title: 'Consultas',
