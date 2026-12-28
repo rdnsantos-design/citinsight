@@ -533,9 +533,9 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           ? 'Como está Joinville/SC hoje (IBGE 4209102)'
           : `Como está ${cidadeAtiva.nome}/${cidadeAtiva.uf} hoje`,
         subtitulo:
-          'Dados oficiais dos 5 rankings integrados, alertas abaixo da 100ª posição e carteira de metas.',
+          'Dados oficiais dos rankings integrados, alertas abaixo da 100ª posição e carteira de metas.',
         linhas,
-        notaTransparencia: `IGMA e REM-F seguem aguardando base oficial (valor técnico: null).${avisoMultiCidade}`,
+        notaTransparencia: `O REM-F segue aguardando base oficial (valor técnico: null).${avisoMultiCidade}`,
         atalhos: atalhosBase,
       };
     }
@@ -840,7 +840,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       modo: 'FALLBACK_DETERMINISTICO',
       resposta: [
         `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2026 em #${CLP_2026_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
-        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. IGMA e REM-F seguem indisponíveis (null).`,
+        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. O REM-F segue indisponível (null).`,
       ].join('\n'),
       fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2026', 'Ouvidoria 2025 (Joinville)'],
     };

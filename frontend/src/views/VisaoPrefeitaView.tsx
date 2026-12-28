@@ -96,6 +96,8 @@ function getBadgeCurtoIndice(indice: IndiceHomeCatalogoItem): string {
       return 'Resumo oficial';
     case 'clp-2026':
       return '7ª Ed. 2026';
+    case 'igma':
+      return 'IGMA 2026';
     default:
       return indice.statusLabel;
   }
@@ -529,7 +531,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
                   })}
                 </div>
 
-                {/* Linha discreta para rankings ainda aguardando carga oficial (IGMA e REM-F) */}
+                {/* Linha discreta para rankings ainda aguardando carga oficial (REM-F) */}
                 {indicesPendentes.length > 0 && (
                   <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-medium text-slate-500">

@@ -40,8 +40,8 @@
       "unidade": "anos",
       "ano": "2010",
       "fonte": "Ipea, no IPS Brasil 2026",
-      "indices": ["ips-2026"],
-      "chaves": ["ips-expectativa_vida", "nota-ses-expectativa-de-vida"],
+      "indices": ["ips-2026", "igma"],
+      "chaves": ["ips-expectativa_vida", "nota-ses-expectativa-de-vida", "igma-expectativa-de-vida-ao-nascer"],
       "motivo": "O número por município vem do Censo de 2010. Não achamos um mais novo por cidade.",
       "comoResolver": "Esperar o cálculo por município com o Censo de 2022.",
       "alternativa": null

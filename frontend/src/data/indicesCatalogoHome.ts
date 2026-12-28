@@ -35,6 +35,12 @@ import {
   getMicrodadosIps2026Cidade,
   getTribunalIegmUf,
 } from './cidadesCatalogo';
+import {
+  IGMA_2026,
+  indicesComMesmaMedida,
+  textoPosicaoIgma,
+  textoValorIgma,
+} from './igma2026';
 import type {
   ApiIegmResumoResponse,
   ApiIpsIndicador,
@@ -142,6 +148,8 @@ export interface IndicadorIndiceDetalhe {
   valorOficial: number | null;
   valorOficialTexto: string;
   referenciaAuxiliar?: string | null;
+  /** Linha extra abaixo da fonte, como o que o CitInsight já tem sobre o assunto. */
+  observacao?: string | null;
   sliderMin?: number;
   sliderMax?: number;
   sliderStep?: number;
@@ -771,34 +779,89 @@ function buildClpCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem 
   );
 }
 
-const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
-  {
-    id: 'igma',
-    nome: 'IGMA (Instituto Aquila)',
+function buildIgmaCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem {
+  const base = {
+    id: 'igma' as const,
+    nome: 'IGMA 2026 (Instituto Aquila)',
     sigla: 'IGMA',
-    edicao: 'Ciclo vigente',
-    fonte: 'Instituto Aquila / Band Cidades Excelentes',
-    escopo: 'Nacional',
-    statusIntegracao: 'pendente',
-    statusLabel: 'Pendente de carga oficial',
-    posicaoResumo: 'Pendente de carga oficial',
-    posicaoGeral: null,
-    posicaoFaixa: null,
-    valorTexto: null,
-    scoreOficial: null,
-    scoreTextoOficial: 'Pendente de carga oficial',
-    escalaTexto:
-      '6 pilares (Governança, Educação, Saúde, Infraestrutura, Sustentabilidade, Desenvolvimento)',
+    edicao: '2026',
+    fonte: 'IGMA, Instituto Aquila (igma.aquila.com.br), consulta em 28/12/2026',
+    escopo: 'Nacional' as const,
+    escalaTexto: 'Escala 0 a 100, 6 pilares',
+    suportaWhatIf: false,
+  };
+  if (!cidade.ehJoinville) {
+    return {
+      ...base,
+      statusIntegracao: 'sem_dado_cidade',
+      statusLabel: SEM_DADO_OFICIAL_INDICE,
+      posicaoResumo: SEM_DADO_OFICIAL_INDICE,
+      posicaoGeral: null,
+      posicaoFaixa: null,
+      valorTexto: null,
+      scoreOficial: null,
+      scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
+      destaques: ['O CitInsight só tem os dados de Joinville no IGMA'],
+      avisoMetodologico: `O CitInsight só tem os dados de Joinville no IGMA. A nota de ${cidade.nome}/${cidade.uf} pode ser consultada no site do instituto.`,
+      totalIndicadoresMapeados: 0,
+    };
+  }
+  const { geral, indicadores, totalBrasil, totalSc } = IGMA_2026;
+  const nota = formatarNumeroPtBr(geral.nota, 2);
+  const semDado = indicadores.filter((ind) => ind.valor === null).length;
+  return {
+    ...base,
+    statusIntegracao: 'snapshot_oficial',
+    statusLabel: 'Nota do IGMA 2026',
+    posicaoResumo: `${geral.posicaoBrasil}º de ${totalBrasil.toLocaleString('pt-BR')} no Brasil · ${geral.posicaoSc}º de ${totalSc} em SC`,
+    posicaoGeral: { posicao: geral.posicaoBrasil, total: totalBrasil },
+    posicaoFaixa: geral.posicaoFaixa,
+    valorTexto: `Nota ${nota}, de 0 a 100`,
+    scoreOficial: geral.nota,
+    scoreTextoOficial: `Nota ${nota}`,
     destaques: [
-      'Aguardando carga da planilha/extrato oficial do portal IGMA',
-      'Zero dados sintéticos exibidos em produção',
+      `${indicadores.length} indicadores em ${IGMA_2026.pilares.length} pilares`,
+      `${semDado} indicadores sem dado de Joinville na plataforma`,
     ],
     avisoMetodologico:
-      'A carga oficial do IGMA (Instituto Aquila / Prêmio Band Cidades Excelentes) está pendente. Assim que a planilha oficial for importada, os indicadores e o simulador serão habilitados automaticamente.',
-    abaIndicesDestino: 'importar',
-    suportaWhatIf: false,
-    totalIndicadoresMapeados: 0,
-  },
+      'O IGMA junta dados de órgãos públicos e repete o último valor disponível, sem informar o ano. Por isso alguns números são mais antigos que os do CitInsight, como o esgoto. A fonte original aparece em cada indicador. A Pasta e a comparação com o que o CitInsight já tem foram definidas pelo CitInsight. Estes dados não mudam o semáforo, as metas nem a prioridade das Pastas.',
+    totalIndicadoresMapeados: indicadores.length,
+  };
+}
+
+function buildIgmaIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
+  if (!cidade.ehJoinville) return [];
+  return IGMA_2026.indicadores.map((ind) => {
+    const indicesSobrepostos = indicesComMesmaMedida(ind);
+    return {
+      id: ind.id,
+      codigo: ind.id,
+      nome: ind.nome,
+      grupo: ind.pilar,
+      subgrupo: null,
+      pastaPrincipal: ind.pasta,
+      pastasCorresponsaveis: [],
+      escopoCompetencia: ind.competencia,
+      orgaoExterno: ind.orgaoExterno,
+      fonte: `${ind.fonteOriginal}, pelo IGMA`,
+      anoReferencia: 'o IGMA não informa',
+      unidade: ind.unidade,
+      polaridade: ind.melhorQuando === 'maior' ? 'maior_melhor' : 'menor_melhor',
+      sobreposto: indicesSobrepostos.length > 0,
+      indicesSobrepostos,
+      simulavel: false,
+      motivoNaoSimulavel: ind.melhorQuando === 'maior' ? 'Quanto maior, melhor.' : 'Quanto menor, melhor.',
+      valorOficial: ind.valor,
+      valorOficialTexto: textoValorIgma(ind),
+      referenciaAuxiliar: textoPosicaoIgma(ind),
+      observacao: ind.noCitInsight ? `No CitInsight: ${ind.noCitInsight}` : null,
+      termometroPorte: null,
+      termometroBrasil: null,
+    };
+  });
+}
+
+const INDICES_PENDENTES_CATALOGO: IndiceHomeCatalogoItem[] = [
   {
     id: 'remf',
     nome: 'REM-F (Folha de S.Paulo)',
@@ -836,6 +899,7 @@ export function getIndicesCatalogoParaCidade(
     buildIegmCatalogoItem(cidade),
     buildIdgmCatalogoItem(cidade),
     buildClpCatalogoItem(cidade),
+    buildIgmaCatalogoItem(cidade),
     ...INDICES_PENDENTES_CATALOGO,
   ];
 }
@@ -1375,8 +1439,10 @@ export function getIndicadoresDoIndiceParaCidade(
     case 'idgm-2024':
       lista = buildIdgmIndicadoresDetalhe(cidade);
       break;
-    case 'clp-2026':
     case 'igma':
+      lista = buildIgmaIndicadoresDetalhe(cidade);
+      break;
+    case 'clp-2026':
     case 'remf':
       lista = [];
       break;
