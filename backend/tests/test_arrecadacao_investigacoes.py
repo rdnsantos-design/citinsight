@@ -165,6 +165,25 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
             [r["sigla"] for r in self._get("aliquotas", codigo_base="3549805")["regioes"]], ["BR"]
         )
 
+    def test_base_separa_empresas_de_valor_no_iss(self) -> None:
+        dados = self._get("base")
+        linhas = {linha["tipo"]: linha for linha in dados["linhas"]}
+        self.assertEqual((dados["ano_inicio"], dados["ano_fim"]), (2022, 2025))
+        self.assertEqual((linhas["ISS"]["valor"], linhas["ISS"]["mediana"]), (24.6, 19.9))
+        self.assertEqual((linhas["IPTU"]["valor"], linhas["IPTU"]["n"]), (1.9, 33))
+        self.assertEqual(linhas["sanitaria"]["valor"], -35.8)
+        self.assertNotIn("residuos", linhas)
+
+        iss = dados["iss"]
+        self.assertEqual(iss["ano_fim"], 2024)
+        self.assertEqual((iss["empresas"]["inicio"], iss["empresas"]["fim"]), (44425, 52554))
+        partes = (1 + iss["empresas"]["valor"] / 100) * (1 + iss["por_empresa"]["valor"] / 100)
+        self.assertAlmostEqual(partes, 1 + iss["receita"]["valor"] / 100, places=2)
+
+    def test_base_sem_dado_fica_nula(self) -> None:
+        linhas = self._get("base", codigo_base="3306305")["linhas"]
+        self.assertTrue(all(linha["fim"] is None and linha["valor"] is None for linha in linhas))
+
     def test_textos_dizem_pastas_e_nao_recomendam(self) -> None:
         textos = json.dumps(ler(CAMINHO_CASOS), ensure_ascii=False).lower()
         for termo in ("secretaria", "recomend", "deve aumentar", "deve reduzir"):

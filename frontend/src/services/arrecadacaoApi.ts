@@ -365,6 +365,34 @@ export interface TaxasPorTipo {
   fontes: FonteReceita[];
 }
 
+/** Valor no começo e no fim, sem inflação. `valor`, `mediana` e `posicao` são da variação em %. */
+export interface VariacaoComparada extends MedidaComparada {
+  inicio: number | null;
+  fim: number | null;
+}
+
+export interface BaseArrecadacao {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  ano_inicio: number;
+  ano_fim: number;
+  ano_precos: number;
+  linhas: (VariacaoComparada & {
+    tipo: string;
+    nome: string;
+    /** 0: tributo; 1: tipo de taxa; 2: conta dentro do tipo de taxa. */
+    nivel: 0 | 1 | 2;
+    base: string;
+  })[];
+  iss: {
+    ano_fim: number;
+    receita: VariacaoComparada;
+    empresas: VariacaoComparada;
+    por_empresa: VariacaoComparada;
+  };
+  fontes: FonteReceita[];
+}
+
 export type SituacaoCaso = 'em_investigacao' | 'falta_dado' | 'causa_confirmada' | 'descartado';
 
 export interface CasoArrecadacao {

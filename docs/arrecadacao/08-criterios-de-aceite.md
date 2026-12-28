@@ -98,3 +98,10 @@
 - [x] Cidade sem declaração aparece sem dado, com o motivo.
 - [x] Receita mês a mês ainda não coletada não aparece como falta da cidade.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+## A base está crescendo?
+
+- [x] Cada tributo e taxa mostra a variação por habitante, sem inflação, com mediana, posição e cobertura.
+- [x] No ISS, empresas e valor por empresa, juntos, explicam a variação da receita.
+- [x] Onde não há contagem pública de pagadores, a tela diz quem tem o dado.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.

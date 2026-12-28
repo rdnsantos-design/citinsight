@@ -9,6 +9,7 @@ import {
 } from '../components/FiltroGrupoCidades';
 import { AliquotasArrecadacao } from '../components/arrecadacao/AliquotasArrecadacao';
 import { CompararArrecadacao } from '../components/arrecadacao/CompararArrecadacao';
+import { BaseArrecadacaoSecao } from '../components/arrecadacao/BaseArrecadacao';
 import { EconomiaArrecadacao } from '../components/arrecadacao/EconomiaArrecadacao';
 import { EvolucaoArrecadacao } from '../components/arrecadacao/EvolucaoArrecadacao';
 import { InvestigacoesArrecadacao } from '../components/arrecadacao/InvestigacoesArrecadacao';
@@ -177,12 +178,15 @@ const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba 
             />
           )}
           {aba === 'evolucao' && (
-            <EvolucaoArrecadacao
-              filtros={filtros}
-              tributo={tributo}
-              onMudarTributo={setTributo}
-              selecoes={selecaoBase}
-            />
+            <>
+              <EvolucaoArrecadacao
+                filtros={filtros}
+                tributo={tributo}
+                onMudarTributo={setTributo}
+                selecoes={selecaoBase}
+              />
+              <BaseArrecadacaoSecao filtros={filtros} />
+            </>
           )}
           {aba === 'comparar' && (
             <CompararArrecadacao
