@@ -20,7 +20,7 @@ palavras: esgoto, lei, marco legal, obrigação, 2033, 90%, universalização, c
 - A ligação de família de baixa renda pode ser gratuita.
 
 ## Leitura para Joinville
-- Joinville tinha 41,45% de coleta em 2024 (ficha CAJ-02). Chegar a 90% em 2033 pede cerca de 5 pontos por ano.
+- Joinville tinha 46,44% de coleta em 2025 (ficha CAJ-02). Chegar a 90% em 2033 pede cerca de 5 pontos por ano.
 - A Pasta tem base legal para cobrar a ligação e para isentar quem não pode pagar.
 
 ## Limites
