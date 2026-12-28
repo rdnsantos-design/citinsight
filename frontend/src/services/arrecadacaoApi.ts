@@ -185,3 +185,95 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
 
   return estado;
 }
+
+/** Medida da cidade ao lado do grupo. */
+export interface MedidaComparada extends PosicaoNoGrupo {
+  valor: number | null;
+}
+
+export interface QuadroAcumulado {
+  tributo: Tributo;
+  nome: string;
+  acumulado: number | null;
+  acumulado_anterior: number | null;
+  divida_ativa: number | null;
+  variacao_nominal_pct: number | null;
+  variacao_real: MedidaComparada;
+}
+
+export interface ReceitaMensal {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  tributo: Tributo;
+  nome: string;
+  /** Nulo quando a cidade não enviou nenhum mês ao Tesouro. */
+  ultimo_mes: { ano: number; mes: number } | null;
+  confere_com_anual?: boolean;
+  ano_conferido?: number;
+  meses?: { mes: number; atual: number | null; anterior: number | null }[];
+  /** Até o último mês enviado pela cidade. */
+  acumulado?: QuadroAcumulado;
+  /** Até o último mês que quase todo o grupo já enviou. */
+  comparacao?: {
+    ate: number;
+    tributos: QuadroAcumulado[];
+    ausentes: { cidade: string; motivo: string }[];
+  };
+  divida: {
+    anos: {
+      ano: number;
+      saldo: number | null;
+      variacao_atipica: boolean;
+      recebido: number | null;
+      recebido_sobre_saldo_inicial_pct: number | null;
+    }[];
+    parte_da_receita: {
+      ano: number;
+      tributos: (MedidaComparada & { tributo: Tributo; nome: string })[];
+    };
+    cidades_com_saldo: number;
+    N: number;
+    fontes: FonteReceita[];
+  };
+  fontes: FonteReceita[];
+}
+
+export interface MedidaEconomica extends MedidaComparada {
+  id: string;
+  nome: string;
+  unidade: 'pct' | 'numero' | 'reais';
+  ano: number;
+  natureza: 'oficial' | 'aproximacao';
+}
+
+export interface EconomiaCidade {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  medidas: MedidaEconomica[];
+  historico: { ano: number; estabelecimentos: number; pessoas_ocupadas: number | null }[];
+  fontes: FonteReceita[];
+}
+
+export interface ArrecadacaoPrefeita {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  ultimo_mes: { ano: number; mes: number } | null;
+  acumulado: QuadroAcumulado | null;
+  /** O mesmo acumulado até o último mês que quase todo o grupo já enviou. */
+  comparacao: (QuadroAcumulado & { ate: number }) | null;
+  ano: number;
+  por_habitante: MedidaComparada;
+  divida: MedidaComparada & { ano: number };
+  diferencas: {
+    tributo: Tributo;
+    nome: string;
+    por_habitante: number;
+    mediana: number;
+    posicao: number | null;
+    n: number;
+    N: number;
+    diferenca_por_habitante: number;
+    diferenca_total: number;
+  }[];
+  fontes: FonteReceita[];
+}

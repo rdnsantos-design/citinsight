@@ -118,3 +118,46 @@ export const SemResposta: React.FC<{ carregando: boolean }> = ({ carregando }) =
     </p>
   </div>
 );
+
+export const MESES = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
+
+/** "janeiro a novembro", ou só "janeiro" no primeiro mês do ano. */
+export function periodoAte(mes: number): string {
+  return mes === 1 ? MESES[0] : `${MESES[0]} a ${MESES[mes - 1]}`;
+}
+
+/** Variação com sinal, para "+5,2%" e "-3,0%" não dependerem de cor. */
+export function variacaoTexto(valor: number | null): string {
+  if (valor === null) return 'Sem dado';
+  const numero = valor.toLocaleString('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  return `${valor > 0 ? '+' : ''}${numero}%`;
+}
+
+export const RodapeFontes: React.FC<{ fontes: FonteReceita[]; children?: React.ReactNode }> = ({
+  fontes,
+  children,
+}) => (
+  <div className="space-y-1">
+    {fontes.map((f, i) => (
+      <RodapeFonte key={f.fonte} fonte={f}>
+        {i === fontes.length - 1 ? children : null}
+      </RodapeFonte>
+    ))}
+  </div>
+);
