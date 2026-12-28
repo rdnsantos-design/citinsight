@@ -18,14 +18,17 @@ import { FormularioMeta } from '../metas/FormularioMeta';
 import {
   PASTA_ARRECADACAO,
   andamentoDaMeta,
-  nomeDaInvestigacao,
+  nomeDaMeta,
   numeroPrincipal,
   useMetaDoCaso,
   valorDoNumero,
 } from './CasosEmGestao';
+import { AchadosDoCaso } from './AchadosDoCaso';
 import {
   CARTAO,
+  Etiqueta,
   RodapeFontes,
+  SITUACOES,
   SemResposta,
   dataBr,
   moeda,
@@ -33,28 +36,6 @@ import {
   posicaoTexto,
 } from './comuns';
 
-const SITUACOES: Record<SituacaoCaso, { nome: string; explica: string; classe: string }> = {
-  em_investigacao: {
-    nome: 'Em investigação',
-    explica: 'Há diferença e há o que verificar com dados públicos.',
-    classe: 'bg-teal-50 border-teal-300 text-teal-900',
-  },
-  falta_dado: {
-    nome: 'Falta dado',
-    explica: 'Os dados públicos não bastam para avançar.',
-    classe: 'bg-amber-50 border-amber-300 text-amber-900',
-  },
-  causa_confirmada: {
-    nome: 'Causa confirmada',
-    explica: 'O motivo foi provado, e a ação já pode ser escolhida.',
-    classe: 'bg-slate-900 border-slate-900 text-white',
-  },
-  descartado: {
-    nome: 'Descartado',
-    explica: 'Não há diferença a explicar, ou o motivo não é um problema.',
-    classe: 'bg-slate-50 border-slate-300 text-slate-600',
-  },
-};
 const CAMINHOS: Record<CasoArrecadacao['caminhos'][number]['tipo'], string> = {
   processo: 'Processo',
   gestao: 'Gestão',
@@ -74,14 +55,6 @@ const EVIDENCIAS: Record<ContratoCp01['evidencia'], string> = {
   E3: 'Causa confirmada em Joinville.',
   E4: 'Resultado da ação já medido.',
 };
-
-const Etiqueta: React.FC<{ situacao: SituacaoCaso }> = ({ situacao }) => (
-  <span
-    className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${SITUACOES[situacao].classe}`}
-  >
-    {SITUACOES[situacao].nome}
-  </span>
-);
 
 const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, cidade }) => (
   <div className="overflow-x-auto">
@@ -167,7 +140,7 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
 );
 
 /** O contrato da CP-01 em palavras simples: o que falta e por que ainda não dá para concluir. */
-const Certeza: React.FC<{ cp01: ContratoCp01 }> = ({ cp01 }) => {
+const Certeza: React.FC<{ cp01: ContratoCp01; confirmada: boolean }> = ({ cp01, confirmada }) => {
   const linhas: [string, string | null | undefined][] = [
     ['O que já se sabe', EVIDENCIAS[cp01.evidencia]],
     ['Cuidado ao ler', cp01.limites],
@@ -180,7 +153,7 @@ const Certeza: React.FC<{ cp01: ContratoCp01 }> = ({ cp01 }) => {
     ['Onde buscar o dado', cp01.busca && `${cp01.busca.fonte}. ${cp01.busca.escopo}.`],
     ['O dado basta quando houver', cp01.busca?.criterio],
     ['Pasta proposta para a busca', cp01.busca?.responsavel_proposto],
-    ['Quando retomar o caso', cp01.gatilho],
+    ['Quando retomar o caso', confirmada ? null : cp01.gatilho],
     ['Por que não é prioridade', cp01.justificativa],
   ];
   return (
@@ -418,6 +391,7 @@ const Caso: React.FC<{
   meta: OkrSalvoPasta | null;
   onAbrirMetas: () => void;
   podeCriar: boolean;
+  achadosOcultos: boolean;
   onPrepararMeta: () => void;
 }> = ({
   caso,
@@ -429,8 +403,12 @@ const Caso: React.FC<{
   meta,
   onAbrirMetas,
   podeCriar,
+  achadosOcultos,
   onPrepararMeta,
 }) => {
+  const confirmada = caso.situacao === 'causa_confirmada';
+  const concluido = confirmada || caso.situacao === 'descartado';
+  const metaDaEtapa = meta?.indicadorOrigem === nomeDaMeta(caso);
   return (
     <section id={`caso-${caso.id}`} className={`${CARTAO} scroll-mt-20`}>
       <button
@@ -457,6 +435,7 @@ const Caso: React.FC<{
 
       {aberto && (
         <div className="mt-5 space-y-6 border-t border-slate-200 pt-5">
+          <AchadosDoCaso caso={caso} ocultos={achadosOcultos} />
           <Numeros caso={caso} cidade={cidade.nome} />
           {caso.id === 'aliquotas' && aRever && <TabelaARever dados={aRever} cidade={cidade.nome} />}
           {caso.id === 'iss' && simples && (
@@ -464,7 +443,11 @@ const Caso: React.FC<{
           )}
 
           <div>
-            <h4 className="text-sm font-semibold text-slate-900">O que pode explicar</h4>
+            <h4 className="text-sm font-semibold text-slate-900">
+              {concluido && caso.achados?.length
+                ? 'O que se supunha antes do achado da equipe'
+                : 'O que pode explicar'}
+            </h4>
             <ul className="mt-2 space-y-2.5">
               {caso.explicacoes.map((e) => (
                 <li key={e.texto} className="text-sm text-slate-700 leading-relaxed">
@@ -492,7 +475,7 @@ const Caso: React.FC<{
             </ul>
           </div>
 
-          {caso.cp01 && <Certeza cp01={caso.cp01} />}
+          {caso.cp01 && <Certeza cp01={caso.cp01} confirmada={confirmada} />}
 
           {caso.falta.length > 0 && (
             <div>
@@ -510,10 +493,10 @@ const Caso: React.FC<{
             <p className="mt-1 text-sm text-slate-700">{caso.proximo_passo}</p>
           </div>
 
-          {caso.caminhos.length > 0 && (
+          {caso.caminhos.length > 0 && caso.situacao !== 'descartado' && (
             <div>
               <h4 className="text-sm font-semibold text-slate-900">
-                Caminhos possíveis, se a causa se confirmar
+                Caminhos possíveis{!confirmada && ', se a causa se confirmar'}
               </h4>
               <ul className="mt-2 space-y-2.5">
                 {caso.caminhos.map((c) => (
@@ -550,11 +533,11 @@ const Caso: React.FC<{
 
           {caso.meta && (
             <div className="border-t border-slate-200 pt-4">
-              {meta ? (
-                <div className="space-y-1 text-sm text-slate-700">
+              {meta && (
+                <div className="mb-4 space-y-1 text-sm text-slate-700 last:mb-0">
                   <p>
-                    Esta investigação já é uma meta da Pasta {meta.pastaSigla}:{' '}
-                    <strong>{meta.objetivo}</strong>
+                    {metaDaEtapa ? 'Este caso já é' : 'A investigação deste caso foi'} uma meta da
+                    Pasta {meta.pastaSigla}: <strong>{meta.objetivo}</strong>
                   </p>
                   <p className="text-xs text-slate-600">{andamentoDaMeta(meta)}.</p>
                   <button
@@ -565,22 +548,29 @@ const Caso: React.FC<{
                     Abrir em Metas e Projetos
                   </button>
                 </div>
-              ) : podeCriar ? (
+              )}
+              {caso.situacao === 'descartado' ? (
+                <p className="text-xs text-slate-500">
+                  Caso descartado: não há o que investigar em uma meta nova.
+                </p>
+              ) : metaDaEtapa ? null : podeCriar ? (
                 <>
                   <button
                     type="button"
                     onClick={onPrepararMeta}
                     className="px-3.5 py-2 text-sm font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800"
                   >
-                    Preparar meta de investigação
+                    {confirmada ? 'Preparar meta de melhoria' : 'Preparar meta de investigação'}
                   </button>
                   <p className="mt-1.5 text-xs text-slate-500">
-                    Abre o formulário de Gestão já preenchido, com o próximo passo como ação. Nada é gravado até você confirmar.
+                    Abre o formulário de Gestão com o próximo passo como ação.{' '}
+                    {confirmada && 'O objetivo e os resultados são vocês que escrevem. '}
+                    Nada é gravado até você confirmar.
                   </p>
                 </>
               ) : (
                 <p className="text-xs text-slate-500">
-                  Para criar a meta desta investigação, libere a edição em Metas e Projetos.
+                  Para criar a meta deste caso, libere a edição em Metas e Projetos.
                 </p>
               )}
             </div>
@@ -672,6 +662,7 @@ export const InvestigacoesArrecadacao: React.FC<{
           meta={metaDoCaso(caso)}
           onAbrirMetas={() => onAbrirMetas(metaDoCaso(caso)?.pastaSigla ?? PASTA_ARRECADACAO)}
           podeCriar={podeEditar}
+          achadosOcultos={Boolean(dados.achados_ocultos)}
           onPrepararMeta={() => setPreparando(caso)}
         />
       ))}
@@ -687,11 +678,10 @@ export const InvestigacoesArrecadacao: React.FC<{
           pastaSigla={PASTA_ARRECADACAO}
           contexto={{
             origem: 'MANUAL',
-            indicadorNome: nomeDaInvestigacao(preparando),
+            indicadorNome: nomeDaMeta(preparando),
             semPropostaIa: true,
-            objetivo: preparando.meta.objetivo,
-            resultados: preparando.meta.resultados,
-            // A CP-01 só libera plano de melhoria com a causa confirmada; a ação aqui é buscar o dado.
+            // Os textos do arquivo são de investigação: com a causa confirmada, não servem mais.
+            ...(preparando.situacao === 'causa_confirmada' ? {} : preparando.meta),
             planoAcao: [{ acao: preparando.proximo_passo, fontes: [] }],
             // Sem prazo, a meta nunca apareceria como vencida para a prefeita.
             prazo: fimDoCicloPadrao(),

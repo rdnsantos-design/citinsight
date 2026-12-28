@@ -1,19 +1,22 @@
 """Investigações de Arrecadação: taxas por tipo e os casos em que a cidade pode arrecadar melhor.
 
 O caso mostra o que os dados públicos dizem, o que pode explicar e o que falta saber. Não decide
-nem recomenda aumento ou redução. Os textos ficam em `data/investigacoes_arrecadacao.json`; os
+nem recomenda aumento ou redução. O que a equipe descobre entra por `achados.py` e pode mudar a
+situação. Os textos ficam em `data/investigacoes_arrecadacao.json`; os
 números são calculados aqui. Meta, cobrança e resultado ficam em Gestão.
 """
 
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from fastapi import Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from .achados import achados_por_caso, aplicar_achados
+from .acesso import pode_ler_metas
 from .arrecadacao import (
     JOINVILLE,
     MINIMO_PARA_POSICAO,
@@ -37,6 +40,8 @@ from .arrecadacao_aliquotas import (
     uma_aliquota,
 )
 from .arrecadacao_s2 import Mensal, _comparar, _fontes, obter_mensal
+from .database import get_db
+from .models import AchadoArrecadacao
 from .services.arrecadacao_aliquotas import (
     CAMINHO_ALIQUOTAS,
     CAMINHO_MUDANCAS,
@@ -543,7 +548,7 @@ def _casos_conformes(casos: list[dict[str, Any]], cidade: str = JOINVILLE) -> li
     )
 
 
-def montar(m: Mensal) -> dict[str, Any]:
+def montar(m: Mensal, achados: Mapping[str, list[AchadoArrecadacao]]) -> dict[str, Any]:
     consulta, documento = m.consulta, ler(CAMINHO_CASOS)
     resposta: dict[str, Any] = {
         "cidade": consulta.cidade(consulta.codigo_base),
@@ -563,7 +568,10 @@ def montar(m: Mensal) -> dict[str, Any]:
     return {
         **resposta,
         "casos": _casos_conformes(
-            [{**caso, "numeros": numeros[caso["id"]]} for caso in documento["casos"]],
+            [
+                aplicar_achados({**c, "numeros": numeros[c["id"]]}, achados.get(c["id"], []))
+                for c in documento["casos"]
+            ],
             consulta.codigo_base,
         ),
         "aliquotas_a_rever": _aliquotas_a_rever(consulta),
@@ -573,9 +581,15 @@ def montar(m: Mensal) -> dict[str, Any]:
 
 
 @router.get("/investigacoes")
-def investigacoes(m: Mensal = Depends(obter_mensal)) -> dict[str, Any]:
+def investigacoes(
+    m: Mensal = Depends(obter_mensal),
+    db: Session = Depends(get_db),
+    liberada: bool = Depends(pode_ler_metas),
+) -> dict[str, Any]:
     """Casos de Joinville com situação, números, explicações possíveis e o que falta saber."""
-    return montar(m)
+    achados = achados_por_caso(db, m.consulta.codigo_base)
+    # O registro da equipe é interno: sem o código, a tela avisa que ele existe e mostra só o público.
+    return {**montar(m, achados if liberada else {}), "achados_ocultos": bool(achados) and not liberada}
 
 
 def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None:
@@ -591,7 +605,7 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
         consulta = obter_consulta(dados, cidade, POP_MIN_PADRAO, POP_MAX_PADRAO, None, "liquida")
     except HTTPException:
         return None
-    resposta = montar(obter_mensal(consulta))
+    resposta = montar(obter_mensal(consulta), achados_por_caso(db, cidade))
     # A meta sugerida fica fora: quem a cria é a pessoa, no formulário de Gestão.
     casos = [{k: v for k, v in c.items() if k != "meta"} for c in resposta["casos"]]
     rever = resposta["aliquotas_a_rever"]
