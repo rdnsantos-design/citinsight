@@ -77,7 +77,10 @@ npm run build
 - `frontend/src/data/consultores/`: `CONSULTORES_POR_PASTA`, a calibragem por Pasta.
 - `docs/knowledge/biblioteca/<pasta>/`: fichas com fonte e link, lidas por `backend/services/biblioteca.py`. Modelo e regras no `README.md` da pasta. Só fontes públicas.
 - `docs/knowledge/indicadores/<pasta>.json`: indicadores medidos que a IA usa para propor OKRs (`backend/services/proposta_okr.py`). Hoje há SED, SES, SAMA, CAJ, SEPROT, SAS e SEINFRA. Os que têm comparação com outras cidades também entram no semáforo (`indicadores_pasta.py` lê, `visao_prefeita.py` soma). Regras no `README.md` da pasta. O histórico das medições fica na tabela `okr_historico`.
-- `docs/arrecadacao/`: análise e plano do módulo de Arrecadação (Sprint S0). É proposta: nada foi implementado, e a S1 só começa com aprovação de Rodrigo.
+- `docs/arrecadacao/`: análise, plano por sprint e critérios de aceite do módulo de Arrecadação.
+- `backend/arrecadacao.py`, `frontend/src/views/ArrecadacaoView.tsx`, `frontend/src/components/arrecadacao/` e `frontend/src/services/arrecadacaoApi.ts`: módulo de Arrecadação (Resumo, Evolução, Comparar, Fontes e qualidade), só de leitura. Sem alvo, cor de desempenho nem recomendação de tributo; metas ficam em Gestão. Posição só com 17 ou mais cidades com dado; COSIP fora do total; IRRF sempre com a explicação.
+- `backend/services/receitas_tributarias.py` e `backend/data/receitas_tributarias.json`: contas da DCA e receita por tributo de 2019 a 2025. O servidor carrega o arquivo ao iniciar, como lote novo, só se o conteúdo mudou. Para refazer: `backend/scripts/gerar_receitas_tributarias.py`. A população do módulo fica em `arrecadacao_populacao`: não pôr anos novos em `populacao_ibge`, que muda a carga do Siconfi.
+- `frontend/src/components/FiltroGrupoCidades.tsx`: filtro de cidades (faixa de habitantes ou escolha livre), usado em Comparar Cidades e em Arrecadação.
 - `docs/knowledge/`: base documental. `FONTES_E_METODOLOGIAS.md` é normativo (4 prateleiras, template de 5 campos, tags de jurisdição).
 
 ## 6. As 25 Pastas
@@ -93,6 +96,7 @@ npm run build
 - **Dados oficiais (25/12/2026):** receita, despesa, investimento e gasto em TI (Siconfi 2023) e IDEB (2019, 2021, 2023 e 2025) das 35 cidades, em `backend/data/medicoes_oficiais.json`. Backend e frontend leem esse arquivo; para refazer, `backend/scripts/gerar_medicoes_oficiais.py`. Joinville e outras 32 cidades formam a faixa de 500 mil a 1 milhão. São José do Rio Preto (`3549805`) entrou em 28/12/2026; as medições das outras 34 cidades (396, `validado`) estão no Neon desde 25/12 (backup: branch `backup-antes-carga-oficial-siconfi-ideb`).
   - **Receita é a líquida:** sem as intra-orçamentárias e sem FUNDEB e demais deduções. A despesa é o total empenhado, com as intra-orçamentárias; não subtrair uma da outra.
   - **População:** o IBGE não estimou 2023; o per capita de 2023 usa a de 2024 em todas as cidades.
+- **Arrecadação, Sprint S1:** painel com contas oficiais de 35 cidades. Faltam S2 a S5 (`docs/arrecadacao/04-plano-por-sprint.md`).
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
 - **Índices ativos (5):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2026 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa) e IEGM TCE-SC 2024 (7 dimensões, nota de Joinville 0,538, 41º de 295 em SC; para refazer, `backend/scripts/gerar_iegm_municipal.py`).
 - **Índices pendentes (2):** IGMA (Aquila/Band, portal manual) e REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.

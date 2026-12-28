@@ -1,6 +1,6 @@
 # 04 Plano de implementação por sprint
 
-Cada PR é pequeno, pode ser desfeito e só entra com aprovação. A S1 só começa depois da homologação deste plano.
+Cada PR é pequeno, pode ser desfeito e só entra com aprovação. O plano foi homologado em 28/12/2026.
 
 ## S1: painel de arrecadação com dados oficiais
 

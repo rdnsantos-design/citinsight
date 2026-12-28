@@ -1,46 +1,195 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import {
+  FiltroGrupoCidades,
+  criarGrupoPadrao,
+  limitesDaFaixa,
+  type CidadeFiltro,
+  type GrupoCidades,
+} from '../components/FiltroGrupoCidades';
+import { CompararArrecadacao } from '../components/arrecadacao/CompararArrecadacao';
+import { EvolucaoArrecadacao } from '../components/arrecadacao/EvolucaoArrecadacao';
 import { QualidadeArrecadacao } from '../components/arrecadacao/QualidadeArrecadacao';
 import { ResumoArrecadacao } from '../components/arrecadacao/ResumoArrecadacao';
-import { SemResposta } from '../components/arrecadacao/comuns';
+import { CARTAO, SemResposta, Selecao } from '../components/arrecadacao/comuns';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import {
   useArrecadacao,
   type BaseValor,
   type CidadeArrecadacao,
   type FiltrosArrecadacao,
+  type Tributo,
 } from '../services/arrecadacaoApi';
 
-type Aba = 'resumo' | 'qualidade';
+type Aba = 'resumo' | 'evolucao' | 'comparar' | 'qualidade';
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: 'resumo', label: 'Resumo' },
+  { id: 'evolucao', label: 'Evolução' },
+  { id: 'comparar', label: 'Comparar' },
   { id: 'qualidade', label: 'Fontes e qualidade' },
 ];
-const ANOS = [2025, 2024, 2023, 2022, 2021, 2020, 2019];
-const CAMPO =
-  'w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-teal-700';
+// Anos do arquivo oficial. O servidor recusa um ano sem dados.
+const ANOS = [2025, 2024, 2023, 2022, 2021, 2020, 2019].map((a) => ({ id: a, nome: String(a) }));
+const VALORES: { id: BaseValor; nome: string }[] = [
+  { id: 'liquida', nome: 'Líquido (depois das deduções)' },
+  { id: 'bruta', nome: 'Bruto' },
+];
 
-const Filtro: React.FC<{ rotulo: string; children: React.ReactNode }> = ({ rotulo, children }) => (
-  <label className="block space-y-1.5">
-    <span className="block text-xs font-medium text-slate-700">{rotulo}</span>
-    {children}
-  </label>
-);
+function classeBotao(ativo: boolean): string {
+  return `px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+    ativo
+      ? 'bg-teal-50 border-teal-300 text-teal-900'
+      : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+  }`;
+}
+
+const Painel: React.FC<{ cidades: CidadeFiltro[]; aba: Aba }> = ({ cidades, aba }) => {
+  const { cidadeAtiva } = useCidadeAtiva();
+  const inicial =
+    cidades.find((c) => c.codigo_ibge === cidadeAtiva.codigoIbge) ??
+    cidades.find((c) => c.is_principal) ??
+    cidades[0];
+  const [codigoBase, setCodigoBase] = useState(inicial.codigo_ibge);
+  const [grupo, setGrupo] = useState<GrupoCidades>(() =>
+    criarGrupoPadrao(cidades, inicial.codigo_ibge)
+  );
+  const [filtroAberto, setFiltroAberto] = useState(false);
+  const [ano, setAno] = useState(ANOS[0].id);
+  const [base, setBase] = useState<BaseValor>('liquida');
+  const [tributo, setTributo] = useState<Tributo>('TOTAL_IMPOSTOS_TAXAS');
+
+  const { popMin, popMax, valida } = limitesDaFaixa(grupo);
+  const livre = grupo.modo === 'livre';
+  const filtros: FiltrosArrecadacao = {
+    codigo_base: codigoBase,
+    base,
+    ...(livre
+      ? { codigos_pares: grupo.pares.join(',') }
+      : { pop_min: popMin, pop_max: popMax }),
+  };
+  const cidadeBase = cidades.find((c) => c.codigo_ibge === codigoBase) ?? inicial;
+  const milhares = (n: number) => n.toLocaleString('pt-BR');
+  const selecaoAno = <Selecao rotulo="Ano" valor={ano} opcoes={ANOS} onMudar={setAno} />;
+  const selecaoBase = (
+    <Selecao rotulo="Valor" valor={base} opcoes={VALORES} onMudar={setBase} />
+  );
+
+  return (
+    <>
+      <section className={`${CARTAO} print:hidden`}>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-sm text-slate-700">
+            <strong className="text-slate-900">
+              {cidadeBase.nome} ({cidadeBase.uf})
+            </strong>{' '}
+            {livre
+              ? `ao lado de ${grupo.pares.length} ${
+                  grupo.pares.length === 1 ? 'cidade escolhida' : 'cidades escolhidas'
+                }`
+              : `ao lado das cidades de ${milhares(popMin)} a ${milhares(popMax)} habitantes`}
+          </p>
+          <button
+            type="button"
+            aria-expanded={filtroAberto}
+            onClick={() => setFiltroAberto((v) => !v)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-700/20 rounded-lg whitespace-nowrap self-start"
+          >
+            {filtroAberto ? 'Fechar filtro' : 'Mudar cidades'}
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform ${filtroAberto ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </div>
+      </section>
+
+      {filtroAberto && (
+        <div className="print:hidden space-y-3">
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              aria-pressed={!livre}
+              onClick={() => setGrupo({ ...grupo, modo: 'faixa' })}
+              className={classeBotao(!livre)}
+            >
+              Por número de habitantes
+            </button>
+            <button
+              type="button"
+              aria-pressed={livre}
+              onClick={() => setGrupo({ ...grupo, modo: 'livre' })}
+              className={classeBotao(livre)}
+            >
+              Escolher cidades
+            </button>
+          </div>
+          <FiltroGrupoCidades
+            municipios={cidades}
+            codigoBase={codigoBase}
+            onMudarBase={setCodigoBase}
+            grupo={grupo}
+            onMudarGrupo={setGrupo}
+          />
+        </div>
+      )}
+
+      {aba === 'resumo' && (
+        <section className={`${CARTAO} grid grid-cols-1 sm:grid-cols-2 gap-4 print:hidden`}>
+          {selecaoAno}
+          {selecaoBase}
+        </section>
+      )}
+
+      {!livre && !valida ? (
+        <p className={`${CARTAO} text-sm text-slate-700`}>
+          Corrija a faixa de habitantes para ver a comparação.
+        </p>
+      ) : (
+        <>
+          {aba === 'resumo' && <ResumoArrecadacao filtros={{ ...filtros, ano }} />}
+          {aba === 'evolucao' && (
+            <EvolucaoArrecadacao
+              filtros={filtros}
+              tributo={tributo}
+              onMudarTributo={setTributo}
+              selecoes={selecaoBase}
+            />
+          )}
+          {aba === 'comparar' && (
+            <CompararArrecadacao
+              filtros={{ ...filtros, ano }}
+              tributo={tributo}
+              onMudarTributo={setTributo}
+              selecoes={
+                <>
+                  {selecaoAno}
+                  {selecaoBase}
+                </>
+              }
+            />
+          )}
+          {aba === 'qualidade' && <QualidadeArrecadacao filtros={filtros} />}
+        </>
+      )}
+    </>
+  );
+};
 
 export const ArrecadacaoView: React.FC = () => {
-  const { cidadeAtiva } = useCidadeAtiva();
-  const cidades = useArrecadacao<CidadeArrecadacao[]>('cidades');
+  const consulta = useArrecadacao<CidadeArrecadacao[]>('cidades');
   const [aba, setAba] = useState<Aba>('resumo');
-  const [escolhida, setEscolhida] = useState<string | null>(null);
-  const [ano, setAno] = useState(ANOS[0]);
-  const [base, setBase] = useState<BaseValor>('liquida');
-
-  const lista = cidades.dados ?? [];
-  const codigoBase =
-    escolhida ??
-    lista.find((c) => c.codigo_ibge === cidadeAtiva.codigoIbge)?.codigo_ibge ??
-    lista.find((c) => c.is_principal)?.codigo_ibge;
-  const filtros: FiltrosArrecadacao = { codigo_base: codigoBase, base };
+  const cidades = useMemo<CidadeFiltro[]>(
+    () =>
+      (consulta.dados ?? []).map((c) => ({
+        codigo_ibge: c.codigo_ibge,
+        nome: c.nome,
+        uf: c.uf,
+        is_principal: c.is_principal,
+        populacao_estimada: c.populacao,
+        ano_populacao_ibge: c.ano_populacao,
+      })),
+    [consulta.dados]
+  );
 
   return (
     <div className="space-y-6">
@@ -49,8 +198,8 @@ export const ArrecadacaoView: React.FC = () => {
           Arrecadação
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Quanto a cidade arrecada em impostos e taxas e como fica ao lado de cidades do mesmo porte,
-          com as contas oficiais enviadas ao Tesouro Nacional.
+          Quanto a cidade arrecada em impostos e taxas e como fica ao lado de outras cidades, com as
+          contas oficiais enviadas ao Tesouro Nacional.
         </p>
       </div>
 
@@ -61,66 +210,17 @@ export const ArrecadacaoView: React.FC = () => {
             type="button"
             aria-pressed={aba === item.id}
             onClick={() => setAba(item.id)}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
-              aba === item.id
-                ? 'bg-teal-50 border-teal-300 text-teal-900'
-                : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-            }`}
+            className={classeBotao(aba === item.id)}
           >
             {item.label}
           </button>
         ))}
       </div>
 
-      {!cidades.dados ? (
-        <SemResposta carregando={cidades.carregando} />
+      {cidades.length === 0 ? (
+        <SemResposta carregando={consulta.carregando} />
       ) : (
-        <>
-          <section className="bg-white border border-slate-200 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Filtro rotulo="Município">
-              <select
-                value={codigoBase}
-                onChange={(e) => setEscolhida(e.target.value)}
-                className={CAMPO}
-              >
-                {lista.map((c) => (
-                  <option key={c.codigo_ibge} value={c.codigo_ibge}>
-                    {c.nome} ({c.uf})
-                  </option>
-                ))}
-              </select>
-            </Filtro>
-            {aba === 'resumo' && (
-              <>
-                <Filtro rotulo="Ano">
-                  <select
-                    value={ano}
-                    onChange={(e) => setAno(Number(e.target.value))}
-                    className={CAMPO}
-                  >
-                    {ANOS.map((a) => (
-                      <option key={a} value={a}>
-                        {a}
-                      </option>
-                    ))}
-                  </select>
-                </Filtro>
-                <Filtro rotulo="Valor">
-                  <select
-                    value={base}
-                    onChange={(e) => setBase(e.target.value as BaseValor)}
-                    className={CAMPO}
-                  >
-                    <option value="liquida">Líquido (depois das deduções)</option>
-                    <option value="bruta">Bruto</option>
-                  </select>
-                </Filtro>
-              </>
-            )}
-          </section>
-          {aba === 'resumo' && <ResumoArrecadacao filtros={{ ...filtros, ano }} />}
-          {aba === 'qualidade' && <QualidadeArrecadacao filtros={filtros} />}
-        </>
+        <Painel cidades={cidades} aba={aba} />
       )}
     </div>
   );
