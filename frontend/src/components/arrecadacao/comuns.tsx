@@ -1,12 +1,59 @@
 import React from 'react';
 import { Info } from 'lucide-react';
 import { formatarMoeda } from '../../data/citinsightData';
-import type { AlertaReceita, FonteReceita } from '../../services/arrecadacaoApi';
+import type { AlertaReceita, FonteReceita, Tributo } from '../../services/arrecadacaoApi';
 
 export const CARTAO = 'bg-white border border-slate-200 rounded-xl p-5';
 
 export const EXPLICACAO_IRRF =
   'O imposto de renda retido vem, em boa parte, da folha da própria Prefeitura. Ele não mede se a cidade é competitiva para empresas.';
+
+export const TRIBUTOS: { id: Tributo; nome: string }[] = [
+  { id: 'TOTAL_IMPOSTOS_TAXAS', nome: 'Impostos e taxas (total)' },
+  { id: 'ISS', nome: 'ISS' },
+  { id: 'IPTU', nome: 'IPTU' },
+  { id: 'ITBI', nome: 'ITBI' },
+  { id: 'IRRF', nome: 'Imposto de renda retido' },
+  { id: 'TAXAS', nome: 'Taxas' },
+  { id: 'COSIP', nome: 'COSIP (iluminação pública)' },
+];
+
+const CAMPO =
+  'w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-teal-700';
+
+interface SelecaoProps<T extends string | number> {
+  rotulo: string;
+  valor: T;
+  opcoes: { id: T; nome: string }[];
+  onMudar: (valor: T) => void;
+}
+
+export function Selecao<T extends string | number>({
+  rotulo,
+  valor,
+  opcoes,
+  onMudar,
+}: SelecaoProps<T>) {
+  return (
+    <label className="block space-y-1.5">
+      <span className="block text-xs font-medium text-slate-700">{rotulo}</span>
+      <select
+        value={valor}
+        onChange={(e) => {
+          const opcao = opcoes.find((o) => String(o.id) === e.target.value);
+          if (opcao) onMudar(opcao.id);
+        }}
+        className={CAMPO}
+      >
+        {opcoes.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.nome}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 export function moeda(valor: number | null): string {
   return valor === null ? 'Sem dado' : formatarMoeda(valor);

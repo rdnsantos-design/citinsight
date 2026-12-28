@@ -6,7 +6,7 @@
 - [x] Arquivos recebidos conferidos por hash e contra a fonte oficial.
 - [x] Divergências registradas, com efeito medido e responsável pela decisão.
 - [x] Nenhuma mudança em código, banco ou produção.
-- [ ] Plano homologado por Rodrigo.
+- [x] Plano homologado por Rodrigo (28/12/2026).
 - [x] E02-A e relatório E02-B lidos e comparados com este plano.
 - [ ] Pacote de dados E02-B aberto (não trava a S1).
 
@@ -29,32 +29,32 @@
 
 ### Dados
 
-- [ ] O grupo padrão tem exatamente as 33 cidades, com São José do Rio Preto.
-- [ ] Os valores de 2025 coincidem com o benchmark das 33 cidades, e a série de Joinville com o doc 03.
-- [ ] Sorocaba aparece sem COSIP, com motivo, e a comparação mostra 32 de 33.
-- [ ] Nenhum dado ausente aparece como zero, na API ou na tela.
-- [ ] Cada número tem fonte, ano e data da coleta.
-- [ ] Rodar a carga duas vezes não duplica nem muda valores.
+- [x] O grupo padrão tem exatamente as 33 cidades, com São José do Rio Preto.
+- [x] Os valores de 2025 coincidem com o benchmark das 33 cidades, e a série de Joinville com o doc 03.
+- [x] Sorocaba aparece sem COSIP, com motivo, e a comparação mostra 32 de 33.
+- [x] Nenhum dado ausente aparece como zero, na API ou na tela.
+- [x] Cada número tem fonte, ano e data da coleta.
+- [x] Rodar a carga duas vezes não duplica nem muda valores.
 
 ### Telas
 
-- [ ] O Resumo mostra total, composição e os cinco tributos, com COSIP em bloco próprio.
-- [ ] O IRRF traz a explicação de que não mede competitividade.
-- [ ] A Evolução alterna nominal e real, e total e por habitante, com a quebra do Censo marcada.
-- [ ] A Comparação filtra por mesmo porte, cidades escolhidas ou faixa de habitantes.
-- [ ] Com menos de 17 cidades com dado, nenhuma posição aparece.
-- [ ] Município, período e tributo podem ser filtrados.
-- [ ] Os alertas do doc 03 aparecem em Fontes e qualidade.
-- [ ] A interface diz "Pastas" e segue o visual atual, no computador e no celular.
+- [x] O Resumo mostra total, composição e os cinco tributos, com COSIP em bloco próprio.
+- [x] O IRRF traz a explicação de que não mede competitividade.
+- [x] A Evolução alterna nominal e real, e total e por habitante, com a quebra do Censo marcada.
+- [x] A Comparação filtra por mesmo porte, cidades escolhidas ou faixa de habitantes.
+- [x] Com menos de 17 cidades com dado, nenhuma posição aparece.
+- [x] Município, período e tributo podem ser filtrados.
+- [x] Os alertas do doc 03 aparecem em Fontes e qualidade.
+- [x] A interface diz "Pastas" e segue o visual atual, no computador e no celular.
 
 ### Limites
 
-- [ ] Nenhuma meta, alvo, cor de desempenho, nota única ou recomendação de tributo.
-- [ ] Nenhum dado pessoal de contribuinte.
-- [ ] Metas, cobranças, implantação, semáforo e IA funcionam como antes.
+- [x] Nenhuma meta, alvo, cor de desempenho, nota única ou recomendação de tributo.
+- [x] Nenhum dado pessoal de contribuinte.
+- [x] Metas, cobranças, implantação, semáforo e IA funcionam como antes.
 
 ### Entrega
 
-- [ ] Suíte do backend, `npm run lint` e `npm run build` sem erro.
+- [x] Suíte do backend, `npm run lint` e `npm run build` sem erro.
 - [ ] Cópia do banco criada antes da publicação.
 - [ ] Cada PR aprovado por Rodrigo e conferido no site depois de publicado.

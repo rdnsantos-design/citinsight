@@ -11,6 +11,7 @@ export type Tributo =
   | 'TAXAS'
   | 'COSIP';
 export type BaseValor = 'liquida' | 'bruta';
+export type Precos = 'nominal' | 'real';
 
 export interface CidadeArrecadacao {
   codigo_ibge: string;
@@ -82,6 +83,46 @@ export interface ResumoReceita {
   fonte: FonteReceita;
 }
 
+export interface PontoSerie extends PosicaoNoGrupo {
+  ano: number;
+  valor: number | null;
+  por_habitante: number | null;
+  motivo_ausencia: string | null;
+  populacao: number;
+  ano_populacao: number;
+}
+
+export interface SerieReceita {
+  tributo: Tributo;
+  nome: string;
+  precos: Precos;
+  ano_precos: number | null;
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  pontos: PontoSerie[];
+  ano_censo: number;
+  alertas: AlertaReceita[];
+  fonte: FonteReceita;
+}
+
+export interface ComparacaoReceita extends PosicaoNoGrupo {
+  ano: number;
+  tributo: Tributo;
+  nome: string;
+  cidade: CidadeResumida;
+  ano_populacao: number;
+  grupo: GrupoComparacao;
+  linhas: (CidadeResumida & {
+    no_grupo: boolean;
+    valor: number;
+    por_habitante: number;
+    posicao: number | null;
+    alertas: AlertaReceita[];
+  })[];
+  ausentes: (CidadeResumida & { no_grupo: boolean; motivo: string })[];
+  fonte: FonteReceita;
+}
+
 export interface QualidadeReceita {
   anos_disponiveis: number[];
   cidade: CidadeResumida;
@@ -132,10 +173,12 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
         // Sem resposta, some o número antigo: ele não corresponde mais aos filtros.
         .catch(() => atual && setEstado({ dados: null, carregando: false, erro: true }));
     };
-    buscar();
+    // Espera a digitação da faixa de habitantes terminar antes de consultar.
+    const espera = window.setTimeout(buscar, 250);
     window.addEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
     return () => {
       atual = false;
+      window.clearTimeout(espera);
       window.removeEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
     };
   }, [caminho]);
