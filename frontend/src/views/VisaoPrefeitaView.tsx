@@ -36,6 +36,7 @@ import { BotaoCobrar } from '../components/cobrancas/BotaoCobrar';
 import { ResumoSemana } from '../components/acompanhamento/ResumoSemana';
 import { CartaoImplantacao } from '../components/implantacao/CartaoImplantacao';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
+import { ArrecadacaoDaPrefeita } from '../components/arrecadacao/ArrecadacaoDaPrefeita';
 import { MetasVencidas } from '../components/metas/CicloMeta';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import {
@@ -64,6 +65,7 @@ interface VisaoPrefeitaViewProps {
   onExportBenchmarkCsv?: () => void;
   onNavigateRelatorioFepese?: () => void;
   onNavigateOuvidoria?: () => void;
+  onAbrirArrecadacao: () => void;
 }
 
 const COR_STATUS_INDICE: Record<IndiceStatusIntegracao, string> = {
@@ -135,6 +137,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onExportBenchmarkCsv,
   onNavigateRelatorioFepese,
   onNavigateOuvidoria,
+  onAbrirArrecadacao,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const indicesCatalogo = useMemo(
@@ -938,6 +941,14 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
               </div>
             )}
           </section>
+        )}
+
+        {cidadeAtiva.codigoIbge && (
+          <ArrecadacaoDaPrefeita
+            codigoIbge={cidadeAtiva.codigoIbge}
+            onAbrirArrecadacao={onAbrirArrecadacao}
+            onSelectPasta={onSelectPasta}
+          />
         )}
 
         {/* Bloco Semáforo das 25 Pastas */}

@@ -353,6 +353,7 @@ function AppShell() {
                 onExportBenchmarkCsv={handleExportBenchmarkCsv}
                 onNavigateRelatorioFepese={() => handleNavigateTecnico('relatorio')}
                 onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
+                onAbrirArrecadacao={() => handleSelectSection('arrecadacao')}
               />
             ))}
 
