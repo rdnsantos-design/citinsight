@@ -44,33 +44,15 @@ Um arquivo de rotas novo, `backend/arrecadacao.py`, registrado como os de metas 
 
 | Rota | Entrega |
 | :--- | :--- |
-| `GET /api/v1/arrecadacao/resumo` | Números do ano, por tributo, com posição, mediana e `n / N` |
-| `GET /api/v1/arrecadacao/composicao` | Participação de cada tributo no total |
+| `GET /api/v1/arrecadacao/cidades` | Cidades com dados no módulo e a população que define o grupo |
+| `GET /api/v1/arrecadacao/resumo` | Números do ano, por tributo, com posição, mediana, `n / N` e participação no total |
 | `GET /api/v1/arrecadacao/serie` | Evolução nominal e real, total ou por habitante |
 | `GET /api/v1/arrecadacao/comparacao` | Valor de cada cidade do filtro, por tributo e ano |
 | `GET /api/v1/arrecadacao/qualidade` | Fontes, cobertura, ausências, alertas e data da coleta |
 
 Parâmetros comuns: `codigo_base`, `ano`, `tributo`, `pop_min`/`pop_max` ou `codigos_pares`, `base=liquida|bruta`, `precos=nominal|real`.
 
-Exemplo de item da resposta:
-
-```json
-{
-  "tributo": "COSIP",
-  "ano": 2025,
-  "base": "liquida",
-  "natureza": "oficial",
-  "por_habitante": 89.86,
-  "posicao": 21,
-  "mediana_grupo": 109.79,
-  "n": 32,
-  "N": 33,
-  "ausentes": [{"codigo_ibge": "3552205", "motivo": "nao_informado_na_dca"}],
-  "alertas": ["deducao_alta"],
-  "fonte": "Siconfi, DCA 2025, Anexo I-C",
-  "coletado_em": "2026-12-26"
-}
-```
+Os contratos valem como estão em `backend/arrecadacao.py` e nos testes `backend/tests/test_arrecadacao_api.py`. A composição, prevista numa rota própria, ficou dentro do resumo.
 
 Na interface: um item "Arrecadação" na barra lateral, com abas **Resumo**, **Evolução**, **Comparar** e **Fontes e qualidade**. Reaproveita `Sidebar`, `ConfiancaBadge` e o filtro de "Comparar Cidades", que hoje está dentro de `BenchmarkingView.tsx` (1.404 linhas) e precisa ser separado em componente antes de ser usado em dois lugares.
 
