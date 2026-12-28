@@ -1,5 +1,6 @@
 import type { AcaoPlano, IndicadorOperacionalDerivado, OkrSalvoPasta } from '../data/okrsLocalStore';
 import { cabecalhoCodigoAcesso, getConfiguredApiBase } from './api';
+import type { ConclusaoAchado } from './arrecadacaoApi';
 
 // O servidor pode levar cerca de um minuto para acordar depois de um período sem uso.
 const TEMPO_LIMITE_MS = 75_000;
@@ -146,6 +147,27 @@ export const proporMetaApi = (
 
 export const listarEvolucaoApi = (id: string) =>
   chamar<PontoEvolucao[]>(`/${encodeURIComponent(id)}/historico`);
+
+export interface NovoAchado {
+  conclusao: ConclusaoAchado;
+  texto: string;
+  fonte: string;
+  conferidoPor: string | null;
+  mecanismo: string | null;
+  proximoPasso: string | null;
+}
+
+export const registrarAchadoApi = (
+  casoId: string,
+  id: string,
+  achado: NovoAchado,
+  codigo: string
+) =>
+  chamar<{ ok: boolean }>(
+    `/investigacoes/${encodeURIComponent(casoId)}/achados/${encodeURIComponent(id)}`,
+    { method: 'PUT', body: JSON.stringify(achado) },
+    codigo
+  );
 
 export type AutorCobranca = 'PREFEITA' | 'PASTA';
 /** Quem escreveu a mensagem. A IA só escreve pelo servidor, em nome da prefeita. */

@@ -415,6 +415,27 @@ class CobrancaMensagem(Base):
     )
 
 
+class AchadoArrecadacao(Base):
+    """O que a equipe descobriu sobre um caso de Arrecadação. Só se acrescenta; nada é alterado."""
+
+    __tablename__ = "arrecadacao_achados"
+
+    chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    # Achado de uma cidade nunca serve a outra (CP-02).
+    cidade_ibge: Mapped[str] = mapped_column(String(7), nullable=False, index=True)
+    # O caso vive em `data/investigacoes_arrecadacao.json`.
+    caso_id: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    conclusao: Mapped[str] = mapped_column(String(20), nullable=False)
+    texto: Mapped[str] = mapped_column(Text, nullable=False)
+    fonte: Mapped[str] = mapped_column(String(500), nullable=False)
+    conferido_por: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    mecanismo: Mapped[str | None] = mapped_column(Text, nullable=True)
+    proximo_passo: Mapped[str | None] = mapped_column(Text, nullable=True)
+    criado_em: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utc_now
+    )
+
+
 class Implantacao(Base):
     """Prioridades do ano e regras de cobrança que a prefeita valida uma vez por ciclo."""
 

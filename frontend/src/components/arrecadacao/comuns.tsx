@@ -1,7 +1,12 @@
 import React from 'react';
 import { Info } from 'lucide-react';
 import { formatarMoeda } from '../../data/citinsightData';
-import type { AlertaReceita, FonteReceita, Tributo } from '../../services/arrecadacaoApi';
+import type {
+  AlertaReceita,
+  FonteReceita,
+  SituacaoCaso,
+  Tributo,
+} from '../../services/arrecadacaoApi';
 
 export const CARTAO = 'bg-white border border-slate-200 rounded-xl p-5';
 
@@ -165,4 +170,35 @@ export const RodapeFontes: React.FC<{ fontes: FonteReceita[]; children?: React.R
       </RodapeFonte>
     ))}
   </div>
+);
+
+export const SITUACOES: Record<SituacaoCaso, { nome: string; explica: string; classe: string }> = {
+  em_investigacao: {
+    nome: 'Em investigação',
+    explica: 'Há diferença e há o que verificar com dados públicos.',
+    classe: 'bg-teal-50 border-teal-300 text-teal-900',
+  },
+  falta_dado: {
+    nome: 'Falta dado',
+    explica: 'Os dados públicos não bastam para avançar.',
+    classe: 'bg-amber-50 border-amber-300 text-amber-900',
+  },
+  causa_confirmada: {
+    nome: 'Causa confirmada',
+    explica: 'O motivo foi provado, e a ação já pode ser escolhida.',
+    classe: 'bg-slate-900 border-slate-900 text-white',
+  },
+  descartado: {
+    nome: 'Descartado',
+    explica: 'Não há diferença a explicar, ou o motivo não é um problema.',
+    classe: 'bg-slate-50 border-slate-300 text-slate-600',
+  },
+};
+
+export const Etiqueta: React.FC<{ situacao: SituacaoCaso }> = ({ situacao }) => (
+  <span
+    className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${SITUACOES[situacao].classe}`}
+  >
+    {SITUACOES[situacao].nome}
+  </span>
 );

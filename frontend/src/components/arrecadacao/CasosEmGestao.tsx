@@ -5,6 +5,7 @@ import {
   carregarOkrs,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
+import { formatarDia } from '../../data/cobrancasStore';
 import {
   useArrecadacao,
   type CasoArrecadacao,
@@ -15,13 +16,17 @@ import { BotaoCobrar } from '../cobrancas/BotaoCobrar';
 import { useEstadoMetas } from '../metas/AcessoMetas';
 import { formatarPrazo, prazoVencido } from '../metas/CamposMeta';
 import { ROTULO_STATUS } from '../metas/CicloMeta';
-import { moeda, percentual } from './comuns';
+import { Etiqueta, moeda, percentual } from './comuns';
 
 /** A Pasta que responde pelos casos. */
 export const PASTA_ARRECADACAO = 'SEFAZ';
 
 /** Liga o caso à meta: fica gravado como o indicador de origem dela. */
 export const nomeDaInvestigacao = (caso: CasoArrecadacao) => `Investigação: ${caso.titulo}`;
+
+/** Com a causa confirmada, a meta nova já não é de investigar, e sim de melhorar. */
+export const nomeDaMeta = (caso: CasoArrecadacao) =>
+  caso.situacao === 'causa_confirmada' ? `Melhoria: ${caso.titulo}` : nomeDaInvestigacao(caso);
 
 export function valorDoNumero(
   unidade: CasoArrecadacao['numeros'][number]['unidade'],
@@ -42,7 +47,7 @@ export function numeroPrincipal(caso: CasoArrecadacao): string {
   return `${n.nome} (${n.ano}): ${valorDoNumero(n.unidade, n.valor)}, contra ${valorDoNumero(n.unidade, n.mediana)} na mediana (${n.n} de ${n.N} cidades)`;
 }
 
-/** A meta criada a partir do caso, com a lista sempre atual. */
+/** A meta da etapa atual do caso ou, se ela ainda não existe, a da investigação. Lida com a lista sempre atual. */
 export function useMetaDoCaso(): (caso: CasoArrecadacao) => OkrSalvoPasta | null {
   const [okrs, setOkrs] = useState(carregarOkrs);
   useEffect(() => {
@@ -50,7 +55,10 @@ export function useMetaDoCaso(): (caso: CasoArrecadacao) => OkrSalvoPasta | null
     window.addEventListener(OKRS_UPDATED_EVENT, atualizar);
     return () => window.removeEventListener(OKRS_UPDATED_EVENT, atualizar);
   }, []);
-  return (caso) => okrs.find((o) => o.indicadorOrigem === nomeDaInvestigacao(caso)) ?? null;
+  return (caso) =>
+    okrs.find((o) => o.indicadorOrigem === nomeDaMeta(caso)) ??
+    okrs.find((o) => o.indicadorOrigem === nomeDaInvestigacao(caso)) ??
+    null;
 }
 
 /** Em que pé está a meta: situação, avanço e prazo. */
@@ -79,7 +87,10 @@ export const CasosEmGestao: React.FC<{
   const { conhecidas } = useEstadoMetas();
   const metaDoCaso = useMetaDoCaso();
   const casos = (dados?.casos ?? []).filter(
-    (c) => c.cp01?.finalidade === 'P0' && c.situacao !== 'descartado'
+    (c) =>
+      c.cp01?.finalidade === 'P0' &&
+      // Descartado pela equipe continua à vista: a prefeita precisa saber como terminou.
+      (c.situacao !== 'descartado' || Boolean(c.achados?.length))
   );
   if (casos.length === 0) return null;
 
@@ -87,11 +98,13 @@ export const CasosEmGestao: React.FC<{
     <div>
       <h3 className="text-sm font-semibold text-slate-900">Onde a arrecadação pode melhorar</h3>
       <p className="mt-0.5 text-xs text-slate-600">
-        Casos em estudo no módulo de Arrecadação. São perguntas a responder, e não falhas provadas.
+        Casos em estudo no módulo de Arrecadação. São perguntas a responder, e não falhas
+        provadas, até a equipe confirmar a causa.
       </p>
       <ul className="mt-2 divide-y divide-slate-100">
         {casos.map((caso) => {
           const meta = metaDoCaso(caso);
+          const achado = caso.achados?.[0];
           return (
             <li key={caso.id} className="py-3 text-sm text-slate-700">
               <button
@@ -100,14 +113,25 @@ export const CasosEmGestao: React.FC<{
                 className="text-left font-medium text-teal-800 underline"
               >
                 {caso.titulo}
-              </button>
+              </button>{' '}
+              <Etiqueta situacao={caso.situacao} />
               <p className="mt-0.5">{numeroPrincipal(caso)}.</p>
-              {caso.cp01?.evidencia === 'E0' && (
+              {achado && (
+                <p className="mt-1 border-l-2 border-teal-600 pl-2.5">
+                  <strong className="font-medium text-slate-900">
+                    A equipe descobriu ({formatarDia(achado.registrado_em)}):
+                  </strong>{' '}
+                  {achado.texto}
+                </p>
+              )}
+              {caso.cp01?.evidencia === 'E0' && !achado && (
                 <p className="mt-0.5 text-xs text-slate-600">
                   Os números não mostram problema. É só uma pergunta.
                 </p>
               )}
-              <p className="mt-0.5 text-xs text-slate-600">Próximo passo: {caso.proximo_passo}</p>
+              {caso.situacao !== 'descartado' && (
+                <p className="mt-0.5 text-xs text-slate-600">Próximo passo: {caso.proximo_passo}</p>
+              )}
               {conhecidas && (
                 <p className="mt-0.5 text-xs text-slate-600">
                   {meta ? (
@@ -122,6 +146,7 @@ export const CasosEmGestao: React.FC<{
                       </button>
                     </>
                   ) : (
+                    caso.situacao !== 'descartado' &&
                     'Ainda sem meta. Ela é criada dentro do caso.'
                   )}
                 </p>

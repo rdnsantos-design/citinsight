@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
-import { fetchJson, type ApiConfiancaAmostral } from './api';
+import { cabecalhoCodigoAcesso, fetchJson, type ApiConfiancaAmostral } from './api';
 
 export type Tributo =
   | 'TOTAL_IMPOSTOS_TAXAS'
@@ -144,6 +144,9 @@ export interface QualidadeReceita {
   alertas: AlertaReceita[];
 }
 
+/** Avisa as telas abertas que o caso mudou. */
+export const ACHADO_REGISTRADO_EVENT = 'citinsight-achado-registrado';
+
 export type FiltrosArrecadacao = Record<string, string | number | null | undefined>;
 
 interface Consulta<T> {
@@ -177,7 +180,7 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
       window.clearTimeout(novaTentativa);
       // O dado anterior continua na tela, esmaecido, até a resposta chegar.
       setEstado((anterior) => ({ ...anterior, carregando: true }));
-      fetchJson<T>(caminho)
+      fetchJson<T>(caminho, { headers: cabecalhoCodigoAcesso() })
         .then((dados) => atual && setEstado({ dados, carregando: false, erro: false }))
         // Sem resposta, some o número antigo: ele não corresponde mais aos filtros.
         .catch(() => {
@@ -191,11 +194,13 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
     // Espera a digitação da faixa de habitantes terminar antes de consultar.
     const espera = window.setTimeout(buscar, 250);
     window.addEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
+    window.addEventListener(ACHADO_REGISTRADO_EVENT, buscar);
     return () => {
       atual = false;
       window.clearTimeout(espera);
       window.clearTimeout(novaTentativa);
       window.removeEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
+      window.removeEventListener(ACHADO_REGISTRADO_EVENT, buscar);
     };
   }, [caminho]);
 
@@ -427,6 +432,19 @@ export interface ContratoCp01 {
   gatilho: string;
 }
 
+export type ConclusaoAchado = 'continua' | 'causa_confirmada' | 'descartado';
+
+/** O que a equipe registrou sobre o caso. Não se altera: quem mudou de ideia registra de novo. */
+export interface AchadoCaso {
+  id: string;
+  conclusao: ConclusaoAchado;
+  texto: string;
+  fonte: string;
+  conferido_por: string | null;
+  mecanismo: string | null;
+  registrado_em: string;
+}
+
 export interface CasoArrecadacao {
   id: string;
   titulo: string;
@@ -455,6 +473,8 @@ export interface CasoArrecadacao {
   }[];
   cuidado?: string;
   meta: { objetivo: string; resultados: string[] } | null;
+  /** Do mais novo ao mais antigo. Ausente enquanto o servidor publicado for anterior. */
+  achados?: AchadoCaso[];
   /** Ausente enquanto o servidor publicado for anterior à cláusula. */
   cp01?: ContratoCp01;
 }
@@ -500,6 +520,8 @@ export interface Investigacoes {
   aliquotas_a_rever: AliquotasARever | null;
   /** Ausente enquanto o servidor publicado for anterior. */
   simples_nacional?: SimplesNacional | null;
+  /** Há registro da equipe, e falta o código para ler. */
+  achados_ocultos?: boolean;
   fontes: FonteReceita[];
 }
 

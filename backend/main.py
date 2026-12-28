@@ -40,6 +40,7 @@ from .models import (
     VinculoOperacionalEstrategico,
 )
 from .acompanhamento import router as acompanhamento_router
+from .achados import router as achados_router
 from .arrecadacao_investigacoes import casos_para_ia
 from .arrecadacao_posicao import router as arrecadacao_router
 from .cobrancas import router as cobrancas_router
@@ -663,6 +664,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(acompanhamento_router)
+app.include_router(achados_router)
 app.include_router(arrecadacao_router)
 app.include_router(cobrancas_router)
 app.include_router(implantacao_router)
