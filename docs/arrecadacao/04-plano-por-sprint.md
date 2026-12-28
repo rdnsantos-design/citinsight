@@ -27,16 +27,30 @@ Filtros comuns: município, período e tributo.
 
 Meta, semáforo, recomendação, nota única, alíquota, perfil de empresa, receita por contribuinte, IA e envio para Gestão.
 
-## S2 a S5, em linhas gerais
+## S2: mês a mês, dívida ativa, economia e visão da Prefeita
+
+Pedida por Rodrigo em 28/12/2026, com a tela de alíquotas logo depois.
+
+| PR | Entrega | Mexe no que existe? |
+| :--- | :--- | :--- |
+| 1 | Arquivos oficiais, coletor, rotas `/mensal`, `/economia` e `/prefeita`, com testes | Não |
+| 2 | Abas "Mês a mês" e "Economia" e o bloco de Arrecadação na Visão da Prefeita | Só acrescenta um bloco à Visão da Prefeita |
+
+- **Mês a mês:** ano corrente e anterior, acumulado dos mesmos meses com e sem inflação, mediana e posição.
+- **Dívida ativa:** saldo de 2019 a 2025, valor recebido e parte da receita que veio dela.
+- **Economia:** receita sobre o PIB, estabelecimentos e pessoas ocupadas, ISS por estabelecimento e por pessoa ocupada. Receita e economia sempre do mesmo ano.
+- **Visão da Prefeita:** acumulado do ano, posição por habitante, dívida ativa e tributos abaixo da mediana. Metas e cobranças abrem na Pasta, em Gestão.
+- **Adiado:** filtro com as 157 cidades acima de 200 mil habitantes, que exige ampliar o cadastro.
+
+## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |
 | :--- | :--- | :--- |
-| S2 | MSC mensal (principal, multas e dívida ativa), saldo da dívida ativa, indicadores econômicos, visão da Prefeita, filtro com as 157 cidades acima de 200 mil habitantes | Conferir os 12 meses de cada cidade; homologar as unidades de comparação |
 | S3 | Legislação e alíquotas com vigência, começando pelo piloto da metodologia (6 cidades) | Pesquisa lei a lei; revisão jurídica |
 | S4 | Investigação da causa e envio do gap para Gestão | Dados da SEFAZ (lançado, inadimplência, isenções); regra de homologação do gap |
 | S5 | Perfis equivalentes, cesta e simulações | Cesta, pesos e cobertura mínima homologados |
 
-Grupos personalizados salvos e comparação por semelhança econômica entram a partir da S2, quando houver indicadores econômicos.
+Grupos personalizados salvos e comparação por semelhança econômica ficam para depois da S2, que traz os indicadores econômicos.
 
 ## Testes
 

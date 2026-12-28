@@ -26,3 +26,9 @@ Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (a
 | T-20 | Posição só com 17 ou mais cidades com dado | Regra da especificação-base, repetida no E02-A | Proposta |
 | T-21 | MSC só é publicada onde o acumulado fecha com a DCA, com diferença de até R$ 1 | Critério do E02-B | Proposta |
 | T-22 | Nenhum dado de contribuinte; dado da SEFAZ entra só agregado | Privacidade e sigilo fiscal | Regra |
+| T-23 | S2 lida direto de arquivos oficiais no repositório, sem tabela no banco. Muda o desenho do doc 02 | São só de leitura; evita carga no banco de produção, responde mais rápido e desfazer é reverter o PR | Proposta |
+| T-24 | Acumulado do ano só compara meses iguais; falta de um mês anula a soma | Soma parcial pareceria queda | Proposta |
+| T-25 | Cidade só entra na comparação mensal se os 12 meses de 2025 baterem com a declaração anual (até R$ 1), tributo a tributo | Aplica a T-21 ao ano corrente, que ainda não tem declaração | Proposta |
+| T-26 | Empregos pelo CEMPRE (pessoal ocupado), e não pelo Ministério do Trabalho | Mesma fonte e mesmo ano dos estabelecimentos | Proposta |
+| T-27 | Na Visão da Prefeita, a diferença para a mediana aparece com o aviso de que não é meta nem dinheiro a recuperar | Regra contra meta tributária sem homologação | Proposta |
+| T-28 | Comparação do acumulado entre cidades até o último mês que ao menos 80% do grupo já enviou; o acumulado da própria cidade vai até o último mês dela | Em 28/12/2026, novembro só tinha 14 de 33 cidades; outubro tem 32 | Proposta |

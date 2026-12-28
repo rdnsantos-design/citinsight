@@ -58,3 +58,15 @@
 - [x] Suíte do backend, `npm run lint` e `npm run build` sem erro.
 - [ ] Cópia do banco criada antes da publicação.
 - [ ] Cada PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+## Sprint S2
+
+- [x] A soma dos meses de 2025 de Joinville bate com a declaração anual em todos os tributos (diferença de até R$ 1).
+- [x] O acumulado compara só meses iguais, e a falta de um mês não aparece como queda.
+- [x] A comparação entre cidades usa o último mês que quase todas enviaram (32 de 33 até outubro de 2026).
+- [x] Receita e economia de cada medida são do mesmo ano.
+- [x] ISS por estabelecimento confere com o relatório E02-C.2B (R$ 9.681, 21º de 33).
+- [x] Estabelecimentos e pessoas ocupadas aparecem como aproximação, e não como contribuintes.
+- [x] O bloco da Visão da Prefeita mostra os mesmos números do módulo e avisa que a diferença não é meta.
+- [x] Nenhum alvo, cor de desempenho ou recomendação de tributo.
+- [ ] Cada PR aprovado por Rodrigo e conferido no site depois de publicado.

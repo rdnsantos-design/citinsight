@@ -40,7 +40,7 @@ from .models import (
     VinculoOperacionalEstrategico,
 )
 from .acompanhamento import router as acompanhamento_router
-from .arrecadacao import router as arrecadacao_router
+from .arrecadacao_s2 import router as arrecadacao_router
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router
 from .metas import router as metas_router

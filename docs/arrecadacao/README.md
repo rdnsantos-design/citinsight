@@ -1,6 +1,6 @@
 # Módulo de Arrecadação: documentação técnica da Sprint S0
 
-**Versão 1.0 · 26/12/2026 · Estado: plano homologado em 28/12/2026; Sprint S1 construída.** Base documental: os nove arquivos E01, E02-A, E02-B e E02-C (doc 03). As Sprints S2 a S5 seguem como plano.
+**Versão 1.0 · 26/12/2026 · Estado: plano homologado em 28/12/2026; Sprints S1 e S2 construídas.** Base documental: os nove arquivos E01, E02-A, E02-B e E02-C (doc 03). As Sprints S3 a S5 seguem como plano.
 
 O módulo de Arrecadação é o segundo dos três módulos do CitInsight (Gestão, Arrecadação e Cidadão). Ele compara a receita tributária de Joinville com a de cidades do mesmo porte, mostra a diferença e ajuda a investigar a causa. Metas, ações e cobranças continuam só em Gestão.
 
