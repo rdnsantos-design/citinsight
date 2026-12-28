@@ -103,6 +103,14 @@
 - [x] As 157 cidades estão nos dois arquivos, e os dados das 35 já publicadas são os mesmos.
 - [x] Cidade que não enviou o mês, ou cuja soma não bate com a declaração anual, fica fora com o motivo.
 - [x] No ano aberto, mês vazio ou repetido não é lido como receita (Londrina e Niterói, em 2026). As duas saem da comparação do acumulado de 2026, que passa de 32 para 30 das 33 cidades.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Simples Nacional e resumo dos casos
+
+- [x] O caso do ISS mostra o repasse do Simples de seis cidades ao lado do ISS total, sem posição e com os limites.
+- [x] O repasse não é subtraído do ISS total, na tela nem pela IA.
+- [x] A tabela no topo mostra cada caso com situação, um número com ano e mediana, e o próximo passo.
+- [x] A pergunta livre à IA vale só para o caso aberto, e a resposta não muda o caso.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
 
 ## A base está crescendo?
@@ -118,4 +126,4 @@
 - [x] A IA recebe a diretriz em toda pergunta da SEFAZ ou sobre arrecadação, e a resposta registra a versão.
 - [x] Os sete casos cumprem o contrato; caso fora dele não aparece.
 - [x] Os 12 testes da cláusula passam.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).

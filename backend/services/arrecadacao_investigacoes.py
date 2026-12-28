@@ -13,6 +13,8 @@ from .arrecadacao_complementos import PASTA_DADOS
 
 CAMINHO_TAXAS = PASTA_DADOS / "taxas_detalhe.json"
 CAMINHO_SETORES = PASTA_DADOS / "setores_economia.json"
+# Repasse mensal do Simples às cidades, copiado do demonstrativo do Banco do Brasil. Só seis cidades.
+CAMINHO_SIMPLES = PASTA_DADOS / "simples_nacional.json"
 # Textos dos casos, escritos e conferidos à mão. Os números saem dos outros arquivos.
 CAMINHO_CASOS = PASTA_DADOS / "investigacoes_arrecadacao.json"
 

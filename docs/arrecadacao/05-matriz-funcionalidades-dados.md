@@ -24,6 +24,7 @@
 | Receita sobre o PIB | IBGE | Pronto | PIB sai com cerca de dois anos de atraso | S2 |
 | Receita por estabelecimento ou pessoa ocupada | CEMPRE | Pronto | Aproximação, não contribuinte | S2 |
 | Alíquota informada de ISS | NFS-e | Parcial, na tela | 24 de 33 cidades no cadastro, 22 com lista em vigor; não prova a lei; quase nada cobre 2025 inteiro | S3 |
+| Repasse do Simples Nacional | Banco do Brasil | Parcial | 6 de 33 cidades, 2025. Copiado da tela; só janeiro de Joinville tem arquivo original. Não conciliado com a DCA | Investigações |
 | Alíquota informada no estado e no país | NFS-e | Pronto | 5.264 cidades com lista; 2.416 repetem a mesma alíquota | Investigações |
 | Alíquota legal com vigência | Leis municipais | Falta | Pesquisa lei a lei | S3 |
 | Valor e tipo das taxas | Leis municipais | Falta | Idem | S3 |

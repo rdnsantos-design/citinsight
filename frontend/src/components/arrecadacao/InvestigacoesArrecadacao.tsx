@@ -8,6 +8,7 @@ import {
   type ContratoCp01,
   type FiltrosArrecadacao,
   type Investigacoes,
+  type SimplesNacional,
   type SituacaoCaso,
 } from '../../services/arrecadacaoApi';
 import { OKRS_UPDATED_EVENT, carregarOkrs } from '../../data/okrsLocalStore';
@@ -203,63 +204,208 @@ const Certeza: React.FC<{ cp01: ContratoCp01 }> = ({ cp01 }) => {
   );
 };
 
-/** A IA explica o caso com o mesmo material da tela. Ela não muda a situação nem cria meta. */
-const ExplicacaoDaIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = ({
+/** Repasse do Simples ao lado do ISS total. São poucas cidades: valores lado a lado, sem posição. */
+const TabelaSimples: React.FC<{ dados: SimplesNacional; codigoIbge: string }> = ({
+  dados,
+  codigoIbge,
+}) => (
+  <div>
+    <h4 className="text-sm font-semibold text-slate-900">
+      O que vem das empresas do Simples Nacional, em {dados.cidades.length} cidades
+    </h4>
+    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+      No Simples, uma tabela do país define quanto a empresa paga, e não a lei da cidade. Por isso,
+      é a comparação mais próxima de regra igual que há hoje.
+    </p>
+    <div className="mt-3 overflow-x-auto">
+      <table className="w-full text-sm tabular-nums">
+        <thead>
+          <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+            <th className="py-2 pr-3 text-left font-medium">Por habitante, em {dados.ano}</th>
+            <th className="py-2 px-2 font-medium">Repasse do Simples</th>
+            <th className="py-2 pl-2 font-medium">ISS total</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+          {dados.cidades.map((c) => {
+            const destaque = c.codigo_ibge === codigoIbge ? 'font-semibold text-slate-900' : '';
+            return (
+              <tr key={c.codigo_ibge}>
+                <th className={`py-2 pr-3 text-left font-normal ${destaque}`}>
+                  {c.nome} ({c.uf})
+                </th>
+                <td className={`py-2 px-2 whitespace-nowrap ${destaque}`}>
+                  {moeda(c.repasse_por_habitante)}
+                </td>
+                <td className={`py-2 pl-2 whitespace-nowrap ${destaque}`}>
+                  {moeda(c.iss_por_habitante)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <ul className="mt-2 list-disc pl-5 space-y-1 text-xs text-slate-600 leading-relaxed">
+      {[...dados.limites, dados.conferencia].map((l) => (
+        <li key={l}>{l}</li>
+      ))}
+    </ul>
+  </div>
+);
+
+interface TrocaComIa {
+  pergunta: string;
+  resposta: string;
+  diretriz: string | null;
+}
+
+/** A IA fala do caso com o mesmo material da tela. Ela não muda a situação nem cria meta. */
+const PerguntaAIa: React.FC<{ caso: CasoArrecadacao; codigoIbge: string }> = ({
   caso,
   codigoIbge,
 }) => {
-  const [estado, setEstado] = useState<'parada' | 'buscando' | 'pronta' | 'falhou'>('parada');
+  const [trocas, setTrocas] = useState<TrocaComIa[]>([]);
   const [texto, setTexto] = useState('');
-  const [diretriz, setDiretriz] = useState<string | null>(null);
+  const [estado, setEstado] = useState<'parada' | 'buscando' | 'falhou'>('parada');
+  const buscando = estado === 'buscando';
 
-  const pedir = async () => {
+  const perguntar = async (rotulo: string, pergunta: string) => {
     setEstado('buscando');
     try {
       const resposta = await enviarPerguntaAssistente({
         cidade_ibge: codigoIbge,
         pasta_sigla: PASTA,
-        pergunta: `Explique em palavras simples a investigação "${caso.titulo}": o que se vê, o que tem indício, o que ainda não tem dado e o que fazer agora para saber mais.`,
+        pergunta,
+        historico: trocas.slice(-3).map(({ pergunta, resposta }) => ({ pergunta, resposta })),
       });
       // Sem a IA, o servidor devolve um resumo que não fala deste caso.
       if (resposta.modo !== 'LLM') throw new Error('sem IA');
-      setTexto(resposta.resposta);
-      setDiretriz(resposta.diretriz ?? null);
-      setEstado('pronta');
+      setTrocas((antes) => [
+        ...antes,
+        { pergunta: rotulo, resposta: resposta.resposta, diretriz: resposta.diretriz ?? null },
+      ]);
+      setTexto('');
+      setEstado('parada');
     } catch {
       setEstado('falhou');
     }
   };
 
+  const enviar = (evento: React.FormEvent) => {
+    evento.preventDefault();
+    const pergunta = texto.trim();
+    if (pergunta.length < 3 || buscando) return;
+    void perguntar(pergunta, `Sobre a investigação "${caso.titulo}": ${pergunta}`);
+  };
+
   return (
-    <div className="space-y-2">
-      {estado !== 'pronta' && (
-        <button
-          type="button"
-          onClick={() => void pedir()}
-          disabled={estado === 'buscando'}
-          className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-60"
-        >
-          {estado === 'buscando' ? 'A IA está lendo o caso...' : 'Pedir explicação à IA'}
-        </button>
-      )}
-      <div aria-live="polite">
+    <div>
+      <h4 className="text-sm font-semibold text-slate-900">Pergunte à IA sobre este caso</h4>
+      <div aria-live="polite" className="space-y-3">
+        {trocas.map((t, i) => (
+          <div key={i} className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+            <p className="text-sm font-medium text-slate-900">{t.pergunta}</p>
+            <p className="mt-1.5 text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+              {t.resposta.replace(/\*\*/g, '')}
+            </p>
+            <p className="mt-2 text-xs text-slate-500">
+              Escrito pela IA. Ela não decide nem muda o caso.
+              {t.diretriz && ` Recebeu a diretriz ${t.diretriz} do módulo.`}
+            </p>
+          </div>
+        ))}
         {estado === 'falhou' && (
-          <p className="text-xs text-amber-800">
+          <p className="mt-3 text-xs text-amber-800">
             A IA não respondeu agora. O caso acima continua valendo sem ela.
           </p>
         )}
-        {estado === 'pronta' && (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-            <p className="text-xs font-medium text-slate-500">
-              Explicação escrita pela IA. Ela não decide nem muda o caso.
-              {diretriz && ` Recebeu a diretriz ${diretriz} do módulo.`}
-            </p>
-            <p className="mt-1.5 text-sm text-slate-800 leading-relaxed whitespace-pre-line">
-              {texto.replace(/\*\*/g, '')}
-            </p>
-          </div>
-        )}
       </div>
+      <form onSubmit={enviar} className="mt-3 flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          maxLength={500}
+          aria-label="Sua pergunta sobre este caso"
+          placeholder="Escreva a sua pergunta"
+          className="flex-1 min-w-0 px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-teal-700"
+        />
+        <button
+          type="submit"
+          disabled={buscando || texto.trim().length < 3}
+          className="px-3.5 py-2 text-sm font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+        >
+          {buscando ? 'A IA está lendo o caso...' : 'Perguntar'}
+        </button>
+      </form>
+      {trocas.length === 0 && (
+        <button
+          type="button"
+          disabled={buscando}
+          onClick={() =>
+            void perguntar(
+              'Explique este caso em palavras simples',
+              `Explique em palavras simples a investigação "${caso.titulo}": o que se vê, o que tem indício, o que ainda não tem dado e o que fazer agora para saber mais.`
+            )
+          }
+          className="mt-2 text-xs text-teal-800 underline disabled:opacity-60"
+        >
+          Ou peça uma explicação do caso
+        </button>
+      )}
+    </div>
+  );
+};
+
+// O número que dá nome ao caso, quando não é o primeiro da lista.
+const NUMERO_DO_RESUMO: Record<string, string> = { iss: 'ISS por empresa, de todos os setores' };
+
+/** Um caso por linha: a situação, um número e o próximo passo. */
+const ResumoDosCasos: React.FC<{
+  dados: Investigacoes;
+  onAbrir: (id: string) => void;
+}> = ({ dados, onAbrir }) => {
+  const oQueSeVe = (caso: CasoArrecadacao) => {
+    if (caso.id === 'aliquotas' && dados.aliquotas_a_rever) {
+      return `${dados.aliquotas_a_rever.servicos.length} serviços com alíquota bem abaixo do país`;
+    }
+    const n = caso.numeros.find((x) => x.nome === NUMERO_DO_RESUMO[caso.id]) ?? caso.numeros[0];
+    if (!n) return 'Sem dado';
+    return `${n.nome} (${n.ano}): ${valorDoNumero(n.unidade, n.valor)}, contra ${valorDoNumero(n.unidade, n.mediana)} na mediana`;
+  };
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full min-w-[44rem] text-sm">
+        <thead>
+          <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
+            <th className="py-2 pr-3 font-medium">Caso</th>
+            <th className="py-2 px-3 font-medium">Situação</th>
+            <th className="py-2 px-3 font-medium">O que se vê</th>
+            <th className="py-2 pl-3 font-medium">Próximo passo</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100 align-top text-slate-700">
+          {dados.casos.map((caso) => (
+            <tr key={caso.id}>
+              <th className="py-2.5 pr-3 text-left font-normal w-[22%]">
+                <button
+                  type="button"
+                  onClick={() => onAbrir(caso.id)}
+                  className="text-left font-medium text-teal-800 underline"
+                >
+                  {caso.titulo}
+                </button>
+              </th>
+              <td className="py-2.5 px-3">
+                <Etiqueta situacao={caso.situacao} />
+              </td>
+              <td className="py-2.5 px-3 w-[28%]">{oQueSeVe(caso)}</td>
+              <td className="py-2.5 pl-3">{caso.proximo_passo}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };
@@ -268,17 +414,29 @@ const Caso: React.FC<{
   caso: CasoArrecadacao;
   cidade: Investigacoes['cidade'];
   aRever: AliquotasARever | null;
+  simples: SimplesNacional | null;
+  aberto: boolean;
+  onAlternar: () => void;
   metaExistente: string | null;
   podeCriar: boolean;
   onPrepararMeta: () => void;
-}> = ({ caso, cidade, aRever, metaExistente, podeCriar, onPrepararMeta }) => {
-  const [aberto, setAberto] = useState(false);
+}> = ({
+  caso,
+  cidade,
+  aRever,
+  simples,
+  aberto,
+  onAlternar,
+  metaExistente,
+  podeCriar,
+  onPrepararMeta,
+}) => {
   return (
-    <section className={CARTAO}>
+    <section id={`caso-${caso.id}`} className={`${CARTAO} scroll-mt-20`}>
       <button
         type="button"
         aria-expanded={aberto}
-        onClick={() => setAberto((v) => !v)}
+        onClick={onAlternar}
         className="w-full flex items-start justify-between gap-4 text-left"
       >
         <span className="space-y-1.5">
@@ -301,6 +459,9 @@ const Caso: React.FC<{
         <div className="mt-5 space-y-6 border-t border-slate-200 pt-5">
           <Numeros caso={caso} cidade={cidade.nome} />
           {caso.id === 'aliquotas' && aRever && <TabelaARever dados={aRever} cidade={cidade.nome} />}
+          {caso.id === 'iss' && simples && (
+            <TabelaSimples dados={simples} codigoIbge={cidade.codigo_ibge} />
+          )}
 
           <div>
             <h4 className="text-sm font-semibold text-slate-900">O que pode explicar</h4>
@@ -385,7 +546,7 @@ const Caso: React.FC<{
             </p>
           )}
 
-          <ExplicacaoDaIa caso={caso} codigoIbge={cidade.codigo_ibge} />
+          <PerguntaAIa caso={caso} codigoIbge={cidade.codigo_ibge} />
 
           {caso.meta && (
             <div className="border-t border-slate-200 pt-4">
@@ -424,6 +585,12 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
   const { podeEditar } = useEstadoMetas();
   const [okrs, setOkrs] = useState(() => carregarOkrs());
   const [preparando, setPreparando] = useState<CasoArrecadacao | null>(null);
+  const [abertos, setAbertos] = useState<string[]>([]);
+
+  const abrir = (id: string) => {
+    setAbertos((antes) => (antes.includes(id) ? antes : [...antes, id]));
+    document.getElementById(`caso-${id}`)?.scrollIntoView({ block: 'start' });
+  };
 
   useEffect(() => {
     const atualizar = () => setOkrs(carregarOkrs());
@@ -451,20 +618,24 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
           foco é processo, gestão, treinamento e ferramenta; mudar a regra do imposto é estudo complementar.
           A diferença para a mediana não é dinheiro garantido.
         </p>
-        <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-          {(Object.keys(SITUACOES) as SituacaoCaso[]).map((id) => {
-            const total = casos.filter((c) => c.situacao === id).length;
-            return (
-              <div key={id} className="text-xs text-slate-600">
-                <dt className="flex items-center gap-2">
-                  <Etiqueta situacao={id} />
-                  <span>{total === 1 ? '1 caso' : `${total} casos`}</span>
-                </dt>
-                <dd className="mt-1">{SITUACOES[id].explica}</dd>
-              </div>
-            );
-          })}
-        </dl>
+        <ResumoDosCasos dados={dados} onAbrir={abrir} />
+        <details className="mt-4 text-xs text-slate-600">
+          <summary className="cursor-pointer">O que quer dizer cada situação</summary>
+          <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+            {(Object.keys(SITUACOES) as SituacaoCaso[]).map((id) => {
+              const total = casos.filter((c) => c.situacao === id).length;
+              return (
+                <div key={id} className="text-xs text-slate-600">
+                  <dt className="flex items-center gap-2">
+                    <Etiqueta situacao={id} />
+                    <span>{total === 1 ? '1 caso' : `${total} casos`}</span>
+                  </dt>
+                  <dd className="mt-1">{SITUACOES[id].explica}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </details>
       </section>
 
       {casos.map((caso) => (
@@ -473,6 +644,13 @@ export const InvestigacoesArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }>
           caso={caso}
           cidade={cidade}
           aRever={dados.aliquotas_a_rever}
+          simples={dados.simples_nacional ?? null}
+          aberto={abertos.includes(caso.id)}
+          onAlternar={() =>
+            setAbertos((antes) =>
+              antes.includes(caso.id) ? antes.filter((id) => id !== caso.id) : [...antes, caso.id]
+            )
+          }
           metaExistente={
             okrs.find((o) => o.indicadorOrigem === nomeDaInvestigacao(caso))?.objetivo ?? null
           }

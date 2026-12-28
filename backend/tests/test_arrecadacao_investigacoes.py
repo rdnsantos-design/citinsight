@@ -9,10 +9,12 @@ from unittest.mock import patch
 from backend.arrecadacao_investigacoes import CAMINHO_CASOS, casos_para_ia
 from backend.services.arrecadacao_complementos import ler
 from backend.services.arrecadacao_investigacoes import (
+    CAMINHO_SIMPLES,
     CAMINHO_TAXAS,
     extrair_taxas_do_ano,
     extrair_taxas_do_mes,
 )
+from backend.services.clausula_cp01 import conferir_lote
 from backend.tests.test_arrecadacao_api import TestArrecadacaoApi
 
 JOINVILLE = "4209102"
@@ -184,6 +186,39 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
         linhas = self._get("base", codigo_base="3306305")["linhas"]
         self.assertTrue(all(linha["fim"] is None and linha["valor"] is None for linha in linhas))
 
+    def test_simples_nacional_compara_seis_cidades_sem_posicao(self) -> None:
+        simples = self._get("investigacoes")["simples_nacional"]
+        por_cidade = {c["codigo_ibge"]: c for c in simples["cidades"]}
+        self.assertEqual((simples["ano"], len(por_cidade)), (2025, 6))
+        joinville = por_cidade.pop(JOINVILLE)
+        self.assertEqual(joinville["repasse"], 167424002.47)
+        self.assertEqual(joinville["repasse_por_habitante"], 251.94)
+        self.assertNotIn("posicao", joinville)
+        # O texto do caso do ISS depende destas duas leituras.
+        self.assertTrue(
+            all(c["repasse_por_habitante"] < 251.94 for c in por_cidade.values())
+        )
+        acima = [
+            c for c in por_cidade.values() if c["iss_por_habitante"] > joinville["iss_por_habitante"]
+        ]
+        self.assertEqual(len(acima), 3)
+
+    def test_simples_nacional_tem_doze_meses_sem_repeticao(self) -> None:
+        documento = ler(CAMINHO_SIMPLES)
+        self.assertTrue(documento["limites"])
+        registros = [
+            {
+                "periodo": f"{codigo}/{mes}",
+                "ano": int(mes[:4]),
+                "conteudo": valor,
+                "fonte": documento["fontes"]["BB_DAF"]["url"],
+            }
+            for codigo, meses in documento["cidades"].items()
+            for mes, valor in meses.items()
+        ]
+        periodos = [f"{c}/2025-{m:02d}" for c in documento["cidades"] for m in range(1, 13)]
+        self.assertEqual(conferir_lote(registros, 2025, periodos), [])
+
     def test_textos_dizem_pastas_e_nao_recomendam(self) -> None:
         textos = json.dumps(ler(CAMINHO_CASOS), ensure_ascii=False).lower()
         for termo in ("secretaria", "recomend", "deve aumentar", "deve reduzir"):
@@ -194,6 +229,7 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
             casos = casos_para_ia(db)
         self.assertEqual(len(casos["casos"]), 7)
         self.assertTrue(all("meta" not in c for c in casos["casos"]))
+        self.assertEqual(len(casos["simples_nacional"]["cidades"]), 6)
 
         pergunta = {"cidade_ibge": JOINVILLE, "pergunta": "Explique o caso das taxas"}
         with (
