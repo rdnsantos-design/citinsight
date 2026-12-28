@@ -72,7 +72,7 @@ export async function verificarSaudeApi(): Promise<ApiHealthStatus> {
   }
 }
 
-export async function listarMunicipiosApi(anoBase = 2024): Promise<ApiMunicipio[]> {
+export async function listarMunicipiosApi(anoBase = 2025): Promise<ApiMunicipio[]> {
   return fetchJson<ApiMunicipio[]>(`/api/v1/municipios?ano_base=${anoBase}`);
 }
 
@@ -141,7 +141,7 @@ export interface ApiAuditoriaOnda1 {
   bases: ApiBaseAuditoria[];
 }
 
-export async function obterAuditoriaOnda1Api(anoBase = 2024): Promise<ApiAuditoriaOnda1> {
+export async function obterAuditoriaOnda1Api(anoBase = 2025): Promise<ApiAuditoriaOnda1> {
   return fetchJson<ApiAuditoriaOnda1>(`/api/v1/auditoria/onda1?ano_base=${anoBase}`);
 }
 
@@ -209,7 +209,7 @@ export async function getBenchmarkFaixaPopulacional(params?: {
     codigo_base: params?.codigoBase ?? '4209102',
     pop_min: String(params?.popMin ?? 500000),
     pop_max: String(params?.popMax ?? 1000000),
-    ano_base: String(params?.anoBase ?? 2024),
+    ano_base: String(params?.anoBase ?? 2025),
   });
   return fetchJson<ApiBenchmarkFaixaResponse>(
     `/api/v1/benchmark/faixa-populacional?${query.toString()}`

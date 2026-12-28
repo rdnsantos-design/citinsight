@@ -307,7 +307,7 @@ def seed_municipios(db: Session) -> None:
                 db,
                 codigo_ibge=cod,
                 ano_base=ANO_BASE_POPULACAO_PADRAO,
-                populacao=int(item["populacao_2024"]),
+                populacao=int(item["populacao_ibge"]),
                 fonte=FONTE_POPULACAO_PADRAO,
             )
 

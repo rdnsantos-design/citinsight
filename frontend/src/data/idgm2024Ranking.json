@@ -1,0 +1,607 @@
+{
+ "fonte": "Macroplan — Desafios da Gestão Municipal (DGM 2024), tabela \"O Ranking de 2024\"",
+ "anoDados": 2023,
+ "escala": "0 a 1",
+ "cidades": [
+  {
+   "posicao": 1,
+   "nome": "Maringá",
+   "uf": "PR",
+   "nota": 0.765
+  },
+  {
+   "posicao": 2,
+   "nome": "Franca",
+   "uf": "SP",
+   "nota": 0.722
+  },
+  {
+   "posicao": 3,
+   "nome": "Jundiaí",
+   "uf": "SP",
+   "nota": 0.721
+  },
+  {
+   "posicao": 4,
+   "nome": "Uberlândia",
+   "uf": "MG",
+   "nota": 0.72
+  },
+  {
+   "posicao": 5,
+   "nome": "Curitiba",
+   "uf": "PR",
+   "nota": 0.718
+  },
+  {
+   "posicao": 6,
+   "nome": "Cascavel",
+   "uf": "PR",
+   "nota": 0.714
+  },
+  {
+   "posicao": 7,
+   "nome": "São José dos Campos",
+   "uf": "SP",
+   "nota": 0.713
+  },
+  {
+   "posicao": 8,
+   "nome": "Piracicaba",
+   "uf": "SP",
+   "nota": 0.71
+  },
+  {
+   "posicao": 9,
+   "nome": "São José do Rio Preto",
+   "uf": "SP",
+   "nota": 0.706
+  },
+  {
+   "posicao": 10,
+   "nome": "Barueri",
+   "uf": "SP",
+   "nota": 0.7
+  },
+  {
+   "posicao": 11,
+   "nome": "Santos",
+   "uf": "SP",
+   "nota": 0.697
+  },
+  {
+   "posicao": 12,
+   "nome": "Belo Horizonte",
+   "uf": "MG",
+   "nota": 0.696
+  },
+  {
+   "posicao": 13,
+   "nome": "Ribeirão Preto",
+   "uf": "SP",
+   "nota": 0.695
+  },
+  {
+   "posicao": 13,
+   "nome": "São Paulo",
+   "uf": "SP",
+   "nota": 0.695
+  },
+  {
+   "posicao": 15,
+   "nome": "Sorocaba",
+   "uf": "SP",
+   "nota": 0.694
+  },
+  {
+   "posicao": 16,
+   "nome": "São Bernardo do Campo",
+   "uf": "SP",
+   "nota": 0.692
+  },
+  {
+   "posicao": 17,
+   "nome": "Campinas",
+   "uf": "SP",
+   "nota": 0.687
+  },
+  {
+   "posicao": 18,
+   "nome": "Londrina",
+   "uf": "PR",
+   "nota": 0.686
+  },
+  {
+   "posicao": 19,
+   "nome": "São José dos Pinhais",
+   "uf": "PR",
+   "nota": 0.685
+  },
+  {
+   "posicao": 20,
+   "nome": "Vitória",
+   "uf": "ES",
+   "nota": 0.683
+  },
+  {
+   "posicao": 21,
+   "nome": "Florianópolis",
+   "uf": "SC",
+   "nota": 0.682
+  },
+  {
+   "posicao": 22,
+   "nome": "Joinville",
+   "uf": "SC",
+   "nota": 0.681
+  },
+  {
+   "posicao": 23,
+   "nome": "Santo André",
+   "uf": "SP",
+   "nota": 0.68
+  },
+  {
+   "posicao": 24,
+   "nome": "Taubaté",
+   "uf": "SP",
+   "nota": 0.672
+  },
+  {
+   "posicao": 25,
+   "nome": "Blumenau",
+   "uf": "SC",
+   "nota": 0.671
+  },
+  {
+   "posicao": 25,
+   "nome": "Limeira",
+   "uf": "SP",
+   "nota": 0.671
+  },
+  {
+   "posicao": 27,
+   "nome": "Goiânia",
+   "uf": "GO",
+   "nota": 0.663
+  },
+  {
+   "posicao": 28,
+   "nome": "Montes Claros",
+   "uf": "MG",
+   "nota": 0.662
+  },
+  {
+   "posicao": 28,
+   "nome": "Palmas",
+   "uf": "TO",
+   "nota": 0.662
+  },
+  {
+   "posicao": 30,
+   "nome": "Diadema",
+   "uf": "SP",
+   "nota": 0.658
+  },
+  {
+   "posicao": 31,
+   "nome": "Sumaré",
+   "uf": "SP",
+   "nota": 0.653
+  },
+  {
+   "posicao": 32,
+   "nome": "Praia Grande",
+   "uf": "SP",
+   "nota": 0.652
+  },
+  {
+   "posicao": 32,
+   "nome": "Suzano",
+   "uf": "SP",
+   "nota": 0.652
+  },
+  {
+   "posicao": 34,
+   "nome": "Contagem",
+   "uf": "MG",
+   "nota": 0.646
+  },
+  {
+   "posicao": 34,
+   "nome": "Mauá",
+   "uf": "SP",
+   "nota": 0.646
+  },
+  {
+   "posicao": 36,
+   "nome": "Foz do Iguaçu",
+   "uf": "PR",
+   "nota": 0.645
+  },
+  {
+   "posicao": 36,
+   "nome": "Ponta Grossa",
+   "uf": "PR",
+   "nota": 0.645
+  },
+  {
+   "posicao": 36,
+   "nome": "Rio de Janeiro",
+   "uf": "RJ",
+   "nota": 0.645
+  },
+  {
+   "posicao": 39,
+   "nome": "Caxias do Sul",
+   "uf": "RS",
+   "nota": 0.644
+  },
+  {
+   "posicao": 39,
+   "nome": "Uberaba",
+   "uf": "MG",
+   "nota": 0.644
+  },
+  {
+   "posicao": 41,
+   "nome": "Taboão da Serra",
+   "uf": "SP",
+   "nota": 0.64
+  },
+  {
+   "posicao": 42,
+   "nome": "Bauru",
+   "uf": "SP",
+   "nota": 0.638
+  },
+  {
+   "posicao": 43,
+   "nome": "Mogi das Cruzes",
+   "uf": "SP",
+   "nota": 0.637
+  },
+  {
+   "posicao": 44,
+   "nome": "Niterói",
+   "uf": "RJ",
+   "nota": 0.636
+  },
+  {
+   "posicao": 45,
+   "nome": "Betim",
+   "uf": "MG",
+   "nota": 0.631
+  },
+  {
+   "posicao": 46,
+   "nome": "Campo Grande",
+   "uf": "MS",
+   "nota": 0.63
+  },
+  {
+   "posicao": 46,
+   "nome": "Vila Velha",
+   "uf": "ES",
+   "nota": 0.63
+  },
+  {
+   "posicao": 48,
+   "nome": "Porto Alegre",
+   "uf": "RS",
+   "nota": 0.628
+  },
+  {
+   "posicao": 49,
+   "nome": "Petrolina",
+   "uf": "PE",
+   "nota": 0.622
+  },
+  {
+   "posicao": 50,
+   "nome": "Petrópolis",
+   "uf": "RJ",
+   "nota": 0.62
+  },
+  {
+   "posicao": 51,
+   "nome": "Fortaleza",
+   "uf": "CE",
+   "nota": 0.606
+  },
+  {
+   "posicao": 52,
+   "nome": "Osasco",
+   "uf": "SP",
+   "nota": 0.605
+  },
+  {
+   "posicao": 53,
+   "nome": "Campina Grande",
+   "uf": "PB",
+   "nota": 0.603
+  },
+  {
+   "posicao": 53,
+   "nome": "Serra",
+   "uf": "ES",
+   "nota": 0.603
+  },
+  {
+   "posicao": 55,
+   "nome": "Ribeirão das Neves",
+   "uf": "MG",
+   "nota": 0.6
+  },
+  {
+   "posicao": 56,
+   "nome": "Cuiabá",
+   "uf": "MT",
+   "nota": 0.596
+  },
+  {
+   "posicao": 57,
+   "nome": "Guarulhos",
+   "uf": "SP",
+   "nota": 0.593
+  },
+  {
+   "posicao": 58,
+   "nome": "Juiz de Fora",
+   "uf": "MG",
+   "nota": 0.589
+  },
+  {
+   "posicao": 59,
+   "nome": "Anápolis",
+   "uf": "GO",
+   "nota": 0.585
+  },
+  {
+   "posicao": 60,
+   "nome": "São Vicente",
+   "uf": "SP",
+   "nota": 0.583
+  },
+  {
+   "posicao": 61,
+   "nome": "Boa Vista",
+   "uf": "RR",
+   "nota": 0.582
+  },
+  {
+   "posicao": 62,
+   "nome": "Caucaia",
+   "uf": "CE",
+   "nota": 0.581
+  },
+  {
+   "posicao": 62,
+   "nome": "Cotia",
+   "uf": "SP",
+   "nota": 0.581
+  },
+  {
+   "posicao": 64,
+   "nome": "Recife",
+   "uf": "PE",
+   "nota": 0.579
+  },
+  {
+   "posicao": 65,
+   "nome": "Itaquaquecetuba",
+   "uf": "SP",
+   "nota": 0.577
+  },
+  {
+   "posicao": 65,
+   "nome": "João Pessoa",
+   "uf": "PB",
+   "nota": 0.577
+  },
+  {
+   "posicao": 67,
+   "nome": "Vitória da Conquista",
+   "uf": "BA",
+   "nota": 0.576
+  },
+  {
+   "posicao": 68,
+   "nome": "Pelotas",
+   "uf": "RS",
+   "nota": 0.575
+  },
+  {
+   "posicao": 69,
+   "nome": "Caruaru",
+   "uf": "PE",
+   "nota": 0.573
+  },
+  {
+   "posicao": 70,
+   "nome": "Canoas",
+   "uf": "RS",
+   "nota": 0.57
+  },
+  {
+   "posicao": 71,
+   "nome": "Guarujá",
+   "uf": "SP",
+   "nota": 0.568
+  },
+  {
+   "posicao": 72,
+   "nome": "Carapicuíba",
+   "uf": "SP",
+   "nota": 0.563
+  },
+  {
+   "posicao": 73,
+   "nome": "Natal",
+   "uf": "RN",
+   "nota": 0.562
+  },
+  {
+   "posicao": 74,
+   "nome": "Teresina",
+   "uf": "PI",
+   "nota": 0.561
+  },
+  {
+   "posicao": 75,
+   "nome": "Aracaju",
+   "uf": "SE",
+   "nota": 0.56
+  },
+  {
+   "posicao": 76,
+   "nome": "Aparecida de Goiânia",
+   "uf": "GO",
+   "nota": 0.553
+  },
+  {
+   "posicao": 77,
+   "nome": "Juazeiro do Norte",
+   "uf": "CE",
+   "nota": 0.552
+  },
+  {
+   "posicao": 78,
+   "nome": "Salvador",
+   "uf": "BA",
+   "nota": 0.545
+  },
+  {
+   "posicao": 79,
+   "nome": "Cariacica",
+   "uf": "ES",
+   "nota": 0.541
+  },
+  {
+   "posicao": 80,
+   "nome": "Paulista",
+   "uf": "PE",
+   "nota": 0.536
+  },
+  {
+   "posicao": 81,
+   "nome": "São Luís",
+   "uf": "MA",
+   "nota": 0.53
+  },
+  {
+   "posicao": 82,
+   "nome": "Campos dos Goytacazes",
+   "uf": "RJ",
+   "nota": 0.527
+  },
+  {
+   "posicao": 83,
+   "nome": "Olinda",
+   "uf": "PE",
+   "nota": 0.526
+  },
+  {
+   "posicao": 84,
+   "nome": "Várzea Grande",
+   "uf": "MT",
+   "nota": 0.521
+  },
+  {
+   "posicao": 85,
+   "nome": "Manaus",
+   "uf": "AM",
+   "nota": 0.518
+  },
+  {
+   "posicao": 86,
+   "nome": "Camaçari",
+   "uf": "BA",
+   "nota": 0.511
+  },
+  {
+   "posicao": 87,
+   "nome": "Feira de Santana",
+   "uf": "BA",
+   "nota": 0.504
+  },
+  {
+   "posicao": 88,
+   "nome": "Ananindeua",
+   "uf": "PA",
+   "nota": 0.498
+  },
+  {
+   "posicao": 89,
+   "nome": "Rio Branco",
+   "uf": "AC",
+   "nota": 0.497
+  },
+  {
+   "posicao": 90,
+   "nome": "Jaboatão dos Guararapes",
+   "uf": "PE",
+   "nota": 0.494
+  },
+  {
+   "posicao": 91,
+   "nome": "Belém",
+   "uf": "PA",
+   "nota": 0.493
+  },
+  {
+   "posicao": 92,
+   "nome": "São Gonçalo",
+   "uf": "RJ",
+   "nota": 0.492
+  },
+  {
+   "posicao": 93,
+   "nome": "Maceió",
+   "uf": "AL",
+   "nota": 0.489
+  },
+  {
+   "posicao": 94,
+   "nome": "Santarém",
+   "uf": "PA",
+   "nota": 0.487
+  },
+  {
+   "posicao": 95,
+   "nome": "São João de Meriti",
+   "uf": "RJ",
+   "nota": 0.486
+  },
+  {
+   "posicao": 96,
+   "nome": "Nova Iguaçu",
+   "uf": "RJ",
+   "nota": 0.468
+  },
+  {
+   "posicao": 97,
+   "nome": "Porto Velho",
+   "uf": "RO",
+   "nota": 0.464
+  },
+  {
+   "posicao": 98,
+   "nome": "Belford Roxo",
+   "uf": "RJ",
+   "nota": 0.456
+  },
+  {
+   "posicao": 99,
+   "nome": "Duque de Caxias",
+   "uf": "RJ",
+   "nota": 0.416
+  },
+  {
+   "posicao": 100,
+   "nome": "Macapá",
+   "uf": "AP",
+   "nota": 0.403
+  }
+ ]
+}

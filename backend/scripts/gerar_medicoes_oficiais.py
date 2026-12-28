@@ -20,7 +20,8 @@ from typing import Any
 
 import openpyxl
 
-from backend.services.benchmark import MUNICIPIOS_PUBLICOS_SEED
+from backend.scripts.gerar_medicoes_clp import incorporar_clp
+from backend.services.benchmark import ANO_BASE_POPULACAO_PADRAO, MUNICIPIOS_PUBLICOS_SEED
 from backend.services.dados_oficiais import CAMINHO_MEDICOES_OFICIAIS
 from backend.services.etl.ibge_siconfi import executar_coleta_ibge_siconfi
 
@@ -28,7 +29,7 @@ ANO_SICONFI = 2023
 CICLOS_IDEB = (2019, 2021, 2023, 2025)
 URL_SICONFI = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
 URL_IDEB = "https://download.inep.gov.br/ideb/resultados/"
-POPULACAO = "população IBGE 2024"
+POPULACAO = f"população IBGE {ANO_BASE_POPULACAO_PADRAO}"
 
 COLUNAS_SICONFI = {
     "RECEITA_ORCAMENTARIA_PER_CAPITA": (
@@ -114,6 +115,7 @@ def main() -> None:
         "fontes": fontes,
         "medicoes": medicoes,
     }
+    incorporar_clp(documento)
     CAMINHO_MEDICOES_OFICIAIS.write_text(
         json.dumps(documento, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )

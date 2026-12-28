@@ -11,6 +11,7 @@ import {
   Target,
   X,
 } from 'lucide-react';
+import { POPULACAO_JOINVILLE } from '../data/citinsightData';
 
 export type NavSection =
   | 'prefeita'
@@ -93,7 +94,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <p className="text-xs font-medium text-slate-500">Prefeitura de Joinville</p>
         <p className="mt-0.5 text-sm font-semibold text-slate-900">Código IBGE 4209102</p>
         <p className="mt-1 text-xs text-slate-500 tabular-nums">
-          654.888 hab · {totalMunicipios} municípios públicos
+          {POPULACAO_JOINVILLE.toLocaleString('pt-BR')} hab · {totalMunicipios} municípios públicos
         </p>
       </div>
 
@@ -156,7 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="px-3 text-[11px] text-slate-500 space-y-0.5">
           <p className="font-medium text-slate-600">Apenas Dados Públicos/Abertos</p>
           <p className="leading-relaxed">
-            IBGE (Tab. 6579) · Siconfi · SNIS · Inep · DataSUS · TCE-SC · Anatel · RedeSIM
+            IBGE (Tab. 6579) · Siconfi · SNIS · Inep · DataSUS · Transparência · Anatel · RedeSIM
           </p>
         </div>
       </div>

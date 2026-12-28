@@ -317,7 +317,7 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Jucesc / RedeSim",
-   "observacao": "As fontes divergem: 41,7 horas no CLP, 1,5 dia (cerca de 36 horas) no CSC e 14,5 horas em outra tabela do sistema. Conferir antes de decidir."
+   "observacao": "As fontes divergem: 41,7 horas no CLP 2025 e 1,5 dia (cerca de 36 horas) no CSC. O CLP 2026 traz 23,8 horas, de 2025. Conferir antes de decidir."
   },
   {
    "assunto": "Praças e Parques em Áreas Urbanas",
@@ -1631,7 +1631,7 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "O CLP usa 97,3%; outra tabela do sistema mostra 76,1%. Conferir."
+   "observacao": "O CLP 2025 usa 97,3%; o CLP 2026 traz 95,0%, de 2025."
   },
   {
    "assunto": "Pré-natal com 7 ou mais consultas",

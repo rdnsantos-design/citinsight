@@ -162,7 +162,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
             }}
             className="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-teal-600"
           >
-            <option value="500000-1000000">Faixa 500 mil – 1 milhão hab. (IBGE 2024)</option>
+            <option value="500000-1000000">Faixa 500 mil – 1 milhão hab. (IBGE {ANO_BASE_IBGE_PADRAO})</option>
             <option value="350000-1000000">Faixa 350 mil – 1 milhão hab. (incl. Sul)</option>
             <option value="0-5000000">Todos os {municipios.length} municípios no banco</option>
           </select>
@@ -430,7 +430,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
               </p>
               <p className="leading-relaxed">
                 Estatísticas fiscais (<strong>Siconfi DCA</strong>: Receita, Despesa e Investimento
-                per capita) e base populacional (<strong>IBGE Tabela 6579 · 2024</strong>) possuem
+                per capita) e base populacional (<strong>IBGE Tabela 6579 · {ANO_BASE_IBGE_PADRAO}</strong>) possuem
                 cobertura integral das <strong>{municipiosFaixa.length} cidades</strong> na faixa
                 selecionada, permitindo citar média, mediana, posição e percentil sem viés amostral.
               </p>
@@ -442,11 +442,9 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
                 Ressalvas obrigatórias (transparência metodológica)
               </p>
               <p className="leading-relaxed">
-                Indicadores de <strong>SNIS, Inep/IDEB, DataSUS, Anatel e RedeSIM</strong> cobrem
-                atualmente os municípios-âncora iniciais (exibir sempre o{' '}
-                <span className="font-mono">n/N</span> ao citar). O{' '}
-                <strong>TCE-SC</strong> tem escopo estritamente estadual (nulo fora de SC) e anos
-                sem publicação oficial (como IDEB em anos pares) nunca são estimados ou zerados.
+                Saneamento, atenção primária, transparência, Anatel e RedeSIM vêm da planilha oficial do{' '}
+                <strong>CLP 2026</strong>, que republica as fontes. Exibir sempre o{' '}
+                <span className="font-mono">n/N</span> ao citar. Anos sem publicação oficial (como IDEB em anos pares) nunca são estimados ou zerados.
               </p>
             </div>
           </div>

@@ -58,10 +58,10 @@ def _benchmark_faixa_seed() -> dict:
             "nome": item["nome"],
             "uf": item["uf"],
             "is_principal": item["is_principal"],
-            "populacao_ibge": item["populacao_2024"],
+            "populacao_ibge": item["populacao_ibge"],
         }
         for item in MUNICIPIOS_PUBLICOS_SEED
-        if 500_000 <= int(item["populacao_2024"]) <= 1_000_000
+        if 500_000 <= int(item["populacao_ibge"]) <= 1_000_000
     ]
     medicoes_por_indicador: dict[str, dict[str, float | None]] = {}
     for item in MUNICIPIOS_PUBLICOS_SEED:

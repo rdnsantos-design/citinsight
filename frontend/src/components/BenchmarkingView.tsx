@@ -60,7 +60,7 @@ const MATRIX_COLUMNS: Array<{
   { field: 'coleta_esgoto_pct', label: 'Esgoto (%)', align: 'right', metricKey: 'coleta_esgoto_pct' },
   { field: 'ideb_anos_iniciais', label: 'IDEB Inic.', align: 'right', metricKey: 'ideb_anos_iniciais' },
   { field: 'cobertura_atencao_basica_pct', label: 'Aten. Bás.', align: 'right', metricKey: 'cobertura_atencao_basica_pct' },
-  { field: 'indice_transparencia_tcesc', label: 'TCE-SC', align: 'right', metricKey: 'indice_transparencia_tcesc' },
+  { field: 'indice_transparencia_tcesc', label: 'Transp.', align: 'right', metricKey: 'indice_transparencia_tcesc' },
   { field: 'pct_despesa_ti_126', label: 'TI 126 (%)', align: 'right', metricKey: 'pct_despesa_ti_126' },
   { field: 'banda_larga_fixa_scm_100hab', label: 'SCM/100', align: 'right', metricKey: 'banda_larga_fixa_scm_100hab' },
   { field: 'tempo_abertura_empresas_horas', label: 'RedeSIM (h)', align: 'right', metricKey: 'tempo_abertura_empresas_horas' },

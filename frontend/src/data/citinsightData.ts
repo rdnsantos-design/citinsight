@@ -4,7 +4,7 @@ import type { ApiMedicao, ApiMunicipio } from '../services/api';
 export type TorreId = 'torre1' | 'torre2';
 export type OkrStatus = 'no_prazo' | 'atencao' | 'critico';
 
-export const ANO_BASE_IBGE_PADRAO = 2024;
+export const ANO_BASE_IBGE_PADRAO = 2025;
 export const FAIXA_POP_MIN_PADRAO = 500_000;
 export const FAIXA_POP_MAX_PADRAO = 1_000_000;
 export const FONTE_POPULACAO_IBGE = 'IBGE (Tabela 6579 — Estimativa Populacional)';
@@ -108,7 +108,7 @@ export const TORRE_META: Record<TorreId, { nome: string; subtitulo: string; resu
     nome: 'Torre 1: Serviços Urbanos',
     subtitulo: 'Finanças Públicas, Saneamento, Educação, Saúde e Transparência',
     resumo:
-      'Indicadores públicos de eficiência fiscal (Siconfi), demografia (IBGE), saneamento (SNIS), educação (Inep), saúde (DataSUS) e controle (TCE-SC).',
+      'Indicadores públicos de eficiência fiscal (Siconfi), demografia (IBGE), saneamento (SNIS), educação (Inep), saúde (DataSUS) e transparência (Radar da Transparência).',
   },
   torre2: {
     nome: 'Torre 2: Tecnologia e Conectividade',
@@ -201,16 +201,16 @@ export const BASES_PUBLICAS_ONDA1: BasePublicaDef[] = [
     torre: 'torre1',
     coletor: 'datasus_tcesc',
     indicadores: ['COBERTURA_ATENCAO_BASICA_PCT', 'LEITOS_POR_MIL_HAB'],
-    escopoObservacao: 'Atenção Básica e estrutura hospitalar pública por município.',
+    escopoObservacao: 'Atenção primária das 35 cidades, via CLP 2026.',
   },
   {
     id: 'tcesc',
-    nome: 'TCE-SC',
-    orgao: 'Tribunal de Contas de SC — Transparência Municipal',
+    nome: 'Transparência',
+    orgao: 'Radar Nacional da Transparência Pública — Atricon',
     torre: 'torre1',
     coletor: 'datasus_tcesc',
     indicadores: ['INDICE_TRANSPARENCIA_TCESC'],
-    escopoObservacao: 'Escopo estritamente estadual (SC); cidades fora de SC permanecem nulas.',
+    escopoObservacao: '35 cidades, ciclo 2025, via CLP 2026.',
   },
   {
     id: 'anatel',
@@ -279,9 +279,9 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     label: 'Cobertura de Esgoto Sanitário',
     shortLabel: 'Esgoto (%)',
     torre: 'torre1',
-    fonte: 'SNIS / SINISA',
-    anoCompetencia: 2023,
-    competenciaLabel: 'Ano-base 2023',
+    fonte: 'SINISA, via CLP 2026',
+    anoCompetencia: 2024,
+    competenciaLabel: 'Ano-base 2024',
     unidade: '%',
     format: (v) =>
       `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
@@ -319,9 +319,9 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     label: 'Cobertura da Atenção Básica',
     shortLabel: 'Atenção Básica',
     torre: 'torre1',
-    fonte: 'DataSUS / e-Gestor AB',
-    anoCompetencia: 2024,
-    competenciaLabel: 'Competência 2024',
+    fonte: 'e-Gestor APS, via CLP 2026',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Competência 2025',
     unidade: '%',
     format: (v) =>
       `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
@@ -330,12 +330,12 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     key: 'indice_transparencia_tcesc',
     codigoApi: 'INDICE_TRANSPARENCIA_TCESC',
     baseId: 'tcesc',
-    label: 'Transparência Municipal (TCE-SC)',
-    shortLabel: 'TCE-SC (%)',
+    label: 'Transparência Municipal (Radar da Transparência)',
+    shortLabel: 'Transparência (%)',
     torre: 'torre1',
-    fonte: 'TCE-SC (escopo SC)',
-    anoCompetencia: 2024,
-    competenciaLabel: 'Ciclo 2024',
+    fonte: 'Radar da Transparência Pública, via CLP 2026',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Ciclo 2025',
     unidade: '%',
     format: (v) =>
       `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
@@ -361,9 +361,9 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     label: 'Banda Larga Fixa (Anatel SCM)',
     shortLabel: 'SCM/100 hab',
     torre: 'torre2',
-    fonte: 'Anatel (SCM) + IBGE',
-    anoCompetencia: 2024,
-    competenciaLabel: 'Competência 2024',
+    fonte: 'Anatel (SCM), via CLP 2026',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Competência 2025',
     unidade: 'acessos/100 hab',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
   },
@@ -374,9 +374,9 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     label: 'Banda Larga Móvel (Anatel SMP)',
     shortLabel: 'SMP/100 hab',
     torre: 'torre2',
-    fonte: 'Anatel (SMP) + IBGE',
-    anoCompetencia: 2024,
-    competenciaLabel: 'Competência 2024',
+    fonte: 'Anatel (SMP), via CLP 2026',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Competência 2025',
     unidade: 'acessos/100 hab',
     format: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
@@ -387,9 +387,9 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
     label: 'Tempo de Abertura de Empresas',
     shortLabel: 'RedeSIM (h)',
     torre: 'torre2',
-    fonte: 'RedeSIM / Mapa de Empresas',
-    anoCompetencia: 2024,
-    competenciaLabel: 'Competência 2024',
+    fonte: 'Redesim, via CLP 2026',
+    anoCompetencia: 2025,
+    competenciaLabel: 'Competência 2025',
     unidade: 'horas',
     menorEMelhor: true,
     format: (v) =>
@@ -397,230 +397,43 @@ export const INDICADORES_PUBLICOS: IndicadorPublicoMeta[] = [
   },
 ];
 
-// Receita, despesa, investimento, TI e IDEB vêm do mesmo arquivo oficial que o backend usa.
-type CampoOficial =
-  | 'receita_per_capita'
-  | 'despesa_per_capita'
-  | 'investimento_per_capita'
-  | 'pct_despesa_ti_126'
-  | 'despesa_ti_per_capita'
-  | 'ideb_anos_iniciais'
-  | 'ideb_anos_finais';
-type MunicipioBase = Omit<MunicipioBenchmark, CampoOficial>;
-
-// Base consolidada exclusivamente com fontes públicas/abertas (IBGE Tabela 6579 ano-base 2024).
-// Campos `null` preservam transparência real quando uma base pública não cobre o município.
-const MUNICIPIOS_BASE: MunicipioBase[] = [
-  {
-    codigo_ibge: '4209102',
-    nome: 'Joinville',
-    uf: 'SC',
-    is_principal: true,
-    populacao_estimada: 654888,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 37.96,
-    banda_larga_movel_smp_100hab: 121.91,
-    tempo_abertura_empresas_horas: 14.5,
-    coleta_esgoto_pct: 50.8,
-    cobertura_atencao_basica_pct: 76.1,
-    indice_transparencia_tcesc: 94.2,
-  },
-  {
-    codigo_ibge: '4205407',
-    nome: 'Florianópolis',
-    uf: 'SC',
-    is_principal: false,
-    populacao_estimada: 576361,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 45.32,
-    banda_larga_movel_smp_100hab: 135.7,
-    tempo_abertura_empresas_horas: 11.2,
-    coleta_esgoto_pct: 64.2,
-    cobertura_atencao_basica_pct: 89.4,
-    indice_transparencia_tcesc: 91.8,
-  },
-  {
-    codigo_ibge: '4113700',
-    nome: 'Londrina',
-    uf: 'PR',
-    is_principal: false,
-    populacao_estimada: 577318,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 37.22,
-    banda_larga_movel_smp_100hab: 121.68,
-    tempo_abertura_empresas_horas: 19.4,
-    coleta_esgoto_pct: 91.4,
-    cobertura_atencao_basica_pct: 78.5,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '3549904',
-    nome: 'São José dos Campos',
-    uf: 'SP',
-    is_principal: false,
-    populacao_estimada: 724756,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 42.1,
-    banda_larga_movel_smp_100hab: 129.4,
-    tempo_abertura_empresas_horas: 13.8,
-    coleta_esgoto_pct: 97.6,
-    cobertura_atencao_basica_pct: 74.2,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '3552205',
-    nome: 'Sorocaba',
-    uf: 'SP',
-    is_principal: false,
-    populacao_estimada: 757459,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 38.9,
-    banda_larga_movel_smp_100hab: 124.2,
-    tempo_abertura_empresas_horas: 16.2,
-    coleta_esgoto_pct: 98.1,
-    cobertura_atencao_basica_pct: 69.8,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '3543402',
-    nome: 'Ribeirão Preto',
-    uf: 'SP',
-    is_principal: false,
-    populacao_estimada: 728400,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 41.05,
-    banda_larga_movel_smp_100hab: 131.6,
-    tempo_abertura_empresas_horas: 17.1,
-    coleta_esgoto_pct: 96.4,
-    cobertura_atencao_basica_pct: 71.5,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '3170206',
-    nome: 'Uberlândia',
-    uf: 'MG',
-    is_principal: false,
-    populacao_estimada: 754954,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 36.4,
-    banda_larga_movel_smp_100hab: 127.1,
-    tempo_abertura_empresas_horas: 15.6,
-    coleta_esgoto_pct: 96.8,
-    cobertura_atencao_basica_pct: 80.3,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '3136702',
-    nome: 'Juiz de Fora',
-    uf: 'MG',
-    is_principal: false,
-    populacao_estimada: 565764,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 35.8,
-    banda_larga_movel_smp_100hab: 119.5,
-    tempo_abertura_empresas_horas: 21.3,
-    coleta_esgoto_pct: 88.2,
-    cobertura_atencao_basica_pct: 77.9,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '5002704',
-    nome: 'Campo Grande',
-    uf: 'MS',
-    is_principal: false,
-    populacao_estimada: 954537,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 34.7,
-    banda_larga_movel_smp_100hab: 122.8,
-    tempo_abertura_empresas_horas: 18.4,
-    coleta_esgoto_pct: 82.9,
-    cobertura_atencao_basica_pct: 82.4,
-    indice_transparencia_tcesc: null,
-  },
-  {
-    codigo_ibge: '2800308',
-    nome: 'Aracaju',
-    uf: 'SE',
-    is_principal: false,
-    populacao_estimada: 628849,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 31.4,
-    banda_larga_movel_smp_100hab: 118.2,
-    tempo_abertura_empresas_horas: 16.9,
-    coleta_esgoto_pct: 63.1,
-    cobertura_atencao_basica_pct: 86.2,
-    indice_transparencia_tcesc: null,
-  },
-  // Demais 21 municípios brasileiros da faixa 500 mil – 1 milhão hab. (IBGE 2024).
-  // Demais bases permanecem explicitamente nulas até ingestão oficial (sem mascarar lacunas).
-  ...[
-    ['2704302', 'Maceió', 'AL', 994464],
-    ['3304904', 'São Gonçalo', 'RJ', 960631],
-    ['2211001', 'Teresina', 'PI', 902644],
-    ['2507507', 'João Pessoa', 'PB', 888679],
-    ['3301702', 'Duque de Caxias', 'RJ', 866347],
-    ['3303500', 'Nova Iguaçu', 'RJ', 843046],
-    ['3548708', 'São Bernardo do Campo', 'SP', 840499],
-    ['2408102', 'Natal', 'RN', 785368],
-    ['3547809', 'Santo André', 'SP', 778711],
-    ['3534401', 'Osasco', 'SP', 756952],
-    ['2607901', 'Jaboatão dos Guararapes', 'PE', 683285],
-    ['5103403', 'Cuiabá', 'MT', 682932],
-    ['2910800', 'Feira de Santana', 'BA', 657948],
-    ['3118601', 'Contagem', 'MG', 649975],
-    ['3205002', 'Serra', 'ES', 572274],
-    ['5201405', 'Aparecida de Goiânia', 'GO', 550925],
-    ['3301009', 'Campos dos Goytacazes', 'RJ', 519011],
-    ['3300456', 'Belford Roxo', 'RJ', 518263],
-    ['3303302', 'Niterói', 'RJ', 516720],
-    ['1100205', 'Porto Velho', 'RO', 514873],
-    ['3549805', 'São José do Rio Preto', 'SP', 501597],
-    ['1500800', 'Ananindeua', 'PA', 507838],
-    ['3205200', 'Vila Velha', 'ES', 502899],
-  ].map(
-    ([cod, nome, uf, pop]): MunicipioBase => ({
-      codigo_ibge: cod as string,
-      nome: nome as string,
-      uf: uf as string,
-      is_principal: false,
-      populacao_estimada: pop as number,
-      ano_populacao_ibge: 2024,
-      banda_larga_fixa_scm_100hab: null,
-      banda_larga_movel_smp_100hab: null,
-      tempo_abertura_empresas_horas: null,
-      coleta_esgoto_pct: null,
-      cobertura_atencao_basica_pct: null,
-      indice_transparencia_tcesc: null,
-    })
-  ),
-  {
-    codigo_ibge: '4202404',
-    nome: 'Blumenau',
-    uf: 'SC',
-    is_principal: false,
-    populacao_estimada: 380597,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 40.15,
-    banda_larga_movel_smp_100hab: 125.3,
-    tempo_abertura_empresas_horas: 16.8,
-    coleta_esgoto_pct: 48.6,
-    cobertura_atencao_basica_pct: 81.2,
-    indice_transparencia_tcesc: 92.6,
-  },
-  {
-    codigo_ibge: '4305108',
-    nome: 'Caxias do Sul',
-    uf: 'RS',
-    is_principal: false,
-    populacao_estimada: 464215,
-    ano_populacao_ibge: 2024,
-    banda_larga_fixa_scm_100hab: 38.0,
-    banda_larga_movel_smp_100hab: 126.95,
-    tempo_abertura_empresas_horas: 17.6,
-    coleta_esgoto_pct: 53.5,
-    cobertura_atencao_basica_pct: 74.8,
-    indice_transparencia_tcesc: null,
-  },
+// População e indicadores vêm do mesmo arquivo oficial que o backend usa.
+const CIDADES_BASE: [codigoIbge: string, nome: string, uf: string][] = [
+  ['4209102', 'Joinville', 'SC'],
+  ['4205407', 'Florianópolis', 'SC'],
+  ['4113700', 'Londrina', 'PR'],
+  ['3549904', 'São José dos Campos', 'SP'],
+  ['3552205', 'Sorocaba', 'SP'],
+  ['3543402', 'Ribeirão Preto', 'SP'],
+  ['3170206', 'Uberlândia', 'MG'],
+  ['3136702', 'Juiz de Fora', 'MG'],
+  ['5002704', 'Campo Grande', 'MS'],
+  ['2800308', 'Aracaju', 'SE'],
+  ['2704302', 'Maceió', 'AL'],
+  ['3304904', 'São Gonçalo', 'RJ'],
+  ['2211001', 'Teresina', 'PI'],
+  ['2507507', 'João Pessoa', 'PB'],
+  ['3301702', 'Duque de Caxias', 'RJ'],
+  ['3303500', 'Nova Iguaçu', 'RJ'],
+  ['3548708', 'São Bernardo do Campo', 'SP'],
+  ['2408102', 'Natal', 'RN'],
+  ['3547809', 'Santo André', 'SP'],
+  ['3534401', 'Osasco', 'SP'],
+  ['2607901', 'Jaboatão dos Guararapes', 'PE'],
+  ['5103403', 'Cuiabá', 'MT'],
+  ['2910800', 'Feira de Santana', 'BA'],
+  ['3118601', 'Contagem', 'MG'],
+  ['3205002', 'Serra', 'ES'],
+  ['5201405', 'Aparecida de Goiânia', 'GO'],
+  ['3301009', 'Campos dos Goytacazes', 'RJ'],
+  ['3300456', 'Belford Roxo', 'RJ'],
+  ['3303302', 'Niterói', 'RJ'],
+  ['1100205', 'Porto Velho', 'RO'],
+  ['3549805', 'São José do Rio Preto', 'SP'],
+  ['1500800', 'Ananindeua', 'PA'],
+  ['3205200', 'Vila Velha', 'ES'],
+  ['4202404', 'Blumenau', 'SC'],
+  ['4305108', 'Caxias do Sul', 'RS'],
 ];
 
 /** Valor oficial do ano; `null` quando a fonte não traz o dado do município. */
@@ -631,15 +444,35 @@ function valorOficial(codigoIbge: string, indicador: string, ano: number): numbe
   return porIndicador?.[indicador]?.[String(ano)] ?? null;
 }
 
-export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = MUNICIPIOS_BASE.map((m) => ({
-  ...m,
-  receita_per_capita: valorOficial(m.codigo_ibge, 'RECEITA_ORCAMENTARIA_PER_CAPITA', 2023),
-  despesa_per_capita: valorOficial(m.codigo_ibge, 'DESPESA_EMPENHADA_PER_CAPITA', 2023),
-  investimento_per_capita: valorOficial(m.codigo_ibge, 'INVESTIMENTO_PER_CAPITA', 2023),
-  pct_despesa_ti_126: valorOficial(m.codigo_ibge, 'PCT_DESPESA_TI_SUBFUNCAO_126', 2023),
-  despesa_ti_per_capita: valorOficial(m.codigo_ibge, 'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA', 2023),
-  ideb_anos_iniciais: valorOficial(m.codigo_ibge, 'IDEB_ANOS_INICIAIS', 2025),
-  ideb_anos_finais: valorOficial(m.codigo_ibge, 'IDEB_ANOS_FINAIS', 2025),
+/** Estimativa do IBGE do ano-base. */
+function populacaoOficial(codigoIbge: string): number {
+  return (medicoesOficiais.populacao as Record<string, Record<string, number>>)[codigoIbge][
+    String(ANO_BASE_IBGE_PADRAO)
+  ];
+}
+
+export const POPULACAO_JOINVILLE = populacaoOficial('4209102');
+
+export const MUNICIPIOS_REFERENCIA: MunicipioBenchmark[] = CIDADES_BASE.map(([codigo, nome, uf]) => ({
+  codigo_ibge: codigo,
+  nome,
+  uf,
+  is_principal: codigo === '4209102',
+  populacao_estimada: populacaoOficial(codigo),
+  ano_populacao_ibge: ANO_BASE_IBGE_PADRAO,
+  receita_per_capita: valorOficial(codigo, 'RECEITA_ORCAMENTARIA_PER_CAPITA', 2023),
+  despesa_per_capita: valorOficial(codigo, 'DESPESA_EMPENHADA_PER_CAPITA', 2023),
+  investimento_per_capita: valorOficial(codigo, 'INVESTIMENTO_PER_CAPITA', 2023),
+  pct_despesa_ti_126: valorOficial(codigo, 'PCT_DESPESA_TI_SUBFUNCAO_126', 2023),
+  despesa_ti_per_capita: valorOficial(codigo, 'DESPESA_TI_SUBFUNCAO_126_PER_CAPITA', 2023),
+  banda_larga_fixa_scm_100hab: valorOficial(codigo, 'ANATEL_SCM_POR_100_HAB', 2025),
+  banda_larga_movel_smp_100hab: valorOficial(codigo, 'ANATEL_SMP_POR_100_HAB', 2025),
+  tempo_abertura_empresas_horas: valorOficial(codigo, 'REDESIM_TEMPO_ABERTURA_HORAS', 2025),
+  coleta_esgoto_pct: valorOficial(codigo, 'COLETA_ESGOTO_PCT', 2024),
+  ideb_anos_iniciais: valorOficial(codigo, 'IDEB_ANOS_INICIAIS', 2025),
+  ideb_anos_finais: valorOficial(codigo, 'IDEB_ANOS_FINAIS', 2025),
+  cobertura_atencao_basica_pct: valorOficial(codigo, 'COBERTURA_ATENCAO_BASICA_PCT', 2025),
+  indice_transparencia_tcesc: valorOficial(codigo, 'INDICE_TRANSPARENCIA_TCESC', 2025),
 }));
 
 export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
@@ -667,10 +500,10 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Expandir cobertura de coleta e tratamento de esgoto sanitário urbano',
         indicador_codigo: 'COLETA_ESGOTO_PCT',
         torre: 'torre1',
-        valor_atual: 50.8,
+        valor_atual: 41.45,
         meta: 75.0,
         unidade: '%',
-        fonte: 'SNIS / Companhia Águas de Joinville',
+        fonte: 'SINISA, via CLP 2026',
         responsavel: 'Companhia Águas de Joinville',
       },
       {
@@ -711,7 +544,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Ampliar densidade de banda larga fixa (SCM) por 100 habitantes',
         indicador_codigo: 'ANATEL_SCM_POR_100_HAB',
         torre: 'torre2',
-        valor_atual: 37.96,
+        valor_atual: 36.01,
         meta: 44.0,
         unidade: 'acessos/100 hab',
         fonte: 'Anatel (Painel SCM)',
@@ -723,7 +556,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         descricao: 'Reduzir tempo médio de abertura de empresas para até 12 horas',
         indicador_codigo: 'REDESIM_TEMPO_ABERTURA_HORAS',
         torre: 'torre2',
-        valor_atual: 14.5,
+        valor_atual: 23.8,
         meta: 12.0,
         unidade: 'horas',
         menor_e_melhor: true,
@@ -902,9 +735,7 @@ export function mesclarDadosApi(
         alvo.cobertura_atencao_basica_pct = med.valor;
         break;
       case 'INDICE_TRANSPARENCIA_TCESC':
-        if (alvo.uf === 'SC') {
-          alvo.indice_transparencia_tcesc = med.valor;
-        }
+        alvo.indice_transparencia_tcesc = med.valor;
         break;
       default:
         break;

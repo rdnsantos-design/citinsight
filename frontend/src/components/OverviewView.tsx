@@ -242,7 +242,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
           <h2 className="text-lg font-semibold text-slate-900">{TORRE_META.torre1.nome}</h2>
           <span className="text-xs text-slate-500">
-            {TORRE_META.torre1.subtitulo} · IBGE + Siconfi + SNIS + Inep + DataSUS + TCE-SC
+            {TORRE_META.torre1.subtitulo} · IBGE + Siconfi + SNIS + Inep + DataSUS + Transparência
           </span>
         </div>
 

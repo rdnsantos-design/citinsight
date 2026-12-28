@@ -143,7 +143,7 @@ def _carregar_catalogo_seed() -> dict[str, dict[str, Any]]:
             "nome": m["nome"],
             "uf": m["uf"],
             "is_principal": bool(m.get("is_principal", False)),
-            "populacao_2024": int(m["populacao_2024"]) if m.get("populacao_2024") else None,
+            "populacao_ibge": int(m["populacao_ibge"]) if m.get("populacao_ibge") else None,
         }
         for m in MUNICIPIOS_PUBLICOS_SEED
     }
@@ -252,8 +252,8 @@ def resolver_municipios_alvo(
             "is_principal": m["is_principal"],
         }
         for m in catalogo_seed.values()
-        if m.get("populacao_2024") is not None
-        and 500_000 <= int(m["populacao_2024"]) <= 1_000_000
+        if m.get("populacao_ibge") is not None
+        and 500_000 <= int(m["populacao_ibge"]) <= 1_000_000
     ]
 
 

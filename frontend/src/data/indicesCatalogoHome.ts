@@ -14,6 +14,13 @@ import {
 } from './comparativoIndicadores';
 import { CSC_2026_JOINVILLE } from './csc2026Data';
 import {
+  IDGM_2024_MEDIANA_PORTE,
+  IDGM_2024_TOTAL,
+  IDGM_2024_TOTAL_PORTE,
+  formatarNotaIdgm,
+  idgm2024DaCidade,
+} from './idgm2024';
+import {
   IEGM_CIDADES_DO_PORTE,
   IEGM_JOINVILLE_2023,
   IEGM_JOINVILLE_2024,
@@ -619,13 +626,47 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
       destaques: [
         '2º lugar nacional em Saúde (DGM 2024)',
         '1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI)',
-        'Microdados completos por indicador pendentes de importação CSV',
+        'Nota geral das 100 cidades carregada; notas por indicador ainda não',
       ],
       avisoMetodologico:
-        'Exibindo exclusivamente o resumo oficial auditado do relatório DGM 2024 (Macroplan) para Joinville (#22 BR · nota 0,681 · 2º em Saúde · 1º em IDEB EF II, empatada com Teresina). A posição entre as cidades de 500 mil a 1 milhão de habitantes foi contada pelo CitInsight no ranking do relatório. A base tabular completa dos 15 indicadores do DGM ainda não foi importada; nenhum valor municipal adicional foi inventado.',
+        'Exibindo exclusivamente o resumo oficial auditado do relatório DGM 2024 (Macroplan) para Joinville (#22 BR · nota 0,681 · 2º em Saúde · 1º em IDEB EF II, empatada com Teresina). A posição entre as cidades de 500 mil a 1 milhão de habitantes foi contada pelo CitInsight no ranking do relatório. As notas dos 15 indicadores do DGM ainda não foram importadas; nenhum valor municipal adicional foi inventado.',
       abaIndicesDestino: 'importar',
       suportaWhatIf: false,
       totalIndicadoresMapeados: 4,
+    };
+  }
+
+  const dados = idgm2024DaCidade(cidade.nome, cidade.uf);
+  if (dados) {
+    const nota = formatarNotaIdgm(dados.nota);
+    return {
+      id: 'idgm-2024',
+      nome: 'IDGM 2024 (Macroplan)',
+      sigla: 'IDGM',
+      edicao: '2024',
+      fonte: 'Macroplan — Desafios da Gestão Municipal (DGM 2024)',
+      escopo: 'Nacional',
+      statusIntegracao: 'snapshot_oficial',
+      statusLabel: 'Resumo oficial',
+      posicaoResumo: `#${dados.posicao} BR`,
+      posicaoGeral: {
+        posicao: dados.posicao,
+        total: IDGM_2024_TOTAL,
+        grupo: 'as 100 maiores cidades do Brasil',
+      },
+      posicaoFaixa: dados.posicaoFaixa,
+      valorTexto: `Nota ${nota}, de 0 a 1`,
+      scoreOficial: dados.nota,
+      scoreTextoOficial: nota,
+      escalaTexto: 'Escala 0,000 a 1,000 · 100 maiores municípios brasileiros',
+      destaques: [
+        `${dados.posicao}º lugar entre as 100 maiores cidades`,
+        'Só a nota geral está carregada; notas por área e por indicador ainda não',
+      ],
+      avisoMetodologico: `Nota geral e posição de ${cidade.nome}/${cidade.uf} copiadas do ranking do relatório DGM 2024 (Macroplan). A posição entre as cidades de 500 mil a 1 milhão de habitantes, quando aparece, foi contada pelo CitInsight.`,
+      abaIndicesDestino: 'importar',
+      suportaWhatIf: false,
+      totalIndicadoresMapeados: 1,
     };
   }
 
@@ -646,10 +687,9 @@ function buildIdgmCatalogoItem(cidade: CidadeReferencia): IndiceHomeCatalogoItem
     scoreTextoOficial: SEM_DADO_OFICIAL_INDICE,
     escalaTexto: 'Escala 0,000 a 1,000 · 100 maiores municípios brasileiros',
     destaques: [
-      `Base tabular completa do Top 100 DGM 2024 ainda não importada para ${cidade.nome}/${cidade.uf}`,
-      'Apenas o snapshot auditado de Joinville está carregado no momento',
+      `${cidade.nome}/${cidade.uf} não está entre as 100 maiores cidades avaliadas no DGM 2024`,
     ],
-    avisoMetodologico: `Atualmente o CitInsight possui carregado apenas o snapshot oficial auditado de Joinville no relatório DGM 2024 (Macroplan). Para ${cidade.nome}/${cidade.uf}, exibe-se explicitamente "${SEM_DADO_OFICIAL_INDICE}" até a importação da planilha oficial do Top 100 DGM.`,
+    avisoMetodologico: `O relatório DGM 2024 (Macroplan) avalia só as 100 maiores cidades do Brasil, e ${cidade.nome}/${cidade.uf} não está entre elas.`,
     abaIndicesDestino: 'importar',
     suportaWhatIf: false,
     totalIndicadoresMapeados: 0,
@@ -961,6 +1001,13 @@ const COMPONENTES_IPS_META: ReadonlyArray<{
   },
 ];
 
+/** O IPS 2026 usa o SINISA 2023 nestes dois; o CLP 2026 já traz o de 2024.
+ * Os dois índices diferem também no mesmo ano, então a mudança não é evolução. */
+const AGUA_MAIS_NOVA_NO_CLP: Record<string, string> = {
+  indice_abastecimento_agua: 'Cobertura do abastecimento de água',
+  perdas_agua_distribuicao: 'Perdas na distribuição de água',
+};
+
 function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
   if (!cidade.ips2026) return [];
 
@@ -981,6 +1028,19 @@ function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
       const { min, max, step } = calcularBoundsIndicadorIps(ind, valorOficial);
       const simulavel = valorOficial !== null && Number.isFinite(valorOficial);
 
+      const nomeNoClp = AGUA_MAIS_NOVA_NO_CLP[ind.codigo];
+      const valorNoClp = nomeNoClp
+        ? textoValorNoIndice(COMPARATIVO_CLP_2026, nomeNoClp, cidade.nome, cidade.uf)
+        : null;
+      const referencia = cidade.ehJoinville
+        ? ind.delta_2024_atual !== null
+          ? `Δ 2024→2026: ${ind.delta_2024_atual >= 0 ? '+' : ''}${formatarNumeroPtBr(
+              ind.delta_2024_atual,
+              2
+            )}`
+          : null
+        : `Ref. Joinville/SC: ${formatarValorIndicador(ind.valor_atual, ind.unidade)}`;
+
       const indId = `ips-${ind.codigo}`;
       const vinculo = aplicarSaneamentoVinculoPasta(
         indId,
@@ -1000,7 +1060,7 @@ function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
         escopoCompetencia: competencia.escopo,
         orgaoExterno: competencia.orgaoExterno,
         fonte: tema ? `IPS Brasil 2026 · ${tema.fonteNormalizada}` : 'IPS Brasil 2026 (Imazon)',
-        anoReferencia: '2026',
+        anoReferencia: nomeNoClp ? '2023' : '2026',
         unidade: ind.unidade,
         polaridade: ind.polaridade,
         sobreposto: indicesSobrepostos.length > 0,
@@ -1009,14 +1069,10 @@ function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
         motivoNaoSimulavel: simulavel ? undefined : 'Sem dado numérico para simulação',
         valorOficial,
         valorOficialTexto: formatarValorIndicador(valorOficial, ind.unidade),
-        referenciaAuxiliar: cidade.ehJoinville
-          ? ind.delta_2024_atual !== null
-            ? `Δ 2024→2026: ${ind.delta_2024_atual >= 0 ? '+' : ''}${formatarNumeroPtBr(
-                ind.delta_2024_atual,
-                2
-              )}`
-            : null
-          : `Ref. Joinville/SC: ${formatarValorIndicador(ind.valor_atual, ind.unidade)}`,
+        referenciaAuxiliar:
+          [referencia, valorNoClp && `No CLP 2026, com SINISA de 2024: ${valorNoClp} (o cálculo pode ser outro)`]
+            .filter(Boolean)
+            .join(' · ') || null,
         sliderMin: min,
         sliderMax: max,
         sliderStep: step,
@@ -1177,7 +1233,11 @@ function buildIegmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
 }
 
 function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
-  if (!cidade.ehJoinville) return [];
+  const dados = idgm2024DaCidade(cidade.nome, cidade.uf);
+  if (!dados) return [];
+
+  const { nota, posicao, posicaoFaixa } = dados;
+  const areasDeJoinville = cidade.ehJoinville ? IDGM_AREAS_JOINVILLE : [];
 
   return [
     {
@@ -1198,90 +1258,97 @@ function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026'],
       simulavel: false,
       motivoNaoSimulavel:
-        'Sem dado numérico para simulação — snapshot oficial resumido do DGM 2024; planilha completa por indicador ainda não importada.',
-      valorOficial: 0.681,
-      valorOficialTexto: '0,681 · #22 BR',
-      referenciaAuxiliar: 'Escala de 0,000 a 1,000 entre os 100 maiores municípios',
+        'Sem dado numérico para simulação — só a nota geral do DGM 2024 está carregada; planilha completa por indicador ainda não importada.',
+      valorOficial: nota,
+      valorOficialTexto: `${formatarNotaIdgm(nota)} · #${posicao} BR`,
+      referenciaAuxiliar: posicaoFaixa
+        ? `${posicaoFaixa.posicao}º de ${posicaoFaixa.total} cidades de 500 mil a 1 milhão de habitantes · mediana ${formatarNotaIdgm(IDGM_2024_MEDIANA_PORTE)}`
+        : `Mediana das ${IDGM_2024_TOTAL_PORTE} cidades de 500 mil a 1 milhão de habitantes: ${formatarNotaIdgm(IDGM_2024_MEDIANA_PORTE)}`,
       termometroPorte: null,
       termometroBrasil: null,
     },
-    {
-      id: 'idgm-saude',
-      codigo: 'DGM-SAU',
-      nome: 'Área Saúde — Desempenho no DGM 2024',
-      grupo: 'Áreas Temáticas DGM 2024',
-      subgrupo: 'Destaque oficial Joinville',
-      pastaPrincipal: 'SES',
-      pastasCorresponsaveis: ['HMSJ'],
-      escopoCompetencia: 'MUNICIPAL',
-      orgaoExterno: null,
-      fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
-      anoReferencia: '2024',
-      unidade: 'ranking',
-      polaridade: 'maior_melhor',
-      sobreposto: true,
-      indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026', 'IEGM TCE-SC'],
-      simulavel: false,
-      motivoNaoSimulavel:
-        'Sem dado numérico para simulação — microdados de cada indicador de Saúde do DGM 2024 aguardando carga CSV.',
-      valorOficial: null,
-      valorOficialTexto: '2º lugar no Brasil',
-      referenciaAuxiliar: 'Melhor área temática de Joinville no DGM 2024',
-      termometroPorte: null,
-      termometroBrasil: null,
-    },
-    {
-      id: 'idgm-educacao',
-      codigo: 'DGM-EDU',
-      nome: 'Área Educação — Destaque IDEB Anos Finais (EF II)',
-      grupo: 'Áreas Temáticas DGM 2024',
-      subgrupo: 'Destaque oficial Joinville',
-      pastaPrincipal: 'SED',
-      pastasCorresponsaveis: [],
-      escopoCompetencia: 'MUNICIPAL',
-      orgaoExterno: null,
-      fonte: 'Macroplan / INEP — DGM 2024 (snapshot oficial)',
-      anoReferencia: '2024',
-      unidade: 'ranking',
-      polaridade: 'maior_melhor',
-      sobreposto: true,
-      indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026', 'IEGM TCE-SC'],
-      simulavel: false,
-      motivoNaoSimulavel:
-        'Sem dado numérico para simulação — microdados completos da área de Educação do DGM 2024 aguardando carga CSV.',
-      valorOficial: null,
-      valorOficialTexto: '1º lugar em IDEB EF II, empatada com Teresina (PI)',
-      referenciaAuxiliar: 'Entre as 100 maiores cidades, no IDEB dos Anos Finais da rede pública (nota 5,7)',
-      termometroPorte: null,
-      termometroBrasil: null,
-    },
-    {
-      id: 'idgm-demais-areas',
-      codigo: 'DGM-SANE-SEG',
-      nome: 'Demais áreas do DGM 2024 (Segurança e Saneamento & Sustentabilidade)',
-      grupo: 'Áreas Temáticas DGM 2024',
-      subgrupo: 'Aguardando carga tabular completa',
-      pastaPrincipal: 'CAJ',
-      pastasCorresponsaveis: ['SAMA', 'SEPROT'],
-      escopoCompetencia: 'MUNICIPAL',
-      orgaoExterno: null,
-      fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
-      anoReferencia: '2024',
-      unidade: 'índice',
-      polaridade: 'maior_melhor',
-      sobreposto: true,
-      indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026'],
-      simulavel: false,
-      motivoNaoSimulavel:
-        'Sem dado numérico para simulação — notas desagregadas por indicador pendentes de importação oficial.',
-      valorOficial: null,
-      valorOficialTexto: 'Microdados pendentes',
-      referenciaAuxiliar: 'Nenhuma nota desagregada foi estimada',
-      termometroPorte: null,
-      termometroBrasil: null,
-    },
+    ...areasDeJoinville,
   ];
 }
+
+/** O relatório público só destaca áreas de algumas cidades; estas são as de Joinville. */
+const IDGM_AREAS_JOINVILLE: IndicadorIndiceDetalhe[] = [
+  {
+    id: 'idgm-saude',
+    codigo: 'DGM-SAU',
+    nome: 'Área Saúde — Desempenho no DGM 2024',
+    grupo: 'Áreas Temáticas DGM 2024',
+    subgrupo: 'Destaque oficial Joinville',
+    pastaPrincipal: 'SES',
+    pastasCorresponsaveis: ['HMSJ'],
+    escopoCompetencia: 'MUNICIPAL',
+    orgaoExterno: null,
+    fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
+    anoReferencia: '2024',
+    unidade: 'ranking',
+    polaridade: 'maior_melhor',
+    sobreposto: true,
+    indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026', 'IEGM TCE-SC'],
+    simulavel: false,
+    motivoNaoSimulavel:
+      'Sem dado numérico para simulação — microdados de cada indicador de Saúde do DGM 2024 aguardando carga CSV.',
+    valorOficial: null,
+    valorOficialTexto: '2º lugar no Brasil',
+    referenciaAuxiliar: 'Melhor área temática de Joinville no DGM 2024',
+    termometroPorte: null,
+    termometroBrasil: null,
+  },
+  {
+    id: 'idgm-educacao',
+    codigo: 'DGM-EDU',
+    nome: 'Área Educação — Destaque IDEB Anos Finais (EF II)',
+    grupo: 'Áreas Temáticas DGM 2024',
+    subgrupo: 'Destaque oficial Joinville',
+    pastaPrincipal: 'SED',
+    pastasCorresponsaveis: [],
+    escopoCompetencia: 'MUNICIPAL',
+    orgaoExterno: null,
+    fonte: 'Macroplan / INEP — DGM 2024 (snapshot oficial)',
+    anoReferencia: '2024',
+    unidade: 'ranking',
+    polaridade: 'maior_melhor',
+    sobreposto: true,
+    indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026', 'IEGM TCE-SC'],
+    simulavel: false,
+    motivoNaoSimulavel:
+      'Sem dado numérico para simulação — microdados completos da área de Educação do DGM 2024 aguardando carga CSV.',
+    valorOficial: null,
+    valorOficialTexto: '1º lugar em IDEB EF II, empatada com Teresina (PI)',
+    referenciaAuxiliar: 'Entre as 100 maiores cidades, no IDEB dos Anos Finais da rede pública (nota 5,7)',
+    termometroPorte: null,
+    termometroBrasil: null,
+  },
+  {
+    id: 'idgm-demais-areas',
+    codigo: 'DGM-SANE-SEG',
+    nome: 'Demais áreas do DGM 2024 (Segurança e Saneamento & Sustentabilidade)',
+    grupo: 'Áreas Temáticas DGM 2024',
+    subgrupo: 'Aguardando carga tabular completa',
+    pastaPrincipal: 'CAJ',
+    pastasCorresponsaveis: ['SAMA', 'SEPROT'],
+    escopoCompetencia: 'MUNICIPAL',
+    orgaoExterno: null,
+    fonte: 'Macroplan — DGM 2024 (snapshot oficial)',
+    anoReferencia: '2024',
+    unidade: 'índice',
+    polaridade: 'maior_melhor',
+    sobreposto: true,
+    indicesSobrepostos: ['IPS Brasil 2026', 'CSC 2026'],
+    simulavel: false,
+    motivoNaoSimulavel:
+      'Sem dado numérico para simulação — notas desagregadas por indicador pendentes de importação oficial.',
+    valorOficial: null,
+    valorOficialTexto: 'Microdados pendentes',
+    referenciaAuxiliar: 'Nenhuma nota desagregada foi estimada',
+    termometroPorte: null,
+    termometroBrasil: null,
+  },
+];
 
 const CACHE_INDICADORES = new Map<string, IndicadorIndiceDetalhe[]>();
 
