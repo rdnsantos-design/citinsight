@@ -290,6 +290,982 @@
    "2022": {"pib": 34342097000, "estabelecimentos": 39159, "pessoas_ocupadas": 211040},
    "2023": {"pib": 37860602000, "estabelecimentos": 40857, "pessoas_ocupadas": 216460},
    "2024": {"estabelecimentos": 42456, "pessoas_ocupadas": 220628}
+  },
+  "1200401": {
+   "2019": {"pib": 9130749000},
+   "2020": {"pib": 9362488000},
+   "2021": {"pib": 10955675000},
+   "2022": {"pib": 11266899000, "estabelecimentos": 14035, "pessoas_ocupadas": 123357},
+   "2023": {"pib": 12960966000, "estabelecimentos": 14968, "pessoas_ocupadas": 133482},
+   "2024": {"estabelecimentos": 15600, "pessoas_ocupadas": 137439}
+  },
+  "1302603": {
+   "2019": {"pib": 84566043000},
+   "2020": {"pib": 91773536000},
+   "2021": {"pib": 103281400000},
+   "2022": {"pib": 113465435000, "estabelecimentos": 74305, "pessoas_ocupadas": 636830},
+   "2023": {"pib": 127649795000, "estabelecimentos": 79385, "pessoas_ocupadas": 658099},
+   "2024": {"estabelecimentos": 84572, "pessoas_ocupadas": 692491}
+  },
+  "1400100": {
+   "2019": {"pib": 10697931000},
+   "2020": {"pib": 11828926000},
+   "2021": {"pib": 13493364000},
+   "2022": {"pib": 15213966000, "estabelecimentos": 14071, "pessoas_ocupadas": 121316},
+   "2023": {"pib": 18234169000, "estabelecimentos": 15433, "pessoas_ocupadas": 140337},
+   "2024": {"estabelecimentos": 16476, "pessoas_ocupadas": 144015}
+  },
+  "1501402": {
+   "2019": {"pib": 32372971000},
+   "2020": {"pib": 30798556000},
+   "2021": {"pib": 33567695000},
+   "2022": {"pib": 37604333000, "estabelecimentos": 43279, "pessoas_ocupadas": 474393},
+   "2023": {"pib": 40536062000, "estabelecimentos": 45934, "pessoas_ocupadas": 472325},
+   "2024": {"estabelecimentos": 47969, "pessoas_ocupadas": 495443}
+  },
+  "1502400": {
+   "2019": {"pib": 4034041000},
+   "2020": {"pib": 4300301000},
+   "2021": {"pib": 4707381000},
+   "2022": {"pib": 5688912000, "estabelecimentos": 6334, "pessoas_ocupadas": 45891},
+   "2023": {"pib": 6318091000, "estabelecimentos": 6710, "pessoas_ocupadas": 47499},
+   "2024": {"estabelecimentos": 6998, "pessoas_ocupadas": 51061}
+  },
+  "1504208": {
+   "2019": {"pib": 11406386000},
+   "2020": {"pib": 12928283000},
+   "2021": {"pib": 13519525000},
+   "2022": {"pib": 12233453000, "estabelecimentos": 9887, "pessoas_ocupadas": 68462},
+   "2023": {"pib": 9748965000, "estabelecimentos": 10648, "pessoas_ocupadas": 72247},
+   "2024": {"estabelecimentos": 11177, "pessoas_ocupadas": 75379}
+  },
+  "1505536": {
+   "2019": {"pib": 23001043000},
+   "2020": {"pib": 38012250000},
+   "2021": {"pib": 49756255000},
+   "2022": {"pib": 25317042000, "estabelecimentos": 9072, "pessoas_ocupadas": 85229},
+   "2023": {"pib": 26421067000, "estabelecimentos": 10088, "pessoas_ocupadas": 85849},
+   "2024": {"estabelecimentos": 11056, "pessoas_ocupadas": 88113}
+  },
+  "1506807": {
+   "2019": {"pib": 5117941000},
+   "2020": {"pib": 5501585000},
+   "2021": {"pib": 6387634000},
+   "2022": {"pib": 7764936000, "estabelecimentos": 11021, "pessoas_ocupadas": 57191},
+   "2023": {"pib": 8681869000, "estabelecimentos": 11718, "pessoas_ocupadas": 62380},
+   "2024": {"estabelecimentos": 11904, "pessoas_ocupadas": 64200}
+  },
+  "1600303": {
+   "2019": {"pib": 11422998000},
+   "2020": {"pib": 11733668000},
+   "2021": {"pib": 12938091000},
+   "2022": {"pib": 15571145000, "estabelecimentos": 15743, "pessoas_ocupadas": 124905},
+   "2023": {"pib": 18470858000, "estabelecimentos": 16942, "pessoas_ocupadas": 140723},
+   "2024": {"estabelecimentos": 17972, "pessoas_ocupadas": 153910}
+  },
+  "1721000": {
+   "2019": {"pib": 10455116000},
+   "2020": {"pib": 9942512000},
+   "2021": {"pib": 10333419000},
+   "2022": {"pib": 11951579000, "estabelecimentos": 20578, "pessoas_ocupadas": 168195},
+   "2023": {"pib": 14168469000, "estabelecimentos": 22882, "pessoas_ocupadas": 192513},
+   "2024": {"estabelecimentos": 24708, "pessoas_ocupadas": 211191}
+  },
+  "2105302": {
+   "2019": {"pib": 7450113000},
+   "2020": {"pib": 7193514000},
+   "2021": {"pib": 7692904000},
+   "2022": {"pib": 8773107000, "estabelecimentos": 14319, "pessoas_ocupadas": 80540},
+   "2023": {"pib": 9475802000, "estabelecimentos": 15334, "pessoas_ocupadas": 82950},
+   "2024": {"estabelecimentos": 15976, "pessoas_ocupadas": 85624}
+  },
+  "2111201": {
+   "2019": {"pib": 2122860000},
+   "2020": {"pib": 2158301000},
+   "2021": {"pib": 2293735000},
+   "2022": {"pib": 2872683000, "estabelecimentos": 4256, "pessoas_ocupadas": 23967},
+   "2023": {"pib": 3135579000, "estabelecimentos": 4725, "pessoas_ocupadas": 23453},
+   "2024": {"estabelecimentos": 4978, "pessoas_ocupadas": 24571}
+  },
+  "2111300": {
+   "2019": {"pib": 32102448000},
+   "2020": {"pib": 33067132000},
+   "2021": {"pib": 36533730000},
+   "2022": {"pib": 39578222000, "estabelecimentos": 50135, "pessoas_ocupadas": 437495},
+   "2023": {"pib": 42389051000, "estabelecimentos": 53248, "pessoas_ocupadas": 473357},
+   "2024": {"estabelecimentos": 55569, "pessoas_ocupadas": 484663}
+  },
+  "2303709": {
+   "2019": {"pib": 6915884000},
+   "2020": {"pib": 7171082000},
+   "2021": {"pib": 10422701000},
+   "2022": {"pib": 9891544000, "estabelecimentos": 8108, "pessoas_ocupadas": 53554},
+   "2023": {"pib": 9873557000, "estabelecimentos": 8635, "pessoas_ocupadas": 56290},
+   "2024": {"estabelecimentos": 9243, "pessoas_ocupadas": 56648}
+  },
+  "2304400": {
+   "2019": {"pib": 67401430000},
+   "2020": {"pib": 64821582000},
+   "2021": {"pib": 73437739000},
+   "2022": {"pib": 81362333000, "estabelecimentos": 122522, "pessoas_ocupadas": 951646},
+   "2023": {"pib": 86939832000, "estabelecimentos": 133072, "pessoas_ocupadas": 954678},
+   "2024": {"estabelecimentos": 142434, "pessoas_ocupadas": 1025173}
+  },
+  "2307304": {
+   "2019": {"pib": 4868984000},
+   "2020": {"pib": 4827915000},
+   "2021": {"pib": 5114786000},
+   "2022": {"pib": 5783730000, "estabelecimentos": 10042, "pessoas_ocupadas": 62913},
+   "2023": {"pib": 6457543000, "estabelecimentos": 10729, "pessoas_ocupadas": 67096},
+   "2024": {"estabelecimentos": 11391, "pessoas_ocupadas": 69573}
+  },
+  "2307650": {
+   "2019": {"pib": 9746884000},
+   "2020": {"pib": 10031432000},
+   "2021": {"pib": 12336717000},
+   "2022": {"pib": 14004934000, "estabelecimentos": 7064, "pessoas_ocupadas": 70298},
+   "2023": {"pib": 13540094000, "estabelecimentos": 7471, "pessoas_ocupadas": 76953},
+   "2024": {"estabelecimentos": 7823, "pessoas_ocupadas": 77819}
+  },
+  "2312908": {
+   "2019": {"pib": 4585451000},
+   "2020": {"pib": 4617239000},
+   "2021": {"pib": 5395130000},
+   "2022": {"pib": 6016970000, "estabelecimentos": 5996, "pessoas_ocupadas": 58392},
+   "2023": {"pib": 6588929000, "estabelecimentos": 6445, "pessoas_ocupadas": 57898},
+   "2024": {"estabelecimentos": 6883, "pessoas_ocupadas": 62609}
+  },
+  "2403251": {
+   "2019": {"pib": 5615596000},
+   "2020": {"pib": 5918025000},
+   "2021": {"pib": 6845358000},
+   "2022": {"pib": 7490688000, "estabelecimentos": 9614, "pessoas_ocupadas": 56066},
+   "2023": {"pib": 7608526000, "estabelecimentos": 10111, "pessoas_ocupadas": 58870},
+   "2024": {"estabelecimentos": 10479, "pessoas_ocupadas": 63485}
+  },
+  "2408003": {
+   "2019": {"pib": 7305492000},
+   "2020": {"pib": 7201163000},
+   "2021": {"pib": 8071719000},
+   "2022": {"pib": 9582885000, "estabelecimentos": 12152, "pessoas_ocupadas": 82014},
+   "2023": {"pib": 10323666000, "estabelecimentos": 13006, "pessoas_ocupadas": 90732},
+   "2024": {"estabelecimentos": 13622, "pessoas_ocupadas": 97192}
+  },
+  "2504009": {
+   "2019": {"pib": 9507632000},
+   "2020": {"pib": 10077160000},
+   "2021": {"pib": 10349781000},
+   "2022": {"pib": 11505704000, "estabelecimentos": 16484, "pessoas_ocupadas": 133705},
+   "2023": {"pib": 12908743000, "estabelecimentos": 17530, "pessoas_ocupadas": 133045},
+   "2024": {"estabelecimentos": 18578, "pessoas_ocupadas": 137241}
+  },
+  "2602902": {
+   "2019": {"pib": 10592039000},
+   "2020": {"pib": 10786158000},
+   "2021": {"pib": 13706389000},
+   "2022": {"pib": 14474714000, "estabelecimentos": 5018, "pessoas_ocupadas": 43657},
+   "2023": {"pib": 15897620000, "estabelecimentos": 5306, "pessoas_ocupadas": 48598},
+   "2024": {"estabelecimentos": 5522, "pessoas_ocupadas": 53136}
+  },
+  "2604106": {
+   "2019": {"pib": 7962014000},
+   "2020": {"pib": 7703430000},
+   "2021": {"pib": 8663525000},
+   "2022": {"pib": 9587869000, "estabelecimentos": 15314, "pessoas_ocupadas": 94495},
+   "2023": {"pib": 11238434000, "estabelecimentos": 16868, "pessoas_ocupadas": 98634},
+   "2024": {"estabelecimentos": 18355, "pessoas_ocupadas": 103815}
+  },
+  "2609600": {
+   "2019": {"pib": 5524358000},
+   "2020": {"pib": 5414452000},
+   "2021": {"pib": 5788250000},
+   "2022": {"pib": 6430542000, "estabelecimentos": 11083, "pessoas_ocupadas": 88852},
+   "2023": {"pib": 7024917000, "estabelecimentos": 11741, "pessoas_ocupadas": 91587},
+   "2024": {"estabelecimentos": 12088, "pessoas_ocupadas": 88733}
+  },
+  "2610707": {
+   "2019": {"pib": 5069422000},
+   "2020": {"pib": 4939669000},
+   "2021": {"pib": 5591652000},
+   "2022": {"pib": 6393106000, "estabelecimentos": 6445, "pessoas_ocupadas": 54799},
+   "2023": {"pib": 6999013000, "estabelecimentos": 6959, "pessoas_ocupadas": 60556},
+   "2024": {"estabelecimentos": 7387, "pessoas_ocupadas": 60256}
+  },
+  "2611101": {
+   "2019": {"pib": 7137560000},
+   "2020": {"pib": 7079376000},
+   "2021": {"pib": 7994040000},
+   "2022": {"pib": 8834261000, "estabelecimentos": 13467, "pessoas_ocupadas": 90148},
+   "2023": {"pib": 10577530000, "estabelecimentos": 14672, "pessoas_ocupadas": 92944},
+   "2024": {"estabelecimentos": 15881, "pessoas_ocupadas": 101540}
+  },
+  "2611606": {
+   "2019": {"pib": 53477669000},
+   "2020": {"pib": 49497048000},
+   "2021": {"pib": 54970302000},
+   "2022": {"pib": 60078764000, "estabelecimentos": 85327, "pessoas_ocupadas": 783498},
+   "2023": {"pib": 66351305000, "estabelecimentos": 90789, "pessoas_ocupadas": 810538},
+   "2024": {"estabelecimentos": 94938, "pessoas_ocupadas": 829869}
+  },
+  "2700300": {
+   "2019": {"pib": 4964721000},
+   "2020": {"pib": 5227364000},
+   "2021": {"pib": 5916238000},
+   "2022": {"pib": 5859831000, "estabelecimentos": 7659, "pessoas_ocupadas": 54187},
+   "2023": {"pib": 6880940000, "estabelecimentos": 8167, "pessoas_ocupadas": 59718},
+   "2024": {"estabelecimentos": 8706, "pessoas_ocupadas": 62571}
+  },
+  "2804805": {
+   "2019": {"pib": 2729640000},
+   "2020": {"pib": 2765294000},
+   "2021": {"pib": 3232698000},
+   "2022": {"pib": 3804226000, "estabelecimentos": 2788, "pessoas_ocupadas": 22333},
+   "2023": {"pib": 2852077000, "estabelecimentos": 2961, "pessoas_ocupadas": 29849},
+   "2024": {"estabelecimentos": 3078, "pessoas_ocupadas": 31608}
+  },
+  "2905701": {
+   "2019": {"pib": 24120937000},
+   "2020": {"pib": 25704283000},
+   "2021": {"pib": 33990890000},
+   "2022": {"pib": 30465889000, "estabelecimentos": 9977, "pessoas_ocupadas": 86674},
+   "2023": {"pib": 27418878000, "estabelecimentos": 10744, "pessoas_ocupadas": 89181},
+   "2024": {"estabelecimentos": 11284, "pessoas_ocupadas": 89650}
+  },
+  "2918407": {
+   "2019": {"pib": 4383833000},
+   "2020": {"pib": 4392098000},
+   "2021": {"pib": 5182686000},
+   "2022": {"pib": 5505939000, "estabelecimentos": 7324, "pessoas_ocupadas": 48657},
+   "2023": {"pib": 6159604000, "estabelecimentos": 7856, "pessoas_ocupadas": 51427},
+   "2024": {"estabelecimentos": 8182, "pessoas_ocupadas": 52310}
+  },
+  "2919207": {
+   "2019": {"pib": 6553829000},
+   "2020": {"pib": 6450978000},
+   "2021": {"pib": 7322788000},
+   "2022": {"pib": 8004190000, "estabelecimentos": 16626, "pessoas_ocupadas": 137800},
+   "2023": {"pib": 8918480000, "estabelecimentos": 17694, "pessoas_ocupadas": 152802},
+   "2024": {"estabelecimentos": 18647, "pessoas_ocupadas": 139842}
+  },
+  "2927408": {
+   "2019": {"pib": 63902294000},
+   "2020": {"pib": 58909600000},
+   "2021": {"pib": 62981326000},
+   "2022": {"pib": 68764218000, "estabelecimentos": 107314, "pessoas_ocupadas": 913748},
+   "2023": {"pib": 76698777000, "estabelecimentos": 113209, "pessoas_ocupadas": 955000},
+   "2024": {"estabelecimentos": 117750, "pessoas_ocupadas": 979773}
+  },
+  "2933307": {
+   "2019": {"pib": 7263725000},
+   "2020": {"pib": 7132746000},
+   "2021": {"pib": 8218063000},
+   "2022": {"pib": 9324322000, "estabelecimentos": 15956, "pessoas_ocupadas": 100004},
+   "2023": {"pib": 12666571000, "estabelecimentos": 17387, "pessoas_ocupadas": 103873},
+   "2024": {"estabelecimentos": 18604, "pessoas_ocupadas": 109607}
+  },
+  "3106200": {
+   "2019": {"pib": 97198017000},
+   "2020": {"pib": 97563224000},
+   "2021": {"pib": 105920859000},
+   "2022": {"pib": 115381698000, "estabelecimentos": 212289, "pessoas_ocupadas": 1607613},
+   "2023": {"pib": 130197671000, "estabelecimentos": 228525, "pessoas_ocupadas": 1670383},
+   "2024": {"estabelecimentos": 246522, "pessoas_ocupadas": 1730476}
+  },
+  "3106705": {
+   "2019": {"pib": 28031826000},
+   "2020": {"pib": 26183772000},
+   "2021": {"pib": 33125378000},
+   "2022": {"pib": 47777094000, "estabelecimentos": 15220, "pessoas_ocupadas": 133323},
+   "2023": {"pib": 52614325000, "estabelecimentos": 16427, "pessoas_ocupadas": 138032},
+   "2024": {"estabelecimentos": 17853, "pessoas_ocupadas": 146977}
+  },
+  "3122306": {
+   "2019": {"pib": 6834856000},
+   "2020": {"pib": 7055202000},
+   "2021": {"pib": 8328420000},
+   "2022": {"pib": 8791427000, "estabelecimentos": 13686, "pessoas_ocupadas": 76105},
+   "2023": {"pib": 9339332000, "estabelecimentos": 14654, "pessoas_ocupadas": 79118},
+   "2024": {"estabelecimentos": 15594, "pessoas_ocupadas": 80544}
+  },
+  "3127701": {
+   "2019": {"pib": 6772786000},
+   "2020": {"pib": 6737553000},
+   "2021": {"pib": 7382104000},
+   "2022": {"pib": 8028769000, "estabelecimentos": 13095, "pessoas_ocupadas": 73667},
+   "2023": {"pib": 8612266000, "estabelecimentos": 13961, "pessoas_ocupadas": 74105},
+   "2024": {"estabelecimentos": 14772, "pessoas_ocupadas": 75982}
+  },
+  "3131307": {
+   "2019": {"pib": 11834448000},
+   "2020": {"pib": 11150345000},
+   "2021": {"pib": 17607740000},
+   "2022": {"pib": 18957035000, "estabelecimentos": 12602, "pessoas_ocupadas": 86988},
+   "2023": {"pib": 16870239000, "estabelecimentos": 13522, "pessoas_ocupadas": 86239},
+   "2024": {"estabelecimentos": 14360, "pessoas_ocupadas": 86795}
+  },
+  "3143302": {
+   "2019": {"pib": 9717980000},
+   "2020": {"pib": 9688067000},
+   "2021": {"pib": 10799486000},
+   "2022": {"pib": 12351983000, "estabelecimentos": 19219, "pessoas_ocupadas": 124162},
+   "2023": {"pib": 13326239000, "estabelecimentos": 20617, "pessoas_ocupadas": 130210},
+   "2024": {"estabelecimentos": 22004, "pessoas_ocupadas": 131201}
+  },
+  "3154606": {
+   "2019": {"pib": 4347372000},
+   "2020": {"pib": 4428372000},
+   "2021": {"pib": 5180189000},
+   "2022": {"pib": 5754239000, "estabelecimentos": 5500, "pessoas_ocupadas": 36477},
+   "2023": {"pib": 6336695000, "estabelecimentos": 6036, "pessoas_ocupadas": 38567},
+   "2024": {"estabelecimentos": 6572, "pessoas_ocupadas": 40063}
+  },
+  "3157807": {
+   "2019": {"pib": 4133081000},
+   "2020": {"pib": 4520312000},
+   "2021": {"pib": 5287597000},
+   "2022": {"pib": 5758337000, "estabelecimentos": 5345, "pessoas_ocupadas": 35159},
+   "2023": {"pib": 6608097000, "estabelecimentos": 5782, "pessoas_ocupadas": 37497},
+   "2024": {"estabelecimentos": 6150, "pessoas_ocupadas": 38370}
+  },
+  "3167202": {
+   "2019": {"pib": 9549062000},
+   "2020": {"pib": 9248447000},
+   "2021": {"pib": 12655800000},
+   "2022": {"pib": 14818544000, "estabelecimentos": 11173, "pessoas_ocupadas": 81567},
+   "2023": {"pib": 14904465000, "estabelecimentos": 11855, "pessoas_ocupadas": 82956},
+   "2024": {"estabelecimentos": 12494, "pessoas_ocupadas": 85481}
+  },
+  "3170107": {
+   "2019": {"pib": 15545269000},
+   "2020": {"pib": 17194824000},
+   "2021": {"pib": 20384265000},
+   "2022": {"pib": 23582500000, "estabelecimentos": 18938, "pessoas_ocupadas": 118121},
+   "2023": {"pib": 23689377000, "estabelecimentos": 20467, "pessoas_ocupadas": 124903},
+   "2024": {"estabelecimentos": 21595, "pessoas_ocupadas": 130139}
+  },
+  "3201308": {
+   "2019": {"pib": 9962712000},
+   "2020": {"pib": 10218219000},
+   "2021": {"pib": 13698899000},
+   "2022": {"pib": 14637851000, "estabelecimentos": 12659, "pessoas_ocupadas": 76374},
+   "2023": {"pib": 19710843000, "estabelecimentos": 13529, "pessoas_ocupadas": 78538},
+   "2024": {"estabelecimentos": 14471, "pessoas_ocupadas": 83670}
+  },
+  "3205309": {
+   "2019": {"pib": 23656637000},
+   "2020": {"pib": 25517575000},
+   "2021": {"pib": 31423978000},
+   "2022": {"pib": 24203420000, "estabelecimentos": 36484, "pessoas_ocupadas": 262574},
+   "2023": {"pib": 28257606000, "estabelecimentos": 39091, "pessoas_ocupadas": 277714},
+   "2024": {"estabelecimentos": 41791, "pessoas_ocupadas": 276540}
+  },
+  "3300704": {
+   "2019": {"pib": 11521218000},
+   "2020": {"pib": 9328185000},
+   "2021": {"pib": 12359509000},
+   "2022": {"pib": 15453319000, "estabelecimentos": 11453, "pessoas_ocupadas": 56886},
+   "2023": {"pib": 16964472000, "estabelecimentos": 11929, "pessoas_ocupadas": 64089},
+   "2024": {"estabelecimentos": 12387, "pessoas_ocupadas": 66260}
+  },
+  "3301900": {
+   "2019": {"pib": 4933377000},
+   "2020": {"pib": 5422086000},
+   "2021": {"pib": 5640678000},
+   "2022": {"pib": 5640941000, "estabelecimentos": 5723, "pessoas_ocupadas": 38723},
+   "2023": {"pib": 6278393000, "estabelecimentos": 6015, "pessoas_ocupadas": 41399},
+   "2024": {"estabelecimentos": 6175, "pessoas_ocupadas": 43022}
+  },
+  "3302403": {
+   "2019": {"pib": 15102699000},
+   "2020": {"pib": 15357697000},
+   "2021": {"pib": 17746787000},
+   "2022": {"pib": 19614198000, "estabelecimentos": 10957, "pessoas_ocupadas": 140346},
+   "2023": {"pib": 22394860000, "estabelecimentos": 11649, "pessoas_ocupadas": 153981},
+   "2024": {"estabelecimentos": 12083, "pessoas_ocupadas": 160446}
+  },
+  "3302502": {
+   "2019": {"pib": 4256201000},
+   "2020": {"pib": 4442847000},
+   "2021": {"pib": 4765781000},
+   "2022": {"pib": 4780409000, "estabelecimentos": 5569, "pessoas_ocupadas": 36358},
+   "2023": {"pib": 5301411000, "estabelecimentos": 5831, "pessoas_ocupadas": 39695},
+   "2024": {"estabelecimentos": 5916, "pessoas_ocupadas": 41177}
+  },
+  "3302700": {
+   "2019": {"pib": 37524886000},
+   "2020": {"pib": 35618819000},
+   "2021": {"pib": 85814188000},
+   "2022": {"pib": 158394291000, "estabelecimentos": 5364, "pessoas_ocupadas": 37162},
+   "2023": {"pib": 134092034000, "estabelecimentos": 5863, "pessoas_ocupadas": 41532},
+   "2024": {"estabelecimentos": 6324, "pessoas_ocupadas": 43759}
+  },
+  "3303401": {
+   "2019": {"pib": 5359697000},
+   "2020": {"pib": 5683088000},
+   "2021": {"pib": 6324877000},
+   "2022": {"pib": 6774950000, "estabelecimentos": 10829, "pessoas_ocupadas": 64706},
+   "2023": {"pib": 7367567000, "estabelecimentos": 11133, "pessoas_ocupadas": 65591},
+   "2024": {"estabelecimentos": 11531, "pessoas_ocupadas": 67527}
+  },
+  "3303906": {
+   "2019": {"pib": 13662993000},
+   "2020": {"pib": 15388292000},
+   "2021": {"pib": 15665370000},
+   "2022": {"pib": 15951213000, "estabelecimentos": 15964, "pessoas_ocupadas": 91461},
+   "2023": {"pib": 19907335000, "estabelecimentos": 16665, "pessoas_ocupadas": 94786},
+   "2024": {"estabelecimentos": 17095, "pessoas_ocupadas": 95929}
+  },
+  "3304557": {
+   "2019": {"pib": 354932611000},
+   "2020": {"pib": 331471515000},
+   "2021": {"pib": 359632648000},
+   "2022": {"pib": 380381515000, "estabelecimentos": 391488, "pessoas_ocupadas": 2746816},
+   "2023": {"pib": 418462360000, "estabelecimentos": 411891, "pessoas_ocupadas": 2900940},
+   "2024": {"estabelecimentos": 429403, "pessoas_ocupadas": 2997653}
+  },
+  "3305109": {
+   "2019": {"pib": 9746519000},
+   "2020": {"pib": 9112402000},
+   "2021": {"pib": 8963716000},
+   "2022": {"pib": 10615039000, "estabelecimentos": 9337, "pessoas_ocupadas": 65538},
+   "2023": {"pib": 11534047000, "estabelecimentos": 9638, "pessoas_ocupadas": 74324},
+   "2024": {"estabelecimentos": 9679, "pessoas_ocupadas": 72323}
+  },
+  "3306305": {
+   "2019": {"pib": 11017493000},
+   "2020": {"pib": 11636497000},
+   "2021": {"pib": 19671203000},
+   "2022": {"pib": 15472607000, "estabelecimentos": 11960, "pessoas_ocupadas": 90663},
+   "2023": {"pib": 15307615000, "estabelecimentos": 12479, "pessoas_ocupadas": 93672},
+   "2024": {"estabelecimentos": 12859, "pessoas_ocupadas": 97297}
+  },
+  "3501608": {
+   "2019": {"pib": 11861436000},
+   "2020": {"pib": 11956361000},
+   "2021": {"pib": 15217280000},
+   "2022": {"pib": 16677591000, "estabelecimentos": 19076, "pessoas_ocupadas": 102712},
+   "2023": {"pib": 17600566000, "estabelecimentos": 20187, "pessoas_ocupadas": 109412},
+   "2024": {"estabelecimentos": 21072, "pessoas_ocupadas": 111968}
+  },
+  "3502804": {
+   "2019": {"pib": 7880168000},
+   "2020": {"pib": 8207617000},
+   "2021": {"pib": 9017953000},
+   "2022": {"pib": 10301206000, "estabelecimentos": 16916, "pessoas_ocupadas": 73285},
+   "2023": {"pib": 11457740000, "estabelecimentos": 17958, "pessoas_ocupadas": 79624},
+   "2024": {"estabelecimentos": 18743, "pessoas_ocupadas": 82720}
+  },
+  "3503208": {
+   "2019": {"pib": 10030033000},
+   "2020": {"pib": 10653869000},
+   "2021": {"pib": 11953237000},
+   "2022": {"pib": 13194879000, "estabelecimentos": 16741, "pessoas_ocupadas": 99399},
+   "2023": {"pib": 14689500000, "estabelecimentos": 17505, "pessoas_ocupadas": 106625},
+   "2024": {"estabelecimentos": 18296, "pessoas_ocupadas": 105806}
+  },
+  "3505708": {
+   "2019": {"pib": 52744931000},
+   "2020": {"pib": 51600338000},
+   "2021": {"pib": 58027667000},
+   "2022": {"pib": 69665769000, "estabelecimentos": 34267, "pessoas_ocupadas": 397393},
+   "2023": {"pib": 71646710000, "estabelecimentos": 37811, "pessoas_ocupadas": 423055},
+   "2024": {"estabelecimentos": 42514, "pessoas_ocupadas": 439018}
+  },
+  "3506003": {
+   "2019": {"pib": 15335140000},
+   "2020": {"pib": 15129058000},
+   "2021": {"pib": 16721368000},
+   "2022": {"pib": 18612853000, "estabelecimentos": 24430, "pessoas_ocupadas": 168090},
+   "2023": {"pib": 20654759000, "estabelecimentos": 25701, "pessoas_ocupadas": 181426},
+   "2024": {"estabelecimentos": 26969, "pessoas_ocupadas": 187541}
+  },
+  "3509502": {
+   "2019": {"pib": 65837258000},
+   "2020": {"pib": 65158382000},
+   "2021": {"pib": 72946910000},
+   "2022": {"pib": 80646591000, "estabelecimentos": 87726, "pessoas_ocupadas": 532090},
+   "2023": {"pib": 91968328000, "estabelecimentos": 93272, "pessoas_ocupadas": 565681},
+   "2024": {"estabelecimentos": 98653, "pessoas_ocupadas": 580172}
+  },
+  "3510609": {
+   "2019": {"pib": 6160192000},
+   "2020": {"pib": 6241379000},
+   "2021": {"pib": 6854706000},
+   "2022": {"pib": 7817579000, "estabelecimentos": 11102, "pessoas_ocupadas": 51988},
+   "2023": {"pib": 8436817000, "estabelecimentos": 11644, "pessoas_ocupadas": 57221},
+   "2024": {"estabelecimentos": 12190, "pessoas_ocupadas": 60972}
+  },
+  "3513009": {
+   "2019": {"pib": 13381293000},
+   "2020": {"pib": 14096442000},
+   "2021": {"pib": 16114165000},
+   "2022": {"pib": 17274219000, "estabelecimentos": 17717, "pessoas_ocupadas": 105251},
+   "2023": {"pib": 19060773000, "estabelecimentos": 18850, "pessoas_ocupadas": 112049},
+   "2024": {"estabelecimentos": 19669, "pessoas_ocupadas": 111389}
+  },
+  "3513801": {
+   "2019": {"pib": 15292778000},
+   "2020": {"pib": 14977055000},
+   "2021": {"pib": 18484356000},
+   "2022": {"pib": 20056680000, "estabelecimentos": 14991, "pessoas_ocupadas": 113483},
+   "2023": {"pib": 21229085000, "estabelecimentos": 15702, "pessoas_ocupadas": 119416},
+   "2024": {"estabelecimentos": 16158, "pessoas_ocupadas": 120514}
+  },
+  "3515004": {
+   "2019": {"pib": 14698367000},
+   "2020": {"pib": 14019716000},
+   "2021": {"pib": 14314754000},
+   "2022": {"pib": 16591731000, "estabelecimentos": 7953, "pessoas_ocupadas": 56664},
+   "2023": {"pib": 17290650000, "estabelecimentos": 8292, "pessoas_ocupadas": 60264},
+   "2024": {"estabelecimentos": 8578, "pessoas_ocupadas": 58317}
+  },
+  "3516200": {
+   "2019": {"pib": 10171912000},
+   "2020": {"pib": 9847127000},
+   "2021": {"pib": 11276086000},
+   "2022": {"pib": 13076033000, "estabelecimentos": 24696, "pessoas_ocupadas": 120975},
+   "2023": {"pib": 14375667000, "estabelecimentos": 25918, "pessoas_ocupadas": 126557},
+   "2024": {"estabelecimentos": 27659, "pessoas_ocupadas": 131176}
+  },
+  "3518701": {
+   "2019": {"pib": 9097210000},
+   "2020": {"pib": 9188156000},
+   "2021": {"pib": 10494252000},
+   "2022": {"pib": 11474578000, "estabelecimentos": 11587, "pessoas_ocupadas": 62443},
+   "2023": {"pib": 11536359000, "estabelecimentos": 12182, "pessoas_ocupadas": 63929},
+   "2024": {"estabelecimentos": 12618, "pessoas_ocupadas": 66072}
+  },
+  "3518800": {
+   "2019": {"pib": 65153543000},
+   "2020": {"pib": 65949963000},
+   "2021": {"pib": 77376425000},
+   "2022": {"pib": 86373710000, "estabelecimentos": 59066, "pessoas_ocupadas": 435171},
+   "2023": {"pib": 97557674000, "estabelecimentos": 62695, "pessoas_ocupadas": 469409},
+   "2024": {"estabelecimentos": 65755, "pessoas_ocupadas": 486966}
+  },
+  "3519071": {
+   "2019": {"pib": 14738378000},
+   "2020": {"pib": 16386639000},
+   "2021": {"pib": 18377822000},
+   "2022": {"pib": 21420797000, "estabelecimentos": 8683, "pessoas_ocupadas": 63078},
+   "2023": {"pib": 22163924000, "estabelecimentos": 9317, "pessoas_ocupadas": 67732},
+   "2024": {"estabelecimentos": 10052, "pessoas_ocupadas": 69827}
+  },
+  "3520509": {
+   "2019": {"pib": 16712153000},
+   "2020": {"pib": 18361067000},
+   "2021": {"pib": 22817117000},
+   "2022": {"pib": 26940478000, "estabelecimentos": 18754, "pessoas_ocupadas": 114146},
+   "2023": {"pib": 28264863000, "estabelecimentos": 20108, "pessoas_ocupadas": 118482},
+   "2024": {"estabelecimentos": 21568, "pessoas_ocupadas": 120797}
+  },
+  "3522505": {
+   "2019": {"pib": 12051610000},
+   "2020": {"pib": 11873293000},
+   "2021": {"pib": 12854995000},
+   "2022": {"pib": 15017261000, "estabelecimentos": 5766, "pessoas_ocupadas": 44711},
+   "2023": {"pib": 15615097000, "estabelecimentos": 6138, "pessoas_ocupadas": 47708},
+   "2024": {"estabelecimentos": 6459, "pessoas_ocupadas": 50517}
+  },
+  "3523107": {
+   "2019": {"pib": 7659308000},
+   "2020": {"pib": 7735228000},
+   "2021": {"pib": 9519618000},
+   "2022": {"pib": 10755651000, "estabelecimentos": 9317, "pessoas_ocupadas": 61235},
+   "2023": {"pib": 11979260000, "estabelecimentos": 9622, "pessoas_ocupadas": 69792},
+   "2024": {"estabelecimentos": 10038, "pessoas_ocupadas": 72262}
+  },
+  "3524402": {
+   "2019": {"pib": 13402133000},
+   "2020": {"pib": 14058032000},
+   "2021": {"pib": 16080494000},
+   "2022": {"pib": 17761835000, "estabelecimentos": 10932, "pessoas_ocupadas": 66261},
+   "2023": {"pib": 19692996000, "estabelecimentos": 11573, "pessoas_ocupadas": 71447},
+   "2024": {"estabelecimentos": 12045, "pessoas_ocupadas": 73694}
+  },
+  "3525904": {
+   "2019": {"pib": 46959283000},
+   "2020": {"pib": 51740230000},
+   "2021": {"pib": 57670893000},
+   "2022": {"pib": 63835907000, "estabelecimentos": 33350, "pessoas_ocupadas": 225325},
+   "2023": {"pib": 65418378000, "estabelecimentos": 35534, "pessoas_ocupadas": 240216},
+   "2024": {"estabelecimentos": 38257, "pessoas_ocupadas": 249195}
+  },
+  "3526902": {
+   "2019": {"pib": 13798073000},
+   "2020": {"pib": 13726847000},
+   "2021": {"pib": 16060739000},
+   "2022": {"pib": 19078470000, "estabelecimentos": 20458, "pessoas_ocupadas": 114933},
+   "2023": {"pib": 20876940000, "estabelecimentos": 21436, "pessoas_ocupadas": 123087},
+   "2024": {"estabelecimentos": 22349, "pessoas_ocupadas": 124584}
+  },
+  "3529005": {
+   "2019": {"pib": 8398608000},
+   "2020": {"pib": 8630686000},
+   "2021": {"pib": 9756006000},
+   "2022": {"pib": 11020231000, "estabelecimentos": 16701, "pessoas_ocupadas": 89824},
+   "2023": {"pib": 12507571000, "estabelecimentos": 17589, "pessoas_ocupadas": 95812},
+   "2024": {"estabelecimentos": 18459, "pessoas_ocupadas": 99360}
+  },
+  "3529401": {
+   "2019": {"pib": 16284223000},
+   "2020": {"pib": 16993562000},
+   "2021": {"pib": 20776213000},
+   "2022": {"pib": 24111461000, "estabelecimentos": 11940, "pessoas_ocupadas": 86824},
+   "2023": {"pib": 25000732000, "estabelecimentos": 12500, "pessoas_ocupadas": 97576},
+   "2024": {"estabelecimentos": 13084, "pessoas_ocupadas": 103843}
+  },
+  "3530607": {
+   "2019": {"pib": 16290277000},
+   "2020": {"pib": 16728707000},
+   "2021": {"pib": 19604517000},
+   "2022": {"pib": 22702759000, "estabelecimentos": 25663, "pessoas_ocupadas": 141411},
+   "2023": {"pib": 26072522000, "estabelecimentos": 27146, "pessoas_ocupadas": 153142},
+   "2024": {"estabelecimentos": 28660, "pessoas_ocupadas": 160853}
+  },
+  "3538709": {
+   "2019": {"pib": 27875682000},
+   "2020": {"pib": 27283653000},
+   "2021": {"pib": 34555724000},
+   "2022": {"pib": 42063297000, "estabelecimentos": 30304, "pessoas_ocupadas": 169153},
+   "2023": {"pib": 44351588000, "estabelecimentos": 31829, "pessoas_ocupadas": 182261},
+   "2024": {"estabelecimentos": 33457, "pessoas_ocupadas": 192232}
+  },
+  "3541000": {
+   "2019": {"pib": 7619853000},
+   "2020": {"pib": 8098515000},
+   "2021": {"pib": 8727831000},
+   "2022": {"pib": 9984881000, "estabelecimentos": 15389, "pessoas_ocupadas": 73737},
+   "2023": {"pib": 11396646000, "estabelecimentos": 16370, "pessoas_ocupadas": 79272},
+   "2024": {"estabelecimentos": 17365, "pessoas_ocupadas": 82785}
+  },
+  "3541406": {
+   "2019": {"pib": 8395327000},
+   "2020": {"pib": 8429989000},
+   "2021": {"pib": 9242189000},
+   "2022": {"pib": 10344115000, "estabelecimentos": 19206, "pessoas_ocupadas": 90744},
+   "2023": {"pib": 11617599000, "estabelecimentos": 20021, "pessoas_ocupadas": 98855},
+   "2024": {"estabelecimentos": 20545, "pessoas_ocupadas": 100320}
+  },
+  "3543907": {
+   "2019": {"pib": 10519723000},
+   "2020": {"pib": 11374234000},
+   "2021": {"pib": 13245336000},
+   "2022": {"pib": 13877680000, "estabelecimentos": 13312, "pessoas_ocupadas": 84161},
+   "2023": {"pib": 15427117000, "estabelecimentos": 13888, "pessoas_ocupadas": 86841},
+   "2024": {"estabelecimentos": 14323, "pessoas_ocupadas": 89260}
+  },
+  "3548500": {
+   "2019": {"pib": 22750571000},
+   "2020": {"pib": 22454712000},
+   "2021": {"pib": 24090173000},
+   "2022": {"pib": 27510857000, "estabelecimentos": 38584, "pessoas_ocupadas": 225283},
+   "2023": {"pib": 30961718000, "estabelecimentos": 40539, "pessoas_ocupadas": 241774},
+   "2024": {"estabelecimentos": 42010, "pessoas_ocupadas": 248178}
+  },
+  "3548906": {
+   "2019": {"pib": 11811263000},
+   "2020": {"pib": 12143042000},
+   "2021": {"pib": 14141854000},
+   "2022": {"pib": 15599640000, "estabelecimentos": 20251, "pessoas_ocupadas": 108182},
+   "2023": {"pib": 18386920000, "estabelecimentos": 21164, "pessoas_ocupadas": 115597},
+   "2024": {"estabelecimentos": 21790, "pessoas_ocupadas": 116873}
+  },
+  "3550308": {
+   "2019": {"pib": 763597808000},
+   "2020": {"pib": 746909330000},
+   "2021": {"pib": 828980747000},
+   "2022": {"pib": 945946483000, "estabelecimentos": 1114100, "pessoas_ocupadas": 6728485},
+   "2023": {"pib": 1066825105000, "estabelecimentos": 1190695, "pessoas_ocupadas": 6711684},
+   "2024": {"estabelecimentos": 1282682, "pessoas_ocupadas": 6822182}
+  },
+  "3551009": {
+   "2019": {"pib": 5557201000},
+   "2020": {"pib": 5716548000},
+   "2021": {"pib": 6121259000},
+   "2022": {"pib": 6746301000, "estabelecimentos": 9351, "pessoas_ocupadas": 45705},
+   "2023": {"pib": 7414656000, "estabelecimentos": 9659, "pessoas_ocupadas": 52534},
+   "2024": {"estabelecimentos": 9969, "pessoas_ocupadas": 54546}
+  },
+  "3552403": {
+   "2019": {"pib": 14913287000},
+   "2020": {"pib": 13672590000},
+   "2021": {"pib": 16179892000},
+   "2022": {"pib": 17753219000, "estabelecimentos": 11488, "pessoas_ocupadas": 75198},
+   "2023": {"pib": 19026093000, "estabelecimentos": 12116, "pessoas_ocupadas": 83656},
+   "2024": {"estabelecimentos": 12746, "pessoas_ocupadas": 85185}
+  },
+  "3552502": {
+   "2019": {"pib": 12067608000},
+   "2020": {"pib": 12632702000},
+   "2021": {"pib": 14811514000},
+   "2022": {"pib": 16866186000, "estabelecimentos": 12539, "pessoas_ocupadas": 75280},
+   "2023": {"pib": 18618698000, "estabelecimentos": 13259, "pessoas_ocupadas": 82913},
+   "2024": {"estabelecimentos": 13990, "pessoas_ocupadas": 83220}
+  },
+  "3552809": {
+   "2019": {"pib": 8820891000},
+   "2020": {"pib": 9084524000},
+   "2021": {"pib": 10291072000},
+   "2022": {"pib": 10975626000, "estabelecimentos": 11318, "pessoas_ocupadas": 77381},
+   "2023": {"pib": 12084179000, "estabelecimentos": 12115, "pessoas_ocupadas": 88036},
+   "2024": {"estabelecimentos": 12599, "pessoas_ocupadas": 86965}
+  },
+  "3554102": {
+   "2019": {"pib": 17515712000},
+   "2020": {"pib": 14698397000},
+   "2021": {"pib": 16199986000},
+   "2022": {"pib": 18462529000, "estabelecimentos": 15801, "pessoas_ocupadas": 104071},
+   "2023": {"pib": 22607800000, "estabelecimentos": 16773, "pessoas_ocupadas": 111361},
+   "2024": {"estabelecimentos": 17480, "pessoas_ocupadas": 112778}
+  },
+  "4104808": {
+   "2019": {"pib": 12593335000},
+   "2020": {"pib": 14157376000},
+   "2021": {"pib": 15786905000},
+   "2022": {"pib": 18099793000, "estabelecimentos": 29140, "pessoas_ocupadas": 154251},
+   "2023": {"pib": 19204178000, "estabelecimentos": 31391, "pessoas_ocupadas": 159376},
+   "2024": {"estabelecimentos": 33807, "pessoas_ocupadas": 167171}
+  },
+  "4105805": {
+   "2019": {"pib": 5397341000},
+   "2020": {"pib": 4979982000},
+   "2021": {"pib": 5693870000},
+   "2022": {"pib": 6366278000, "estabelecimentos": 11451, "pessoas_ocupadas": 55469},
+   "2023": {"pib": 7628975000, "estabelecimentos": 11901, "pessoas_ocupadas": 58289},
+   "2024": {"estabelecimentos": 12469, "pessoas_ocupadas": 60791}
+  },
+  "4106902": {
+   "2019": {"pib": 96113599000},
+   "2020": {"pib": 88163327000},
+   "2021": {"pib": 98000491000},
+   "2022": {"pib": 111760270000, "estabelecimentos": 213477, "pessoas_ocupadas": 1186645},
+   "2023": {"pib": 120065276000, "estabelecimentos": 227022, "pessoas_ocupadas": 1227816},
+   "2024": {"estabelecimentos": 242153, "pessoas_ocupadas": 1262165}
+  },
+  "4108304": {
+   "2019": {"pib": 15769782000},
+   "2020": {"pib": 17864927000},
+   "2021": {"pib": 18969029000},
+   "2022": {"pib": 17479952000, "estabelecimentos": 18184, "pessoas_ocupadas": 89937},
+   "2023": {"pib": 16973251000, "estabelecimentos": 19476, "pessoas_ocupadas": 94107},
+   "2024": {"estabelecimentos": 20856, "pessoas_ocupadas": 97421}
+  },
+  "4115200": {
+   "2019": {"pib": 19311240000},
+   "2020": {"pib": 19992894000},
+   "2021": {"pib": 22655738000},
+   "2022": {"pib": 26668372000, "estabelecimentos": 47636, "pessoas_ocupadas": 237714},
+   "2023": {"pib": 27817346000, "estabelecimentos": 50982, "pessoas_ocupadas": 241694},
+   "2024": {"estabelecimentos": 54186, "pessoas_ocupadas": 246449}
+  },
+  "4119905": {
+   "2019": {"pib": 15604359000},
+   "2020": {"pib": 17276019000},
+   "2021": {"pib": 19490249000},
+   "2022": {"pib": 23292221000, "estabelecimentos": 24663, "pessoas_ocupadas": 125205},
+   "2023": {"pib": 25583325000, "estabelecimentos": 25879, "pessoas_ocupadas": 131282},
+   "2024": {"estabelecimentos": 27409, "pessoas_ocupadas": 137189}
+  },
+  "4125506": {
+   "2019": {"pib": 29958698000},
+   "2020": {"pib": 22092824000},
+   "2021": {"pib": 27008910000},
+   "2022": {"pib": 31479079000, "estabelecimentos": 21287, "pessoas_ocupadas": 129613},
+   "2023": {"pib": 33957964000, "estabelecimentos": 22866, "pessoas_ocupadas": 146637},
+   "2024": {"estabelecimentos": 24239, "pessoas_ocupadas": 154571}
+  },
+  "4204202": {
+   "2019": {"pib": 10516199000},
+   "2020": {"pib": 11946493000},
+   "2021": {"pib": 13694780000},
+   "2022": {"pib": 15615664000, "estabelecimentos": 21399, "pessoas_ocupadas": 126454},
+   "2023": {"pib": 17619284000, "estabelecimentos": 23471, "pessoas_ocupadas": 135026},
+   "2024": {"estabelecimentos": 25800, "pessoas_ocupadas": 144125}
+  },
+  "4204608": {
+   "2019": {"pib": 8219562000},
+   "2020": {"pib": 8808931000},
+   "2021": {"pib": 10065323000},
+   "2022": {"pib": 11211117000, "estabelecimentos": 16629, "pessoas_ocupadas": 97191},
+   "2023": {"pib": 12339548000, "estabelecimentos": 17814, "pessoas_ocupadas": 100713},
+   "2024": {"estabelecimentos": 18877, "pessoas_ocupadas": 101545}
+  },
+  "4208203": {
+   "2019": {"pib": 28209752000},
+   "2020": {"pib": 33007673000},
+   "2021": {"pib": 47757207000},
+   "2022": {"pib": 50816696000, "estabelecimentos": 26296, "pessoas_ocupadas": 140827},
+   "2023": {"pib": 48195909000, "estabelecimentos": 29004, "pessoas_ocupadas": 145684},
+   "2024": {"estabelecimentos": 32127, "pessoas_ocupadas": 155957}
+  },
+  "4211900": {
+   "2019": {"pib": 5981661000},
+   "2020": {"pib": 6526406000},
+   "2021": {"pib": 8210037000},
+   "2022": {"pib": 9105304000, "estabelecimentos": 13633, "pessoas_ocupadas": 68042},
+   "2023": {"pib": 10294550000, "estabelecimentos": 15022, "pessoas_ocupadas": 73922},
+   "2024": {"estabelecimentos": 16392, "pessoas_ocupadas": 77849}
+  },
+  "4216602": {
+   "2019": {"pib": 11282675000},
+   "2020": {"pib": 11496325000},
+   "2021": {"pib": 13840195000},
+   "2022": {"pib": 14466881000, "estabelecimentos": 19522, "pessoas_ocupadas": 147124},
+   "2023": {"pib": 15575672000, "estabelecimentos": 21187, "pessoas_ocupadas": 154432},
+   "2024": {"estabelecimentos": 22446, "pessoas_ocupadas": 164545}
+  },
+  "4304606": {
+   "2019": {"pib": 19611051000},
+   "2020": {"pib": 18452358000},
+   "2021": {"pib": 21995418000},
+   "2022": {"pib": 28818823000, "estabelecimentos": 21049, "pessoas_ocupadas": 112391},
+   "2023": {"pib": 29166697000, "estabelecimentos": 21877, "pessoas_ocupadas": 113871},
+   "2024": {"estabelecimentos": 22362, "pessoas_ocupadas": 115170}
+  },
+  "4309209": {
+   "2019": {"pib": 12386993000},
+   "2020": {"pib": 10639393000},
+   "2021": {"pib": 10261656000},
+   "2022": {"pib": 13005577000, "estabelecimentos": 12914, "pessoas_ocupadas": 69821},
+   "2023": {"pib": 15545558000, "estabelecimentos": 13433, "pessoas_ocupadas": 72832},
+   "2024": {"estabelecimentos": 13940, "pessoas_ocupadas": 76529}
+  },
+  "4313409": {
+   "2019": {"pib": 9766714000},
+   "2020": {"pib": 9287466000},
+   "2021": {"pib": 10037923000},
+   "2022": {"pib": 10915915000, "estabelecimentos": 21100, "pessoas_ocupadas": 98530},
+   "2023": {"pib": 11936582000, "estabelecimentos": 21852, "pessoas_ocupadas": 104741},
+   "2024": {"estabelecimentos": 22436, "pessoas_ocupadas": 105923}
+  },
+  "4314100": {
+   "2019": {"pib": 9841605000},
+   "2020": {"pib": 10045734000},
+   "2021": {"pib": 12552867000},
+   "2022": {"pib": 13619806000, "estabelecimentos": 17782, "pessoas_ocupadas": 88740},
+   "2023": {"pib": 14069540000, "estabelecimentos": 18774, "pessoas_ocupadas": 92782},
+   "2024": {"estabelecimentos": 19686, "pessoas_ocupadas": 96797}
+  },
+  "4314407": {
+   "2019": {"pib": 9450816000},
+   "2020": {"pib": 9491040000},
+   "2021": {"pib": 10778176000},
+   "2022": {"pib": 11740930000, "estabelecimentos": 17917, "pessoas_ocupadas": 92467},
+   "2023": {"pib": 12480919000, "estabelecimentos": 18583, "pessoas_ocupadas": 94422},
+   "2024": {"estabelecimentos": 19052, "pessoas_ocupadas": 95482}
+  },
+  "4314902": {
+   "2019": {"pib": 82320598000},
+   "2020": {"pib": 75976656000},
+   "2021": {"pib": 81563063000},
+   "2022": {"pib": 90214952000, "estabelecimentos": 144708, "pessoas_ocupadas": 843244},
+   "2023": {"pib": 104743272000, "estabelecimentos": 150530, "pessoas_ocupadas": 874230},
+   "2024": {"estabelecimentos": 155013, "pessoas_ocupadas": 892726}
+  },
+  "4316907": {
+   "2019": {"pib": 8766864000},
+   "2020": {"pib": 8735114000},
+   "2021": {"pib": 9562066000},
+   "2022": {"pib": 9799721000, "estabelecimentos": 16266, "pessoas_ocupadas": 89765},
+   "2023": {"pib": 10932024000, "estabelecimentos": 17176, "pessoas_ocupadas": 89461},
+   "2024": {"estabelecimentos": 17744, "pessoas_ocupadas": 90818}
+  },
+  "4318705": {
+   "2019": {"pib": 10102720000},
+   "2020": {"pib": 9785014000},
+   "2021": {"pib": 10855414000},
+   "2022": {"pib": 11108700000, "estabelecimentos": 12211, "pessoas_ocupadas": 73381},
+   "2023": {"pib": 11740913000, "estabelecimentos": 12640, "pessoas_ocupadas": 73636},
+   "2024": {"estabelecimentos": 12824, "pessoas_ocupadas": 74043}
+  },
+  "4323002": {
+   "2019": {"pib": 4044781000},
+   "2020": {"pib": 4235788000},
+   "2021": {"pib": 4335081000},
+   "2022": {"pib": 4647664000, "estabelecimentos": 6460, "pessoas_ocupadas": 29135},
+   "2023": {"pib": 5545184000, "estabelecimentos": 6691, "pessoas_ocupadas": 30719},
+   "2024": {"estabelecimentos": 6767, "pessoas_ocupadas": 31369}
+  },
+  "5003702": {
+   "2019": {"pib": 9476661000},
+   "2020": {"pib": 10856422000},
+   "2021": {"pib": 12300149000},
+   "2022": {"pib": 17441798000, "estabelecimentos": 13846, "pessoas_ocupadas": 85308},
+   "2023": {"pib": 20257953000, "estabelecimentos": 14937, "pessoas_ocupadas": 90933},
+   "2024": {"estabelecimentos": 15867, "pessoas_ocupadas": 87808}
+  },
+  "5107602": {
+   "2019": {"pib": 11355239000},
+   "2020": {"pib": 12854569000},
+   "2021": {"pib": 17294386000},
+   "2022": {"pib": 15869902000, "estabelecimentos": 14719, "pessoas_ocupadas": 87077},
+   "2023": {"pib": 16568250000, "estabelecimentos": 16086, "pessoas_ocupadas": 93029},
+   "2024": {"estabelecimentos": 17153, "pessoas_ocupadas": 96441}
+  },
+  "5107909": {
+   "2019": {"pib": 6605143000},
+   "2020": {"pib": 8076306000},
+   "2021": {"pib": 9623193000},
+   "2022": {"pib": 11650411000, "estabelecimentos": 11957, "pessoas_ocupadas": 65106},
+   "2023": {"pib": 11736047000, "estabelecimentos": 13449, "pessoas_ocupadas": 69421},
+   "2024": {"estabelecimentos": 14785, "pessoas_ocupadas": 71921}
+  },
+  "5108402": {
+   "2019": {"pib": 8542481000},
+   "2020": {"pib": 9042539000},
+   "2021": {"pib": 9916032000},
+   "2022": {"pib": 11559596000, "estabelecimentos": 12596, "pessoas_ocupadas": 68439},
+   "2023": {"pib": 13984218000, "estabelecimentos": 13694, "pessoas_ocupadas": 72253},
+   "2024": {"estabelecimentos": 14480, "pessoas_ocupadas": 75054}
+  },
+  "5200258": {
+   "2019": {"pib": 2023192000},
+   "2020": {"pib": 2088076000},
+   "2021": {"pib": 2463488000},
+   "2022": {"pib": 2814337000, "estabelecimentos": 5070, "pessoas_ocupadas": 19202},
+   "2023": {"pib": 3062185000, "estabelecimentos": 5618, "pessoas_ocupadas": 23605},
+   "2024": {"estabelecimentos": 6157, "pessoas_ocupadas": 24802}
+  },
+  "5201108": {
+   "2019": {"pib": 14095647000},
+   "2020": {"pib": 15273050000},
+   "2021": {"pib": 17789474000},
+   "2022": {"pib": 19393187000, "estabelecimentos": 21330, "pessoas_ocupadas": 136271},
+   "2023": {"pib": 20432109000, "estabelecimentos": 22939, "pessoas_ocupadas": 140825},
+   "2024": {"estabelecimentos": 24025, "pessoas_ocupadas": 147015}
+  },
+  "5208707": {
+   "2019": {"pib": 52978067000},
+   "2020": {"pib": 51830626000},
+   "2021": {"pib": 59870499000},
+   "2022": {"pib": 66273858000, "estabelecimentos": 124356, "pessoas_ocupadas": 779881},
+   "2023": {"pib": 75780846000, "estabelecimentos": 134585, "pessoas_ocupadas": 826232},
+   "2024": {"estabelecimentos": 143510, "pessoas_ocupadas": 859452}
+  },
+  "5212501": {
+   "2019": {"pib": 4088683000},
+   "2020": {"pib": 4782445000},
+   "2021": {"pib": 5400879000},
+   "2022": {"pib": 6279119000, "estabelecimentos": 7089, "pessoas_ocupadas": 34128},
+   "2023": {"pib": 6264671000, "estabelecimentos": 7679, "pessoas_ocupadas": 37482},
+   "2024": {"estabelecimentos": 8180, "pessoas_ocupadas": 39069}
+  },
+  "5218805": {
+   "2019": {"pib": 10177631000},
+   "2020": {"pib": 12056919000},
+   "2021": {"pib": 16307342000},
+   "2022": {"pib": 21534362000, "estabelecimentos": 12569, "pessoas_ocupadas": 84006},
+   "2023": {"pib": 22310032000, "estabelecimentos": 13933, "pessoas_ocupadas": 89857},
+   "2024": {"estabelecimentos": 15278, "pessoas_ocupadas": 95341}
+  },
+  "5221858": {
+   "2019": {"pib": 2731137000},
+   "2020": {"pib": 2673712000},
+   "2021": {"pib": 2964938000},
+   "2022": {"pib": 3278279000, "estabelecimentos": 5973, "pessoas_ocupadas": 26620},
+   "2023": {"pib": 3621840000, "estabelecimentos": 6455, "pessoas_ocupadas": 27729},
+   "2024": {"estabelecimentos": 6801, "pessoas_ocupadas": 29095}
   }
  }
 }

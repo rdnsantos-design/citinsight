@@ -38,3 +38,4 @@ Situação: **Regra** (definida pelo responsável do projeto) ou **Proposta** (a
 | T-32 | Lista de alíquotas a rever: pelo menos 2 pontos abaixo da mediana do país, abaixo também do estado e do grupo, e sem mudança desde 2017 | Triagem simples e à vista na tela. Não é recomendação de aumento | Proposta |
 | T-33 | Medianas do estado e do país guardadas como contagem de cidades por alíquota, e não cidade a cidade | O cadastro completo é grande; a contagem basta para a mediana e o gráfico | Proposta |
 | T-34 | Peso dos setores na economia usa o PIB de 2021 | O IBGE ainda não abriu 2022 e 2023 por setor nas cidades | Proposta |
+| T-35 | As 122 cidades novas ficam em arquivo, fora da tabela `municipios`. Brasília não entra | O cadastro alimenta Comparar Cidades, que não tem dados delas; Brasília soma impostos de estado e de cidade | Proposta |

@@ -120,7 +120,9 @@ def taxas(consulta: Consulta = Depends(obter_consulta), ano: int | None = None) 
         raise HTTPException(422, f"Há taxas por tipo de {anos[0]} a {anos[-1]}.")
     proprias = documento["cidades"][codigo]
     com_lixo = [
-        c for c in consulta.grupo if documento["cidades"][c][str(ano)]["residuos"] is not None
+        c
+        for c in consulta.grupo
+        if documento["cidades"].get(c, {}).get(str(ano), {}).get("residuos") is not None
     ]
     return {
         "ano": ano,

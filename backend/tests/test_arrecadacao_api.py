@@ -73,7 +73,7 @@ class TestArrecadacaoApi(unittest.TestCase):
 
     def test_cidades_do_modulo(self) -> None:
         cidades = self._get("cidades")
-        self.assertEqual(len(cidades), 35)
+        self.assertEqual(len(cidades), 157)
         self.assertEqual([c["nome"] for c in cidades if c["is_principal"]], ["Joinville"])
 
     def test_cosip_fica_fora_do_total_e_mostra_bruto_e_liquido(self) -> None:

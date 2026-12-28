@@ -11,24 +11,25 @@
     {"texto": "A coleta de lixo não entra nesta conta. Em Joinville ela é cobrada como tarifa pela empresa que faz a coleta; em parte das outras cidades é uma taxa da Prefeitura.", "apoio": "tem_indicio"},
     {"texto": "A receita de 2025 teve um pico no segundo semestre, quase todo na taxa de inspeção e fiscalização, e recuou em parte em 2026. A posição de 2025 pode parecer melhor do que a de um ano comum.", "apoio": "tem_indicio"},
     {"texto": "As taxas de fiscalização já vinham caindo: a receita diminuiu em 2023 e de novo em 2024, antes do pico de 2025.", "apoio": "tem_indicio"},
-    {"texto": "O valor cobrado em cada taxa pode estar desatualizado ou ser menor do que em outras cidades.", "apoio": "sem_dado"},
-    {"texto": "Pode haver empresa ou obra licenciada que não recebe a cobrança, por falha no cadastro ou na ligação entre a licença e a guia.", "apoio": "sem_dado"}
+    {"texto": "Joinville deixou de cobrar a renovação anual da licença de funcionamento em 2010, por lei, para apoiar pequenos negócios. A empresa comum paga só na abertura e em mudanças.", "apoio": "tem_indicio", "fonte": "Diário oficial de Joinville, lei de dezembro de 2009", "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/03065a8c055206c399107cabdd558c56.pdf"},
+    {"texto": "A taxa de publicidade, de letreiros e painéis, tem valor único por painel eletrônico, sem depender do tamanho. Pode ser um caso de tabela que ninguém reviu.", "apoio": "tem_indicio", "fonte": "Prefeitura de Joinville, licença de comunicação visual", "url": "https://www.joinville.sc.gov.br/servicos/requerer-licenca-para-veiculacao-de-comunicacao-visual/"},
+    {"texto": "Pode haver painel, obra ou atividade sem licença ou sem cobrança, por falha no cadastro ou na ligação entre a licença e a guia.", "apoio": "sem_dado"}
    ],
    "falta": [
     "O valor de cada taxa em outras cidades, calculado para o mesmo exemplo de empresa ou imóvel. Está nas leis publicadas.",
-    "Quantas empresas e obras deveriam pagar e quantas pagam. Só a Prefeitura tem.",
+    "Quantos painéis, obras e atividades deveriam pagar e quantos pagam. Só a Prefeitura tem.",
     "O que causou o pico do segundo semestre de 2025. Só a Prefeitura tem."
    ],
-   "proximo_passo": "Ler as leis de cerca de seis cidades e calcular quanto o mesmo restaurante, a mesma clínica e a mesma casa pagam em cada uma.",
+   "proximo_passo": "Concluir a comparação do valor das taxas em cerca de seis cidades, com o mesmo exemplo de empresa ou imóvel, começando pela publicidade.",
    "caminhos": [
     {"tipo": "processo", "texto": "Gerar a cobrança da taxa junto com a licença, sem depender de um segundo pedido."},
-    {"tipo": "gestao", "texto": "Conferir uma vez por ano a lista de empresas ativas com a lista de quem recebeu a cobrança."}
+    {"tipo": "gestao", "texto": "Conferir uma vez por ano os painéis e as obras da cidade com a lista de quem tem licença e recebeu a cobrança."}
    ],
    "meta": {
     "objetivo": "Descobrir por que as taxas de Joinville rendem menos do que nas cidades do mesmo porte",
     "resultados": [
      "Taxas de fiscalização comparadas com outras cidades, com o mesmo exemplo de empresa",
-     "Empresas ativas conferidas com a lista de quem recebeu a cobrança da taxa"
+     "Painéis e obras conferidos com a lista de quem tem licença e recebeu a cobrança"
     ]
    }
   },

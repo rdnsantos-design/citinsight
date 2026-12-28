@@ -1,6 +1,6 @@
 """Gera os dados que só a aba Investigações usa: taxas por tipo e tamanho de alguns setores.
 
-    python3 -m backend.scripts.gerar_investigacoes_arrecadacao taxas      # cerca de 10 minutos
+    python3 -m backend.scripts.gerar_investigacoes_arrecadacao taxas --cache <pasta>
     python3 -m backend.scripts.gerar_investigacoes_arrecadacao setores
 
 `taxas` lê a declaração anual das cidades (DCA, Anexo I-C) e a matriz mensal de Joinville.
@@ -11,16 +11,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import time
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from backend.scripts.gerar_complementos_arrecadacao import (
-    CODIGOS,
     JOINVILLE,
     _gravar,
     ler_itens_do_mes,
 )
+from backend.scripts.gerar_cidades_arrecadacao import ler_declaracao
 from backend.scripts.gerar_receitas_tributarias import _series_ibge
 from backend.services.arrecadacao_investigacoes import (
     CAMINHO_SETORES,
@@ -28,7 +28,8 @@ from backend.services.arrecadacao_investigacoes import (
     extrair_taxas_do_ano,
     extrair_taxas_do_mes,
 )
-from backend.services.etl.ibge_siconfi import SICONFI_DCA_URL, coletar_siconfi_dca
+from backend.services.cidades_arrecadacao import codigos_do_modulo
+from backend.services.etl.ibge_siconfi import SICONFI_DCA_URL
 
 # As contas de taxas têm o mesmo código desde 2022.
 ANOS = (2022, 2023, 2024, 2025)
@@ -41,17 +42,13 @@ VALOR_ADICIONADO = {"total": 498, "industria": 517, "servicos_privados": 6575}
 ANO_PIB = "2021"
 
 
-def gerar_taxas() -> None:
+def gerar_taxas(cache: Path) -> None:
     cidades: dict[str, dict[str, Any]] = {}
-    for codigo in CODIGOS:
+    for codigo in codigos_do_modulo():
         cidades[codigo] = {}
         for ano in ANOS:
-            itens = coletar_siconfi_dca(codigo, ano, "DCA-Anexo I-C")
-            if not itens:
-                raise SystemExit(f"Sem declaração de {codigo} em {ano}: nada gravado")
-            cidades[codigo][str(ano)] = extrair_taxas_do_ano(itens)
-            time.sleep(1)
-        print(codigo, flush=True)
+            # Sem declaração no ano, todos os tipos ficam nulos.
+            cidades[codigo][str(ano)] = extrair_taxas_do_ano(ler_declaracao(cache, codigo, ano))
 
     mensal = {}
     ano, mes = INICIO_MENSAL
@@ -90,8 +87,9 @@ def gerar_taxas() -> None:
 
 
 def gerar_setores() -> None:
-    saida: dict[str, dict[str, Any]] = {c: {} for c in CODIGOS}
-    cidades = f"N6[{','.join(CODIGOS)}]"
+    codigos = codigos_do_modulo()
+    saida: dict[str, dict[str, Any]] = {c: {} for c in codigos}
+    cidades = f"N6[{','.join(codigos)}]"
     for setor, categoria in SETORES.items():
         for medida, variavel in (("estabelecimentos", 706), ("pessoas_ocupadas", 707)):
             series = _series_ibge(
@@ -127,4 +125,11 @@ def gerar_setores() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("parte", choices=["taxas", "setores"])
-    {"taxas": gerar_taxas, "setores": gerar_setores}[parser.parse_args().parte]()
+    parser.add_argument("--cache", type=Path, help="Declarações já lidas, para `taxas`")
+    opcoes = parser.parse_args()
+    if opcoes.parte == "setores":
+        gerar_setores()
+    elif opcoes.cache is None:
+        parser.error("`taxas` precisa de --cache")
+    else:
+        gerar_taxas(opcoes.cache)

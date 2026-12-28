@@ -220,6 +220,738 @@
    "2023": {"fiscalizacao": 11314783.36, "inspecao": 10479576.16, "ambiental": null, "sanitaria": 835207.2, "servicos": 82390333.04, "residuos": null},
    "2024": {"fiscalizacao": 11751551.08, "inspecao": 10496693.42, "ambiental": null, "sanitaria": 1254857.66, "servicos": 70645667.25, "residuos": null},
    "2025": {"fiscalizacao": 12337810.73, "inspecao": 10879192.53, "ambiental": null, "sanitaria": 1458618.2, "servicos": 75206857.98, "residuos": 73657964.94}
+  },
+  "1200401": {
+   "2022": {"fiscalizacao": 4659061.27, "inspecao": 4659061.27, "ambiental": null, "sanitaria": null, "servicos": 695864.34, "residuos": null},
+   "2023": {"fiscalizacao": 5775668.83, "inspecao": 4784716.27, "ambiental": 127023.81, "sanitaria": 863928.75, "servicos": 783992.94, "residuos": null},
+   "2024": {"fiscalizacao": 2244236.76, "inspecao": 2244236.76, "ambiental": null, "sanitaria": null, "servicos": 1370094.38, "residuos": null},
+   "2025": {"fiscalizacao": 3012386.53, "inspecao": 3012386.53, "ambiental": null, "sanitaria": null, "servicos": 20772629.68, "residuos": 19482298.95}
+  },
+  "1302603": {
+   "2022": {"fiscalizacao": 65064836.28, "inspecao": 64947466.45, "ambiental": null, "sanitaria": 117369.83, "servicos": 1764931.33, "residuos": null},
+   "2023": {"fiscalizacao": 72263983.47, "inspecao": 72112076.13, "ambiental": null, "sanitaria": 151907.34, "servicos": 1779356.93, "residuos": null},
+   "2024": {"fiscalizacao": 130788694.72, "inspecao": 130622619.09, "ambiental": null, "sanitaria": 166075.63, "servicos": 3258752.73, "residuos": null},
+   "2025": {"fiscalizacao": 94880678.67, "inspecao": 94670613.93, "ambiental": null, "sanitaria": 210064.74, "servicos": 3702608.66, "residuos": null}
+  },
+  "1400100": {
+   "2022": {"fiscalizacao": 9992113.22, "inspecao": 9302850.73, "ambiental": null, "sanitaria": 689262.49, "servicos": 9525199.05, "residuos": null},
+   "2023": {"fiscalizacao": 9990545.67, "inspecao": 9344323.11, "ambiental": null, "sanitaria": 646222.56, "servicos": 12254669.41, "residuos": null},
+   "2024": {"fiscalizacao": 11539332.96, "inspecao": 10534407.34, "ambiental": null, "sanitaria": 1004925.62, "servicos": 12541325.75, "residuos": null},
+   "2025": {"fiscalizacao": 13116534.68, "inspecao": 12017768.6, "ambiental": null, "sanitaria": 1098766.08, "servicos": 12657485.97, "residuos": null}
+  },
+  "1501402": {
+   "2022": {"fiscalizacao": 51092037.43, "inspecao": 40590284.83, "ambiental": 5635847.9, "sanitaria": 4865904.7, "servicos": 73707158.51, "residuos": null},
+   "2023": {"fiscalizacao": 58200819.03, "inspecao": 47682043.16, "ambiental": 5364905.15, "sanitaria": 5153870.72, "servicos": 81360084.81, "residuos": null},
+   "2024": {"fiscalizacao": 62936895.69, "inspecao": 50307638.66, "ambiental": 6736065.83, "sanitaria": 5893191.2, "servicos": 86243480.4, "residuos": null},
+   "2025": {"fiscalizacao": 65327478.57, "inspecao": 52127217.79, "ambiental": 6279711.22, "sanitaria": 6920549.56, "servicos": 95369621.31, "residuos": null}
+  },
+  "1502400": {
+   "2022": {"fiscalizacao": 638987.98, "inspecao": null, "ambiental": 636144.9, "sanitaria": 2843.08, "servicos": 3943897.86, "residuos": null},
+   "2023": {"fiscalizacao": 1432400.6, "inspecao": null, "ambiental": 559423.29, "sanitaria": 872977.31, "servicos": 1045050.92, "residuos": null},
+   "2024": {"fiscalizacao": 2020199, "inspecao": null, "ambiental": 704639.84, "sanitaria": 1315559.16, "servicos": 222257.28, "residuos": null},
+   "2025": {"fiscalizacao": 8451498.71, "inspecao": 6197811.54, "ambiental": 956339.08, "sanitaria": 1297348.09, "servicos": 7358588.18, "residuos": null}
+  },
+  "1504208": {
+   "2022": {"fiscalizacao": 10717787.09, "inspecao": 9231681.58, "ambiental": 822627.75, "sanitaria": 663477.76, "servicos": 3347501.88, "residuos": null},
+   "2023": {"fiscalizacao": 10876430.18, "inspecao": 9217480.6, "ambiental": 901379.33, "sanitaria": 757570.25, "servicos": 5140867.96, "residuos": null},
+   "2024": {"fiscalizacao": 14362145.11, "inspecao": 12738146.29, "ambiental": 962728.99, "sanitaria": 661269.83, "servicos": 6295801.78, "residuos": null},
+   "2025": {"fiscalizacao": 16242293.08, "inspecao": 14328160.56, "ambiental": 1159745.76, "sanitaria": 754386.76, "servicos": 5736696.07, "residuos": null}
+  },
+  "1505536": {
+   "2022": {"fiscalizacao": 15666514.67, "inspecao": 13823987.19, "ambiental": 531483.77, "sanitaria": 1311043.71, "servicos": 150080.34, "residuos": null},
+   "2023": {"fiscalizacao": 17572413.43, "inspecao": 15918488.84, "ambiental": 459825.51, "sanitaria": 1194099.08, "servicos": 51564.64, "residuos": null},
+   "2024": {"fiscalizacao": 17927871.39, "inspecao": 15926696.43, "ambiental": 338583.98, "sanitaria": 1662590.98, "servicos": 737076.68, "residuos": null},
+   "2025": {"fiscalizacao": 20034339.28, "inspecao": 17622311.77, "ambiental": 539448.2, "sanitaria": 1872579.31, "servicos": 85545.9, "residuos": null}
+  },
+  "1506807": {
+   "2022": {"fiscalizacao": 6401015.46, "inspecao": 5814405.02, "ambiental": 586610.44, "sanitaria": null, "servicos": 2812820.33, "residuos": null},
+   "2023": {"fiscalizacao": 7860475.74, "inspecao": 7860475.74, "ambiental": null, "sanitaria": null, "servicos": 9242790.86, "residuos": null},
+   "2024": {"fiscalizacao": 8189728.46, "inspecao": 8189728.46, "ambiental": null, "sanitaria": null, "servicos": 10830535.74, "residuos": null},
+   "2025": {"fiscalizacao": 9165118.7, "inspecao": 9165118.7, "ambiental": null, "sanitaria": null, "servicos": 11470160.67, "residuos": null}
+  },
+  "1600303": {
+   "2022": {"fiscalizacao": 12007087.42, "inspecao": 12004997.78, "ambiental": null, "sanitaria": 2089.64, "servicos": 14768853.44, "residuos": null},
+   "2023": {"fiscalizacao": 15277748.57, "inspecao": 15210660.6, "ambiental": 67087.97, "sanitaria": null, "servicos": 13375449.87, "residuos": null},
+   "2024": {"fiscalizacao": 14673403.63, "inspecao": 14672327.34, "ambiental": 1076.29, "sanitaria": null, "servicos": 20070822.58, "residuos": null},
+   "2025": {"fiscalizacao": 19619982.61, "inspecao": 19494579.25, "ambiental": 125403.36, "sanitaria": null, "servicos": 20127912.72, "residuos": 2784494.24}
+  },
+  "1721000": {
+   "2022": {"fiscalizacao": 17830974.61, "inspecao": 14664403.97, "ambiental": 386679.19, "sanitaria": 2779891.45, "servicos": 21378709.06, "residuos": null},
+   "2023": {"fiscalizacao": 21235890.41, "inspecao": 17207797.68, "ambiental": 578164.0, "sanitaria": 3449928.73, "servicos": 24900867.45, "residuos": null},
+   "2024": {"fiscalizacao": 24122719.32, "inspecao": 18865290.83, "ambiental": 783156.85, "sanitaria": 4474271.64, "servicos": 23700422.78, "residuos": null},
+   "2025": {"fiscalizacao": 27015209.33, "inspecao": 21094368.63, "ambiental": 638413.61, "sanitaria": 5282427.09, "servicos": 26123399.9, "residuos": null}
+  },
+  "2105302": {
+   "2022": {"fiscalizacao": 943347.07, "inspecao": 942223.09, "ambiental": null, "sanitaria": 1123.98, "servicos": 2016270.06, "residuos": null},
+   "2023": {"fiscalizacao": 2944835.37, "inspecao": 2944833.59, "ambiental": null, "sanitaria": 1.78, "servicos": 573892.23, "residuos": null},
+   "2024": {"fiscalizacao": 3024769.97, "inspecao": 3024769.97, "ambiental": null, "sanitaria": null, "servicos": 932916.05, "residuos": null},
+   "2025": {"fiscalizacao": 4037123.75, "inspecao": 4036573.58, "ambiental": null, "sanitaria": 550.17, "servicos": 762831.73, "residuos": null}
+  },
+  "2111201": {
+   "2022": {"fiscalizacao": 418602.24, "inspecao": null, "ambiental": 347990.5, "sanitaria": 70611.74, "servicos": 192216.83, "residuos": null},
+   "2023": {"fiscalizacao": 2257501.12, "inspecao": null, "ambiental": 2194456.28, "sanitaria": 63044.84, "servicos": null, "residuos": null},
+   "2024": {"fiscalizacao": 952272.66, "inspecao": null, "ambiental": 896300.48, "sanitaria": 55972.18, "servicos": null, "residuos": null},
+   "2025": {"fiscalizacao": 1026294.77, "inspecao": null, "ambiental": 883077.74, "sanitaria": 143217.03, "servicos": null, "residuos": null}
+  },
+  "2111300": {
+   "2022": {"fiscalizacao": 4035304.97, "inspecao": 2384428.44, "ambiental": 652386, "sanitaria": 998490.53, "servicos": 23628094.41, "residuos": null},
+   "2023": {"fiscalizacao": 5084948.08, "inspecao": 3088212.53, "ambiental": 787649.87, "sanitaria": 1209085.68, "servicos": 29173482.17, "residuos": null},
+   "2024": {"fiscalizacao": 5737473.34, "inspecao": null, "ambiental": 787121.16, "sanitaria": 1627277.54, "servicos": 30742224.42, "residuos": null},
+   "2025": {"fiscalizacao": 14520849.02, "inspecao": null, "ambiental": 908917.02, "sanitaria": 13611932, "servicos": 31622568.48, "residuos": null}
+  },
+  "2303709": {
+   "2022": {"fiscalizacao": 7914355.67, "inspecao": 4460087.88, "ambiental": 3357049.24, "sanitaria": 97218.55, "servicos": 5705, "residuos": null},
+   "2023": {"fiscalizacao": 23093255.47, "inspecao": 19161583.55, "ambiental": 3812037.88, "sanitaria": 119634.04, "servicos": null, "residuos": null},
+   "2024": {"fiscalizacao": 29520840.07, "inspecao": 24465401.57, "ambiental": 4883266.51, "sanitaria": 172171.99, "servicos": null, "residuos": null},
+   "2025": {"fiscalizacao": 9656794.52, "inspecao": 5833123.22, "ambiental": 3619983.69, "sanitaria": 203687.61, "servicos": null, "residuos": null}
+  },
+  "2304400": {
+   "2022": {"fiscalizacao": 2837054.22, "inspecao": 428490.61, "ambiental": 2408563.61, "sanitaria": null, "servicos": 25874008.08, "residuos": null},
+   "2023": {"fiscalizacao": 3276829.53, "inspecao": 495592.61, "ambiental": 2781236.92, "sanitaria": null, "servicos": 96449448.08, "residuos": null},
+   "2024": {"fiscalizacao": 2967644.48, "inspecao": 476916.74, "ambiental": 2490727.74, "sanitaria": null, "servicos": 186524443.71, "residuos": null},
+   "2025": {"fiscalizacao": 3537548.95, "inspecao": 621665.51, "ambiental": 2915883.44, "sanitaria": null, "servicos": 61214529.71, "residuos": 23567836.01}
+  },
+  "2307304": {
+   "2022": {"fiscalizacao": 6598615.29, "inspecao": 5599376.61, "ambiental": 494711.54, "sanitaria": 504527.14, "servicos": 633504.87, "residuos": null},
+   "2023": {"fiscalizacao": 7381608.49, "inspecao": 6341658.49, "ambiental": 474324.09, "sanitaria": 565625.91, "servicos": 687801.7, "residuos": null},
+   "2024": {"fiscalizacao": 8319411.72, "inspecao": 7112273.2, "ambiental": 497466.37, "sanitaria": 709672.15, "servicos": 309308.57, "residuos": null},
+   "2025": {"fiscalizacao": 10439345.76, "inspecao": 9059434.97, "ambiental": 633891.02, "sanitaria": 746019.77, "servicos": 384757.52, "residuos": null}
+  },
+  "2307650": {
+   "2022": {"fiscalizacao": 3193547.83, "inspecao": 1093473.42, "ambiental": 1122574.54, "sanitaria": 977499.87, "servicos": 1252329.64, "residuos": null},
+   "2023": {"fiscalizacao": 3531120.62, "inspecao": 1226159.67, "ambiental": 1316403.96, "sanitaria": 988556.99, "servicos": 1292612.65, "residuos": null},
+   "2024": {"fiscalizacao": 3602209.9, "inspecao": 1151892.85, "ambiental": 1323282.05, "sanitaria": 1127035, "servicos": 1427579.29, "residuos": null},
+   "2025": {"fiscalizacao": 4881368.45, "inspecao": 1511299.51, "ambiental": 2129652.98, "sanitaria": 1240415.96, "servicos": 1346933.29, "residuos": null}
+  },
+  "2312908": {
+   "2022": {"fiscalizacao": 3183136.53, "inspecao": 2178136.23, "ambiental": 1005000.3, "sanitaria": null, "servicos": 6719114.36, "residuos": null},
+   "2023": {"fiscalizacao": 3127125.78, "inspecao": 2325185.03, "ambiental": 801940.75, "sanitaria": null, "servicos": 7205289.24, "residuos": null},
+   "2024": {"fiscalizacao": 3173343.19, "inspecao": 2135266.06, "ambiental": 597286.06, "sanitaria": 440791.07, "servicos": 9507549.79, "residuos": null},
+   "2025": {"fiscalizacao": 2707616.43, "inspecao": 1622747.81, "ambiental": 675258.35, "sanitaria": 409610.27, "servicos": 9015918.96, "residuos": null}
+  },
+  "2403251": {
+   "2022": {"fiscalizacao": 4187599.55, "inspecao": 3046245.65, "ambiental": 995448.8, "sanitaria": 145905.1, "servicos": 7650492.23, "residuos": null},
+   "2023": {"fiscalizacao": 5087799.16, "inspecao": 3585314.22, "ambiental": 1395914.7, "sanitaria": 106570.24, "servicos": 8606443.74, "residuos": null},
+   "2024": {"fiscalizacao": 6376454.15, "inspecao": 4156968.37, "ambiental": 2031112.34, "sanitaria": 188373.44, "servicos": 9640289.78, "residuos": null},
+   "2025": {"fiscalizacao": 6106075.35, "inspecao": 4964151.12, "ambiental": 992762.34, "sanitaria": 149161.89, "servicos": 10443625.37, "residuos": null}
+  },
+  "2408003": {
+   "2022": {"fiscalizacao": 4533719.4, "inspecao": 4310994.06, "ambiental": 222725.34, "sanitaria": null, "servicos": 7934609.14, "residuos": null},
+   "2023": {"fiscalizacao": 5334859.26, "inspecao": 5090659.73, "ambiental": 244199.53, "sanitaria": null, "servicos": 9146145, "residuos": null},
+   "2024": {"fiscalizacao": 5315898.09, "inspecao": 5133255.41, "ambiental": 182642.68, "sanitaria": null, "servicos": 9414900.76, "residuos": null},
+   "2025": {"fiscalizacao": 7221524.52, "inspecao": 7007258.77, "ambiental": 214265.75, "sanitaria": null, "servicos": 10666752.16, "residuos": null}
+  },
+  "2504009": {
+   "2022": {"fiscalizacao": 20965858.99, "inspecao": 19838041.81, "ambiental": 561601.5, "sanitaria": 566215.68, "servicos": null, "residuos": null},
+   "2023": {"fiscalizacao": 24421594.72, "inspecao": 22351788.8, "ambiental": 736891.63, "sanitaria": 1332914.29, "servicos": null, "residuos": null},
+   "2024": {"fiscalizacao": 12778926.51, "inspecao": 10093483.37, "ambiental": 896863.4, "sanitaria": 1788579.74, "servicos": 15810412.72, "residuos": null},
+   "2025": {"fiscalizacao": 12886520.48, "inspecao": 9805338.49, "ambiental": 1272093.25, "sanitaria": 1809088.74, "servicos": 16757976.57, "residuos": 16757976.57}
+  },
+  "2602902": {
+   "2022": {"fiscalizacao": 9898418.09, "inspecao": 9421922.84, "ambiental": 358027.1, "sanitaria": 118468.15, "servicos": 9909270.81, "residuos": null},
+   "2023": {"fiscalizacao": 4529969.14, "inspecao": 4018105.36, "ambiental": 369249.6, "sanitaria": 142614.18, "servicos": 9187443.19, "residuos": null},
+   "2024": {"fiscalizacao": 5833977.23, "inspecao": 4776359.79, "ambiental": 658472.66, "sanitaria": 399144.78, "servicos": 9659414.06, "residuos": null},
+   "2025": {"fiscalizacao": 6127372.81, "inspecao": 4973479.61, "ambiental": 883292.24, "sanitaria": 270600.96, "servicos": 10676456.28, "residuos": null}
+  },
+  "2604106": {
+   "2022": {"fiscalizacao": 15594288.82, "inspecao": 14336936.03, "ambiental": 1042706.29, "sanitaria": 214646.5, "servicos": 5447640.83, "residuos": null},
+   "2023": {"fiscalizacao": 20288055.94, "inspecao": 18233570.98, "ambiental": 1807970.03, "sanitaria": 246514.93, "servicos": 6860462.64, "residuos": null},
+   "2024": {"fiscalizacao": 25025320.36, "inspecao": 22324280.76, "ambiental": 2374291.35, "sanitaria": 326748.25, "servicos": 7443166.22, "residuos": null},
+   "2025": {"fiscalizacao": 34249826.65, "inspecao": 31123046.69, "ambiental": 2367081.02, "sanitaria": 759698.94, "servicos": 8670543.76, "residuos": 8565293.76}
+  },
+  "2609600": {
+   "2022": {"fiscalizacao": 8931479.16, "inspecao": 7532270.75, "ambiental": null, "sanitaria": 1399208.41, "servicos": 29583414.01, "residuos": null},
+   "2023": {"fiscalizacao": 10768953.12, "inspecao": 8350415.74, "ambiental": null, "sanitaria": 2418537.38, "servicos": 33971872.76, "residuos": null},
+   "2024": {"fiscalizacao": 10639801.58, "inspecao": 9071137.22, "ambiental": null, "sanitaria": 1568664.36, "servicos": 38294213.02, "residuos": 34864074.27},
+   "2025": {"fiscalizacao": 11497396.33, "inspecao": 9709112.25, "ambiental": null, "sanitaria": 1788284.08, "servicos": 37549662.71, "residuos": 37210097.22}
+  },
+  "2610707": {
+   "2022": {"fiscalizacao": 18313058.88, "inspecao": 17076095.85, "ambiental": 761143.14, "sanitaria": 475819.89, "servicos": 814675.34, "residuos": null},
+   "2023": {"fiscalizacao": 20502455.81, "inspecao": 18971384.23, "ambiental": 192749.11, "sanitaria": 1338322.47, "servicos": 528785.74, "residuos": null},
+   "2024": {"fiscalizacao": 22549609.49, "inspecao": 21125758.47, "ambiental": 838049.68, "sanitaria": 585801.34, "servicos": 710939.46, "residuos": null},
+   "2025": {"fiscalizacao": 29443680.93, "inspecao": 27861926.3, "ambiental": 877480.76, "sanitaria": 704273.87, "servicos": 1078721.35, "residuos": null}
+  },
+  "2611101": {
+   "2022": {"fiscalizacao": 15886143.42, "inspecao": 13520148.1, "ambiental": 2365995.32, "sanitaria": null, "servicos": 5532794.98, "residuos": null},
+   "2023": {"fiscalizacao": 17323187.61, "inspecao": 14692904.06, "ambiental": 2630283.55, "sanitaria": null, "servicos": 7050499.04, "residuos": null},
+   "2024": {"fiscalizacao": 19488805.47, "inspecao": 15676654.99, "ambiental": 2742316.26, "sanitaria": 1069834.22, "servicos": 7661778.18, "residuos": null},
+   "2025": {"fiscalizacao": 21809469.07, "inspecao": 17551942.56, "ambiental": 3043230.63, "sanitaria": 1214295.88, "servicos": 9107578.99, "residuos": null}
+  },
+  "2611606": {
+   "2022": {"fiscalizacao": 94427184.22, "inspecao": 66886899.71, "ambiental": 4934767.6, "sanitaria": 22605516.91, "servicos": 296092848.65, "residuos": null},
+   "2023": {"fiscalizacao": 106480598.36, "inspecao": 75783699.14, "ambiental": 5541799.36, "sanitaria": 25155099.86, "servicos": 329331550.37, "residuos": null},
+   "2024": {"fiscalizacao": 114980705.23, "inspecao": 83026412.61, "ambiental": 5457712.0, "sanitaria": 26496580.62, "servicos": 402568494.72, "residuos": 371539589.06},
+   "2025": {"fiscalizacao": 130635057.23, "inspecao": 95075892.27, "ambiental": 6465561.79, "sanitaria": 29093603.17, "servicos": 375495491.7, "residuos": 372044117.86}
+  },
+  "2700300": {
+   "2022": {"fiscalizacao": 9395870.89, "inspecao": 9146314.51, "ambiental": 3287.46, "sanitaria": 246268.92, "servicos": 1953325.81, "residuos": null},
+   "2023": {"fiscalizacao": 10368319.45, "inspecao": 10105529.12, "ambiental": 13842.87, "sanitaria": 248947.46, "servicos": 2549487.07, "residuos": null},
+   "2024": {"fiscalizacao": 10577326.02, "inspecao": 10305988.77, "ambiental": 11818.31, "sanitaria": 259518.94, "servicos": 2149534.75, "residuos": null},
+   "2025": {"fiscalizacao": 12946417.69, "inspecao": 12595380.26, "ambiental": 19753.6, "sanitaria": 331283.83, "servicos": 3690426.42, "residuos": null}
+  },
+  "2804805": {
+   "2022": {"fiscalizacao": 2801025.4, "inspecao": 2434666.2, "ambiental": null, "sanitaria": 366359.2, "servicos": 392546.78, "residuos": null},
+   "2023": {"fiscalizacao": 3014309.96, "inspecao": 2568588, "ambiental": null, "sanitaria": 445721.96, "servicos": 601274.12, "residuos": null},
+   "2024": {"fiscalizacao": 2593577.46, "inspecao": 2164580.88, "ambiental": null, "sanitaria": 428996.58, "servicos": 519096.08, "residuos": null},
+   "2025": {"fiscalizacao": 2347815.28, "inspecao": 1888843.13, "ambiental": null, "sanitaria": 458972.15, "servicos": null, "residuos": null}
+  },
+  "2905701": {
+   "2022": {"fiscalizacao": 15720357.21, "inspecao": 15524155.02, "ambiental": null, "sanitaria": 196202.19, "servicos": 39099777.87, "residuos": null},
+   "2023": {"fiscalizacao": 17998967.63, "inspecao": 17765558.79, "ambiental": null, "sanitaria": 233408.84, "servicos": 37509830.85, "residuos": null},
+   "2024": {"fiscalizacao": 19901499.3, "inspecao": 19656426.25, "ambiental": null, "sanitaria": 245073.05, "servicos": 33517528.69, "residuos": 33414594.66},
+   "2025": {"fiscalizacao": 20750247.22, "inspecao": 20496509.44, "ambiental": null, "sanitaria": 253737.78, "servicos": 34571124.57, "residuos": 31762395.48}
+  },
+  "2918407": {
+   "2022": {"fiscalizacao": 4830386.62, "inspecao": 4001823.94, "ambiental": 494581.37, "sanitaria": 333531.82, "servicos": 7528649.59, "residuos": null},
+   "2023": {"fiscalizacao": 24441512.54, "inspecao": 23478959.82, "ambiental": 316375.24, "sanitaria": 368257.08, "servicos": 4942446.13, "residuos": null},
+   "2024": {"fiscalizacao": 25420891.32, "inspecao": 24220237.04, "ambiental": 323078.71, "sanitaria": 371101.39, "servicos": 8606361.57, "residuos": null},
+   "2025": {"fiscalizacao": 7708473.97, "inspecao": 6414190.34, "ambiental": 616744.87, "sanitaria": 515835.72, "servicos": 9803768.76, "residuos": null}
+  },
+  "2919207": {
+   "2022": {"fiscalizacao": 16146796.9, "inspecao": 14171397.41, "ambiental": 533189.64, "sanitaria": 1442209.85, "servicos": null, "residuos": null},
+   "2023": {"fiscalizacao": 20082008.06, "inspecao": 18183266.93, "ambiental": 526057.08, "sanitaria": 1372684.05, "servicos": 846906.94, "residuos": null},
+   "2024": {"fiscalizacao": 23999286.13, "inspecao": 23133238.59, "ambiental": 866047.54, "sanitaria": null, "servicos": 876467.39, "residuos": null},
+   "2025": {"fiscalizacao": 28502039.6, "inspecao": 25595693.32, "ambiental": 959693.89, "sanitaria": 1946652.39, "servicos": 14277796.17, "residuos": 14228415.45}
+  },
+  "2927408": {
+   "2022": {"fiscalizacao": 183346102.11, "inspecao": 174917468.53, "ambiental": 1024010.54, "sanitaria": 7404623.04, "servicos": 248836801.65, "residuos": null},
+   "2023": {"fiscalizacao": 210974028.72, "inspecao": 200077081.32, "ambiental": 1597327.2, "sanitaria": 9299620.2, "servicos": 273458417.91, "residuos": null},
+   "2024": {"fiscalizacao": 248711811.95, "inspecao": 236576345.78, "ambiental": 1296436.01, "sanitaria": 10839030.16, "servicos": 337060746.51, "residuos": null},
+   "2025": {"fiscalizacao": 257423907.51, "inspecao": 245792347.77, "ambiental": 1285834.57, "sanitaria": 10345725.17, "servicos": 371556051.49, "residuos": null}
+  },
+  "2933307": {
+   "2022": {"fiscalizacao": 8049285.52, "inspecao": 7271064.37, "ambiental": 510667.52, "sanitaria": 267553.63, "servicos": 4979423.98, "residuos": null},
+   "2023": {"fiscalizacao": 9105558.15, "inspecao": 7811160.25, "ambiental": 377577.94, "sanitaria": 916819.96, "servicos": 9816195.55, "residuos": null},
+   "2024": {"fiscalizacao": 11006782.39, "inspecao": 9452271.13, "ambiental": 400150.55, "sanitaria": 1154360.71, "servicos": 11848469.29, "residuos": null},
+   "2025": {"fiscalizacao": 13324652.58, "inspecao": 10905223.96, "ambiental": 550406.31, "sanitaria": 1869022.31, "servicos": 13899636.64, "residuos": null}
+  },
+  "3106200": {
+   "2022": {"fiscalizacao": 123376398.15, "inspecao": 90968320.42, "ambiental": null, "sanitaria": 32408077.73, "servicos": 355771115.37, "residuos": null},
+   "2023": {"fiscalizacao": 136896922.01, "inspecao": 100156603.98, "ambiental": null, "sanitaria": 36374963.03, "servicos": 382471611.32, "residuos": null},
+   "2024": {"fiscalizacao": 140635782.38, "inspecao": 103222061.92, "ambiental": null, "sanitaria": 37413720.46, "servicos": 421159045.47, "residuos": 402593252.26},
+   "2025": {"fiscalizacao": 148262201.18, "inspecao": 110234513.76, "ambiental": null, "sanitaria": 38027687.42, "servicos": 442967611.55, "residuos": 423993191.64}
+  },
+  "3106705": {
+   "2022": {"fiscalizacao": 12678824.9, "inspecao": 11806032.45, "ambiental": 154.26, "sanitaria": 872638.19, "servicos": 5072397.09, "residuos": null},
+   "2023": {"fiscalizacao": 14086046.67, "inspecao": 12190400.62, "ambiental": null, "sanitaria": 1895646.05, "servicos": 2549503.3, "residuos": null},
+   "2024": {"fiscalizacao": 16241371.09, "inspecao": 14054439.98, "ambiental": 105554.34, "sanitaria": 2081376.77, "servicos": 5926738.13, "residuos": null},
+   "2025": {"fiscalizacao": 18580379.67, "inspecao": 16091109.54, "ambiental": 149327.43, "sanitaria": 2339942.7, "servicos": 3673004.41, "residuos": null}
+  },
+  "3122306": {
+   "2022": {"fiscalizacao": 12315899.32, "inspecao": 11647630.81, "ambiental": 334456.44, "sanitaria": 333812.07, "servicos": 19213846.26, "residuos": null},
+   "2023": {"fiscalizacao": 13952391.18, "inspecao": 13210222.01, "ambiental": 306997.41, "sanitaria": 435171.76, "servicos": 18732801.18, "residuos": null},
+   "2024": {"fiscalizacao": 5835107.82, "inspecao": 5256320.45, "ambiental": 218101.32, "sanitaria": 360686.05, "servicos": 25714938.9, "residuos": null},
+   "2025": {"fiscalizacao": 7162417.3, "inspecao": 6414774.92, "ambiental": 134809.94, "sanitaria": 612832.44, "servicos": 29589176.59, "residuos": null}
+  },
+  "3127701": {
+   "2022": {"fiscalizacao": 3105369.12, "inspecao": 2432420.85, "ambiental": 329235.79, "sanitaria": null, "servicos": 27190975.77, "residuos": null},
+   "2023": {"fiscalizacao": 2723094.43, "inspecao": 2244702.17, "ambiental": 206717.04, "sanitaria": 271675.22, "servicos": 33909741.25, "residuos": null},
+   "2024": {"fiscalizacao": 3614252.91, "inspecao": 2871120.95, "ambiental": 375005.83, "sanitaria": 368126.13, "servicos": 35675804.62, "residuos": 34331383.31},
+   "2025": {"fiscalizacao": 3684217.8, "inspecao": 2926117.12, "ambiental": 355622.04, "sanitaria": 402478.64, "servicos": 41391228.18, "residuos": 38660339.67}
+  },
+  "3131307": {
+   "2022": {"fiscalizacao": 4654282.78, "inspecao": 4362156.56, "ambiental": 13.79, "sanitaria": 292112.43, "servicos": 10194840.13, "residuos": null},
+   "2023": {"fiscalizacao": 5869428.22, "inspecao": 5530741.32, "ambiental": null, "sanitaria": 338686.9, "servicos": 16529608.36, "residuos": null},
+   "2024": {"fiscalizacao": 6748707.12, "inspecao": 6358560.35, "ambiental": null, "sanitaria": 390146.77, "servicos": 19058908.23, "residuos": null},
+   "2025": {"fiscalizacao": 7306935.9, "inspecao": 6847975.37, "ambiental": null, "sanitaria": 458960.53, "servicos": 21826006.81, "residuos": null}
+  },
+  "3143302": {
+   "2022": {"fiscalizacao": 7686792.05, "inspecao": 5425652.08, "ambiental": 158321.56, "sanitaria": 2102818.41, "servicos": 16956529.15, "residuos": null},
+   "2023": {"fiscalizacao": 8206731.58, "inspecao": 5829928.27, "ambiental": 155792.43, "sanitaria": 2221010.88, "servicos": 17387835.71, "residuos": null},
+   "2024": {"fiscalizacao": 9167591.73, "inspecao": 6677365.59, "ambiental": 238879.7, "sanitaria": 2251346.44, "servicos": 18904575.75, "residuos": 11327078.36},
+   "2025": {"fiscalizacao": 9735208.24, "inspecao": 6911952.51, "ambiental": 449058.5, "sanitaria": 2374197.23, "servicos": 20459973.33, "residuos": 14733767.67}
+  },
+  "3154606": {
+   "2022": {"fiscalizacao": 1956422.83, "inspecao": 1557330.2, "ambiental": 290636.37, "sanitaria": 108456.26, "servicos": 9642728.48, "residuos": null},
+   "2023": {"fiscalizacao": 4685739.15, "inspecao": 4046907.51, "ambiental": 425818.64, "sanitaria": 213013.0, "servicos": 14981074.12, "residuos": null},
+   "2024": {"fiscalizacao": 5298113.0, "inspecao": 4214239.58, "ambiental": 846561.2, "sanitaria": 237312.22, "servicos": 16098981.68, "residuos": null},
+   "2025": {"fiscalizacao": 6593716.42, "inspecao": 5253037.35, "ambiental": 1027940.66, "sanitaria": 312738.41, "servicos": 19570118.69, "residuos": 18901256.15}
+  },
+  "3157807": {
+   "2022": {"fiscalizacao": 1044643.29, "inspecao": 301096.01, "ambiental": 116983.2, "sanitaria": 137503.43, "servicos": 16004946.29, "residuos": null},
+   "2023": {"fiscalizacao": 3579742.72, "inspecao": 951692.24, "ambiental": 323194.34, "sanitaria": 346975.96, "servicos": 13240856.37, "residuos": null},
+   "2024": {"fiscalizacao": 4965232.35, "inspecao": 4619280.53, "ambiental": 345951.82, "sanitaria": null, "servicos": 1522513.09, "residuos": null},
+   "2025": {"fiscalizacao": 4445157.16, "inspecao": 833602.59, "ambiental": 277188.08, "sanitaria": 518010.15, "servicos": 30629876.78, "residuos": null}
+  },
+  "3167202": {
+   "2022": {"fiscalizacao": 11546821.14, "inspecao": 10839789.04, "ambiental": 16537.5, "sanitaria": 690494.6, "servicos": 4081159.45, "residuos": null},
+   "2023": {"fiscalizacao": 14921543.51, "inspecao": 14068028.81, "ambiental": 82708.5, "sanitaria": 770806.2, "servicos": 5161758.4, "residuos": null},
+   "2024": {"fiscalizacao": 9221771.01, "inspecao": 9221771.01, "ambiental": null, "sanitaria": null, "servicos": 8922820.81, "residuos": 8893647.33},
+   "2025": {"fiscalizacao": 9375278.82, "inspecao": 8520249.43, "ambiental": null, "sanitaria": 855029.39, "servicos": 13593063.65, "residuos": 13593063.65}
+  },
+  "3170107": {
+   "2022": {"fiscalizacao": 1834088.11, "inspecao": 1434737.23, "ambiental": 18659.88, "sanitaria": null, "servicos": 29254941.67, "residuos": null},
+   "2023": {"fiscalizacao": 1232080.6, "inspecao": 1231524.77, "ambiental": 555.83, "sanitaria": null, "servicos": 13166979.67, "residuos": null},
+   "2024": {"fiscalizacao": 1706667.94, "inspecao": null, "ambiental": 1371.61, "sanitaria": null, "servicos": 8464541.25, "residuos": null},
+   "2025": {"fiscalizacao": 871065.04, "inspecao": 857442.19, "ambiental": 13622.85, "sanitaria": null, "servicos": 10684243.32, "residuos": null}
+  },
+  "3201308": {
+   "2022": {"fiscalizacao": 6375688.91, "inspecao": 5471160.56, "ambiental": 576992.53, "sanitaria": 327535.82, "servicos": 14033081.5, "residuos": null},
+   "2023": {"fiscalizacao": 6674322.16, "inspecao": 5701507.48, "ambiental": 465151.74, "sanitaria": 507662.94, "servicos": 15721024.61, "residuos": null},
+   "2024": {"fiscalizacao": 7737700.45, "inspecao": 6743254.34, "ambiental": 462088.3, "sanitaria": 532357.81, "servicos": 16815487.76, "residuos": null},
+   "2025": {"fiscalizacao": 8627422.53, "inspecao": 7404297.1, "ambiental": 531406.84, "sanitaria": 691718.59, "servicos": 19025105.43, "residuos": 17732428.67}
+  },
+  "3205309": {
+   "2022": {"fiscalizacao": 6960563.59, "inspecao": 6395260.34, "ambiental": 565303.25, "sanitaria": null, "servicos": 60838338.44, "residuos": null},
+   "2023": {"fiscalizacao": 8338696.16, "inspecao": 7640996.27, "ambiental": 697699.89, "sanitaria": null, "servicos": 67100066.21, "residuos": null},
+   "2024": {"fiscalizacao": 9438601.79, "inspecao": 8784569.1, "ambiental": 654032.69, "sanitaria": null, "servicos": 73369653.78, "residuos": 73369653.78},
+   "2025": {"fiscalizacao": 9904212.03, "inspecao": 9259072.42, "ambiental": 645139.61, "sanitaria": null, "servicos": 75657668.87, "residuos": 75657668.87}
+  },
+  "3300704": {
+   "2022": {"fiscalizacao": 8331208.11, "inspecao": 8331208.11, "ambiental": null, "sanitaria": null, "servicos": 1078629.74, "residuos": null},
+   "2023": {"fiscalizacao": 10023717.61, "inspecao": 9845136.98, "ambiental": 178580.63, "sanitaria": null, "servicos": 1003580.63, "residuos": null},
+   "2024": {"fiscalizacao": 8598796.11, "inspecao": 6640077.69, "ambiental": 159632.23, "sanitaria": 1799086.19, "servicos": 1214262.17, "residuos": null},
+   "2025": {"fiscalizacao": 10509270.37, "inspecao": 7997478.02, "ambiental": 169178.33, "sanitaria": 2208742.19, "servicos": 1234065.12, "residuos": null}
+  },
+  "3301900": {
+   "2022": {"fiscalizacao": 6363906.56, "inspecao": 5539864.56, "ambiental": 184301.61, "sanitaria": null, "servicos": 8671414.48, "residuos": null},
+   "2023": {"fiscalizacao": 6907704.83, "inspecao": 6553007.27, "ambiental": 354697.56, "sanitaria": null, "servicos": 9376012.52, "residuos": null},
+   "2024": {"fiscalizacao": 7979167.61, "inspecao": 6215642.9, "ambiental": 421291.19, "sanitaria": 1342233.52, "servicos": 10918288.58, "residuos": 7087294.75},
+   "2025": {"fiscalizacao": 13188172.4, "inspecao": 10884619.55, "ambiental": 454004.61, "sanitaria": 1849548.24, "servicos": 11850144.77, "residuos": 7685345.94}
+  },
+  "3302403": {
+   "2022": {"fiscalizacao": 24629951.56, "inspecao": 24629951.56, "ambiental": null, "sanitaria": null, "servicos": 5071587.59, "residuos": null},
+   "2023": {"fiscalizacao": 25652310.3, "inspecao": 25652310.3, "ambiental": null, "sanitaria": null, "servicos": 4223102.37, "residuos": null},
+   "2024": {"fiscalizacao": 29812687.3, "inspecao": 29812687.3, "ambiental": null, "sanitaria": null, "servicos": 4979074.31, "residuos": null},
+   "2025": {"fiscalizacao": 33109516.01, "inspecao": 33109516.01, "ambiental": null, "sanitaria": null, "servicos": 4887719.19, "residuos": null}
+  },
+  "3302502": {
+   "2022": {"fiscalizacao": 3528840.25, "inspecao": 2421836, "ambiental": 134052.7, "sanitaria": 972951.55, "servicos": 7694228.44, "residuos": null},
+   "2023": {"fiscalizacao": 3714231.75, "inspecao": 2217938.2, "ambiental": 194020.68, "sanitaria": 1302272.87, "servicos": 8631621.25, "residuos": null},
+   "2024": {"fiscalizacao": 5080194.79, "inspecao": 3445811.13, "ambiental": 205079.79, "sanitaria": 1429303.87, "servicos": 9909448.54, "residuos": null},
+   "2025": {"fiscalizacao": 4960728.38, "inspecao": 3111115.17, "ambiental": 248567.81, "sanitaria": 1601045.4, "servicos": 10088356.07, "residuos": null}
+  },
+  "3302700": {
+   "2022": {"fiscalizacao": 5110607.8, "inspecao": 3985113.63, "ambiental": 153180.85, "sanitaria": 787335.03, "servicos": 10771128.25, "residuos": null},
+   "2023": {"fiscalizacao": 4878824.35, "inspecao": 3343994.8, "ambiental": 338769.24, "sanitaria": 1196060.31, "servicos": 21875359.01, "residuos": null},
+   "2024": {"fiscalizacao": 5351778.89, "inspecao": 3735270.94, "ambiental": 259372.18, "sanitaria": 1357135.77, "servicos": 23081223.09, "residuos": null},
+   "2025": {"fiscalizacao": 5066474.79, "inspecao": 4001449.46, "ambiental": 154190.48, "sanitaria": 910834.85, "servicos": 21037595.38, "residuos": null}
+  },
+  "3303401": {
+   "2022": {"fiscalizacao": 9059609.48, "inspecao": 8491273.09, "ambiental": null, "sanitaria": 568336.39, "servicos": 25557468.84, "residuos": null},
+   "2023": {"fiscalizacao": 11196116, "inspecao": 10029162.94, "ambiental": null, "sanitaria": 1166953.06, "servicos": 28201398.78, "residuos": null},
+   "2024": {"fiscalizacao": 12974125.07, "inspecao": 11512590.28, "ambiental": null, "sanitaria": 1461534.79, "servicos": 29674341.6, "residuos": null},
+   "2025": {"fiscalizacao": 15192568.66, "inspecao": 13494844.8, "ambiental": null, "sanitaria": 1697723.86, "servicos": 32202434.5, "residuos": null}
+  },
+  "3303906": {
+   "2022": {"fiscalizacao": 6721526.48, "inspecao": null, "ambiental": 1405686.18, "sanitaria": 1042635.81, "servicos": 27930543.62, "residuos": null},
+   "2023": {"fiscalizacao": 9260909.22, "inspecao": null, "ambiental": 1763600.05, "sanitaria": 1155948.74, "servicos": 32209964.3, "residuos": null},
+   "2024": {"fiscalizacao": 8340482.36, "inspecao": null, "ambiental": 1886596.29, "sanitaria": 1157635.31, "servicos": 35319305, "residuos": null},
+   "2025": {"fiscalizacao": 7191037.08, "inspecao": null, "ambiental": 1547417.02, "sanitaria": 1221226.15, "servicos": 38087716.59, "residuos": null}
+  },
+  "3304557": {
+   "2022": {"fiscalizacao": 171710922.53, "inspecao": 112735071.15, "ambiental": null, "sanitaria": 58975851.38, "servicos": 531763535.16, "residuos": null},
+   "2023": {"fiscalizacao": 199568135.78, "inspecao": 135949866.1, "ambiental": 231424.92, "sanitaria": 63386844.76, "servicos": 581664851.25, "residuos": null},
+   "2024": {"fiscalizacao": 223506466.31, "inspecao": 152711910.78, "ambiental": null, "sanitaria": 70794555.53, "servicos": 605083164.59, "residuos": null},
+   "2025": {"fiscalizacao": 258053420.7, "inspecao": 181293506.0, "ambiental": 100, "sanitaria": 76759814.7, "servicos": 645553908.69, "residuos": null}
+  },
+  "3305109": {
+   "2022": {"fiscalizacao": 7551862.92, "inspecao": 6653286, "ambiental": null, "sanitaria": null, "servicos": 11066259.77, "residuos": null},
+   "2023": {"fiscalizacao": -6365629.1, "inspecao": -6365629.1, "ambiental": null, "sanitaria": null, "servicos": -1465473.76, "residuos": null},
+   "2024": {"fiscalizacao": 9624382.13, "inspecao": 9624382.13, "ambiental": null, "sanitaria": null, "servicos": 10870697.07, "residuos": null},
+   "2025": {"fiscalizacao": 10877154.84, "inspecao": 10877154.84, "ambiental": null, "sanitaria": null, "servicos": 12991365.45, "residuos": null}
+  },
+  "3306305": {
+   "2022": {"fiscalizacao": 2537514.12, "inspecao": 2537514.12, "ambiental": null, "sanitaria": null, "servicos": 1314831.44, "residuos": null},
+   "2023": {"fiscalizacao": 2877217.24, "inspecao": 2877217.24, "ambiental": null, "sanitaria": null, "servicos": 2546230.74, "residuos": null},
+   "2024": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": 5355564.13, "residuos": null},
+   "2025": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": null, "residuos": null}
+  },
+  "3501608": {
+   "2022": {"fiscalizacao": 5967549.97, "inspecao": 5967492.97, "ambiental": null, "sanitaria": 57, "servicos": 36417194.95, "residuos": null},
+   "2023": {"fiscalizacao": 6477329.93, "inspecao": 6476939.67, "ambiental": null, "sanitaria": 390.26, "servicos": 41387209.62, "residuos": null},
+   "2024": {"fiscalizacao": 7210019.61, "inspecao": 7210019.61, "ambiental": null, "sanitaria": null, "servicos": 42292789.28, "residuos": null},
+   "2025": {"fiscalizacao": 5614064.46, "inspecao": 5614064.46, "ambiental": null, "sanitaria": null, "servicos": 45178735.21, "residuos": null}
+  },
+  "3502804": {
+   "2022": {"fiscalizacao": 10795064.66, "inspecao": 10417336.73, "ambiental": null, "sanitaria": 377727.93, "servicos": 26367994.34, "residuos": null},
+   "2023": {"fiscalizacao": 12980655.47, "inspecao": 12505675.57, "ambiental": null, "sanitaria": 474979.9, "servicos": 27138071.76, "residuos": null},
+   "2024": {"fiscalizacao": 4342854.77, "inspecao": 3876024.25, "ambiental": null, "sanitaria": 466830.52, "servicos": 32129456.25, "residuos": 30176366.86},
+   "2025": {"fiscalizacao": 5094083.49, "inspecao": 4626510.58, "ambiental": null, "sanitaria": 467572.91, "servicos": 36357579.95, "residuos": 34593762.47}
+  },
+  "3503208": {
+   "2022": {"fiscalizacao": 1251953.93, "inspecao": null, "ambiental": null, "sanitaria": 1251953.93, "servicos": 29860486.02, "residuos": null},
+   "2023": {"fiscalizacao": 9524130.6, "inspecao": 8110133.81, "ambiental": null, "sanitaria": 1413996.79, "servicos": 33954153.51, "residuos": null},
+   "2024": {"fiscalizacao": 10639925.56, "inspecao": 9318600.18, "ambiental": null, "sanitaria": 1321325.38, "servicos": 39361595.4, "residuos": 36294248.17},
+   "2025": {"fiscalizacao": 9676224.96, "inspecao": 8403015.53, "ambiental": null, "sanitaria": 1273209.43, "servicos": 20174242.54, "residuos": 16426397.33}
+  },
+  "3505708": {
+   "2022": {"fiscalizacao": 24024084.15, "inspecao": 24024084.15, "ambiental": null, "sanitaria": null, "servicos": 197906.64, "residuos": null},
+   "2023": {"fiscalizacao": 25006501.89, "inspecao": 22260278.96, "ambiental": 357887.85, "sanitaria": 2388335.08, "servicos": 5030094.37, "residuos": null},
+   "2024": {"fiscalizacao": 25741028.75, "inspecao": 22873271.74, "ambiental": 435284.41, "sanitaria": 2432472.6, "servicos": 3899460.02, "residuos": null},
+   "2025": {"fiscalizacao": 32984028.2, "inspecao": 29714588.95, "ambiental": 528639.69, "sanitaria": 2740799.56, "servicos": 3327478.13, "residuos": null}
+  },
+  "3506003": {
+   "2022": {"fiscalizacao": 10652121.11, "inspecao": 8198584.27, "ambiental": 1046040, "sanitaria": 1407496.84, "servicos": 4074237.16, "residuos": null},
+   "2023": {"fiscalizacao": 13566306.26, "inspecao": 10486982.34, "ambiental": 1273641.89, "sanitaria": 1805682.03, "servicos": 2140412.83, "residuos": null},
+   "2024": {"fiscalizacao": 16059140.87, "inspecao": 12153878.12, "ambiental": 1533443.72, "sanitaria": 2371819.03, "servicos": 1202060.53, "residuos": null},
+   "2025": {"fiscalizacao": 17412721.71, "inspecao": 13131889.52, "ambiental": 1716192.77, "sanitaria": 2564639.42, "servicos": 1529610.66, "residuos": null}
+  },
+  "3509502": {
+   "2022": {"fiscalizacao": 5290222.29, "inspecao": null, "ambiental": 3142410.69, "sanitaria": 2147811.6, "servicos": 269587775.31, "residuos": null},
+   "2023": {"fiscalizacao": 8373892.62, "inspecao": 1853681.99, "ambiental": 3713778.59, "sanitaria": 2806432.04, "servicos": 291501190.17, "residuos": null},
+   "2024": {"fiscalizacao": 23874695.44, "inspecao": 17035514.64, "ambiental": 3485268.15, "sanitaria": 3353912.65, "servicos": 276059643.1, "residuos": null},
+   "2025": {"fiscalizacao": 29172826.65, "inspecao": 22346501.54, "ambiental": 3025822.25, "sanitaria": 3800502.86, "servicos": 287775290.67, "residuos": null}
+  },
+  "3510609": {
+   "2022": {"fiscalizacao": 4854006.07, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": null, "residuos": null},
+   "2023": {"fiscalizacao": 5282947.04, "inspecao": 5282947.04, "ambiental": null, "sanitaria": null, "servicos": null, "residuos": null},
+   "2024": {"fiscalizacao": 5467005.12, "inspecao": 5467005.12, "ambiental": null, "sanitaria": null, "servicos": null, "residuos": null},
+   "2025": {"fiscalizacao": 4806378.46, "inspecao": 4806378.46, "ambiental": null, "sanitaria": null, "servicos": null, "residuos": null}
+  },
+  "3513009": {
+   "2022": {"fiscalizacao": 15331354.02, "inspecao": 13789807.91, "ambiental": null, "sanitaria": 1541546.11, "servicos": null, "residuos": null},
+   "2023": {"fiscalizacao": 19190613.58, "inspecao": 15412145.86, "ambiental": null, "sanitaria": 3778467.72, "servicos": null, "residuos": null},
+   "2024": {"fiscalizacao": 23750783.32, "inspecao": 21416595.86, "ambiental": null, "sanitaria": 2334187.46, "servicos": null, "residuos": null},
+   "2025": {"fiscalizacao": 20745297.67, "inspecao": 18398709.99, "ambiental": null, "sanitaria": 2346587.68, "servicos": null, "residuos": null}
+  },
+  "3513801": {
+   "2022": {"fiscalizacao": 7055554.88, "inspecao": 7055554.88, "ambiental": null, "sanitaria": null, "servicos": 18069975.85, "residuos": null},
+   "2023": {"fiscalizacao": 8637764.77, "inspecao": 8637764.77, "ambiental": null, "sanitaria": null, "servicos": 16945606.5, "residuos": null},
+   "2024": {"fiscalizacao": 9341290.42, "inspecao": 9341290.42, "ambiental": null, "sanitaria": null, "servicos": 29599821.08, "residuos": null},
+   "2025": {"fiscalizacao": 10076403, "inspecao": 10076403, "ambiental": null, "sanitaria": null, "servicos": 16885154.21, "residuos": null}
+  },
+  "3515004": {
+   "2022": {"fiscalizacao": 6474176.66, "inspecao": 6474176.66, "ambiental": null, "sanitaria": null, "servicos": 2239440.15, "residuos": null},
+   "2023": {"fiscalizacao": 9830740.86, "inspecao": 9790102.63, "ambiental": 40638.23, "sanitaria": null, "servicos": 2739337.61, "residuos": null},
+   "2024": {"fiscalizacao": 9352918.43, "inspecao": 9269251.1, "ambiental": 83667.33, "sanitaria": null, "servicos": 2634377.69, "residuos": null},
+   "2025": {"fiscalizacao": 10682664.81, "inspecao": 10572046.38, "ambiental": 110618.43, "sanitaria": null, "servicos": 3046222.98, "residuos": null}
+  },
+  "3516200": {
+   "2022": {"fiscalizacao": 2825525.97, "inspecao": 2691880.85, "ambiental": null, "sanitaria": 133645.12, "servicos": 222824.22, "residuos": null},
+   "2023": {"fiscalizacao": 3498406.8, "inspecao": 3335098.55, "ambiental": null, "sanitaria": 163308.25, "servicos": 225469.45, "residuos": null},
+   "2024": {"fiscalizacao": 3813485.74, "inspecao": 3668735.63, "ambiental": null, "sanitaria": 144750.11, "servicos": 259287.61, "residuos": null},
+   "2025": {"fiscalizacao": 4211335.03, "inspecao": 3964536.77, "ambiental": null, "sanitaria": 246798.26, "servicos": 249043.44, "residuos": null}
+  },
+  "3518701": {
+   "2022": {"fiscalizacao": 28259677.96, "inspecao": 27931685.43, "ambiental": null, "sanitaria": 327992.53, "servicos": 58862060.98, "residuos": null},
+   "2023": {"fiscalizacao": 31702462.67, "inspecao": 31351697.95, "ambiental": null, "sanitaria": 350764.72, "servicos": 68541807.97, "residuos": null},
+   "2024": {"fiscalizacao": 29200399.49, "inspecao": 28864056.23, "ambiental": null, "sanitaria": 336343.26, "servicos": 69136855.36, "residuos": 66741759.7},
+   "2025": {"fiscalizacao": 30156903.0, "inspecao": 29818277.68, "ambiental": null, "sanitaria": 338625.32, "servicos": 72030380.79, "residuos": 69547114.92}
+  },
+  "3518800": {
+   "2022": {"fiscalizacao": 62317490.52, "inspecao": 62305676.22, "ambiental": null, "sanitaria": null, "servicos": 23241497.68, "residuos": null},
+   "2023": {"fiscalizacao": 75968987.75, "inspecao": 75968987.75, "ambiental": null, "sanitaria": null, "servicos": 7446325.92, "residuos": null},
+   "2024": {"fiscalizacao": 82931042.76, "inspecao": 82931042.76, "ambiental": null, "sanitaria": null, "servicos": 9809916.48, "residuos": null},
+   "2025": {"fiscalizacao": 76137616.12, "inspecao": 76137616.12, "ambiental": null, "sanitaria": null, "servicos": 9438639.75, "residuos": null}
+  },
+  "3519071": {
+   "2022": {"fiscalizacao": 4315918.86, "inspecao": 4315918.86, "ambiental": null, "sanitaria": null, "servicos": 729968.17, "residuos": null},
+   "2023": {"fiscalizacao": 4970890.17, "inspecao": 4970890.17, "ambiental": null, "sanitaria": null, "servicos": 2968215.93, "residuos": null},
+   "2024": {"fiscalizacao": 6197973.28, "inspecao": 6197973.28, "ambiental": null, "sanitaria": null, "servicos": 6771190.72, "residuos": 5550654.75},
+   "2025": {"fiscalizacao": 6158392.74, "inspecao": 6158392.74, "ambiental": null, "sanitaria": null, "servicos": 18617302.65, "residuos": 16503463.78}
+  },
+  "3520509": {
+   "2022": {"fiscalizacao": 21562655.77, "inspecao": 19606052.15, "ambiental": 276705.86, "sanitaria": 1679897.76, "servicos": 29008571.36, "residuos": null},
+   "2023": {"fiscalizacao": 27970498.17, "inspecao": 25833950.78, "ambiental": 220100.63, "sanitaria": 1916446.76, "servicos": 37705425.76, "residuos": null},
+   "2024": {"fiscalizacao": 27976370.49, "inspecao": 25856079.5, "ambiental": 326551.35, "sanitaria": 1793739.64, "servicos": 40402803.71, "residuos": 39699872.39},
+   "2025": {"fiscalizacao": 33556932.24, "inspecao": 31332761.81, "ambiental": 264844.9, "sanitaria": 1959325.53, "servicos": 45728945.43, "residuos": 45080574.34}
+  },
+  "3522505": {
+   "2022": {"fiscalizacao": 7477041.06, "inspecao": 7028712.56, "ambiental": null, "sanitaria": 448328.5, "servicos": 7923.38, "residuos": null},
+   "2023": {"fiscalizacao": 10888967.09, "inspecao": 10795558.8, "ambiental": null, "sanitaria": 93408.29, "servicos": 1811540.23, "residuos": null},
+   "2024": {"fiscalizacao": 8504309.49, "inspecao": 8403679.71, "ambiental": null, "sanitaria": 100629.78, "servicos": 1230546.94, "residuos": null},
+   "2025": {"fiscalizacao": 9083991.97, "inspecao": 8874590.95, "ambiental": null, "sanitaria": 209401.02, "servicos": 8099129.48, "residuos": null}
+  },
+  "3523107": {
+   "2022": {"fiscalizacao": 14432977.81, "inspecao": null, "ambiental": null, "sanitaria": 1208607.44, "servicos": 2549034.6, "residuos": null},
+   "2023": {"fiscalizacao": 13367257.54, "inspecao": 12185959.45, "ambiental": null, "sanitaria": 1181298.09, "servicos": 2311789.14, "residuos": null},
+   "2024": {"fiscalizacao": 14584308.83, "inspecao": 13263528.6, "ambiental": null, "sanitaria": 1320780.23, "servicos": 1590451.32, "residuos": null},
+   "2025": {"fiscalizacao": 17395710.84, "inspecao": 15901124.03, "ambiental": null, "sanitaria": 1494586.81, "servicos": 2401612.6, "residuos": null}
+  },
+  "3524402": {
+   "2022": {"fiscalizacao": 16844210.92, "inspecao": 16844210.92, "ambiental": null, "sanitaria": null, "servicos": 807.41, "residuos": null},
+   "2023": {"fiscalizacao": 7086463.28, "inspecao": 7086463.28, "ambiental": null, "sanitaria": null, "servicos": 12182378.44, "residuos": null},
+   "2024": {"fiscalizacao": 8682045, "inspecao": 8048560.85, "ambiental": null, "sanitaria": 633484.15, "servicos": 19899228.13, "residuos": null},
+   "2025": {"fiscalizacao": 9101802.69, "inspecao": 9098450.37, "ambiental": 3352.32, "sanitaria": null, "servicos": 15112685.3, "residuos": 14906383.99}
+  },
+  "3525904": {
+   "2022": {"fiscalizacao": 85681455.6, "inspecao": 84925254.74, "ambiental": 756200.86, "sanitaria": null, "servicos": 7648430.37, "residuos": null},
+   "2023": {"fiscalizacao": 92322382.61, "inspecao": 91255589.31, "ambiental": 1066793.3, "sanitaria": null, "servicos": 10047344.39, "residuos": null},
+   "2024": {"fiscalizacao": 102115745.69, "inspecao": 100998666.12, "ambiental": 1117079.57, "sanitaria": null, "servicos": 11120774.03, "residuos": null},
+   "2025": {"fiscalizacao": 114805513.59, "inspecao": 111293645.72, "ambiental": 1192750.39, "sanitaria": 2319117.48, "servicos": 8092726.58, "residuos": null}
+  },
+  "3526902": {
+   "2022": {"fiscalizacao": 15539640.37, "inspecao": 14872138.68, "ambiental": null, "sanitaria": 667501.69, "servicos": 14813382.25, "residuos": null},
+   "2023": {"fiscalizacao": 17215799.54, "inspecao": 16468065.08, "ambiental": null, "sanitaria": 747734.46, "servicos": 16513184.44, "residuos": null},
+   "2024": {"fiscalizacao": 18963376.11, "inspecao": 18299779.68, "ambiental": null, "sanitaria": 663596.43, "servicos": 18785758.52, "residuos": null},
+   "2025": {"fiscalizacao": 21193017.13, "inspecao": 20537677.72, "ambiental": null, "sanitaria": 655339.41, "servicos": 20226060.82, "residuos": null}
+  },
+  "3529005": {
+   "2022": {"fiscalizacao": 17502345.06, "inspecao": 16415618.16, "ambiental": null, "sanitaria": 1086726.9, "servicos": 1979190.99, "residuos": null},
+   "2023": {"fiscalizacao": 21991089.22, "inspecao": 20799311.55, "ambiental": null, "sanitaria": 1191777.67, "servicos": 3085067.74, "residuos": null},
+   "2024": {"fiscalizacao": 19742665.47, "inspecao": 18644430.08, "ambiental": null, "sanitaria": 1098235.39, "servicos": 3827403.34, "residuos": null},
+   "2025": {"fiscalizacao": 19392911.62, "inspecao": 18237919.43, "ambiental": null, "sanitaria": 1154992.19, "servicos": 2679305.47, "residuos": null}
+  },
+  "3529401": {
+   "2022": {"fiscalizacao": 15686660.47, "inspecao": 15591690.61, "ambiental": 94969.86, "sanitaria": null, "servicos": 18212875.51, "residuos": null},
+   "2023": {"fiscalizacao": 15446742.91, "inspecao": 15359305.99, "ambiental": 87436.92, "sanitaria": null, "servicos": 19321034.78, "residuos": null},
+   "2024": {"fiscalizacao": 16445232.21, "inspecao": 16355389.03, "ambiental": 89843.18, "sanitaria": null, "servicos": 21761455.78, "residuos": 21761455.78},
+   "2025": {"fiscalizacao": 16578265.19, "inspecao": 16451674.78, "ambiental": 126590.41, "sanitaria": null, "servicos": 23022490.51, "residuos": 23022490.51}
+  },
+  "3530607": {
+   "2022": {"fiscalizacao": 11000658.4, "inspecao": 10641325.66, "ambiental": 141646.69, "sanitaria": 217686.05, "servicos": 1248603.09, "residuos": null},
+   "2023": {"fiscalizacao": 11230217.73, "inspecao": 10878410.76, "ambiental": 152266.58, "sanitaria": 199540.39, "servicos": 5054726.15, "residuos": null},
+   "2024": {"fiscalizacao": 12718158, "inspecao": 12182544.15, "ambiental": 332483.24, "sanitaria": 203130.61, "servicos": 6255077.15, "residuos": null},
+   "2025": {"fiscalizacao": 18024265.21, "inspecao": 17147291.1, "ambiental": 140567.24, "sanitaria": 736406.87, "servicos": 5015582.93, "residuos": null}
+  },
+  "3538709": {
+   "2022": {"fiscalizacao": 14460228.87, "inspecao": 14190249.08, "ambiental": 154676.84, "sanitaria": 115302.95, "servicos": 49580562.81, "residuos": null},
+   "2023": {"fiscalizacao": 12692221.34, "inspecao": 12393391.39, "ambiental": 177246.97, "sanitaria": 121582.98, "servicos": 80008755.08, "residuos": null},
+   "2024": {"fiscalizacao": 13952684.61, "inspecao": 13754634.26, "ambiental": 85363.08, "sanitaria": 112687.27, "servicos": 81649506.95, "residuos": 80211986.18},
+   "2025": {"fiscalizacao": 15355907.15, "inspecao": 15156640.59, "ambiental": 93023.72, "sanitaria": 106242.84, "servicos": 91088485.97, "residuos": 89633421.9}
+  },
+  "3541000": {
+   "2022": {"fiscalizacao": 27945756.33, "inspecao": 27755294.95, "ambiental": null, "sanitaria": 190461.38, "servicos": 106291253.56, "residuos": null},
+   "2023": {"fiscalizacao": 28212318.63, "inspecao": 27917985.99, "ambiental": null, "sanitaria": 294332.64, "servicos": 111161369.78, "residuos": null},
+   "2024": {"fiscalizacao": 30768194.39, "inspecao": 30344316.89, "ambiental": 147227.69, "sanitaria": 276649.81, "servicos": 118761658.28, "residuos": 118405717.58},
+   "2025": {"fiscalizacao": 30820500.72, "inspecao": 30386160.89, "ambiental": 152459.79, "sanitaria": 281880.04, "servicos": 128592822.13, "residuos": 128414857.23}
+  },
+  "3541406": {
+   "2022": {"fiscalizacao": 16800288.65, "inspecao": 15085810.16, "ambiental": null, "sanitaria": 1714478.49, "servicos": 54727632.51, "residuos": null},
+   "2023": {"fiscalizacao": 15239966.12, "inspecao": 13416391.35, "ambiental": null, "sanitaria": 1823574.77, "servicos": 58793490.65, "residuos": null},
+   "2024": {"fiscalizacao": 16378849.05, "inspecao": 14760843.4, "ambiental": null, "sanitaria": 1618005.65, "servicos": 63215285.24, "residuos": null},
+   "2025": {"fiscalizacao": 16457014.32, "inspecao": 14786961.38, "ambiental": null, "sanitaria": 1670052.94, "servicos": 61030648.75, "residuos": null}
+  },
+  "3543907": {
+   "2022": {"fiscalizacao": 8074210.71, "inspecao": 7021688.28, "ambiental": null, "sanitaria": 1052522.43, "servicos": 5134651.14, "residuos": null},
+   "2023": {"fiscalizacao": 8703972.31, "inspecao": 6937285.5, "ambiental": null, "sanitaria": 1766686.81, "servicos": 4745152.62, "residuos": null},
+   "2024": {"fiscalizacao": 8721909.89, "inspecao": 6972761.45, "ambiental": null, "sanitaria": 1749148.44, "servicos": 5356731.35, "residuos": null},
+   "2025": {"fiscalizacao": 9088470.1, "inspecao": 7159431.88, "ambiental": null, "sanitaria": 1929038.22, "servicos": 6326320.92, "residuos": null}
+  },
+  "3548500": {
+   "2022": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": 137936281.58, "residuos": null},
+   "2023": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": 145337512.04, "residuos": null},
+   "2024": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": 160403865.41, "residuos": null},
+   "2025": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": 175497134.72, "residuos": null}
+  },
+  "3548906": {
+   "2022": {"fiscalizacao": 4883469.82, "inspecao": 3761745.08, "ambiental": null, "sanitaria": 1121724.74, "servicos": 3503.6, "residuos": null},
+   "2023": {"fiscalizacao": 5500097.46, "inspecao": 4243424.18, "ambiental": null, "sanitaria": 1256673.28, "servicos": 4185.89, "residuos": null},
+   "2024": {"fiscalizacao": 6599700.25, "inspecao": 3591293.34, "ambiental": null, "sanitaria": 3008406.91, "servicos": 5381.84, "residuos": null},
+   "2025": {"fiscalizacao": 7653397.54, "inspecao": 3750955.34, "ambiental": null, "sanitaria": 3902442.2, "servicos": 12747369.39, "residuos": 12743893.52}
+  },
+  "3550308": {
+   "2022": {"fiscalizacao": 479075263.85, "inspecao": 479075263.85, "ambiental": null, "sanitaria": null, "servicos": 147323289.49, "residuos": null},
+   "2023": {"fiscalizacao": 535607505.58, "inspecao": 535607505.58, "ambiental": null, "sanitaria": null, "servicos": 155416066.55, "residuos": null},
+   "2024": {"fiscalizacao": 546807076.17, "inspecao": 546807076.17, "ambiental": null, "sanitaria": null, "servicos": 178437328.84, "residuos": 177478780.8},
+   "2025": {"fiscalizacao": 575462041.09, "inspecao": 575462041.09, "ambiental": null, "sanitaria": null, "servicos": 166593461.72, "residuos": 165299865.52}
+  },
+  "3551009": {
+   "2022": {"fiscalizacao": 21085899.83, "inspecao": 19536041.4, "ambiental": 206030.67, "sanitaria": 1343827.76, "servicos": 72355006.3, "residuos": null},
+   "2023": {"fiscalizacao": 41773978.86, "inspecao": 40043748.94, "ambiental": 126875.35, "sanitaria": 1603354.57, "servicos": 61724461.23, "residuos": null},
+   "2024": {"fiscalizacao": 39976491.4, "inspecao": 38006881.84, "ambiental": 160796.3, "sanitaria": 1808813.26, "servicos": 65233801.14, "residuos": 63525393.07},
+   "2025": {"fiscalizacao": 41847951.22, "inspecao": 39789291.81, "ambiental": 39347.13, "sanitaria": 2019312.28, "servicos": 80165876.92, "residuos": 78405702.63}
+  },
+  "3552403": {
+   "2022": {"fiscalizacao": 8562335.25, "inspecao": 8225499.9, "ambiental": null, "sanitaria": 336835.35, "servicos": 10619409.57, "residuos": null},
+   "2023": {"fiscalizacao": 10380830.48, "inspecao": 9946728.23, "ambiental": 1750.01, "sanitaria": 432352.24, "servicos": 12957238.69, "residuos": null},
+   "2024": {"fiscalizacao": 9997083.26, "inspecao": 9497439.41, "ambiental": 61782.95, "sanitaria": 437860.9, "servicos": 13725062.99, "residuos": null},
+   "2025": {"fiscalizacao": 11161139.04, "inspecao": 10514239.7, "ambiental": 184657.31, "sanitaria": 462242.03, "servicos": 15511370.09, "residuos": null}
+  },
+  "3552502": {
+   "2022": {"fiscalizacao": 6215176.89, "inspecao": 5921553.37, "ambiental": null, "sanitaria": 293623.52, "servicos": 818494.07, "residuos": null},
+   "2023": {"fiscalizacao": 6372597.55, "inspecao": 5986914.38, "ambiental": null, "sanitaria": 385683.17, "servicos": 1138153.95, "residuos": null},
+   "2024": {"fiscalizacao": 5957427.24, "inspecao": 5474898.99, "ambiental": null, "sanitaria": 482528.25, "servicos": 1683020.85, "residuos": null},
+   "2025": {"fiscalizacao": 7567763.69, "inspecao": 7064174.86, "ambiental": null, "sanitaria": 503588.83, "servicos": 1153151.38, "residuos": null}
+  },
+  "3552809": {
+   "2022": {"fiscalizacao": 21303979.14, "inspecao": 21303979.14, "ambiental": null, "sanitaria": null, "servicos": 23160374.34, "residuos": null},
+   "2023": {"fiscalizacao": 20140864.76, "inspecao": 19539943.34, "ambiental": null, "sanitaria": 600921.42, "servicos": 25140157.63, "residuos": null},
+   "2024": {"fiscalizacao": 18836185.12, "inspecao": 18192842.8, "ambiental": null, "sanitaria": 643342.32, "servicos": 26575534.49, "residuos": null},
+   "2025": {"fiscalizacao": 20817806.7, "inspecao": 19977114.77, "ambiental": null, "sanitaria": 840691.93, "servicos": 27944974.45, "residuos": null}
+  },
+  "3554102": {
+   "2022": {"fiscalizacao": 10316162.54, "inspecao": 10138610.74, "ambiental": null, "sanitaria": 177551.8, "servicos": 2428.42, "residuos": null},
+   "2023": {"fiscalizacao": 16281929.45, "inspecao": 16033933.09, "ambiental": 10863.86, "sanitaria": 237132.5, "servicos": 3738.73, "residuos": null},
+   "2024": {"fiscalizacao": 18538645.44, "inspecao": 18430869.97, "ambiental": null, "sanitaria": 107775.47, "servicos": 731.95, "residuos": null},
+   "2025": {"fiscalizacao": 19857370.52, "inspecao": 19752818.39, "ambiental": 46631.1, "sanitaria": 57921.03, "servicos": 381.1, "residuos": null}
+  },
+  "4104808": {
+   "2022": {"fiscalizacao": 27608696.64, "inspecao": 22204871.37, "ambiental": 295662.98, "sanitaria": 5108162.29, "servicos": 50599434.82, "residuos": null},
+   "2023": {"fiscalizacao": 40260144.61, "inspecao": 34740421.49, "ambiental": 239980.93, "sanitaria": 5279742.19, "servicos": 51785659.69, "residuos": null},
+   "2024": {"fiscalizacao": 39821665.41, "inspecao": 33968709.1, "ambiental": 260586.19, "sanitaria": 5592370.12, "servicos": 54900715.52, "residuos": 50703221.32},
+   "2025": {"fiscalizacao": 38696139.83, "inspecao": 32490963.18, "ambiental": 205124.54, "sanitaria": 6000052.11, "servicos": 58992864.23, "residuos": 58989538.6}
+  },
+  "4105805": {
+   "2022": {"fiscalizacao": 5735748.19, "inspecao": 3628791.29, "ambiental": null, "sanitaria": 2106956.9, "servicos": 15210604.74, "residuos": null},
+   "2023": {"fiscalizacao": 6473676.31, "inspecao": 4080634.51, "ambiental": null, "sanitaria": 2393041.8, "servicos": 16004558.58, "residuos": null},
+   "2024": {"fiscalizacao": 6879285.29, "inspecao": 4334993.95, "ambiental": null, "sanitaria": 2544291.34, "servicos": 16784715.4, "residuos": null},
+   "2025": {"fiscalizacao": 7234984.71, "inspecao": 4558271.17, "ambiental": null, "sanitaria": 2676713.54, "servicos": 21670548.05, "residuos": null}
+  },
+  "4106902": {
+   "2022": {"fiscalizacao": 35150746.84, "inspecao": 30193902.77, "ambiental": 1144549.36, "sanitaria": 3812294.71, "servicos": 185712414.77, "residuos": null},
+   "2023": {"fiscalizacao": 32049726.47, "inspecao": 26512124.12, "ambiental": 1253949.95, "sanitaria": 4283652.4, "servicos": 227852323.51, "residuos": null},
+   "2024": {"fiscalizacao": 34481315.39, "inspecao": 27960815.08, "ambiental": 1321407.89, "sanitaria": 5199092.42, "servicos": 264683422.97, "residuos": 257400929.89},
+   "2025": {"fiscalizacao": 35194837.36, "inspecao": 28669323.71, "ambiental": 1424361.76, "sanitaria": 5101151.89, "servicos": 268777878.27, "residuos": 263376546.46}
+  },
+  "4108304": {
+   "2022": {"fiscalizacao": 13586629.3, "inspecao": 11345174.87, "ambiental": 620127, "sanitaria": 1621327.43, "servicos": 33176902.56, "residuos": null},
+   "2023": {"fiscalizacao": 15144943.04, "inspecao": 12706248.33, "ambiental": 625126.66, "sanitaria": 1813568.05, "servicos": 39748422.24, "residuos": null},
+   "2024": {"fiscalizacao": 21645785.2, "inspecao": 18727585.62, "ambiental": 761252.78, "sanitaria": 2156946.8, "servicos": 42948375.25, "residuos": null},
+   "2025": {"fiscalizacao": 47774008.25, "inspecao": 39419464.76, "ambiental": 458033.96, "sanitaria": 7896509.53, "servicos": 27327049.74, "residuos": null}
+  },
+  "4115200": {
+   "2022": {"fiscalizacao": 11903023.36, "inspecao": 9057155.8, "ambiental": null, "sanitaria": 2845867.56, "servicos": 44970532.71, "residuos": null},
+   "2023": {"fiscalizacao": 12601310.66, "inspecao": 9470769.7, "ambiental": null, "sanitaria": 3130540.96, "servicos": 49715123.69, "residuos": null},
+   "2024": {"fiscalizacao": 13251363.37, "inspecao": 10101636.32, "ambiental": null, "sanitaria": 3149727.05, "servicos": 52259385.71, "residuos": 50928077.37},
+   "2025": {"fiscalizacao": 11940586.98, "inspecao": 10181481.13, "ambiental": null, "sanitaria": 1759105.85, "servicos": 55784248.63, "residuos": 54184741.27}
+  },
+  "4119905": {
+   "2022": {"fiscalizacao": 15912036.03, "inspecao": 12251861, "ambiental": 420827.98, "sanitaria": 3239347.05, "servicos": 66769312.19, "residuos": null},
+   "2023": {"fiscalizacao": 18734106.01, "inspecao": 15019253.97, "ambiental": 306829.38, "sanitaria": 3408022.66, "servicos": 68669314.91, "residuos": null},
+   "2024": {"fiscalizacao": 20721734.39, "inspecao": 14915301.45, "ambiental": 174330.48, "sanitaria": 5632102.46, "servicos": 72002239.02, "residuos": 64507902.27},
+   "2025": {"fiscalizacao": 23943308.78, "inspecao": 17064047.11, "ambiental": 303967.8, "sanitaria": 6575293.87, "servicos": 83729973.85, "residuos": 76093934.35}
+  },
+  "4125506": {
+   "2022": {"fiscalizacao": 10911578.23, "inspecao": 10884199.66, "ambiental": 27378.57, "sanitaria": null, "servicos": 22314004.33, "residuos": null},
+   "2023": {"fiscalizacao": 12026541.58, "inspecao": 11919237.74, "ambiental": 107303.84, "sanitaria": null, "servicos": 28856756.16, "residuos": null},
+   "2024": {"fiscalizacao": 13526917.44, "inspecao": 13382380.06, "ambiental": 144537.38, "sanitaria": null, "servicos": 34948987.86, "residuos": null},
+   "2025": {"fiscalizacao": 14759779.77, "inspecao": 14597384.41, "ambiental": 162395.36, "sanitaria": null, "servicos": 40004795.77, "residuos": null}
+  },
+  "4204202": {
+   "2022": {"fiscalizacao": 5470131.78, "inspecao": 4363388.2, "ambiental": null, "sanitaria": 1106743.58, "servicos": 38934442.12, "residuos": null},
+   "2023": {"fiscalizacao": 7287328.49, "inspecao": 5964168.29, "ambiental": null, "sanitaria": 1323160.2, "servicos": 42127754.77, "residuos": null},
+   "2024": {"fiscalizacao": 7788185.44, "inspecao": 6401703.17, "ambiental": null, "sanitaria": 1386482.27, "servicos": 45745510.11, "residuos": null},
+   "2025": {"fiscalizacao": 9024440.9, "inspecao": 7438158.47, "ambiental": null, "sanitaria": 1586282.43, "servicos": 53440486.86, "residuos": null}
+  },
+  "4204608": {
+   "2022": {"fiscalizacao": 16500803.4, "inspecao": 15504533.9, "ambiental": 996269.5, "sanitaria": null, "servicos": 31305006.64, "residuos": null},
+   "2023": {"fiscalizacao": 15620797.54, "inspecao": 14742234.98, "ambiental": 878562.56, "sanitaria": null, "servicos": 31734244.86, "residuos": null},
+   "2024": {"fiscalizacao": 16100203.58, "inspecao": 15225052.27, "ambiental": 875151.31, "sanitaria": null, "servicos": 32537761.97, "residuos": null},
+   "2025": {"fiscalizacao": 20612041.05, "inspecao": 17404354.19, "ambiental": 1056307.55, "sanitaria": 2151379.31, "servicos": 35267230.24, "residuos": 34124515.93}
+  },
+  "4208203": {
+   "2022": {"fiscalizacao": 20505708.2, "inspecao": 17349370.74, "ambiental": 1492400.89, "sanitaria": 1663936.57, "servicos": 3990806.72, "residuos": null},
+   "2023": {"fiscalizacao": 22509558.65, "inspecao": 19142402.0, "ambiental": 1377610.68, "sanitaria": 1989545.97, "servicos": 4217012.83, "residuos": null},
+   "2024": {"fiscalizacao": 27220926.79, "inspecao": 23479397.38, "ambiental": 1842638.75, "sanitaria": 1898890.66, "servicos": 3274225.08, "residuos": null},
+   "2025": {"fiscalizacao": 34927920.16, "inspecao": 30793316.93, "ambiental": 2026958.53, "sanitaria": 2107644.7, "servicos": 3952551.87, "residuos": null}
+  },
+  "4211900": {
+   "2022": {"fiscalizacao": 53858719.71, "inspecao": 53853598.46, "ambiental": null, "sanitaria": null, "servicos": 95964.56, "residuos": null},
+   "2023": {"fiscalizacao": 58658746.84, "inspecao": 58639348.86, "ambiental": null, "sanitaria": null, "servicos": 63858.44, "residuos": null},
+   "2024": {"fiscalizacao": 66190279.27, "inspecao": 66189744.4, "ambiental": null, "sanitaria": null, "servicos": 89147.24, "residuos": null},
+   "2025": {"fiscalizacao": 70891308.23, "inspecao": 70860627.46, "ambiental": null, "sanitaria": null, "servicos": 30195.08, "residuos": null}
+  },
+  "4216602": {
+   "2022": {"fiscalizacao": 31275261.05, "inspecao": 28595779.49, "ambiental": 6143.59, "sanitaria": 2675081.56, "servicos": 1500661.4, "residuos": null},
+   "2023": {"fiscalizacao": 28313800.68, "inspecao": 25046145.16, "ambiental": null, "sanitaria": 3267655.52, "servicos": 1056294.69, "residuos": null},
+   "2024": {"fiscalizacao": 32216852.8, "inspecao": 28009954.41, "ambiental": 3907.76, "sanitaria": 4202990.63, "servicos": 1062772.73, "residuos": null},
+   "2025": {"fiscalizacao": 33731043.79, "inspecao": 29489268.31, "ambiental": 31072.25, "sanitaria": 4210703.23, "servicos": 903168.63, "residuos": null}
+  },
+  "4304606": {
+   "2022": {"fiscalizacao": 4454881.17, "inspecao": 4252120.53, "ambiental": null, "sanitaria": 202760.64, "servicos": 23579179.08, "residuos": null},
+   "2023": {"fiscalizacao": 5465841.8, "inspecao": 5238174.32, "ambiental": null, "sanitaria": 227667.48, "servicos": 27167743.55, "residuos": null},
+   "2024": {"fiscalizacao": 5141091.59, "inspecao": 4911933.61, "ambiental": null, "sanitaria": 229157.98, "servicos": 27539811.13, "residuos": 25882263.97},
+   "2025": {"fiscalizacao": 7000637.4, "inspecao": 6755781.01, "ambiental": null, "sanitaria": 244856.39, "servicos": 26838216.22, "residuos": 24582884.43}
+  },
+  "4309209": {
+   "2022": {"fiscalizacao": 6250834.18, "inspecao": 5429901.92, "ambiental": 405400.98, "sanitaria": 415531.28, "servicos": 42925461.53, "residuos": null},
+   "2023": {"fiscalizacao": 6551371.4, "inspecao": 6074823.02, "ambiental": null, "sanitaria": 476548.38, "servicos": 48883458.04, "residuos": null},
+   "2024": {"fiscalizacao": 7233397.17, "inspecao": 6807742.25, "ambiental": null, "sanitaria": 425654.92, "servicos": 49522833.94, "residuos": null},
+   "2025": {"fiscalizacao": 7047196.11, "inspecao": 6654793.31, "ambiental": null, "sanitaria": 392402.8, "servicos": 51856243.01, "residuos": 50247186.51}
+  },
+  "4313409": {
+   "2022": {"fiscalizacao": 1000393.26, "inspecao": 753526.16, "ambiental": null, "sanitaria": 246867.1, "servicos": 29595633.69, "residuos": null},
+   "2023": {"fiscalizacao": 1359328.91, "inspecao": 1092146.06, "ambiental": null, "sanitaria": 267182.85, "servicos": 45822500.88, "residuos": null},
+   "2024": {"fiscalizacao": 1306685.54, "inspecao": 985819.67, "ambiental": null, "sanitaria": 320865.87, "servicos": 37260318.46, "residuos": null},
+   "2025": {"fiscalizacao": 2416308.79, "inspecao": 2099759.43, "ambiental": null, "sanitaria": 316549.36, "servicos": 35494673.64, "residuos": 6660106.03}
+  },
+  "4314100": {
+   "2022": {"fiscalizacao": 1978648.08, "inspecao": 71449.85, "ambiental": null, "sanitaria": 14951.64, "servicos": 6410626.76, "residuos": null},
+   "2023": {"fiscalizacao": 2304452.17, "inspecao": 93291.66, "ambiental": null, "sanitaria": 26121.58, "servicos": 7072852.26, "residuos": null},
+   "2024": {"fiscalizacao": 2493028.79, "inspecao": 84686.88, "ambiental": null, "sanitaria": 4469.39, "servicos": 9629720.7, "residuos": null},
+   "2025": {"fiscalizacao": 3429816.46, "inspecao": 919157.22, "ambiental": null, "sanitaria": 9816.6, "servicos": 8781508.61, "residuos": 6617479.37}
+  },
+  "4314407": {
+   "2022": {"fiscalizacao": 1078997.36, "inspecao": 218616.28, "ambiental": 678123.41, "sanitaria": 182257.67, "servicos": 38892332.89, "residuos": null},
+   "2023": {"fiscalizacao": 4240962.34, "inspecao": 3204032.86, "ambiental": 860732.95, "sanitaria": 176196.53, "servicos": 38454871.37, "residuos": null},
+   "2024": {"fiscalizacao": 1165209.66, "inspecao": 22000, "ambiental": 949319.59, "sanitaria": 193890.07, "servicos": 44226089.64, "residuos": 160259.47},
+   "2025": {"fiscalizacao": 3378497.2, "inspecao": 2075253.02, "ambiental": 1104080.27, "sanitaria": 199163.91, "servicos": 44385912.21, "residuos": 40228543.39}
+  },
+  "4314902": {
+   "2022": {"fiscalizacao": 10013039.41, "inspecao": 8672572.67, "ambiental": 1339948.74, "sanitaria": 518, "servicos": 211217168.38, "residuos": null},
+   "2023": {"fiscalizacao": 9439670.44, "inspecao": 9440743.44, "ambiental": null, "sanitaria": null, "servicos": 277121071.45, "residuos": null},
+   "2024": {"fiscalizacao": 8707778.1, "inspecao": 8707778.1, "ambiental": null, "sanitaria": null, "servicos": 279656840.57, "residuos": 279655189.57},
+   "2025": {"fiscalizacao": 9958542.67, "inspecao": 9958542.67, "ambiental": null, "sanitaria": null, "servicos": 305886608.12, "residuos": 305886608.12}
+  },
+  "4316907": {
+   "2022": {"fiscalizacao": 8221027.04, "inspecao": 7473049.56, "ambiental": null, "sanitaria": 747977.48, "servicos": 18642813.91, "residuos": null},
+   "2023": {"fiscalizacao": 9123091.72, "inspecao": 8735300.84, "ambiental": null, "sanitaria": 387790.88, "servicos": 20545365.69, "residuos": null},
+   "2024": {"fiscalizacao": 7320880.67, "inspecao": 6787898.58, "ambiental": null, "sanitaria": 532982.09, "servicos": 23434150.74, "residuos": null},
+   "2025": {"fiscalizacao": 7086742.72, "inspecao": 6389889.12, "ambiental": null, "sanitaria": 696853.6, "servicos": 26919879.53, "residuos": 10963067.8}
+  },
+  "4318705": {
+   "2022": {"fiscalizacao": 5178464.37, "inspecao": 4911030.89, "ambiental": null, "sanitaria": 267433.48, "servicos": 24888107.72, "residuos": null},
+   "2023": {"fiscalizacao": 5514093.02, "inspecao": 5109354.26, "ambiental": null, "sanitaria": 404738.76, "servicos": 28532901.42, "residuos": null},
+   "2024": {"fiscalizacao": 5297108.6, "inspecao": 4956441.17, "ambiental": null, "sanitaria": 340667.43, "servicos": 23766868.15, "residuos": 1069875.27},
+   "2025": {"fiscalizacao": 5610074.39, "inspecao": 5237257.93, "ambiental": null, "sanitaria": 372816.46, "servicos": 30326891.16, "residuos": 1986933.68}
+  },
+  "4323002": {
+   "2022": {"fiscalizacao": 3432096.02, "inspecao": 3225975.02, "ambiental": null, "sanitaria": 206121.0, "servicos": 8933399.07, "residuos": null},
+   "2023": {"fiscalizacao": 3344674.99, "inspecao": 3113812.62, "ambiental": null, "sanitaria": 230862.37, "servicos": 9266856.68, "residuos": null},
+   "2024": {"fiscalizacao": 3334691.52, "inspecao": 3117511.4, "ambiental": null, "sanitaria": 217180.12, "servicos": 15912499.49, "residuos": null},
+   "2025": {"fiscalizacao": 3572650.79, "inspecao": 3308802.16, "ambiental": null, "sanitaria": 263848.63, "servicos": 19297140.78, "residuos": 2225012.72}
+  },
+  "5003702": {
+   "2022": {"fiscalizacao": 7853926.6, "inspecao": 5513444.07, "ambiental": 2102420.69, "sanitaria": null, "servicos": 18708154.11, "residuos": null},
+   "2023": {"fiscalizacao": 6798916.44, "inspecao": 5898544.61, "ambiental": 900108.83, "sanitaria": 263, "servicos": 22308931.84, "residuos": null},
+   "2024": {"fiscalizacao": 8107694.83, "inspecao": 7531454.37, "ambiental": 576240.46, "sanitaria": null, "servicos": 19962108.29, "residuos": 18207956.16},
+   "2025": {"fiscalizacao": 8235509.0, "inspecao": 7383244.65, "ambiental": 543736.96, "sanitaria": 308527.39, "servicos": 21212712.37, "residuos": 17607561.63}
+  },
+  "5107602": {
+   "2022": {"fiscalizacao": 15316811.22, "inspecao": 13440571.36, "ambiental": 720380.71, "sanitaria": 1155859.15, "servicos": 16941972.98, "residuos": null},
+   "2023": {"fiscalizacao": 15150134.33, "inspecao": 12684268.45, "ambiental": 1057084.22, "sanitaria": 1408781.66, "servicos": 18866743.42, "residuos": null},
+   "2024": {"fiscalizacao": 16849678.88, "inspecao": 14050126.96, "ambiental": 1138387.62, "sanitaria": 1661164.3, "servicos": 1923360.6, "residuos": null},
+   "2025": {"fiscalizacao": 17463609.14, "inspecao": 14583873.63, "ambiental": 1244882.14, "sanitaria": 1634853.37, "servicos": 497648.92, "residuos": null}
+  },
+  "5107909": {
+   "2022": {"fiscalizacao": 22281366.87, "inspecao": 18731628.28, "ambiental": 1448213.74, "sanitaria": 2101524.85, "servicos": 11032910.72, "residuos": null},
+   "2023": {"fiscalizacao": 27959404.64, "inspecao": 23739308.28, "ambiental": 1694845.8, "sanitaria": 2525250.56, "servicos": 13772884.21, "residuos": null},
+   "2024": {"fiscalizacao": 32837045.74, "inspecao": 28057497.14, "ambiental": 2055048.72, "sanitaria": 2724499.88, "servicos": 13800579.99, "residuos": null},
+   "2025": {"fiscalizacao": 39615219.37, "inspecao": 34217823.76, "ambiental": 2435758.58, "sanitaria": 2961637.03, "servicos": 16523660.29, "residuos": 13470721.71}
+  },
+  "5108402": {
+   "2022": {"fiscalizacao": 15601888.28, "inspecao": 14624674.23, "ambiental": 977214.05, "sanitaria": null, "servicos": 10126033.06, "residuos": null},
+   "2023": {"fiscalizacao": 17166774.85, "inspecao": 817177.26, "ambiental": 16349597.59, "sanitaria": null, "servicos": 12294182.86, "residuos": null},
+   "2024": {"fiscalizacao": 20094920.73, "inspecao": 18320708.78, "ambiental": 973930.51, "sanitaria": 800281.44, "servicos": 14140684.87, "residuos": null},
+   "2025": {"fiscalizacao": 21743522.72, "inspecao": 19316424.36, "ambiental": 1270320.07, "sanitaria": 1156778.29, "servicos": 18890738.85, "residuos": null}
+  },
+  "5200258": {
+   "2022": {"fiscalizacao": 9863072.8, "inspecao": 9863072.8, "ambiental": null, "sanitaria": null, "servicos": 10498084.48, "residuos": null},
+   "2023": {"fiscalizacao": 12439519.98, "inspecao": 12439519.98, "ambiental": null, "sanitaria": null, "servicos": 9874662.22, "residuos": null},
+   "2024": {"fiscalizacao": 12007459.74, "inspecao": 12007459.74, "ambiental": null, "sanitaria": null, "servicos": 11141143.13, "residuos": null},
+   "2025": {"fiscalizacao": 15138971.06, "inspecao": 15138969.06, "ambiental": 2, "sanitaria": null, "servicos": 13361782.59, "residuos": null}
+  },
+  "5201108": {
+   "2022": {"fiscalizacao": 23575253.27, "inspecao": 16579171.34, "ambiental": 2882800.75, "sanitaria": 4113281.18, "servicos": 24535300.02, "residuos": null},
+   "2023": {"fiscalizacao": 25886043.75, "inspecao": 18355934.26, "ambiental": 2781349.36, "sanitaria": 4748760.13, "servicos": 26645165.95, "residuos": null},
+   "2024": {"fiscalizacao": 26722832.95, "inspecao": 18368477.33, "ambiental": 3277042.31, "sanitaria": 5077313.31, "servicos": 32025906.95, "residuos": null},
+   "2025": {"fiscalizacao": 29026179.19, "inspecao": 19237588.12, "ambiental": 4201590.78, "sanitaria": 5587000.29, "servicos": 39170608.02, "residuos": null}
+  },
+  "5208707": {
+   "2022": {"fiscalizacao": 72984269.6, "inspecao": 50342466.12, "ambiental": 6041922.64, "sanitaria": 16599880.84, "servicos": 17920518.38, "residuos": null},
+   "2023": {"fiscalizacao": 77773592.52, "inspecao": 52909046.34, "ambiental": 5349948.05, "sanitaria": 19514598.13, "servicos": 22102696.46, "residuos": null},
+   "2024": {"fiscalizacao": 92812896, "inspecao": 64110220.97, "ambiental": 5931034.71, "sanitaria": 22771640.32, "servicos": 29799859.98, "residuos": null},
+   "2025": {"fiscalizacao": 95829530.02, "inspecao": 66038171.67, "ambiental": 5575354.87, "sanitaria": 24216003.48, "servicos": 87130258.97, "residuos": 52533773.15}
+  },
+  "5212501": {
+   "2022": {"fiscalizacao": 12887141.93, "inspecao": 12887141.93, "ambiental": null, "sanitaria": null, "servicos": 208687.83, "residuos": null},
+   "2023": {"fiscalizacao": 14081591.03, "inspecao": 14081591.03, "ambiental": null, "sanitaria": null, "servicos": 297595.21, "residuos": null},
+   "2024": {"fiscalizacao": 18512087.51, "inspecao": 16738679.3, "ambiental": 1773408.21, "sanitaria": null, "servicos": 18948.61, "residuos": null},
+   "2025": {"fiscalizacao": 16334512.44, "inspecao": 14817806.62, "ambiental": 1516705.82, "sanitaria": null, "servicos": 13282.82, "residuos": null}
+  },
+  "5218805": {
+   "2022": {"fiscalizacao": 13911539.44, "inspecao": 12363134.86, "ambiental": null, "sanitaria": 1548404.58, "servicos": 1225696.12, "residuos": null},
+   "2023": {"fiscalizacao": 17238662.07, "inspecao": 15354791.87, "ambiental": null, "sanitaria": 1883870.2, "servicos": 2298099.21, "residuos": null},
+   "2024": {"fiscalizacao": 20329183.11, "inspecao": 18144682.51, "ambiental": null, "sanitaria": 2184500.6, "servicos": 2382918.93, "residuos": null},
+   "2025": {"fiscalizacao": 19622659.67, "inspecao": 17062563.1, "ambiental": 2636.91, "sanitaria": 2557459.66, "servicos": 5482741.67, "residuos": 2988153.66}
+  },
+  "5221858": {
+   "2022": {"fiscalizacao": 6711869.53, "inspecao": 6711869.53, "ambiental": null, "sanitaria": null, "servicos": null, "residuos": null},
+   "2023": {"fiscalizacao": null, "inspecao": null, "ambiental": null, "sanitaria": null, "servicos": 7407900.87, "residuos": null},
+   "2024": {"fiscalizacao": 2283540.96, "inspecao": 2283540.96, "ambiental": null, "sanitaria": null, "servicos": 7082193.12, "residuos": null},
+   "2025": {"fiscalizacao": 2366289.7, "inspecao": 2366289.7, "ambiental": null, "sanitaria": null, "servicos": 12077233.92, "residuos": 5697147.11}
   }
  },
  "mensal": {

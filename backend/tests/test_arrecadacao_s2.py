@@ -62,7 +62,7 @@ class TestLeituraDaFonte(unittest.TestCase):
     def test_arquivos_tem_as_cidades_do_modulo(self) -> None:
         codigos = {m["codigo_ibge"] for m in MUNICIPIOS_PUBLICOS_SEED}
         for caminho in (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_ECONOMIA):
-            self.assertEqual(set(ler(caminho)["cidades"]), codigos, caminho.name)
+            self.assertLessEqual(codigos, ler(caminho)["cidades"].keys(), caminho.name)
 
 
 class TestConsultasS2(TestArrecadacaoApi):
