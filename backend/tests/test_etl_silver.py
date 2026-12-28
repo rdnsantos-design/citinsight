@@ -503,11 +503,11 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
             "nome": m["nome"],
             "uf": m["uf"],
             "is_principal": m["is_principal"],
-            "populacao_ibge": m["populacao_2024"],
-            "ano_base": 2024,
+            "populacao_ibge": m["populacao_ibge"],
+            "ano_base": 2025,
         }
         for m in MUNICIPIOS_PUBLICOS_SEED
-        if pop_min <= m["populacao_2024"] <= pop_max
+        if pop_min <= m["populacao_ibge"] <= pop_max
     ]
     assert len(na_faixa) == 33
 
@@ -522,10 +522,10 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
         codigo_base="4209102",
         pop_min=pop_min,
         pop_max=pop_max,
-        ano_base=2024,
+        ano_base=2025,
     )
 
-    assert resultado["ano_base_ibge"] == 2024
+    assert resultado["ano_base_ibge"] == 2025
     assert resultado["total_municipios_faixa"] == 33
     assert resultado["base_dentro_da_faixa"] is True
 
@@ -539,17 +539,14 @@ def test_benchmark_faixa_populacional_estatisticas_e_cobertura_exata() -> None:
     assert receita["confianca_amostral"]["nivel"] == "boa"
     assert receita["confianca_amostral"]["seguro_fepese"] is True
 
-    # TCE-SC tem escopo estadual (2/33 em SC) -> Cobertura baixa/pendente (nunca zerado fora de SC)
-    tce = por_ind["INDICE_TRANSPARENCIA_TCESC"]
-    assert tce["n_municipios_calculo"] == 2
-    assert tce["total_municipios_faixa"] == 33
-    assert tce["confianca_amostral"]["nivel"] == "baixa"
-    assert tce["media"] == pytest.approx((94.2 + 91.8) / 2, rel=1e-4)
+    # Transparência e abertura de empresas vêm do CLP 2026, com as 33 cidades da faixa
+    transparencia = por_ind["INDICE_TRANSPARENCIA_TCESC"]
+    assert transparencia["n_municipios_calculo"] == 33
+    assert transparencia["valor_base"] == 95.86
 
-    # RedeSIM (menor_e_melhor): 10 cidades com dado público, Joinville em 3º
     redesim = por_ind["REDESIM_TEMPO_ABERTURA_HORAS"]
-    assert redesim["n_municipios_calculo"] == 10
-    assert redesim["posicao"] == 3
+    assert redesim["n_municipios_calculo"] == 33
+    assert redesim["valor_base"] == 23.8
 
 
 def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
@@ -567,7 +564,7 @@ def test_classificacao_confianca_amostral_e_oito_bases_onda1() -> None:
         "SNIS",
         "Inep/IDEB",
         "DataSUS",
-        "TCE-SC",
+        "Transparência",
         "Anatel",
         "RedeSIM",
     ]
@@ -597,7 +594,7 @@ def test_seed_nao_estima_anos_anteriores_ao_ano_base() -> None:
         gerar_medicoes_ano_base_seed,
     )
 
-    na_faixa = [m for m in MUNICIPIOS_PUBLICOS_SEED if 500_000 <= m["populacao_2024"] <= 1_000_000]
+    na_faixa = [m for m in MUNICIPIOS_PUBLICOS_SEED if 500_000 <= m["populacao_ibge"] <= 1_000_000]
     meds_ideb: dict[int, dict[str, float | None]] = {}
     for m in MUNICIPIOS_PUBLICOS_SEED:
         registros = gerar_medicoes_ano_base_seed(m)

@@ -1,4 +1,5 @@
 import { MUNICIPIOS_REFERENCIA } from './citinsightData';
+import { idgm2024DaCidade } from './idgm2024';
 import { CSC_METODOLOGIA, CSC_TOP100_2026, CscCidadeTop100, UF_PARA_REGIAO } from './cscRankingData';
 import planilhasSnapshotRaw from './planilhasIndicesSnapshot.json';
 
@@ -290,7 +291,7 @@ function construirCatalogoCidades(): CidadeReferencia[] {
     const csc2026 = csc2026PorChave.get(chave) ?? null;
     const chaveMicrodadosIps2026 = mapaMicrodadosIps.get(chave) ?? null;
     const temMicrodadosIps2026 = ehJoinville || chaveMicrodadosIps2026 !== null;
-    const temIdgm2024 = ehJoinville;
+    const temIdgm2024 = idgm2024DaCidade(nome, uf) !== null;
     const infoIbge = mapaIbge.get(chave);
 
     const coberturaIndices: string[] = [];

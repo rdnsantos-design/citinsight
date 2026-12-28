@@ -11,9 +11,9 @@ import math
 from statistics import median
 from typing import Any
 
-from .dados_oficiais import indicadores_oficiais, valor_oficial
+from .dados_oficiais import indicadores_oficiais, populacao_oficial, valor_oficial
 
-ANO_BASE_POPULACAO_PADRAO = 2024
+ANO_BASE_POPULACAO_PADRAO = 2025
 FONTE_POPULACAO_PADRAO = "IBGE (Tabela 6579 — Estimativa Populacional)"
 
 INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
@@ -48,10 +48,10 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
         "nome": "Cobertura de Esgoto Sanitário",
         "torre": "torre1",
         "base_id": "snis",
-        "ano_competencia_padrao": 2023,
+        "ano_competencia_padrao": 2024,
         "unidade": "%",
         "menor_e_melhor": False,
-        "fonte_padrao": "SNIS / SINISA",
+        "fonte_padrao": "SINISA, via CLP 2026",
     },
     "IDEB_ANOS_INICIAIS": {
         "nome": "IDEB — Anos Iniciais (Rede Municipal)",
@@ -75,19 +75,19 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
         "nome": "Cobertura da Atenção Básica",
         "torre": "torre1",
         "base_id": "datasus",
-        "ano_competencia_padrao": 2024,
+        "ano_competencia_padrao": 2025,
         "unidade": "%",
         "menor_e_melhor": False,
-        "fonte_padrao": "DataSUS / e-Gestor AB",
+        "fonte_padrao": "e-Gestor Atenção Primária à Saúde, via CLP 2026",
     },
     "INDICE_TRANSPARENCIA_TCESC": {
-        "nome": "Índice de Transparência Municipal (TCE-SC)",
+        "nome": "Transparência Municipal (Radar da Transparência)",
         "torre": "torre1",
         "base_id": "tcesc",
-        "ano_competencia_padrao": 2024,
+        "ano_competencia_padrao": 2025,
         "unidade": "%",
         "menor_e_melhor": False,
-        "fonte_padrao": "TCE-SC (escopo SC)",
+        "fonte_padrao": "Radar Nacional da Transparência Pública, via CLP 2026",
     },
     "PCT_DESPESA_TI_SUBFUNCAO_126": {
         "nome": "Despesa em TI (Subfunção 126)",
@@ -102,28 +102,28 @@ INDICADORES_PUBLICOS_META: dict[str, dict[str, Any]] = {
         "nome": "Banda Larga Fixa (Anatel SCM)",
         "torre": "torre2",
         "base_id": "anatel",
-        "ano_competencia_padrao": 2024,
+        "ano_competencia_padrao": 2025,
         "unidade": "acessos/100 hab",
         "menor_e_melhor": False,
-        "fonte_padrao": "Anatel (SCM) + IBGE",
+        "fonte_padrao": "Anatel, via CLP 2026",
     },
     "ANATEL_SMP_POR_100_HAB": {
         "nome": "Banda Larga Móvel (Anatel SMP)",
         "torre": "torre2",
         "base_id": "anatel",
-        "ano_competencia_padrao": 2024,
+        "ano_competencia_padrao": 2025,
         "unidade": "acessos/100 hab",
         "menor_e_melhor": False,
-        "fonte_padrao": "Anatel (SMP) + IBGE",
+        "fonte_padrao": "Anatel, via CLP 2026",
     },
     "REDESIM_TEMPO_ABERTURA_HORAS": {
         "nome": "Tempo de Abertura de Empresas",
         "torre": "torre2",
         "base_id": "redesim",
-        "ano_competencia_padrao": 2024,
+        "ano_competencia_padrao": 2025,
         "unidade": "horas",
         "menor_e_melhor": True,
-        "fonte_padrao": "RedeSIM / Mapa de Empresas",
+        "fonte_padrao": "Redesim, via CLP 2026",
     },
 }
 
@@ -136,7 +136,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "ibge_siconfi",
         "tabela_populacao": True,
         "indicadores": ["POPULACAO_ESTIMADA"],
-        "escopo_observacao": "Cobertura nacional completa na faixa 500 mil – 1 milhão hab. (IBGE 2024).",
+        "escopo_observacao": "Cobertura nacional completa na faixa 500 mil – 1 milhão hab. (IBGE 2025).",
     },
     {
         "id": "siconfi",
@@ -162,7 +162,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "snis_inep",
         "tabela_populacao": False,
         "indicadores": ["COLETA_ESGOTO_PCT", "COBERTURA_AGUA_PCT"],
-        "escopo_observacao": "Carregado para os 10 municípios prioritários da faixa 500k–1M + 2 pares do Sul; demais 23 cidades pendentes de lote SNIS.",
+        "escopo_observacao": "Coleta de esgoto das 35 cidades (SINISA 2024, via CLP 2026).",
     },
     {
         "id": "inep_ideb",
@@ -182,17 +182,17 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "datasus_tcesc",
         "tabela_populacao": False,
         "indicadores": ["COBERTURA_ATENCAO_BASICA_PCT", "LEITOS_POR_MIL_HAB"],
-        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; demais cidades aguardam lote DataSUS.",
+        "escopo_observacao": "Atenção primária das 35 cidades (e-Gestor 2025, via CLP 2026).",
     },
     {
         "id": "tcesc",
-        "nome": "TCE-SC",
-        "orgao": "Tribunal de Contas de SC — Transparência Municipal",
+        "nome": "Transparência",
+        "orgao": "Radar Nacional da Transparência Pública — Atricon",
         "torre": "torre1",
         "coletor": "datasus_tcesc",
         "tabela_populacao": False,
         "indicadores": ["INDICE_TRANSPARENCIA_TCESC"],
-        "escopo_observacao": "Escopo estritamente estadual (SC); municípios fora de SC permanecem nulos.",
+        "escopo_observacao": "35 cidades (Radar da Transparência 2025, via CLP 2026).",
     },
     {
         "id": "anatel",
@@ -202,7 +202,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "anatel_redesim",
         "tabela_populacao": False,
         "indicadores": ["ANATEL_SCM_POR_100_HAB", "ANATEL_SMP_POR_100_HAB"],
-        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; expansão para demais 23 cidades pendente.",
+        "escopo_observacao": "Banda larga fixa e telefonia móvel das 35 cidades (Anatel 2025, via CLP 2026).",
     },
     {
         "id": "redesim",
@@ -212,7 +212,7 @@ BASES_PUBLICAS_ONDA1: list[dict[str, Any]] = [
         "coletor": "anatel_redesim",
         "tabela_populacao": False,
         "indicadores": ["REDESIM_TEMPO_ABERTURA_HORAS"],
-        "escopo_observacao": "Carregado para 10 cidades da faixa 500k–1M + 2 pares do Sul; expansão para demais 23 cidades pendente.",
+        "escopo_observacao": "Tempo de abertura das 35 cidades (Redesim 2025, via CLP 2026).",
     },
 ]
 
@@ -226,158 +226,77 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Joinville",
         "uf": "SC",
         "is_principal": True,
-        "populacao_2024": 654888,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 50.8,
-            "COBERTURA_ATENCAO_BASICA_PCT": 76.1,
-            "INDICE_TRANSPARENCIA_TCESC": 94.2,
-            "ANATEL_SCM_POR_100_HAB": 37.96,
-            "ANATEL_SMP_POR_100_HAB": 121.91,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 14.5,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "4205407",
         "nome": "Florianópolis",
         "uf": "SC",
         "is_principal": False,
-        "populacao_2024": 576361,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 64.2,
-            "COBERTURA_ATENCAO_BASICA_PCT": 89.4,
-            "INDICE_TRANSPARENCIA_TCESC": 91.8,
-            "ANATEL_SCM_POR_100_HAB": 45.32,
-            "ANATEL_SMP_POR_100_HAB": 135.7,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 11.2,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "4113700",
         "nome": "Londrina",
         "uf": "PR",
         "is_principal": False,
-        "populacao_2024": 577318,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 91.4,
-            "COBERTURA_ATENCAO_BASICA_PCT": 78.5,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 37.22,
-            "ANATEL_SMP_POR_100_HAB": 121.68,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 19.4,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3549904",
         "nome": "São José dos Campos",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 724756,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 97.6,
-            "COBERTURA_ATENCAO_BASICA_PCT": 74.2,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 42.1,
-            "ANATEL_SMP_POR_100_HAB": 129.4,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 13.8,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3552205",
         "nome": "Sorocaba",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 757459,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 98.1,
-            "COBERTURA_ATENCAO_BASICA_PCT": 69.8,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 38.9,
-            "ANATEL_SMP_POR_100_HAB": 124.2,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 16.2,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3543402",
         "nome": "Ribeirão Preto",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 728400,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 96.4,
-            "COBERTURA_ATENCAO_BASICA_PCT": 71.5,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 41.05,
-            "ANATEL_SMP_POR_100_HAB": 131.6,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 17.1,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3170206",
         "nome": "Uberlândia",
         "uf": "MG",
         "is_principal": False,
-        "populacao_2024": 754954,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 96.8,
-            "COBERTURA_ATENCAO_BASICA_PCT": 80.3,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 36.4,
-            "ANATEL_SMP_POR_100_HAB": 127.1,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 15.6,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "3136702",
         "nome": "Juiz de Fora",
         "uf": "MG",
         "is_principal": False,
-        "populacao_2024": 565764,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 88.2,
-            "COBERTURA_ATENCAO_BASICA_PCT": 77.9,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 35.8,
-            "ANATEL_SMP_POR_100_HAB": 119.5,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 21.3,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "5002704",
         "nome": "Campo Grande",
         "uf": "MS",
         "is_principal": False,
-        "populacao_2024": 954537,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 82.9,
-            "COBERTURA_ATENCAO_BASICA_PCT": 82.4,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 34.7,
-            "ANATEL_SMP_POR_100_HAB": 122.8,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 18.4,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "2800308",
         "nome": "Aracaju",
         "uf": "SE",
         "is_principal": False,
-        "populacao_2024": 628849,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 63.1,
-            "COBERTURA_ATENCAO_BASICA_PCT": 86.2,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 31.4,
-            "ANATEL_SMP_POR_100_HAB": 118.2,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 16.9,
-        },
+        "medicoes": {},
     },
-    # --- Demais 23 municípios brasileiros na faixa 500 mil – 1 milhão hab. (IBGE 2024 + Siconfi DCA 2023) ---
+    # --- Demais 23 municípios brasileiros na faixa 500 mil – 1 milhão hab. ---
     {
         "codigo_ibge": "2704302",
         "nome": "Maceió",
         "uf": "AL",
         "is_principal": False,
-        "populacao_2024": 994464,
         "medicoes": {},
     },
     {
@@ -385,7 +304,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "São Gonçalo",
         "uf": "RJ",
         "is_principal": False,
-        "populacao_2024": 960631,
         "medicoes": {},
     },
     {
@@ -393,7 +311,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Teresina",
         "uf": "PI",
         "is_principal": False,
-        "populacao_2024": 902644,
         "medicoes": {},
     },
     {
@@ -401,7 +318,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "João Pessoa",
         "uf": "PB",
         "is_principal": False,
-        "populacao_2024": 888679,
         "medicoes": {},
     },
     {
@@ -409,7 +325,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Duque de Caxias",
         "uf": "RJ",
         "is_principal": False,
-        "populacao_2024": 866347,
         "medicoes": {},
     },
     {
@@ -417,7 +332,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Nova Iguaçu",
         "uf": "RJ",
         "is_principal": False,
-        "populacao_2024": 843046,
         "medicoes": {},
     },
     {
@@ -425,7 +339,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "São Bernardo do Campo",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 840499,
         "medicoes": {},
     },
     {
@@ -433,7 +346,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Natal",
         "uf": "RN",
         "is_principal": False,
-        "populacao_2024": 785368,
         "medicoes": {},
     },
     {
@@ -441,7 +353,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Santo André",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 778711,
         "medicoes": {},
     },
     {
@@ -449,7 +360,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Osasco",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 756952,
         "medicoes": {},
     },
     {
@@ -457,7 +367,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Jaboatão dos Guararapes",
         "uf": "PE",
         "is_principal": False,
-        "populacao_2024": 683285,
         "medicoes": {},
     },
     {
@@ -465,7 +374,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Cuiabá",
         "uf": "MT",
         "is_principal": False,
-        "populacao_2024": 682932,
         "medicoes": {},
     },
     {
@@ -473,7 +381,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Feira de Santana",
         "uf": "BA",
         "is_principal": False,
-        "populacao_2024": 657948,
         "medicoes": {},
     },
     {
@@ -481,7 +388,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Contagem",
         "uf": "MG",
         "is_principal": False,
-        "populacao_2024": 649975,
         "medicoes": {},
     },
     {
@@ -489,7 +395,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Serra",
         "uf": "ES",
         "is_principal": False,
-        "populacao_2024": 572274,
         "medicoes": {},
     },
     {
@@ -497,7 +402,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Aparecida de Goiânia",
         "uf": "GO",
         "is_principal": False,
-        "populacao_2024": 550925,
         "medicoes": {},
     },
     {
@@ -505,7 +409,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Campos dos Goytacazes",
         "uf": "RJ",
         "is_principal": False,
-        "populacao_2024": 519011,
         "medicoes": {},
     },
     {
@@ -513,7 +416,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Belford Roxo",
         "uf": "RJ",
         "is_principal": False,
-        "populacao_2024": 518263,
         "medicoes": {},
     },
     {
@@ -521,7 +423,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Niterói",
         "uf": "RJ",
         "is_principal": False,
-        "populacao_2024": 516720,
         "medicoes": {},
     },
     {
@@ -529,7 +430,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Porto Velho",
         "uf": "RO",
         "is_principal": False,
-        "populacao_2024": 514873,
         "medicoes": {},
     },
     {
@@ -537,7 +437,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "São José do Rio Preto",
         "uf": "SP",
         "is_principal": False,
-        "populacao_2024": 501597,
         "medicoes": {},
     },
     {
@@ -545,7 +444,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Ananindeua",
         "uf": "PA",
         "is_principal": False,
-        "populacao_2024": 507838,
         "medicoes": {},
     },
     {
@@ -553,7 +451,6 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Vila Velha",
         "uf": "ES",
         "is_principal": False,
-        "populacao_2024": 502899,
         "medicoes": {},
     },
     # --- Pares regionais do Sul abaixo de 500 mil hab. (preservam o benchmark original) ---
@@ -562,36 +459,21 @@ MUNICIPIOS_PUBLICOS_SEED: list[dict[str, Any]] = [
         "nome": "Blumenau",
         "uf": "SC",
         "is_principal": False,
-        "populacao_2024": 380597,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 48.6,
-            "COBERTURA_ATENCAO_BASICA_PCT": 81.2,
-            "INDICE_TRANSPARENCIA_TCESC": 92.6,
-            "ANATEL_SCM_POR_100_HAB": 40.15,
-            "ANATEL_SMP_POR_100_HAB": 125.3,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 16.8,
-        },
+        "medicoes": {},
     },
     {
         "codigo_ibge": "4305108",
         "nome": "Caxias do Sul",
         "uf": "RS",
         "is_principal": False,
-        "populacao_2024": 464215,
-        "medicoes": {
-            "COLETA_ESGOTO_PCT": 53.5,
-            "COBERTURA_ATENCAO_BASICA_PCT": 74.8,
-            "INDICE_TRANSPARENCIA_TCESC": None,
-            "ANATEL_SCM_POR_100_HAB": 38.0,
-            "ANATEL_SMP_POR_100_HAB": 126.95,
-            "REDESIM_TEMPO_ABERTURA_HORAS": 17.6,
-        },
+        "medicoes": {},
     },
 ]
 
-# Receita, despesa, investimento, TI e IDEB vêm de `backend/data/medicoes_oficiais.json`.
+# População e indicadores vêm de `backend/data/medicoes_oficiais.json`.
 # `None` = a fonte oficial não traz o dado do município.
 for _item in MUNICIPIOS_PUBLICOS_SEED:
+    _item["populacao_ibge"] = populacao_oficial(_item["codigo_ibge"], ANO_BASE_POPULACAO_PADRAO)
     for _indicador in sorted(indicadores_oficiais() & INDICADORES_PUBLICOS_META.keys()):
         _item["medicoes"][_indicador] = valor_oficial(
             _item["codigo_ibge"],

@@ -33,6 +33,11 @@ def valor_oficial(codigo_ibge: str, indicador_codigo: str, ano: int) -> float | 
     return _documento()["medicoes"].get(codigo_ibge, {}).get(indicador_codigo, {}).get(str(ano))
 
 
+def populacao_oficial(codigo_ibge: str, ano: int) -> int | None:
+    """Estimativa do IBGE para o ano, ou `None` quando o arquivo não traz o município."""
+    return _documento().get("populacao", {}).get(codigo_ibge, {}).get(str(ano))
+
+
 def indicadores_oficiais() -> frozenset[str]:
     """Indicadores cobertos pelo arquivo: para eles, só vale o que está na fonte."""
     return frozenset(_documento()["fontes"])

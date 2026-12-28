@@ -129,13 +129,13 @@ class TestIbgeSiconfiDinamico(unittest.TestCase):
         esperados_33 = [
             m["codigo_ibge"]
             for m in MUNICIPIOS_PUBLICOS_SEED
-            if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
+            if 500_000 <= int(m["populacao_ibge"]) <= 1_000_000
         ]
         self.assertEqual(len(esperados_33), 33)
         pops_33 = {
-            m["codigo_ibge"]: int(m["populacao_2024"])
+            m["codigo_ibge"]: int(m["populacao_ibge"])
             for m in MUNICIPIOS_PUBLICOS_SEED
-            if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
+            if 500_000 <= int(m["populacao_ibge"]) <= 1_000_000
         }
 
         def fake_pop(cods: list[str], **_kwargs: Any) -> tuple[dict[str, int], dict[str, Any]]:

@@ -110,9 +110,6 @@ AVISOS = {
         "O CLP 2025 publicou 0% para Joinville. O SINISA corrigiu esse dado de 2023 para 34,41% "
         "(indicador IES2003, 14/05/2025), e a evolução usa o número corrigido."
     ),
-    "Tempo para abertura de empresas": (
-        "Outra tabela do CitInsight mostra 14,5 horas para Joinville. Diferença a conferir."
-    ),
 }
 
 UNIDADES = {

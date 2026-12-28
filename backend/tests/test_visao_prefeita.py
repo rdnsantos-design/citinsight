@@ -465,10 +465,10 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
                 "nome": m["nome"],
                 "uf": m["uf"],
                 "is_principal": m["is_principal"],
-                "populacao_ibge": m["populacao_2024"],
+                "populacao_ibge": m["populacao_ibge"],
             }
             for m in MUNICIPIOS_PUBLICOS_SEED
-            if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
+            if 500_000 <= int(m["populacao_ibge"]) <= 1_000_000
         ]
         medicoes: dict[str, dict[str, float | None]] = {}
         for m in MUNICIPIOS_PUBLICOS_SEED:

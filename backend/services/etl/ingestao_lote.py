@@ -64,7 +64,7 @@ def resolver_filtro_codigos_ibge(codigos_arg: str | None) -> list[str] | None:
         return [
             m["codigo_ibge"]
             for m in MUNICIPIOS_PUBLICOS_SEED
-            if 500_000 <= int(m["populacao_2024"]) <= 1_000_000
+            if 500_000 <= int(m["populacao_ibge"]) <= 1_000_000
         ]
 
     codigos: list[str] = []

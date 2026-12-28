@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  ANO_BASE_IBGE_PADRAO,
   MUNICIPIOS_REFERENCIA,
   MunicipioBenchmark,
   gerarMedicoesCacheLocal,
@@ -15,7 +16,7 @@ import {
 } from '../services/api';
 import { gerarAuditoriaOnda1Local } from '../utils/benchmarkStats';
 
-const CACHE_KEY = 'citinsight_joinville_snapshot_v7';
+const CACHE_KEY = 'citinsight_joinville_snapshot_v8';
 
 export type DataSourceMode = 'checking' | 'live' | 'offline';
 
@@ -57,7 +58,7 @@ function loadLocalSnapshot(): CachedSnapshot {
     municipios: MUNICIPIOS_REFERENCIA,
     medicoes: gerarMedicoesCacheLocal(MUNICIPIOS_REFERENCIA),
     syncedAt:
-      'Base aberta consolidada (33 cidades 500k–1M IBGE 2024 · Siconfi · Inep · demais bases a confirmar na fonte)',
+      `Base aberta consolidada (33 cidades 500k–1M IBGE ${ANO_BASE_IBGE_PADRAO} · Siconfi · Inep · demais bases via CLP 2026)`,
   };
 }
 
@@ -90,9 +91,9 @@ export function useCitinsightData() {
       }
 
       const [municipiosApi, liveMedicoes, liveAuditoria] = await Promise.all([
-        listarMunicipiosApi(2024),
+        listarMunicipiosApi(ANO_BASE_IBGE_PADRAO),
         listarMedicoesApi(),
-        obterAuditoriaOnda1Api(2024).catch(() => null),
+        obterAuditoriaOnda1Api(ANO_BASE_IBGE_PADRAO).catch(() => null),
       ]);
 
       // Quando conectado ao banco ao vivo, nunca mascara lacunas reais com valores locais fictícios.

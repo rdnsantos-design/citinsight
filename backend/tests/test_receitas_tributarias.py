@@ -14,6 +14,7 @@ from sqlalchemy.orm import sessionmaker
 from backend.database import Base
 from backend.main import seed_municipios
 from backend.models import ArrecadacaoLote, IndicePreco, PopulacaoIbge, ReceitaTributaria
+from backend.services.benchmark import ANO_BASE_POPULACAO_PADRAO
 from backend.services.receitas_tributarias import (
     ANOS,
     CAMINHO_RECEITAS,
@@ -135,7 +136,7 @@ class TestCarga(unittest.TestCase):
     def test_populacao_do_modulo_nao_entra_na_tabela_do_siconfi(self) -> None:
         carregar_receitas(self.db)
         anos = {ano for (ano,) in self.db.query(PopulacaoIbge.ano_base)}
-        self.assertEqual(anos, {2024})
+        self.assertEqual(anos, {ANO_BASE_POPULACAO_PADRAO})
 
 
 if __name__ == "__main__":

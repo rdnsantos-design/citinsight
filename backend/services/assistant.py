@@ -106,7 +106,7 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
     "cidade_nome": "Joinville",
     "uf": "SC",
     "codigo_ibge": MUNICIPIO_IBGE_JOINVILLE,
-    "populacao_ibge": 654888,
+    "populacao_ibge": 664541,
     "rankings_ativos": {
         "ips_2026": {
             "posicao_br": 35,

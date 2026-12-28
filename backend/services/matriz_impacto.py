@@ -15,7 +15,7 @@ import sqlite3
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 
-from .benchmark import INDICADORES_PUBLICOS_META
+from .benchmark import ANO_BASE_POPULACAO_PADRAO, INDICADORES_PUBLICOS_META
 from .governanca import MUNICIPIO_IBGE_JOINVILLE
 
 if TYPE_CHECKING:
@@ -472,7 +472,7 @@ def montar_matriz_impacto(
         "municipio_ibge": str(municipio_base.get("codigo_ibge") or MUNICIPIO_IBGE_JOINVILLE),
         "municipio_nome": str(municipio_base.get("nome") or "Joinville"),
         "uf": str(municipio_base.get("uf") or "SC"),
-        "ano_base_ibge": int(benchmark_faixa.get("ano_base_ibge") or 2024),
+        "ano_base_ibge": int(benchmark_faixa.get("ano_base_ibge") or ANO_BASE_POPULACAO_PADRAO),
         "faixa_populacional": {
             "pop_min": int(faixa.get("pop_min", 500000)),
             "pop_max": int(faixa.get("pop_max", 1000000)),
