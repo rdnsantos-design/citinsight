@@ -46,6 +46,7 @@ from .services.arrecadacao_complementos import (
     ler,
 )
 from .services.arrecadacao_investigacoes import CAMINHO_CASOS, CAMINHO_SETORES, CAMINHO_TAXAS
+from .services.receitas_tributarias import TOTAL
 
 NOMES_TAXAS = {
     "fiscalizacao": "Fiscalização e licenças",
@@ -153,6 +154,105 @@ def taxas(consulta: Consulta = Depends(obter_consulta), ano: int | None = None) 
         ],
         "semestres": _semestres(codigo),
         "fontes": _fontes(CAMINHO_TAXAS),
+    }
+
+
+# O que faria a base crescer em cada linha, e quem tem a contagem. Sem ela, só se vê o valor por habitante.
+O_QUE_E_A_BASE = {
+    TOTAL: "Soma de bases diferentes",
+    "ISS": "Empresas e serviços prestados",
+    "IPTU": "Imóveis no cadastro e o valor deles. Só a Prefeitura tem, ano a ano",
+    "ITBI": "Vendas de imóveis e o valor delas. Só a Prefeitura tem",
+    "IRRF": "Salários e pagamentos da própria Prefeitura",
+    "TAXAS": "Soma de bases diferentes",
+    "fiscalizacao": "Atividades e obras licenciadas ou fiscalizadas. Só a Prefeitura tem",
+    "inspecao": "Licenças, obras e publicidade. Só a Prefeitura tem",
+    "sanitaria": "Estabelecimentos sujeitos à vigilância. Só a Prefeitura tem",
+    "ambiental": "Licenças ambientais. Só a Prefeitura tem",
+    "servicos": "Serviços pagos por quem usa. Só a Prefeitura tem",
+    "COSIP": "Contas de luz",
+}
+
+
+@router.get("/base")
+def base(consulta: Consulta = Depends(obter_consulta)) -> dict[str, Any]:
+    """Variação por habitante sem inflação e, no ISS, quanto veio de mais empresas ou de mais valor.
+
+    Começa em 2022: é o ano do Censo, da divisão atual das taxas e da contagem atual de empresas.
+    Receita por habitante sozinha não separa base de preço. Sempre em valor líquido.
+    """
+    dados, codigo = consulta.dados, consulta.codigo_base
+    taxas_cidades = ler(CAMINHO_TAXAS)["cidades"]
+    economia = ler(CAMINHO_ECONOMIA)["cidades"]
+    inicio, fim = min(int(a) for a in taxas_cidades[JOINVILLE]), dados.anos[-1]
+    fim_empresas = max(
+        int(a) for a, v in economia[JOINVILLE].items() if v.get("estabelecimentos") is not None
+    )
+
+    def receita(c: str, ano: int, tipo: str) -> float | None:
+        if tipo in NOMES_TAXAS:
+            valor = taxas_cidades.get(c, {}).get(str(ano), {}).get(tipo)
+        else:
+            valor = dados.valor(c, ano, tipo, "liquida")
+        return None if valor is None else valor * dados.fator_real(ano, "real")
+
+    def por_habitante(c: str, ano: int, tipo: str) -> float | None:
+        valor = receita(c, ano, tipo)
+        return None if valor is None else valor / dados.populacao[c][dados.ano_populacao(ano)]
+
+    def empresas(c: str, ano: int) -> float | None:
+        return economia.get(c, {}).get(str(ano), {}).get("estabelecimentos")
+
+    def iss_por_empresa(c: str, ano: int) -> float | None:
+        valor, quantidade = receita(c, ano, "ISS"), empresas(c, ano)
+        return None if valor is None or not quantidade else valor / quantidade
+
+    def variacao(
+        medir: Callable[[str, int], float | None], ate: int
+    ) -> Callable[[str], float | None]:
+        def calcular(c: str) -> float | None:
+            antes, depois = medir(c, inicio), medir(c, ate)
+            # Partida zerada ou negativa não tem variação em porcentagem.
+            return None if antes is None or depois is None or antes <= 0 else _pct(depois - antes, antes)
+
+        return calcular
+
+    def comparada(medir: Callable[[str, int], float | None], ate: int) -> dict[str, Any]:
+        return {
+            "inicio": _r(medir(codigo, inicio)),
+            "fim": _r(medir(codigo, ate)),
+            **_comparar(consulta, variacao(medir, ate), 1),
+        }
+
+    ordem = [TOTAL, "ISS", "IPTU", "ITBI", "IRRF", "TAXAS", *NOMES_TAXAS, "COSIP"]
+    return {
+        "cidade": consulta.cidade(codigo),
+        "grupo": consulta.resumo_grupo(),
+        "ano_inicio": inicio,
+        "ano_fim": fim,
+        "ano_precos": fim,
+        "linhas": [
+            {
+                "tipo": tipo,
+                "nome": NOMES_TAXAS.get(tipo) or NOMES[tipo],
+                "nivel": 0 if tipo not in NOMES_TAXAS else 2 if tipo in DENTRO_DE else 1,
+                "base": O_QUE_E_A_BASE[tipo],
+                **comparada(lambda c, a, t=tipo: por_habitante(c, a, t), fim),
+            }
+            for tipo in ordem
+            # A coleta de lixo não é taxa em Joinville e só uma parte das cidades informa.
+            if tipo != "residuos"
+        ],
+        "iss": {
+            "ano_fim": fim_empresas,
+            "receita": comparada(lambda c, a: receita(c, a, "ISS"), fim_empresas),
+            "empresas": comparada(empresas, fim_empresas),
+            "por_empresa": comparada(iss_por_empresa, fim_empresas),
+        },
+        "fontes": [
+            _fonte(dados),
+            *(f for f in _fontes(CAMINHO_ECONOMIA) if "9509" in f["fonte"]),
+        ],
     }
 
 

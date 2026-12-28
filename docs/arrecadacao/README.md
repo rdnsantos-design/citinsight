@@ -17,6 +17,7 @@ O módulo de Arrecadação é o segundo dos três módulos do CitInsight (Gestã
 
 ## Regras que valem em todos os documentos
 
+- Todo indicador de arrecadação traz uma avaliação relativa, sem inflação e ao longo dos anos (Rodrigo, 28/12/2026): receita por habitante, quantidade de pagadores e valor médio por pagador. Sem a contagem de pagadores, a tela diz que só a receita por habitante está disponível. Ela sozinha não separa base de preço.
 - Dado ausente fica `null`, com o motivo. Nunca vira zero.
 - Toda média ou mediana mostra `n / N`, ano e fonte. Com menos de 17 cidades com dado, só valores lado a lado, sem posição.
 - Dado oficial, estimativa e simulação aparecem com nomes diferentes.
