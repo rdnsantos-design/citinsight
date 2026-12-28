@@ -19,6 +19,7 @@ from .acesso import exigir_leitura_metas
 from .database import get_db
 from .metas import PADRAO_CHAVE, _Contrato, _iso, verificar_codigo_metas
 from .models import Implantacao, OkrDetalhe, utc_now
+from .services.dados_desatualizados import aviso_congelado, dado_congelado
 from .services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
 
 PROPOSTAS_DIR = INDICADORES_DIR.parent / "implantacao"
@@ -122,6 +123,9 @@ def _escolher_sugeridas(candidatas: list[dict[str, Any]]) -> set[str]:
         if not nota["municipal"] or nota["classe"] == "Interno":
             continue
         # Quase tudo atendido é para manter; número antigo se confere antes de propor.
+        # Dado desatualizado não puxa ação, e sem indicador e forma de medir a meta não anda.
+        if c["congelado"] or not c["indicador"] or not c["medicao"]:
+            continue
         if nota["quaseAtendido"] or nota["antiga"] or c["pastaSigla"] in escolhidas:
             continue
         escolhidas[c["pastaSigla"]] = c["id"]
@@ -195,6 +199,8 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
                 "nota": None,
             }
         )
+    for c in candidatas:
+        c["congelado"] = bool(dado_congelado(c["id"]))
     sugeridas = _escolher_sugeridas(candidatas)
     return {c["id"]: {**c, "sugerida": c["id"] in sugeridas} for c in candidatas}
 
@@ -246,7 +252,12 @@ def _situar(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str,
     faltas = _faltas(termos)
     enviados = prioridade["enviados"]
     resposta = prioridade["resposta"]
-    if faltas:
+    if dado_congelado(
+        prioridade["id"], detalhe.conteudo.get("indicadorEstrategicoId") if detalhe else None
+    ):
+        # Nada segue para a Pasta nem é cobrado até o dado ser atualizado.
+        situacao, faltas = "CONGELADA", []
+    elif faltas:
         situacao = "INCOMPLETA"
     elif enviados is None:
         situacao = "PRONTA"
@@ -328,6 +339,9 @@ def salvar_implantacao(
         raise HTTPException(status_code=422, detail=f"Prioridade desconhecida: {desconhecidas[0]}.")
     item = db.get(Implantacao, ciclo)
     antes = {p["id"]: p for p in item.conteudo["prioridades"]} if item else {}
+    novas = [c for p in dados.prioridades if p.id not in antes and (c := dado_congelado(p.id))]
+    if novas:
+        raise HTTPException(status_code=409, detail=aviso_congelado(novas[0]))
     vazia = {"enviados": None, "enviadaEm": None, "resposta": None}
     conteudo = {
         "prioridades": [

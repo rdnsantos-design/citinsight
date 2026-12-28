@@ -6,6 +6,8 @@ import {
   type IndicadorParaProposta,
   type PropostaOkr,
 } from '../../services/metasApi';
+import { dadoCongelado } from '../../data/dadosDesatualizados';
+import { AcoesCongeladas, SeloDesatualizado } from '../dados/DadoDesatualizado';
 import { comUnidade } from './CamposMeta';
 
 const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ indicador }) => {
@@ -105,10 +107,14 @@ export const PropostaIA: React.FC<{
         </select>
       </label>
       <SituacaoIndicador indicador={indicador} />
+      <div className="flex flex-wrap gap-1.5 empty:hidden">
+        <SeloDesatualizado chave={indicador.id} />
+        <AcoesCongeladas chave={indicador.id} />
+      </div>
       <button
         type="button"
         onClick={() => void pedir()}
-        disabled={pedindo}
+        disabled={pedindo || dadoCongelado(indicador.id) !== null}
         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg"
       >
         <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />

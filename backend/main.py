@@ -44,6 +44,7 @@ from .arrecadacao_aliquotas import router as arrecadacao_router
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router
 from .metas import router as metas_router
+from .services.dados_desatualizados import dado_congelado
 from .services.dados_oficiais import indicadores_oficiais, listar_medicoes_oficiais
 from .services.benchmark import (
     ANO_BASE_POPULACAO_PADRAO,
@@ -1591,6 +1592,9 @@ def _carregar_dados_okrs(
             "ciclo_referencia": o.ciclo_referencia,
             "status": o.status,
             "prazo": o.detalhe.conteudo.get("prazo") if o.detalhe else None,
+            "congelada": bool(
+                o.detalhe and dado_congelado(o.detalhe.conteudo.get("indicadorEstrategicoId"))
+            ),
             "created_at": o.created_at.isoformat() if o.created_at else None,
             "updated_at": o.updated_at.isoformat() if o.updated_at else None,
         }

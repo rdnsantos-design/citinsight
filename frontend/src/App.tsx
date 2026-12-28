@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, FileText, Menu } from 'lucide-react';
 import { Sidebar, NavSection } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
@@ -17,6 +17,8 @@ import { PastaDetailView } from './views/PastaDetailView';
 import { OkrsView } from './views/OkrsView';
 import { ArrecadacaoView } from './views/ArrecadacaoView';
 import { OuvidoriaView } from './views/OuvidoriaView';
+import { DadosDesatualizadosView } from './views/DadosDesatualizadosView';
+import { AbrirDesatualizadosContext } from './components/dados/DadoDesatualizado';
 import {
   getIndiceCatalogoParaCidade,
   type IndiceHomeId,
@@ -54,6 +56,19 @@ function AppShell() {
   const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
   const [implantacaoAberta, setImplantacaoAberta] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // null: fechada. O conteúdo de antes fica montado, para a volta cair no mesmo lugar.
+  const [desatualizados, setDesatualizados] = useState<{ foco: string | null } | null>(null);
+  const rolagemAnterior = useRef(0);
+
+  const abrirDesatualizados = useCallback((foco?: string) => {
+    rolagemAnterior.current = window.scrollY;
+    setDesatualizados({ foco: foco ?? null });
+  }, []);
+
+  const voltarDosDesatualizados = () => {
+    setDesatualizados(null);
+    requestAnimationFrame(() => window.scrollTo({ top: rolagemAnterior.current }));
+  };
 
   useEffect(() => {
     void sincronizarMetas();
@@ -68,6 +83,7 @@ function AppShell() {
   }, []);
 
   const handleSelectSection = (section: NavSection) => {
+    setDesatualizados(null);
     setImplantacaoAberta(false);
     setSelectedIndiceId(null);
     setSelectedPastaSigla(null);
@@ -206,7 +222,9 @@ function AppShell() {
               <span aria-hidden="true" className="text-slate-300">
                 /
               </span>
-              {activeSection === 'prefeita' && (selectedIndiceId || selectedPastaSigla) ? (
+              {desatualizados ? (
+                <span className="font-semibold text-slate-900 truncate">Dados desatualizados</span>
+              ) : activeSection === 'prefeita' && (selectedIndiceId || selectedPastaSigla) ? (
                 <>
                   <button
                     type="button"
@@ -290,7 +308,8 @@ function AppShell() {
           </div>
 
           {/* Os botões exportam os indicadores gerais, e não os de Arrecadação. */}
-          {activeSection !== 'arrecadacao' &&
+          {!desatualizados &&
+            activeSection !== 'arrecadacao' &&
             !(activeSection === 'prefeita' && !selectedIndiceId && !selectedPastaSigla) && (
             <div className="flex items-center gap-2.5 shrink-0">
               <button
@@ -316,6 +335,14 @@ function AppShell() {
         </header>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
+          {desatualizados && (
+            <DadosDesatualizadosView
+              foco={desatualizados.foco}
+              onVoltar={voltarDosDesatualizados}
+            />
+          )}
+          <AbrirDesatualizadosContext.Provider value={abrirDesatualizados}>
+          <div hidden={desatualizados !== null}>
           {/* Metas e Projetos mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
           {mode !== 'live' && activeSection !== 'okrs' && activeSection !== 'arrecadacao' && (
@@ -521,6 +548,8 @@ function AppShell() {
               )}
             </div>
           )}
+          </div>
+          </AbrirDesatualizadosContext.Provider>
         </main>
       </div>
     </div>

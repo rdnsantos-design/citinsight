@@ -240,6 +240,8 @@ export interface CandidataPrioridade {
   /** null: tema fora da lista de notas. */
   nota: NotaPrioridade | null;
   sugerida: boolean;
+  /** Dado desatualizado: não pode virar prioridade nova. */
+  congelado: boolean;
   motivo: string | null;
   fonte: string;
   medicao: string | null;
@@ -264,6 +266,7 @@ export interface PrioridadeImplantacao {
   medicao: string | null;
   enviadaEm: string | null;
   situacao:
+    | 'CONGELADA'
     | 'INCOMPLETA'
     | 'PRONTA'
     | 'MUDOU'
@@ -325,6 +328,7 @@ export const responderPrioridadeApi = (
   );
 
 export type SituacaoAcompanhamento =
+  | 'CONGELADA'
   | 'SEM_CONFIRMACAO'
   | 'SEM_NUMERO'
   | 'AGUARDA_MEDICAO'
@@ -396,7 +400,7 @@ export interface CobrancaIA {
   pendente: { envio: EnvioIA; texto: string; dias: number; casos: CasoConsulta[] } | null;
   analises: AnaliseResposta[];
   /** Com quem está a cobrança. */
-  fase: 'PASTA' | 'CONFERINDO' | 'PREFEITA' | 'COLEGIADO' | 'ENCERRADA';
+  fase: 'PASTA' | 'CONFERINDO' | 'PREFEITA' | 'COLEGIADO' | 'CONGELADA' | 'ENCERRADA';
   motivo: 'AUTORIZAR' | 'RESPONDEU' | 'INCOMPLETA' | 'SEM_RESPOSTA' | 'MEDIU' | null;
   cobrancas: number;
 }

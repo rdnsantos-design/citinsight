@@ -11,6 +11,7 @@ import {
   MATRIZ_UNIFICADA_RESUMO,
   type MatrizUnificadaTema,
 } from '../../data/matrizUnificadaData';
+import { SeloDesatualizado } from '../dados/DadoDesatualizado';
 
 type FiltroSobreposicao = 'todos' | '3' | '2plus' | '1';
 
@@ -95,6 +96,7 @@ export const MatrizUnificadaPanel: React.FC = () => {
                   {t.ips.map((item) => (
                     <li key={item.codigo} className="text-xs text-slate-700 leading-snug">
                       <div className="font-medium text-slate-900">{item.nome}</div>
+                      <SeloDesatualizado chave={`ips-${item.codigo}`} />
                       <div className="text-[11px] text-slate-500 flex items-center justify-between gap-2">
                         <span>{item.componente}</span>
                         <span className="font-semibold text-slate-800 tabular-nums shrink-0">
@@ -149,6 +151,7 @@ export const MatrizUnificadaPanel: React.FC = () => {
                       <div className="font-medium text-slate-900">
                         #{ind.numero} · {ind.nome}
                       </div>
+                      <SeloDesatualizado chave={`csc-${ind.id}`} />
                       <div className="text-[11px] text-slate-500">
                         {ind.eixo} · {ind.codigoIso ?? 'Sem ISO'} · {ind.fonteOficial}
                       </div>

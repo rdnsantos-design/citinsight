@@ -336,6 +336,8 @@ export interface ApiPrefeitaSemaforoPasta {
     gap_para_mediana: number | null;
     gap_para_p80: number | null;
     status_alvo: StatusAlvoGap;
+    /** À vista, mas fora da cor e das cobranças. Ausente em servidor anterior. */
+    desatualizado?: boolean;
     posicao: number | null;
     n_municipios_calculo: number;
     total_municipios_faixa: number;

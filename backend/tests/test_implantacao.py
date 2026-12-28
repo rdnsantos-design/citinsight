@@ -78,10 +78,11 @@ class TestImplantacao(BaseMetasTeste):
             nota = c["nota"]
             if c["sugerida"]:
                 self.assertTrue(nota["municipal"] and nota["classe"] != "Interno")
-                self.assertFalse(nota["antiga"] or nota["quaseAtendido"])
+                self.assertFalse(nota["antiga"] or nota["quaseAtendido"] or c["congelado"])
             elif nota and nota["valor"] is not None and nota["valor"] > menor:
                 fora = not nota["municipal"] or nota["classe"] == "Interno"
-                fora = fora or nota["antiga"] or nota["quaseAtendido"]
+                fora = fora or nota["antiga"] or nota["quaseAtendido"] or c["congelado"]
+                fora = fora or not c["indicador"] or not c["medicao"]
                 self.assertTrue(fora or c["pastaSigla"] in pastas, c["id"])
 
     def test_sugeridas_tem_indicador_e_lugar_da_mesma_medida(self) -> None:

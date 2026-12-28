@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-26",
+ "atualizadoEm": "2026-12-28",
  "pesos": {
   "distancia": 40,
   "importancia": 35,
@@ -75,10 +75,41 @@
    "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência. Só 19 das 33 cidades têm dado."
   },
   {
+   "assunto": "População em situação de rua",
+   "pasta": "SAS",
+   "nota": 76.5,
+   "posicaoGeral": 3,
+   "quaseAtendido": false,
+   "parcial": true,
+   "distancia": 93.8,
+   "importancia": 100,
+   "peso": 16.1,
+   "classe": "Básico",
+   "confiancaClasse": "Média",
+   "justificativaClasse": "Moradia e proteção são condição mínima.",
+   "falta": [
+    "peso no IPS 2026"
+   ],
+   "valor": 207.08,
+   "unidade": "a cada 10 mil famílias do Cadastro Único",
+   "ano": "2025",
+   "posicao": 31,
+   "totalCidades": 33,
+   "medidaMostrada": "Famílias em Situação de Rua",
+   "fonte": "IPS 2026 / IPS Brasil 2026 · CadÚnico / MDS",
+   "indicadores": [
+    "ips-familias_situacao_rua"
+   ],
+   "municipal": true,
+   "competencia": "Municipal",
+   "orgaoExterno": null,
+   "observacao": "Usa só o Cadastro Único de 2025. A medida do CSC, de 2021, saiu da conta em 28/12/2026."
+  },
+  {
    "assunto": "Domicílios com Pisos Adequados",
    "pasta": "SEHAB",
    "nota": 75.7,
-   "posicaoGeral": 3,
+   "posicaoGeral": 4,
    "quaseAtendido": true,
    "parcial": false,
    "distancia": 84.4,
@@ -107,7 +138,7 @@
    "assunto": "Abastecimento de água",
    "pasta": "CAJ",
    "nota": 74.4,
-   "posicaoGeral": 4,
+   "posicaoGeral": 5,
    "quaseAtendido": true,
    "parcial": false,
    "distancia": 36.0,
@@ -135,38 +166,6 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "98,2% da população já tem abastecimento: a nota alta vem do peso nos índices, e o caso pede manter, não acelerar."
-  },
-  {
-   "assunto": "População em situação de rua",
-   "pasta": "SAS",
-   "nota": 73.4,
-   "posicaoGeral": 5,
-   "quaseAtendido": false,
-   "parcial": true,
-   "distancia": 85.9,
-   "importancia": 100,
-   "peso": 16.1,
-   "classe": "Básico",
-   "confiancaClasse": "Média",
-   "justificativaClasse": "Moradia e proteção são condição mínima.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
-   "valor": 207.08,
-   "unidade": "por 100 mil hab.",
-   "ano": "2026 (edição)",
-   "posicao": 31,
-   "totalCidades": 33,
-   "medidaMostrada": "Famílias em Situação de Rua",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · CadÚnico / MDS",
-   "indicadores": [
-    "ips-familias_situacao_rua",
-    "csc26"
-   ],
-   "municipal": true,
-   "competencia": "Municipal",
-   "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
   },
   {
    "assunto": "Transparência municipal",
