@@ -11,6 +11,7 @@ from backend.services.arrecadacao_complementos import ler
 from backend.services.arrecadacao_investigacoes import (
     CAMINHO_SIMPLES,
     CAMINHO_TAXAS,
+    extrair_repasse,
     extrair_taxas_do_ano,
     extrair_taxas_do_mes,
 )
@@ -186,38 +187,67 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
         linhas = self._get("base", codigo_base="3306305")["linhas"]
         self.assertTrue(all(linha["fim"] is None and linha["valor"] is None for linha in linhas))
 
-    def test_simples_nacional_compara_seis_cidades_sem_posicao(self) -> None:
-        simples = self._get("investigacoes")["simples_nacional"]
+    def test_simples_nacional_compara_o_grupo(self) -> None:
+        dados = self._get("investigacoes")
+        simples = dados["simples_nacional"]
         por_cidade = {c["codigo_ibge"]: c for c in simples["cidades"]}
-        self.assertEqual((simples["ano"], len(por_cidade)), (2025, 6))
-        joinville = por_cidade.pop(JOINVILLE)
-        self.assertEqual(joinville["repasse"], 167424002.47)
-        self.assertEqual(joinville["repasse_por_habitante"], 251.94)
-        self.assertNotIn("posicao", joinville)
-        # O texto do caso do ISS depende destas duas leituras.
-        self.assertTrue(
-            all(c["repasse_por_habitante"] < 251.94 for c in por_cidade.values())
-        )
-        acima = [
-            c for c in por_cidade.values() if c["iss_por_habitante"] > joinville["iss_por_habitante"]
-        ]
-        self.assertEqual(len(acima), 3)
+        self.assertEqual((simples["ano"], len(por_cidade), simples["N"]), (2025, 33, 33))
+        self.assertEqual(por_cidade[JOINVILLE]["repasse_por_habitante"], 251.94)
+        iss = next(c for c in dados["casos"] if c["id"] == "iss")
+        repasse = next(n for n in iss["numeros"] if n["nome"].startswith("Repasse do Simples"))
+        self.assertEqual((repasse["valor"], repasse["n"], repasse["N"]), (251.94, 33, 33))
+        # O texto do caso diz que a posição no Simples é bem melhor do que no ISS total.
+        total = next(n for n in iss["numeros"] if n["nome"] == "ISS por habitante")
+        self.assertLessEqual(repasse["posicao"], 5)
+        self.assertGreaterEqual(total["posicao"], 10)
 
-    def test_simples_nacional_tem_doze_meses_sem_repeticao(self) -> None:
+    def test_simples_nacional_confere_com_a_coleta_anterior(self) -> None:
+        """Totais de 2025 copiados da tela do banco em outra coleta, antes desta."""
+        cidades = ler(CAMINHO_SIMPLES)["cidades"]
+        for codigo, total in {
+            "4209102": 167424002.47,
+            "3552205": 147438798.76,
+            "3548708": 138572901.71,
+            "3549904": 141642964.29,
+            "3205002": 53594601.55,
+            "3118601": 76813002.12,
+        }.items():
+            soma = sum(v for mes, v in cidades[codigo].items() if mes.startswith("2025"))
+            self.assertAlmostEqual(soma, total, places=2, msg=codigo)
+
+    def test_simples_nacional_tem_os_meses_sem_repeticao(self) -> None:
         documento = ler(CAMINHO_SIMPLES)
-        self.assertTrue(documento["limites"])
-        registros = [
-            {
-                "periodo": f"{codigo}/{mes}",
-                "ano": int(mes[:4]),
-                "conteudo": valor,
-                "fonte": documento["fontes"]["BB_DAF"]["url"],
-            }
-            for codigo, meses in documento["cidades"].items()
-            for mes, valor in meses.items()
+        for ano in documento["anos"]:
+            registros = [
+                {
+                    "periodo": f"{codigo}/{mes}",
+                    "ano": int(mes[:4]),
+                    "conteudo": valor,
+                    "fonte": documento["fontes"]["BB_DAF"]["url"],
+                }
+                for codigo, meses in documento["cidades"].items()
+                for mes, valor in meses.items()
+                if mes.startswith(str(ano))
+            ]
+            periodos = [f"{c}/{ano}-{m:02d}" for c in documento["cidades"] for m in range(1, 13)]
+            self.assertEqual(conferir_lote(registros, ano, periodos), [])
+
+    def test_repasse_do_mes_soma_credito_e_desconta_debito(self) -> None:
+        linhas = [
+            "SNA   - SIMPLES NACIONAL",
+            "02.01.2025        SIMPLES NACION.        1.000,50C",
+            "                  TOTAL NA DATA          1.000,50C",
+            "03.01.2025        SNA AJUSTE               100,00D",
+            "                  TOTAL NA DATA            100,00D",
+            "                  DEBITO FUNDO             100,00D",
+            "                  CREDITO FUNDO          1.000,50C",
         ]
-        periodos = [f"{c}/2025-{m:02d}" for c in documento["cidades"] for m in range(1, 13)]
-        self.assertEqual(conferir_lote(registros, 2025, periodos), [])
+        self.assertEqual(extrair_repasse(linhas, 2025, 1), 900.50)
+        self.assertIsNone(extrair_repasse(["JOINVILLE -SC", ""], 2025, 1))
+        with self.assertRaises(ValueError):
+            extrair_repasse(linhas, 2025, 2)
+        with self.assertRaises(ValueError):
+            extrair_repasse(linhas[:-1], 2025, 1)
 
     def test_textos_dizem_pastas_e_nao_recomendam(self) -> None:
         textos = json.dumps(ler(CAMINHO_CASOS), ensure_ascii=False).lower()
@@ -229,7 +259,7 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
             casos = casos_para_ia(db)
         self.assertEqual(len(casos["casos"]), 7)
         self.assertTrue(all("meta" not in c for c in casos["casos"]))
-        self.assertEqual(len(casos["simples_nacional"]["cidades"]), 6)
+        self.assertEqual(len(casos["simples_nacional"]["cidades"]), 33)
 
         pergunta = {"cidade_ibge": JOINVILLE, "pergunta": "Explique o caso das taxas"}
         with (

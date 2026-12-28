@@ -111,6 +111,13 @@
 - [x] O repasse não é subtraído do ISS total, na tela nem pela IA.
 - [x] A tabela no topo mostra cada caso com situação, um número com ano e mediana, e o próximo passo.
 - [x] A pergunta livre à IA vale só para o caso aberto, e a resposta não muda o caso.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
+
+## Simples Nacional nas 33 cidades
+
+- [x] Os 12 meses de 2022 e de 2025 estão nas 33 cidades, e a soma dos dias bate com o total do banco em cada mês.
+- [x] Os valores das seis cidades são iguais aos da coleta anterior.
+- [x] O caso mostra repasse por habitante e variação sem inflação, com mediana, posição e cobertura.
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
 
 ## A base está crescendo?

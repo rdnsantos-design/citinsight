@@ -6,6 +6,7 @@ fica `null`, e nunca zero.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from typing import Any
 
@@ -61,3 +62,36 @@ def extrair_taxas_do_mes(itens: list[dict[str, Any]]) -> dict[str, float | None]
             if natureza.startswith(prefixo):
                 somas[tipo] += valor
     return {t: round(somas[t], 2) if t in somas else None for t in CONTAS_TAXAS}
+
+
+_VALOR_BB = re.compile(r"([\d.]+,\d{2})([CD])$")
+
+
+def extrair_repasse(linhas: list[str], ano: int, mes: int) -> float | None:
+    """Repasse do mês no demonstrativo do banco: créditos menos débitos do fundo.
+
+    Confere a soma dos dias com o total do fundo e recusa dia de outro mês. `None` sem movimento.
+    """
+
+    def valor(linha: str) -> float | None:
+        achado = _VALOR_BB.search(linha.strip())
+        if not achado:
+            return None
+        numero = float(achado[1].replace(".", "").replace(",", "."))
+        return numero if achado[2] == "C" else -numero
+
+    dias = {m[0] for linha in linhas if (m := re.match(r"\d{2}\.\d{2}\.\d{4}", linha.strip()))}
+    if fora := [d for d in dias if d[3:] != f"{mes:02d}.{ano}"]:
+        raise ValueError(f"Dia fora de {mes:02d}/{ano}: {fora}")
+    totais = [
+        v
+        for linha in linhas
+        if "CREDITO FUNDO" in linha or "DEBITO FUNDO" in linha
+        if (v := valor(linha)) is not None
+    ]
+    if not dias and not totais:
+        return None
+    por_dia = sum(v for linha in linhas if "TOTAL NA DATA" in linha if (v := valor(linha)) is not None)
+    if abs(sum(totais) - por_dia) > 0.01:
+        raise ValueError(f"{mes:02d}/{ano}: os dias somam {por_dia:.2f}, e o total é {sum(totais):.2f}")
+    return round(sum(totais), 2)

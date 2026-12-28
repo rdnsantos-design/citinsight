@@ -204,53 +204,57 @@ const Certeza: React.FC<{ cp01: ContratoCp01 }> = ({ cp01 }) => {
   );
 };
 
-/** Repasse do Simples ao lado do ISS total. São poucas cidades: valores lado a lado, sem posição. */
+/** Repasse do Simples ao lado do ISS total, cidade por cidade. */
 const TabelaSimples: React.FC<{ dados: SimplesNacional; codigoIbge: string }> = ({
   dados,
   codigoIbge,
 }) => (
   <div>
-    <h4 className="text-sm font-semibold text-slate-900">
-      O que vem das empresas do Simples Nacional, em {dados.cidades.length} cidades
-    </h4>
+    <h4 className="text-sm font-semibold text-slate-900">Empresas do Simples Nacional</h4>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
       No Simples, uma tabela do país define quanto a empresa paga, e não a lei da cidade. Por isso,
       é a comparação mais próxima de regra igual que há hoje.
     </p>
-    <div className="mt-3 overflow-x-auto">
-      <table className="w-full text-sm tabular-nums">
-        <thead>
-          <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
-            <th className="py-2 pr-3 text-left font-medium">Por habitante, em {dados.ano}</th>
-            <th className="py-2 px-2 font-medium">Repasse do Simples</th>
-            <th className="py-2 pl-2 font-medium">ISS total</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100 text-right text-slate-700">
-          {dados.cidades.map((c) => {
-            const destaque = c.codigo_ibge === codigoIbge ? 'font-semibold text-slate-900' : '';
-            return (
-              <tr key={c.codigo_ibge}>
-                <th className={`py-2 pr-3 text-left font-normal ${destaque}`}>
-                  {c.nome} ({c.uf})
-                </th>
-                <td className={`py-2 px-2 whitespace-nowrap ${destaque}`}>
-                  {moeda(c.repasse_por_habitante)}
-                </td>
-                <td className={`py-2 pl-2 whitespace-nowrap ${destaque}`}>
-                  {moeda(c.iss_por_habitante)}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
     <ul className="mt-2 list-disc pl-5 space-y-1 text-xs text-slate-600 leading-relaxed">
-      {[...dados.limites, dados.conferencia].map((l) => (
+      {dados.limites.map((l) => (
         <li key={l}>{l}</li>
       ))}
     </ul>
+    <details className="mt-3 text-sm text-slate-700">
+      <summary className="cursor-pointer text-teal-800">
+        Ver as {dados.cidades.length} cidades com dado
+        {dados.N !== undefined && dados.N !== dados.cidades.length && `, de ${dados.N}`}
+      </summary>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full text-sm tabular-nums">
+          <thead>
+            <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+              <th className="py-2 pr-3 text-left font-medium">Por habitante, em {dados.ano}</th>
+              <th className="py-2 px-2 font-medium">Repasse do Simples</th>
+              <th className="py-2 pl-2 font-medium">ISS total</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+            {dados.cidades.map((c) => {
+              const destaque = c.codigo_ibge === codigoIbge ? 'font-semibold text-slate-900' : '';
+              return (
+                <tr key={c.codigo_ibge}>
+                  <th className={`py-2 pr-3 text-left font-normal ${destaque}`}>
+                    {c.nome} ({c.uf})
+                  </th>
+                  <td className={`py-2 px-2 whitespace-nowrap ${destaque}`}>
+                    {moeda(c.repasse_por_habitante)}
+                  </td>
+                  <td className={`py-2 pl-2 whitespace-nowrap ${destaque}`}>
+                    {moeda(c.iss_por_habitante)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </details>
   </div>
 );
 

@@ -461,12 +461,12 @@ export interface AliquotasARever {
   }[];
 }
 
-/** Repasse do Simples ao lado do ISS total. Poucas cidades: não há posição. */
+/** Repasse do Simples ao lado do ISS total, nas cidades do grupo com o dado. */
 export interface SimplesNacional {
   ano: number;
-  conferencia: string;
+  /** Total de cidades do grupo. Ausente enquanto o servidor publicado for anterior. */
+  N?: number;
   cidades: (CidadeResumida & {
-    repasse: number;
     repasse_por_habitante: number;
     iss_por_habitante: number | null;
   })[];

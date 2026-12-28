@@ -331,30 +331,41 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
     }
 
 
+def _simples_por_habitante(consulta: Consulta, ano: int) -> Callable[[str], float | None]:
+    """Repasse do ano por habitante, em reais do último ano. Falta de um mês anula a cidade."""
+    cidades, dados = ler(CAMINHO_SIMPLES)["cidades"], consulta.dados
+
+    def medir(codigo: str) -> float | None:
+        meses = [cidades.get(codigo, {}).get(f"{ano}-{m:02d}") for m in range(1, 13)]
+        if None in meses:
+            return None
+        repasse = sum(meses) * dados.fator_real(ano, "real")
+        return repasse / dados.populacao[codigo][dados.ano_populacao(ano)]
+
+    return medir
+
+
 def _simples_nacional(consulta: Consulta) -> dict[str, Any]:
-    """Repasse do Simples ao lado do ISS total, nas cidades com o dado. Sem posição nem mediana.
+    """Repasse do Simples ao lado do ISS total, nas cidades do grupo com o dado.
 
     São duas fontes que não foram conciliadas: não subtrair uma da outra para achar o ISS das
     empresas fora do Simples.
     """
     documento, dados = ler(CAMINHO_SIMPLES), consulta.dados
-    ano = documento["ano"]
-    cidades = []
-    for codigo, meses in documento["cidades"].items():
-        repasse = sum(meses.values())
-        cidades.append(
-            {
-                **consulta.cidade(codigo),
-                "repasse": _r(repasse),
-                "repasse_por_habitante": _r(
-                    repasse / dados.populacao[codigo][dados.ano_populacao(ano)]
-                ),
-                "iss_por_habitante": _r(dados.por_habitante(codigo, ano, "ISS", "liquida")),
-            }
-        )
+    ano = documento["anos"][-1]
+    medir = _simples_por_habitante(consulta, ano)
+    cidades = [
+        {
+            **consulta.cidade(codigo),
+            "repasse_por_habitante": _r(repasse),
+            "iss_por_habitante": _r(dados.por_habitante(codigo, ano, "ISS", "liquida")),
+        }
+        for codigo in consulta.grupo
+        if (repasse := medir(codigo)) is not None
+    ]
     return {
         "ano": ano,
-        "conferencia": documento["conferencia"],
+        "N": len(consulta.grupo),
         "cidades": sorted(cidades, key=lambda c: -c["repasse_por_habitante"]),
         "limites": documento["limites"],
     }
@@ -421,6 +432,13 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
         valor = saldo(c, ano)
         return None if valor is None else valor / dados.populacao[c][dados.ano_populacao(ano)]
 
+    anos_simples = ler(CAMINHO_SIMPLES)["anos"]
+    simples = {a: _simples_por_habitante(consulta, a) for a in (anos_simples[0], anos_simples[-1])}
+
+    def crescimento_do_simples(c: str) -> float | None:
+        antes, depois = simples[anos_simples[0]](c), simples[anos_simples[-1]](c)
+        return None if not antes or depois is None else (depois / antes - 1) * 100
+
     def desconto(c: str) -> float | None:
         bruto, liquido = (dados.valor(c, ano, "COSIP", b) for b in ("bruta", "liquida"))
         return None if not bruto or liquido is None else (bruto - liquido) / bruto * 100
@@ -430,6 +448,18 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
         "aliquotas": [setor(id_) for id_ in NOMES_SETORES],
         "iss": [
             por_habitante("ISS"),
+            linha(
+                "Repasse do Simples Nacional por habitante",
+                "reais",
+                anos_simples[-1],
+                simples[anos_simples[-1]],
+            ),
+            linha(
+                f"Variação do repasse do Simples por habitante desde {anos_simples[0]}, sem inflação",
+                "pct",
+                anos_simples[-1],
+                crescimento_do_simples,
+            ),
             linha("ISS por empresa, de todos os setores", "reais", ano_setores, iss_por_empresa),
             linha(
                 "ISS sobre o valor produzido pelos serviços privados",
