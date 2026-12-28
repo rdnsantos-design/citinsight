@@ -15,6 +15,7 @@ import { ImplantacaoView } from './views/ImplantacaoView';
 import { VisaoSecretarioView } from './views/VisaoSecretarioView';
 import { PastaDetailView } from './views/PastaDetailView';
 import { OkrsView } from './views/OkrsView';
+import { ArrecadacaoView } from './views/ArrecadacaoView';
 import { OuvidoriaView } from './views/OuvidoriaView';
 import {
   getIndiceCatalogoParaCidade,
@@ -38,6 +39,7 @@ const SECTION_LABELS: Record<NavSection, string> = {
   okrs: 'Metas e Projetos',
   ouvidoria: 'Ouvidoria (Voz do Cidadão)',
   benchmarking: 'Comparar Cidades',
+  arrecadacao: 'Arrecadação',
   tecnico: 'Configurações e Dados',
 };
 
@@ -287,7 +289,9 @@ function AppShell() {
             </nav>
           </div>
 
-          {!(activeSection === 'prefeita' && !selectedIndiceId && !selectedPastaSigla) && (
+          {/* Os botões exportam os indicadores gerais, e não os de Arrecadação. */}
+          {activeSection !== 'arrecadacao' &&
+            !(activeSection === 'prefeita' && !selectedIndiceId && !selectedPastaSigla) && (
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
@@ -312,8 +316,9 @@ function AppShell() {
         </header>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
-          {/* Metas e Projetos tem aviso próprio, porque mostra a última lista recebida. */}
-          {mode !== 'live' && activeSection !== 'okrs' && (
+          {/* Metas e Projetos mostra a última lista recebida, e Arrecadação só mostra o que vem do
+              servidor: as duas têm aviso próprio. */}
+          {mode !== 'live' && activeSection !== 'okrs' && activeSection !== 'arrecadacao' && (
             <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
           )}
           {activeSection === 'prefeita' &&
@@ -392,6 +397,8 @@ function AppShell() {
               onLimparPastaInicial={handleLimparPastaOkrInicial}
             />
           )}
+
+          {activeSection === 'arrecadacao' && <ArrecadacaoView />}
 
           {activeSection === 'benchmarking' && (
             <div className="space-y-6">
