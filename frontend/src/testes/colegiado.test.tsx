@@ -68,9 +68,10 @@ test('mostra a resposta, as Pastas, o que falta e as fontes, e guarda a conversa
   expect(pedidos[1].historico).toHaveLength(1);
 
   // Abrir uma Pasta e voltar não perde a conversa.
-  const menu = within(screen.getByRole('navigation', { name: 'Navegação principal' }));
-  fireEvent.click(menu.getByText('Arrecadação'));
-  fireEvent.click(menu.getByText('Colegiado'));
+  const parte = (nome: string) => within(screen.getByRole('navigation', { name: nome }));
+  fireEvent.click(parte('Módulos').getByText('Arrecadação'));
+  fireEvent.click(parte('Módulos').getByText('Gestão'));
+  fireEvent.click(parte('Gestão').getByText('Colegiado'));
   expect(await screen.findByRole('heading', { name: 'E quanto custa?' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Como estão as creches?' }));
   expect(await screen.findByRole('heading', { name: 'Como estão as creches?' })).toBeTruthy();

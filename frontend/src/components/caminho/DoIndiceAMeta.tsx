@@ -13,10 +13,13 @@ import {
   type AssuntoDoIndice,
   type SituacaoAssunto,
 } from '../../data/caminhoDoIndice';
+import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
+import { useMetas } from '../../hooks/useMetas';
 import { LinkInterno } from '../../navegacao/LinkInterno';
 import { AcoesCongeladas, SeloDesatualizado } from '../dados/DadoDesatualizado';
 import { comUnidade } from '../metas/CamposMeta';
 import { FormularioMeta } from '../metas/FormularioMeta';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
 import { BOTAO, BOTAO_PRINCIPAL, LINK, SIGLA, TITULO } from '../prefeita/estilos';
 import { LigacoesAConfirmar } from './LigacoesAConfirmar';
 import { BolaSituacao, SinalSituacao } from './SinalSituacao';
@@ -66,14 +69,27 @@ function apoioDaSituacao(a: AssuntoDoIndice): string {
 }
 
 function oQueFalta(a: AssuntoDoIndice): string {
-  if (!a.municipal) {
-    return 'O resultado depende de outro órgão. A sugestão é acompanhar o índice, sem indicador operacional.';
-  }
   if (a.sugestao) return `Sugestão de indicador para a equipe medir: ${a.sugestao}.`;
-  return 'Ainda não há sugestão. A Pasta decide se cria um indicador operacional ou só acompanha o índice.';
+  return `A sugestão é só acompanhar o índice, sem indicador operacional. ${a.motivo}`;
 }
 
-const Detalhe: React.FC<{ item: AssuntoDoIndice; onCriarMeta: () => void }> = ({ item, onCriarMeta }) => {
+/** A meta que já existe para o assunto. A que ainda está em andamento vem antes da concluída. */
+function metaDoAssunto(a: AssuntoDoIndice, metas: OkrSalvoPasta[]): OkrSalvoPasta | null {
+  const doAssunto = metas.filter(
+    (m) =>
+      m.pastaSigla === a.pasta &&
+      (m.indicadorEstrategicoId
+        ? m.indicadorEstrategicoId === a.id || m.indicadorEstrategicoId === a.indicadorId
+        : m.indicadorOrigem === a.assunto)
+  );
+  return doAssunto.find((m) => m.status !== 'CONCLUIDO') ?? doAssunto[0] ?? null;
+}
+
+const Detalhe: React.FC<{
+  item: AssuntoDoIndice;
+  meta: OkrSalvoPasta | null;
+  onCriarMeta: () => void;
+}> = ({ item, meta, onCriarMeta }) => {
   const [todas, setTodas] = useState(false);
   const visiveis = todas ? item.perguntas : item.perguntas.slice(0, PERGUNTAS_POR_VEZ);
   const resto = item.perguntas.length - visiveis.length;
@@ -117,10 +133,24 @@ const Detalhe: React.FC<{ item: AssuntoDoIndice; onCriarMeta: () => void }> = ({
           <p className="mt-1">{item.medicao}</p>
         </div>
       )}
+      {meta && (
+        <div>
+          <h4 className="font-semibold text-slate-900">Meta deste assunto</h4>
+          <p className="mt-1">{meta.objetivo}</p>
+          <p className="mt-0.5 text-slate-600">{andamentoDaMeta(meta)}.</p>
+          <LinkInterno
+            para={{ secao: 'pastas', pasta: item.pasta, abaPasta: 'metas' }}
+            className={`${LINK} mt-1 inline-flex items-center min-h-11`}
+          >
+            Acompanhar na página da Pasta
+          </LinkInterno>
+        </div>
+      )}
       {item.congelado ? (
         <AcoesCongeladas chave={item.id} />
       ) : (
-        item.municipal && (
+        item.municipal &&
+        (!meta || meta.status === 'CONCLUIDO') && (
           <button type="button" onClick={onCriarMeta} className={BOTAO_PRINCIPAL}>
             Criar meta
           </button>
@@ -132,10 +162,11 @@ const Detalhe: React.FC<{ item: AssuntoDoIndice; onCriarMeta: () => void }> = ({
 
 const Linha: React.FC<{
   item: AssuntoDoIndice;
+  meta: OkrSalvoPasta | null;
   aberta: boolean;
   onAbrir: () => void;
   onCriarMeta: () => void;
-}> = ({ item, aberta, onAbrir, onCriarMeta }) => {
+}> = ({ item, meta, aberta, onAbrir, onCriarMeta }) => {
   const { nome, valor, unidade, ano, posicao, total } = item.medida;
   const seta = <ArrowRight className="hidden md:block w-5 h-5 mt-0.5 text-teal-700" aria-hidden="true" />;
   return (
@@ -170,8 +201,13 @@ const Linha: React.FC<{
         {seta}
         <div>
           <p className="text-sm font-semibold text-slate-900">
-            {item.medicao ? 'Medição da meta já proposta' : 'Medição da meta a definir'}
+            {meta
+              ? 'Meta criada'
+              : item.medicao
+                ? 'Medição da meta já proposta'
+                : 'Medição da meta a definir'}
           </p>
+          {meta && <p className="text-sm text-slate-700">{andamentoDaMeta(meta)}</p>}
           <button
             type="button"
             onClick={onAbrir}
@@ -183,7 +219,7 @@ const Linha: React.FC<{
           </button>
         </div>
       </div>
-      {aberta && <Detalhe item={item} onCriarMeta={onCriarMeta} />}
+      {aberta && <Detalhe item={item} meta={meta} onCriarMeta={onCriarMeta} />}
     </li>
   );
 };
@@ -197,6 +233,7 @@ export const DoIndiceAMeta: React.FC = () => {
   const [soMunicipal, setSoMunicipal] = useState(true);
   const [quantos, setQuantos] = useState(POR_VEZ);
   const [aberta, setAberta] = useState<string | null>(null);
+  const metas = useMetas();
   const [criando, setCriando] = useState<AssuntoDoIndice | null>(null);
 
   const mudar = (acao: () => void) => {
@@ -323,6 +360,7 @@ export const DoIndiceAMeta: React.FC = () => {
             <Linha
               key={item.id}
               item={item}
+              meta={metaDoAssunto(item, metas)}
               aberta={aberta === item.id}
               onAbrir={() => setAberta(aberta === item.id ? null : item.id)}
               onCriarMeta={() => setCriando(item)}

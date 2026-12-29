@@ -204,3 +204,13 @@ CP-01: CONFORME. Finalidade P0. ISS-H02a é E1, porque há comparação de respo
 - [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 CP-01: PARCIAL. Finalidade P0. Evidência E1: há sinal nos números, e a causa da alta do saldo não foi confirmada em Joinville. Falta a explicação da SEFAZ e a idade das dívidas. CP-02: PARCIAL, porque só Joinville tem fichas. CP-03: NÃO APLICÁVEL, sem posição nem nota entre cidades.
+
+## Navegação pelos três módulos (29/12/2026)
+
+- [x] As oito partes do módulo ficam no menu de Arrecadação, com os mesmos endereços de antes.
+- [x] Cada caso tem página própria, com o próximo passo e a passagem para Gestão.
+- [x] Criada a meta, a pessoa vai para a página dela em Gestão e consegue voltar ao caso.
+- [x] Nenhum texto, número, ordem ou situação de caso mudou.
+- [ ] Aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: CONFORME. Finalidade P0: a mudança aproxima o caso da ação e não altera evidência nem recomendação. CP-02: PARCIAL, porque os casos seguem só de Joinville. CP-03: NÃO APLICÁVEL, sem posição nem nota nova entre cidades.

@@ -7,6 +7,17 @@
 }
 
 @layer base {
+  /* A barra dos módulos fica presa no alto: ir até um ponto da página para abaixo dela. */
+  html {
+    scroll-padding-top: 3.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     color: #0f172a;

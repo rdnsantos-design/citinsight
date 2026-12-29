@@ -1,21 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import {
   CARTAO,
   Etiqueta,
   dataBr,
 } from '../components/arrecadacao/comuns';
-import {
-  andamentoDaMeta,
-  nomeDaMeta,
-  useMetaDoCaso,
-} from '../components/arrecadacao/CasosEmGestao';
 import { SinalSituacao } from '../components/caminho/SinalSituacao';
-import { SoJoinville, TituloCidadao } from '../components/cidadao/moldura';
-import { useEstadoMetas } from '../components/metas/AcessoMetas';
-import { FormularioMeta } from '../components/metas/FormularioMeta';
+import { SoJoinville } from '../components/cidadao/SoJoinville';
+import { CaminhoDoCaso } from '../components/modulos/CaminhoDoCaso';
+import { LevarParaGestao } from '../components/modulos/LevarParaGestao';
 import { formatarValorComparativo } from '../data/comparativoIndicadores';
-import { fimDoCicloPadrao } from '../data/okrsLocalStore';
 import { OUVIDORIA_EVOLUCAO_2024_2025 } from '../data/ouvidoria2025Data';
 import {
   CIDADE_DOS_ESTUDOS,
@@ -87,9 +81,12 @@ const Destaque: React.FC<{ servico: Servico }> = ({ servico }) => {
 
 const Lista: React.FC = () => (
   <div className="space-y-6">
-    <TituloCidadao>
-      Onde os serviços da Prefeitura entregam menos ao cidadão do que poderiam, e o que pode explicar.
-    </TituloCidadao>
+    <header>
+      <h1 className="text-2xl font-bold text-slate-900">Cidadão</h1>
+      <p className="mt-1 max-w-3xl text-base text-slate-700">
+        Onde os serviços da Prefeitura entregam menos ao cidadão do que poderiam, e o que pode explicar.
+      </p>
+    </header>
 
     <ul className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       {SERVICOS.map((servico) => (
@@ -111,7 +108,7 @@ const Lista: React.FC = () => (
               para={{ secao: 'cidadao', servico: servico.id }}
               className="inline-flex min-h-11 items-center gap-1 rounded font-semibold text-teal-800 focus-visible:outline-2 focus-visible:outline-teal-700"
             >
-              Ver o estudo
+              Abrir caso
               <span className="sr-only">: {servico.nome}</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </LinkInterno>
@@ -251,22 +248,13 @@ const Bloco: React.FC<{ titulo: string; children: React.ReactNode }> = ({ titulo
   </div>
 );
 
-const Caso: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void }> = ({
-  servico,
-  onAbrirMetas,
-}) => {
-  const caso: CasoCidadao = servico.caso;
-  const meta = useMetaDoCaso()(caso);
-  const { podeEditar } = useEstadoMetas();
-  const [preparando, setPreparando] = useState(false);
-  return (
+const Caso: React.FC<{ caso: CasoCidadao }> = ({ caso }) => (
     <section className={`${CARTAO} space-y-5`} aria-labelledby="titulo-caso">
       <div className="space-y-1.5">
         <Etiqueta situacao={caso.situacao} />
         <h2 id="titulo-caso" className={TITULO}>
-          {caso.titulo}
+          O estudo do caso
         </h2>
-        <p className="text-base text-slate-700">{caso.pergunta}</p>
       </div>
       <Bloco titulo="O que pode explicar">
         <ul className="space-y-2">
@@ -305,66 +293,10 @@ const Caso: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void }
           ))}
         </ul>
       </Bloco>
-      <div className="space-y-3 border-t border-slate-200 pt-4">
-        <Bloco titulo="Próximo passo">
-          {caso.proximoPasso}
-          <span className="block">Como acompanhar: {caso.medida}</span>
-        </Bloco>
-        {meta ? (
-          <div className="text-sm text-slate-700">
-            <p>
-              Este caso já é uma meta da Pasta {meta.pastaSigla}: <strong>{meta.objetivo}</strong>.{' '}
-              {andamentoDaMeta(meta)}.
-            </p>
-            <button
-              type="button"
-              onClick={() => onAbrirMetas(meta.pastaSigla)}
-              className={`min-h-11 font-semibold ${LINK}`}
-            >
-              Abrir em Pastas e metas
-            </button>
-          </div>
-        ) : podeEditar ? (
-          <div>
-            <button
-              type="button"
-              onClick={() => setPreparando(true)}
-              className="min-h-11 px-4 text-sm font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800"
-            >
-              Preparar meta de investigação
-            </button>
-            <p className="mt-1.5 text-xs text-slate-600">
-              Abre o formulário de Gestão. Nada é gravado até você confirmar.
-            </p>
-          </div>
-        ) : (
-          <p className="text-sm text-slate-600">
-            Para criar a meta deste caso, libere a edição em Pastas e metas.
-          </p>
-        )}
-      </div>
-      {preparando && (
-        <FormularioMeta
-          pastaSigla={servico.pasta}
-          contexto={{
-            origem: 'MANUAL',
-            indicadorNome: nomeDaMeta(caso),
-            semPropostaIa: true,
-            ...caso.meta,
-            planoAcao: [{ acao: caso.proximoPasso, fontes: [] }],
-            prazo: fimDoCicloPadrao(),
-          }}
-          onFechar={() => setPreparando(false)}
-        />
-      )}
     </section>
-  );
-};
+);
 
-const Estudo: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void }> = ({
-  servico,
-  onAbrirMetas,
-}) => {
+const Estudo: React.FC<{ servico: Servico }> = ({ servico }) => {
   const reclamacoes = reclamacoesDe(servico);
   return (
     <div className="space-y-6">
@@ -374,7 +306,7 @@ const Estudo: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void
           className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-teal-800"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Todos os serviços
+          Serviços
         </LinkInterno>
         <h1 className="text-2xl font-bold text-slate-900">{servico.nome}</h1>
         <p className="mt-1 max-w-3xl text-base text-slate-700">{servico.resumo}</p>
@@ -382,6 +314,28 @@ const Estudo: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void
           Pasta {servico.pasta}. {servico.controle}
         </p>
       </header>
+
+      <CaminhoDoCaso modulo="cidadao" etapa={1} />
+
+      <section className={`${CARTAO} space-y-4`}>
+        <div>
+          <h2 className={TITULO}>{servico.caso.titulo}</h2>
+          <p className="mt-0.5 text-base text-slate-700">{servico.caso.pergunta}</p>
+        </div>
+        <Bloco titulo="Próximo passo">
+          {servico.caso.proximoPasso}
+          <span className="block">Como acompanhar: {servico.caso.medida}</span>
+        </Bloco>
+        <div className="border-t border-slate-200 pt-4">
+          <LevarParaGestao
+            modulo="cidadao"
+            caso={servico.caso}
+            pastaSigla={servico.pasta}
+            proximoPasso={servico.caso.proximoPasso}
+            textos={servico.caso.meta}
+          />
+        </div>
+      </section>
 
       <section className={CARTAO} aria-labelledby="titulo-perguntas">
         <h2 id="titulo-perguntas" className={TITULO}>
@@ -441,7 +395,7 @@ const Estudo: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void
         </Bloco>
       </section>
 
-      <Caso servico={servico} onAbrirMetas={onAbrirMetas} />
+      <Caso caso={servico.caso} />
 
       <p className="text-xs text-slate-600">
         Textos escritos em {dataBr(ESCRITO_EM)}, ainda sem revisão da Pasta {servico.pasta}.
@@ -453,12 +407,11 @@ const Estudo: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void
 /** Serviços vistos por quem usa. Só análise: meta e cobrança ficam em Gestão. */
 export const CidadaoView: React.FC<{
   servicoId?: ServicoCidadao;
-  onAbrirMetas: (pasta: string) => void;
-}> = ({ servicoId, onAbrirMetas }) => {
+}> = ({ servicoId }) => {
   const servico = servicoId ? servicoPorId(servicoId) : undefined;
   return (
     <SoJoinville>
-      {servico ? <Estudo servico={servico} onAbrirMetas={onAbrirMetas} /> : <Lista />}
+      {servico ? <Estudo servico={servico} /> : <Lista />}
     </SoJoinville>
   );
 };

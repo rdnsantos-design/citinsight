@@ -13,21 +13,51 @@ const abrir = (endereco: string) => {
   window.history.replaceState(null, '', endereco);
   return render(<App />);
 };
-const menu = () => within(screen.getByRole('navigation', { name: 'Navegação principal' }));
+const parte = (nome: string) => within(screen.getByRole('navigation', { name: nome }));
+const moduloAberto = () => parte('Módulos').getByRole('link', { current: true }).textContent;
 const caminho = () =>
   screen.getByRole('navigation', { name: 'Caminho de navegação' }).textContent ?? '';
 
 test('o botão Voltar retorna à tela anterior', async () => {
   abrir('/');
-  fireEvent.click(menu().getByText('Arrecadação'));
+  fireEvent.click(parte('Módulos').getByText('Arrecadação'));
   expect(window.location.pathname).toBe('/arrecadacao');
-  fireEvent.click(menu().getByText('Índices'));
+  fireEvent.click(parte('Base dos três módulos').getByText('Índices'));
   expect(window.location.pathname).toBe('/rankings');
 
   act(() => window.history.back());
-  await waitFor(() => expect(caminho()).toContain('Arrecadação'));
+  expect(await screen.findByRole('heading', { name: 'Arrecadação' })).toBeTruthy();
   act(() => window.history.back());
   expect(await screen.findByRole('heading', { name: 'Visão da Prefeita' })).toBeTruthy();
+});
+
+test('as telas da base comum ficam no módulo de onde a pessoa veio, também no Voltar', async () => {
+  abrir('/cidadao');
+  expect(moduloAberto()).toContain('Cidadão');
+  fireEvent.click(parte('Base dos três módulos').getByText('Índices'));
+  expect(moduloAberto()).toContain('Cidadão');
+  fireEvent.click(parte('Módulos').getByText('Gestão'));
+  expect(moduloAberto()).toContain('Gestão');
+  act(() => window.history.back());
+  await waitFor(() => expect(moduloAberto()).toContain('Cidadão'));
+  cleanup();
+
+  // Pelo endereço, sem módulo de origem, abre em Gestão.
+  abrir('/rankings');
+  expect(moduloAberto()).toContain('Gestão');
+});
+
+test('no celular, "Mais" traz o resto do módulo e a base comum', () => {
+  abrir('/arrecadacao');
+  const atalhos = parte('Atalhos');
+  expect(atalhos.getAllByRole('link').map((a) => a.textContent)).toEqual(['Casos', 'Resumo', 'Comparar']);
+  fireEvent.click(atalhos.getByRole('button', { name: 'Mais' }));
+  const folha = within(screen.getByRole('dialog', { name: 'Mais opções' }));
+  expect(folha.queryByText('Oportunidades')).toBeNull();
+  expect(folha.getByRole('button', { name: 'Trocar cidade' })).toBeTruthy();
+  fireEvent.click(folha.getByText('Alíquotas'));
+  expect(window.location.pathname).toBe('/arrecadacao/aliquotas');
+  expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 test('o link de uma Pasta abre direto na aba pedida', async () => {

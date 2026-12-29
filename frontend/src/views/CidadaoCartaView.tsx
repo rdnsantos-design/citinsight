@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, Search } from 'lucide-react';
 import { SinalSituacao } from '../components/caminho/SinalSituacao';
-import { SoJoinville, TituloCidadao } from '../components/cidadao/moldura';
+import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { BOTAO, CARTAO, LINK, SIGLA, TITULO } from '../components/prefeita/estilos';
 import { formatarDia } from '../data/cobrancasStore';
 import type { AssuntoDoIndice } from '../data/caminhoDoIndice';
@@ -167,9 +167,10 @@ const Indicadores: React.FC = () => {
   const [todos, setTodos] = useState(false);
   return (
   <div className="space-y-6">
-    <TituloCidadao aba="indicadores">
-      O que já dá para medir em cada serviço, e onde ainda não há número nenhum.
-    </TituloCidadao>
+    <header>
+      <h1 className="text-2xl font-bold text-slate-900">O que tem indicador</h1>
+      <p className="mt-1 max-w-3xl text-base text-slate-700">O que já dá para medir em cada serviço, e onde ainda não há número nenhum.</p>
+    </header>
 
     <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {NUMEROS.map(({ total, nome, apoio, alerta }) => (
@@ -381,9 +382,10 @@ const Catalogo: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <TituloCidadao aba="catalogo">
-        Tudo o que a Prefeitura diz oferecer na Carta de Serviços, e quanto tempo diz que leva.
-      </TituloCidadao>
+      <header>
+      <h1 className="text-2xl font-bold text-slate-900">Catálogo de serviços</h1>
+      <p className="mt-1 max-w-3xl text-base text-slate-700">Tudo o que a Prefeitura diz oferecer na Carta de Serviços, e quanto tempo diz que leva.</p>
+    </header>
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="space-y-3.5 p-5">
           <label className="block text-sm font-semibold text-slate-900">

@@ -2,7 +2,14 @@ import { comUnidade } from '../components/metas/CamposMeta';
 import { SITUACAO, tituloDecisao } from '../components/acompanhamento/textos';
 import { assuntosDoColegiado, type AssuntoDoColegiado } from './assuntosDoColegiado';
 import { ROTULO_SITUACAO, anoImplantacao } from '../data/implantacaoStore';
-import type { Acompanhamento, CandidataPrioridade, Implantacao } from '../services/metasApi';
+import type {
+  Acompanhamento,
+  CandidataPrioridade,
+  Implantacao,
+  LinhaResumo,
+  PrioridadeImplantacao,
+} from '../services/metasApi';
+import { cincoPiores } from './assuntosDaPrefeita';
 
 /** O número da cidade e o da cidade do meio, quando os dois são da mesma medida. */
 export function fraseDoTema({ indicador, nota }: CandidataPrioridade): string | null {
@@ -32,6 +39,29 @@ export function posicaoDoTema({ indicador, nota }: CandidataPrioridade): {
     posicao: indicador?.comparacao?.posicao ?? nota?.posicao ?? null,
     total: indicador?.comparacao?.total ?? nota?.totalCidades ?? null,
   };
+}
+
+/**
+ * A meta que ainda não vale, como está agora. O resumo é de segunda-feira e só sabe que falta
+ * confirmar: o pedido de ajuste da Pasta está na implantação. null: a meta já entrou no acompanhamento.
+ */
+export const metaAindaNaoVale = (
+  linha: LinhaResumo,
+  implantacao: Implantacao | null
+): PrioridadeImplantacao | null =>
+  linha.situacao === 'SEM_CONFIRMACAO'
+    ? (implantacao?.prioridades.find((p) => p.id === linha.id) ?? null)
+    : null;
+
+/** A Pasta mediu outro resultado da meta, e não o que tem o alvo. */
+export const mediuOutroResultado = (linha: LinhaResumo): boolean =>
+  linha.medido === null && Boolean(linha.meses?.some((m) => m.situacao !== 'FALTOU'));
+
+/** A situação na tela e na conversa com a IA. */
+export function rotuloDaLinha(linha: LinhaResumo, implantacao: Implantacao | null): string {
+  const pendente = metaAindaNaoVale(linha, implantacao);
+  if (pendente) return ROTULO_SITUACAO[pendente.situacao];
+  return mediuOutroResultado(linha) ? 'Falta medir o número do alvo' : SITUACAO[linha.situacao].rotulo;
 }
 
 export interface PrioridadesDaTela {
@@ -79,18 +109,25 @@ export function prioridadesParaIa(
     const decisoes = acompanhamento.itens
       .filter((i) => i.fase === 'PREFEITA')
       .map((i) => `${i.nome} (Pasta ${i.pastaSigla}): ${tituloDecisao(i, false)}`);
+    for (const linha of acompanhamento.resumo.quadro) {
+      if (metaAindaNaoVale(linha, implantacao)?.situacao === 'AJUSTE') {
+        decisoes.push(`${linha.nome} (Pasta ${linha.pastaSigla}): a Pasta pediu ajuste na meta`);
+      }
+    }
     return {
       titulo: `Prioridades de ${acompanhamento.ciclo} escolhidas pela prefeita`,
-      situacao: `${
+      situacao: `As prioridades já foram escolhidas e o acompanhamento está ativo. ${
         decisoes.length
           ? `Esperam decisão da prefeita, e vêm primeiro: ${decisoes.join('; ')}.`
-          : 'Nenhuma decisão espera pela prefeita.'
+          : 'Nenhuma decisão espera pela prefeita agora.'
       }${paraOColegiado(implantacao, acompanhamento)}`,
       itens: acompanhamento.resumo.quadro.map((linha) => {
         const valor = (v: number | null) => (v === null ? 'sem dado' : comUnidade(v, linha.unidade));
-        return `${linha.nome} (Pasta ${linha.pastaSigla}): ${SITUACAO[linha.situacao].rotulo}. Medido: ${
-          linha.medido === null ? 'sem medição' : valor(linha.medido)
-        }. Alvo: ${valor(linha.alvo)}.`;
+        const numeros =
+          linha.situacao === 'SEM_CONFIRMACAO'
+            ? ''
+            : ` Medido: ${linha.medido === null ? 'sem medição' : valor(linha.medido)}. Alvo: ${valor(linha.alvo)}.`;
+        return `${linha.nome} (Pasta ${linha.pastaSigla}): ${rotuloDaLinha(linha, implantacao)}.${numeros}`;
       }),
     };
   }
@@ -113,9 +150,16 @@ export function prioridadesParaIa(
   }
   const sugeridas = candidatas.filter((c) => c.sugerida);
   if (sugeridas.length === 0) return null;
+  const piores = cincoPiores(candidatas);
   return {
     titulo: `Prioridades sugeridas para ${anoImplantacao()}`,
-    situacao: `São sugestões do sistema. A prefeita ainda não escolheu as prioridades de ${anoImplantacao()}: escolher é o primeiro passo dela. A tela mostra antes os pontos principais, e estas sugestões só aparecem quando ela pede.`,
+    situacao: `São sugestões do sistema. A prefeita ainda não escolheu as prioridades de ${anoImplantacao()}: escolher é o primeiro passo dela.${
+      piores.length
+        ? ` A tela mostra antes os cinco piores, só pela posição entre as cidades do mesmo porte: ${piores
+            .map((c) => `${c.nome} (Pasta ${c.pastaSigla})`)
+            .join('; ')}.`
+        : ''
+    } A lista abaixo vem de outra conta, que junta a distância das outras cidades, a importância para o cidadão e o peso nos índices.`,
     itens: sugeridas.map((tema) => {
       const { posicao, total } = posicaoDoTema(tema);
       const lugar =

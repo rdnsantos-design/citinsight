@@ -1,10 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import {
-  OKRS_UPDATED_EVENT,
-  calcularProgressoOkr,
-  carregarOkrs,
-  type OkrSalvoPasta,
-} from '../../data/okrsLocalStore';
+import React from 'react';
+import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
+import { useMetas } from '../../hooks/useMetas';
 import { formatarDia } from '../../data/cobrancasStore';
 import {
   useArrecadacao,
@@ -14,15 +10,14 @@ import {
 import type { AutorCobranca } from '../../services/metasApi';
 import { BotaoCobrar } from '../cobrancas/BotaoCobrar';
 import { useEstadoMetas } from '../metas/AcessoMetas';
-import { formatarPrazo, prazoVencido } from '../metas/CamposMeta';
-import { ROTULO_STATUS } from '../metas/CicloMeta';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
 import { Etiqueta, moeda, percentual } from './comuns';
 
 /** A Pasta que responde pelos casos. */
 export const PASTA_ARRECADACAO = 'SEFAZ';
 
 /** Liga o caso à meta: fica gravado como o indicador de origem dela. */
-type OrigemDaMeta = Pick<CasoArrecadacao, 'titulo' | 'situacao'>;
+export type OrigemDaMeta = Pick<CasoArrecadacao, 'titulo' | 'situacao'>;
 
 export const nomeDaInvestigacao = (caso: OrigemDaMeta) => `Investigação: ${caso.titulo}`;
 
@@ -52,28 +47,11 @@ export function numeroPrincipal(caso: CasoArrecadacao): string {
 
 /** A meta da etapa atual do caso ou, se ela ainda não existe, a da investigação. Lida com a lista sempre atual. */
 export function useMetaDoCaso(): (caso: OrigemDaMeta) => OkrSalvoPasta | null {
-  const [okrs, setOkrs] = useState(carregarOkrs);
-  useEffect(() => {
-    const atualizar = () => setOkrs(carregarOkrs());
-    window.addEventListener(OKRS_UPDATED_EVENT, atualizar);
-    return () => window.removeEventListener(OKRS_UPDATED_EVENT, atualizar);
-  }, []);
+  const okrs = useMetas();
   return (caso) =>
     okrs.find((o) => o.indicadorOrigem === nomeDaMeta(caso)) ??
     okrs.find((o) => o.indicadorOrigem === nomeDaInvestigacao(caso)) ??
     null;
-}
-
-/** Em que pé está a meta: situação, avanço e prazo. */
-export function andamentoDaMeta(meta: OkrSalvoPasta): string {
-  const avanco = calcularProgressoOkr(meta);
-  return [
-    ROTULO_STATUS[meta.status],
-    avanco === null ? 'sem avanço registrado' : `avanço de ${avanco}%`,
-    meta.prazo
-      ? `prazo ${formatarPrazo(meta.prazo)}${prazoVencido(meta) ? ' (vencido)' : ''}`
-      : 'sem prazo',
-  ].join(', ');
 }
 
 /** Só os que tratam do trabalho da Prefeitura (P0 da CP-01) entram em Gestão. */

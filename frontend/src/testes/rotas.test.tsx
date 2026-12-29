@@ -16,6 +16,7 @@ const ENDERECOS: [string, Rota][] = [
   ['/pastas/SES?aba=comparar', { secao: 'pastas', pasta: 'SES', abaPasta: 'comparar' }],
   ['/metas', { secao: 'pastas', aba: 'metas' }],
   ['/metas?pasta=SED', { secao: 'pastas', aba: 'metas', filtro: 'SED' }],
+  ['/metas?meta=abc-1', { secao: 'pastas', aba: 'metas', meta: 'abc-1' }],
   ['/colegiado', { secao: 'colegiado' }],
   ['/status-do-banco', { secao: 'banco' }],
   ['/rankings', { secao: 'indices' }],

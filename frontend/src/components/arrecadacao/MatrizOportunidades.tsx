@@ -1,7 +1,10 @@
 import React from 'react';
 import type { CasoArrecadacao, Investigacoes } from '../../services/arrecadacaoApi';
 import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
-import { andamentoDaMeta, numeroPrincipal } from './CasosEmGestao';
+import { LinkInterno } from '../../navegacao/LinkInterno';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
+import { BOTAO } from '../prefeita/estilos';
+import { numeroPrincipal } from './CasosEmGestao';
 import { Etiqueta } from './comuns';
 
 /** Casos principais, cada um com as linhas de investigação dele, em qualquer nível. */
@@ -37,8 +40,7 @@ const Celula: React.FC<{ rotulo: string; children: React.ReactNode }> = ({ rotul
 export const MatrizOportunidades: React.FC<{
   dados: Investigacoes;
   metaDoCaso: (caso: CasoArrecadacao) => OkrSalvoPasta | null;
-  onAbrir: (id: string) => void;
-}> = ({ dados, metaDoCaso, onAbrir }) => {
+}> = ({ dados, metaDoCaso }) => {
   const semCondicoesIguais = dados.casos.every(
     (c) => c.cp01?.normalizacao.estado === 'BLOQUEADO_DADOS'
   );
@@ -53,13 +55,12 @@ export const MatrizOportunidades: React.FC<{
     return caso.situacao === 'descartado' ? 'Encerrado' : 'Ainda sem meta';
   };
   const link = (caso: CasoArrecadacao) => (
-    <button
-      type="button"
-      onClick={() => onAbrir(caso.id)}
-      className="text-left font-medium text-teal-800 underline"
+    <LinkInterno
+      para={{ secao: 'arrecadacao', caso: caso.id }}
+      className="font-medium text-teal-800 underline"
     >
       {caso.titulo}
-    </button>
+    </LinkInterno>
   );
   return (
     <>
@@ -90,6 +91,13 @@ export const MatrizOportunidades: React.FC<{
                   <span className="block">
                     <Etiqueta situacao={caso.situacao} />
                   </span>
+                  <LinkInterno
+                    para={{ secao: 'arrecadacao', caso: caso.id }}
+                    className={BOTAO}
+                  >
+                    Abrir caso
+                    <span className="sr-only">: {caso.titulo}</span>
+                  </LinkInterno>
                 </div>
                 <Celula rotulo="O que se vê">{oQueSeVe(caso)}</Celula>
                 <Celula rotulo="Cidades para estudar">

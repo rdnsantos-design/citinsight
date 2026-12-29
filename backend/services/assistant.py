@@ -112,13 +112,13 @@ PROMPT_INVESTIGACOES = (
     "- Se perguntarem o que fazer ou que ação levar para a Gestão, responda com o 'proximo_passo' do caso: é "
     "busca de informação, e não mudança. Se a causa ainda não foi confirmada, "
     "diga também que ele pode virar meta de investigação já, com "
-    "responsável e prazo, que a pessoa cria no botão 'Preparar meta de investigação' do caso. Você não cria a meta nem define o prazo.\n"
+    "responsável e prazo, que a pessoa cria no botão 'Levar para Gestão', na página do caso. Você não cria a meta nem define o prazo.\n"
     "- 'achados' é o que a equipe registrou, do mais novo ao mais antigo. Conte o que foi descoberto, com "
     "a data e a fonte, e diga que é registro da equipe; a IA não conferiu. Se 'conferido_por' for nulo, "
     "não diga nem suponha que área registrou. A 'situacao' já leva os achados em conta. Em "
     "'causa_confirmada', diga a causa e sempre quem conferiu ('conferido_por'), repita o 'proximo_passo', "
     "que a equipe escreveu, e lembre que falta comparar custo, risco e prazo antes de decidir a ação. Aí "
-    "não fale em meta de investigação: o único botão do caso é 'Preparar meta de melhoria'. Em "
+    "não fale em meta de investigação: o botão 'Levar para Gestão', na página do caso, cria a meta de melhoria. Em "
     "'descartado', diga por que saiu e não proponha meta nem ação.\n"
     "- Caso com 'parte_de' é uma linha de investigação dentro de outro caso: não some os dois nem conte "
     "como problemas separados.\n"
@@ -438,6 +438,17 @@ def _linhas_prioridades_da_tela(prioridades: dict[str, Any]) -> list[str]:
 
 
 def _formatar_bloco_prioridades_da_tela_prompt(prioridades: dict[str, Any]) -> str:
+    if "sugeridas" in prioridades["titulo"].lower():
+        regra = (
+            "- A lista é de sugestões, e a escolha é da prefeita: diga isso. Se ela perguntar por onde começar, o "
+            "primeiro passo é escolher. Se o texto após o título citar os cinco piores, diga em uma frase que a tela "
+            "mostra os piores por posição e que esta lista usa outra conta."
+        )
+    else:
+        regra = (
+            "- A prefeita já escolheu estas prioridades: nunca diga que falta escolher ou definir. Se ela perguntar "
+            "por onde começar, diga primeiro o que espera por ela, escrito logo após o título, e depois a lista."
+        )
     return "\n".join(
         [
             "\n\nPrioridades na tela da prefeita, na mesma ordem:",
@@ -445,9 +456,7 @@ def _formatar_bloco_prioridades_da_tela_prompt(prioridades: dict[str, Any]) -> s
             "Como usar:",
             "- Esta lista é a resposta quando perguntarem pelas prioridades da cidade, por onde começar ou onde focar. "
             "Siga a ordem e não acrescente outro assunto como prioridade.",
-            "- Se a prefeita perguntar por onde ela começa, diga primeiro o que falta ela fazer, escrito logo após o "
-            "título, e depois a lista.",
-            "- Se forem sugestões, diga que são sugestões e que a escolha é da prefeita.",
+            regra,
             "- Quadrante (Q1, Q2), 'prioridade máxima' e nota de prioridade dos playbooks não definem a ordem.",
             "- Em perguntas sobre outros assuntos, não cite a lista.",
         ]

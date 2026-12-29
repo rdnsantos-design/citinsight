@@ -3,11 +3,13 @@ import { Plus, RotateCcw, X } from 'lucide-react';
 import type { OkrStatusApi } from '../../services/api';
 import type { PropostaOkr } from '../../services/metasApi';
 import type { CongressLink } from '../../types/pastaConsultor';
+import { MODULOS, type ModuloId } from '../../navegacao/modulos';
 import type { StatusCoberturaOperacional } from '../../data/lacunasOperacionaisData';
 import {
   PASTAS_JOINVILLE_CATALOGO,
   atualizarOkr,
   cicloPadrao,
+  fimDoCicloPadrao,
   criarCongressLinkVazio,
   mensagemDeErro,
   obterModeloOkr,
@@ -61,6 +63,8 @@ export interface FormularioMetaProps {
   pastaFixa?: boolean;
   onFechar: () => void;
   onSalvo?: (metaId: string) => void;
+  /** Módulo do caso que vira meta: o formulário diz que ela vai para Gestão. */
+  vindoDe?: ModuloId;
 }
 
 interface KrFormulario {
@@ -110,7 +114,8 @@ function formularioVazio(pastaSigla: string, contexto?: ContextoMeta): EstadoFor
     objetivo: contexto?.objetivo ?? '',
     cicloReferencia: contexto?.ciclo ?? cicloPadrao(),
     responsavel: '',
-    prazo: contexto?.prazo ?? '',
+    // Meta que nasce de um indicador já vem com o fim do período: sem prazo, ela não pode ir à Pasta.
+    prazo: contexto?.prazo ?? (contexto && !contexto.ciclo ? fimDoCicloPadrao() : ''),
     status: 'PLANEJADO',
     congressProjetoId: '',
     congressUrl: '',
@@ -176,6 +181,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
   pastaFixa = false,
   onFechar,
   onSalvo,
+  vindoDe,
 }) => {
   const { podeEditar } = useEstadoMetas();
   // Guarda a versão aberta: se outra pessoa gravar no meio, o servidor avisa em vez de sobrepor.
@@ -316,12 +322,23 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
         className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
       >
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-          <h2
-            id="modal-okr-crud-titulo"
-            className="text-sm font-bold text-slate-900"
-          >
-            {okr ? 'Editar meta da Pasta' : 'Nova meta da Pasta'}
-          </h2>
+          <div>
+            {vindoDe && (
+              <p className="text-sm text-slate-600">
+                {MODULOS[vindoDe].nome} <span aria-hidden="true">→</span>
+                <span className="sr-only">para</span>{' '}
+                <strong className="text-teal-700">{MODULOS.gestao.nome}</strong>
+              </p>
+            )}
+            <h2
+              id="modal-okr-crud-titulo"
+              className={`font-bold text-slate-900 ${vindoDe ? 'text-lg' : 'text-sm'}`}
+            >
+              {okr
+                ? 'Editar meta da Pasta'
+                : `Nova meta da Pasta${vindoDe ? ` ${form.pastaSigla}` : ''}`}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onFechar}
@@ -384,8 +401,8 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
 
           {!okr && semMedicao && !contexto?.semPropostaIa && (
             <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
-              A proposta com IA ainda não está pronta para este indicador, porque falta o valor
-              atual com fonte. Você pode escrever a meta à mão.
+              A IA ainda não propõe meta para este assunto, porque ele não está entre os
+              indicadores com ficha desta Pasta. Você pode escrever a meta à mão.
             </p>
           )}
 
@@ -618,7 +635,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             disabled={!form.objetivo.trim() || salvando}
             className="px-4 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
           >
-            {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : 'Criar meta'}
+            {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : vindoDe ? 'Criar e ir para Gestão' : 'Criar meta'}
           </button>
         </div>
       </form>

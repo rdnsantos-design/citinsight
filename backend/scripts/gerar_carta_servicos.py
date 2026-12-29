@@ -46,7 +46,7 @@ UNIDADES = {"Pronto Atendimento": "SES", "Básicas de Saúde": "SES", "Assistên
 # O hospital sai da Prefeitura e não entra no sistema.
 HOSPITAL = re.compile(r"\bHMSJ\b|\bDEP\b")
 TEMPO = re.compile(
-    r"\\d+h\\d*|(\d|\bum\b|\buma\b|\bdois\b|\btrês\b)[^.]{0,30}?\b(dias?|horas?|h|hs|minutos?|semanas?|mês|meses|anos?)\b"
+    r"\d+h\d*|(\d|\bum\b|\buma\b|\bdois\b|\btrês\b)[^.]{0,30}?\b(dias?|horas?|h|hs|minutos?|semanas?|mês|meses|anos?)\b"
 )
 # No sistema se diz Pasta. A secretaria do Estado e a da escola ficam como estão.
 SECRETARIA = re.compile(
