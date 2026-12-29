@@ -1,0 +1,212 @@
+{
+  "notas": [
+    "Consultor da SESPORTE (29/12/2026): 19 fichas, aguardando revisão humana, e três indicadores com meta possível: vagas ocupadas na Iniciação Esportiva (71,2% em junho de 2026), vagas ocupadas nas aulas para adultos (50% em março de 2026) e inscritos nos jogos da terceira idade (877 em 2026). Nenhum tem comparação entre cidades, então a Pasta segue sem cor.",
+    "As duas porcentagens são conta nossa com números arredondados de notícias da Prefeitura. Trocar pelo dado do sistema de inscrições assim que a Pasta enviar.",
+    "Os três temas novos não têm nota de prioridade e não mudam as cinco sugeridas de 2027.",
+    "Não viram meta: gasto por habitante (Siconfi, 13º entre 33), título em competição e participantes do Jeville (2 mil em 2026 contra mais de 5 mil em 2024, contas talvez diferentes).",
+    "A obesidade (IPS) é da SES; a SESPORTE é corresponsável e não deve ser cobrada por ela.",
+    "Sem fonte para a matriz de importância (IPA): a SESPORTE não está em `CONSULTORES_POR_PASTA`.",
+    "Não lidos: o edital das bolsas (sei.joinville.sc.gov.br) e o portal sesporte.joinville.sc.gov.br, bloqueados no ambiente. O portal lista as turmas e pode mostrar as vagas de cada uma.",
+    "A pedir à Pasta: vagas, alunos, presença e fila por modalidade e bairro; total final do Jeville de 2024 a 2026; valor total das bolsas; colocação no Jasc de 2026; lista e estado das instalações; pagamento anual previsto do novo ginásio; situação do conselho, do fundo e do plano de esporte; entrega do gramado da Arena."
+  ],
+  "contexto": {
+    "nome": "Esportes",
+    "ouvidoria_2025": "180 processos (0,24%); recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Sem posição atual entre cidades em esporte. O IPS Brasil 2026 traz 9 pontos em Acesso à Cultura, Lazer e Esporte, com dado de 2021, que está congelado.",
+    "prioridades": "Encher as vagas gratuitas que hoje sobram, para crianças e para adultos, antes de abrir outras; manter o paradesporto e a base; decidir o novo ginásio sabendo quanto a Prefeitura pagará por ano.",
+    "fontes": [
+      "Notícias e publicações da Prefeitura de Joinville 2023 a 2026",
+      "Siconfi 2025",
+      "IPS Brasil 2026",
+      "Vigitel 2006-2024 (Ministério da Saúde)",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas crianças estão na escolinha de esporte?",
+      "ficha": "SESPORTE-01"
+    },
+    {
+      "pergunta": "Sobra vaga nas aulas de ginástica para adultos?",
+      "ficha": "SESPORTE-02"
+    },
+    {
+      "pergunta": "Quantos idosos participam do JITI?",
+      "ficha": "SESPORTE-03"
+    },
+    {
+      "pergunta": "O Jeville perdeu participantes?",
+      "ficha": "SESPORTE-04"
+    },
+    {
+      "pergunta": "Quando abre a inscrição da bolsa atleta?",
+      "ficha": "SESPORTE-05"
+    },
+    {
+      "pergunta": "O que fazemos para pessoas com deficiência no esporte?",
+      "ficha": "SESPORTE-06"
+    },
+    {
+      "pergunta": "Ganhamos a Olesc?",
+      "ficha": "SESPORTE-07"
+    },
+    {
+      "pergunta": "Gastamos muito ou pouco com esporte?",
+      "ficha": "SESPORTE-08"
+    },
+    {
+      "pergunta": "Quanto vai custar o novo ginásio?",
+      "ficha": "SESPORTE-09"
+    },
+    {
+      "pergunta": "O gramado da Arena ficou pronto?",
+      "ficha": "SESPORTE-10"
+    },
+    {
+      "pergunta": "O esporte ajuda a reduzir a obesidade?",
+      "ficha": "SESPORTE-11"
+    },
+    {
+      "pergunta": "Quantos adultos são sedentários?",
+      "ficha": "SESPORTE-12"
+    },
+    {
+      "pergunta": "Que cidade consegue encher as turmas?",
+      "ficha": "SESPORTE-13"
+    },
+    {
+      "pergunta": "Vale abrir academia pública perto de casa?",
+      "ficha": "SESPORTE-14"
+    },
+    {
+      "pergunta": "Como fazer o aluno que faltou voltar?",
+      "ficha": "SESPORTE-16"
+    },
+    {
+      "pergunta": "Por que os adolescentes largam o esporte?",
+      "ficha": "SESPORTE-17"
+    },
+    {
+      "pergunta": "O que a Lei Geral do Esporte exige do município?",
+      "ficha": "SESPORTE-18"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas vagas da Iniciação Esportiva estão ocupadas?",
+        "trechos": [
+          "71",
+          "3,7 mil"
+        ]
+      },
+      {
+        "pergunta": "As aulas gratuitas para adultos estão cheias?",
+        "trechos": [
+          "metade",
+          "50%",
+          "1,6 mil"
+        ]
+      },
+      {
+        "pergunta": "As vagas para adultos já foram mais ocupadas?",
+        "trechos": [
+          "1.490",
+          "89"
+        ]
+      },
+      {
+        "pergunta": "Quantos idosos se inscreveram no JITI?",
+        "trechos": [
+          "877"
+        ]
+      },
+      {
+        "pergunta": "Quando sai o edital da bolsa para atletas de 2027?",
+        "trechos": [
+          "4 de janeiro",
+          "04/01"
+        ]
+      },
+      {
+        "pergunta": "Quantas bolsas o paradesporto tem?",
+        "trechos": [
+          "133"
+        ]
+      },
+      {
+        "pergunta": "Joinville ganhou a Olesc de 2026?",
+        "trechos": [
+          "174",
+          "bicampe",
+          "segundo título"
+        ]
+      },
+      {
+        "pergunta": "Gastamos muito com esporte comparado com outras cidades?",
+        "trechos": [
+          "27,97",
+          "13ª"
+        ]
+      },
+      {
+        "pergunta": "Quanto custa a parceria do novo ginásio?",
+        "trechos": [
+          "492"
+        ]
+      },
+      {
+        "pergunta": "O gramado da Arena já foi entregue?",
+        "trechos": [
+          "dezembro"
+        ]
+      },
+      {
+        "pergunta": "Quantos adultos se exercitam em Joinville?",
+        "trechos": [
+          "capitais",
+          "capital"
+        ]
+      },
+      {
+        "pergunta": "Que cidade mantém as turmas de esporte cheias?",
+        "trechos": [
+          "Curitiba"
+        ]
+      },
+      {
+        "pergunta": "Como trazer de volta quem falta às aulas?",
+        "trechos": [
+          "27%",
+          "mensage",
+          "primeira falta"
+        ]
+      },
+      {
+        "pergunta": "Por que os adolescentes desistem do esporte?",
+        "trechos": [
+          "diversão",
+          "cobrança"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantas pessoas estão na fila de espera das aulas de esporte?",
+      "Quanto a Prefeitura vai pagar por ano pelo novo ginásio?",
+      "Em que lugar Joinville ficou no Jasc de 2026?",
+      "Quantos ginásios da Prefeitura precisam de reforma?"
+    ],
+    "da_imprensa": [
+      "O gramado da Arena já foi entregue?",
+      "Que cidade mantém as turmas de esporte cheias?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Vagas ocupadas na Iniciação Esportiva (6 a 17 anos)",
+        "score": null
+      }
+    ]
+  }
+}

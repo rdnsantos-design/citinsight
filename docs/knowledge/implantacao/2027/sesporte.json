@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sesporte-iniciacao-vagas-ocupadas",
+    "pasta": "SESPORTE",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Em junho de 2026, havia 3,7 mil crianças e adolescentes inscritos em 5,2 mil vagas: cerca de três em cada dez vagas estavam vazias.",
+    "fonte": null,
+    "medicao": "Alunos inscritos divididos pelas vagas oferecidas, no sistema de inscrições da Pasta, uma vez por mês, junto com o número de alunos e a lista de espera."
+  },
+  {
+    "id": "sesporte-adultos-vagas-ocupadas",
+    "pasta": "SESPORTE",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Em março de 2026, só metade das 3,2 mil vagas das aulas gratuitas para adultos tinha aluno ativo.",
+    "fonte": null,
+    "medicao": "Alunos ativos divididos pelas vagas oferecidas, no sistema de inscrições da Pasta, uma vez por mês, comparados com o mesmo mês do ano anterior, junto com o número de alunos."
+  },
+  {
+    "id": "sesporte-jiti-inscritos",
+    "pasta": "SESPORTE",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Os jogos da terceira idade reuniram 877 inscritos em 2026, pouco acima de 2025. A forma de medir quem segue ativo o ano todo precisa ser combinada.",
+    "fonte": null,
+    "medicao": null
+  }
+]
