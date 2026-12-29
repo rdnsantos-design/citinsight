@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sepur-rede-cicloviaria",
+    "pasta": "SEPUR",
+    "assunto": null,
+    "nome": null,
+    "motivo": "A rede cresceu só 7,21 km em 2024, contra 41,43 km em 2022.",
+    "fonte": null,
+    "medicao": "Quilômetros da rede no fim do ano, pela mesma tabela da SEPUR e do DETRANS, e, uma vez por mês, os quilômetros entregues no ano."
+  },
+  {
+    "id": "sepur-prazo-estudo-vizinhanca",
+    "pasta": "SEPUR",
+    "assunto": null,
+    "nome": null,
+    "motivo": "A análise caiu de nove para três meses. Falta medir com data de entrada e de saída, para manter o ganho.",
+    "fonte": null,
+    "medicao": "Média de meses entre a entrega do estudo completo e o parecer final, com o total de estudos concluídos no mês."
+  }
+]

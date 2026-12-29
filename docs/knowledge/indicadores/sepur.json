@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sepur-rede-cicloviaria",
+    "arvore": [],
+    "nome": "Extensão das vias para bicicleta",
+    "sentido": "maior_melhor",
+    "unidade": "km",
+    "valor": 278.97,
+    "ano": "2024",
+    "fonte": "Prefeitura de Joinville, Joinville Cidade em Dados 2025, Tabela 3.9 (SEPUR e DETRANS)",
+    "ficha": "SEPUR-03",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: cada prefeitura conta a rede de um jeito. No Censo de 2022, Joinville era a 2ª de 33 em moradores que vivem em rua com via para bicicleta.",
+    "referencias": [
+      {
+        "texto": "A rede tinha 271,76 km em 2023 e 251,42 km em 2022",
+        "valor": 271.76,
+        "ficha": "SEPUR-03"
+      },
+      {
+        "texto": "O Plano Viário de 2022 prevê cerca de 433 km no cenário final",
+        "valor": 433,
+        "ficha": "SEPUR-09"
+      },
+      {
+        "texto": "O Plano de Mobilidade previa 730 km até 2025, meta que não foi alcançada",
+        "valor": 730,
+        "ficha": "SEPUR-06"
+      },
+      {
+        "texto": "Fortaleza passou de 68,6 km em 2012 para 412,5 km em 2022 e pôs 51% dos moradores a até 300 metros da rede",
+        "valor": null,
+        "ficha": "SEPUR-12"
+      },
+      {
+        "texto": "Cidades europeias que abriram ciclovias provisórias tiveram de 11% a 48% mais ciclistas",
+        "valor": null,
+        "ficha": "SEPUR-15"
+      }
+    ],
+    "observacao": "O número é do fim de 2024: o primeiro passo é a Pasta informar o de 2026. O ritmo recente foi de 7,21 km em 2024, 20,34 em 2023 e 41,43 em 2022, então um alvo de um ano deve ficar dentro dessa faixa. Não usar 730 km como alvo. A obra depende da SEINFRA e do DETRANS. Vale propor também um resultado de qualidade, como trechos separados dos carros ou ligações que faltam.",
+    "medida_mensal": {
+      "descricao": "Quilômetros de via para bicicleta entregues no ano",
+      "unidade": "km"
+    }
+  },
+  {
+    "id": "sepur-prazo-estudo-vizinhanca",
+    "arvore": [],
+    "nome": "Tempo para analisar o Estudo de Impacto de Vizinhança",
+    "sentido": "menor_melhor",
+    "unidade": "meses",
+    "valor": 3,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, notícia da SEPUR de 17 de abril de 2026",
+    "ficha": "SEPUR-08",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não achamos o prazo das outras medido do mesmo jeito.",
+    "referencias": [
+      {
+        "texto": "Antes das mudanças, a análise levava cerca de nove meses",
+        "valor": 9,
+        "ficha": "SEPUR-08"
+      },
+      {
+        "texto": "O processo caiu de 27 para nove etapas",
+        "valor": null,
+        "ficha": "SEPUR-08"
+      },
+      {
+        "texto": "A lei exige audiência e documentos abertos à consulta: a rapidez não pode cortar isso",
+        "valor": null,
+        "ficha": "SEPUR-17"
+      }
+    ],
+    "observacao": "O número é arredondado e a Prefeitura não explica a conta. O alvo precisa ficar abaixo de três meses, mas modesto, porque a maior queda já aconteceu. A primeira ação é medir a média de verdade: data de entrada, data do parecer e tempo parado com o empreendedor. Não propor cortar a audiência pública nem os pareceres.",
+    "medida_mensal": {
+      "descricao": "Estudos de vizinhança concluídos no mês",
+      "unidade": "estudos"
+    }
+  }
+]

@@ -1,0 +1,207 @@
+{
+  "notas": [
+    "Consultor da SEPUR (29/12/2026): 19 fichas, aguardando revisão humana, e dois indicadores com meta possível: extensão das vias para bicicleta (278,97 km em 2024) e tempo para analisar o estudo de vizinhança (três meses em 2026). Nenhum tem comparação entre cidades, por isso a Pasta segue sem cor.",
+    "Praças e parques continuam congelados (`dados_desatualizados.json`): em 29/12/2026 não havia número oficial mais novo. O IPS usa 2022 e o inventário da Prefeitura é de 2013. Se um número novo entrar, o assunto (nota 64,9) pode passar a ser uma das cinco sugestões da prefeita: levar isso a Rodrigo antes.",
+    "Área permeável (4º no CSC, dado de 2025) ficou fora dos indicadores de propósito: mede o município inteiro, com serra e mangue, e não o planejamento (ficha SEPUR-18).",
+    "Os dados do Censo de 2022 (fichas SEPUR-04 e SEPUR-05) servem só de comparação na resposta da IA: a próxima medição só sai no novo Censo. As posições foram calculadas nas tabelas 6591, 10332 e 10333 do IBGE.",
+    "A importância (IPA) não tem fonte, por isso a Pasta não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: lista atual de praças com área, rede para bicicleta de 2025 e 2026, situação da revisão do Plano de Mobilidade, saldo e gastos do fundo, contrapartidas das operações urbanas e como foi feita a conta dos três meses."
+  ],
+  "contexto": {
+    "nome": "Pesquisa e Planejamento Urbano",
+    "ouvidoria_2025": "280 processos (0,37%); recorte por bairro: null.",
+    "fepese": "0 perguntas diretas (sem painel de acompanhamento).",
+    "rankings": "Sem posição atual que dependa da Pasta. Praças e parques (IPS 2026) usa dado de 2022 e está congelado; área permeável (CSC 2026) mede sobretudo serra e mangue.",
+    "prioridades": "Atualizar a lista de praças e parques, rever o Plano de Mobilidade, cujo prazo de dez anos terminou em março de 2025, retomar o ritmo da rede para bicicleta e manter em três meses a análise do estudo de vizinhança.",
+    "fontes": [
+      "Joinville Cidade em Dados 2025",
+      "Censo 2022 (IBGE)",
+      "Plano de Mobilidade e Plano Viário de Joinville",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas praças temos na cidade?",
+      "ficha": "SEPUR-01"
+    },
+    {
+      "pergunta": "Por que o número de praças está desatualizado?",
+      "ficha": "SEPUR-02"
+    },
+    {
+      "pergunta": "Quantos km de ciclovia existem?",
+      "ficha": "SEPUR-03"
+    },
+    {
+      "pergunta": "As calçadas têm rampa para cadeirante?",
+      "ficha": "SEPUR-04"
+    },
+    {
+      "pergunta": "Quanto tempo as pessoas levam para chegar ao trabalho?",
+      "ficha": "SEPUR-05"
+    },
+    {
+      "pergunta": "Cumprimos as metas do plano de mobilidade?",
+      "ficha": "SEPUR-06"
+    },
+    {
+      "pergunta": "O plano de mobilidade precisa de revisão?",
+      "ficha": "SEPUR-07"
+    },
+    {
+      "pergunta": "Quanto demora a análise do EIV?",
+      "ficha": "SEPUR-08"
+    },
+    {
+      "pergunta": "De onde tirar dinheiro para fazer praças?",
+      "ficha": "SEPUR-10"
+    },
+    {
+      "pergunta": "O que é operação urbana consorciada?",
+      "ficha": "SEPUR-11"
+    },
+    {
+      "pergunta": "Que cidade aumentou a rede de bicicletas?",
+      "ficha": "SEPUR-12"
+    },
+    {
+      "pergunta": "O que fazer com terreno baldio?",
+      "ficha": "SEPUR-13"
+    },
+    {
+      "pergunta": "Empresa pode adotar uma praça?",
+      "ficha": "SEPUR-14"
+    },
+    {
+      "pergunta": "Ciclovia faz mais gente pedalar?",
+      "ficha": "SEPUR-15"
+    },
+    {
+      "pergunta": "Quem cuida da licitação do ônibus?",
+      "ficha": "SEPUR-19"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas praças Joinville tem?",
+        "trechos": [
+          "2013",
+          "133"
+        ]
+      },
+      {
+        "pergunta": "Quantos quilômetros de vias para bicicleta temos?",
+        "trechos": [
+          "278,97",
+          "279"
+        ]
+      },
+      {
+        "pergunta": "A rede de bicicletas está crescendo no mesmo ritmo?",
+        "trechos": [
+          "7,21"
+        ]
+      },
+      {
+        "pergunta": "Cumprimos a meta de 730 km de ciclovias?",
+        "trechos": [
+          "278,97",
+          "38%"
+        ]
+      },
+      {
+        "pergunta": "O Plano de Mobilidade está em dia?",
+        "trechos": [
+          "dez anos",
+          "março de 2025",
+          "10 anos"
+        ]
+      },
+      {
+        "pergunta": "Quanto tempo leva a análise de um estudo de impacto de vizinhança?",
+        "trechos": [
+          "três meses",
+          "3 meses",
+          "90 dias"
+        ]
+      },
+      {
+        "pergunta": "Estamos bem em calçada e rampa perto das outras cidades?",
+        "trechos": [
+          "30,7",
+          "87"
+        ]
+      },
+      {
+        "pergunta": "Quantas pessoas vão de carro para o trabalho?",
+        "trechos": [
+          "44,9"
+        ]
+      },
+      {
+        "pergunta": "Quem demora mais de uma hora para chegar ao trabalho?",
+        "trechos": [
+          "7,8"
+        ]
+      },
+      {
+        "pergunta": "De onde pode vir dinheiro para reformar praças?",
+        "trechos": [
+          "Fundo",
+          "fundo"
+        ]
+      },
+      {
+        "pergunta": "O que Fortaleza fez para ter mais ciclovias?",
+        "trechos": [
+          "412,5",
+          "51%"
+        ]
+      },
+      {
+        "pergunta": "Empresas podem adotar praças em Joinville?",
+        "trechos": [
+          "Joinville Mais Bonita"
+        ]
+      },
+      {
+        "pergunta": "Ciclovia nova traz mais ciclistas?",
+        "trechos": [
+          "11%"
+        ]
+      },
+      {
+        "pergunta": "Somos o 4º melhor em área permeável, isso é bom?",
+        "trechos": [
+          "serra",
+          "floresta"
+        ]
+      },
+      {
+        "pergunta": "Quando sai a licitação do ônibus?",
+        "trechos": [
+          "início de 2027"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Qual bairro tem menos praças por morador?",
+      "Quanto dinheiro há no fundo de desenvolvimento sustentável?",
+      "Quantos quilômetros de ciclovia foram feitos em 2026?",
+      "Quantas viagens de bicicleta a cidade tem hoje por dia?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Áreas permeáveis e drenantes",
+        "score": 19.0
+      },
+      {
+        "indicador": "Praças e parques em áreas urbanas",
+        "score": 65.0
+      }
+    ]
+  }
+}
