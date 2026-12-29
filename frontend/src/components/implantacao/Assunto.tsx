@@ -140,7 +140,13 @@ export const Assunto: React.FC<{
             </h3>
             {posicao !== null && total !== null ? (
               <p className="text-sm text-slate-700">
-                <strong className="text-lg font-bold text-orange-700 tabular-nums">{posicao}ª</strong> de{' '}
+                <strong
+                  className={`text-lg font-bold tabular-nums ${
+                    posicao > total / 2 ? 'text-orange-700' : 'text-teal-800'
+                  }`}
+                >
+                  {posicao}ª
+                </strong> de{' '}
                 {total} cidades do mesmo porte
               </p>
             ) : (
