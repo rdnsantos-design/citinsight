@@ -4,11 +4,11 @@ import { LinkInterno } from '../../navegacao/LinkInterno';
 import { navegar } from '../../navegacao/navegador';
 import type { Rota } from '../../navegacao/rotas';
 import {
-  andamentoDaMeta,
   nomeDaMeta,
   useMetaDoCaso,
   type OrigemDaMeta,
 } from '../arrecadacao/CasosEmGestao';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
 import { useEstadoMetas } from '../metas/AcessoMetas';
 import { FormularioMeta } from '../metas/FormularioMeta';
 import { BOTAO_PRINCIPAL } from '../prefeita/estilos';

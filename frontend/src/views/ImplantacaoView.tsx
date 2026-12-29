@@ -435,6 +435,7 @@ export const ImplantacaoView: React.FC<{ onVoltar: () => void }> = ({ onVoltar }
   const { implantacao, leitura } = useImplantacao();
   const { podeEditar } = useEstadoMetas();
   const [passo, setPasso] = useState(0);
+  const [aberta, setAberta] = useState(false);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
@@ -488,6 +489,12 @@ export const ImplantacaoView: React.FC<{ onVoltar: () => void }> = ({ onVoltar }
         {!podeEditar && <AcessoMetas />}
       </div>
     );
+  }
+
+  // Com pedido de ajuste da Pasta, o que falta fazer está nas metas. Só na abertura, para não mudar o passo depois.
+  if (!aberta) {
+    setAberta(true);
+    if (implantacao.prioridades.some((p) => p.situacao === 'AJUSTE')) setPasso(1);
   }
 
   const irPara = (novo: number) => {

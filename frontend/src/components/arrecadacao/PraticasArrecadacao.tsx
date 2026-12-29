@@ -5,8 +5,9 @@ import {
   type FiltrosArrecadacao,
   type PraticasDeclaradas,
 } from '../../services/arrecadacaoApi';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
 import { LevarParaGestao } from '../modulos/LevarParaGestao';
-import { andamentoDaMeta, useMetaDoCaso } from './CasosEmGestao';
+import { useMetaDoCaso } from './CasosEmGestao';
 import { RespostaDeclarada } from './RespostaDeclarada';
 import { CARTAO, RodapeFontes, SemResposta } from './comuns';
 

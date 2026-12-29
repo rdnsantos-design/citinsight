@@ -2,8 +2,9 @@ import React from 'react';
 import type { CasoArrecadacao, Investigacoes } from '../../services/arrecadacaoApi';
 import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
 import { LinkInterno } from '../../navegacao/LinkInterno';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
 import { BOTAO } from '../prefeita/estilos';
-import { andamentoDaMeta, numeroPrincipal } from './CasosEmGestao';
+import { numeroPrincipal } from './CasosEmGestao';
 import { Etiqueta } from './comuns';
 
 /** Casos principais, cada um com as linhas de investigação dele, em qualquer nível. */

@@ -9,6 +9,7 @@ import {
   PASTAS_JOINVILLE_CATALOGO,
   atualizarOkr,
   cicloPadrao,
+  fimDoCicloPadrao,
   criarCongressLinkVazio,
   mensagemDeErro,
   obterModeloOkr,
@@ -113,7 +114,8 @@ function formularioVazio(pastaSigla: string, contexto?: ContextoMeta): EstadoFor
     objetivo: contexto?.objetivo ?? '',
     cicloReferencia: contexto?.ciclo ?? cicloPadrao(),
     responsavel: '',
-    prazo: contexto?.prazo ?? '',
+    // Meta que nasce de um indicador já vem com o fim do período: sem prazo, ela não pode ir à Pasta.
+    prazo: contexto?.prazo ?? (contexto && !contexto.ciclo ? fimDoCicloPadrao() : ''),
     status: 'PLANEJADO',
     congressProjetoId: '',
     congressUrl: '',
@@ -399,8 +401,8 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
 
           {!okr && semMedicao && !contexto?.semPropostaIa && (
             <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
-              A proposta com IA ainda não está pronta para este indicador, porque falta o valor
-              atual com fonte. Você pode escrever a meta à mão.
+              A IA ainda não propõe meta para este assunto, porque ele não está entre os
+              indicadores com ficha desta Pasta. Você pode escrever a meta à mão.
             </p>
           )}
 

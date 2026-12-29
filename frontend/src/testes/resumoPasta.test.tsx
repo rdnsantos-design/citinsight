@@ -130,6 +130,18 @@ test('o próximo passo segue a ordem combinada', () => {
   );
 });
 
+test('a primeira medição diz o que falta de verdade', () => {
+  const kr = { ...meta().krs[0], valorAtual: null, medidoEm: null, progressoPct: null };
+  const maio = { hoje: new Date('2027-05-15T12:00:00') };
+  const comPartida = passo({ ...maio, metas: [meta({ krs: [kr] })] });
+  expect(comPartida.titulo).toBe('Registrar a primeira medição');
+  expect(comPartida.texto).toContain('O ponto de partida já está registrado');
+  const outro = { ...kr, id: 'k2', descricao: 'Horas de espera', valorInicial: null };
+  expect(passo({ metas: [meta({ krs: [meta().krs[0], outro] })] }).texto).toContain(
+    'Falta o primeiro número de um resultado: horas de espera.'
+  );
+});
+
 test('cobrança de medição leva ao número, e não ao texto', () => {
   const p = passo({ cobrancas: [cobranca], cobrancasDeMedicao: new Set(['c1']) });
   expect(p.principal.acao).toEqual({ tipo: 'ABRIR_META', metaId: 'm1' });
