@@ -90,26 +90,37 @@ export const casosDaGestao = (
       (c.situacao !== 'descartado' || Boolean(c.achados?.length))
   );
 
+interface ListaCasosProps {
+  casos: CasoArrecadacao[];
+  papel: AutorCobranca;
+  onAbrirCaso: (casoId: string) => void;
+  onAbrirMeta: (metaId: string) => void;
+}
+
 /**
  * Os casos de Arrecadação dentro de Gestão, com a meta de cada um. Só os que tratam do trabalho da
  * Prefeitura (P0 da CP-01). A cobrança fica na tela da prefeita, como nas outras Pastas.
  */
-export const CasosEmGestao: React.FC<{
-  codigoIbge: string;
-  papel: AutorCobranca;
-  onAbrirCaso: (casoId: string) => void;
-  onAbrirMeta: (metaId: string) => void;
-}> = ({ codigoIbge, papel, onAbrirCaso, onAbrirMeta }) => {
-  const { dados } = useArrecadacao<Investigacoes>('investigacoes', { codigo_base: codigoIbge });
+export const ListaCasos: React.FC<ListaCasosProps> = ({
+  casos,
+  papel,
+  onAbrirCaso,
+  onAbrirMeta,
+}) => {
   const { conhecidas } = useEstadoMetas();
   const metaDoCaso = useMetaDoCaso();
-  const casos = casosDaGestao(dados, metaDoCaso);
   if (casos.length === 0) return null;
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-slate-900">Onde a arrecadação pode melhorar</h3>
-      <p className="mt-0.5 text-xs text-slate-600">
+      <h3
+        className={
+          papel === 'PASTA' ? 'text-lg font-bold text-slate-900' : 'text-sm font-semibold text-slate-900'
+        }
+      >
+        Onde a arrecadação pode melhorar
+      </h3>
+      <p className={`mt-0.5 text-slate-600 ${papel === 'PASTA' ? 'text-sm' : 'text-xs'}`}>
         Casos em estudo no módulo de Arrecadação. São perguntas a responder, e não falhas
         provadas, até a equipe confirmar a causa.
       </p>
@@ -122,7 +133,7 @@ export const CasosEmGestao: React.FC<{
               <button
                 type="button"
                 onClick={() => onAbrirCaso(caso.id)}
-                className="text-left font-medium text-teal-800 underline"
+                className="min-h-11 sm:min-h-0 text-left text-base sm:text-sm font-medium text-teal-800 underline"
               >
                 {caso.titulo}
               </button>{' '}
@@ -141,7 +152,7 @@ export const CasosEmGestao: React.FC<{
                   Os números não mostram problema. É só uma pergunta.
                 </p>
               )}
-              {caso.situacao !== 'descartado' && (
+              {papel === 'PREFEITA' && caso.situacao !== 'descartado' && (
                 <p className="mt-0.5 text-xs text-slate-600">Próximo passo: {caso.proximo_passo}</p>
               )}
               {conhecidas && (
@@ -178,4 +189,13 @@ export const CasosEmGestao: React.FC<{
       </ul>
     </div>
   );
+};
+
+export const CasosEmGestao: React.FC<Omit<ListaCasosProps, 'casos'> & { codigoIbge: string }> = ({
+  codigoIbge,
+  ...lista
+}) => {
+  const { dados } = useArrecadacao<Investigacoes>('investigacoes', { codigo_base: codigoIbge });
+  const metaDoCaso = useMetaDoCaso();
+  return <ListaCasos {...lista} casos={casosDaGestao(dados, metaDoCaso)} />;
 };

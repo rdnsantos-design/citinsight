@@ -94,6 +94,9 @@ export interface IndicadorParaProposta {
   unidade: string;
   valor: number;
   ano: string;
+  sentido?: 'maior_melhor' | 'menor_melhor';
+  /** Meta publicada para este número. */
+  meta?: { texto: string; valor: number } | null;
   fonte: string;
   comparacao: {
     grupo: string;

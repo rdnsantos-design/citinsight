@@ -12,6 +12,8 @@ const ENDERECOS: [string, Rota][] = [
   ['/pastas', { secao: 'pastas' }],
   ['/pastas/indicadores', { secao: 'pastas', aba: 'indicadores' }],
   ['/pastas/SEFAZ', { secao: 'pastas', pasta: 'SEFAZ' }],
+  ['/pastas/SEFAZ?aba=arvore', { secao: 'pastas', pasta: 'SEFAZ', abaPasta: 'arvore' }],
+  ['/pastas/SES?aba=comparar', { secao: 'pastas', pasta: 'SES', abaPasta: 'comparar' }],
   ['/metas', { secao: 'pastas', aba: 'metas' }],
   ['/metas?pasta=SED', { secao: 'pastas', aba: 'metas', filtro: 'SED' }],
   ['/rankings', { secao: 'indices' }],

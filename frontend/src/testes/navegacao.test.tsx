@@ -1,10 +1,13 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import App from '../App';
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
 import * as leitura from '../utils/leituraPasta';
 
 afterEach(() => vi.restoreAllMocks());
+
+// O jsdom não rola a página.
+Element.prototype.scrollIntoView = () => undefined;
 
 const abrir = (endereco: string) => {
   window.history.replaceState(null, '', endereco);
@@ -71,4 +74,19 @@ test('a lista de Pastas filtra por situação e abre a página da Pasta', async 
   fireEvent.click(await screen.findByRole('button', { name: /^Sem número atual/ }));
   fireEvent.click(await screen.findByRole('button', { name: /^SECOM,/ }));
   expect(window.location.pathname).toBe('/pastas/SECOM');
+});
+
+test('a página da Pasta abre no Resumo, e o endereço antigo da comparação segue valendo', async () => {
+  abrir('/pastas/SES');
+  expect((await screen.findByRole('tab', { selected: true })).textContent).toBe('Resumo');
+  // Sem servidor, a tela não escolhe um próximo passo que pode estar errado.
+  expect(await screen.findByText(/o próximo passo não aparece/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('tab', { name: 'Indicadores' }));
+  expect(window.location.search).toBe('?aba=arvore');
+  cleanup();
+
+  abrir('/pastas/SES?aba=comparar');
+  expect((await screen.findByRole('tab', { selected: true })).textContent).toBe('Indicadores');
+  expect(await screen.findByLabelText('Procurar um indicador')).toBeTruthy();
+  expect(screen.getAllByText('Comparar com').length).toBeGreaterThan(0);
 });

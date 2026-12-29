@@ -8,6 +8,7 @@ import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
  * Endereço publicado não muda: alguém pode ter guardado o link.
  */
 
+/** Sem aba, é o Resumo. `arvore` é a aba Indicadores; `comparar` abre nela a comparação por cidade. */
 export const ABAS_PASTA = ['arvore', 'comparar', 'consultor', 'metas'] as const;
 export type AbaPasta = (typeof ABAS_PASTA)[number];
 

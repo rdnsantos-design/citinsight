@@ -16,6 +16,8 @@ export interface DadoDesatualizado {
   chaves: string[];
   motivo: string;
   comoResolver: string;
+  /** Título do próximo passo da Pasta, quando é ela quem confere o número. */
+  tarefa?: string;
   alternativa: string | null;
 }
 
