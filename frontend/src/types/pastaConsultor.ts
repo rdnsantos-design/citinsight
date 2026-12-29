@@ -63,6 +63,8 @@ export interface OkrSugerido {
 }
 
 export interface PastaConsultorData {
+  /** Posição na lista de Pastas calibradas. Sem ela, a Pasta vai para o fim, por ordem de sigla. */
+  ordem?: number;
   pastaSigla: string; // Ex: "SAMA", "SES", "SED"
   pastaNome: string;
   versaoSchema: string; // Ex: "1.0.0"
@@ -82,4 +84,6 @@ export interface PastaConsultorData {
   playbook: PlaybookEixo[];
   benchmarking: BenchmarkCidade[];
   okrsSugeridos: OkrSugerido[];
+  /** Por id da matriz IPA, os termos (sem acento, em minúsculas) que ligam um indicador dos índices a ela. */
+  termosIpa?: Record<string, string[]>;
 }

@@ -1,17 +1,13 @@
 import type { IpaItem, PastaConsultorData } from '../../types/pastaConsultor';
-import { samaConsultorData } from './samaConsultorData';
-import { sedConsultorData } from './sedConsultorData';
-import { seinfraConsultorData } from './seinfraConsultorData';
-import { sesConsultorData } from './sesConsultorData';
-import { sitecConsultorData } from './sitecConsultorData';
 
-export const CONSULTORES_POR_PASTA: Record<string, PastaConsultorData> = {
-  SAMA: samaConsultorData,
-  SES: sesConsultorData,
-  SED: sedConsultorData,
-  SEINFRA: seinfraConsultorData,
-  SITEC: sitecConsultorData,
-};
+/** Cada Pasta calibrada tem o próprio arquivo, `<sigla>ConsultorData.ts`: basta criá-lo para ela aparecer. */
+const consultores = Object.values(
+  import.meta.glob<PastaConsultorData>('./*ConsultorData.ts', { eager: true, import: 'consultor' })
+).sort((a, b) => (a.ordem ?? Infinity) - (b.ordem ?? Infinity) || a.pastaSigla.localeCompare(b.pastaSigla));
+
+export const CONSULTORES_POR_PASTA: Record<string, PastaConsultorData> = Object.fromEntries(
+  consultores.map((consultor) => [consultor.pastaSigla, consultor])
+);
 
 export const PASTAS_COM_CONSULTOR = Object.keys(CONSULTORES_POR_PASTA);
 
@@ -24,111 +20,6 @@ function normalizarTexto(valor: string): string {
     .replace(/\s+/g, ' ')
     .trim();
 }
-
-const REGRAS_CORRESPONDENCIA_IPA: Record<string, Record<string, string[]>> = {
-  SAMA: {
-    'sama-residuos-solidos': ['coleta', 'residuo', 'residuos', 'saneamento'],
-    'sama-reciclagem-organicos': ['recicla', 'plastico', 'organico', 'compostagem'],
-    'sama-areas-verdes': [
-      'areas verdes',
-      'arboriz',
-      'meio ambiente',
-      'parques',
-      'vegetacao',
-      'protecao natural',
-      'agricultura urbana',
-      'verde e azul',
-    ],
-    'sama-emissoes-gee': ['emiss', 'co2', 'efeito estufa', 'gee', 'clima', 'vulnerabilidade climatica'],
-    'sama-licenciamento-ambiental': ['licenciamento', 'maquina publica'],
-    'sama-iamb-conformidade': ['i-amb', 'iegm'],
-  },
-  SES: {
-    'ses-acesso-saude-aps': [
-      'acesso a saude',
-      'atencao basica',
-      'atencao primaria',
-      'csap',
-      'leitos',
-      'medicos',
-      'enfermagem',
-      'nutricao e cuidados medicos',
-    ],
-    'ses-vacinacao-imunizacao': ['vacin', 'imuniz', 'poliomielite'],
-    'ses-qualidade-saude': [
-      'qualidade da saude',
-      'dgm 2024',
-      'area saude',
-      'saude e bem-estar',
-      'expectativa de vida',
-    ],
-    'ses-prontuario-eletronico': ['prontuario'],
-    'ses-mortalidade-dcnt': ['dcnt', 'doencas cronicas', 'cronicas nao transmissiveis'],
-    'ses-mortalidade-infantil-prenatal': ['mortalidade infantil', 'criancas 5 anos', 'pre-natal'],
-    'ses-isaude-iegm': ['i-saude', 'iegm'],
-  },
-  SED: {
-    'sed-acesso-educacao-creche': [
-      'acesso a educacao',
-      'creche',
-      'educacao infantil',
-      'vagas licenciadas',
-      'matriculada em escolas',
-    ],
-    'sed-capital-humano-em': [
-      'capital humano',
-      'ensino medio',
-      'ensino superior',
-      'abandono no ensino medio',
-      'evasao no ensino medio',
-      'distorcao idade-serie',
-      'reprovacao escolar',
-    ],
-    'sed-ideb-qualidade': [
-      'qualidade da educacao',
-      'ideb',
-      'area educacao',
-      'conhecimento basico',
-      'enem',
-      'alunos por turma',
-      'estudante professor',
-      'abandono no ensino fundamental',
-    ],
-    'sed-conectividade-escolas': ['internet banda larga', 'dispositivos digitais'],
-    'sed-pre-escola-4-5': ['pre-escola'],
-    'sed-ieduc-iegm': ['i-educ', 'iegm'],
-  },
-  SEINFRA: {
-    'seinfra-iluminacao-publica': ['iluminacao', 'lampada', 'led', 'energia'],
-    'seinfra-asfalto-pavimentacao': ['asfalto', 'paviment', 'infraestrutura', 'vias', 'calcada'],
-    'seinfra-drenagem-boca-lobo': ['drenagem', 'boca de lobo', 'erosao', 'alagamento', 'macrodrenagem'],
-    'seinfra-patrolamento-saibramento': ['patrolamento', 'saibramento', 'zeladoria'],
-  },
-  SITEC: {
-    'sitec-telecomunicacoes-conectividade': [
-      'telecomunicacoes',
-      'banda larga',
-      '5g',
-      '4g',
-      'fibra',
-      'conectividade',
-      'internet',
-      'anatel',
-      'scm',
-      'smp',
-    ],
-    'sitec-servicos-publicos-digitais': [
-      'servicos publicos digitais',
-      'governo digital',
-      'protocolo',
-      'digitaliz',
-      'transformacao digital',
-      'dados abertos',
-      'cidades inteligentes',
-    ],
-    'sitec-governanca-ti-igovti': ['i-govti', 'governanca de ti', 'iegm', 'seguranca da informacao'],
-  },
-};
 
 /**
  * Busca o enquadramento IPA calibrado (Eixo Y, Eixo X e Quadrante) em CONSULTORES_POR_PASTA
@@ -163,7 +54,7 @@ export function encontrarIpaItemParaIndicador(
     if (direto) return direto;
 
     // 2. Correspondência semântica auditada por termos-chave da Pasta
-    const regras = REGRAS_CORRESPONDENCIA_IPA[sigla];
+    const regras = consultor.termosIpa;
     if (regras) {
       for (const ipa of consultor.matrizIpa) {
         const termos = regras[ipa.id];

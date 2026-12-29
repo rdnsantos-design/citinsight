@@ -69,7 +69,7 @@ import { BOTAO } from '../prefeita/estilos';
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
 
-const PASTAS_COM_PLAYBOOK_DOCUMENTAL = new Set(['SAMA', 'SED', 'SEINFRA', 'SES', 'SITEC']);
+const { fichas: FICHAS_POR_PASTA, documentos: PASTAS_COM_DOCUMENTO } = __BASE_DAS_PASTAS__;
 
 export interface LowPolyAssistantProps {
   pastaSigla?: string | null;
@@ -200,14 +200,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     const consultor = CONSULTORES_POR_PASTA[siglaPastaNorm] ?? null;
     const ouvidoria = getResumoOuvidoriaPorPasta(siglaPastaNorm);
     const okrsPasta = okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaPastaNorm);
-    const temPlaybook = PASTAS_COM_PLAYBOOK_DOCUMENTAL.has(siglaPastaNorm);
     return {
       sigla: siglaPastaNorm,
       nome: pastaInfo.nome,
       consultor,
       ouvidoria,
       okrsPasta,
-      temPlaybook,
+      temBiblioteca: Boolean(FICHAS_POR_PASTA[siglaPastaNorm]),
     };
   }, [siglaPastaNorm, okrs]);
 
@@ -424,7 +423,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       const consultor = CONSULTORES_POR_PASTA[siglaAlvo] ?? null;
       const ouvPasta = getResumoOuvidoriaPorPasta(siglaAlvo);
       const okrsPasta = okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaAlvo);
-      const docConhecimento = PASTAS_COM_PLAYBOOK_DOCUMENTAL.has(siglaAlvo)
+      const docConhecimento = PASTAS_COM_DOCUMENTO.includes(siglaAlvo)
         ? `docs/knowledge/${siglaAlvo.toLowerCase()}.md`
         : null;
 
@@ -506,10 +505,14 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         ouvPasta.volumePrimeiroDespacho !== null
           ? `Na Ouvidoria 2025, a Pasta ${siglaAlvo} registrou ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · recortePorBairro: null).`
           : `A Pasta ${siglaAlvo} não possui registro nominal separado na Ouvidoria 2025 (null).`;
+      const totalFichas = FICHAS_POR_PASTA[siglaAlvo];
+      const base = totalFichas
+        ? `a biblioteca desta Pasta tem ${totalFichas} fichas com fonte, mas elas só respondem a perguntas com o servidor e a inteligência artificial disponíveis.`
+        : 'esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental em docs/knowledge (status: null).';
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Especialista da Pasta ${siglaAlvo}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental em docs/knowledge (status: null). ${linhaOuv} OKRs ativos da Pasta: ${lerEstadoMetas().conhecidas ? okrsPasta.length : 'ainda não carregados'}.`,
+        resposta: `Especialista da Pasta ${siglaAlvo}: ${base} ${linhaOuv} OKRs ativos da Pasta: ${lerEstadoMetas().conhecidas ? okrsPasta.length : 'ainda não carregados'}.`,
         fontesUsadas: ['Ouvidoria 2025 (Joinville)', 'Catálogo de Pastas CitInsight'],
       };
     }
@@ -697,7 +700,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                   {modoHeaderLlm ? 'Consultor IA' : 'Dados oficiais'}
                 </span>
                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
-                  {contextoPastaAtual?.temPlaybook ? 'Com biblioteca da Pasta' : 'Base oficial da Pasta'}
+                  {contextoPastaAtual?.temBiblioteca ? 'Com biblioteca da Pasta' : 'Base oficial da Pasta'}
                 </span>
                 {!ehJoinville && (
                   <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">

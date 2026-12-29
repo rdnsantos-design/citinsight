@@ -5,7 +5,8 @@ import { coberturaDaPasta } from './cobertura';
 const COBERTURA_SAMA = coberturaDaPasta('SAMA');
 const SEM_PAINEL_SAMA = `${COBERTURA_SAMA.semDado} / ${COBERTURA_SAMA.totalIndicadores}`;
 
-export const samaConsultorData: PastaConsultorData = {
+export const consultor: PastaConsultorData = {
+  ordem: 1,
   pastaSigla: 'SAMA',
   pastaNome: 'Pasta de Agricultura e Meio Ambiente',
   versaoSchema: '1.0.0',
@@ -214,4 +215,21 @@ export const samaConsultorData: PastaConsultorData = {
       ],
     },
   ],
+  termosIpa: {
+    'sama-residuos-solidos': ['coleta', 'residuo', 'residuos', 'saneamento'],
+    'sama-reciclagem-organicos': ['recicla', 'plastico', 'organico', 'compostagem'],
+    'sama-areas-verdes': [
+      'areas verdes',
+      'arboriz',
+      'meio ambiente',
+      'parques',
+      'vegetacao',
+      'protecao natural',
+      'agricultura urbana',
+      'verde e azul',
+    ],
+    'sama-emissoes-gee': ['emiss', 'co2', 'efeito estufa', 'gee', 'clima', 'vulnerabilidade climatica'],
+    'sama-licenciamento-ambiental': ['licenciamento', 'maquina publica'],
+    'sama-iamb-conformidade': ['i-amb', 'iegm'],
+  },
 };
