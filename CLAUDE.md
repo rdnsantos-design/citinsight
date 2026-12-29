@@ -83,7 +83,7 @@ npm run build
 - `frontend/src/utils/prioridadeScore.ts`: Score de Prioridade.
 - `frontend/src/data/consultores/`: `CONSULTORES_POR_PASTA`, a calibragem por Pasta.
 - `docs/knowledge/biblioteca/<pasta>/`: fichas com fonte e link, lidas por `backend/services/biblioteca.py`. Modelo e regras no `README.md` da pasta. Só fontes públicas.
-- `docs/knowledge/indicadores/<pasta>.json`: indicadores medidos que a IA usa para propor OKRs (`backend/services/proposta_okr.py`). Hoje há SED, SES, SAMA, CAJ, SEPROT, SAS e SEINFRA. Os que têm comparação com outras cidades também entram no semáforo (`indicadores_pasta.py` lê, `visao_prefeita.py` soma). Regras no `README.md` da pasta. O histórico das medições fica na tabela `okr_historico`.
+- `docs/knowledge/indicadores/<pasta>.json`: indicadores medidos que a IA usa para propor OKRs (`backend/services/proposta_okr.py`). Hoje há SED, SES, SAMA, CAJ, SEPROT, SAS, SEINFRA e SEFAZ. Os que têm comparação com outras cidades também entram no semáforo (`indicadores_pasta.py` lê, `visao_prefeita.py` soma). Regras no `README.md` da pasta. O histórico das medições fica na tabela `okr_historico`.
 - `frontend/src/data/dadosOficiaisRecentes.{json,ts}`: dados oficiais mais novos que os dos índices (SINISA, Censo, Registro Civil, Inep, DataSUS, APS e Renaest), nas telas do IDGM, CSC, IPS e IGMA e na comparação da Pasta. Os do IGMA são refeitos por `backend/scripts/gerar_indicadores_igma_fonte.py`. `naoComparavel` mostra os valores sem posição nem mediana (acidentes de trânsito, que cada estado registra de um jeito). Não são notas do índice e não entram em semáforo nem prioridade. Fontes em `docs/dados/dados-recentes.md`.
 - `backend/data/dados_desatualizados.json`: lista única dos dados desatualizados, lida pelo servidor (`services/dados_desatualizados.py`) e pelas telas (`data/dadosDesatualizados.ts`). `CONGELADO` segue visível com marca, fora do semáforo, e o servidor recusa proposta, meta, prioridade e cobrança ligadas a ele; `SUBSTITUIDO` só avisa que o índice ainda usa o número antigo. As `chaves` são ids da árvore, dos indicadores da Pasta, das prioridades do ano ou `<índice>:<nome>` do comparativo. Para descongelar, atualizar o dado e tirar o item. Marca e símbolo em `components/dados/DadoDesatualizado.tsx`; página única em `views/DadosDesatualizadosView.tsx`.
 - `docs/arrecadacao/`: análise, plano por sprint e critérios de aceite do módulo de Arrecadação.
@@ -130,13 +130,14 @@ npm run build
 - **Score de Prioridade:** 45% Performance / 30% IPA / 25% Ouvidoria; vira 60/40 quando a Ouvidoria é `null`. Sem Performance ou IPA, o score é `null`.
 - **Assistente IA:** recebe `prioridades_contexto` (Fase 2.6), `okrs_contexto` e `comparativo_contexto` (Fase 2.7; 6 eixos de 0 a 100, preservando `null`). Recebe também prazo, responsável, avanço e resultados das metas, `semaforo_contexto` (cor e motivos) e `historico` (últimas 4 trocas).
 - **Pastas piloto calibradas (5):** SAMA, SEINFRA, SITEC, SES e SED.
+- **Consultor da SEFAZ (29/12/2026):** 14 fichas em `biblioteca/sefaz/` e uma meta possível com a IA, a dívida ativa recebida por habitante, fora do semáforo de propósito. A proposta da SEFAZ leva as regras da CP-01 (`REGRAS_ARRECADACAO`, em `proposta_okr.py`). A prova é `python3 -m backend.scripts.prova_consultor SEFAZ`. Os números das fichas de dívida ativa e de contas comparadas são conferidos em `test_consultor_sefaz.py`; os do limite de pessoal (SEFAZ-03) mudam a cada quadrimestre e são atualizados à mão. Falta a revisão das fichas pela Pasta.
 - **Eficiência do Gasto (Fase 2.8):** `frontend/src/utils/eficienciaProxy.ts` + `EficienciaGastoView.tsx`, em Comparar Cidades. Pontos de entrega (média de IDEB anos iniciais ÷ 10, atenção básica ÷ 100 e esgoto ÷ 100) por R$ 1.000 de receita/hab. Escala fixa, mesmo ano-base para todas as cidades e `null` se faltar qualquer insumo. `nota_oficial_remf` é sempre `null`. Ainda não alimenta o Assistente IA.
 - **UX:** índices em linguagem leiga, mantendo sigla e ano-base, e Radar Comparativo por temas/Pastas.
 
 ## 8. Roadmap
 
 1. **Dados oficiais para a Proxy REM-F:** receita e IDEB já conferidos. Falta conferir e carregar atenção básica e esgoto das 33 cidades da faixa (hoje `n = 10 / N = 33`).
-2. **Novos consultores:** calibrar SEFAZ em `docs/knowledge/` e em `CONSULTORES_POR_PASTA` (a CAJ tem fichas e aguarda a revisão da Pasta), para simular a reunião de colegiado completa.
+2. **Novos consultores:** SEFAZ e CAJ têm fichas e metas e aguardam a revisão das Pastas. Depois, simular a reunião de colegiado completa.
 3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
 
 ## 9. Divergências encontradas na recepção (24/12/2026)

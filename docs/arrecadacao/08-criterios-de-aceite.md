@@ -187,6 +187,20 @@ CP-01: CONFORME. Finalidade: a matriz e a separação do imposto são P1, comple
 - [x] As fichas de tecnologia não falam de receita e só geram meta de investigação, que a pessoa confirma.
 - [x] O conector da NFS-e só lê, fica desligado sem certificado e marca resposta simulada como simulada.
 - [x] Nenhuma ficha de Joinville aparece em outra cidade.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (29/12/2026).
 
 CP-01: CONFORME. Finalidade P0. ISS-H02a é E1, porque há comparação de respostas; as outras cinco são E0. Todas levam a buscar dados. CP-02: PARCIAL, faltam permissões por cidade (login) e fichas para outras cidades. CP-03: CONFORME, sem nota única e sem posição nas práticas; a comparação em condições iguais segue BLOQUEADA, com 0 de 36 combinações prontas. Detalhes em [09](09-iss05e.md).
+
+## Consultor da SEFAZ
+
+- [x] Cada ficha tem fonte, link, período e limites, e aguarda a revisão da Pasta.
+- [x] Os números da dívida ativa e da comparação das contas são refeitos por teste a partir dos dados do repositório.
+- [x] A IA propõe uma meta de dívida ativa, com ponto de partida medido e alvo a validar pela Pasta.
+- [x] A proposta não muda imposto, taxa ou alíquota nem cria desconto, e começa por descobrir a causa da alta do saldo.
+- [x] A meta foi criada, medida e acompanhada pelas telas, em cópia.
+- [x] Pergunta sem dado público recebe "não está disponível", sem estimativa.
+- [x] O semáforo da SEFAZ não muda.
+- [ ] Fichas revisadas por alguém da SEFAZ.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: PARCIAL. Finalidade P0. Evidência E1: há sinal nos números, e a causa da alta do saldo não foi confirmada em Joinville. Falta a explicação da SEFAZ e a idade das dívidas. CP-02: PARCIAL, porque só Joinville tem fichas. CP-03: NÃO APLICÁVEL, sem posição nem nota entre cidades.

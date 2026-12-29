@@ -190,6 +190,10 @@ def buscar_fichas(
 _CITACAO_REGEX = re.compile(r"\s?\[(\d{1,3}(?:\s*[,;]\s*\d{1,3})*)\]")
 
 
+# A IA às vezes cita a diretriz interna como se fosse fonte.
+_CITACAO_DE_CLAUSULA = re.compile(r"\s?\[CP-\d{2}[^\]]*\]")
+
+
 def conferir_citacoes(texto: str, fichas: list[Ficha]) -> tuple[str, list[dict[str, str | int]]]:
     """Retira do texto as citações sem ficha correspondente e lista as fichas de fato citadas."""
     usadas: set[int] = set()
@@ -200,7 +204,7 @@ def conferir_citacoes(texto: str, fichas: list[Ficha]) -> tuple[str, list[dict[s
         usadas.update(validos)
         return "".join(f" [{n}]" for n in validos)
 
-    texto_conferido = _CITACAO_REGEX.sub(_filtrar, texto)
+    texto_conferido = _CITACAO_REGEX.sub(_filtrar, _CITACAO_DE_CLAUSULA.sub("", texto))
     citacoes: list[dict[str, str | int]] = [
         {
             "numero": n,

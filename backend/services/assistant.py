@@ -1444,7 +1444,7 @@ def responder_pergunta_assistente(
         )
         if texto_llm:
             citacoes: list[dict[str, Any]] = []
-            if fichas:
+            if fichas or diretriz:
                 texto_llm, citacoes = conferir_citacoes(texto_llm, fichas)
             return {
                 "resposta": texto_llm,

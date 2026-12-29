@@ -23,6 +23,7 @@ from .assistant import (
     _sanitizar_modelo_gemini,
 )
 from .biblioteca import Ficha, buscar_fichas, carregar_fichas, fichas_para_contexto
+from .clausula_cp01 import DIRETRIZ_IA
 from .dados_desatualizados import aviso_congelado, dado_congelado
 from .indicadores_pasta import listar_indicadores
 
@@ -43,6 +44,15 @@ Regras:
 6. Proponha de 3 a 5 ações. Cada ação parte de uma ou mais fichas e informa os números delas em fichas. Toda ação precisa agir diretamente sobre o indicador: deixe de fora as fichas de outro assunto, mesmo que restem menos de 3 ações. Diga o que fazer em Joinville, e não só o que a outra cidade fez. Se as fichas mostram que Joinville já começou ou já prevê algo, escreva como concluir, acelerar ou melhorar, e não como novidade.
 7. Não invente números, prazos, custos, nomes de programas nem resultados. Número de ficha não aparece no texto, só no campo fichas. Escreva decimais com vírgula.
 8. Não proponha cronograma, tarefas detalhadas nem responsáveis: isso é feito no sistema de projetos."""
+
+# A SEFAZ cuida da arrecadação: a proposta segue a CP-01, como a conversa com o consultor.
+REGRAS_ARRECADACAO = (
+    "\n\nRegras a mais para esta Pasta:\n"
+    "9. Não proponha mudar imposto, taxa ou alíquota nem criar desconto, anistia ou isenção. Proponha melhorar o "
+    "trabalho da Prefeitura: processo, ferramenta, treinamento e informação.\n"
+    "10. Se a observação do indicador disser que a causa ainda não é conhecida, a primeira ação é descobrir a causa. "
+    "Escreva as demais como teste ou preparação, e não como decisão tomada."
+)
 
 ESQUEMA = {
     "type": "OBJECT",
@@ -161,9 +171,10 @@ def chamar_gemini_json(
     return None
 
 
-def _chamar_ia(material: dict[str, Any], ciclo: str) -> str | None:
+def _chamar_ia(material: dict[str, Any], ciclo: str, pasta_sigla: str) -> str | None:
     pedido = f"Ciclo do OKR: {ciclo}\n\nMaterial (JSON):\n{json.dumps(material, ensure_ascii=False)}"
-    return chamar_gemini_json(INSTRUCOES, pedido, ESQUEMA)
+    extra = REGRAS_ARRECADACAO + DIRETRIZ_IA if pasta_sigla.upper() == "SEFAZ" else ""
+    return chamar_gemini_json(INSTRUCOES + extra, pedido, ESQUEMA)
 
 
 _NUMERO = re.compile(r"\d+(?:[.,]\d+)*")
@@ -259,7 +270,7 @@ def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any
         "fichas": fichas_para_contexto(fichas),
     }
 
-    texto = _chamar_ia(material, ciclo)
+    texto = _chamar_ia(material, ciclo, pasta_sigla)
     if texto is None:
         raise PropostaIndisponivel(
             "A IA não respondeu agora. Tente mais tarde ou escreva o OKR à mão."

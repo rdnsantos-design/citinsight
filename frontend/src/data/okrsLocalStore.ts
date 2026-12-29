@@ -364,9 +364,9 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
       {
         id: 'kr-sefaz-2',
         descricao:
-          'Ampliar eficiência de arrecadação própria em +6% real e elevar taxa de investimento acima da mediana do porte',
+          'Aumentar a dívida ativa recebida por habitante, com alvo definido pela Pasta depois de explicar a alta do saldo em 2025',
         progressoPct: 0,
-        metaTexto: '+6% arrecadação própria',
+        metaTexto: 'Alvo a definir pela Pasta',
       },
     ],
     criadoEm: '2026-01-15T10:20:00.000Z',

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sefaz-divida-ativa-recebida",
+    "arvore": [],
+    "nome": "Dívida ativa recebida por habitante no ano",
+    "sentido": "maior_melhor",
+    "unidade": "reais por habitante",
+    "valor": 111.01,
+    "ano": "2025",
+    "fonte": "Siconfi, com contas declaradas pela Prefeitura, e população do IBGE",
+    "ficha": "SEFAZ-01",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: receber mais dívida atrasada pode ser boa cobrança ou mais gente que atrasou. A parte da dívida na receita está comparada em Arrecadação.",
+    "referencias": [
+      {
+        "texto": "São Paulo mudou o texto da carta de cobrança: a regularização em 30 dias passou de 48,46% para 52,53%",
+        "valor": null,
+        "ficha": "SEFAZ-06"
+      },
+      {
+        "texto": "Salvador reduziu os processos pela metade e recebeu 87% a mais entre 2023 e 2024. A fonte não isola a causa",
+        "valor": null,
+        "ficha": "SEFAZ-07"
+      },
+      {
+        "texto": "Joinville já tem lei de acordo para dívidas antigas na Justiça, sem reduzir o imposto original",
+        "valor": null,
+        "ficha": "SEFAZ-02"
+      },
+      {
+        "texto": "Antes de ir à Justiça, a regra nacional pede tentar acordo e protestar a dívida",
+        "valor": null,
+        "ficha": "SEFAZ-11"
+      }
+    ],
+    "observacao": "O saldo a receber cresceu 38,9% em 2025, e o motivo ainda não é conhecido: a primeira ação é explicar essa alta. O alvo é sugestão a validar pela Pasta. O valor de 2026 inclui um programa com desconto e não serve de comparação direta. Melhorar a cobrança e a informação, sem mudar imposto, taxa ou alíquota nem criar novo desconto.",
+    "medida_mensal": {
+      "descricao": "Dívida ativa recebida no mês, sem os programas de desconto",
+      "unidade": "reais"
+    }
+  }
+]

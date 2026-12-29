@@ -102,6 +102,8 @@ export interface IndicadorParaProposta {
     mediana: number;
     melhores: Array<{ cidade: string; valor: number }>;
   } | null;
+  /** Por que não há posição, quando o motivo não é a falta da medida nas outras cidades. */
+  sem_comparacao?: string;
   referencias: Array<{ texto: string; valor: number | null; ficha: string }>;
   observacao: string | null;
   /** Indicadores da árvore da Pasta que este valor ajuda a acompanhar. */
