@@ -61,7 +61,7 @@ const EVIDENCIAS: Record<ContratoCp01['evidencia'], string> = {
 };
 
 const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, cidade }) => (
-  <div className="overflow-x-auto">
+  <div className="overflow-x-auto coluna-fixa">
     <table className="w-full text-sm tabular-nums">
       <thead>
         <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -103,7 +103,7 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
       pontos abaixo da cidade do meio do país, abaixo também do estado e das cidades do mesmo porte, e sem
       mudança desde 2017. É uma triagem: estar na lista não quer dizer que a alíquota deva subir.
     </p>
-    <div className="mt-3 overflow-x-auto">
+    <div className="mt-3 overflow-x-auto coluna-fixa">
       <table className="w-full text-sm tabular-nums">
         <thead>
           <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -206,7 +206,7 @@ const TabelaSimples: React.FC<{ dados: SimplesNacional; codigoIbge: string }> = 
         Ver as {dados.cidades.length} cidades com dado
         {dados.N !== undefined && dados.N !== dados.cidades.length && `, de ${dados.N}`}
       </summary>
-      <div className="mt-2 overflow-x-auto">
+      <div className="mt-2 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -354,7 +354,7 @@ const CidadesEmEstudo: React.FC<{
   <div>
     <h4 className="text-sm font-semibold text-slate-900">Cidades em estudo para o ISS</h4>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">{dados.aviso}</p>
-    <div className="mt-2 overflow-x-auto">
+    <div className="mt-2 overflow-x-auto coluna-fixa">
       <table className="w-full text-sm tabular-nums">
         <thead>
           <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">

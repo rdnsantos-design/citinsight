@@ -238,7 +238,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
             Assuntos que os dois relatórios anuais publicam com a mesma descrição.
           </p>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto coluna-fixa">
           <table className="w-full text-sm tabular-nums">
             <thead className="text-xs text-slate-500">
               <tr>
@@ -408,7 +408,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
           <div
             role="tablist"
             aria-label="Tipo de detalhamento da Ouvidoria"
-            className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start sm:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start sm:self-auto"
           >
             {(
               [
@@ -633,7 +633,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
               <div
                 role="group"
                 aria-label="Filtrar por metas"
-                className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
               >
                 {(
                   [
@@ -704,7 +704,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto coluna-fixa">
             <table className="w-full text-left border-collapse">
               <thead className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-500">
                 <tr>

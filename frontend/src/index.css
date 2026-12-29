@@ -19,6 +19,77 @@
   h4 {
     font-family: var(--font-display);
   }
+
+  /* No celular, todo botão tem altura para o dedo. Classe de altura no botão vale mais que isto. */
+  @media (max-width: 1023px) {
+    button:not(:is(p, span, li, td, th) button) {
+      min-height: 2.25rem;
+    }
+  }
+}
+
+/* Celular e tablet: o menu fica no pé da tela até 1023px (`lg`). */
+@media (max-width: 1023px) {
+  /* Com letra menor que 16px, o iPhone aproxima a tela sozinho ao tocar no campo. */
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: 1rem;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.5rem;
+  }
+
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 0.75rem;
+  }
+}
+
+/* Tabela ou faixa de abas que continua para o lado: a borda direita some aos poucos até o fim.
+   Navegador sem `animation-timeline` mostra a borda reta, como antes. */
+@supports (animation-timeline: scroll()) {
+  @property --esmaecer {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes esmaecer-borda {
+    from,
+    90% {
+      --esmaecer: 2.5rem;
+    }
+    to {
+      --esmaecer: 0px;
+    }
+  }
+
+  @media screen and (max-width: 1023px) {
+    .overflow-x-auto,
+    .overflow-auto {
+      mask-image: linear-gradient(to left, transparent, #000 var(--esmaecer));
+      animation: esmaecer-borda linear;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+
+/* Tabela larga no celular: o nome da linha fica à vista enquanto os números rolam. */
+@media screen and (max-width: 639px) {
+  .coluna-fixa tr > :first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    max-width: 9rem;
+    white-space: normal;
+    background-color: #fff;
+  }
+
+  .coluna-fixa :is(thead, thead tr)[class*='bg-slate-50'] th:first-child {
+    background-color: #f8fafc;
+  }
 }
 
 .tabular-nums {

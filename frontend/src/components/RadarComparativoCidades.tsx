@@ -6,10 +6,12 @@ import {
   PolarRadiusAxis,
   Radar,
   RadarChart,
+  Text,
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
 import { AlertCircle, Check, Compass, RotateCcw } from 'lucide-react';
+import { useTelaEstreita } from '../hooks/useTelaEstreita';
 import {
   CIDADES_OFICIAIS_CATALOGO,
   JOINVILLE_PADRAO,
@@ -167,7 +169,29 @@ function formatarNotaPtBr(val: number | null): string {
   return val.toFixed(1).replace('.', ',');
 }
 
+/** Nome do eixo no celular: quebra em linhas para não sair da tela. */
+const NomeDoEixo: React.FC<{
+  x?: number;
+  y?: number;
+  textAnchor?: 'start' | 'middle' | 'end';
+  payload?: { value: string };
+}> = ({ x, y, textAnchor, payload }) => (
+  <Text
+    x={x}
+    y={y}
+    width={textAnchor === 'middle' ? 140 : 74}
+    textAnchor={textAnchor}
+    verticalAnchor="middle"
+    fill="#334155"
+    fontSize={11}
+    fontWeight={500}
+  >
+    {payload?.value ?? ''}
+  </Text>
+);
+
 export const RadarComparativoCidades: React.FC = () => {
+  const estreita = useTelaEstreita();
   const [modo, setModo] = useState<ModoComparacaoRadar>('porte');
   const [eixosAtivos, setEixosAtivos] = useState<EixoRadarId[]>(EIXOS_PADRAO);
 
@@ -306,7 +330,7 @@ export const RadarComparativoCidades: React.FC = () => {
           <div
             role="tablist"
             aria-label="Série de comparação do radar"
-            className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start"
           >
             <button
               type="button"
@@ -417,17 +441,22 @@ export const RadarComparativoCidades: React.FC = () => {
           ) : (
             <div className="h-[340px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <RadarChart cx="50%" cy="50%" outerRadius="72%" data={pontosComparaveis}>
+                <RadarChart
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={estreita ? '50%' : '72%'}
+                  data={pontosComparaveis}
+                >
                   <PolarGrid stroke="#e2e8f0" />
                   <PolarAngleAxis
                     dataKey="eixo"
-                    tick={{ fill: '#334155', fontSize: 11, fontWeight: 500 }}
+                    tick={estreita ? <NomeDoEixo /> : { fill: '#334155', fontSize: 11, fontWeight: 500 }}
                   />
                   <PolarRadiusAxis
                     angle={30}
                     domain={[0, 100]}
                     tickCount={5}
-                    tick={{ fill: '#64748b', fontSize: 10 }}
+                    tick={estreita ? false : { fill: '#64748b', fontSize: 10 }}
                   />
                   <Radar
                     name="Joinville/SC"
@@ -497,7 +526,7 @@ export const RadarComparativoCidades: React.FC = () => {
                     title={ponto.fonte}
                     className="px-3.5 py-2.5 flex items-center justify-between gap-3 bg-white hover:bg-slate-50/70 transition-colors"
                   >
-                    <span className="font-medium text-slate-800 truncate">
+                    <span className="font-medium text-slate-800 sm:truncate">
                       {ponto.labelCompleto}
                     </span>
                     <div className="flex items-center gap-2 font-mono tabular-nums whitespace-nowrap shrink-0">

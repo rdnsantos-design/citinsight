@@ -114,7 +114,7 @@ export const CompararArrecadacao: React.FC<Props> = ({
                 <span className="text-xs tabular-nums text-slate-500">
                   {l.posicao === null ? '' : `${l.posicao}º`}
                 </span>
-                <span className="truncate">
+                <span className="sm:truncate">
                   {l.nome} ({l.uf})
                 </span>
                 <span

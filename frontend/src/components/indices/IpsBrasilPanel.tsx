@@ -284,7 +284,7 @@ export const IpsBrasilPanel: React.FC = () => {
           </div>
 
           {/* Comparação com cidade par */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-w-full">
             <label htmlFor="ips-peer-select" className="text-xs font-medium text-slate-600 whitespace-nowrap">
               Comparar com
             </label>
@@ -565,7 +565,7 @@ export const IpsBrasilPanel: React.FC = () => {
               <div key={comp.codigo} className="space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 truncate" title={comp.nome}>
+                    <p className="text-xs font-semibold text-slate-900 sm:truncate" title={comp.nome}>
                       {comp.nome}
                     </p>
                     <p className="text-[11px] text-slate-500 truncate">

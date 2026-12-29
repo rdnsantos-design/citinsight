@@ -142,7 +142,7 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
           role="dialog"
           aria-label="Selecionar Cidade Referência"
           className={`absolute top-full z-50 rounded-xl border border-slate-200 bg-white shadow-xl ${
-            variant === 'menu' ? 'left-0 w-[min(80vw,420px)]' : 'right-0 mt-2 w-[min(92vw,420px)]'
+            variant === 'menu' ? 'left-0 w-[min(80vw,420px)]' : 'left-0 sm:left-auto sm:right-0 mt-2 w-[calc(100vw-2rem)] sm:w-[420px]'
           }`}
         >
           {/* Busca */}

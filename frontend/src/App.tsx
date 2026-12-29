@@ -255,12 +255,15 @@ function AppShell() {
         <header className="print:hidden sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <nav aria-label="Caminho de navegação" className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-500 whitespace-nowrap shrink-0">
+              <span className={`text-slate-500 whitespace-nowrap shrink-0 ${trilha.length > 1 ? 'max-sm:hidden' : ''}`}>
                 {cidadeAtiva.nome}
               </span>
-              {trilha.map((passo) => (
+              {trilha.map((passo, i) => (
                 <Fragment key={passo.nome}>
-                  <span aria-hidden="true" className="text-slate-300">
+                  <span
+                    aria-hidden="true"
+                    className={`text-slate-300 ${i === 0 && trilha.length > 1 ? 'max-sm:hidden' : ''}`}
+                  >
                     /
                   </span>
                   {passo.para ? (
@@ -438,7 +441,7 @@ function AppShell() {
                     onClick={() =>
                       navegar({ secao: 'benchmarking', aba: tab.id }, { manterRolagem: true })
                     }
-                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+                    className={`max-lg:min-h-10 px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
                       (rota.aba ?? 'nacional') === tab.id
                         ? 'bg-teal-50 border-teal-300 text-teal-900'
                         : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -494,7 +497,7 @@ function AppShell() {
                     key={tab.id}
                     type="button"
                     onClick={() => navegar({ secao: 'tecnico', aba: tab.id }, { manterRolagem: true })}
-                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+                    className={`max-lg:min-h-10 px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
                       (rota.aba ?? 'relatorio') === tab.id
                         ? 'bg-teal-50 border-teal-300 text-teal-900'
                         : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'

@@ -32,7 +32,7 @@ export const EconomiaArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({
           maior valor, menos onde está escrito que a ordem vai do menor para o maior. Nenhuma das duas
           diz o que é bom ou ruim. O IBGE publica o PIB com cerca de dois anos de atraso.
         </p>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto coluna-fixa">
           <table className="w-full text-sm tabular-nums whitespace-nowrap">
             <thead>
               <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -84,7 +84,7 @@ export const EconomiaArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({
           <h2 className="text-base font-semibold text-slate-900">
             Estabelecimentos e pessoas ocupadas em {cidade.nome}
           </h2>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 overflow-x-auto coluna-fixa">
             <table className="w-full max-w-xl text-sm tabular-nums">
               <thead>
                 <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">

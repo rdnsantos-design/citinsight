@@ -73,7 +73,7 @@ export const QualidadeArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
         <p className="mt-0.5 text-xs text-slate-500">
           {dados.grupo.descricao}: {dados.grupo.total} cidades.
         </p>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto coluna-fixa">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs text-slate-500">

@@ -686,12 +686,12 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                 key={`${bench.cidade}-${bench.uf}`}
                 className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-1.5"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-900">
                     {bench.cidade}/{bench.uf}
                   </span>
                   {bench.fonte && (
-                    <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-600 whitespace-nowrap">
+                    <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-600">
                       {bench.fonte}
                     </span>
                   )}

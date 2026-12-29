@@ -65,7 +65,7 @@ const VALORES: { id: BaseValor; nome: string }[] = [
 ];
 
 function classeBotao(ativo: boolean): string {
-  return `px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+  return `max-lg:min-h-10 px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
     ativo
       ? 'bg-teal-50 border-teal-300 text-teal-900'
       : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'

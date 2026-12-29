@@ -648,7 +648,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                     <div
                       role="tablist"
                       aria-label="Filtrar indicadores por torre"
-                      className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                      className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
                     >
                       {(
                         [
@@ -676,7 +676,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                   </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto coluna-fixa">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600">

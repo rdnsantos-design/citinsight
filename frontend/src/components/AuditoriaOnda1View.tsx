@@ -278,7 +278,7 @@ export const AuditoriaOnda1View: React.FC<AuditoriaOnda1ViewProps> = ({
           <div
             role="tablist"
             aria-label="Filtrar indicadores por confiança amostral"
-            className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto overflow-x-auto"
+            className="inline-flex flex-wrap lg:flex-nowrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto lg:overflow-x-auto"
           >
             {(
               [

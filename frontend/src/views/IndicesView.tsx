@@ -225,7 +225,7 @@ export const IndicesView: React.FC<IndicesViewProps> = ({
                 role="tab"
                 aria-selected={ativa}
                 onClick={() => onMudarAba(aba.id)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
+                className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors max-sm:text-left sm:whitespace-nowrap sm:shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
                   ativa
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -254,7 +254,7 @@ export const IndicesView: React.FC<IndicesViewProps> = ({
             <div
               role="tablist"
               aria-label="Visões da matriz de sobreposição"
-              className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
             >
               {(
                 [

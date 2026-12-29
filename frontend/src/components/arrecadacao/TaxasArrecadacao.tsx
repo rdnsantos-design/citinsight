@@ -39,7 +39,7 @@ export const TaxasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ fi
         Por isso, a posição em taxas de serviço não mostra quem cobra bem ou mal.
       </p>
 
-      <div className="mt-4 overflow-x-auto">
+      <div className="mt-4 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">

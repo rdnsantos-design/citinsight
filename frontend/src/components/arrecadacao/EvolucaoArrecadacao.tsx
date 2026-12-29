@@ -209,7 +209,7 @@ export const EvolucaoArrecadacao: React.FC<Props> = ({
           <p className="mt-0.5 text-xs text-slate-500">
             {dados.grupo.descricao}. Valores {rotuloPrecos}.
           </p>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 overflow-x-auto coluna-fixa">
             <table className="w-full text-sm tabular-nums whitespace-nowrap">
               <thead>
                 <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
