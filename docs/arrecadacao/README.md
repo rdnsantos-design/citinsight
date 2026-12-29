@@ -15,7 +15,8 @@ O propósito do módulo está na [Cláusula Pétrea CP-01](../governance/README.
 | [05 Funcionalidades e dados](05-matriz-funcionalidades-dados.md) | O que dá para construir com o dado que existe hoje |
 | [06 Decisões técnicas](06-decisoes-tecnicas.md) | Escolhas, motivo e situação de cada uma |
 | [07 Dúvidas e dependências](07-duvidas-e-dependencias.md) | Divergências encontradas e quem precisa decidir |
-| [08 Critérios de aceite](08-criterios-de-aceite.md) | Como saber que a S0 e a S1 terminaram |
+| [08 Critérios de aceite](08-criterios-de-aceite.md) | Como saber que cada entrega terminou |
+| [09 Rodada ISS05E](09-iss05e.md) | O que o pedido de 28/12/2026 exigia, o que foi feito e o que falta |
 
 ## Regras que valem em todos os documentos
 

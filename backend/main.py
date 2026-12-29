@@ -43,6 +43,7 @@ from .acompanhamento import router as acompanhamento_router
 from .achados import router as achados_router
 from .arrecadacao_investigacoes import casos_para_ia
 from .arrecadacao_posicao import router as arrecadacao_router
+from .arrecadacao_praticas import governanca_ti_para_ia
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router
 from .metas import router as metas_router
@@ -2078,6 +2079,11 @@ def conversar_assistente(
                 casos_para_ia(db, payload.cidade_ibge)
                 if (payload.pasta_sigla or "SEFAZ").upper() == "SEFAZ"
                 and trata_de_arrecadacao(payload.pergunta, (payload.pasta_sigla or "").upper())
+                else None
+            ),
+            governanca_ti=(
+                governanca_ti_para_ia(payload.cidade_ibge)
+                if (payload.pasta_sigla or "").upper() in ("SITEC", "SAP", "SECOM")
                 else None
             ),
             permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),

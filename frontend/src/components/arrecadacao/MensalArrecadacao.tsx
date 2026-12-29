@@ -23,6 +23,7 @@ import {
   SemResposta,
   Selecao,
   TRIBUTOS,
+  dataBr,
   milhoes,
   percentual,
   periodoAte,
@@ -253,6 +254,24 @@ export const MensalArrecadacao: React.FC<Props> = ({ filtros, tributo, onMudarTr
               </p>
             )}
             {tributo === 'IRRF' && <p>{EXPLICACAO_IRRF}</p>}
+            {(dados.eventos ?? []).length > 0 && (
+              <div className="pt-2">
+                <p className="font-medium text-slate-900">O que muda a leitura de 2026</p>
+                <ul className="mt-1 list-disc pl-5 space-y-1">
+                  {dados.eventos?.map((e) => (
+                    <li key={e.inicio + e.texto}>
+                      {e.fim
+                        ? `De ${dataBr(e.inicio)} a ${dataBr(e.fim)}`
+                        : `Desde ${dataBr(e.inicio)}`}
+                      : {e.texto}{' '}
+                      <a href={e.url} target="_blank" rel="noreferrer" className="underline">
+                        {e.fonte}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
 

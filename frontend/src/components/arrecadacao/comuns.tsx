@@ -10,6 +10,9 @@ import type {
 
 export const CARTAO = 'bg-white border border-slate-200 rounded-xl p-5';
 
+/** Os casos e as fichas foram escritos só para esta cidade. */
+export const CIDADE_COM_CASOS = '4209102';
+
 export const EXPLICACAO_IRRF =
   'O imposto de renda retido vem, em boa parte, da folha da própria Prefeitura. Ele não mede se a cidade é competitiva para empresas.';
 

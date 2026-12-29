@@ -95,7 +95,7 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
 
     def test_todo_caso_tem_numeros_e_fonte_dos_caminhos(self) -> None:
         dados = self._get("investigacoes")
-        self.assertEqual(len(dados["casos"]), 7)
+        self.assertEqual(len(dados["casos"]), 13)
         for caso in dados["casos"]:
             with self.subTest(caso["id"]):
                 self.assertTrue(caso["numeros"])
@@ -257,7 +257,7 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
     def test_ia_da_sefaz_recebe_os_casos_sem_a_meta(self) -> None:
         with self.Sessao() as db:
             casos = casos_para_ia(db)
-        self.assertEqual(len(casos["casos"]), 7)
+        self.assertEqual(len(casos["casos"]), 13)
         self.assertTrue(all("meta" not in c for c in casos["casos"]))
         self.assertEqual(len(casos["simples_nacional"]["cidades"]), 33)
 

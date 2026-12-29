@@ -22,10 +22,12 @@ import { Etiqueta, moeda, percentual } from './comuns';
 export const PASTA_ARRECADACAO = 'SEFAZ';
 
 /** Liga o caso à meta: fica gravado como o indicador de origem dela. */
-export const nomeDaInvestigacao = (caso: CasoArrecadacao) => `Investigação: ${caso.titulo}`;
+type OrigemDaMeta = Pick<CasoArrecadacao, 'titulo' | 'situacao'>;
+
+export const nomeDaInvestigacao = (caso: OrigemDaMeta) => `Investigação: ${caso.titulo}`;
 
 /** Com a causa confirmada, a meta nova já não é de investigar, e sim de melhorar. */
-export const nomeDaMeta = (caso: CasoArrecadacao) =>
+export const nomeDaMeta = (caso: OrigemDaMeta) =>
   caso.situacao === 'causa_confirmada' ? `Melhoria: ${caso.titulo}` : nomeDaInvestigacao(caso);
 
 export function valorDoNumero(
@@ -40,15 +42,16 @@ export function valorDoNumero(
 // O número que dá nome ao caso, quando não é o primeiro da lista.
 const NUMERO_DO_RESUMO: Record<string, string> = { iss: 'ISS por empresa, de todos os setores' };
 
-/** O número principal do caso em uma frase. */
+/** O número principal do caso em uma frase ou, nas linhas de investigação, o que já se sabe. */
 export function numeroPrincipal(caso: CasoArrecadacao): string {
+  if (caso.sinal) return caso.sinal.replace(/\.$/, '');
   const n = caso.numeros.find((x) => x.nome === NUMERO_DO_RESUMO[caso.id]) ?? caso.numeros[0];
   if (!n) return 'Sem dado';
   return `${n.nome} (${n.ano}): ${valorDoNumero(n.unidade, n.valor)}, contra ${valorDoNumero(n.unidade, n.mediana)} na mediana (${n.n} de ${n.N} cidades)`;
 }
 
 /** A meta da etapa atual do caso ou, se ela ainda não existe, a da investigação. Lida com a lista sempre atual. */
-export function useMetaDoCaso(): (caso: CasoArrecadacao) => OkrSalvoPasta | null {
+export function useMetaDoCaso(): (caso: OrigemDaMeta) => OkrSalvoPasta | null {
   const [okrs, setOkrs] = useState(carregarOkrs);
   useEffect(() => {
     const atualizar = () => setOkrs(carregarOkrs());
@@ -89,6 +92,8 @@ export const CasosEmGestao: React.FC<{
   const casos = (dados?.casos ?? []).filter(
     (c) =>
       c.cp01?.finalidade === 'P0' &&
+      // A linha de investigação já está no caso principal: só entra quando há trabalho nela.
+      (!c.parte_de || Boolean(c.achados?.length) || metaDoCaso(c) !== null) &&
       // Descartado pela equipe continua à vista: a prefeita precisa saber como terminou.
       (c.situacao !== 'descartado' || Boolean(c.achados?.length))
   );

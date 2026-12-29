@@ -18,8 +18,10 @@ import {
   type TributoMatriz,
   type UnidadeMatriz,
 } from '../../services/arrecadacaoApi';
+import { LeiturasDoIss } from './LeiturasDoIss';
 import {
   CARTAO,
+  CIDADE_COM_CASOS,
   RodapeFontes,
   SemResposta,
   Selecao,
@@ -32,8 +34,6 @@ import {
 type Modo = 'registradas' | 'pagadores' | 'mesmas_regras';
 type Ordem = 'unidade' | 'habitante';
 
-// Joinville é a única cidade com casos escritos em Investigações.
-const CIDADE_COM_CASOS = '4209102';
 const TRIBUTOS_DA_MATRIZ: { id: TributoMatriz; nome: string }[] = [
   { id: 'ISS', nome: 'ISS' },
   { id: 'IPTU', nome: 'IPTU' },
@@ -527,6 +527,11 @@ const FaltaParaComparar: React.FC<{
             </p>
           ))}
       </section>
+      {modo === 'mesmas_regras' && dados.leituras && (
+        <section className={CARTAO}>
+          <LeiturasDoIss dados={dados} />
+        </section>
+      )}
       <RodapeFontes fontes={dados.fontes} />
     </div>
   );

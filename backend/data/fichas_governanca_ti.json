@@ -1,0 +1,191 @@
+{
+ "cidade": "4209102",
+ "escrito_em": "2026-12-29",
+ "fichas": [
+  {
+   "id": "TI-H06",
+   "titulo": "Cidadão não consegue acompanhar o pedido de informação",
+   "perguntas": [
+    "M07Q02320"
+   ],
+   "pasta_sugerida": "SECOM",
+   "situacao": "A_CONFIRMAR",
+   "depois_de_2024": "A Carta de Serviço de 24/04/2026 diz que não há forma de consultar o andamento e, em caso de dúvida, manda abrir outro pedido. Outros serviços da Prefeitura já têm acompanhamento pelo Joinville Fácil e pelo Portal de Autosserviço. São José dos Campos anuncia o acompanhamento do pedido pela Central 156.",
+   "limite": "É o que a página informa. Falta ver o caminho na prática, com a Ouvidoria. O serviço de São José dos Campos foi citado pela pesquisa, sem teste.",
+   "fontes": [
+    {
+     "fonte": "Carta de Serviço, pedido de informação",
+     "url": "https://www.joinville.sc.gov.br/servicos/registrar-pedido-de-informacao/"
+    },
+    {
+     "fonte": "Joinville Fácil",
+     "url": "https://www.joinville.sc.gov.br/joinvillefacil"
+    },
+    {
+     "fonte": "São José dos Campos, serviço de informações",
+     "url": "https://sjc.sp.gov.br/servicos/governanca/portal-da-transparencia/servico-de-informacoes-ao-cidadao/"
+    }
+   ],
+   "proximo_passo": "Confirmar com a Ouvidoria se o acompanhamento ainda não existe e se um sistema que a Prefeitura já tem pode mostrar o andamento.",
+   "medida": "Pedidos com andamento disponível sobre o total de pedidos, e quantos cidadãos precisam perguntar de novo.",
+   "refuta": "O cidadão já consegue acompanhar o pedido por algum canal.",
+   "meta": {
+    "objetivo": "Saber se o cidadão pode acompanhar o pedido de informação",
+    "resultados": [
+     "Caminho atual do pedido confirmado com a Ouvidoria",
+     "Sistemas atuais que podem mostrar o andamento avaliados"
+    ]
+   }
+  },
+  {
+   "id": "TI-H01",
+   "titulo": "Plano diretor de tecnologia",
+   "perguntas": [
+    "M07Q00100"
+   ],
+   "pasta_sugerida": "SAP",
+   "situacao": "CONFERIR_HOJE",
+   "depois_de_2024": "Em julho de 2025, uma portaria criou o comitê para elaborar o plano. O IPREVILLE aprovou o dele em 2026, que vale só para a autarquia.",
+   "limite": "Comitê criado não é plano aprovado.",
+   "fontes": [
+    {
+     "fonte": "Portaria SAP 348/2025",
+     "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/5636457db0980ba30a895aac8c2185f3.pdf#page=59"
+    }
+   ],
+   "proximo_passo": "Confirmar se o plano da Prefeitura foi aprovado, o que ele cobre e quem acompanha.",
+   "medida": "Ações do plano acompanhadas sobre o total.",
+   "refuta": "O plano está aprovado e em acompanhamento.",
+   "meta": {
+    "objetivo": "Saber em que pé está o plano diretor de tecnologia",
+    "resultados": [
+     "Situação do plano confirmada",
+     "Responsável pelo acompanhamento definido"
+    ]
+   }
+  },
+  {
+   "id": "TI-H04",
+   "titulo": "Política de segurança da informação",
+   "perguntas": [
+    "M07Q03400"
+   ],
+   "pasta_sugerida": "SITEC",
+   "situacao": "CONFERIR_HOJE",
+   "depois_de_2024": "O IPREVILLE aprovou a dele em 2026, que vale só para a autarquia. A Prefeitura publica documentos sobre proteção de dados.",
+   "limite": "Documento de proteção de dados não é o mesmo que política de segurança.",
+   "fontes": [
+    {
+     "fonte": "Prefeitura de Joinville, proteção de dados",
+     "url": "https://www.joinville.sc.gov.br/publicacoes/lei-geral-de-protecao-de-dados-lgpd/"
+    }
+   ],
+   "proximo_passo": "Confirmar se há política para toda a Prefeitura, sem publicar detalhes de proteção dos sistemas.",
+   "medida": "Regras da política testadas no ano sobre o total.",
+   "refuta": "A política existe, vale para toda a Prefeitura e é testada.",
+   "meta": {
+    "objetivo": "Saber se há política de segurança da informação para toda a Prefeitura",
+    "resultados": [
+     "Norma em vigor confirmada",
+     "Regras testadas no ano"
+    ]
+   }
+  },
+  {
+   "id": "TI-H03",
+   "titulo": "Capacitação da equipe de tecnologia",
+   "perguntas": [
+    "M07Q00500"
+   ],
+   "pasta_sugerida": "SITEC",
+   "situacao": "CONFERIR_HOJE",
+   "depois_de_2024": "A Prefeitura anunciou capacitação em inteligência artificial em 2025 e um programa de inovação em 2026.",
+   "limite": "Curso para servidores em geral não é capacitação técnica da equipe de tecnologia.",
+   "fontes": [
+    {
+     "fonte": "Prefeitura de Joinville, inteligência artificial no serviço público",
+     "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-avanca-na-digitalizacao-e-regulamenta-uso-de-inteligencia-artificial-no-servico-publico/"
+    }
+   ],
+   "proximo_passo": "Listar os cursos técnicos da equipe de tecnologia em 2025 e 2026.",
+   "medida": "Pessoas da equipe com o curso previsto para a função.",
+   "refuta": "A equipe já tem plano de capacitação e ele é cumprido.",
+   "meta": {
+    "objetivo": "Saber que capacitação técnica a equipe de tecnologia recebe",
+    "resultados": [
+     "Cursos técnicos de 2025 e 2026 listados",
+     "Funções sem capacitação identificadas"
+    ]
+   }
+  },
+  {
+   "id": "TI-H02",
+   "titulo": "Atribuições da equipe de tecnologia",
+   "perguntas": [
+    "M07Q00400"
+   ],
+   "pasta_sugerida": "SITEC",
+   "situacao": "FALTA_DADO",
+   "depois_de_2024": null,
+   "limite": "A resposta é de 2024.",
+   "fontes": [],
+   "proximo_passo": "Localizar os atos que definem quem faz o quê na equipe de tecnologia.",
+   "medida": "Funções com atribuição escrita sobre o total.",
+   "refuta": "As atribuições já estão escritas e em uso.",
+   "meta": {
+    "objetivo": "Saber se as atribuições da equipe de tecnologia estão escritas",
+    "resultados": [
+     "Atos em vigor localizados"
+    ]
+   }
+  },
+  {
+   "id": "TI-H05",
+   "titulo": "Relatórios para baixar em formato aberto",
+   "perguntas": [
+    "M07Q00630"
+   ],
+   "pasta_sugerida": "SITEC",
+   "situacao": "CONFERIR_HOJE",
+   "depois_de_2024": "O relatório de transparência de 2023 mostra uma área de dados abertos no portal.",
+   "limite": "Ter a área não mostra que os arquivos abrem nem que estão em dia.",
+   "fontes": [
+    {
+     "fonte": "Relatório de Transparência de 2023, página 46",
+     "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2024/03/Relatorio-de-Transparencia-Prestacao-de-Contas-2023.pdf#page=46"
+    }
+   ],
+   "proximo_passo": "Testar uma amostra de relatórios do portal: se baixa em planilha e se está em dia.",
+   "medida": "Relatórios da amostra que baixam em formato aberto e estão em dia.",
+   "refuta": "A amostra baixa e está em dia.",
+   "meta": {
+    "objetivo": "Saber se os relatórios públicos podem ser baixados em formato aberto",
+    "resultados": [
+     "Amostra de relatórios testada"
+    ]
+   }
+  },
+  {
+   "id": "TI-H07",
+   "titulo": "Contratos e a lei de proteção de dados",
+   "perguntas": [
+    "M07Q03920"
+   ],
+   "pasta_sugerida": "SAP",
+   "situacao": "FALTA_DADO",
+   "depois_de_2024": null,
+   "limite": "A resposta de 2024 foi que a menor parte dos contratos tinha sido revisada.",
+   "fontes": [],
+   "proximo_passo": "Contar os contratos em vigor que tratam dados pessoais e quantos têm a cláusula.",
+   "medida": "Contratos com a cláusula sobre os que precisam dela.",
+   "refuta": "Os contratos que precisam já foram revisados.",
+   "meta": {
+    "objetivo": "Saber quantos contratos têm a cláusula de proteção de dados",
+    "resultados": [
+     "Contratos que tratam dados pessoais contados",
+     "Contratos com a cláusula contados"
+    ]
+   }
+  }
+ ]
+}

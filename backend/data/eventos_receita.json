@@ -1,0 +1,45 @@
+{
+ "4209102": [
+  {
+   "inicio": "2026-01-05",
+   "fim": "2026-12-16",
+   "tributos": [
+    "ISS"
+   ],
+   "texto": "Programa de regularização do ISS: dívidas vencidas até 31/12/2025, com desconto e parcelamento. Parte do recebido em 2026 pode ser dívida antiga.",
+   "fonte": "Prefeitura de Joinville, Lei 10.040/2025",
+   "url": "https://www.joinville.sc.gov.br/servicos/aderir-a-programa-de-regularizacao-fiscal/"
+  },
+  {
+   "inicio": "2026-01-01",
+   "fim": null,
+   "tributos": [
+    "ISS"
+   ],
+   "texto": "Alíquota menor para armazenagem, portos, aeroportos e terminais.",
+   "fonte": "Lei Complementar 733/2025",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/5844352b82fc545ac29bf41579f2a62f.pdf#page=12"
+  },
+  {
+   "inicio": "2026-07-20",
+   "fim": null,
+   "tributos": [
+    "ISS"
+   ],
+   "texto": "A nota de serviço passou a ser emitida só no portal nacional. A apuração do imposto continuou no sistema da Prefeitura.",
+   "fonte": "Prefeitura de Joinville, 16/07/2026",
+   "url": "https://www.joinville.sc.gov.br/noticias/a-partir-de-segunda-feira-20-7-a-emissao-de-nota-fiscal-de-servicos-eletronica-devera-ser-feita-exclusivamente-pelo-portal-do-governo-federal/"
+  },
+  {
+   "inicio": "2026-08-15",
+   "fim": "2026-08-24",
+   "tributos": [
+    "ISS",
+    "IPTU"
+   ],
+   "texto": "Troca anunciada do sistema tributário, com serviços fora do ar.",
+   "fonte": "Prefeitura de Joinville, 16/07/2026",
+   "url": "https://www.joinville.sc.gov.br/noticias/a-partir-de-segunda-feira-20-7-a-emissao-de-nota-fiscal-de-servicos-eletronica-devera-ser-feita-exclusivamente-pelo-portal-do-governo-federal/"
+  }
+ ]
+}
