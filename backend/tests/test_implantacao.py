@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 from unittest.mock import patch
@@ -17,7 +18,7 @@ from backend.implantacao import (
 )
 from backend.metas import PADRAO_CHAVE
 from backend.models import Secretaria
-from backend.scripts import gerar_quedas_prioridade
+from backend.scripts import atualizar_notas_prioridade, gerar_quedas_prioridade
 from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
 ROTA = "/api/v1/metas/implantacao/2027"
@@ -113,6 +114,16 @@ class TestImplantacao(BaseMetasTeste):
         menor = {"valor": 8.5, "sentido": "menor_melhor", "meta": {"texto": "Meta", "valor": 8}}
         self.assertIsNotNone(_avisos(menor, None)["metaNaoCumprida"])
         self.assertIsNone(_avisos({**menor, "valor": 8}, None)["metaNaoCumprida"])
+
+    def test_notas_usam_o_clp_e_o_esgoto_mais_novos(self) -> None:
+        gravadas = _ler_notas("2027")
+        self.assertEqual(gravadas, atualizar_notas_prioridade.atualizar(copy.deepcopy(gravadas)))
+        medidas = [m for a in gravadas["assuntos"] for m in a.get("medidas", [])]
+        self.assertEqual(len([m for m in medidas if m["indice"] == "CLP 2026"]), 65)
+        self.assertFalse([m for m in medidas if m["indice"] == "CLP 2025"])
+        esgoto = next(a for a in gravadas["assuntos"] if a["assunto"] == "Coleta de esgoto")
+        self.assertEqual((esgoto["nota"], esgoto["distancia"]), (81.1, 78.1))
+        self.assertEqual({m["valor"] for m in esgoto["medidas"]}, {46.44, 66.7})
 
     def test_nota_que_falta_vem_nula_e_diz_o_que_falta(self) -> None:
         notas = [c["nota"] for c in listar_candidatas("2027").values() if c["nota"]]

@@ -56,12 +56,18 @@ export const DespachoImpresso: React.FC<{
               </div>
               <div className="text-right shrink-0">
                 <p className="text-[11px] text-slate-500">Situação da Pasta</p>
-                <p className={`text-sm ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
-                  {ROTULO_SITUACAO_PASTA[pasta.semaforo_status]}
-                </p>
-                <p className="text-[11px] text-slate-600 max-w-[200px]">
-                  {pasta.semaforo_motivos.join(' · ')}
-                </p>
+                {baseDeApoio ? (
+                  <p className="text-sm">Não carregada</p>
+                ) : (
+                  <>
+                    <p className={`text-sm ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
+                      {ROTULO_SITUACAO_PASTA[pasta.semaforo_status]}
+                    </p>
+                    <p className="text-[11px] text-slate-600 max-w-[200px]">
+                      {pasta.semaforo_motivos.join(' · ')}
+                    </p>
+                  </>
+                )}
               </div>
             </header>
 

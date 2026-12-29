@@ -16,11 +16,11 @@
   {
    "assunto": "Coleta de esgoto",
    "pasta": "CAJ",
-   "nota": 81.9,
+   "nota": 81.1,
    "posicaoGeral": 1,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 80.2,
+   "distancia": 78.1,
    "importancia": 100,
    "peso": 59.4,
    "classe": "Básico",
@@ -43,7 +43,39 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CLP: 34,0% da população atendida. IPS: 66,7% dos domicílios com esgotamento adequado. CSC: 41,5% da população com coleta. São medidas diferentes."
+   "observacao": "SINISA: 46,4% da população com coleta por rede em 2025. IPS: 66,7% dos domicílios com esgotamento adequado. São medidas diferentes.",
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Esgotamento Sanitário Adequado",
+     "valor": 66.7,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 28,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura da coleta de esgoto",
+     "valor": 46.44,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 25,
+     "totalCidades": 33,
+     "fonte": "SINISA 2026 (Ministério das Cidades)"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "% da população atendida por coleta e afastamento de esgoto",
+     "valor": 46.44,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 25,
+     "totalCidades": 33,
+     "fonte": "SINISA 2026 (Ministério das Cidades)"
+    }
+   ]
   },
   {
    "assunto": "% da população exposta a alto risco de ameaças naturais",
@@ -137,11 +169,11 @@
   {
    "assunto": "Abastecimento de água",
    "pasta": "CAJ",
-   "nota": 74.4,
+   "nota": 74.7,
    "posicaoGeral": 5,
    "quaseAtendido": true,
    "parcial": false,
-   "distancia": 36.0,
+   "distancia": 36.7,
    "importancia": 100,
    "peso": 100.0,
    "classe": "Básico",
@@ -165,42 +197,96 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "98,2% da população já tem abastecimento: a nota alta vem do peso nos índices, e o caso pede manter, não acelerar."
+   "observacao": "98,2% da população já tem abastecimento: a nota alta vem do peso nos índices, e o caso pede manter, não acelerar.",
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Abastecimento de Água via Rede de Distribuição",
+     "valor": 95.22,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 13,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+    },
+    {
+     "indice": "IPS 2026",
+     "nome": "Índice de Abastecimento de Água",
+     "valor": 99.4,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 8,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura do abastecimento de água",
+     "valor": 98.2,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 15,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SINISA"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "% da população com abastecimento de água potável",
+     "valor": 98.2,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 15,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / SINISA (Indicador IGR0001)"
+    }
+   ]
   },
   {
    "assunto": "Transparência municipal",
    "pasta": "CGM",
-   "nota": 70.2,
-   "posicaoGeral": 6,
+   "nota": 45.2,
+   "posicaoGeral": 56,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 68.8,
+   "distancia": 6.2,
    "importancia": 100,
    "peso": 30.7,
    "classe": "Básico",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "O acesso à informação é um direito, mas poucas pessoas o usam no dia a dia.",
    "falta": [],
-   "valor": 8.15,
-   "unidade": "Nota normalizada de 0 a 10",
-   "ano": "2020",
-   "posicao": 23,
+   "valor": 95.86,
+   "unidade": "%",
+   "ano": "2025",
+   "posicao": 3,
    "totalCidades": 33,
    "medidaMostrada": "Transparência municipal",
-   "fonte": "CLP 2025 / CGU",
+   "fonte": "CLP 2026 / Radar Nacional da Transparência Pública",
    "indicadores": [
     "clp10"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "A nota de transparência usada pelo CLP 2025 é de 2020."
+   "observacao": "O CLP 2026 trocou o método e a fonte: a nota agora é de 2025. A do CLP 2025 era de 2020, e as duas não se comparam.",
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Transparência municipal",
+     "valor": 95.86,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 3,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Radar Nacional da Transparência Pública"
+    }
+   ]
   },
   {
    "assunto": "Domicílios com Iluminação Elétrica Adequada",
    "pasta": "SEINFRA",
    "nota": 70.1,
-   "posicaoGeral": 7,
+   "posicaoGeral": 6,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -229,7 +315,7 @@
    "assunto": "Suicídios",
    "pasta": "SES",
    "nota": 68.3,
-   "posicaoGeral": 8,
+   "posicaoGeral": 7,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 65.6,
@@ -261,7 +347,7 @@
    "assunto": "Obesidade",
    "pasta": "SES",
    "nota": 66.1,
-   "posicaoGeral": 9,
+   "posicaoGeral": 8,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 96.9,
@@ -291,24 +377,24 @@
   {
    "assunto": "Tempo para abrir empresa",
    "pasta": "SDE",
-   "nota": 65.7,
-   "posicaoGeral": 10,
+   "nota": 59.5,
+   "posicaoGeral": 13,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 82.8,
+   "distancia": 67.2,
    "importancia": 67,
    "peso": 36.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto mais rápido, melhor para quem empreende.",
    "falta": [],
-   "valor": 41.7,
-   "unidade": "Horas",
-   "ano": "2024",
-   "posicao": 32,
+   "valor": 1.510611,
+   "unidade": "Dias",
+   "ano": "Jun/2026",
+   "posicao": 23,
    "totalCidades": 33,
-   "medidaMostrada": "Tempo para abertura de empresas",
-   "fonte": "CLP 2025 / REDESIM",
+   "medidaMostrada": "Tempo médio de abertura de empresas",
+   "fonte": "CSC 2026 / Mapa de Empresas",
    "indicadores": [
     "clp8",
     "csc34"
@@ -316,13 +402,35 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Jucesc / RedeSim",
-   "observacao": "As fontes divergem: 41,7 horas no CLP 2025 e 1,5 dia (cerca de 36 horas) no CSC. O CLP 2026 traz 23,8 horas, de 2025. Conferir antes de decidir."
+   "observacao": "As fontes divergem: 23,8 horas no CLP 2026 (2025) e 1,5 dia, cerca de 36 horas, no CSC (junho de 2026).",
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Tempo para abertura de empresas",
+     "valor": 23.8,
+     "unidade": "horas",
+     "ano": "2025",
+     "posicao": 22,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / REDESIM"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Tempo médio de abertura de empresas",
+     "valor": 1.510611,
+     "unidade": "Dias",
+     "ano": "Jun/2026",
+     "posicao": 23,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Mapa de Empresas"
+    }
+   ]
   },
   {
    "assunto": "Praças e Parques em Áreas Urbanas",
    "pasta": "SEPUR",
    "nota": 64.9,
-   "posicaoGeral": 11,
+   "posicaoGeral": 9,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 90.6,
@@ -350,11 +458,11 @@
   {
    "assunto": "Crescimento do emprego formal",
    "pasta": "SDE",
-   "nota": 63.9,
-   "posicaoGeral": 12,
+   "nota": 54.5,
+   "posicaoGeral": 24,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 71.8,
+   "distancia": 48.4,
    "importancia": 67,
    "peso": 46.8,
    "classe": "Desempenho",
@@ -375,16 +483,38 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Crescimento dos empregos formais",
+     "valor": 5.47,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Crescimento do número de empregos formais",
+     "valor": 1.136219,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 26,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / CAGED"
+    }
+   ]
   },
   {
    "assunto": "Mortes no trânsito",
    "pasta": "DETRANS",
-   "nota": 63.6,
-   "posicaoGeral": 13,
+   "nota": 63.1,
+   "posicaoGeral": 10,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 39.6,
+   "distancia": 38.5,
    "importancia": 100,
    "peso": 50.9,
    "classe": "Básico",
@@ -407,29 +537,61 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Mortes por Acidentes de Transporte",
+     "valor": 13.01,
+     "unidade": "por 100 mil hab.",
+     "ano": "2026 (edição)",
+     "posicao": 15,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · DataSUS"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortalidade nos transportes",
+     "valor": 11.45234,
+     "unidade": "por 100 mil hab.",
+     "ano": "2024",
+     "posicao": 11,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Mortes no trânsito por 100 mil habitantes",
+     "valor": 11.43647,
+     "unidade": "mortes/100 mil hab.",
+     "ano": "2025",
+     "posicao": 14,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / DataSUS (SIM)"
+    }
+   ]
   },
   {
    "assunto": "Cobertura vacinal",
    "pasta": "SES",
-   "nota": 63.3,
-   "posicaoGeral": 14,
+   "nota": 55.8,
+   "posicaoGeral": 19,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 33.3,
+   "distancia": 14.6,
    "importancia": 100,
    "peso": 60.0,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Direito à saúde; a falta de vacina revolta.",
    "falta": [],
-   "valor": 72.02,
+   "valor": 88.29,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 27,
+   "ano": "2025",
+   "posicao": 9,
    "totalCidades": 33,
    "medidaMostrada": "Cobertura vacinal",
-   "fonte": "CLP 2025 / Datasus",
+   "fonte": "CLP 2026 / Datasus",
    "indicadores": [
     "clp13",
     "ips-cobertura_vacinal_polio",
@@ -438,42 +600,86 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "As fontes divergem: 2º lugar na pólio (IPS), 6º no calendário vacinal (CSC) e 27º no conjunto de vacinas (CLP). A distância é a média das três."
+   "observacao": "As fontes divergem: 2º lugar na pólio (IPS), 6º no calendário vacinal (CSC) e 9º no conjunto de vacinas (CLP). A distância é a média das três.",
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Cobertura Vacinal (Poliomielite)",
+     "valor": 93.52,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 2,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · Ministério da Saúde"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura vacinal",
+     "valor": 88.29,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 9,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "% da população totalmente imunizada (calendário vacinal)",
+     "valor": 87.891,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 6,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Ministério da Saúde (SI-PNI)"
+    }
+   ]
   },
   {
    "assunto": "Crescimento da renda média do trabalho formal",
    "pasta": "SDE",
-   "nota": 61.1,
-   "posicaoGeral": 15,
+   "nota": 59.8,
+   "posicaoGeral": 12,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 81.2,
+   "distancia": 78.1,
    "importancia": 67,
    "peso": 20.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto maior a renda, melhor.",
    "falta": [],
-   "valor": -17.85,
+   "valor": 3.91,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 27,
+   "ano": "2024",
+   "posicao": 26,
    "totalCidades": 33,
    "medidaMostrada": "Crescimento da renda média do trabalho formal",
-   "fonte": "CLP 2025 / RAIS",
+   "fonte": "CLP 2026 / RAIS",
    "indicadores": [
     "clp57"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Crescimento da renda média do trabalho formal",
+     "valor": 3.91,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 26,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "Cobertura de Internet Móvel (4G/5G)",
    "pasta": "SITEC",
    "nota": 60.7,
-   "posicaoGeral": 16,
+   "posicaoGeral": 11,
    "quaseAtendido": true,
    "parcial": false,
    "distancia": 75.0,
@@ -501,11 +707,11 @@
   {
    "assunto": "Homicídios",
    "pasta": "SEPROT",
-   "nota": 59.5,
-   "posicaoGeral": 17,
+   "nota": 58.2,
+   "posicaoGeral": 16,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 19.8,
+   "distancia": 16.7,
    "importancia": 100,
    "peso": 66.3,
    "classe": "Básico",
@@ -528,13 +734,45 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado (segurança)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Homicídios",
+     "valor": 10.57,
+     "unidade": "por 100 mil hab.",
+     "ano": "2026 (edição)",
+     "posicao": 9,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortes violentas intencionais",
+     "valor": 7.634893,
+     "unidade": "por 100 mil hab.",
+     "ano": "2024",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Homicídios por 100 mil habitantes",
+     "valor": 5.417273,
+     "unidade": "homicídios/100 mil hab.",
+     "ano": "2025",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / IPEA / Atlas da Violência"
+    }
+   ]
   },
   {
    "assunto": "% de área da cidade sob zona branca / ponto morto",
    "pasta": "SITEC",
    "nota": 58.7,
-   "posicaoGeral": 18,
+   "posicaoGeral": 14,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 78.1,
@@ -562,53 +800,65 @@
   {
    "assunto": "Alunos em tempo integral - Ensino fundamental",
    "pasta": "SED",
-   "nota": 57.3,
-   "posicaoGeral": 19,
+   "nota": 58.5,
+   "posicaoGeral": 15,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 75.0,
+   "distancia": 78.1,
    "importancia": 67,
    "peso": 15.4,
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Em pesquisa nacional de 2026, 52% dos que conhecem o modelo matriculariam os filhos.",
    "falta": [],
-   "valor": 3.99,
+   "valor": 3.76,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 25,
+   "ano": "2025",
+   "posicao": 26,
    "totalCidades": 33,
    "medidaMostrada": "Alunos em tempo integral - Ensino fundamental",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp24"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Alunos em tempo integral - Ensino fundamental",
+     "valor": 3.76,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 26,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Tratamento de esgoto",
    "pasta": "CAJ",
-   "nota": 56.6,
-   "posicaoGeral": 20,
+   "nota": 56.0,
+   "posicaoGeral": 18,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 37.5,
+   "distancia": 35.9,
    "importancia": 100,
    "peso": 26.3,
    "classe": "Básico",
    "confiancaClasse": "Média",
    "justificativaClasse": "Condição mínima para rios limpos, embora pouco visível para quem já tem coleta.",
    "falta": [],
-   "valor": 34.41,
+   "valor": 41.14,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 25,
+   "ano": "2025",
+   "posicao": 24,
    "totalCidades": 33,
    "medidaMostrada": "Cobertura do tratamento de esgoto",
-   "fonte": "CLP 2025 / SINISA",
+   "fonte": "SINISA 2026 (Ministério das Cidades)",
    "indicadores": [
     "clp39",
     "csc49",
@@ -617,13 +867,35 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "O CLP usou 0%, e a fonte corrigiu depois para 34,41% do esgoto em relação à água consumida; aqui vale o corrigido. O CSC mede só o esgoto coletado, e nele Joinville trata 100%."
+   "observacao": "O CSC mede só o esgoto coletado, e nele Joinville trata 100%.",
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura do tratamento de esgoto",
+     "valor": 41.14,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 24,
+     "totalCidades": 33,
+     "fonte": "SINISA 2026 (Ministério das Cidades)"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "% do esgoto da cidade com tratamento centralizado",
+     "valor": 100,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / SINISA"
+    }
+   ]
   },
   {
    "assunto": "Feminicídios e assassinatos de mulheres",
    "pasta": "SEPROT",
    "nota": 56.2,
-   "posicaoGeral": 21,
+   "posicaoGeral": 17,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 26.6,
@@ -652,11 +924,11 @@
   {
    "assunto": "Assassinatos de jovens",
    "pasta": "SEPROT",
-   "nota": 55.1,
-   "posicaoGeral": 22,
+   "nota": 53.3,
+   "posicaoGeral": 29,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 25.0,
+   "distancia": 20.3,
    "importancia": 100,
    "peso": 40.6,
    "classe": "Básico",
@@ -677,29 +949,51 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado (segurança)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Assassinatos de Jovens",
+     "valor": 23.3,
+     "unidade": "por 100 mil",
+     "ano": "2026 (edição)",
+     "posicao": 10,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortalidade de jovens por razões de segurança",
+     "valor": 31.1494,
+     "unidade": "por 100 mil",
+     "ano": "2024",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    }
+   ]
   },
   {
    "assunto": "Desmatamento",
    "pasta": "SAMA",
-   "nota": 55.1,
-   "posicaoGeral": 23,
+   "nota": 38.4,
+   "posicaoGeral": 77,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 55.2,
+   "distancia": 13.5,
    "importancia": 67,
    "peso": 38.2,
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Perda de verde incomoda aos poucos; a ligação com a vida diária é indireta.",
    "falta": [],
-   "valor": 0.01,
-   "unidade": "%",
-   "ano": "2024",
-   "posicao": 21,
+   "valor": 45.57,
+   "unidade": "ha",
+   "ano": "2026 (edição)",
+   "posicao": 14,
    "totalCidades": 33,
-   "medidaMostrada": "Desmatamento ilegal",
-   "fonte": "CLP 2025 / MapBiomas",
+   "medidaMostrada": "Supressão da Vegetação Primária e Secundária",
+   "fonte": "IPS 2026 / IPS Brasil 2026 · MapBiomas",
    "indicadores": [
     "clp44",
     "clp45",
@@ -708,13 +1002,45 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "IMA-SC / Ibama",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Supressão da Vegetação Primária e Secundária",
+     "valor": 45.57,
+     "unidade": "ha",
+     "ano": "2026 (edição)",
+     "posicao": 14,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · MapBiomas"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Desmatamento ilegal",
+     "valor": 0.0,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / MapBiomas"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Velocidade do desmatamento ilegal",
+     "valor": 0.0,
+     "unidade": "ha/dia por alerta",
+     "ano": "2025",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / MapBiomas"
+    }
+   ]
   },
   {
    "assunto": "Leitos hospitalares por 100 mil habitantes",
    "pasta": "SES",
    "nota": 55.0,
-   "posicaoGeral": 24,
+   "posicaoGeral": 20,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -743,7 +1069,7 @@
    "assunto": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
    "pasta": "SES",
    "nota": 55.0,
-   "posicaoGeral": 24,
+   "posicaoGeral": 20,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -772,7 +1098,7 @@
    "assunto": "Taxa bruta de matrícula - Ensino superior",
    "pasta": "SDE",
    "nota": 54.9,
-   "posicaoGeral": 26,
+   "posicaoGeral": 22,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 59.4,
@@ -782,26 +1108,38 @@
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto maior o acesso, melhor.",
    "falta": [],
-   "valor": 64.0,
+   "valor": 61.27,
    "unidade": "%",
-   "ano": "2023",
+   "ano": "2024",
    "posicao": 20,
    "totalCidades": 33,
    "medidaMostrada": "Taxa bruta de matrícula - Ensino superior",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp59"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": "A posição é baixa, mas a diferença para a cidade do meio é menor que 3%."
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Taxa bruta de matrícula - Ensino superior",
+     "valor": 61.27,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 20,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Focos de Calor",
    "pasta": "SAMA",
    "nota": 54.1,
-   "posicaoGeral": 27,
+   "posicaoGeral": 25,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 62.5,
@@ -830,7 +1168,7 @@
    "assunto": "Vagas em creche e pré-escola",
    "pasta": "SED",
    "nota": 54.1,
-   "posicaoGeral": 28,
+   "posicaoGeral": 25,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 31.2,
@@ -840,13 +1178,13 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "A vaga é um direito, que a família pode cobrar na Justiça.",
    "falta": [],
-   "valor": 61.18,
+   "valor": 58.85,
    "unidade": "%",
-   "ano": "2024",
+   "ano": "2025",
    "posicao": 11,
    "totalCidades": 33,
    "medidaMostrada": "Taxa de atendimento - Educação infantil",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp20",
     "csc15",
@@ -856,13 +1194,35 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Taxa de atendimento - Educação infantil",
+     "valor": 58.85,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 11,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Vagas licenciadas em educação infantil por 1.000 crianças (<4 anos)",
+     "valor": 458.7518,
+     "unidade": "vagas/1.000 crianças",
+     "ano": "2025",
+     "posicao": 11,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Censo Escolar INEP"
+    }
+   ]
   },
   {
    "assunto": "% da população em domicílios em risco de insegurança alimentar",
    "pasta": "SES",
    "nota": 54.0,
-   "posicaoGeral": 29,
+   "posicaoGeral": 27,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 37.5,
@@ -890,37 +1250,49 @@
   {
    "assunto": "Mortalidade materna",
    "pasta": "SES",
-   "nota": 53.9,
-   "posicaoGeral": 30,
+   "nota": 40.1,
+   "posicaoGeral": 71,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 34.4,
+   "distancia": 0.0,
    "importancia": 100,
    "peso": 20.5,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Direito à vida e à saúde.",
    "falta": [],
-   "valor": 27.34108,
-   "unidade": "Taxa de mortalidade por grupo de 100 mil",
-   "ano": "2023",
-   "posicao": 12,
+   "valor": 13.74759,
+   "unidade": "por 100 mil",
+   "ano": "2024",
+   "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Mortalidade materna",
-   "fonte": "CLP 2025 / Datasus",
+   "fonte": "CLP 2026 / Datasus",
    "indicadores": [
     "clp15"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortalidade materna",
+     "valor": 13.74759,
+     "unidade": "por 100 mil",
+     "ano": "2024",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    }
+   ]
   },
   {
    "assunto": "Acesso à Cultura, Lazer e Esporte",
    "pasta": "SECULT",
    "nota": 53.7,
-   "posicaoGeral": 31,
+   "posicaoGeral": 28,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 62.5,
@@ -948,37 +1320,49 @@
   {
    "assunto": "Acessos de telefonia móvel - 4G",
    "pasta": "SITEC",
-   "nota": 53.6,
-   "posicaoGeral": 32,
+   "nota": 54.8,
+   "posicaoGeral": 23,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 62.5,
+   "distancia": 65.6,
    "importancia": 67,
    "peso": 20.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto melhor a conexão, melhor.",
    "falta": [],
-   "valor": 64.66,
+   "valor": 56.13,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 21,
+   "ano": "2025",
+   "posicao": 22,
    "totalCidades": 33,
    "medidaMostrada": "Acessos de telefonia móvel - 4G",
-   "fonte": "CLP 2025 / ANATEL",
+   "fonte": "CLP 2026 / ANATEL",
    "indicadores": [
     "clp62"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / operadoras",
-   "observacao": "A posição é baixa, mas a diferença para a cidade do meio é menor que 3%."
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Acessos de telefonia móvel - 4G",
+     "valor": 56.13,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 22,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / ANATEL"
+    }
+   ]
   },
   {
    "assunto": "Mortalidade por doenças crônicas",
    "pasta": "SES",
    "nota": 53.3,
-   "posicaoGeral": 33,
+   "posicaoGeral": 29,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 37.5,
@@ -1009,37 +1393,49 @@
   {
    "assunto": "Despesa com pessoal",
    "pasta": "SEFAZ",
-   "nota": 53.0,
-   "posicaoGeral": 34,
+   "nota": 49.2,
+   "posicaoGeral": 44,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 84.4,
+   "distancia": 75.0,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de contas públicas.",
    "falta": [],
-   "valor": 50.5,
+   "valor": 49.72,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 28,
+   "ano": "2025",
+   "posicao": 25,
    "totalCidades": 33,
    "medidaMostrada": "Despesa com pessoal",
-   "fonte": "CLP 2025 / Siconfi",
+   "fonte": "CLP 2026 / Siconfi",
    "indicadores": [
     "clp3"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Despesa com pessoal",
+     "valor": 49.72,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 25,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Siconfi"
+    }
+   ]
   },
   {
    "assunto": "Médicos por 100 mil habitantes",
    "pasta": "SES",
    "nota": 52.5,
-   "posicaoGeral": 35,
+   "posicaoGeral": 31,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 62.5,
@@ -1067,24 +1463,24 @@
   {
    "assunto": "Matrícula na idade escolar",
    "pasta": "SED",
-   "nota": 52.3,
-   "posicaoGeral": 36,
+   "nota": 51.9,
+   "posicaoGeral": 34,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 16.7,
+   "distancia": 15.6,
    "importancia": 100,
    "peso": 42.4,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Estar na escola na idade certa é um direito.",
    "falta": [],
-   "valor": 99.79,
+   "valor": 100.26,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 8,
+   "ano": "2025",
+   "posicao": 7,
    "totalCidades": 33,
    "medidaMostrada": "Taxa líquida de matrícula - Ensino fundamental",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp21",
     "csc11",
@@ -1093,13 +1489,45 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CSC: Pode passar de 100%: o total de matrículas é maior que a população em idade escolar. CSC: Pode passar de 100%: o total de matrículas é maior que a população em idade escolar."
+   "observacao": "CSC: Pode passar de 100%: o total de matrículas é maior que a população em idade escolar. CSC: Pode passar de 100%: o total de matrículas é maior que a população em idade escolar.",
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Taxa líquida de matrícula - Ensino fundamental",
+     "valor": 100.26,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "População feminina em idade escolar matriculada em escolas",
+     "valor": 105.5238,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Censo Escolar INEP"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "População em idade escolar matriculada em escolas",
+     "valor": 106.2586,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 4,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Censo Escolar INEP"
+    }
+   ]
   },
   {
    "assunto": "Coleta de lixo domiciliar",
    "pasta": "SAMA",
    "nota": 52.1,
-   "posicaoGeral": 37,
+   "posicaoGeral": 33,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 5.2,
@@ -1125,29 +1553,61 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Domicílios com Coleta de Resíduos Adequada",
+     "valor": 97.29,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 6,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura da coleta de resíduos domésticos",
+     "valor": 100.0,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SINISA"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "% da população com coleta regular de resíduos sólidos",
+     "valor": 100,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / SINISA (Indicador IRS0001)"
+    }
+   ]
   },
   {
    "assunto": "Acessos de telefonia móvel",
    "pasta": "SITEC",
-   "nota": 52.0,
-   "posicaoGeral": 38,
+   "nota": 51.2,
+   "posicaoGeral": 37,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 32.3,
+   "distancia": 30.2,
    "importancia": 67,
    "peso": 62.6,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto melhor a conexão, melhor.",
    "falta": [],
-   "valor": 118.7985,
-   "unidade": "Acessos por 100 habitantes",
-   "ano": "2024",
-   "posicao": 13,
+   "valor": 118.9949,
+   "unidade": "por 100 hab.",
+   "ano": "2025",
+   "posicao": 11,
    "totalCidades": 33,
    "medidaMostrada": "Acessos de telefonia móvel",
-   "fonte": "CLP 2025 / ANATEL",
+   "fonte": "CLP 2026 / ANATEL",
    "indicadores": [
     "clp61",
     "ips-densidade_telefonia_movel",
@@ -1156,16 +1616,48 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / operadoras",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Densidade de Telefonia Móvel",
+     "valor": 74.17,
+     "unidade": "acessos/100 hab.",
+     "ano": "2026 (edição)",
+     "posicao": 11,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · Anatel"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Acessos de telefonia móvel",
+     "valor": 118.9949,
+     "unidade": "por 100 hab.",
+     "ano": "2025",
+     "posicao": 11,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / ANATEL"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Acessos à telefonia móvel por 100 mil habitantes",
+     "valor": 122770.6,
+     "unidade": "acessos/100 mil hab.",
+     "ano": "Nov/2025",
+     "posicao": 10,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Anatel"
+    }
+   ]
   },
   {
    "assunto": "Mortalidade de crianças até 5 anos",
    "pasta": "SES",
-   "nota": 51.9,
-   "posicaoGeral": 39,
+   "nota": 52.3,
+   "posicaoGeral": 32,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 5.2,
+   "distancia": 6.2,
    "importancia": 100,
    "peso": 59.3,
    "classe": "Básico",
@@ -1188,13 +1680,45 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Mortalidade Infantil até 5 Anos",
+     "valor": 8.91,
+     "unidade": "por 1.000 NV",
+     "ano": "2026 (edição)",
+     "posicao": 2,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · DataSUS"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortalidade na infância",
+     "valor": 9.898268,
+     "unidade": "por mil nascidos",
+     "ano": "2024",
+     "posicao": 2,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Taxa de mortalidade de crianças <5 anos por 1.000 NV",
+     "valor": 9.573653,
+     "unidade": "óbitos/1.000 NV",
+     "ano": "2025",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / DataSUS (SIM / SINASC)"
+    }
+   ]
   },
   {
    "assunto": "% da força de trabalho em educação, pesquisa e desenvolvimento",
    "pasta": "SITEC",
    "nota": 51.8,
-   "posicaoGeral": 40,
+   "posicaoGeral": 35,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 90.6,
@@ -1223,7 +1747,7 @@
    "assunto": "Acesso a Programas de Direitos Humanos",
    "pasta": "SAS",
    "nota": 51.3,
-   "posicaoGeral": 41,
+   "posicaoGeral": 36,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 25.0,
@@ -1254,7 +1778,7 @@
    "assunto": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
    "pasta": "SES",
    "nota": 51.1,
-   "posicaoGeral": 42,
+   "posicaoGeral": 38,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 28.1,
@@ -1283,7 +1807,7 @@
    "assunto": "Perdas históricas por desastres como % do produto da cidade",
    "pasta": "SEPROT",
    "nota": 50.6,
-   "posicaoGeral": 43,
+   "posicaoGeral": 39,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 87.5,
@@ -1312,7 +1836,7 @@
    "assunto": "% de domicílios cobertos por sinal 5G",
    "pasta": "SITEC",
    "nota": 50.6,
-   "posicaoGeral": 43,
+   "posicaoGeral": 39,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 87.5,
@@ -1341,7 +1865,7 @@
    "assunto": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
    "pasta": "SAMA",
    "nota": 50.2,
-   "posicaoGeral": 45,
+   "posicaoGeral": 41,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 84.4,
@@ -1369,37 +1893,49 @@
   {
    "assunto": "Acessos de banda larga - Fibra ótica",
    "pasta": "SITEC",
-   "nota": 49.8,
-   "posicaoGeral": 46,
+   "nota": 46.1,
+   "posicaoGeral": 52,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 53.1,
+   "distancia": 43.8,
    "importancia": 67,
    "peso": 20.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto melhor a conexão, melhor.",
    "falta": [],
-   "valor": 71.96,
+   "valor": 75.94,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 18,
+   "ano": "2025",
+   "posicao": 15,
    "totalCidades": 33,
    "medidaMostrada": "Acessos de banda larga - Fibra ótica",
-   "fonte": "CLP 2025 / ANATEL",
+   "fonte": "CLP 2026 / ANATEL",
    "indicadores": [
     "clp64"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / operadoras",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Acessos de banda larga - Fibra ótica",
+     "valor": 75.94,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 15,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / ANATEL"
+    }
+   ]
   },
   {
    "assunto": "Número de automóveis privados per capita",
    "pasta": "DETRANS",
    "nota": 49.3,
-   "posicaoGeral": 47,
+   "posicaoGeral": 43,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 84.4,
@@ -1428,7 +1964,7 @@
    "assunto": "Hospitalizações por Condições Sensíveis à Atenção Primária",
    "pasta": "SES",
    "nota": 48.0,
-   "posicaoGeral": 48,
+   "posicaoGeral": 45,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 84.4,
@@ -1456,24 +1992,24 @@
   {
    "assunto": "Desnutrição infantil",
    "pasta": "SES",
-   "nota": 48.0,
+   "nota": 46.7,
    "posicaoGeral": 49,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 12.5,
+   "distancia": 9.4,
    "importancia": 100,
    "peso": 31.8,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Alimentação é condição mínima.",
    "falta": [],
-   "valor": 0.94,
+   "valor": 3.19,
    "unidade": "%",
-   "ano": "2024",
+   "ano": "2026 (edição)",
    "posicao": 5,
    "totalCidades": 33,
-   "medidaMostrada": "Desnutrição na infância",
-   "fonte": "CLP 2025 / SISVAN",
+   "medidaMostrada": "Subnutrição",
+   "fonte": "IPS 2026 / IPS Brasil 2026 · Ministério da Saúde",
    "indicadores": [
     "clp16",
     "ips-subnutricao"
@@ -1481,29 +2017,51 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Subnutrição",
+     "valor": 3.19,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · Ministério da Saúde"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Desnutrição na infância",
+     "valor": 0.67,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 3,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SISVAN"
+    }
+   ]
   },
   {
    "assunto": "Acessos de banda larga fixa",
    "pasta": "SITEC",
-   "nota": 47.1,
-   "posicaoGeral": 50,
+   "nota": 47.9,
+   "posicaoGeral": 46,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 21.9,
+   "distancia": 24.0,
    "importancia": 67,
    "peso": 59.4,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto melhor a conexão, melhor.",
    "falta": [],
-   "valor": 36.16588,
-   "unidade": "Acessos por 100 habitantes",
-   "ano": "2024",
-   "posicao": 9,
+   "valor": 36.00651,
+   "unidade": "por 100 hab.",
+   "ano": "2025",
+   "posicao": 11,
    "totalCidades": 33,
    "medidaMostrada": "Acessos de banda larga",
-   "fonte": "CLP 2025 / ANATEL",
+   "fonte": "CLP 2026 / ANATEL",
    "indicadores": [
     "clp63",
     "ips-densidade_banda_larga_fixa",
@@ -1512,16 +2070,48 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / operadoras",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Densidade de Internet Banda Larga Fixa",
+     "valor": 83.07,
+     "unidade": "acessos/100 dom.",
+     "ano": "2026 (edição)",
+     "posicao": 6,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · Anatel"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Acessos de banda larga",
+     "valor": 36.00651,
+     "unidade": "por 100 hab.",
+     "ano": "2025",
+     "posicao": 11,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / ANATEL"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Acessos à Internet por 100 mil habitantes",
+     "valor": 37112.61,
+     "unidade": "acessos/100 mil hab.",
+     "ano": "Nov/2025",
+     "posicao": 9,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Anatel"
+    }
+   ]
   },
   {
    "assunto": "Renda do trabalho formal",
    "pasta": "SDE",
-   "nota": 47.0,
-   "posicaoGeral": 51,
+   "nota": 49.5,
+   "posicaoGeral": 42,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 36.0,
+   "distancia": 42.2,
    "importancia": 67,
    "peso": 36.5,
    "classe": "Desempenho",
@@ -1542,42 +2132,76 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Renda média do trabalho formal",
+     "valor": 3516.579,
+     "unidade": "R$",
+     "ano": "2024",
+     "posicao": 12,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Renda média dos trabalhadores formais",
+     "valor": 3361.005,
+     "unidade": "R$",
+     "ano": "2025",
+     "posicao": 17,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "Áreas recuperadas",
    "pasta": "SAMA",
-   "nota": 46.6,
-   "posicaoGeral": 52,
+   "nota": 34.1,
+   "posicaoGeral": 89,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 81.2,
+   "distancia": 50.0,
    "importancia": 33,
    "peso": 10.2,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "Número de gestão ambiental.",
    "falta": [],
-   "valor": 0.07,
+   "valor": -0.11,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 27,
+   "ano": "2024",
+   "posicao": 17,
    "totalCidades": 33,
    "medidaMostrada": "Áreas recuperadas",
-   "fonte": "CLP 2025 / MapBiomas",
+   "fonte": "CLP 2026 / MapBiomas",
    "indicadores": [
     "clp46"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Áreas recuperadas",
+     "valor": -0.11,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 17,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / MapBiomas"
+    }
+   ]
   },
   {
    "assunto": "% de separação entre esgoto e drenagem pluvial",
    "pasta": "CAJ",
    "nota": 46.5,
-   "posicaoGeral": 53,
+   "posicaoGeral": 50,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 77.4,
@@ -1605,24 +2229,24 @@
   {
    "assunto": "Cobertura da atenção primária",
    "pasta": "SES",
-   "nota": 46.4,
-   "posicaoGeral": 54,
+   "nota": 43.9,
+   "posicaoGeral": 57,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 15.6,
+   "distancia": 9.4,
    "importancia": 100,
    "peso": 20.5,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Direito à saúde e porta de entrada do SUS.",
    "falta": [],
-   "valor": 97.33,
+   "valor": 95.02,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 6,
+   "ano": "2025",
+   "posicao": 4,
    "totalCidades": 33,
    "medidaMostrada": "Cobertura da atenção primária",
-   "fonte": "CLP 2025 / e-Gestor Atenção Primária à Saúde",
+   "fonte": "CLP 2026 / e-Gestor Atenção Primária à Saúde",
    "indicadores": [
     "clp11",
     "idgm-sau-atencao-basica"
@@ -1630,29 +2254,41 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "O CLP 2025 usa 97,3%; o CLP 2026 traz 95,0%, de 2025."
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura da atenção primária",
+     "valor": 95.02,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 4,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / e-Gestor Atenção Primária à Saúde"
+    }
+   ]
   },
   {
    "assunto": "Pré-natal com 7 ou mais consultas",
    "pasta": "SES",
-   "nota": 46.3,
-   "posicaoGeral": 55,
+   "nota": 47.5,
+   "posicaoGeral": 47,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 21.9,
+   "distancia": 25.0,
    "importancia": 100,
    "peso": 10.2,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Direito à saúde.",
    "falta": [],
-   "valor": 84.25,
+   "valor": 85.06,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 8,
+   "ano": "2024",
+   "posicao": 9,
    "totalCidades": 33,
    "medidaMostrada": "Atendimento pré-natal",
-   "fonte": "CLP 2025 / Datasus",
+   "fonte": "CLP 2026 / Datasus",
    "indicadores": [
     "clp14",
     "idgm-sau-pre-natal-7"
@@ -1660,42 +2296,66 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Atendimento pré-natal",
+     "valor": 85.06,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 9,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    }
+   ]
   },
   {
    "assunto": "Morbidade hospitalar por acidentes nos transportes",
    "pasta": "DETRANS",
-   "nota": 46.3,
-   "posicaoGeral": 55,
+   "nota": 41.3,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 21.9,
+   "distancia": 9.4,
    "importancia": 100,
    "peso": 10.2,
    "classe": "Básico",
    "confiancaClasse": "Média",
    "justificativaClasse": "Segurança de vida no trânsito.",
    "falta": [],
-   "valor": 5.8025188,
-   "unidade": "Taxa de internações por 10 mil habitantes",
-   "ano": "2024",
-   "posicao": 8,
+   "valor": 4.39401,
+   "unidade": "por 10 mil hab.",
+   "ano": "2025",
+   "posicao": 4,
    "totalCidades": 33,
    "medidaMostrada": "Morbidade hospitalar por acidentes nos transportes",
-   "fonte": "CLP 2025 / Datasus",
+   "fonte": "CLP 2026 / Datasus",
    "indicadores": [
     "clp34"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Morbidade hospitalar por acidentes nos transportes",
+     "valor": 4.39401,
+     "unidade": "por 10 mil hab.",
+     "ano": "2025",
+     "posicao": 4,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    }
+   ]
   },
   {
    "assunto": "Áreas verdes urbanas",
    "pasta": "SAMA",
    "nota": 46.2,
-   "posicaoGeral": 57,
+   "posicaoGeral": 51,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 37.5,
@@ -1724,37 +2384,49 @@
   {
    "assunto": "Alunos em tempo integral - Educação infantil",
    "pasta": "SED",
-   "nota": 46.1,
-   "posicaoGeral": 58,
+   "nota": 47.3,
+   "posicaoGeral": 48,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 46.9,
+   "distancia": 50.0,
    "importancia": 67,
    "peso": 15.4,
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Parte das famílias procura o tempo integral, mas pode ser um extra e não uma exigência.",
    "falta": [],
-   "valor": 33.0,
+   "valor": 33.7,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 16,
+   "ano": "2025",
+   "posicao": 17,
    "totalCidades": 33,
    "medidaMostrada": "Alunos em tempo integral - Educação infantil",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp23"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Alunos em tempo integral - Educação infantil",
+     "valor": 33.7,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 17,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Relação estudante/professor no ensino primário",
    "pasta": "SED",
    "nota": 45.6,
-   "posicaoGeral": 59,
+   "posicaoGeral": 53,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -1783,7 +2455,7 @@
    "assunto": "Escolas com acesso à internet banda larga",
    "pasta": "SED",
    "nota": 45.6,
-   "posicaoGeral": 59,
+   "posicaoGeral": 53,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -1811,66 +2483,90 @@
   {
    "assunto": "Acessos de banda larga - Alta velocidade",
    "pasta": "SITEC",
-   "nota": 44.8,
-   "posicaoGeral": 61,
+   "nota": 33.6,
+   "posicaoGeral": 90,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 40.6,
+   "distancia": 12.5,
    "importancia": 67,
    "peso": 20.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto melhor a conexão, melhor.",
    "falta": [],
-   "valor": 96.15,
+   "valor": 98.02,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 14,
+   "ano": "2025",
+   "posicao": 5,
    "totalCidades": 33,
    "medidaMostrada": "Acessos de banda larga - Alta velocidade",
-   "fonte": "CLP 2025 / ANATEL",
+   "fonte": "CLP 2026 / ANATEL",
    "indicadores": [
     "clp65"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / operadoras",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Acessos de banda larga - Alta velocidade",
+     "valor": 98.02,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / ANATEL"
+    }
+   ]
   },
   {
    "assunto": "Recursos para pesquisa e desenvolvimento científico",
    "pasta": "SITEC",
-   "nota": 44.2,
-   "posicaoGeral": 62,
+   "nota": 45.5,
+   "posicaoGeral": 55,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 62.5,
+   "distancia": 65.6,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "Número da economia.",
    "falta": [],
-   "valor": 3.546671,
-   "unidade": "Reais per capita",
-   "ano": "2024",
-   "posicao": 21,
+   "valor": 5.435515,
+   "unidade": "R$ por hab.",
+   "ano": "2025",
+   "posicao": 22,
    "totalCidades": 33,
    "medidaMostrada": "Recursos para pesquisa e desenvolvimento científico",
-   "fonte": "CLP 2025 / CNPQ",
+   "fonte": "CLP 2026 / CNPQ",
    "indicadores": [
     "clp50"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Recursos para pesquisa e desenvolvimento científico",
+     "valor": 5.435515,
+     "unidade": "R$ por hab.",
+     "ano": "2025",
+     "posicao": 22,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / CNPQ"
+    }
+   ]
   },
   {
    "assunto": "Crianças alfabetizadas ao fim do 2º ano",
    "pasta": "SED",
    "nota": 43.8,
-   "posicaoGeral": 63,
+   "posicaoGeral": 58,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -1898,11 +2594,11 @@
   {
    "assunto": "Perdas de água",
    "pasta": "CAJ",
-   "nota": 43.4,
-   "posicaoGeral": 64,
+   "nota": 41.2,
+   "posicaoGeral": 69,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 54.2,
+   "distancia": 48.7,
    "importancia": 33,
    "peso": 40.6,
    "classe": "Interno",
@@ -1926,13 +2622,55 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CSC: Perda negativa informada por uma cidade foi tratada como sem dado."
+   "observacao": "CSC: Perda negativa informada por uma cidade foi tratada como sem dado.",
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Índice de Perdas de Água na Distribuição",
+     "valor": 41.35,
+     "unidade": "%",
+     "ano": "2026 (edição)",
+     "posicao": 22,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Perdas na distribuição de água",
+     "valor": 34.86,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 19,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SINISA"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Perdas no faturamento de água",
+     "valor": 35.84,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 13,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SINISA"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "% de perdas de água na distribuição (água não faturada)",
+     "valor": 35.84,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 12,
+     "totalCidades": 32,
+     "fonte": "CSC 2026 / SINISA"
+    }
+   ]
   },
   {
    "assunto": "Alocação de fundos de reserva para desastres (% orçamento)",
    "pasta": "SEFAZ",
    "nota": 43.1,
-   "posicaoGeral": 65,
+   "posicaoGeral": 59,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -1961,7 +2699,7 @@
    "assunto": "Consumo doméstico de água per capita (L/hab.dia)",
    "pasta": "CAJ",
    "nota": 43.1,
-   "posicaoGeral": 65,
+   "posicaoGeral": 59,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -1990,7 +2728,7 @@
    "assunto": "Mortalidade entre 15 e 50 anos",
    "pasta": "SES",
    "nota": 42.5,
-   "posicaoGeral": 67,
+   "posicaoGeral": 62,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 3.1,
@@ -2020,11 +2758,11 @@
   {
    "assunto": "Trabalhadores com ensino superior",
    "pasta": "SDE",
-   "nota": 42.3,
-   "posicaoGeral": 68,
+   "nota": 43.0,
+   "posicaoGeral": 61,
    "quaseAtendido": false,
    "parcial": true,
-   "distancia": 57.8,
+   "distancia": 59.4,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
@@ -2033,13 +2771,13 @@
    "falta": [
     "peso no IPS 2026"
    ],
-   "valor": 18.38,
+   "valor": 22.64,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 22,
+   "ano": "2024",
+   "posicao": 23,
    "totalCidades": 33,
    "medidaMostrada": "Qualificação dos trabalhadores em emprego formal",
-   "fonte": "CLP 2025 / RAIS",
+   "fonte": "CLP 2026 / RAIS",
    "indicadores": [
     "clp60",
     "ips-empregados_ensino_superior"
@@ -2047,13 +2785,35 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Empregados com Ensino Superior",
+     "valor": 101.83,
+     "unidade": "por 1.000 hab.",
+     "ano": "2026 (edição)",
+     "posicao": 17,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · RAIS / CAGED"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Qualificação dos trabalhadores em emprego formal",
+     "valor": 22.64,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 23,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "Domicílios com Paredes Adequadas",
    "pasta": "SEHAB",
    "nota": 42.1,
-   "posicaoGeral": 69,
+   "posicaoGeral": 64,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2082,7 +2842,7 @@
    "assunto": "Ideb do ensino fundamental",
    "pasta": "SED",
    "nota": 42.0,
-   "posicaoGeral": 70,
+   "posicaoGeral": 65,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2093,12 +2853,12 @@
    "justificativaClasse": "Famílias valorizam o resultado da escola em estudos feitos em outros países.",
    "falta": [],
    "valor": 6.9,
-   "unidade": "Nota normalizada de 0 a 10",
+   "unidade": "nota de 0 a 10",
    "ano": "2023",
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "IDEB - Ensino fundamental anos iniciais",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp26",
     "clp27",
@@ -2110,13 +2870,55 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Ideb Ensino Fundamental",
+     "valor": 6.22,
+     "unidade": "nota (0–10)",
+     "ano": "2026 (edição)",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · Censo Escolar INEP"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "IDEB - Ensino fundamental anos iniciais",
+     "valor": 6.9,
+     "unidade": "nota de 0 a 10",
+     "ano": "2023",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "IDEB - Ensino fundamental anos finais",
+     "valor": 5.7,
+     "unidade": "nota de 0 a 10",
+     "ano": "2023",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Ideb (Anos Finais) — Rede Pública",
+     "valor": 5.8,
+     "unidade": "Nota 0–10",
+     "ano": "2025",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Censo Escolar INEP / Saeb"
+    }
+   ]
   },
   {
    "assunto": "% de edifícios públicos acessíveis PcD (escolas)",
    "pasta": "SED",
    "nota": 41.5,
-   "posicaoGeral": 71,
+   "posicaoGeral": 66,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -2145,7 +2947,7 @@
    "assunto": "Existência de Ações para Direitos de Minorias",
    "pasta": "SAS",
    "nota": 41.3,
-   "posicaoGeral": 72,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 0.0,
@@ -2176,7 +2978,7 @@
    "assunto": "Abandono no Ensino Fundamental",
    "pasta": "SED",
    "nota": 40.3,
-   "posicaoGeral": 73,
+   "posicaoGeral": 70,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 3.1,
@@ -2205,7 +3007,7 @@
    "assunto": "Mortalidade por causas evitáveis",
    "pasta": "SES",
    "nota": 40.1,
-   "posicaoGeral": 74,
+   "posicaoGeral": 71,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2215,26 +3017,38 @@
    "confiancaClasse": "Média",
    "justificativaClasse": "Mortes que o atendimento poderia evitar.",
    "falta": [],
-   "valor": 110.73061,
-   "unidade": "Taxa de mortalidade por grupo de 100 mil",
-   "ano": "2023",
+   "valor": 103.086,
+   "unidade": "por 100 mil",
+   "ano": "2024",
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Mortalidade por causas evitáveis",
-   "fonte": "CLP 2025 / Datasus",
+   "fonte": "CLP 2026 / Datasus",
    "indicadores": [
     "clp19"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortalidade por causas evitáveis",
+     "valor": 103.086,
+     "unidade": "por 100 mil",
+     "ano": "2024",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    }
+   ]
   },
   {
    "assunto": "População vulnerável",
    "pasta": "SAS",
    "nota": 40.1,
-   "posicaoGeral": 74,
+   "posicaoGeral": 71,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2244,29 +3058,41 @@
    "confiancaClasse": "Média",
    "justificativaClasse": "Renda mínima e proteção social são condição básica.",
    "falta": [],
-   "valor": 17.98,
+   "valor": 16.56,
    "unidade": "%",
-   "ano": "2024",
+   "ano": "2025",
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "População vulnerável",
-   "fonte": "CLP 2025 / Ministério da Cidadania",
+   "fonte": "CLP 2026 / Ministério da Cidadania",
    "indicadores": [
     "clp47"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo Federal (CadÚnico)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "População vulnerável",
+     "valor": 16.56,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Ministério da Cidadania"
+    }
+   ]
   },
   {
    "assunto": "Emissões de gases de efeito estufa",
    "pasta": "SAMA",
-   "nota": 40.0,
-   "posicaoGeral": 76,
+   "nota": 39.6,
+   "posicaoGeral": 74,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 32.3,
+   "distancia": 31.2,
    "importancia": 33,
    "peso": 62.2,
    "classe": "Interno",
@@ -2288,13 +3114,45 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor produtivo",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Emissões de CO₂e por Habitante",
+     "valor": 0.03,
+     "unidade": "tCO₂e/hab.",
+     "ano": "2026 (edição)",
+     "posicao": 13,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · SEEG"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "Emissões de gases de efeito estufa",
+     "valor": 0.021874,
+     "unidade": "t por R$ mil",
+     "ano": "2023",
+     "posicao": 5,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SEEG Municípios"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Emissão de gases de efeito estufa (t CO₂e per capita)",
+     "valor": 1.647762,
+     "unidade": "t CO₂e/hab.",
+     "ano": "2024",
+     "posicao": 15,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / SEEG Municípios"
+    }
+   ]
   },
   {
    "assunto": "% de energia elétrica de sistemas descentralizados (solar/GD)",
    "pasta": "SAMA",
    "nota": 39.3,
-   "posicaoGeral": 77,
+   "posicaoGeral": 75,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 59.4,
@@ -2322,66 +3180,90 @@
   {
    "assunto": "Qualidade da informação contábil e fiscal",
    "pasta": "SEFAZ",
-   "nota": 39.2,
-   "posicaoGeral": 78,
+   "nota": 25.4,
+   "posicaoGeral": 109,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 56.2,
+   "distancia": 21.9,
    "importancia": 33,
    "peso": 20.5,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de contas públicas.",
    "falta": [],
-   "valor": 87.67,
+   "valor": 97.92,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 19,
+   "ano": "2024",
+   "posicao": 8,
    "totalCidades": 33,
    "medidaMostrada": "Qualidade da informação contábil e fiscal",
-   "fonte": "CLP 2025 / Tesouro Nacional",
+   "fonte": "CLP 2026 / Tesouro Nacional",
    "indicadores": [
     "clp7"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Qualidade da informação contábil e fiscal",
+     "valor": 97.92,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 8,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Tesouro Nacional"
+    }
+   ]
   },
   {
    "assunto": "Mortes por causas indeterminadas",
    "pasta": "SEPROT",
-   "nota": 39.1,
-   "posicaoGeral": 79,
+   "nota": 37.9,
+   "posicaoGeral": 80,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 62.5,
+   "distancia": 59.4,
    "importancia": 33,
    "peso": 10.2,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "Qualidade do registro das mortes.",
    "falta": [],
-   "valor": 24.1,
+   "valor": 35.9,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 21,
+   "ano": "2024",
+   "posicao": 20,
    "totalCidades": 33,
    "medidaMostrada": "Mortes por causas indeterminadas",
-   "fonte": "CLP 2025 / Datasus",
+   "fonte": "CLP 2026 / Datasus",
    "indicadores": [
     "clp31"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado (segurança)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Mortes por causas indeterminadas",
+     "valor": 35.9,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 20,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Datasus"
+    }
+   ]
   },
   {
    "assunto": "% anual da população diretamente afetada por ameaças naturais",
    "pasta": "SEPROT",
    "nota": 39.0,
-   "posicaoGeral": 80,
+   "posicaoGeral": 76,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2409,37 +3291,49 @@
   {
    "assunto": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
    "pasta": "SDE",
-   "nota": 38.6,
-   "posicaoGeral": 81,
+   "nota": 42.4,
+   "posicaoGeral": 63,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 18.8,
+   "distancia": 28.1,
    "importancia": 67,
    "peso": 30.7,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Cursos técnicos estão entre as prioridades mais citadas na pesquisa nacional de 2026.",
    "falta": [],
-   "valor": 11.48,
+   "valor": 12.19,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 7,
+   "ano": "2025",
+   "posicao": 10,
    "totalCidades": 33,
    "medidaMostrada": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp58"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
+     "valor": 12.19,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 10,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Consumo final total de energia per capita (GJ/ano)",
    "pasta": "SEINFRA",
    "nota": 38.1,
-   "posicaoGeral": 82,
+   "posicaoGeral": 78,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 56.2,
@@ -2468,7 +3362,7 @@
    "assunto": "Crédito per capita",
    "pasta": "SDE",
    "nota": 38.0,
-   "posicaoGeral": 83,
+   "posicaoGeral": 79,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -2478,71 +3372,95 @@
    "confiancaClasse": "Média",
    "justificativaClasse": "Número da economia.",
    "falta": [],
-   "valor": 18360.82,
-   "unidade": "Reais per capita",
-   "ano": "2024",
+   "valor": 17932.74,
+   "unidade": "R$ por hab.",
+   "ano": "2025",
    "posicao": 16,
    "totalCidades": 33,
    "medidaMostrada": "Crédito per capita",
-   "fonte": "CLP 2025 / Banco Central",
+   "fonte": "CLP 2026 / Banco Central",
    "indicadores": [
     "clp52"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Crédito per capita",
+     "valor": 17932.74,
+     "unidade": "R$ por hab.",
+     "ano": "2025",
+     "posicao": 16,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Banco Central"
+    }
+   ]
   },
   {
    "assunto": "Dependência fiscal",
    "pasta": "SEFAZ",
-   "nota": 37.3,
-   "posicaoGeral": 84,
+   "nota": 29.2,
+   "posicaoGeral": 103,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 45.2,
+   "distancia": 25.0,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de contas públicas.",
    "falta": [],
-   "valor": 53.83,
+   "valor": 51.7,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 15,
-   "totalCidades": 32,
+   "ano": "2025",
+   "posicao": 9,
+   "totalCidades": 33,
    "medidaMostrada": "Dependência fiscal",
-   "fonte": "CLP 2025 / Siconfi",
+   "fonte": "CLP 2026 / Siconfi",
    "indicadores": [
     "clp1"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Dependência fiscal",
+     "valor": 51.7,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 9,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Siconfi"
+    }
+   ]
   },
   {
    "assunto": "Investimento público",
    "pasta": "SEFAZ",
-   "nota": 36.0,
-   "posicaoGeral": 85,
+   "nota": 31.4,
+   "posicaoGeral": 96,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 32.0,
+   "distancia": 20.3,
    "importancia": 33,
    "peso": 46.8,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "O cidadão percebe a obra pronta, não o gasto.",
    "falta": [],
-   "valor": 9.59,
+   "valor": 10.71,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 15,
-   "totalCidades": 32,
+   "ano": "2025",
+   "posicao": 8,
+   "totalCidades": 33,
    "medidaMostrada": "Taxa de investimento",
-   "fonte": "CLP 2025 / Siconfi",
+   "fonte": "CLP 2026 / Siconfi",
    "indicadores": [
     "clp2",
     "csc4"
@@ -2550,13 +3468,35 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Taxa de investimento",
+     "valor": 10.71,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 8,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Siconfi"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Despesas de capital como % das despesas totais",
+     "valor": 14.80945,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / Siconfi"
+    }
+   ]
   },
   {
    "assunto": "Gravidez na Adolescência (<19 anos)",
    "pasta": "SES",
    "nota": 35.9,
-   "posicaoGeral": 86,
+   "posicaoGeral": 82,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 12.5,
@@ -2585,7 +3525,7 @@
    "assunto": "Crescimento do número de empresas formais (exceto MEI)",
    "pasta": "SDE",
    "nota": 35.6,
-   "posicaoGeral": 87,
+   "posicaoGeral": 83,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 50.0,
@@ -2614,7 +3554,7 @@
    "assunto": "Média de alunos por turma (9º ano público)",
    "pasta": "SED",
    "nota": 35.6,
-   "posicaoGeral": 87,
+   "posicaoGeral": 83,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 50.0,
@@ -2643,7 +3583,7 @@
    "assunto": "Consumo de Ultraprocessados",
    "pasta": "SES",
    "nota": 35.2,
-   "posicaoGeral": 89,
+   "posicaoGeral": 85,
    "quaseAtendido": false,
    "parcial": true,
    "distancia": 53.1,
@@ -2674,7 +3614,7 @@
    "assunto": "Despesas com ativos de serviços urbanos (% orçamento)",
    "pasta": "SEINFRA",
    "nota": 34.3,
-   "posicaoGeral": 90,
+   "posicaoGeral": 87,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -2703,7 +3643,7 @@
    "assunto": "% de veículos registrados de baixa emissão",
    "pasta": "DETRANS",
    "nota": 34.3,
-   "posicaoGeral": 90,
+   "posicaoGeral": 87,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -2760,37 +3700,49 @@
   {
    "assunto": "Formalidade no mercado de trabalho",
    "pasta": "SDE",
-   "nota": 32.3,
-   "posicaoGeral": 93,
+   "nota": 34.8,
+   "posicaoGeral": 86,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 9.4,
+   "distancia": 15.6,
    "importancia": 67,
    "peso": 20.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Emprego com direitos melhora a vida aos poucos.",
    "falta": [],
-   "valor": 48.15,
+   "valor": 47.68,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 4,
+   "ano": "2024",
+   "posicao": 6,
    "totalCidades": 33,
    "medidaMostrada": "Formalidade no mercado de trabalho",
-   "fonte": "CLP 2025 / RAIS",
+   "fonte": "CLP 2026 / RAIS",
    "indicadores": [
     "clp48"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Formalidade no mercado de trabalho",
+     "valor": 47.68,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 6,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "Total da área agrícola urbana (m²/100 mil hab.)",
    "pasta": "SDE",
    "nota": 31.8,
-   "posicaoGeral": 94,
+   "posicaoGeral": 93,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 40.6,
@@ -2819,7 +3771,7 @@
    "assunto": "Qualidade de Internet Móvel",
    "pasta": "SITEC",
    "nota": 31.6,
-   "posicaoGeral": 95,
+   "posicaoGeral": 94,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -2848,7 +3800,7 @@
    "assunto": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
    "pasta": "SAS",
    "nota": 30.6,
-   "posicaoGeral": 96,
+   "posicaoGeral": 97,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 37.5,
@@ -2876,60 +3828,84 @@
   {
    "assunto": "Obesidade na infância",
    "pasta": "SES",
-   "nota": 30.4,
-   "posicaoGeral": 97,
+   "nota": 31.6,
+   "posicaoGeral": 94,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 12.5,
+   "distancia": 15.6,
    "importancia": 67,
    "peso": 7.7,
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Depende de hábito e serviço; pouca gente associa à Prefeitura.",
    "falta": [],
-   "valor": 3.55,
+   "valor": 3.54,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 5,
+   "ano": "2025",
+   "posicao": 6,
    "totalCidades": 33,
    "medidaMostrada": "Obesidade na infância",
-   "fonte": "CLP 2025 / SISVAN",
+   "fonte": "CLP 2026 / SISVAN",
    "indicadores": [
     "clp17"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Obesidade na infância",
+     "valor": 3.54,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 6,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SISVAN"
+    }
+   ]
   },
   {
    "assunto": "Qualificação do servidor",
    "pasta": "SGP",
-   "nota": 30.3,
-   "posicaoGeral": 98,
+   "nota": 37.9,
+   "posicaoGeral": 80,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 40.6,
+   "distancia": 59.4,
    "importancia": 33,
    "peso": 10.2,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de gestão.",
    "falta": [],
-   "valor": 61.75,
+   "valor": 63.78,
    "unidade": "%",
-   "ano": "2023",
-   "posicao": 14,
+   "ano": "2024",
+   "posicao": 20,
    "totalCidades": 33,
    "medidaMostrada": "Qualificação do servidor",
-   "fonte": "CLP 2025 / RAIS",
+   "fonte": "CLP 2026 / RAIS",
    "indicadores": [
     "clp9"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Qualificação do servidor",
+     "valor": 63.78,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 20,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "% da quantidade total de resíduos plásticos reciclados",
@@ -2974,20 +3950,32 @@
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Mais verde agrada aos poucos; a ligação com a vida diária é indireta.",
    "falta": [],
-   "valor": 62.88,
+   "valor": 62.35,
    "unidade": "%",
-   "ano": "2023",
+   "ano": "2024",
    "posicao": 2,
    "totalCidades": 33,
    "medidaMostrada": "Cobertura de floresta natural",
-   "fonte": "CLP 2025 / MapBiomas",
+   "fonte": "CLP 2026 / MapBiomas",
    "indicadores": [
     "clp43"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura de floresta natural",
+     "valor": 62.35,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 2,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / MapBiomas"
+    }
+   ]
   },
   {
    "assunto": "Expectativa de Vida",
@@ -3023,40 +4011,52 @@
   {
    "assunto": "Endividamento",
    "pasta": "SEFAZ",
-   "nota": 28.0,
-   "posicaoGeral": 102,
+   "nota": 30.5,
+   "posicaoGeral": 98,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 21.9,
+   "distancia": 28.1,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de contas públicas.",
    "falta": [],
-   "valor": -0.99,
+   "valor": 2.69,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 8,
+   "ano": "2025",
+   "posicao": 10,
    "totalCidades": 33,
    "medidaMostrada": "Endividamento",
-   "fonte": "CLP 2025 / Siconfi",
+   "fonte": "CLP 2026 / Siconfi",
    "indicadores": [
     "clp4"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Endividamento",
+     "valor": 2.69,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 10,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Siconfi"
+    }
+   ]
   },
   {
    "assunto": "PIB per capita",
    "pasta": "SDE",
-   "nota": 26.3,
-   "posicaoGeral": 103,
+   "nota": 29.4,
+   "posicaoGeral": 102,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 14.0,
+   "distancia": 21.9,
    "importancia": 33,
    "peso": 36.5,
    "classe": "Interno",
@@ -3077,7 +4077,29 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": "CSC: O valor da plataforma está em dólares; o relatório descreve o indicador em reais."
+   "observacao": "CSC: O valor da plataforma está em dólares; o relatório descreve o indicador em reais.",
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "PIB per capita",
+     "valor": 80828.34,
+     "unidade": "R$ por hab.",
+     "ano": "2023",
+     "posicao": 8,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / IBGE"
+    },
+    {
+     "indice": "CSC 2026",
+     "nome": "Produto da cidade per capita (PIB per capita)",
+     "valor": 16183.14,
+     "unidade": "US$ por hab.",
+     "ano": "2023",
+     "posicao": 8,
+     "totalCidades": 33,
+     "fonte": "CSC 2026 / IBGE"
+    }
+   ]
   },
   {
    "assunto": "Desempenho na gestão de obras públicas (OGU/FGTS)",
@@ -3209,26 +4231,38 @@
    "confiancaClasse": "Média",
    "justificativaClasse": "O cidadão percebe a vaga de trabalho, não o setor.",
    "falta": [],
-   "valor": 3.42,
+   "valor": 3.4,
    "unidade": "%",
-   "ano": "2023",
+   "ano": "2024",
    "posicao": 6,
    "totalCidades": 33,
    "medidaMostrada": "Empregos no setor criativo",
-   "fonte": "CLP 2025 / RAIS",
+   "fonte": "CLP 2026 / RAIS",
    "indicadores": [
     "clp51"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Empregos no setor criativo",
+     "valor": 3.4,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 6,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
    "pasta": "SAS",
    "nota": 25.0,
-   "posicaoGeral": 109,
+   "posicaoGeral": 110,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 15.6,
@@ -3257,7 +4291,7 @@
    "assunto": "CAPAG — Capacidade de Pagamento",
    "pasta": "SEFAZ",
    "nota": 24.9,
-   "posicaoGeral": 110,
+   "posicaoGeral": 111,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 23.3,
@@ -3286,7 +4320,7 @@
    "assunto": "Despesas com infraestruturas verde e azul (% orçamento)",
    "pasta": "SAMA",
    "nota": 24.3,
-   "posicaoGeral": 111,
+   "posicaoGeral": 112,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -3315,7 +4349,7 @@
    "assunto": "Atualização Cadastral — Cadastro Único",
    "pasta": "SAS",
    "nota": 24.3,
-   "posicaoGeral": 111,
+   "posicaoGeral": 112,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -3343,31 +4377,43 @@
   {
    "assunto": "Custo da função administrativa",
    "pasta": "SAP",
-   "nota": 23.1,
-   "posicaoGeral": 113,
+   "nota": 17.9,
+   "posicaoGeral": 119,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 16.1,
+   "distancia": 3.1,
    "importancia": 33,
    "peso": 20.5,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de gestão.",
    "falta": [],
-   "valor": 4.95,
+   "valor": 4.87,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 6,
-   "totalCidades": 32,
+   "ano": "2025",
+   "posicao": 2,
+   "totalCidades": 33,
    "medidaMostrada": "Custo da função administrativa",
-   "fonte": "CLP 2025 / Siconfi",
+   "fonte": "CLP 2026 / Siconfi",
    "indicadores": [
     "clp5"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Custo da função administrativa",
+     "valor": 4.87,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 2,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Siconfi"
+    }
+   ]
   },
   {
    "assunto": "Crescimento das empresas de economia criativa",
@@ -3401,66 +4447,90 @@
   {
    "assunto": "Complexidade econômica",
    "pasta": "SDE",
-   "nota": 20.5,
+   "nota": 21.7,
    "posicaoGeral": 115,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 3.1,
+   "distancia": 6.2,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número técnico da economia.",
    "falta": [],
-   "valor": 3.107674,
-   "unidade": "Nota normalizada pela normal padrão",
-   "ano": "2023",
-   "posicao": 2,
+   "valor": 3.040392,
+   "unidade": "índice",
+   "ano": "2024",
+   "posicao": 3,
    "totalCidades": 33,
    "medidaMostrada": "Complexidade econômica",
-   "fonte": "CLP 2025 / RAIS",
+   "fonte": "CLP 2026 / RAIS",
    "indicadores": [
     "clp55"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Complexidade econômica",
+     "valor": 3.040392,
+     "unidade": "índice",
+     "ano": "2024",
+     "posicao": 3,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / RAIS"
+    }
+   ]
   },
   {
    "assunto": "Crescimento do PIB per capita",
    "pasta": "SDE",
-   "nota": 20.3,
-   "posicaoGeral": 116,
+   "nota": 32.9,
+   "posicaoGeral": 91,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 15.6,
+   "distancia": 46.9,
    "importancia": 33,
    "peso": 10.2,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "O cidadão percebe emprego e renda, não o PIB.",
    "falta": [],
-   "valor": 22.43,
+   "valor": 9.46,
    "unidade": "%",
-   "ano": "2021",
-   "posicao": 6,
+   "ano": "2023",
+   "posicao": 16,
    "totalCidades": 33,
    "medidaMostrada": "Crescimento do PIB per capita",
-   "fonte": "CLP 2025 / IBGE",
+   "fonte": "CLP 2026 / IBGE",
    "indicadores": [
     "clp54"
    ],
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor privado / outras esferas",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Crescimento do PIB per capita",
+     "valor": 9.46,
+     "unidade": "%",
+     "ano": "2023",
+     "posicao": 16,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / IBGE"
+    }
+   ]
   },
   {
    "assunto": "Áreas permeáveis e drenantes (% da área territorial)",
    "pasta": "SEPUR",
    "nota": 19.3,
-   "posicaoGeral": 117,
+   "posicaoGeral": 116,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 9.4,
@@ -3489,7 +4559,7 @@
    "assunto": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
    "pasta": "SAMA",
    "nota": 18.1,
-   "posicaoGeral": 118,
+   "posicaoGeral": 117,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -3518,7 +4588,7 @@
    "assunto": "% da população com prontuário eletrônico unificado on-line",
    "pasta": "SES",
    "nota": 18.1,
-   "posicaoGeral": 118,
+   "posicaoGeral": 117,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -3704,18 +4774,30 @@
    "falta": [],
    "valor": 0.0,
    "unidade": "%",
-   "ano": "2023",
+   "ano": "2024",
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Destinação do lixo",
-   "fonte": "CLP 2025 / SINISA",
+   "fonte": "CLP 2026 / SINISA",
    "indicadores": [
     "clp41"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Destinação do lixo",
+     "valor": 0.0,
+     "unidade": "%",
+     "ano": "2024",
+     "posicao": 1,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / SINISA"
+    }
+   ]
   },
   {
    "assunto": "Evasão no Ensino Médio",
@@ -3778,7 +4860,7 @@
   {
    "assunto": "Alunos em tempo integral - Ensino médio",
    "pasta": "SED",
-   "nota": 66.1,
+   "nota": 66.0,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -3789,20 +4871,32 @@
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Parte das famílias procura o tempo integral, mas pode ser um extra e não uma exigência.",
    "falta": [],
-   "valor": 5.22,
+   "valor": 5.16,
    "unidade": "%",
-   "ano": "2024",
+   "ano": "2025",
    "posicao": 32,
    "totalCidades": 33,
    "medidaMostrada": "Alunos em tempo integral - Ensino médio",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp25"
    ],
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado (ensino médio)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Alunos em tempo integral - Ensino médio",
+     "valor": 5.16,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 32,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Reprovação Escolar no Ensino Médio",
@@ -3867,31 +4961,43 @@
   {
    "assunto": "Taxa líquida de matrícula - Ensino médio",
    "pasta": "SED",
-   "nota": 50.0,
+   "nota": 48.8,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 31.2,
+   "distancia": 28.1,
    "importancia": 100,
    "peso": 10.2,
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Direito à educação.",
    "falta": [],
-   "valor": 82.59,
+   "valor": 83.34,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 11,
+   "ano": "2025",
+   "posicao": 10,
    "totalCidades": 33,
    "medidaMostrada": "Taxa líquida de matrícula - Ensino médio",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp22"
    ],
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado (ensino médio)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Taxa líquida de matrícula - Ensino médio",
+     "valor": 83.34,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 10,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "IDEB - Ensino médio",
@@ -3908,19 +5014,31 @@
    "justificativaClasse": "A família valoriza o resultado da escola.",
    "falta": [],
    "valor": 4.1,
-   "unidade": "Nota normalizada de 0 a 10",
+   "unidade": "nota de 0 a 10",
    "ano": "2023",
    "posicao": 14,
    "totalCidades": 33,
    "medidaMostrada": "IDEB - Ensino médio",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp28"
    ],
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado (ensino médio)",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "IDEB - Ensino médio",
+     "valor": 4.1,
+     "unidade": "nota de 0 a 10",
+     "ano": "2023",
+     "posicao": 14,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Resposta a Processos Familiares",
@@ -3956,11 +5074,11 @@
   {
    "assunto": "Nota no Enem",
    "pasta": "SED",
-   "nota": 35.4,
+   "nota": 33.5,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": true,
-   "distancia": 23.5,
+   "distancia": 18.8,
    "importancia": 67,
    "peso": 10.2,
    "classe": "Desempenho",
@@ -3969,13 +5087,13 @@
    "falta": [
     "peso no IPS 2026"
    ],
-   "valor": 581.3265,
-   "unidade": "Pontuação de 0 a 1000",
-   "ano": "2023",
-   "posicao": 10,
+   "valor": 572.5793,
+   "unidade": "pontos",
+   "ano": "2024",
+   "posicao": 7,
    "totalCidades": 33,
    "medidaMostrada": "ENEM",
-   "fonte": "CLP 2025 / INEP",
+   "fonte": "CLP 2026 / INEP",
    "indicadores": [
     "clp29",
     "ips-nota_enem"
@@ -3983,7 +5101,29 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado e Inep",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "medidas": [
+    {
+     "indice": "IPS 2026",
+     "nome": "Nota Mediana no Enem",
+     "valor": 579.96,
+     "unidade": "pontos",
+     "ano": "2026 (edição)",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "IPS 2026 / IPS Brasil 2026 · Censo Escolar INEP"
+    },
+    {
+     "indice": "CLP 2026",
+     "nome": "ENEM",
+     "valor": 572.5793,
+     "unidade": "pontos",
+     "ano": "2024",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / INEP"
+    }
+   ]
   },
   {
    "assunto": "Taxa de Congestionamento Líquida de Processos",
@@ -4080,31 +5220,43 @@
   {
    "assunto": "Cobertura de saúde suplementar",
    "pasta": "SES",
-   "nota": 31.6,
+   "nota": 30.4,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 43.8,
+   "distancia": 40.6,
    "importancia": 33,
    "peso": 10.2,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "Mede quem tem plano privado, não o serviço público.",
    "falta": [],
-   "valor": 39.15,
+   "valor": 39.76,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 15,
+   "ano": "2025",
+   "posicao": 14,
    "totalCidades": 33,
    "medidaMostrada": "Cobertura de saúde suplementar",
-   "fonte": "CLP 2025 / ANS",
+   "fonte": "CLP 2026 / ANS",
    "indicadores": [
     "clp12"
    ],
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Planos de saúde privados",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Cobertura de saúde suplementar",
+     "valor": 39.76,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 14,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / ANS"
+    }
+   ]
   },
   {
    "assunto": "Distorção Idade-Série no Ensino Médio",
@@ -4169,31 +5321,43 @@
   {
    "assunto": "Custo da função legislativa",
    "pasta": "SEGOV",
-   "nota": 23.1,
+   "nota": 21.6,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
-   "distancia": 22.6,
+   "distancia": 18.8,
    "importancia": 33,
    "peso": 10.2,
    "classe": "Interno",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Número de gestão.",
    "falta": [],
-   "valor": 1.44,
+   "valor": 1.47,
    "unidade": "%",
-   "ano": "2024",
-   "posicao": 8,
-   "totalCidades": 32,
+   "ano": "2025",
+   "posicao": 7,
+   "totalCidades": 33,
    "medidaMostrada": "Custo da função legislativa",
-   "fonte": "CLP 2025 / Siconfi",
+   "fonte": "CLP 2026 / Siconfi",
    "indicadores": [
     "clp6"
    ],
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Câmara de Vereadores",
-   "observacao": null
+   "observacao": null,
+   "medidas": [
+    {
+     "indice": "CLP 2026",
+     "nome": "Custo da função legislativa",
+     "valor": 1.47,
+     "unidade": "%",
+     "ano": "2025",
+     "posicao": 7,
+     "totalCidades": 33,
+     "fonte": "CLP 2026 / Siconfi"
+    }
+   ]
   },
   {
    "assunto": "Estações remotas de qualidade do ar em tempo real por km²",

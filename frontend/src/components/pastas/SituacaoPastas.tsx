@@ -7,6 +7,7 @@ import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
 import {
   COR_SITUACAO_PASTA,
   ROTULO_SITUACAO_PASTA,
+  SITUACAO_NAO_CARREGADA,
   SITUACOES_PASTA,
   explicarSemNumero,
   motivoCurto,
@@ -47,8 +48,32 @@ function usePendencias(): Map<string, string[]> {
   return textos;
 }
 
+/** Uma Pasta por botão, só com a sigla. */
+const BotoesPastas: React.FC<{
+  pastas: ApiPrefeitaSemaforoPasta[];
+  onSelectPasta: (sigla: string) => void;
+}> = ({ pastas, onSelectPasta }) => (
+  <ul className="flex flex-wrap gap-2">
+    {pastas.map((pasta) => (
+      <li key={pasta.sigla}>
+        <button
+          type="button"
+          title={pasta.nome}
+          aria-label={`${pasta.sigla}, ${pasta.nome}`}
+          onClick={() => onSelectPasta(pasta.sigla)}
+          className="min-h-11 px-4 text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+        >
+          {pasta.sigla}
+        </button>
+      </li>
+    ))}
+  </ul>
+);
+
 interface SituacaoPastasProps {
   pastas: ApiPrefeitaSemaforoPasta[];
+  /** false enquanto a situação não veio do servidor: falta de resposta não é falta de número. */
+  carregada: boolean;
   /** null enquanto as metas não foram lidas do servidor. */
   metas: OkrSalvoPasta[] | null;
   filtro: FiltroSituacao;
@@ -59,12 +84,26 @@ interface SituacaoPastasProps {
 /** As 24 Pastas em uma lista: situação, motivo, metas e o que está pendente. */
 export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
   pastas,
+  carregada,
   metas,
   filtro,
   onFiltrar,
   onSelectPasta,
 }) => {
   const pendencias = usePendencias();
+  if (!carregada) {
+    return (
+      <section className={`${CARTAO} space-y-3`}>
+        <div>
+          <h2 className={TITULO}>{SITUACAO_NAO_CARREGADA}</h2>
+          <p className="mt-0.5 text-sm text-slate-600">
+            Ela aparece aqui quando o servidor responder. Você já pode abrir cada Pasta.
+          </p>
+        </div>
+        <BotoesPastas pastas={pastas} onSelectPasta={onSelectPasta} />
+      </section>
+    );
+  }
   const metasDe = (sigla: string) => metas?.filter((m) => m.pastaSigla === sigla).length ?? 0;
   const ordem = (p: ApiPrefeitaSemaforoPasta) => SITUACOES_PASTA.indexOf(p.semaforo_status);
   const visiveis = pastas
@@ -162,21 +201,7 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
               {explicarSemNumero(semNumero)} Todas podem ter metas.
             </p>
           </div>
-          <ul className="flex flex-wrap gap-2">
-            {semNumero.map((pasta) => (
-              <li key={pasta.sigla}>
-                <button
-                  type="button"
-                  title={pasta.nome}
-                  aria-label={`${pasta.sigla}, ${pasta.nome}`}
-                  onClick={() => onSelectPasta(pasta.sigla)}
-                  className="min-h-11 px-4 text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-                >
-                  {pasta.sigla}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <BotoesPastas pastas={semNumero} onSelectPasta={onSelectPasta} />
         </section>
       )}
     </div>

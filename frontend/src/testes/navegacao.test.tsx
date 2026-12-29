@@ -1,6 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import App from '../App';
+import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
+import * as leitura from '../utils/leituraPasta';
+
+afterEach(() => vi.restoreAllMocks());
 
 const abrir = (endereco: string) => {
   window.history.replaceState(null, '', endereco);
@@ -61,6 +65,8 @@ test('as abas de Pastas e metas têm endereço próprio', async () => {
 });
 
 test('a lista de Pastas filtra por situação e abre a página da Pasta', async () => {
+  // Aqui o servidor respondeu: sem resposta, a lista não tem situação para filtrar.
+  vi.spyOn(leitura, 'carregarLeituraPastas').mockResolvedValue(buildPrefeitaOverviewLocalFallback());
   abrir('/pastas');
   fireEvent.click(await screen.findByRole('button', { name: /^Sem número atual/ }));
   fireEvent.click(await screen.findByRole('button', { name: /^SECOM,/ }));

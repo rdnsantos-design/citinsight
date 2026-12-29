@@ -23,6 +23,9 @@ export const ROTULO_SITUACAO_PASTA: Record<SemaforoPastaStatus, string> = {
   SEM_DADOS: 'Sem número atual',
 };
 
+/** Sem resposta do servidor não se sabe a situação: não é o mesmo que Pasta sem número. */
+export const SITUACAO_NAO_CARREGADA = 'A situação das Pastas ainda não carregou';
+
 export const SITUACOES_PASTA: readonly SemaforoPastaStatus[] = [
   'VERMELHO',
   'AMARELO',

@@ -2,10 +2,11 @@
 
 Dois arquivos e uma pasta por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
 
-**`2027-notas.json`**: a nota de prioridade de cada assunto, vinda do inventário de indicadores. Não editar à mão.
+**`2027-notas.json`**: a nota de prioridade de cada assunto, vinda do inventário de indicadores. Não editar à mão. Desde 29/12/2026 usa o CLP 2026 e o esgoto de 2025 (SINISA); para refazer com dado novo, `python3 -m backend.scripts.atualizar_notas_prioridade`.
 
 - `pesos` e `pontosClasse`: a regra usada. Os pontos por classe são provisórios, sem pesquisa com cidadãos.
 - `parcial` e `falta`: a nota foi feita sem um dos dados. A tela mostra "nota parcial" e diz o que falta.
+- `medidas`: de onde sai a distância, nos assuntos que usam o CLP ou o SINISA. A distância é a média delas.
 - `null` é dado que não existe. Nunca trocar por 0.
 - `peso` zero é diferente de `null`: o assunto não está em CLP, IPS nem CSC, os três índices da conta. É o caso da alfabetização, incluída em 29/12/2026 pela mesma regra.
 
