@@ -115,6 +115,35 @@ class CscMatrizServiceTest(unittest.TestCase):
                     conferidos.add(nome)
         self.assertEqual(conferidos, nomes)
 
+    def test_fontes_do_ips_nas_notas_seguem_o_relatorio(self) -> None:
+        """Relatório metodológico do IPS 2026, Anexo I: estas vinham com fonte trocada ou vaga."""
+        esperado = {
+            "Expectativa de Vida": "Ipea",
+            "Paridade de Negros na Câmara Municipal": "TSE",
+            "Acesso a Programas de Direitos Humanos": "Munic",
+            "Existência de Ações para Direitos de Minorias": "Munic",
+            "Homicídios": "DataSUS",
+            "Assassinatos de Jovens": "DataSUS",
+            "Violência contra Mulheres": "DataSUS",
+            "Obesidade": "Sisvan",
+            "Consumo de Ultraprocessados": "Sisvan",
+            "Focos de Calor": "Inpe",
+            "Índice de Vulnerabilidade Climática dos Municípios (IVCM)": "Instituto Votorantim",
+            "Índice de Atendimento à Demanda de Justiça": "CNJ",
+            "Resposta a Processos Familiares": "CNJ",
+            "Resposta a Processos Previdenciários": "CNJ",
+            "Taxa de Congestionamento Líquida de Processos": "CNJ",
+        }
+        conferidos = set()
+        for assunto in json.loads(NOTAS.read_text("utf-8"))["assuntos"]:
+            for medida in [assunto, *assunto.get("medidas", [])]:
+                nome = medida.get("medidaMostrada") or medida.get("nome")
+                if nome in esperado and "IPS" in medida["fonte"]:
+                    self.assertIn(esperado[nome], medida["fonte"], nome)
+                    conferidos.add(nome)
+                self.assertNotIn("· Outros", medida["fonte"], nome)
+        self.assertEqual(conferidos, set(esperado))
+
     def test_filtros_csc_por_uf_e_eixo(self) -> None:
         sc = montar_resumo_csc(uf="sc")
         self.assertEqual(sc["total_top100_filtrado"], 11)

@@ -365,7 +365,7 @@
    "posicao": 32,
    "totalCidades": 33,
    "medidaMostrada": "Obesidade",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · DataSUS",
+   "fonte": "IPS Brasil 2026, com dados do Sisvan (Ministério da Saúde) de 2025",
    "indicadores": [
     "ips-obesidade"
    ],
@@ -724,7 +724,7 @@
    "posicao": 9,
    "totalCidades": 33,
    "medidaMostrada": "Homicídios",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência",
+   "fonte": "IPS Brasil 2026, com dados do DataSUS de 2024",
    "indicadores": [
     "clp30",
     "ips-homicidios",
@@ -744,7 +744,7 @@
      "ano": "2026 (edição)",
      "posicao": 9,
      "totalCidades": 33,
-     "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência"
+     "fonte": "IPS Brasil 2026, com dados do DataSUS de 2024"
     },
     {
      "indice": "CLP 2026",
@@ -941,7 +941,7 @@
    "posicao": 10,
    "totalCidades": 33,
    "medidaMostrada": "Assassinatos de Jovens",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência",
+   "fonte": "IPS Brasil 2026, com dados do DataSUS de 2024",
    "indicadores": [
     "clp32",
     "ips-assassinatos_jovens"
@@ -959,7 +959,7 @@
      "ano": "2026 (edição)",
      "posicao": 10,
      "totalCidades": 33,
-     "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência"
+     "fonte": "IPS Brasil 2026, com dados do DataSUS de 2024"
     },
     {
      "indice": "CLP 2026",
@@ -1155,7 +1155,7 @@
    "posicao": 21,
    "totalCidades": 33,
    "medidaMostrada": "Focos de Calor",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · MDR / Defesa Civil",
+   "fonte": "IPS Brasil 2026, com dados do Inpe de 2025",
    "indicadores": [
     "ips-focos_calor"
    ],
@@ -1765,7 +1765,7 @@
    "posicao": 9,
    "totalCidades": 33,
    "medidaMostrada": "Acesso a Programas de Direitos Humanos",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · Outros",
+   "fonte": "IPS Brasil 2026, com dados da pesquisa Munic (IBGE) de 2023",
    "indicadores": [
     "ips-acesso_programas_dh"
    ],
@@ -1881,7 +1881,7 @@
    "posicao": 28,
    "totalCidades": 33,
    "medidaMostrada": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · MDR / Defesa Civil",
+   "fonte": "IPS Brasil 2026, com dados do Instituto Votorantim de 2024",
    "indicadores": [
     "ips-ivcm"
    ],
@@ -2965,7 +2965,7 @@
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Existência de Ações para Direitos de Minorias",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · Outros",
+   "fonte": "IPS Brasil 2026, com dados da pesquisa Munic (IBGE) de 2023",
    "indicadores": [
     "ips-acoes_direitos_minorias"
    ],
@@ -3601,7 +3601,7 @@
    "posicao": 18,
    "totalCidades": 33,
    "medidaMostrada": "Consumo de Ultraprocessados",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · DataSUS",
+   "fonte": "IPS Brasil 2026, com dados do Sisvan (Ministério da Saúde) de 2025",
    "indicadores": [
     "ips-consumo_ultraprocessados"
    ],
@@ -3999,7 +3999,7 @@
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Expectativa de Vida",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · DataSUS",
+   "fonte": "IPS Brasil 2026, com dados do Ipea, calculados com o Censo de 2010",
    "indicadores": [
     "ips-expectativa_vida"
    ],
@@ -4949,7 +4949,7 @@
    "posicao": 26,
    "totalCidades": 33,
    "medidaMostrada": "Índice de Atendimento à Demanda de Justiça",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · Outros",
+   "fonte": "IPS Brasil 2026, com dados do CNJ de 2025",
    "indicadores": [
     "ips-atendimento_demanda_justica"
    ],
@@ -5062,7 +5062,7 @@
    "posicao": 8,
    "totalCidades": 33,
    "medidaMostrada": "Resposta a Processos Familiares",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · Outros",
+   "fonte": "IPS Brasil 2026, com dados do CNJ de 2025",
    "indicadores": [
     "ips-resposta_processos_familiares"
    ],
@@ -5147,7 +5147,7 @@
    "posicao": 15,
    "totalCidades": 33,
    "medidaMostrada": "Taxa de Congestionamento Líquida de Processos",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · Outros",
+   "fonte": "IPS Brasil 2026, com dados do CNJ de 2025",
    "indicadores": [
     "ips-congestionamento_processos"
    ],
@@ -5309,7 +5309,7 @@
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Resposta a Processos Previdenciários",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · Outros",
+   "fonte": "IPS Brasil 2026, com dados do CNJ de 2025",
    "indicadores": [
     "ips-resposta_processos_previdenciarios"
    ],
@@ -5571,7 +5571,7 @@
    "posicao": 17,
    "totalCidades": 33,
    "medidaMostrada": "Paridade de Negros na Câmara Municipal",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · DataSUS",
+   "fonte": "IPS Brasil 2026, com dados do TSE de 2024",
    "indicadores": [
     "ips-paridade_negros_camara"
    ],
@@ -5726,7 +5726,7 @@
    "posicao": 24,
    "totalCidades": 33,
    "medidaMostrada": "Violência contra Mulheres",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · IPEA / Atlas da Violência",
+   "fonte": "IPS Brasil 2026, com dados do DataSUS de 2024",
    "indicadores": [
     "ips-violencia_mulheres"
    ],
