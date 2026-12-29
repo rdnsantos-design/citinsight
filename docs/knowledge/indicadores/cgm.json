@@ -1,0 +1,61 @@
+[
+  {
+    "id": "cgm-transparencia",
+    "arvore": [],
+    "nome": "Transparência da Prefeitura e da Câmara",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 95.86,
+    "ano": "2025",
+    "fonte": "CLP 2026, com dados do Radar Nacional da Transparência Pública de 2025",
+    "ficha": "CGM-02",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 3,
+      "total": 33,
+      "mediana": 77.57,
+      "p80": 90.7,
+      "melhores": [
+        {
+          "cidade": "Ananindeua (PA)",
+          "valor": 98.72
+        },
+        {
+          "cidade": "Aracaju (SE)",
+          "valor": 98.01
+        },
+        {
+          "cidade": "Joinville (SC)",
+          "valor": 95.86
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "A Prefeitura sozinha, em 2026, segundo a notícia oficial. O teto já foi alcançado",
+        "valor": 100,
+        "ficha": "CGM-01"
+      },
+      {
+        "texto": "A Prefeitura sozinha, em 2025",
+        "valor": 96.16,
+        "ficha": "CGM-01"
+      },
+      {
+        "texto": "Mogi das Cruzes confere as informações todo mês e chegou a 99,7% em 2026, segundo a imprensa",
+        "valor": 99.7,
+        "ficha": "CGM-11"
+      },
+      {
+        "texto": "Informação atualizada vale 30% da nota de cada critério, o mesmo peso de estar publicada",
+        "valor": null,
+        "ficha": "CGM-03"
+      }
+    ],
+    "observacao": "O número é de 2025 e junta a Prefeitura e a Câmara de Vereadores. A Prefeitura já informou 100% em 2026, então o único alvo que faz sentido é 100%: manter o que já alcançou na avaliação de 2027, e não crescer. A CGM não responde pelo portal da Câmara. Não chamar de ganho novo o que já aconteceu. O trabalho do ciclo é a rotina: um responsável por informação e conferência todo mês. Vale propor também um segundo resultado sem ponto de partida, como planos de integridade aprovados ou pedidos de informação respondidos no prazo.",
+    "medida_mensal": {
+      "descricao": "Informações do portal que estão atrasadas na conferência do mês",
+      "unidade": "itens"
+    }
+  }
+]
