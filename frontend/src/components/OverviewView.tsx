@@ -202,7 +202,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             onClick={onNavigateOkrs}
             className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap"
           >
-            OKRs estratégicos
+            Metas estratégicas
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>

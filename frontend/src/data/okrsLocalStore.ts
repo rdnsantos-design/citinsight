@@ -24,27 +24,27 @@ export interface PastaCatalogoItem {
 
 export const PASTAS_JOINVILLE_CATALOGO: readonly PastaCatalogoItem[] = [
   // Administração Direta (21 Pastas — SITEC como unidade de referência)
-  { id: 1, sigla: 'SITEC', nome: 'Secretaria de Inovação e Tecnologia', tipo: 'DIRETA' },
-  { id: 2, sigla: 'SAP', nome: 'Secretaria de Administração e Planejamento', tipo: 'DIRETA' },
-  { id: 3, sigla: 'SGP', nome: 'Secretaria de Gestão de Pessoas', tipo: 'DIRETA' },
-  { id: 4, sigla: 'SEGOV', nome: 'Secretaria de Governo', tipo: 'DIRETA' },
-  { id: 5, sigla: 'SECOM', nome: 'Secretaria de Comunicação', tipo: 'DIRETA' },
+  { id: 1, sigla: 'SITEC', nome: 'Pasta de Inovação e Tecnologia', tipo: 'DIRETA' },
+  { id: 2, sigla: 'SAP', nome: 'Pasta de Administração e Planejamento', tipo: 'DIRETA' },
+  { id: 3, sigla: 'SGP', nome: 'Pasta de Gestão de Pessoas', tipo: 'DIRETA' },
+  { id: 4, sigla: 'SEGOV', nome: 'Pasta de Governo', tipo: 'DIRETA' },
+  { id: 5, sigla: 'SECOM', nome: 'Pasta de Comunicação', tipo: 'DIRETA' },
   { id: 6, sigla: 'PGM', nome: 'Procuradoria-Geral do Município', tipo: 'DIRETA' },
   { id: 7, sigla: 'CGM', nome: 'Controladoria-Geral do Município', tipo: 'DIRETA' },
   { id: 8, sigla: 'GAP', nome: 'Gabinete do Prefeito', tipo: 'DIRETA' },
   { id: 9, sigla: 'GVP', nome: 'Gabinete do Vice-Prefeito', tipo: 'DIRETA' },
-  { id: 10, sigla: 'SES', nome: 'Secretaria da Saúde', tipo: 'DIRETA' },
-  { id: 11, sigla: 'SED', nome: 'Secretaria de Educação', tipo: 'DIRETA' },
-  { id: 12, sigla: 'SEFAZ', nome: 'Secretaria da Fazenda', tipo: 'DIRETA' },
-  { id: 13, sigla: 'SEINFRA', nome: 'Secretaria de Infraestrutura Urbana', tipo: 'DIRETA' },
-  { id: 14, sigla: 'SAMA', nome: 'Secretaria de Meio Ambiente', tipo: 'DIRETA' },
-  { id: 15, sigla: 'SDE', nome: 'Secretaria de Desenvolvimento Econômico', tipo: 'DIRETA' },
-  { id: 16, sigla: 'SEPUR', nome: 'Secretaria de Pesquisa e Planejamento Urbano', tipo: 'DIRETA' },
-  { id: 17, sigla: 'SEPROT', nome: 'Secretaria de Proteção Civil e Segurança Pública', tipo: 'DIRETA' },
-  { id: 18, sigla: 'SAS', nome: 'Secretaria de Assistência Social', tipo: 'DIRETA' },
-  { id: 19, sigla: 'SEHAB', nome: 'Secretaria de Habitação', tipo: 'DIRETA' },
-  { id: 20, sigla: 'SECULT', nome: 'Secretaria de Cultura e Turismo', tipo: 'DIRETA' },
-  { id: 21, sigla: 'SESPORTE', nome: 'Secretaria de Esportes', tipo: 'DIRETA' },
+  { id: 10, sigla: 'SES', nome: 'Pasta da Saúde', tipo: 'DIRETA' },
+  { id: 11, sigla: 'SED', nome: 'Pasta de Educação', tipo: 'DIRETA' },
+  { id: 12, sigla: 'SEFAZ', nome: 'Pasta da Fazenda', tipo: 'DIRETA' },
+  { id: 13, sigla: 'SEINFRA', nome: 'Pasta de Infraestrutura Urbana', tipo: 'DIRETA' },
+  { id: 14, sigla: 'SAMA', nome: 'Pasta de Meio Ambiente', tipo: 'DIRETA' },
+  { id: 15, sigla: 'SDE', nome: 'Pasta de Desenvolvimento Econômico', tipo: 'DIRETA' },
+  { id: 16, sigla: 'SEPUR', nome: 'Pasta de Pesquisa e Planejamento Urbano', tipo: 'DIRETA' },
+  { id: 17, sigla: 'SEPROT', nome: 'Pasta de Proteção Civil e Segurança Pública', tipo: 'DIRETA' },
+  { id: 18, sigla: 'SAS', nome: 'Pasta de Assistência Social', tipo: 'DIRETA' },
+  { id: 19, sigla: 'SEHAB', nome: 'Pasta de Habitação', tipo: 'DIRETA' },
+  { id: 20, sigla: 'SECULT', nome: 'Pasta de Cultura e Turismo', tipo: 'DIRETA' },
+  { id: 21, sigla: 'SESPORTE', nome: 'Pasta de Esportes', tipo: 'DIRETA' },
   // Administração Indireta (4 entidades)
   { id: 22, sigla: 'CAJ', nome: 'Companhia Águas de Joinville', tipo: 'INDIRETA' },
   { id: 23, sigla: 'DETRANS', nome: 'Departamento de Trânsito de Joinville', tipo: 'INDIRETA' },
@@ -207,7 +207,7 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
   {
     id: 'seed-sitec-telecom',
     pastaSigla: 'SITEC',
-    pastaNome: 'Secretaria de Inovação e Tecnologia',
+    pastaNome: 'Pasta de Inovação e Tecnologia',
     pastaTipo: 'DIRETA',
     objetivo:
       'Romper a cegueira operacional em conectividade e serviços digitais para tirar Telecomunicações (253º no CLP 2026) da zona crítica.',
@@ -275,7 +275,7 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
   {
     id: 'seed-sed-creches',
     pastaSigla: 'SED',
-    pastaNome: 'Secretaria de Educação',
+    pastaNome: 'Pasta de Educação',
     pastaTipo: 'DIRETA',
     objetivo:
       'Destravar o acesso à educação infantil (0–3 anos) e consolidar o desempenho do IDEB para recuperar Acesso à Educação (254º no CLP).',
@@ -309,7 +309,7 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
   {
     id: 'seed-ses-atencao-basica',
     pastaSigla: 'SES',
-    pastaNome: 'Secretaria da Saúde',
+    pastaNome: 'Pasta da Saúde',
     pastaTipo: 'DIRETA',
     objetivo:
       'Consolidar a recuperação em Acesso à Saúde (71º no CLP 2026, +127 posições) fortalecendo Atenção Primária, pré-natal e cobertura vacinal.',
@@ -342,7 +342,7 @@ const OKRS_MODELO: OkrSalvoPasta[] = [
   {
     id: 'seed-sefaz-fiscal',
     pastaSigla: 'SEFAZ',
-    pastaNome: 'Secretaria da Fazenda',
+    pastaNome: 'Pasta da Fazenda',
     pastaTipo: 'DIRETA',
     objetivo:
       'Fortalecer a sustentabilidade fiscal e a autonomia de receita própria para manter a posição conquistada no CLP 2026 (38º).',

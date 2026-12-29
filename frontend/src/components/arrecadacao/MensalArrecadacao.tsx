@@ -101,7 +101,7 @@ const DividaAtiva: React.FC<{ dados: ReceitaMensal }> = ({ dados }) => {
               <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
                 <th className="py-2 pr-3 text-left font-medium">Tributo</th>
                 <th className={CABECALHO}>{cidade.nome}</th>
-                <th className={CABECALHO}>Mediana das outras</th>
+                <th className={CABECALHO}>Cidade do meio entre as outras</th>
                 <th className={CABECALHO}>Posição</th>
                 <th className="py-2 pl-3 font-medium">Com dado</th>
               </tr>
@@ -181,7 +181,7 @@ export const MensalArrecadacao: React.FC<Props> = ({ filtros, tributo, onMudarTr
                 {' '}
                 Até {MESES[comparacao.ate - 1]}, último mês que quase todas as cidades enviaram, foram{' '}
                 <strong>{variacaoTexto(grupo.valor)}</strong>, contra{' '}
-                <strong>{variacaoTexto(grupo.mediana)}</strong> na mediana do grupo, com{' '}
+                <strong>{variacaoTexto(grupo.mediana)}</strong> na cidade do meio do grupo, com{' '}
                 {grupo.n} de {grupo.N} cidades.
               </>
             )}
@@ -292,7 +292,7 @@ export const MensalArrecadacao: React.FC<Props> = ({ filtros, tributo, onMudarTr
                   <th className={CABECALHO}>{ultimo.ano - 1}</th>
                   <th className={CABECALHO}>Com a inflação</th>
                   <th className={CABECALHO}>Sem a inflação</th>
-                  <th className={CABECALHO}>Mediana das outras</th>
+                  <th className={CABECALHO}>Cidade do meio entre as outras</th>
                   <th className={CABECALHO}>Posição</th>
                   <th className="py-2 pl-3 font-medium">Com dado</th>
                 </tr>

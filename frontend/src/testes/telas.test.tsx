@@ -10,13 +10,11 @@ const menu = () => within(screen.getByRole('navigation', { name: 'Navegação pr
 
 test.each([
   'Visão da Prefeita',
-  'Visão do Secretário',
-  'Rankings e Temas em Comum',
-  'Metas e Projetos',
+  'Pastas e metas',
   'Arrecadação',
-  'Todas as Pastas (25)',
-  'Ouvidoria (Voz do Cidadão)',
-  'Comparar Cidades',
+  'Índices',
+  'Comparar cidades',
+  'Ouvidoria',
 ])('%s abre mesmo com o servidor fora do ar', async (nome) => {
   render(<App />);
   fireEvent.click(menu().getByText(nome));
@@ -33,7 +31,7 @@ test('erro nas cobranças não derruba a Visão da Prefeita', async () => {
   render(<App />);
   expect(await screen.findByText('Não foi possível mostrar as cobranças')).toBeTruthy();
   expect(menu().getByText('Arrecadação')).toBeTruthy();
-  expect(screen.getAllByText(/Todos os Índices Acompanhados/).length).toBeGreaterThan(0);
+  expect(screen.getByText(/Como estão as 25 Pastas/)).toBeTruthy();
 });
 
 test('sem servidor, as edições anteriores do IPS continuam disponíveis', async () => {

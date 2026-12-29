@@ -386,7 +386,7 @@ export const IegmBrasilPanel: React.FC = () => {
             {detalheExercicio && (
               <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
                 {detalheExercicio.total_tribunais} tribunais · {fmtInt(detalheExercicio.total_municipios_avaliados)} municípios avaliados ·
-                Média nacional {fmtNota(detalheExercicio.media_nacional, 3)} · Mediana {fmtNota(detalheExercicio.mediana_nacional, 3)}
+                Média nacional {fmtNota(detalheExercicio.media_nacional, 3)} · Cidade do meio {fmtNota(detalheExercicio.mediana_nacional, 3)}
                 {!detalheExercicio.possui_sc ? ' · Santa Catarina (TCESC) não consta neste exercício' : ''}
               </p>
             )}

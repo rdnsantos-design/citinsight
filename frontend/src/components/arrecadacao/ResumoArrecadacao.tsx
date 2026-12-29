@@ -51,7 +51,7 @@ const LinhaTributo: React.FC<{ q: QuadroTributo }> = ({ q }) => (
       <Campo rotulo="Por habitante">
         <strong>{moeda(q.por_habitante)}</strong>
       </Campo>
-      <Campo rotulo="Mediana das outras">{moeda(q.mediana)}</Campo>
+      <Campo rotulo="Cidade do meio entre as outras">{moeda(q.mediana)}</Campo>
       <Campo rotulo="Posição">
         {posicaoTexto(q)}
         <span className="block text-xs text-slate-500">
@@ -91,7 +91,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
           detalhe={`População de ${dados.ano_populacao}`}
         />
         <Numero
-          rotulo="Mediana das outras"
+          rotulo="Cidade do meio entre as outras"
           valor={moeda(total.mediana)}
           detalhe="Metade das cidades arrecada mais, metade menos"
         />
@@ -119,7 +119,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
         >
           <span>Tributo</span>
           <span>Por habitante</span>
-          <span>Mediana das outras</span>
+          <span>Cidade do meio entre as outras</span>
           <span>Posição</span>
           <span>Total no ano</span>
         </div>
@@ -134,7 +134,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
         <section className={CARTAO}>
           <h2 className="text-base font-semibold text-slate-900">Peso de cada tributo no total</h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            {cidade.nome} em {dados.ano}. O traço escuro marca a mediana do grupo.
+            {cidade.nome} em {dados.ano}. O traço escuro marca a cidade do meio do grupo.
           </p>
           <ul className="mt-4 space-y-3.5">
             {composicao.map((q) => (
@@ -144,7 +144,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
                   <span className="tabular-nums text-slate-600">
                     <strong className="text-slate-900">{percentual(q.participacao_pct)}</strong>
                     {q.participacao_mediana_pct !== null &&
-                      ` (mediana ${percentual(q.participacao_mediana_pct)})`}
+                      ` (cidade do meio ${percentual(q.participacao_mediana_pct)})`}
                   </span>
                 </div>
                 <div className="relative mt-1.5 h-2.5 bg-slate-100 rounded-sm" aria-hidden="true">
@@ -188,7 +188,7 @@ export const ResumoArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ f
                   dados.base === 'liquida' ? 'Líquido por habitante' : 'Bruto por habitante',
                   moeda(cosip.por_habitante),
                 ],
-                ['Mediana das outras', moeda(cosip.mediana)],
+                ['Cidade do meio entre as outras', moeda(cosip.mediana)],
                 ['Posição', `${posicaoTexto(cosip)} (${cosip.n} de ${cosip.N} com dado)`],
                 [
                   'Parte deduzida do bruto',

@@ -9,7 +9,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { OkrStatusApi } from '../services/api';
+import { nomeDePasta, type OkrStatusApi } from '../services/api';
 import {
   OKRS_UPDATED_EVENT,
   PASTAS_JOINVILLE_CATALOGO,
@@ -35,7 +35,6 @@ import { ResponsavelPrazo } from '../components/metas/CamposMeta';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
 import { dadoCongelado } from '../data/dadosDesatualizados';
 import { ResultadosMeta } from '../components/metas/ResultadosMeta';
-import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 
 type AbaOkrs = 'matriz' | 'lista';
 
@@ -64,7 +63,7 @@ const STATUS_META: Record<
 };
 
 const ORIGEM_LABEL: Record<OkrOrigemLocal, string> = {
-  ALAVANCA_RANKING: 'Alavanca de Ranking',
+  ALAVANCA_RANKING: 'Ação de índice',
   CONSULTOR_PASTA: 'Consultor da Pasta',
   REFERENCIA_JOINVILLE: 'Modelo (não pactuado)',
   MANUAL: 'Criado manualmente',
@@ -118,7 +117,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
       if (termo) {
         const texto = [
           okr.pastaSigla,
-          okr.pastaNome,
+          nomeDePasta(okr.pastaNome),
           okr.objetivo,
           okr.indicadorOrigem ?? '',
           okr.responsavel ?? '',
@@ -200,33 +199,11 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <AvisoModeloReferenciaBanner />
-
-      {/* Cabeçalho */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Metas e Projetos
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Gestão de metas, resultados-chave (OKRs) e vínculos de projetos por Pasta.
-            {edicaoLivre === false && ' A equipe central edita; as demais pessoas consultam.'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {podeEditar && (
-          <button
-            type="button"
-            onClick={() => abrirNovoOkr()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4" />
-            Novo OKR
-          </button>
-          )}
-        </div>
-      </div>
+      {edicaoLivre === false && (
+        <p className="text-sm text-slate-600">
+          A equipe central edita as metas; as demais pessoas consultam.
+        </p>
+      )}
 
       {(edicaoLivre === false || erro) && (
         <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 space-y-2">
@@ -295,27 +272,27 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
       {/* KPIs Consolidados */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <p className="text-xs font-medium text-slate-500">OKRs Ativos</p>
+          <p className="text-xs font-medium text-slate-500">Metas ativas</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
             {conhecidas ? resumo.totalOkrs : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-            {conhecidas ? resumo.totalKrs : '—'} Key Results monitorados
+            {conhecidas ? resumo.totalKrs : '—'} resultados esperados
           </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <p className="text-xs font-medium text-slate-500">Cobertura de Pastas</p>
+          <p className="text-xs font-medium text-slate-500">Pastas com meta</p>
           <p className="mt-1 text-2xl font-bold text-teal-800 tabular-nums">
             {conhecidas ? resumo.pastasComOkr : '—'} / {PASTAS_JOINVILLE_CATALOGO.length}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-            {conhecidas ? resumo.pastasSemOkr : '—'} Pastas ainda sem OKR cadastrado
+            {conhecidas ? resumo.pastasSemOkr : '—'} Pastas ainda sem meta
           </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <p className="text-xs font-medium text-slate-500">Progresso Médio</p>
+          <p className="text-xs font-medium text-slate-500">Progresso médio</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
             {resumo.progressoMedio === null ? '—' : `${resumo.progressoMedio}%`}
           </p>
@@ -328,7 +305,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <p className="text-xs font-medium text-slate-500">Originados de Indicadores</p>
+          <p className="text-xs font-medium text-slate-500">Vieram de indicadores</p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
             {conhecidas
               ? okrs.filter(
@@ -337,7 +314,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
-            Vindos da Governança ou da IA
+            Vindas dos indicadores ou da IA
           </p>
         </div>
       </div>
@@ -355,7 +332,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Matriz das 25 Pastas
+              Por Pasta
             </button>
             <button
               type="button"
@@ -366,7 +343,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Lista Detalhada ({conhecidas ? okrsFiltrados.length : '—'})
+              Lista de metas ({conhecidas ? okrsFiltrados.length : '—'})
             </button>
           </div>
 
@@ -377,7 +354,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 type="search"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar Pasta, objetivo ou KR..."
+                placeholder="Buscar Pasta, objetivo ou resultado..."
                 className="w-full pl-8 pr-3 py-1.5 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
               />
             </div>
@@ -472,14 +449,14 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                           : 'border-slate-200 bg-white text-slate-500'
                       }`}
                     >
-                      {conhecidas ? pasta.totalOkrs : '—'} OKR{pasta.totalOkrs === 1 ? '' : 's'}
+                      {conhecidas ? pasta.totalOkrs : '—'} meta{pasta.totalOkrs === 1 ? '' : 's'}
                     </span>
                   </div>
 
                   {temOkrs ? (
                     <div className="space-y-1.5 pt-1">
                       <div className="flex items-center justify-between text-[11px] text-slate-600 tabular-nums">
-                        <span>{pasta.totalKrs} KRs vinculados</span>
+                        <span>{pasta.totalKrs} resultados esperados</span>
                         <span className="font-semibold text-slate-900">
                           {pasta.progressoMedio === null
                             ? 'Sem progresso informado'
@@ -499,7 +476,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                   ) : (
                     <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
                       {conhecidas
-                        ? 'Nenhum OKR cadastrado para esta Pasta ainda.'
+                        ? 'Nenhuma meta cadastrada para esta Pasta ainda.'
                         : 'Metas ainda não carregadas.'}
                     </p>
                   )}
@@ -515,7 +492,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       }}
                       className="text-xs font-semibold text-teal-800 hover:text-teal-950"
                     >
-                      {podeEditar ? 'Gerenciar OKRs →' : 'Ver OKRs →'}
+                      {podeEditar ? 'Gerenciar metas →' : 'Ver metas →'}
                     </button>
                   ) : (
                     <span className="text-[11px] text-slate-400">
@@ -529,7 +506,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                     className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-800 rounded-md transition-colors"
                   >
                     <Plus className="w-3 h-3" />
-                    Criar OKR
+                    Criar meta
                   </button>
                   )}
                 </div>
@@ -538,17 +515,17 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
           })}
         </section>
       ) : (
-        /* Aba 2: Lista Detalhada com Edição e Sliders de Progresso */
+        /* Aba 2: Lista de metas com Edição e Sliders de Progresso */
         <section className="space-y-4">
           {okrsFiltrados.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
               <Target className="w-8 h-8 text-slate-300 mx-auto" />
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  {conhecidas ? 'Nenhum OKR encontrado neste filtro' : 'Metas ainda não carregadas'}
+                  {conhecidas ? 'Nenhuma meta encontrada neste filtro' : 'Metas ainda não carregadas'}
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Crie um novo OKR manualmente ou gere a partir dos indicadores de alta alavancagem na aba Governança.
+                  Crie uma meta à mão ou comece por um indicador, na aba Indicadores e ações.
                 </p>
               </div>
               {podeEditar && (
@@ -558,7 +535,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
               >
                 <Plus className="w-3.5 h-3.5" />
-                Criar OKR {siglaFiltro ? `para ${siglaFiltro}` : ''}
+                Criar meta {siglaFiltro ? `para ${siglaFiltro}` : ''}
               </button>
               )}
             </div>
@@ -585,7 +562,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                           {okr.pastaSigla}
                         </span>
                         <span className="text-xs font-medium text-slate-600">
-                          {okr.pastaNome}
+                          {nomeDePasta(okr.pastaNome)}
                         </span>
                         <span className="text-slate-300">·</span>
                         <span className="text-[11px] font-medium text-slate-500 tabular-nums">
@@ -596,7 +573,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                         </span>
                         {okr.scoreAlavancagem !== undefined && (
                           <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 bg-teal-50 text-teal-900 tabular-nums">
-                            Alavancagem {okr.scoreAlavancagem}/100
+                            Impacto {okr.scoreAlavancagem}/100
                           </span>
                         )}
                         {okr.alertaClpPilar && (
@@ -667,7 +644,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <select
-                        aria-label="Status do OKR"
+                        aria-label="Situação da meta"
                         disabled={!editavel || salvando || congelada}
                         value={okr.status}
                         onChange={(e) =>
@@ -712,7 +689,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       ) : (
                         <button
                           type="button"
-                          aria-label="Excluir OKR"
+                          aria-label="Excluir meta"
                           onClick={() => setConfirmandoExclusaoId(okr.id)}
                           className="p-1.5 text-slate-400 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-colors"
                         >

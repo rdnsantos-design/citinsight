@@ -12,25 +12,12 @@ import type { CobrancaIA } from '../../services/metasApi';
 import { CLASSE_CAMPO } from '../cobrancas/FormularioCobranca';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
 import { AnaliseDaResposta } from './AnaliseDaResposta';
-import { AVISO_IA, MOTIVO_ESPERA } from './textos';
+import { AVISO_IA, MOTIVO_ESPERA, tituloDecisao } from './textos';
 
 const BOTAO =
   'px-3 py-2 text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-50 rounded-lg';
 const PRINCIPAL =
   'px-3 py-2 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg';
-
-function titulo(item: CobrancaIA, falou: boolean): string {
-  if (item.motivo === 'AUTORIZAR') {
-    return item.pendente?.envio === 'TERCEIRA'
-      ? 'duas cobranças sem resposta'
-      : 'a mensagem está pronta e espera o seu sim';
-  }
-  if (item.motivo === 'MEDIU') return 'a medição chegou e já está na meta';
-  if (item.motivo === 'SEM_RESPOSTA') {
-    return falou ? 'a Pasta não respondeu à sua mensagem no prazo' : `${item.cobrancas} cobranças sem resposta`;
-  }
-  return item.motivo === 'INCOMPLETA' ? 'a resposta ficou incompleta' : 'a Pasta respondeu';
-}
 
 /** Uma cobrança que chegou à prefeita, com o que ela pode decidir. */
 export const CartaoDecisao: React.FC<{
@@ -78,7 +65,7 @@ export const CartaoDecisao: React.FC<{
           >
             {item.pastaSigla}
           </button>
-          {item.nome}: {titulo(item, cobranca?.mensagens.some((m) => m.autor === 'PREFEITA') ?? false)}
+          {item.nome}: {tituloDecisao(item, cobranca?.mensagens.some((m) => m.autor === 'PREFEITA') ?? false)}
         </h3>
         <p className="mt-1 text-sm text-slate-700">
           {pendente

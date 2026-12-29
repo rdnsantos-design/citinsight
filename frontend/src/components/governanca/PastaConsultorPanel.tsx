@@ -99,13 +99,13 @@ function montarTooltipPrioridade(detalhe: PrioridadeIpaItemDetalhe): string {
   const gapTxt = detalhe.gapPerformance !== null ? `${detalhe.gapPerformance}` : 'null';
   const impTxt = detalhe.importanciaIpa !== null ? `${detalhe.importanciaIpa}` : 'null';
   if (detalhe.ouvidoriaNull) {
-    return `Pesos 60/40 (Ouvidoria null — sem vínculo direto, nunca convertido em zero) · Gap performance: ${gapTxt} · Importância IPA: ${impTxt}`;
+    return `Pesos 60/40 (Ouvidoria null — sem vínculo direto, nunca convertido em zero) · Distância no desempenho: ${gapTxt} · Importância: ${impTxt}`;
   }
   const ouvTxt =
     detalhe.volumeOuvidoria !== null
       ? `${detalhe.pressaoOuvidoria} (${detalhe.volumeOuvidoria.toLocaleString('pt-BR')} demandas: ${detalhe.demandasOuvidoria.join(' + ')})`
       : `${detalhe.pressaoOuvidoria}`;
-  return `Pesos 45/30/25 · Gap performance: ${gapTxt} · Importância IPA: ${impTxt} · Pressão Ouvidoria (log): ${ouvTxt}`;
+  return `Pesos 45/30/25 · Distância no desempenho: ${gapTxt} · Importância: ${impTxt} · Pressão Ouvidoria (log): ${ouvTxt}`;
 }
 
 function isItemSemDadoOuCegueira(item: IpaItem): boolean {
@@ -218,9 +218,9 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
   const copiarTodosOkrs = async () => {
     const blocos = data.okrsSugeridos.map((okr, idx) =>
       [
-        `OKR ${idx + 1} (${okr.quadranteOrigem} · Pasta ${okr.pastaSigla})`,
+        `Meta ${idx + 1} (${okr.quadranteOrigem} · Pasta ${okr.pastaSigla})`,
         `Objetivo: ${okr.objetivo}`,
-        ...okr.keyResults.map((kr, krIdx) => `KR${krIdx + 1}: ${kr}`),
+        ...okr.keyResults.map((kr, krIdx) => `Resultado ${krIdx + 1}: ${kr}`),
       ].join('\n')
     );
 
@@ -260,7 +260,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
           <p className="leading-relaxed">
             <span className="font-semibold">Modelo de referência Joinville (IBGE 4209102):</span>{' '}
             o município ativo é <span className="font-semibold">{municipioReferencia}</span>, mas o
-            diagnóstico, a Matriz IPA e os OKRs da Pasta{' '}
+            diagnóstico, a Matriz de importância e desempenho e as metas da Pasta{' '}
             <span className="font-mono font-bold">{data.pastaSigla}</span> estão parametrizados para
             o modelo de referência de Joinville (IBGE 4209102).
           </p>
@@ -276,7 +276,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                 Pasta {data.pastaSigla}
               </span>
               <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700">
-                Matriz IPA + Teoria dos 3 Fatores + OKRs
+                Matriz de importância e desempenho + Teoria dos 3 Fatores + metas
               </span>
               <span
                 title="Indicadores sem painel operacional entregue na FEPESE (valor técnico: null)"
@@ -350,7 +350,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             <div className="flex items-center gap-2">
               <Compass className="w-4 h-4 text-teal-700 shrink-0" />
               <h3 className="text-base font-semibold text-slate-900">
-                Matriz IPA × Teoria dos 3 Fatores — Pasta {data.pastaSigla}
+                Matriz de importância e desempenho × Teoria dos 3 Fatores — Pasta {data.pastaSigla}
               </h3>
             </div>
             <p className="text-xs text-slate-600">
@@ -379,7 +379,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               Ordenação Executiva por Score de Prioridade — Pasta {data.pastaSigla}
             </p>
             <span className="text-[11px] text-slate-500">
-              Fórmula: 45% Gap + 30% IPA + 25% Ouvidoria (ou 60/40 quando Ouvidoria = null)
+              Fórmula: 45% distância + 30% importância + 25% Ouvidoria (ou 60/40 quando Ouvidoria = null)
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -711,10 +711,10 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             <Target className="w-4 h-4 text-teal-700 shrink-0" />
             <div>
               <h3 className="text-base font-semibold text-slate-900">
-                OKRs Sugeridos — Pasta {data.pastaSigla} (Q1/Q2)
+                Metas sugeridas — Pasta {data.pastaSigla} (Q1/Q2)
               </h3>
               <p className="text-xs text-slate-600">
-                Objetivos vinculados diretamente aos quadrantes prioritários da Matriz IPA
+                Objetivos vinculados diretamente aos quadrantes prioritários da Matriz de importância e desempenho
               </p>
             </div>
           </div>
@@ -727,12 +727,12 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             {okrsCopiados ? (
               <>
                 <Check className="w-3.5 h-3.5" />
-                OKRs copiados!
+                Metas copiadas!
               </>
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5" />
-                Copiar OKRs
+                Copiar metas
               </>
             )}
           </button>
@@ -750,7 +750,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-mono font-bold rounded border border-teal-300 bg-white text-teal-900">
-                      OKR {idx + 1} · {okr.quadranteOrigem}
+                      Meta {idx + 1} · {okr.quadranteOrigem}
                     </span>
                     <span className="text-[11px] font-mono font-semibold text-teal-900">
                       Pasta {okr.pastaSigla}
@@ -768,7 +768,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                         className="rounded-md border border-teal-100 bg-white/85 px-3 py-2 leading-relaxed"
                       >
                         <span className="font-mono font-bold text-teal-800 mr-1.5">
-                          KR{krIdx + 1}:
+                          Resultado {krIdx + 1}:
                         </span>
                         {kr}
                       </li>

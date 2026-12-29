@@ -423,7 +423,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Fonte: {indicadorMeta.fonte} · Unidade: {indicadorMeta.unidade} · Comparativo frente
-              à média e mediana das {municipiosFaixa.length} cidades da faixa
+              à média e cidade do meio das {municipiosFaixa.length} cidades da faixa
             </p>
           </div>
         </div>
@@ -484,7 +484,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
               <Line
                 type="monotone"
                 dataKey="mediana"
-                name="Mediana da Faixa"
+                name="Cidade do meio da faixa"
                 stroke="#0284C7"
                 strokeWidth={1.75}
                 strokeDasharray="2 3"
@@ -531,7 +531,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Contagem exata de municípios (<span className="font-mono">n / N</span>) que entraram na
-            média e na mediana em cada ano
+            média e na cidade do meio em cada ano
           </p>
         </div>
 
@@ -543,7 +543,7 @@ export const SeriesHistoricasView: React.FC<SeriesHistoricasViewProps> = ({
                 <th className="py-3 px-4 text-right">{municipioBase?.nome}</th>
                 <th className="py-3 px-4 text-right">Δ Anual</th>
                 <th className="py-3 px-4 text-right">Média Faixa</th>
-                <th className="py-3 px-4 text-right">Mediana</th>
+                <th className="py-3 px-4 text-right">Cidade do meio</th>
                 <th className="py-3 px-4 text-right">Posição</th>
                 <th className="py-3 px-4 text-right">Amostra (n/N)</th>
                 <th className="py-3 pl-4 pr-6">Confiança Amostral</th>

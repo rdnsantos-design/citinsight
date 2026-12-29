@@ -88,7 +88,7 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
             <div className="flex items-start justify-between gap-3 text-xs">
               <div className="space-y-0.5">
                 <p className="text-slate-800 leading-relaxed">
-                  <span className="font-mono font-bold text-teal-800 mr-1.5">KR{idx + 1}:</span>
+                  <span className="font-mono font-bold text-teal-800 mr-1.5">Resultado {idx + 1}:</span>
                   {kr.descricao}
                 </p>
                 {descreverAlvo(kr) && (
@@ -112,14 +112,14 @@ export const ResultadosMeta: React.FC<{ okr: OkrSalvoPasta; editavel: boolean }>
               {krTemMedicao(kr) ? (
                 <MedicaoKr
                   kr={kr}
-                  rotulo={`KR ${idx + 1}`}
+                  rotulo={`Resultado ${idx + 1}`}
                   desativado={desativado}
                   mesCobrado={mesCobrado}
                   onGravar={(novo, medicao) => gravar(kr.id, novo, medicao)}
                 />
               ) : (
                 <ControleProgresso
-                  rotulo={`Progresso do KR ${idx + 1}`}
+                  rotulo={`Progresso do resultado ${idx + 1}`}
                   valor={kr.progressoPct ?? 0}
                   desativado={desativado}
                   onGravar={(valor) => gravar(kr.id, valor)}

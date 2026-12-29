@@ -16,9 +16,9 @@ const CONJUNTOS: { id: 'todas' | 'sem_repetidas'; nome: string }[] = [
   { id: 'sem_repetidas', nome: 'Sem as que repetem a mesma alíquota' },
 ];
 const SITUACOES: { id: SituacaoAliquota; nome: string }[] = [
-  { id: 'acima', nome: 'Acima da mediana' },
-  { id: 'abaixo', nome: 'Abaixo da mediana' },
-  { id: 'igual', nome: 'Na mediana' },
+  { id: 'acima', nome: 'Acima da cidade do meio' },
+  { id: 'abaixo', nome: 'Abaixo da cidade do meio' },
+  { id: 'igual', nome: 'Na cidade do meio' },
 ];
 
 const inteiro = (n: number) => n.toLocaleString('pt-BR');
@@ -39,7 +39,7 @@ const EstadoEPais: React.FC<{ dados: AliquotasIss }> = ({ dados }) => {
           <div key={r.sigla}>
             <h3 className="text-sm font-semibold text-slate-900">{r.nome}</h3>
             <p className="mt-0.5 text-xs text-slate-600">
-              Mediana: <strong>{percentual(r.mediana)}</strong>, com {inteiro(r.n)} cidades.
+              Cidade do meio: <strong>{percentual(r.mediana)}</strong>, com {inteiro(r.n)} cidades.
             </p>
             <ul className="mt-3 space-y-1.5">
               {comuns.map((p) => (
@@ -225,7 +225,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
         <section className={CARTAO}>
           <h2 className="text-base font-semibold text-slate-900">{atual.nome}</h2>
           <p className="mt-1 text-sm text-slate-700">
-            {cidade.nome}: <strong>{percentual(atual.aliquota)}</strong>. Mediana das outras cidades do grupo:{' '}
+            {cidade.nome}: <strong>{percentual(atual.aliquota)}</strong>. Cidade do meio entre as outras cidades do grupo:{' '}
             <strong>{percentual(atual.mediana)}</strong>, com {atual.n} de {dados.N} cidades.
           </p>
           <ul className="mt-4 space-y-3">
@@ -288,7 +288,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
                 <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
                   <th className="py-2 pr-3 text-left font-medium">Cidades na comparação</th>
                   <th className="py-2 px-2 font-medium">Abaixo</th>
-                  <th className="py-2 px-2 font-medium">Na mediana</th>
+                  <th className="py-2 px-2 font-medium">Na cidade do meio</th>
                   <th className="py-2 pl-2 font-medium">Acima</th>
                 </tr>
               </thead>
@@ -355,7 +355,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
                   <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
                     <th className="py-2 pr-3 text-left font-medium">Serviço</th>
                     <th className="py-2 px-2 font-medium">{cidade.nome}</th>
-                    <th className="py-2 px-2 font-medium">Mediana das outras</th>
+                    <th className="py-2 px-2 font-medium">Cidade do meio entre as outras</th>
                     <th className="py-2 pl-2 font-medium">Com dado</th>
                   </tr>
                 </thead>

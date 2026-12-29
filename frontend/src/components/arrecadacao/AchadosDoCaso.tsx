@@ -191,7 +191,7 @@ export const AchadosDoCaso: React.FC<{ caso: CasoArrecadacao; ocultos: boolean }
       {achados.length === 0 && (
         <p className="mt-1 text-sm text-slate-600">
           {ocultos
-            ? 'Há registros da equipe em Arrecadação. Para ler, informe o código em Metas e Projetos.'
+            ? 'Há registros da equipe em Arrecadação. Para ler, informe o código em Pastas e metas.'
             : 'Nada registrado ainda.'}
         </p>
       )}

@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  IEGM_CIDADES_DO_PORTE,
   IEGM_JOINVILLE_2023,
-  IEGM_JOINVILLE_2024,
   textoDimensaoJoinville,
   textoNotaIegm,
 } from '../../data/iegmMunicipal';
@@ -10,36 +8,25 @@ import { CodigoConsultor } from './CodigoConsultor';
 import { okrParaIa } from './okrParaIa';
 import { TextoResposta } from './TextoResposta';
 import {
-  AlertTriangle,
-  ArrowRight,
   BookOpen,
   ChevronDown,
   ChevronUp,
-  Compass,
-  EyeOff,
   Loader2,
   MessageSquareText,
   Send,
   Sparkles,
-  Target,
   Trash2,
 } from 'lucide-react';
 import { useCidadeAtiva } from '../../context/CidadeContext';
 import {
   formatarNumeroPtBr,
   getIndicesCatalogoParaCidade,
-  type IndiceHomeId,
 } from '../../data/indicesCatalogoHome';
 import {
   CLP_2026_JOINVILLE,
   PILARES_CLP_2026_ABAIXO_100,
-  formatarDeltaClp,
 } from '../../data/clp2026Data';
 import { CSC_2026_JOINVILLE } from '../../data/csc2026Data';
-import {
-  CEGUEIRA_OPERACIONAL_FEPESE,
-  PANORAMA_FEPESE_REAL,
-} from '../../data/lacunasOperacionaisData';
 import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
@@ -77,6 +64,7 @@ import {
 import { descreverCobranca, useCobrancas } from '../../data/cobrancasStore';
 import { ROTULO_SEMAFORO_CURTO } from '../../utils/leituraPasta';
 import { prazoVencido } from '../metas/CamposMeta';
+import { BOTAO } from '../prefeita/estilos';
 
 const AVATAR_IA_IMAGE_URL =
   '/assets/aistudio/rdnsantos_front_angle_light_expression_--ar_34_--edit_httpss._7ebd43fa-2a25-4c04-949f-78f3f8eace76_0_74845148.png';
@@ -84,9 +72,6 @@ const AVATAR_IA_IMAGE_URL =
 const PASTAS_COM_PLAYBOOK_DOCUMENTAL = new Set(['SAMA', 'SED', 'SEINFRA', 'SES', 'SITEC']);
 
 export interface LowPolyAssistantProps {
-  onSelectIndice?: (indiceId: IndiceHomeId) => void;
-  onSelectPasta?: (pastaSigla: string) => void;
-  onNavigateOuvidoria?: () => void;
   pastaSigla?: string | null;
   /** Mesma leitura mostrada na tela, para a IA explicar a cor pelo motivo certo. */
   semaforo?: ApiPrefeitaSemaforoPasta[];
@@ -100,26 +85,6 @@ interface MensagemSessaoAssistente {
   fontesUsadas: string[];
   citacoes?: AssistantCitacao[];
   horario: string;
-}
-
-type TopicoAssistenteId = 'resumo_dia' | 'cegueira_fepese' | 'onde_focar' | 'escopo_iegm';
-
-interface LinhaResposta {
-  label: string;
-  valor: string;
-  destaque?: 'critico' | 'positivo' | 'neutro' | 'aviso';
-}
-
-interface RespostaEstruturada {
-  titulo: string;
-  subtitulo: string;
-  linhas: LinhaResposta[];
-  notaTransparencia: string;
-  atalhos: Array<{
-    label: string;
-    acao: () => void;
-    primario?: boolean;
-  }>;
 }
 
 function formatarHorarioAtual(): string {
@@ -180,20 +145,7 @@ const LowPolyAvatar: React.FC<{ ativo: boolean }> = ({ ativo }) => {
   );
 };
 
-const CHIPS_PREFEITA: Array<{
-  id: TopicoAssistenteId;
-  label: string;
-  icone: React.FC<{ className?: string }>;
-}> = [
-  { id: 'resumo_dia', label: 'Como está a cidade hoje?', icone: Sparkles },
-  { id: 'cegueira_fepese', label: 'O que precisa de atenção?', icone: EyeOff },
-  { id: 'onde_focar', label: 'Por onde começar?', icone: Target },
-];
-
 export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
-  onSelectIndice,
-  onSelectPasta,
-  onNavigateOuvidoria,
   pastaSigla = null,
   semaforo,
 }) => {
@@ -202,7 +154,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   const modoEspecialista = Boolean(siglaPastaNorm);
 
   const { cobrancas } = useCobrancas();
-  const [topicoAtivo, setTopicoAtivo] = useState<TopicoAssistenteId | null>(null);
   const [perguntaInput, setPerguntaInput] = useState('');
   const [enviandoPergunta, setEnviandoPergunta] = useState(false);
   const [historicoConversa, setHistoricoConversa] = useState<MensagemSessaoAssistente[]>([]);
@@ -227,7 +178,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   // Ao trocar de Pasta ou alternar entre Prefeita e Pasta, inicia a sessão contextual limpa
   useEffect(() => {
     setHistoricoConversa([]);
-    setTopicoAtivo(null);
     setPerguntaInput('');
     setPedidoCodigo(null);
     setConversaExpandida(true);
@@ -392,14 +342,14 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       },
       {
         id: 'playbook_pasta',
-        label: 'Prioridades e Playbook IPA',
-        pergunta: `Quais são as prioridades IPA, benchmarking e ações recomendadas do playbook da Pasta ${siglaPastaNorm}?`,
+        label: 'Prioridades da Pasta',
+        pergunta: `Quais são as prioridades da Pasta ${siglaPastaNorm} e o que é recomendado fazer?`,
         icone: BookOpen,
       },
       {
         id: 'ouvidoria_okrs_pasta',
         label: 'Ouvidoria 2025 e Metas',
-        pergunta: `Como a Ouvidoria 2025 impacta a Pasta ${siglaPastaNorm} e quais metas ou OKRs devemos priorizar?`,
+        pergunta: `Como a Ouvidoria 2025 impacta a Pasta ${siglaPastaNorm} e quais metas devemos priorizar?`,
         icone: MessageSquareText,
       },
     ];
@@ -439,240 +389,14 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       sama,
       // Antes da primeira leitura do servidor, o total é desconhecido, e não zero.
       textoOkrsAtivos: lerEstadoMetas().conhecidas
-        ? `${okrs.length} OKRs ativos`
-        : 'OKRs ainda não carregados',
+        ? `${okrs.length} metas ativas`
+        : 'metas ainda não carregadas',
       textoCongress: lerEstadoMetas().conhecidas
         ? `${okrs.length} metas salvas · ${okrsVinculadosCongress} vinculadas ao Congress (${okrs.length - okrsVinculadosCongress} sem vínculo)`
         : 'metas ainda não carregadas',
       totalPilaresCriticosClp: PILARES_CLP_2026_ABAIXO_100.length,
     };
   }, [indicesCidade, okrs]);
-
-  const respostaAtiva: RespostaEstruturada | null = useMemo(() => {
-    if (!topicoAtivo || modoEspecialista) return null;
-
-    const atalhosBase = [
-      ...(onSelectIndice
-        ? [
-            {
-              label: 'Abrir CLP 2026',
-              acao: () => onSelectIndice('clp-2026'),
-              primario: true,
-            },
-          ]
-        : []),
-      ...(onSelectPasta
-        ? [
-            {
-              label: 'Abrir Pasta SAMA',
-              acao: () => onSelectPasta('SAMA'),
-              primario: false,
-            },
-          ]
-        : []),
-    ];
-
-    const avisoMultiCidade = !ehJoinville
-      ? ` Cidade ativa: ${cidadeAtiva.nome}/${cidadeAtiva.uf}. O diagnóstico detalhado de 25 Pastas, cobertura FEPESE e OKRs está no modelo-referência de Joinville/SC (IBGE 4209102).`
-      : '';
-
-    if (topicoAtivo === 'resumo_dia') {
-      const linhas: LinhaResposta[] = ehJoinville
-        ? [
-            {
-              label: 'IPS Brasil 2026 (Joinville)',
-              valor: `${dadosReais.ips?.scoreTextoOficial ?? '—'} · ${dadosReais.ips?.posicaoResumo ?? '—'}`,
-              destaque: 'positivo',
-            },
-            {
-              label: 'CSC 2026 (Top 100 nacional)',
-              valor: `${CSC_2026_JOINVILLE.posicaoTop100}º lugar · nota ${formatarNumeroPtBr(CSC_2026_JOINVILLE.nota2026, 2)} (Δ +${CSC_2026_JOINVILLE.deltaPosicao} vs ${CSC_2026_JOINVILLE.posicao2024}º em 2024)`,
-              destaque: 'positivo',
-            },
-            {
-              label: 'CLP 2026 (7ª Edição)',
-              valor: `${CLP_2026_JOINVILLE.geral.colocacao}º geral · Nota ${formatarNumeroPtBr(CLP_2026_JOINVILLE.geral.nota, 2)} (Δ ${formatarDeltaClp(CLP_2026_JOINVILLE.geral.delta)}) · ${dadosReais.totalPilaresCriticosClp} pilares > 100ª`,
-              destaque: 'critico',
-            },
-            {
-              label: 'IEGM 2024 (TCE-SC)',
-              valor: `${dadosReais.iegm?.scoreTextoOficial ?? '—'} · ${IEGM_JOINVILLE_2024.IEGM.sc.posicao}º de ${IEGM_JOINVILLE_2024.IEGM.sc.total} em Santa Catarina`,
-              destaque: 'neutro',
-            },
-            {
-              label: 'Metas e Projetos ativos (Joinville)',
-              valor: dadosReais.textoCongress,
-              destaque: 'neutro',
-            },
-          ]
-        : [
-            {
-              label: `Rankings com dado oficial (${cidadeAtiva.nome}/${cidadeAtiva.uf})`,
-              valor: `${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com registro oficial carregado`,
-              destaque: 'neutro',
-            },
-            {
-              label: 'IPS Brasil 2026',
-              valor: `${dadosReais.ips?.scoreTextoOficial ?? 'Sem dado oficial'} · ${dadosReais.ips?.posicaoResumo ?? 'sem dado'}`,
-              destaque: dadosReais.ips?.scoreOficial !== null ? 'positivo' : 'aviso',
-            },
-            {
-              label: 'CSC 2026 (Top 100)',
-              valor: dadosReais.csc?.scoreTextoOficial ?? 'Sem dado oficial neste ranking',
-              destaque: dadosReais.csc?.statusIntegracao === 'sem_dado_cidade' ? 'aviso' : 'positivo',
-            },
-            {
-              label: 'Referência Joinville (CLP 2026 & Metas)',
-              valor: `Joinville #${CLP_2026_JOINVILLE.geral.colocacao} no CLP (${dadosReais.totalPilaresCriticosClp} alertas > 100ª) · ${dadosReais.textoOkrsAtivos} no modelo-referência`,
-              destaque: 'neutro',
-            },
-          ];
-
-      return {
-        titulo: ehJoinville
-          ? 'Como está Joinville/SC hoje (IBGE 4209102)'
-          : `Como está ${cidadeAtiva.nome}/${cidadeAtiva.uf} hoje`,
-        subtitulo:
-          'Dados oficiais dos rankings integrados, alertas abaixo da 100ª posição e carteira de metas.',
-        linhas,
-        notaTransparencia: `O REM-F segue aguardando base oficial (valor técnico: null).${avisoMultiCidade}`,
-        atalhos: atalhosBase,
-      };
-    }
-
-    if (topicoAtivo === 'cegueira_fepese') {
-      const samaCob = dadosReais.sama?.coberturaFepese;
-      const atalhosAtencao = [
-        ...(onNavigateOuvidoria
-          ? [
-              {
-                label: 'Ver Ouvidoria 2025',
-                acao: onNavigateOuvidoria,
-                primario: true,
-              },
-            ]
-          : []),
-        ...atalhosBase.map((a) => ({
-          ...a,
-          primario: onNavigateOuvidoria ? false : a.primario,
-        })),
-      ];
-      return {
-        titulo: 'O que precisa de atenção — Ouvidoria 2025 e itens sem painel',
-        subtitulo:
-          'Pressão cidadã no relatório da Ouvidoria 2025, lacunas do Joinville 360 (FEPESE) e rankings pendentes.',
-        linhas: [
-          {
-            label: 'Ouvidoria 2025 (Voz do Cidadão)',
-            valor: `SEINFRA, SAMA e SES concentram 65,9% das ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} manifestações da Ouvidoria 2025 (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos no 1º despacho)`,
-            destaque: 'critico',
-          },
-          {
-            label: 'Painéis de acompanhamento nas 25 Pastas',
-            valor: `${PANORAMA_FEPESE_REAL.pastasForaEscopo} de ${PANORAMA_FEPESE_REAL.totalPastas} Pastas fora do escopo inicial · ${PANORAMA_FEPESE_REAL.prontas}/${PANORAMA_FEPESE_REAL.totalPerguntas} perguntas prontas (${formatarNumeroPtBr(PANORAMA_FEPESE_REAL.prontasPct, 1)}%) e ${PANORAMA_FEPESE_REAL.backlog} em fila (${formatarNumeroPtBr(PANORAMA_FEPESE_REAL.backlogPct, 1)}%)`,
-            destaque: 'critico',
-          },
-          {
-            label: 'Pasta SAMA (Referência)',
-            valor: samaCob
-              ? `${samaCob.semDado} / ${samaCob.totalIndicadores} indicadores sem painel de acompanhamento · i-Amb (IEGM): ${textoDimensaoJoinville('i-Amb')}`
-              : 'Sem dados calibrados',
-            destaque: 'aviso',
-          },
-          {
-            label: 'Pastas com 0 perguntas no relatório FEPESE e pendentes',
-            valor: `${CEGUEIRA_OPERACIONAL_FEPESE.slice(0, 2)
-              .map((item) => `${item.pastas} (${item.statusTag})`)
-              .join(' · ')} · ${
-              dadosReais.pendentes.length > 0
-                ? `${dadosReais.pendentes.map((p) => p.sigla).join(' e ')} aguardando base oficial (null)`
-                : 'Sem índices pendentes'
-            }`,
-            destaque: 'neutro',
-          },
-        ],
-        notaTransparencia: `Lacunas permanecem explicitamente como null até entrega de painel operacional; relatório da Ouvidoria 2025 sem recorte por bairro (recortePorBairro: null).${avisoMultiCidade}`,
-        atalhos: atalhosAtencao,
-      };
-    }
-
-    if (topicoAtivo === 'onde_focar') {
-      const topPilaresCriticos = [...PILARES_CLP_2026_ABAIXO_100].sort(
-        (a, b) => b.colocacao - a.colocacao
-      );
-      const q1Sama = dadosReais.sama?.matrizIpa.filter((m) => m.quadrante === 'Q1') ?? [];
-
-      return {
-        titulo: 'Por onde começar — Prioridades de maior impacto',
-        subtitulo:
-          'Pilares do CLP 2026 abaixo da 100ª posição e indicadores prioritários (Alta Importância · Baixo Desempenho).',
-        linhas: [
-          ...topPilaresCriticos.slice(0, 4).map((pilar) => ({
-            label: `CLP 2026 · ${pilar.nome} (${pilar.pastaPrincipal})`,
-            valor: `${pilar.colocacao}º lugar · Nota ${formatarNumeroPtBr(pilar.nota, 2)} (peso ${formatarNumeroPtBr(pilar.pesoPct, 2)}% · Δ ${pilar.delta > 0 ? `+${pilar.delta}` : pilar.delta})`,
-            destaque: 'critico' as const,
-          })),
-          ...(topPilaresCriticos.length > 4
-            ? [
-                {
-                  label: 'Demais pilares > 100ª no CLP 2026',
-                  valor: topPilaresCriticos
-                    .slice(4)
-                    .map((p) => `${p.nome} (${p.colocacao}º · ${p.pastaPrincipal})`)
-                    .join(' · '),
-                  destaque: 'aviso' as const,
-                },
-              ]
-            : []),
-          {
-            label: 'Foco imediato na Pasta SAMA',
-            valor:
-              q1Sama.length > 0
-                ? q1Sama.map((q) => q.indicador).join(' · ')
-                : 'Sem itens prioritários calibrados',
-            destaque: 'neutro',
-          },
-        ],
-        notaTransparencia: `Critério objetivo: ${topPilaresCriticos.length} pilares do CLP 2026 com colocação > 100ª e priorização da Pasta SAMA (percepção cidadã pendente de calibração com Ouvidoria 156).${avisoMultiCidade}`,
-        atalhos: atalhosBase,
-      };
-    }
-
-    // escopo_iegm
-    return {
-      titulo: 'Como funciona a nota do IEGM 2024 (TCE-SC)',
-      subtitulo: 'Nota de Joinville nos dados abertos do IEGM, publicados pelos tribunais de contas.',
-      linhas: [
-        {
-          label: 'Nota geral de Joinville',
-          valor: `${textoDimensaoJoinville('IEGM')} (em 2023: ${textoNotaIegm(IEGM_JOINVILLE_2023.IEGM)})`,
-          destaque: 'neutro',
-        },
-        {
-          label: 'Entre cidades de 500 mil a 1 milhão de habitantes',
-          valor: `${IEGM_JOINVILLE_2024.IEGM.porte.posicao}º entre as ${IEGM_JOINVILLE_2024.IEGM.porte.total} que têm dado de 2024 (de ${IEGM_CIDADES_DO_PORTE})`,
-          destaque: 'neutro',
-        },
-        {
-          label: 'Pontos de atenção',
-          valor: `Saúde: ${textoDimensaoJoinville('i-Saúde')} · Tecnologia: ${textoDimensaoJoinville('i-GovTI')}`,
-          destaque: 'aviso',
-        },
-      ],
-      notaTransparencia: `O arquivo oficial de 2025 para Santa Catarina ainda está vazio; 2024 é o dado mais recente.${avisoMultiCidade}`,
-      atalhos: atalhosBase,
-    };
-  }, [
-    topicoAtivo,
-    modoEspecialista,
-    ehJoinville,
-    cidadeAtiva,
-    dadosReais,
-    indicesCidade.length,
-    onSelectIndice,
-    onSelectPasta,
-    onNavigateOuvidoria,
-  ]);
 
   const gerarFallbackLocal = (pergunta: string): Omit<MensagemSessaoAssistente, 'id' | 'horario'> => {
     const norm = pergunta
@@ -850,7 +574,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     const textoLimpo = textoBruto.trim();
     if (textoLimpo.length < 2 || enviandoPergunta) return;
 
-    setTopicoAtivo(null);
     setConversaExpandida(true);
     setEnviandoPergunta(true);
 
@@ -939,19 +662,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     await executarPergunta(perguntaInput);
   };
 
-  const corValorDestaque = (destaque?: LinhaResposta['destaque']) => {
-    switch (destaque) {
-      case 'critico':
-        return 'text-rose-800';
-      case 'positivo':
-        return 'text-teal-900';
-      case 'aviso':
-        return 'text-amber-900';
-      default:
-        return 'text-slate-800';
-    }
-  };
-
   const ultimaMensagem =
     historicoConversa.length > 0 ? historicoConversa[historicoConversa.length - 1] : null;
   const modoHeaderLlm = ultimaMensagem?.modo === 'LLM';
@@ -961,203 +671,159 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       aria-label={
         modoEspecialista
           ? `Assistente Especialista da Pasta ${siglaPastaNorm}`
-          : 'Assistente Executivo CitInsight'
+          : 'Pergunte à IA'
       }
       className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden"
     >
-      {/* Hero horizontal compacto */}
-      <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4">
-        <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
-          <LowPolyAvatar
-            ativo={
-              topicoAtivo !== null || historicoConversa.length > 0 || enviandoPergunta
-            }
-          />
+      {modoEspecialista ? (
+        <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4">
+          <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
+            <LowPolyAvatar
+              ativo={historicoConversa.length > 0 || enviandoPergunta}
+            />
 
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight">
-                {modoEspecialista
-                  ? `Especialista da Pasta ${siglaPastaNorm}`
-                  : 'Assistente Executivo CitInsight'}
-              </h2>
-              <span
-                className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
-                  modoHeaderLlm
-                    ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
-                    : 'border-teal-200 bg-teal-50 text-teal-800'
-                }`}
-              >
-                {modoHeaderLlm ? 'Consultor IA' : 'Dados oficiais'}
-              </span>
-              {modoEspecialista ? (
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight">
+                  Especialista da Pasta {siglaPastaNorm}
+                </h2>
+                <span
+                  className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
+                    modoHeaderLlm
+                      ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
+                      : 'border-teal-200 bg-teal-50 text-teal-800'
+                  }`}
+                >
+                  {modoHeaderLlm ? 'Consultor IA' : 'Dados oficiais'}
+                </span>
                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
-                  {contextoPastaAtual?.temPlaybook
-                    ? 'Playbook documental ativo'
-                    : 'Base oficial da Pasta'}
+                  {contextoPastaAtual?.temPlaybook ? 'Com biblioteca da Pasta' : 'Base oficial da Pasta'}
                 </span>
-              ) : (
-                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
-                  Orquestrador da Prefeita
-                </span>
-              )}
-              {!ehJoinville && (
-                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">
-                  Governança em modelo-referência (Joinville)
-                </span>
-              )}
-            </div>
-
-            {modoEspecialista && contextoPastaAtual ? (
-              <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
-                {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho !== null ? (
-                  <>
-                    <strong className="font-semibold text-slate-900">
-                      {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho.toLocaleString('pt-BR')}{' '}
-                      manifestações
-                    </strong>{' '}
-                    na Ouvidoria 2025 (
-                    {formatarNumeroPtBr(contextoPastaAtual.ouvidoria.percentualTotal, 2)}%),{' '}
-                  </>
-                ) : (
-                  <>Ouvidoria 2025 sem registro nominal separado (null), </>
+                {!ehJoinville && (
+                  <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">
+                    Pastas de Joinville como modelo
+                  </span>
                 )}
-                {contextoPastaAtual.consultor ? (
-                  <>
-                    <strong className="font-semibold text-teal-800">
-                      Consultor IPA calibrado
-                    </strong>{' '}
-                    ({contextoPastaAtual.consultor.coberturaFepese.semDado}/
-                    {contextoPastaAtual.consultor.coberturaFepese.totalIndicadores} sem painel) e{' '}
-                  </>
-                ) : (
-                  <>Consultor IPA ainda pendente e </>
-                )}
-                <strong className="font-semibold text-slate-900">
-                  {contextoPastaAtual.okrsPasta.length} OKR(s) ativos
-                </strong>{' '}
-                nesta Pasta.
-              </p>
-            ) : ehJoinville ? (
-              <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
-                Joinville/SC ocupa{' '}
-                <strong className="font-semibold text-slate-900">#35 no IPS 2026</strong> (
-                {dadosReais.ips?.scoreTextoOficial ?? '69,27 pts'}),{' '}
-                <strong className="font-semibold text-slate-900">
-                  #{CSC_2026_JOINVILLE.posicaoTop100} no CSC 2026
-                </strong>{' '}
-                (Δ +{CSC_2026_JOINVILLE.deltaPosicao}) e{' '}
-                <strong className="font-semibold text-slate-900">
-                  #{CLP_2026_JOINVILLE.geral.colocacao} no CLP 2026
-                </strong>{' '}
-                (Δ {formatarDeltaClp(CLP_2026_JOINVILLE.geral.delta)}), com{' '}
-                <strong className="font-semibold text-rose-700">
-                  {dadosReais.totalPilaresCriticosClp} pilares &gt; 100ª
-                </strong>{' '}
-                e{' '}
-                <strong className="font-semibold text-teal-800">
-                  {dadosReais.textoOkrsAtivos}
-                </strong>
-                .
-              </p>
-            ) : (
-              <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
-                Exibindo índices oficiais disponíveis para{' '}
-                <strong className="font-semibold text-slate-900">
-                  {cidadeAtiva.nome}/{cidadeAtiva.uf}
-                </strong>{' '}
-                ({dadosReais.comDadoCidade.length} de {indicesCidade.length} com dado oficial). O
-                diagnóstico de 25 Pastas, cobertura FEPESE e {dadosReais.textoOkrsAtivos}
-                permanecem no modelo-referência de Joinville/SC (IBGE 4209102).
-              </p>
-            )}
+              </div>
 
-            {/* Chips contextuais (Prefeita vs Especialista da Pasta) */}
-            <div className="pt-1 flex flex-wrap items-center gap-2">
-              {modoEspecialista
-                ? chipsEspecialistaPasta.map((chip) => {
-                    const Icone = chip.icone;
-                    return (
-                      <button
-                        key={chip.id}
-                        type="button"
-                        disabled={enviandoPergunta}
-                        onClick={() => void executarPergunta(chip.pergunta)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900 disabled:opacity-50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
-                      >
-                        <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        {chip.label}
-                      </button>
-                    );
-                  })
-                : CHIPS_PREFEITA.map((chip) => {
-                    const Icone = chip.icone;
-                    const selecionado = topicoAtivo === chip.id;
-                    return (
-                      <button
-                        key={chip.id}
-                        type="button"
-                        aria-expanded={selecionado}
-                        onClick={() => {
-                          setTopicoAtivo((atual) => (atual === chip.id ? null : chip.id));
-                        }}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                          selecionado
-                            ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900'
-                        }`}
-                      >
-                        <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        {chip.label}
-                      </button>
-                    );
-                  })}
-            </div>
+              {contextoPastaAtual && (
+                <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
+                  {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho !== null ? (
+                    <>
+                      <strong className="font-semibold text-slate-900">
+                        {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho.toLocaleString('pt-BR')}{' '}
+                        manifestações
+                      </strong>{' '}
+                      na Ouvidoria 2025 (
+                      {formatarNumeroPtBr(contextoPastaAtual.ouvidoria.percentualTotal, 2)}%),{' '}
+                    </>
+                  ) : (
+                    <>Ouvidoria 2025 sem registro separado, </>
+                  )}
+                  {contextoPastaAtual.consultor ? (
+                    <>
+                      <strong className="font-semibold text-teal-800">
+                        Especialista preparado
+                      </strong>{' '}
+                      ({contextoPastaAtual.consultor.coberturaFepese.semDado}/
+                      {contextoPastaAtual.consultor.coberturaFepese.totalIndicadores} sem painel) e{' '}
+                    </>
+                  ) : (
+                    <>Especialista ainda em preparo e </>
+                  )}
+                  <strong className="font-semibold text-slate-900">
+                    {contextoPastaAtual.okrsPasta.length} meta(s)
+                  </strong>{' '}
+                  nesta Pasta.
+                </p>
+              )}
 
-            {/* Campo de pergunta livre com histórico na sessão */}
-            <form
-              onSubmit={(e) => void handleEnviarPergunta(e)}
-              className="pt-1.5 flex items-center gap-2 max-w-2xl"
-            >
-              <input
-                type="text"
-                value={perguntaInput}
-                onChange={(e) => setPerguntaInput(e.target.value)}
-                maxLength={500}
-                disabled={enviandoPergunta}
-                aria-label={
-                  modoEspecialista
-                    ? `Pergunte ao Especialista da Pasta ${siglaPastaNorm}`
-                    : 'Pergunte sobre a cidade ou cruze dados entre Pastas'
-                }
-                placeholder={
-                  modoEspecialista
-                    ? `Pergunte ao Especialista da Pasta ${siglaPastaNorm}...`
-                    : 'Pergunte sobre a cidade ou cruze dados entre Pastas...'
-                }
-                className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600 transition-colors"
-              />
-              <button
-                type="submit"
-                disabled={enviandoPergunta || perguntaInput.trim().length < 2}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+              {/* Perguntas prontas da Pasta */}
+              <div className="pt-1 flex flex-wrap items-center gap-2">
+                {chipsEspecialistaPasta.map((chip) => {
+                      const Icone = chip.icone;
+                      return (
+                        <button
+                          key={chip.id}
+                          type="button"
+                          disabled={enviandoPergunta}
+                          onClick={() => void executarPergunta(chip.pergunta)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900 disabled:opacity-50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
+                        >
+                          <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          {chip.label}
+                        </button>
+                      );
+                    })}
+              </div>
+
+              {/* Campo de pergunta livre com histórico na sessão */}
+              <form
+                onSubmit={(e) => void handleEnviarPergunta(e)}
+                className="pt-1.5 flex items-center gap-2 max-w-2xl"
               >
-                {enviandoPergunta ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                    <span>Consultando...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Enviar</span>
-                  </>
-                )}
-              </button>
-            </form>
+                <input
+                  type="text"
+                  value={perguntaInput}
+                  onChange={(e) => setPerguntaInput(e.target.value)}
+                  maxLength={500}
+                  disabled={enviandoPergunta}
+                  aria-label={`Pergunte ao Especialista da Pasta ${siglaPastaNorm}`}
+                  placeholder={`Pergunte ao Especialista da Pasta ${siglaPastaNorm}...`}
+                  className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600 transition-colors"
+                />
+                <button
+                  type="submit"
+                  disabled={enviandoPergunta || perguntaInput.trim().length < 2}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
+                >
+                  {enviandoPergunta ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                      <span>Consultando...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Enviar</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <form
+          onSubmit={(e) => void handleEnviarPergunta(e)}
+          className="p-4 sm:px-5 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3"
+        >
+          <img
+            src={AVATAR_IA_IMAGE_URL}
+            alt=""
+            className="w-12 h-12 shrink-0 rounded-full object-cover object-top bg-slate-100"
+          />
+          <label className="flex-1 min-w-0">
+            <span className="block text-sm font-semibold text-slate-900">Pergunte à IA</span>
+            <input
+              type="text"
+              value={perguntaInput}
+              onChange={(e) => setPerguntaInput(e.target.value)}
+              maxLength={500}
+              disabled={enviandoPergunta}
+              placeholder="Por exemplo: o que precisa de atenção esta semana?"
+              className="w-full py-1 text-base text-slate-900 placeholder:text-slate-500 bg-transparent border-b border-transparent focus:border-teal-600 focus:outline-none"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={enviandoPergunta || perguntaInput.trim().length < 2}
+            className={`${BOTAO} w-full sm:w-auto`}
+          >
+            {enviandoPergunta ? 'Consultando…' : 'Perguntar'}
+          </button>
+        </form>
+      )}
 
       {pedidoCodigo && (
         <CodigoConsultor
@@ -1246,7 +912,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                       <span className="text-[11px] text-slate-500">
                         {modoEspecialista
                           ? `Especialista · Pasta ${siglaPastaNorm}`
-                          : 'Orquestrador da Prefeita'}
+                          : 'IA da prefeita'}
                       </span>
                     </div>
 
@@ -1287,83 +953,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               <div ref={fimConversaRef} />
             </div>
           )}
-        </div>
-      )}
-
-      {/* Painel de conversa guiada dos chips da Visão da Prefeita */}
-      {respostaAtiva && (
-        <div className="border-t border-slate-200 bg-slate-50/70 px-4 sm:px-5 py-4 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-semibold text-slate-900">{respostaAtiva.titulo}</h3>
-              <p className="text-xs text-slate-600 mt-0.5">{respostaAtiva.subtitulo}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setTopicoAtivo(null)}
-              aria-label="Recolher resposta do assistente"
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-            >
-              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-              Recolher
-            </button>
-          </div>
-
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            {respostaAtiva.linhas.map((linha) => (
-              <div
-                key={linha.label}
-                className="bg-white border border-slate-200/90 rounded-lg px-3.5 py-2.5 space-y-0.5"
-              >
-                <dt className="text-[11px] font-medium text-slate-500">{linha.label}</dt>
-                <dd
-                  className={`text-xs font-semibold leading-snug tabular-nums ${corValorDestaque(
-                    linha.destaque
-                  )}`}
-                >
-                  {linha.valor}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {/* Nota de transparência (null explícito / UF_TRIBUNAL / multi-cidade) */}
-          <div className="flex items-start gap-2 rounded-lg border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-[11px] text-amber-950 leading-relaxed">
-            <AlertTriangle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
-            <span>{respostaAtiva.notaTransparencia}</span>
-          </div>
-
-          {/* Atalhos diretos + pergunta sugerida complementar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-2">
-              {respostaAtiva.atalhos.map((atalho) => (
-                <button
-                  key={atalho.label}
-                  type="button"
-                  onClick={atalho.acao}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                    atalho.primario
-                      ? 'bg-teal-700 text-white hover:bg-teal-800'
-                      : 'bg-white text-teal-800 border border-teal-200 hover:bg-teal-50 hover:border-teal-400'
-                  }`}
-                >
-                  <span>{atalho.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-
-            {topicoAtivo !== 'escopo_iegm' && (
-              <button
-                type="button"
-                onClick={() => setTopicoAtivo('escopo_iegm')}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-teal-800 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
-              >
-                <Compass className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                Pergunta sugerida: Como está o IEGM (TCE-SC)?
-              </button>
-            )}
-          </div>
         </div>
       )}
     </section>

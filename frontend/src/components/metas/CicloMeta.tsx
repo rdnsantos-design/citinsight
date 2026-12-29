@@ -248,8 +248,8 @@ function descreverPonto(ponto: PontoEvolucao): string {
     .map((kr, idx) => {
       const avanco = kr.progressoPct === null ? '—' : `${escreverNumeroPtBr(kr.progressoPct)}%`;
       return kr.valorAtual === null
-        ? `KR${idx + 1}: ${avanco}`
-        : `KR${idx + 1}: ${comUnidade(kr.valorAtual, kr.unidadeAlvo)} medidos em ${
+        ? `Resultado ${idx + 1}: ${avanco}`
+        : `Resultado ${idx + 1}: ${comUnidade(kr.valorAtual, kr.unidadeAlvo)} medidos em ${
             kr.medidoEm ? formatarPrazo(kr.medidoEm) : 'data não informada'
           } (avanço de ${avanco})`;
     })

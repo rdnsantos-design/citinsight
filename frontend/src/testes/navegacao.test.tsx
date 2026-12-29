@@ -14,19 +14,19 @@ test('o botão Voltar retorna à tela anterior', async () => {
   abrir('/');
   fireEvent.click(menu().getByText('Arrecadação'));
   expect(window.location.pathname).toBe('/arrecadacao');
-  fireEvent.click(menu().getByText('Metas e Projetos'));
-  expect(window.location.pathname).toBe('/metas');
+  fireEvent.click(menu().getByText('Índices'));
+  expect(window.location.pathname).toBe('/rankings');
 
   act(() => window.history.back());
   await waitFor(() => expect(caminho()).toContain('Arrecadação'));
   act(() => window.history.back());
-  await waitFor(() => expect(caminho()).toContain('Visão da Prefeita'));
+  expect(await screen.findByRole('heading', { name: 'Visão da Prefeita' })).toBeTruthy();
 });
 
 test('o link de uma Pasta abre direto na aba pedida', async () => {
   abrir('/pastas/SED?aba=metas');
   const aba = await screen.findByRole('tab', { selected: true });
-  expect(aba.textContent).toMatch(/OKRs/);
+  expect(aba.textContent).toMatch(/Metas/);
   expect(caminho()).toContain('SED');
   expect(document.title).toContain('SED');
 });
@@ -50,4 +50,19 @@ test('dados desatualizados abrem por cima e o Voltar da página retorna à mesma
 test('endereço errado mostra um aviso, e não uma tela em branco', () => {
   abrir('/nao-existe');
   expect(screen.getByText('Esta página não existe')).toBeTruthy();
+});
+
+test('as abas de Pastas e metas têm endereço próprio', async () => {
+  abrir('/pastas');
+  fireEvent.click(await screen.findByRole('link', { name: 'Metas e projetos' }));
+  expect(window.location.pathname).toBe('/metas');
+  fireEvent.click(screen.getByRole('link', { name: 'Indicadores e ações' }));
+  expect(window.location.pathname).toBe('/pastas/indicadores');
+});
+
+test('a lista de Pastas filtra por situação e abre a página da Pasta', async () => {
+  abrir('/pastas');
+  fireEvent.click(await screen.findByRole('button', { name: /^Sem número atual/ }));
+  fireEvent.click(await screen.findByRole('button', { name: /^SECOM,/ }));
+  expect(window.location.pathname).toBe('/pastas/SECOM');
 });

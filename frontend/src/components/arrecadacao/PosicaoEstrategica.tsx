@@ -191,7 +191,7 @@ const Matriz: React.FC<{
         </h2>
         <p className="mt-1 text-xs text-slate-600 leading-relaxed">
           Cada ponto é uma cidade: {matriz.n} de {matriz.N} com dado. As linhas tracejadas marcam a
-          mediana das outras cidades, sem {cidade.nome}. Nos eixos, cada marca
+          cidade do meio entre as outras cidades, sem {cidade.nome}. Nos eixos, cada marca
           vale o dobro da anterior. Toque em um ponto para abrir a ficha.
         </p>
         <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 leading-relaxed">
@@ -416,7 +416,7 @@ const Ficha: React.FC<{
         Ficha de {ponto.nome} ({ponto.uf})
       </p>
       <h2 className="mt-0.5 text-base font-semibold text-slate-900">
-        {lado?.titulo ?? 'Sem mediana para comparar'}
+        {lado?.titulo ?? 'Sem cidades para comparar'}
       </h2>
       {lado && <p className="mt-1 text-sm text-slate-700 leading-relaxed">{lado.leitura}</p>}
       <div className="mt-3 overflow-x-auto">
@@ -425,7 +425,7 @@ const Ficha: React.FC<{
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
               <th className="py-2 pr-2 text-left font-medium">Medida, {matriz.ano}</th>
               <th className="py-2 px-2 font-medium">{ponto.nome}</th>
-              <th className="py-2 px-2 font-medium">Mediana sem {dados.cidade.nome}</th>
+              <th className="py-2 px-2 font-medium">Cidade do meio sem {dados.cidade.nome}</th>
               <th className="py-2 px-2 font-medium">Diferença</th>
               <th className="py-2 pl-2 font-medium">Posição</th>
             </tr>

@@ -82,11 +82,11 @@ import {
 } from '../components/metas/CamposMeta';
 import { resolverPerformanceComparativaJoinville } from '../data/performanceComparativa';
 import { formatarNumeroPtBr } from '../data/indicesCatalogoHome';
-import type { ApiPrefeitaSemaforoPasta } from '../services/api';
+import { nomeDePasta, type ApiPrefeitaSemaforoPasta } from '../services/api';
 import {
   COR_TEXTO_SEMAFORO,
   REGRA_SEMAFORO,
-  ROTULO_SEMAFORO_CURTO,
+  ROTULO_SITUACAO_PASTA,
   SUPERFICIE_SEMAFORO,
   carregarLeituraPastas,
 } from '../utils/leituraPasta';
@@ -143,7 +143,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   onNavigateOkrs,
   onNavigateOuvidoria,
   onAbrirCaso,
-  breadcrumbPrefix = 'Governança / Pastas',
+  breadcrumbPrefix = 'Pastas e metas',
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const siglaNorm = pastaSigla.trim().toUpperCase();
@@ -458,7 +458,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const copiarFichaCongress = async (okr: OkrSalvoPasta) => {
     const linhas = [
       '=== FICHA DE ABERTURA DE PROJETO — CONGRESS (CITINSIGHT) ===',
-      `Pasta: ${okr.pastaSigla} — ${okr.pastaNome}`,
+      `Pasta: ${okr.pastaSigla} — ${nomeDePasta(okr.pastaNome)}`,
       `Ciclo: ${okr.cicloReferencia}`,
       `Responsável: ${okr.responsavel || 'não informado'}`,
       `Prazo: ${okr.prazo ? formatarPrazo(okr.prazo) : 'não informado'}`,
@@ -470,11 +470,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           : 'Não vinculado (aguardando cadastro)'
       }`,
       '',
-      `Objetivo (OKR): ${okr.objetivo}`,
-      'Key Results:',
+      `Objetivo da meta: ${okr.objetivo}`,
+      'Resultados esperados:',
       ...okr.krs.map(
         (kr, idx) =>
-          `- KR${idx + 1}: ${kr.descricao}${descreverAlvo(kr) ? ` (Alvo: ${descreverAlvo(kr)})` : ''}${
+          `- Resultado ${idx + 1}: ${kr.descricao}${descreverAlvo(kr) ? ` (Alvo: ${descreverAlvo(kr)})` : ''}${
             kr.baselineTexto ? ` (Baseline: ${kr.baselineTexto})` : ' (Baseline: null)'
           }`
       ),
@@ -554,7 +554,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             </span>
             {consultorData && (
               <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-900">
-                Consultor IPA Calibrado
+                Especialista de IA pronto
               </span>
             )}
           </div>
@@ -562,17 +562,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
             {pastaInfo.nome}
           </h1>
           <p className="text-xs text-slate-600">
-            Cadeia de causalidade: Índice → Indicador Estratégico → Operacional (FEPESE) → OKR →
-            Congress.
+            Do índice ao indicador, do indicador à meta, e da meta ao projeto.
           </p>
         </div>
 
         {leitura && (
           <div className={`rounded-lg border p-3.5 ${SUPERFICIE_SEMAFORO[leitura.semaforo_status]}`}>
             <p className="text-xs text-slate-600" title={REGRA_SEMAFORO}>
-              Semáforo da Pasta, o mesmo do painel da prefeita:{' '}
+              Situação da Pasta, a mesma que a prefeita vê:{' '}
               <span className={COR_TEXTO_SEMAFORO[leitura.semaforo_status]}>
-                {ROTULO_SEMAFORO_CURTO[leitura.semaforo_status]}
+                {ROTULO_SITUACAO_PASTA[leitura.semaforo_status]}
               </span>
             </p>
             <ul className="mt-1 text-sm text-slate-800 space-y-0.5">
@@ -616,7 +615,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           </div>
 
           <div className="rounded-lg border border-teal-200 bg-teal-50/45 p-3.5">
-            <p className="text-[11px] font-medium text-teal-900">OKRs Ativos</p>
+            <p className="text-[11px] font-medium text-teal-900">Metas ativas</p>
             <p className="mt-1 text-xl font-bold text-teal-950 tabular-nums">
               {conhecidas ? okrsDaPasta.length : '—'}
             </p>
@@ -713,11 +712,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
       {/* Assistente Especialista da Pasta (chips contextuais + histórico na sessão) */}
       <Protecao parte="o assistente">
-        <LowPolyAssistant
-          pastaSigla={siglaNorm}
-          semaforo={leitura ? [leitura] : undefined}
-          onNavigateOuvidoria={onNavigateOuvidoria}
-        />
+        <LowPolyAssistant pastaSigla={siglaNorm} semaforo={leitura ? [leitura] : undefined} />
       </Protecao>
 
       {/* 3 Abas Internas */}
@@ -738,7 +733,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           }`}
         >
           <GitBranch className="w-3.5 h-3.5 text-teal-700" />
-          Árvore Estratégica ({coberturaPasta.total})
+          Indicadores ({coberturaPasta.total})
         </button>
 
         <button
@@ -768,7 +763,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           }`}
         >
           <Compass className="w-3.5 h-3.5 text-teal-700" />
-          Consultor IPA &amp; Benchmarking
+          Especialista de IA
         </button>
 
         <button
@@ -783,7 +778,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           }`}
         >
           <Target className="w-3.5 h-3.5 text-teal-700" />
-          OKRs &amp; Projetos (Congress) ({conhecidas ? okrsDaPasta.length : '—'})
+          Metas e projetos ({conhecidas ? okrsDaPasta.length : '—'})
         </button>
       </div>
 
@@ -871,19 +866,19 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 </select>
 
                 <select
-                  aria-label="Filtrar por quadrante IPA"
+                  aria-label="Filtrar por importância e desempenho"
                   value={filtroIpaArvore}
                   onChange={(e) =>
                     setFiltroIpaArvore(e.target.value as 'TODOS' | IpaQuadrant | 'PENDENTE')
                   }
                   className="px-2.5 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg focus:border-teal-600 focus:outline-none"
                 >
-                  <option value="TODOS">IPA: Todos</option>
+                  <option value="TODOS">Importância e desempenho: todos</option>
                   <option value="Q1">Q1 · Concentrar</option>
                   <option value="Q2">Q2 · Manter</option>
                   <option value="Q3">Q3 · Baixa Prio.</option>
                   <option value="CEGUEIRA">Sem painel / Sem dado</option>
-                  <option value="PENDENTE">IPA pendente</option>
+                  <option value="PENDENTE">Ainda sem avaliação</option>
                 </select>
 
                 <button
@@ -910,7 +905,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                 Nenhum indicador estratégico de ranking vinculado diretamente à Pasta {siglaNorm}
               </h2>
               <p className="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
-                Nenhum valor numérico foi estimado. Você ainda pode pactuar OKRs estruturantes ou
+                Nenhum valor numérico foi estimado. Você ainda pode pactuar metas estruturantes ou
                 internos clicando em <span className="font-semibold">+ Criar meta da Pasta</span>
                 {podeEditar ? '.' : ', com o código de edição.'}
               </p>
@@ -953,7 +948,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                       Prontos: {grupo.prontos}
                     </span>
                     <span className="px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-900 font-medium">
-                      Backlog: {grupo.backlog}
+                      Na fila: {grupo.backlog}
                     </span>
                     <span
                       title="Sem painel operacional entregue (status técnico: null)"
@@ -1021,7 +1016,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                   <IpaPendenteBadge />
                                 )}
                                 <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-bold rounded border border-teal-200 bg-teal-50 text-teal-900 tabular-nums">
-                                  Alavancagem {item.alavancagem.scoreAlavancagem}/100
+                                  Impacto {item.alavancagem.scoreAlavancagem}/100
                                 </span>
                                 {item.alavancagem.alertaClp && (
                                   <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold rounded border border-rose-300 bg-rose-50 text-rose-900">
@@ -1049,7 +1044,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                   ? ` · ${operacionaisDoNo.length} operacional(is) da Pasta`
                                   : ''}
                                 {okrsDoIndicador.length > 0
-                                  ? ` · ${okrsDoIndicador.length} OKR(s)`
+                                  ? ` · ${okrsDoIndicador.length} meta(s)`
                                   : ''}
                               </p>
                             </div>
@@ -1117,7 +1112,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
                                 <div className="rounded-md border border-slate-200/90 bg-white p-2.5 space-y-0.5">
                                   <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-                                    Gap / Referência
+                                    Distância e referência
                                   </p>
                                   {performance.gapReferencia ? (
                                     <p className="text-[11px] font-medium text-slate-800 tabular-nums leading-snug">
@@ -1272,7 +1267,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                               {okrsDoIndicador.length > 0 ? (
                                 <div className="space-y-1.5 pt-1 border-t border-slate-100">
                                   <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                                    OKRs &amp; Projetos Congress Vinculados ({okrsDoIndicador.length})
+                                    Metas e projetos ligados ({okrsDoIndicador.length})
                                   </p>
                                   {okrsDoIndicador.map((okr) => (
                                     <div
@@ -1280,7 +1275,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                       className="rounded-lg border border-indigo-200/70 bg-indigo-50/30 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]"
                                     >
                                       <div className="min-w-0">
-                                        <span className="font-semibold text-indigo-950">OKR: </span>
+                                        <span className="font-semibold text-indigo-950">Meta: </span>
                                         <span className="text-slate-800">{okr.objetivo}</span>
                                         {okr.indicadorOperacionalNome && (
                                           <span className="block text-[10px] font-mono text-teal-800 mt-0.5">
@@ -1299,7 +1294,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                                 </div>
                               ) : (
                                 <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
-                                  Nenhum OKR/projeto Congress vinculado a este indicador estratégico
+                                  Nenhuma meta ou projeto do Congress ligado a este indicador estratégico
                                   ainda.
                                 </p>
                               )}
@@ -1440,7 +1435,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <h2 className="text-sm font-semibold text-slate-900">
-                OKRs da Pasta {siglaNorm} &amp; Vínculo Congress (Fase 1)
+                Metas da Pasta {siglaNorm} &amp; Vínculo Congress (Fase 1)
               </h2>
               <p className="text-xs text-slate-600">
                 Gere a ficha estruturada para abertura no Congress ou vincule o ID do projeto para
@@ -1454,7 +1449,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
                   onClick={() => onNavigateOkrs(siglaNorm)}
                   className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg"
                 >
-                  Abrir painel geral de OKRs
+                  Abrir Metas e projetos
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -1479,11 +1474,11 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               <Target className="w-8 h-8 text-slate-300 mx-auto" />
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  Nenhum OKR cadastrado para a Pasta {siglaNorm}
+                  Nenhuma meta cadastrada para a Pasta {siglaNorm}
                 </h3>
                 <p className="text-xs text-slate-600">
                   {podeEditar
-                    ? 'Crie um OKR diretamente na aba Árvore Estratégica ou clicando no botão abaixo.'
+                    ? 'Crie uma meta na aba Indicadores da Pasta ou clicando no botão abaixo.'
                     : 'Para criar o primeiro, informe o código de edição acima.'}
                 </p>
               </div>

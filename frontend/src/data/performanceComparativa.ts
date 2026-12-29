@@ -167,13 +167,13 @@ export function resolverPerformanceComparativaJoinville(
         const evalPorte = avaliarTermometroPorte(porte, indIps.valorOficial);
         const partes: string[] = [evalPorte.faixaTexto];
         if (porte.mediana !== null) {
-          partes.push(`Mediana Porte: ${formatarValorIndicador(porte.mediana, indIps.unidade)}`);
+          partes.push(`Cidade do meio do porte: ${formatarValorIndicador(porte.mediana, indIps.unidade)}`);
         }
         if (porte.p80 !== null) {
-          partes.push(`P80: ${formatarValorIndicador(porte.p80, indIps.unidade)}`);
+          partes.push(`20% melhores: ${formatarValorIndicador(porte.p80, indIps.unidade)}`);
         }
         if (brasil && brasil.medianaBrasil !== null) {
-          partes.push(`Mediana BR: ${formatarValorIndicador(brasil.medianaBrasil, indIps.unidade)}`);
+          partes.push(`Cidade do meio do país: ${formatarValorIndicador(brasil.medianaBrasil, indIps.unidade)}`);
         }
         gapReferencia = partes.join(' · ');
       }

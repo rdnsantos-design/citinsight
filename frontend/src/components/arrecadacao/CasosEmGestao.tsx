@@ -47,7 +47,7 @@ export function numeroPrincipal(caso: CasoArrecadacao): string {
   if (caso.sinal) return caso.sinal.replace(/\.$/, '');
   const n = caso.numeros.find((x) => x.nome === NUMERO_DO_RESUMO[caso.id]) ?? caso.numeros[0];
   if (!n) return 'Sem dado';
-  return `${n.nome} (${n.ano}): ${valorDoNumero(n.unidade, n.valor)}, contra ${valorDoNumero(n.unidade, n.mediana)} na mediana (${n.n} de ${n.N} cidades)`;
+  return `${n.nome} (${n.ano}): ${valorDoNumero(n.unidade, n.valor)}, contra ${valorDoNumero(n.unidade, n.mediana)} na cidade do meio (${n.n} de ${n.N} cidades)`;
 }
 
 /** A meta da etapa atual do caso ou, se ela ainda não existe, a da investigação. Lida com a lista sempre atual. */
@@ -76,6 +76,20 @@ export function andamentoDaMeta(meta: OkrSalvoPasta): string {
   ].join(', ');
 }
 
+/** Só os que tratam do trabalho da Prefeitura (P0 da CP-01) entram em Gestão. */
+export const casosDaGestao = (
+  dados: Investigacoes | null,
+  metaDoCaso: (caso: OrigemDaMeta) => OkrSalvoPasta | null
+): CasoArrecadacao[] =>
+  (dados?.casos ?? []).filter(
+    (c) =>
+      c.cp01?.finalidade === 'P0' &&
+      // A linha de investigação já está no caso principal: só entra quando há trabalho nela.
+      (!c.parte_de || Boolean(c.achados?.length) || metaDoCaso(c) !== null) &&
+      // Descartado pela equipe continua à vista: a prefeita precisa saber como terminou.
+      (c.situacao !== 'descartado' || Boolean(c.achados?.length))
+  );
+
 /**
  * Os casos de Arrecadação dentro de Gestão, com a meta de cada um. Só os que tratam do trabalho da
  * Prefeitura (P0 da CP-01). A cobrança fica na tela da prefeita, como nas outras Pastas.
@@ -89,14 +103,7 @@ export const CasosEmGestao: React.FC<{
   const { dados } = useArrecadacao<Investigacoes>('investigacoes', { codigo_base: codigoIbge });
   const { conhecidas } = useEstadoMetas();
   const metaDoCaso = useMetaDoCaso();
-  const casos = (dados?.casos ?? []).filter(
-    (c) =>
-      c.cp01?.finalidade === 'P0' &&
-      // A linha de investigação já está no caso principal: só entra quando há trabalho nela.
-      (!c.parte_de || Boolean(c.achados?.length) || metaDoCaso(c) !== null) &&
-      // Descartado pela equipe continua à vista: a prefeita precisa saber como terminou.
-      (c.situacao !== 'descartado' || Boolean(c.achados?.length))
-  );
+  const casos = casosDaGestao(dados, metaDoCaso);
   if (casos.length === 0) return null;
 
   return (

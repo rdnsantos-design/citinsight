@@ -118,7 +118,7 @@ export const PropostaIA: React.FC<{
         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg"
       >
         <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-        {pedindo ? 'A IA está escrevendo…' : proposta ? 'Pedir outra proposta' : 'Propor OKR com a IA'}
+        {pedindo ? 'A IA está escrevendo…' : proposta ? 'Pedir outra proposta' : 'Pedir uma meta à IA'}
       </button>
       {erro && (
         <p role="alert" className="text-xs text-rose-800">
@@ -133,7 +133,7 @@ export const PropostaIA: React.FC<{
           {proposta.resultados.map((r, idx) => (
             <p key={r.descricao}>
               <strong>
-                {r.valor_alvo === null ? `KR${idx + 1}, sem alvo:` : `Por que o alvo do KR${idx + 1}:`}
+                {r.valor_alvo === null ? `Resultado ${idx + 1}, sem alvo:` : `Por que o alvo do resultado ${idx + 1}:`}
               </strong>{' '}
               {r.base_do_alvo}
             </p>

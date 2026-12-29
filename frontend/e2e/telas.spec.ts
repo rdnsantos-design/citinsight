@@ -17,6 +17,7 @@ const TELAS = [
   '/secretario/pastas/SEFAZ',
   '/ouvidoria',
   '/pastas',
+  '/pastas/indicadores',
   '/pastas/CAJ',
   '/metas',
   '/metas?pasta=SES',
@@ -71,7 +72,7 @@ for (const endereco of TELAS) {
 test('Voltar retorna à tela anterior no mesmo ponto da página', async ({ page }) => {
   await page.goto('/');
   await esperarTela(page);
-  const botao = page.getByRole('main').getByRole('button', { name: /SED\b/ }).last();
+  const botao = page.getByRole('main').getByRole('button', { name: /^SED:/ });
   await botao.scrollIntoViewIfNeeded();
   const antes = await page.evaluate(() => window.scrollY);
   expect(antes).toBeGreaterThan(500);

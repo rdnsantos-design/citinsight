@@ -45,7 +45,7 @@ export const TaxasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ fi
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
               <th className="py-2 pr-3 text-left font-medium">Tipo</th>
               <th className="py-2 px-2 font-medium">Por habitante</th>
-              <th className="py-2 px-2 font-medium">Mediana das outras</th>
+              <th className="py-2 px-2 font-medium">Cidade do meio entre as outras</th>
               <th className="py-2 px-2 font-medium">Posição</th>
               <th className="py-2 px-2 font-medium">Com dado</th>
               <th className="py-2 pl-2 font-medium">Total no ano</th>
@@ -74,7 +74,7 @@ export const TaxasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ fi
         </table>
       </div>
       <p className="mt-2 text-xs text-slate-500">
-        As linhas recuadas já estão dentro da linha em negrito acima delas. A mediana usa só as cidades
+        As linhas recuadas já estão dentro da linha em negrito acima delas. A conta da cidade do meio usa só as cidades
         que informaram a conta.
       </p>
 

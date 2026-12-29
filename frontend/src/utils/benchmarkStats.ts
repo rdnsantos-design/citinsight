@@ -50,7 +50,7 @@ export interface EstatisticaFaixaIndicador {
 }
 
 export const ROTULO_STATUS_ALVO: Record<StatusAlvoGap, string> = {
-  ACIMA_DO_ALVO: 'Acima do alvo (P80)',
+  ACIMA_DO_ALVO: 'No alvo',
   PROXIMO: 'Próximo do alvo',
   ABAIXO_DO_ALVO: 'Abaixo do alvo',
   SEM_DADOS: 'Sem dados',
@@ -173,8 +173,8 @@ export function formatarEsforcoAlvo(
   if (gap === null || !Number.isFinite(gap)) {
     return 'Sem amostra comparativa';
   }
-  const artigo = alvo === 'Mediana' ? 'a Mediana' : 'o P80';
-  const prep = alvo === 'Mediana' ? 'da Mediana' : 'do P80';
+  const artigo = alvo === 'Mediana' ? 'a cidade do meio' : 'as 20% melhores';
+  const prep = alvo === 'Mediana' ? 'da cidade do meio' : 'das 20% melhores';
   const absGap = Math.abs(gap);
 
   if (absGap < 0.005) {
@@ -186,8 +186,8 @@ export function formatarEsforcoAlvo(
       : `Acima ${prep} em +${formatarDeltaUnidade(absGap, unidade)}`;
   }
   return inverso
-    ? `Reduzir ${formatarDeltaUnidade(absGap, unidade)} para ${artigo}`
-    : `Faltam +${formatarDeltaUnidade(absGap, unidade)} para ${artigo}`;
+    ? `Reduzir ${formatarDeltaUnidade(absGap, unidade)} para alcançar ${artigo}`
+    : `Faltam +${formatarDeltaUnidade(absGap, unidade)} para alcançar ${artigo}`;
 }
 
 export function classificarConfiancaAmostral(
@@ -203,7 +203,7 @@ export function classificarConfiancaAmostral(
       rotulo: 'Amostra boa',
       seguro_fepese: true,
       cobertura_pct: coberturaPct,
-      nota_fepese: 'Seguro citar média, mediana e posição na conversa com a FEPESE.',
+      nota_fepese: 'Seguro citar média, cidade do meio e posição na conversa com a FEPESE.',
       badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       dotClass: 'bg-emerald-600',
     };

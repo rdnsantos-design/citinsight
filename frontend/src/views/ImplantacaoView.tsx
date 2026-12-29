@@ -376,7 +376,7 @@ const PassoPrioridades: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, ex
       {retiradas.length > 0 && (
         <p role="status" className="text-sm text-amber-900">
           Ao continuar, a resposta da Pasta sobre o que você desmarcou é apagada. A meta continua
-          em Metas e Projetos.
+          em Pastas e metas.
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">

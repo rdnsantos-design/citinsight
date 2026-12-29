@@ -15,6 +15,7 @@ import type { AutorCobranca, Cobranca } from '../../services/metasApi';
 import { AnaliseDaResposta } from '../acompanhamento/AnaliseDaResposta';
 import { AVISO_IA } from '../acompanhamento/textos';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
+import { BOTAO as BOTAO_GRANDE, CARTAO } from '../prefeita/estilos';
 import { CLASSE_CAMPO, FormularioCobranca } from './FormularioCobranca';
 
 const BOTAO =
@@ -286,6 +287,33 @@ export const PainelCobrancas: React.FC<{
     </ul>
   );
 
+  // Sem nada em aberto, a prefeita vê só uma linha.
+  if (papel === 'PREFEITA' && leitura === 'atualizada' && abertas.length === 0) {
+    return (
+      <section className={`${CARTAO} space-y-3`}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="text-base text-slate-900">
+            <strong className="font-semibold">Cobranças às Pastas:</strong> nenhuma em aberto.
+          </h2>
+          {podeEditar && (
+            <button type="button" onClick={() => setCriando(true)} className={`${BOTAO_GRANDE} shrink-0`}>
+              Nova cobrança
+            </button>
+          )}
+        </div>
+        {encerradas.length > 0 && (
+          <details>
+            <summary className="text-sm font-semibold text-teal-700 cursor-pointer">
+              Encerradas ({encerradas.length})
+            </summary>
+            <div className="pt-3">{lista(encerradas)}</div>
+          </details>
+        )}
+        {criando && <FormularioCobranca onFechar={() => setCriando(false)} />}
+      </section>
+    );
+  }
+
   return (
     <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -309,9 +337,7 @@ export const PainelCobrancas: React.FC<{
         lista(abertas)
       ) : (
         <p className="text-xs text-slate-600">
-          {papel === 'PASTA'
-            ? 'Nenhuma cobrança em aberto.'
-            : 'Nenhuma cobrança em aberto. Use "Cobrar" em um item abaixo ou crie uma nova.'}
+          Nenhuma cobrança em aberto.
         </p>
       )}
       {encerradas.length > 0 && (

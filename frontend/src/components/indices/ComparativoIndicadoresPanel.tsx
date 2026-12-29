@@ -103,7 +103,7 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
         </h2>
         {descricao && <p className="text-xs text-slate-700">{descricao}</p>}
         <p className="text-xs text-slate-600">
-          A posição e a mediana consideram as {totalGrupo} cidades de 500 mil a 1 milhão de
+          A posição e a cidade do meio consideram as {totalGrupo} cidades de 500 mil a 1 milhão de
           habitantes, contando Joinville. Clique em um indicador para ver todas.
         </p>
       </div>
@@ -116,7 +116,7 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
             onChange={(e) => setCidadeIbge(e.target.value)}
             className={`${CLASSE_CAMPO} w-full font-medium`}
           >
-            <option value="">Só a mediana do grupo</option>
+            <option value="">Só a cidade do meio do grupo</option>
             <optgroup label="Mesmo porte de Joinville">
               {outrasCidades
                 .filter((c) => c.mesmoPorte)
@@ -193,7 +193,7 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
               <th className="py-2.5 px-3 min-w-[230px]">Indicador</th>
               <th className="py-2.5 px-3">Pasta</th>
               <th className="py-2.5 px-3 text-right">Joinville</th>
-              <th className="py-2.5 px-3 text-right">Mediana</th>
+              <th className="py-2.5 px-3 text-right">Cidade do meio</th>
               {cidade && <th className="py-2.5 px-3 text-right">{cidade.nome}</th>}
               <th className="py-2.5 px-3">Melhor do grupo</th>
               <th className="py-2.5 px-3 text-right">Posição</th>
@@ -242,7 +242,7 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                       </p>
                       <p className="pl-5 text-[11px] font-semibold text-slate-800 tabular-nums sm:hidden">
                         Joinville {valor(linha.valorFoco)}
-                        {!indicador.naoComparavel && ` · mediana ${valor(linha.mediana)}`}
+                        {!indicador.naoComparavel && ` · cidade do meio ${valor(linha.mediana)}`}
                         {linha.posicaoFoco !== null &&
                           ` · ${linha.posicaoFoco}º de ${linha.comDado}`}
                         {evolucao && ` · ${evolucao.texto} desde ${indicador.anterior?.ano}`}

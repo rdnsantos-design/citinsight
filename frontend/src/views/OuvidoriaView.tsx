@@ -596,7 +596,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
 
       {/* BLOCO 4 — Matriz Demanda → Indicador Estratégico → OKRs */}
       <section
-        aria-label="Matriz de conexão entre Ouvidoria, Indicadores Estratégicos e OKRs"
+        aria-label="Matriz de conexão entre Ouvidoria, Indicadores Estratégicos e metas"
         className="bg-white border border-slate-200 rounded-xl overflow-hidden"
       >
         <div className="px-5 py-4 border-b border-slate-200 space-y-3">
@@ -605,7 +605,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
               <div className="flex items-center gap-2">
                 <Target className="w-4 h-4 text-teal-700 shrink-0" aria-hidden="true" />
                 <h2 className="text-base font-semibold text-slate-900">
-                  Da demanda do cidadão ao indicador e às metas (OKRs)
+                  Da demanda do cidadão ao indicador e às metas
                 </h2>
               </div>
               <p className="mt-0.5 text-xs text-slate-600">
@@ -616,13 +616,13 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
 
             <div className="flex items-center gap-4 text-xs tabular-nums shrink-0">
               <span className="text-emerald-800 font-semibold">
-                {conhecidas ? totaisMatriz.comOkr : '—'} atacadas por OKR
+                {conhecidas ? totaisMatriz.comOkr : '—'} com meta
               </span>
               <span aria-hidden="true" className="text-slate-300">
                 ·
               </span>
               <span className="text-rose-800 font-semibold">
-                {conhecidas ? totaisMatriz.semOkr : '—'} sem OKR ativo
+                {conhecidas ? totaisMatriz.semOkr : '—'} sem meta ativa
               </span>
             </div>
           </div>
@@ -632,14 +632,14 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
             <div className="flex flex-wrap items-center gap-2">
               <div
                 role="group"
-                aria-label="Filtrar por cobertura de OKR"
+                aria-label="Filtrar por metas"
                 className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
               >
                 {(
                   [
                     ['TODOS', `Todas (${totaisMatriz.total})`],
-                    ['SEM_OKR', `Sem OKR ativo (${conhecidas ? totaisMatriz.semOkr : '—'})`],
-                    ['COM_OKR', `Atacado por OKR (${conhecidas ? totaisMatriz.comOkr : '—'})`],
+                    ['SEM_OKR', `Sem meta ativa (${conhecidas ? totaisMatriz.semOkr : '—'})`],
+                    ['COM_OKR', `Com meta (${conhecidas ? totaisMatriz.comOkr : '—'})`],
                   ] as const
                 ).map(([valor, rotulo]) => (
                   <button
@@ -712,7 +712,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                   <th className="py-2.5 px-3 whitespace-nowrap text-right">Peso</th>
                   <th className="py-2.5 px-3">Indicador Estratégico Oficial</th>
                   <th className="py-2.5 px-3 whitespace-nowrap">Pasta</th>
-                  <th className="py-2.5 px-3">Situação nos OKRs</th>
+                  <th className="py-2.5 px-3">Tem meta?</th>
                   <th className="py-2.5 pl-3 pr-5 text-right whitespace-nowrap">Ação</th>
                 </tr>
               </thead>
@@ -760,13 +760,13 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                     <td className="py-3.5 px-3 min-w-[200px]">
                       {!conhecidas ? (
                         <p className="text-[11px] text-slate-500">
-                          Metas não carregadas. Veja em Metas e Projetos.
+                          Metas não carregadas. Veja em Pastas e metas.
                         </p>
                       ) : item.atacadoPorOkr ? (
                         <div className="space-y-1">
                           <div className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>Atacado por OKR ({item.okrsAtacando.length})</span>
+                            <span>Com meta ({item.okrsAtacando.length})</span>
                           </div>
                           <p className="text-[11px] text-slate-600 line-clamp-2 leading-snug">
                             {item.okrsAtacando[0].objetivo}
@@ -776,7 +776,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                         <div className="space-y-0.5">
                           <div className="inline-flex items-center gap-1.5 font-semibold text-rose-800">
                             <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>Sem OKR ativo</span>
+                            <span>Sem meta ativa</span>
                           </div>
                           <p className="text-[11px] text-slate-500">
                             Nenhuma meta cadastrada para este tema na Pasta {item.pastaSigla}.
@@ -795,7 +795,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                             : 'bg-teal-700 text-white hover:bg-teal-800'
                         }`}
                       >
-                        <span>Abrir Pasta / Criar OKR</span>
+                        <span>Abrir Pasta / Criar meta</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </td>
