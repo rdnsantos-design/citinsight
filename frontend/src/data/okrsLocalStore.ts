@@ -469,6 +469,11 @@ export function carregarOkrs(): OkrSalvoPasta[] {
   return metas ?? [];
 }
 
+/** Muda quando alguma meta entra, sai ou é gravada, e não quando a lista é só relida. */
+export function versoesDasMetas(): string {
+  return JSON.stringify(carregarOkrs().map((meta) => [meta.id, meta.versao]));
+}
+
 export function lerEstadoMetas(): EstadoMetas {
   return {
     situacao,

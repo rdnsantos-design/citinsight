@@ -3,7 +3,7 @@ import type { ApiGovernancaPrefeitaOverview } from '../services/api';
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
 import { carregarLeituraPastas } from '../utils/leituraPasta';
-import { SERVIDOR_CONECTADO_EVENT } from './useCitinsightData';
+import { buscarAoConectar } from '../utils/buscarAoConectar';
 
 /** Situação das 24 Pastas. Sem o servidor, devolve a base de apoio e avisa em `baseDeApoio`. */
 export function useLeituraPastas() {
@@ -13,24 +13,22 @@ export function useLeituraPastas() {
   const [loading, setLoading] = useState(false);
   const [baseDeApoio, setBaseDeApoio] = useState(true);
 
-  const carregar = useCallback(async () => {
+  const carregar = useCallback(async (): Promise<boolean> => {
     setLoading(true);
     try {
       setDados(await carregarLeituraPastas());
       setBaseDeApoio(false);
+      return true;
     } catch {
       setDados(buildPrefeitaOverviewLocalFallback());
       setBaseDeApoio(true);
+      return false;
     } finally {
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => {
-    void carregar();
-    window.addEventListener(SERVIDOR_CONECTADO_EVENT, carregar);
-    return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, carregar);
-  }, [carregar]);
+  useEffect(() => buscarAoConectar(carregar), [carregar]);
 
   useEffect(() => {
     if (!baseDeApoio) return;

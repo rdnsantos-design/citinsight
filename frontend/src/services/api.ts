@@ -36,10 +36,19 @@ export function getConfiguredApiBase(): string {
   return API_BASE || 'http://localhost:8000';
 }
 
-export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
+// As consultas maiores levam de 3 a 5 segundos, e mais quando várias telas abrem juntas.
+const TEMPO_LIMITE_MS = 30_000;
+// A verificação de conexão é imediata: esperar pouco faz o aviso aparecer logo.
+const TEMPO_LIMITE_CONEXAO_MS = 6_000;
+
+export async function fetchJson<T>(
+  path: string,
+  init?: RequestInit,
+  tempoLimiteMs = TEMPO_LIMITE_MS
+): Promise<T> {
   const base = getConfiguredApiBase();
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 6000);
+  const timer = window.setTimeout(() => controller.abort(), tempoLimiteMs);
   try {
     const res = await fetch(`${base}${path}`, {
       ...init,
@@ -65,7 +74,11 @@ export interface ApiHealthStatus {
 
 export async function verificarSaudeApi(): Promise<ApiHealthStatus> {
   try {
-    const res = await fetchJson<{ status: string; etl_token_requerido?: boolean }>('/');
+    const res = await fetchJson<{ status: string; etl_token_requerido?: boolean }>(
+      '/',
+      undefined,
+      TEMPO_LIMITE_CONEXAO_MS
+    );
     return { online: true, etlTokenRequerido: Boolean(res.etl_token_requerido) };
   } catch {
     return { online: false, etlTokenRequerido: false };

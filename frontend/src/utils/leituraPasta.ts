@@ -1,9 +1,11 @@
 import {
+  cabecalhoCodigoAcesso,
   getGovernancaPrefeitaOverview,
   type ApiGovernancaPrefeitaOverview,
   type ApiPrefeitaSemaforoPasta,
   type SemaforoPastaStatus,
 } from '../services/api';
+import { versoesDasMetas } from '../data/okrsLocalStore';
 import { RANKING_PRIORIDADE_INDICADORES } from './prioridadeScore';
 
 export const ROTULO_SEMAFORO_CURTO: Record<SemaforoPastaStatus, string> = {
@@ -137,12 +139,28 @@ export function explicarSemNumero(pastas: ApiPrefeitaSemaforoPasta[]): string {
   return partes.length > 0 ? `${maiuscula(partes.join(', e '))}.` : '';
 }
 
+let leituraEmCurso: { chave: string; resposta: Promise<ApiGovernancaPrefeitaOverview> } | null = null;
+
+/**
+ * A página da Pasta e a lista atrás dela abrem juntas e dividem a mesma consulta. Meta gravada ou
+ * código informado no meio do caminho pedem uma consulta nova.
+ */
+export function carregarLeituraPastas(): Promise<ApiGovernancaPrefeitaOverview> {
+  const chave = JSON.stringify([versoesDasMetas(), cabecalhoCodigoAcesso()]);
+  if (leituraEmCurso?.chave === chave) return leituraEmCurso.resposta;
+  const resposta = lerPastasDoServidor().finally(() => {
+    if (leituraEmCurso?.resposta === resposta) leituraEmCurso = null;
+  });
+  leituraEmCurso = { chave, resposta };
+  return resposta;
+}
+
 /**
  * Leitura única de cada Pasta para o painel da prefeita, a página da Pasta e a IA.
  * O servidor junta indicadores, alavancas e metas vencidas; aqui entram as prioridades críticas,
  * porque a nota de prioridade é calculada no navegador. Prioridade crítica impede o verde.
  */
-export async function carregarLeituraPastas(): Promise<ApiGovernancaPrefeitaOverview> {
+async function lerPastasDoServidor(): Promise<ApiGovernancaPrefeitaOverview> {
   const visao = await getGovernancaPrefeitaOverview();
   const pastas = (visao.semaforo_pastas ?? []).map(lerPasta);
   const contagem: Record<SemaforoPastaStatus, number> = {

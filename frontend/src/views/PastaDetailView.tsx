@@ -62,6 +62,7 @@ import {
   atualizarOkr,
   mensagemDeErro,
   carregarOkrs,
+  versoesDasMetas,
   carregarOperacionaisDerivados,
   criarCongressLinkVazio,
   enviarOperacionalDoNavegador,
@@ -90,6 +91,7 @@ import {
   SUPERFICIE_SEMAFORO,
   carregarLeituraPastas,
 } from '../utils/leituraPasta';
+import { buscarAoConectar } from '../utils/buscarAoConectar';
 import {
   OUVIDORIA_2025_RESUMO,
   getResumoOuvidoriaPorPasta,
@@ -233,22 +235,34 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [drawerContexto]);
 
-  // A cor muda com prazo e situação das metas, então é relida a cada meta gravada.
+  // A cor muda com prazo e situação das metas, então é relida quando alguma meta muda. O aviso de
+  // atualização também sai quando as metas são só relidas: sem mudança, não há o que buscar.
   useEffect(() => {
     let ativo = true;
-    const ler = () =>
-      carregarLeituraPastas()
-        .then((visao) => {
-          if (!ativo) return;
-          setLeitura(visao.semaforo_pastas?.find((p) => p.sigla === siglaNorm) ?? null);
-        })
-        .catch(() => ativo && setLeitura(null)); // Sem servidor, nenhuma cor é mostrada.
+    let pedido = 0;
+    let versoesLidas = versoesDasMetas();
+    const ler = async (): Promise<boolean> => {
+      const atual = ++pedido;
+      const visao = await carregarLeituraPastas().catch(() => null);
+      // Sem servidor, nenhuma cor é mostrada. Uma resposta antiga não cobre a mais nova.
+      if (ativo && atual === pedido) {
+        setLeitura(visao?.semaforo_pastas?.find((p) => p.sigla === siglaNorm) ?? null);
+      }
+      return visao !== null;
+    };
+    const aoMudarMetas = () => {
+      const versoes = versoesDasMetas();
+      if (versoes === versoesLidas) return;
+      versoesLidas = versoes;
+      void ler();
+    };
     setLeitura(null);
-    void ler();
-    window.addEventListener(OKRS_UPDATED_EVENT, ler);
+    const parar = buscarAoConectar(ler);
+    window.addEventListener(OKRS_UPDATED_EVENT, aoMudarMetas);
     return () => {
       ativo = false;
-      window.removeEventListener(OKRS_UPDATED_EVENT, ler);
+      parar();
+      window.removeEventListener(OKRS_UPDATED_EVENT, aoMudarMetas);
     };
   }, [siglaNorm]);
 

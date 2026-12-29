@@ -87,7 +87,9 @@ npm run test:telas   # precisa das dependências do backend e do Chrome
 - `frontend/src/components/acompanhamento/` e `frontend/src/data/acompanhamentoStore.ts`: resumo da prefeita, decisões e conferência das respostas.
 - `docs/knowledge/implantacao/<ano>.json`: prioridades propostas para o ano. Os valores vêm de `docs/knowledge/indicadores/`.
 - `frontend/src/utils/leituraPasta.ts`: leitura única da Pasta (cor e motivos) para a Visão da Prefeita, a página da Pasta e a IA. O servidor (`visao_prefeita.py`) junta indicadores, alavancas e metas vencidas; o navegador soma as prioridades críticas. Meta vencida e prioridade crítica impedem o verde, mas não geram vermelho.
-- `frontend/src/services/api.ts`: chamadas à API.
+- `frontend/src/services/api.ts`: chamadas à API. Cada consulta espera até 30 segundos; a verificação de conexão, 6.
+- `frontend/src/utils/buscarAoConectar.ts`: busca ao abrir a tela e de novo só se a primeira falhou. Tela nova que lê o servidor usa isto, e não o evento de conexão direto, que repetia o pedido.
+- O banco (Neon) fica em São Paulo, longe do servidor (Render): cada consulta custa cerca de 0,14 s só de viagem. Juntar consultas vale mais que acelerar contas. `backend/services/memoria_temporaria.py` guarda por 5 minutos a comparação entre cidades da Visão da Prefeita e da matriz de impacto, e uma carga de dados feita pela API a refaz na hora; por script direto no banco, ela pode levar 5 minutos para aparecer. Metas, governança e alavancas não são guardadas.
 - `frontend/src/utils/prioridadeScore.ts`: Score de Prioridade.
 - `frontend/src/data/consultores/`: `CONSULTORES_POR_PASTA`, a calibragem por Pasta.
 - `docs/knowledge/biblioteca/<pasta>/`: fichas com fonte e link, lidas por `backend/services/biblioteca.py`. Modelo e regras no `README.md` da pasta. Só fontes públicas.

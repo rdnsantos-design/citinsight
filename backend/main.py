@@ -77,6 +77,7 @@ from .services.indices import (
     montar_resumo_indices_sobreposicao,
     seed_indices,
 )
+from .services.memoria_temporaria import MemoriaTemporaria
 from .services.matriz_impacto import (
     eh_vinculo_exemplo,
     montar_matriz_impacto,
@@ -115,6 +116,8 @@ from .services.etl.snis_inep import (
 )
 
 logger = logging.getLogger(__name__)
+
+memoria_benchmark = MemoriaTemporaria(validade_s=300)
 
 
 # --- Schemas Pydantic ---
@@ -592,6 +595,8 @@ def _executar_pipeline_background(
             job.finalizado_em = datetime.now(timezone.utc)
             db.commit()
     finally:
+        # As medições podem ter mudado, mesmo se a carga parou no meio.
+        memoria_benchmark.esquecer()
         db.close()
 
 
@@ -614,6 +619,84 @@ def _carregar_mapa_medicoes_recentes(
         mapa.setdefault(med.indicador_codigo, {})[med.codigo_ibge] = med.valor
         anos[med.indicador_codigo] = max(anos.get(med.indicador_codigo, 0), med.ano_referencia)
     return mapa, anos
+
+
+def _calcular_benchmark_da_faixa(
+    db: Session, municipio_ibge: str, pop_min: int, pop_max: int, ano_base: int
+) -> dict[str, Any]:
+    """Compara o município com as cidades da faixa, lendo população e medições do banco."""
+    registros_faixa = (
+        db.query(Municipio, PopulacaoIbge)
+        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
+        .filter(
+            PopulacaoIbge.ano_base == ano_base,
+            PopulacaoIbge.populacao >= pop_min,
+            PopulacaoIbge.populacao <= pop_max,
+        )
+        .order_by(PopulacaoIbge.populacao.desc())
+        .all()
+    )
+    municipios_faixa = [
+        {
+            "codigo_ibge": mun.codigo_ibge,
+            "nome": mun.nome,
+            "uf": mun.uf,
+            "is_principal": mun.is_principal,
+            "populacao_ibge": pop.populacao,
+            "ano_base": pop.ano_base,
+        }
+        for mun, pop in registros_faixa
+    ]
+
+    mun_base = db.get(Municipio, municipio_ibge)
+    pop_base = (
+        db.query(PopulacaoIbge)
+        .filter(
+            PopulacaoIbge.codigo_ibge == municipio_ibge,
+            PopulacaoIbge.ano_base == ano_base,
+        )
+        .first()
+    )
+    municipio_base_info = {
+        "codigo_ibge": municipio_ibge,
+        "nome": mun_base.nome if mun_base else "Joinville",
+        "uf": mun_base.uf if mun_base else "SC",
+        "is_principal": True,
+        "populacao_ibge": pop_base.populacao if pop_base else None,
+        "ano_base": ano_base,
+    }
+
+    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {municipio_ibge})
+    mapa_medicoes, anos_indicadores = _carregar_mapa_medicoes_recentes(
+        db, codigos_ibge=codigos_consulta
+    )
+    return calcular_benchmark_faixa(
+        municipios_faixa=municipios_faixa,
+        medicoes_por_indicador=mapa_medicoes,
+        codigo_base=municipio_ibge,
+        pop_min=pop_min,
+        pop_max=pop_max,
+        ano_base=ano_base,
+        municipio_base_info=municipio_base_info,
+        anos_por_indicador=anos_indicadores,
+    )
+
+
+def _benchmark_da_faixa(
+    db: Session, municipio_ibge: str, pop_min: int, pop_max: int, ano_base: int
+) -> dict[str, Any]:
+    """Comparação da faixa, guardada por alguns minutos no servidor publicado.
+
+    Cada consulta ao banco publicado custa uma viagem até ele. As medições só mudam com carga de
+    dados; metas, governança e alavancas não passam por aqui e são sempre lidas na hora.
+    """
+
+    def calcular() -> dict[str, Any]:
+        return _calcular_benchmark_da_faixa(db, municipio_ibge, pop_min, pop_max, ano_base)
+
+    if db.get_bind().dialect.name == "sqlite":
+        return calcular()
+    return memoria_benchmark.obter((municipio_ibge, pop_min, pop_max, ano_base), calcular)
 
 
 # --- Aplicação FastAPI ---
@@ -1331,63 +1414,9 @@ def overview_governanca_prefeita(
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
     )
-    _, okrs, key_results = _carregar_dados_okrs(db)
+    okrs, key_results = _carregar_okrs_e_resultados(db)
 
-    registros_faixa = (
-        db.query(Municipio, PopulacaoIbge)
-        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
-        .filter(
-            PopulacaoIbge.ano_base == ano_base,
-            PopulacaoIbge.populacao >= pop_min,
-            PopulacaoIbge.populacao <= pop_max,
-        )
-        .order_by(PopulacaoIbge.populacao.desc())
-        .all()
-    )
-    municipios_faixa = [
-        {
-            "codigo_ibge": mun.codigo_ibge,
-            "nome": mun.nome,
-            "uf": mun.uf,
-            "is_principal": mun.is_principal,
-            "populacao_ibge": pop.populacao,
-            "ano_base": pop.ano_base,
-        }
-        for mun, pop in registros_faixa
-    ]
-
-    mun_base = db.get(Municipio, municipio_ibge)
-    pop_base = (
-        db.query(PopulacaoIbge)
-        .filter(
-            PopulacaoIbge.codigo_ibge == municipio_ibge,
-            PopulacaoIbge.ano_base == ano_base,
-        )
-        .first()
-    )
-    municipio_base_info = {
-        "codigo_ibge": municipio_ibge,
-        "nome": mun_base.nome if mun_base else "Joinville",
-        "uf": mun_base.uf if mun_base else "SC",
-        "is_principal": True,
-        "populacao_ibge": pop_base.populacao if pop_base else None,
-        "ano_base": ano_base,
-    }
-
-    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {municipio_ibge})
-    mapa_medicoes, anos_indicadores = _carregar_mapa_medicoes_recentes(
-        db, codigos_ibge=codigos_consulta
-    )
-    benchmark_faixa = calcular_benchmark_faixa(
-        municipios_faixa=municipios_faixa,
-        medicoes_por_indicador=mapa_medicoes,
-        codigo_base=municipio_ibge,
-        pop_min=pop_min,
-        pop_max=pop_max,
-        ano_base=ano_base,
-        municipio_base_info=municipio_base_info,
-        anos_por_indicador=anos_indicadores,
-    )
+    benchmark_faixa = _benchmark_da_faixa(db, municipio_ibge, pop_min, pop_max, ano_base)
 
     vinculos_rows = [
         v for v in db.query(VinculoOperacionalEstrategico).all() if not eh_vinculo_exemplo(v)
@@ -1478,60 +1507,8 @@ def obter_matriz_impacto_operacional(
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    registros_faixa = (
-        db.query(Municipio, PopulacaoIbge)
-        .join(PopulacaoIbge, Municipio.codigo_ibge == PopulacaoIbge.codigo_ibge)
-        .filter(
-            PopulacaoIbge.ano_base == ano_base,
-            PopulacaoIbge.populacao >= pop_min,
-            PopulacaoIbge.populacao <= pop_max,
-        )
-        .order_by(PopulacaoIbge.populacao.desc())
-        .all()
-    )
-    municipios_faixa = [
-        {
-            "codigo_ibge": mun.codigo_ibge,
-            "nome": mun.nome,
-            "uf": mun.uf,
-            "is_principal": mun.is_principal,
-            "populacao_ibge": pop.populacao,
-            "ano_base": pop.ano_base,
-        }
-        for mun, pop in registros_faixa
-    ]
-
-    mun_joinville = db.get(Municipio, MUNICIPIO_IBGE_JOINVILLE)
-    pop_joinville = (
-        db.query(PopulacaoIbge)
-        .filter(
-            PopulacaoIbge.codigo_ibge == MUNICIPIO_IBGE_JOINVILLE,
-            PopulacaoIbge.ano_base == ano_base,
-        )
-        .first()
-    )
-    municipio_base_info = {
-        "codigo_ibge": MUNICIPIO_IBGE_JOINVILLE,
-        "nome": mun_joinville.nome if mun_joinville else "Joinville",
-        "uf": mun_joinville.uf if mun_joinville else "SC",
-        "is_principal": True,
-        "populacao_ibge": pop_joinville.populacao if pop_joinville else None,
-        "ano_base": ano_base,
-    }
-
-    codigos_consulta = list({m["codigo_ibge"] for m in municipios_faixa} | {MUNICIPIO_IBGE_JOINVILLE})
-    mapa_medicoes, anos_indicadores = _carregar_mapa_medicoes_recentes(
-        db, codigos_ibge=codigos_consulta
-    )
-    benchmark_faixa = calcular_benchmark_faixa(
-        municipios_faixa=municipios_faixa,
-        medicoes_por_indicador=mapa_medicoes,
-        codigo_base=MUNICIPIO_IBGE_JOINVILLE,
-        pop_min=pop_min,
-        pop_max=pop_max,
-        ano_base=ano_base,
-        municipio_base_info=municipio_base_info,
-        anos_por_indicador=anos_indicadores,
+    benchmark_faixa = _benchmark_da_faixa(
+        db, MUNICIPIO_IBGE_JOINVILLE, pop_min, pop_max, ano_base
     )
 
     vinculos_rows = [
@@ -1569,25 +1546,13 @@ def obter_matriz_impacto_operacional(
 # --- OKRs por Secretaria (Joinville 4209102 — Somente Leitura) ---
 
 
-def _carregar_dados_okrs(
+def _carregar_okrs_e_resultados(
     db: Session,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Carrega secretarias, OKRs e Key Results via ORM parametrizado (somente leitura)."""
-    secretarias_rows = db.query(Secretaria).all()
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Carrega OKRs e Key Results via ORM parametrizado (somente leitura)."""
     okrs_rows = db.query(Okr).options(selectinload(Okr.detalhe)).all()
     krs_rows = db.query(OkrKeyResult).all()
 
-    secretarias = [
-        {
-            "id": s.id,
-            "sigla": s.sigla,
-            "nome": s.nome,
-            "tipo": s.tipo,
-            "ativa": s.ativa,
-            "created_at": s.created_at.isoformat() if s.created_at else None,
-        }
-        for s in secretarias_rows
-    ]
     okrs = [
         {
             "id": o.id,
@@ -1620,6 +1585,26 @@ def _carregar_dados_okrs(
         }
         for kr in krs_rows
     ]
+    return okrs, key_results
+
+
+def _carregar_dados_okrs(
+    db: Session,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Carrega secretarias, OKRs e Key Results via ORM parametrizado (somente leitura)."""
+    secretarias_rows = db.query(Secretaria).all()
+    secretarias = [
+        {
+            "id": s.id,
+            "sigla": s.sigla,
+            "nome": s.nome,
+            "tipo": s.tipo,
+            "ativa": s.ativa,
+            "created_at": s.created_at.isoformat() if s.created_at else None,
+        }
+        for s in secretarias_rows
+    ]
+    okrs, key_results = _carregar_okrs_e_resultados(db)
     return secretarias, okrs, key_results
 
 
