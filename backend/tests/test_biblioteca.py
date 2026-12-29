@@ -21,7 +21,7 @@ from backend.services.biblioteca import (
 )
 
 
-PASTAS_COM_BIBLIOTECA = ("SED", "SES", "SEINFRA", "SAMA", "SITEC", "CAJ", "SEPROT", "SAS")
+PASTAS_COM_BIBLIOTECA = ("SED", "SES", "SEINFRA", "SAMA", "SITEC", "CAJ", "SEPROT", "SAS", "SEFAZ")
 
 
 class TestFichas(unittest.TestCase):
@@ -110,6 +110,11 @@ class TestBusca(unittest.TestCase):
             ("A Celesc pode ligar energia em área irregular?", "SEINFRA-11"),
             ("Como prevenir o suicídio depois do pronto-socorro?", "SES-22"),
             ("A notificação de tentativa de suicídio é obrigatória?", "SES-25"),
+            ("Quanto temos a receber de quem está devendo?", "SEFAZ-01"),
+            ("Posso contratar mais gente sem passar do limite?", "SEFAZ-03"),
+            ("Como fazer mais gente pagar o IPTU atrasado?", "SEFAZ-06"),
+            ("Preciso protestar antes de ir à justiça?", "SEFAZ-11"),
+            ("O ISS vai acabar?", "SEFAZ-13"),
         ):
             with self.subTest(pergunta=pergunta):
                 pasta = esperada.split("-")[0]
@@ -130,6 +135,10 @@ class TestCitacoes(unittest.TestCase):
         self.assertEqual(texto, "A fila caiu [2]. Outra frase [1]. Fim.")
         self.assertEqual([c["numero"] for c in citacoes], [1, 2])
         self.assertEqual(citacoes[0]["url"], fichas[0].url)
+
+    def test_retira_a_diretriz_citada_como_fonte(self) -> None:
+        texto, citacoes = conferir_citacoes("Melhorar o trabalho vem antes [CP-01 v1.0].", [])
+        self.assertEqual((texto, citacoes), ("Melhorar o trabalho vem antes.", []))
 
     def _perguntar(self, sigla: str, resposta_ia: str) -> tuple[dict, dict]:
         enviado: dict = {}

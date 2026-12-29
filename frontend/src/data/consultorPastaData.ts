@@ -275,10 +275,10 @@ export const CONSULTOR_PASTAS_CATALOGO: Readonly<Record<string, ConsultorPastaPe
     selo: SELO_REFERENCIA_CONSULTOR,
     okr: {
       objetivo:
-        'Fortalecer a autonomia fiscal, a previsibilidade da execução orçamentária e a manutenção de excelência em CAPAG e i-Fiscal',
+        'Receber melhor o que já é devido à cidade e manter as contas equilibradas, sem aumentar impostos',
       krs: [
         'Incrementar eficiência da arrecadação própria (ISS, IPTU e dívida ativa) com acompanhamento mensal de inadimplência e cobrança digital',
-        'Elevar a qualidade da execução orçamentária e da taxa de despesas de capital preservando nota máxima CAPAG e aderência ao i-Fiscal (IEGM)',
+        'Elevar a qualidade da execução orçamentária e da taxa de despesas de capital com melhora na Capag (hoje B+) e no i-Fiscal do IEGM (hoje faixa B)',
       ],
       indicesFoco: ['CSC 2026', 'IEGM (i-Fiscal)', 'IDGM 2024'],
       selo: SELO_REFERENCIA_CONSULTOR,
