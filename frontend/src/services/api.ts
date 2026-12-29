@@ -963,6 +963,16 @@ interface PlanilhasSnapshotShape {
 
 const SNAPSHOT_PLANILHAS = planilhasIndicesSnapshot as unknown as PlanilhasSnapshotShape;
 
+type IpsPorAno = Omit<PlanilhasSnapshotShape['ips'], 'anos_disponiveis'>;
+
+/** A edição atual já vem com o site. As anteriores só são baixadas se alguém pedir. */
+async function lerIpsDoSnapshot(anoStr: string): Promise<IpsPorAno> {
+  if (anoStr in SNAPSHOT_PLANILHAS.ips.resumos_por_ano) return SNAPSHOT_PLANILHAS.ips;
+  const { default: historico } = await import('../data/planilhasIndicesHistorico.json');
+  const { ips } = historico as unknown as { ips: IpsPorAno };
+  return anoStr in ips.resumos_por_ano ? ips : SNAPSHOT_PLANILHAS.ips;
+}
+
 function normalizarBuscaTexto(texto: string): string {
   return texto
     .normalize('NFD')
@@ -971,8 +981,12 @@ function normalizarBuscaTexto(texto: string): string {
     .trim();
 }
 
-function encontrarPeerNoSnapshot(anoStr: string, compararCom: string): ApiIpsRankingItem | null {
-  const rankingsAno = SNAPSHOT_PLANILHAS.ips.rankings_por_ano[anoStr];
+function encontrarPeerNoSnapshot(
+  ips: IpsPorAno,
+  anoStr: string,
+  compararCom: string
+): ApiIpsRankingItem | null {
+  const rankingsAno = ips.rankings_por_ano[anoStr];
   if (!rankingsAno) return null;
 
   const alvoNorm = normalizarBuscaTexto(compararCom);
@@ -1020,9 +1034,8 @@ export async function getIpsPlanilhaResumo(params?: {
     return { data, origem: 'api' };
   } catch {
     const anoStr = String(anoAlvo);
-    const base =
-      SNAPSHOT_PLANILHAS.ips.resumos_por_ano[anoStr] ??
-      SNAPSHOT_PLANILHAS.ips.resumos_por_ano['2026'];
+    const ips = await lerIpsDoSnapshot(anoStr);
+    const base = ips.resumos_por_ano[anoStr] ?? ips.resumos_por_ano['2026'];
 
     const clone: ApiIpsResumoResponse = {
       ...base,
@@ -1033,8 +1046,8 @@ export async function getIpsPlanilhaResumo(params?: {
     };
 
     if (compararCom) {
-      const peerItem = encontrarPeerNoSnapshot(anoStr, compararCom);
-      const paresAno = SNAPSHOT_PLANILHAS.ips.indicadores_pares_por_ano[anoStr] ?? {};
+      const peerItem = encontrarPeerNoSnapshot(ips, anoStr, compararCom);
+      const paresAno = ips.indicadores_pares_por_ano[anoStr] ?? {};
       const peerKey =
         Object.keys(paresAno).find(
           (k) => normalizarBuscaTexto(k) === normalizarBuscaTexto(compararCom)
@@ -1042,7 +1055,7 @@ export async function getIpsPlanilhaResumo(params?: {
       const indicadoresPeer = peerKey ? paresAno[peerKey] : undefined;
 
       if (peerItem) {
-        const rankingsAno = SNAPSHOT_PLANILHAS.ips.rankings_por_ano[anoStr];
+        const rankingsAno = ips.rankings_por_ano[anoStr];
         const posPorte = rankingsAno?.porte_500k_1m?.itens.find(
           (it) => it.municipio === peerItem.municipio && it.uf === peerItem.uf
         )?.posicao_recorte ?? null;
@@ -1152,9 +1165,8 @@ export async function getIpsPlanilhaRanking(params?: {
     return { data, origem: 'api' };
   } catch {
     const anoStr = String(anoAlvo);
-    const rankingsAno =
-      SNAPSHOT_PLANILHAS.ips.rankings_por_ano[anoStr] ??
-      SNAPSHOT_PLANILHAS.ips.rankings_por_ano['2026'];
+    const ips = await lerIpsDoSnapshot(anoStr);
+    const rankingsAno = ips.rankings_por_ano[anoStr] ?? ips.rankings_por_ano['2026'];
     const base = rankingsAno[recorte];
 
     if (!busca) {

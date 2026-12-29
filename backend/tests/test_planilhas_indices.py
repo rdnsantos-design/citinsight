@@ -188,6 +188,12 @@ class TestPlanilhasIndicesService(unittest.TestCase):
             69.93,
             places=2,
         )
+        # As edições anteriores ficam em outro arquivo, para a primeira tela abrir mais leve.
+        self.assertEqual(list(snapshot["ips"]["resumos_por_ano"]), ["2026"])
+        historico_path = SNAPSHOT_PATH.with_name("planilhasIndicesHistorico.json")
+        historico = json.loads(historico_path.read_text(encoding="utf-8"))
+        for bloco in ("resumos_por_ano", "rankings_por_ano", "indicadores_pares_por_ano"):
+            self.assertEqual(sorted(historico["ips"][bloco]), ["2024", "2025"])
         self.assertFalse(snapshot["iegm"]["possui_dado_municipal_joinville"])
         self.assertEqual(snapshot["iegm"]["exercicios_disponiveis"], [2022, 2023, 2024, 2025])
 
