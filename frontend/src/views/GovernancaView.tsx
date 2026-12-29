@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, Building2, FileText, RefreshCw, Search, X } from 'lucide-react';
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
+import { Protecao } from '../components/Protecao';
 import {
   ApiBenchmarkFaixaResponse,
   ApiGovernancaPrefeitaOverview,
@@ -908,13 +909,15 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           </section>
 
           {CONSULTORES_POR_PASTA[pastaConsultorAtiva] ? (
-            <PastaConsultorPanel
-              data={CONSULTORES_POR_PASTA[pastaConsultorAtiva]}
-              municipioReferencia={cidadeAtiva.nome}
-              onUsarOkr={(okr) =>
-                setFormulario({ pastaSigla: okr.pastaSigla, contexto: contextoDaSugestao(okr) })
-              }
-            />
+            <Protecao parte="o consultor da Pasta">
+              <PastaConsultorPanel
+                data={CONSULTORES_POR_PASTA[pastaConsultorAtiva]}
+                municipioReferencia={cidadeAtiva.nome}
+                onUsarOkr={(okr) =>
+                  setFormulario({ pastaSigla: okr.pastaSigla, contexto: contextoDaSugestao(okr) })
+                }
+              />
+            </Protecao>
           ) : (
             <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
               <Building2 className="w-8 h-8 text-slate-300 mx-auto" />
