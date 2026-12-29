@@ -22,6 +22,9 @@ test.each([
   ['PGM', /ainda não possui calibração dedicada/],
 ])('sem servidor, o resumo da %s diz a verdade sobre a biblioteca', async (sigla, texto) => {
   render(<LowPolyAssistant pastaSigla={sigla} />);
-  fireEvent.click(await screen.findByText(`Diagnóstico da Pasta ${sigla}`));
+  fireEvent.change(await screen.findByLabelText(`Pergunte à IA da ${sigla}`, { selector: 'input' }), {
+    target: { value: `Qual o diagnóstico da Pasta ${sigla}?` },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
   expect(await screen.findByText(texto)).toBeTruthy();
 });

@@ -14,6 +14,7 @@
       "chaves": ["csc-csc_soc_pop_risco_ameacas_naturais", "seprot-populacao-alto-risco", "CSC 2026:% da população exposta a alto risco de ameaças naturais"],
       "motivo": "O número é de 2022 e não bate com outro documento da própria Casa Civil: a Nota Técnica 1/2023 traz 2.555 pessoas em áreas de risco mapeadas em Joinville, ou 0,41% da população.",
       "comoResolver": "A Pasta SEPROT precisa conferir quantas pessoas vivem hoje em área de risco e de qual mapeamento sai o número.",
+      "tarefa": "Conferir quantas pessoas vivem em área de risco",
       "alternativa": "O mapeamento de 2026 achou 678 edificações em risco geológico alto ou muito alto. Conta edificações, e não pessoas, por isso não substitui este número."
     },
     {

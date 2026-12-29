@@ -51,13 +51,6 @@ export const COR_TEXTO_SEMAFORO: Record<SemaforoPastaStatus, string> = {
   SEM_DADOS: 'text-slate-500 font-medium',
 };
 
-export const SUPERFICIE_SEMAFORO: Record<SemaforoPastaStatus, string> = {
-  VERMELHO: 'bg-rose-50/40 border-rose-200',
-  AMARELO: 'bg-amber-50/40 border-amber-200',
-  VERDE: 'bg-emerald-50/35 border-emerald-200',
-  SEM_DADOS: 'bg-white border-slate-200',
-};
-
 export const REGRA_SEMAFORO =
   'O alvo é o nível das 20% melhores cidades do mesmo porte. Abaixo do alvo: algum número está pior que o da cidade do meio, ou uma ação de alto impacto está parada. Pede atenção: perto do alvo, meta com prazo vencido ou prioridade crítica. No alvo: nenhum desses avisos. Número desatualizado não conta.';
 
@@ -81,7 +74,7 @@ function lerPasta(pasta: ApiPrefeitaSemaforoPasta): ApiPrefeitaSemaforoPasta {
   };
 }
 
-type IndicadorDaPasta = ApiPrefeitaSemaforoPasta['indicadores'][number];
+export type IndicadorDaPasta = ApiPrefeitaSemaforoPasta['indicadores'][number];
 
 /** Nomes curtos para as listas. Indicador que não está aqui aparece com o nome completo. */
 const NOME_CURTO: Record<string, string> = {
@@ -97,7 +90,7 @@ const NOME_CURTO: Record<string, string> = {
   PCT_DESPESA_TI_SUBFUNCAO_126: 'gasto com tecnologia',
 };
 
-const nomeCurto = (ind: IndicadorDaPasta): string => NOME_CURTO[ind.indicador_codigo] ?? ind.nome;
+export const nomeCurto = (ind: IndicadorDaPasta): string => NOME_CURTO[ind.indicador_codigo] ?? ind.nome;
 
 const ALVO_DA_COR: Partial<Record<SemaforoPastaStatus, IndicadorDaPasta['status_alvo']>> = {
   VERMELHO: 'ABAIXO_DO_ALVO',

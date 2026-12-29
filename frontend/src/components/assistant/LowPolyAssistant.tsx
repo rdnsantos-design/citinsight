@@ -8,13 +8,8 @@ import { CodigoConsultor } from './CodigoConsultor';
 import { okrParaIa } from './okrParaIa';
 import { TextoResposta } from './TextoResposta';
 import {
-  BookOpen,
   ChevronDown,
   ChevronUp,
-  Loader2,
-  MessageSquareText,
-  Send,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useCidadeAtiva } from '../../context/CidadeContext';
@@ -31,7 +26,6 @@ import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
   carregarOkrs,
-  getPastaPorSigla,
   lerEstadoMetas,
   type OkrSalvoPasta,
 } from '../../data/okrsLocalStore';
@@ -75,6 +69,8 @@ export interface LowPolyAssistantProps {
   pastaSigla?: string | null;
   /** Mesma leitura mostrada na tela, para a IA explicar a cor pelo motivo certo. */
   semaforo?: ApiPrefeitaSemaforoPasta[];
+  /** Pergunta já escrita no campo, para a pessoa rever e enviar. Um objeto novo repõe o texto. */
+  rascunho?: { texto: string } | null;
 }
 
 interface MensagemSessaoAssistente {
@@ -98,62 +94,17 @@ function formatarHorarioAtual(): string {
   }
 }
 
-/**
- * Rosto temporário da IA CitInsight (retrato low-poly anexo) com fallback geométrico SVG
- * caso a imagem não carregue.
- */
-const LowPolyAvatar: React.FC<{ ativo: boolean }> = ({ ativo }) => {
-  const [imgErro, setImgErro] = useState(false);
-
-  return (
-    <div
-      className={`relative w-16 h-20 sm:w-[76px] sm:h-[94px] shrink-0 flex items-center justify-center rounded-2xl overflow-hidden border transition-all duration-300 ${
-        ativo
-          ? 'border-teal-500 ring-2 ring-teal-500/20 shadow-sm'
-          : 'border-slate-200/90 shadow-2xs'
-      } ${imgErro ? 'bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950' : 'bg-[#f4f5f0]'}`}
-    >
-      {!imgErro ? (
-        <img
-          src={AVATAR_IA_IMAGE_URL}
-          alt="Assistente Executiva CitInsight"
-          referrerPolicy="no-referrer"
-          onError={() => setImgErro(true)}
-          className="w-full h-full object-cover object-top select-none"
-        />
-      ) : (
-        <svg
-          viewBox="0 0 88 88"
-          className="relative w-14 h-14 animate-lowpoly-breathe"
-          fill="none"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <polygon points="44,8 25,22 44,26" fill="#22d3ee" />
-          <polygon points="44,8 63,22 44,26" fill="#06b6d4" />
-          <polygon points="25,22 44,26 30,36" fill="#0f766e" />
-          <polygon points="63,22 44,26 58,36" fill="#14b8a6" />
-          <polygon points="44,26 30,36 44,44" fill="#0d9488" />
-          <polygon points="44,26 58,36 44,44" fill="#10b981" />
-          <polygon points="44,44 32,58 44,64" fill="#14b8a6" />
-          <polygon points="44,44 56,58 44,64" fill="#06b6d4" />
-          <polygon points="32,58 44,64 44,78" fill="#0f766e" />
-          <polygon points="56,58 44,64 44,78" fill="#0e7490" />
-        </svg>
-      )}
-    </div>
-  );
-};
-
 export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   pastaSigla = null,
   semaforo,
+  rascunho = null,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const siglaPastaNorm = pastaSigla ? pastaSigla.trim().toUpperCase() : null;
   const modoEspecialista = Boolean(siglaPastaNorm);
 
   const { cobrancas } = useCobrancas();
+  const campoRef = useRef<HTMLInputElement>(null);
   const [perguntaInput, setPerguntaInput] = useState('');
   const [enviandoPergunta, setEnviandoPergunta] = useState(false);
   const [historicoConversa, setHistoricoConversa] = useState<MensagemSessaoAssistente[]>([]);
@@ -189,26 +140,17 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     }
   }, [historicoConversa.length, conversaExpandida]);
 
+  useEffect(() => {
+    if (!rascunho) return;
+    setPerguntaInput(rascunho.texto);
+    campoRef.current?.scrollIntoView({ block: 'center' });
+    campoRef.current?.focus({ preventScroll: true });
+  }, [rascunho]);
+
   const indicesCidade = useMemo(
     () => getIndicesCatalogoParaCidade(cidadeAtiva),
     [cidadeAtiva]
   );
-
-  const contextoPastaAtual = useMemo(() => {
-    if (!siglaPastaNorm) return null;
-    const pastaInfo = getPastaPorSigla(siglaPastaNorm);
-    const consultor = CONSULTORES_POR_PASTA[siglaPastaNorm] ?? null;
-    const ouvidoria = getResumoOuvidoriaPorPasta(siglaPastaNorm);
-    const okrsPasta = okrs.filter((o) => o.pastaSigla.toUpperCase() === siglaPastaNorm);
-    return {
-      sigla: siglaPastaNorm,
-      nome: pastaInfo.nome,
-      consultor,
-      ouvidoria,
-      okrsPasta,
-      temBiblioteca: Boolean(FICHAS_POR_PASTA[siglaPastaNorm]),
-    };
-  }, [siglaPastaNorm, okrs]);
 
   const prioridadesContexto = useMemo<AssistantPrioridadeContextoItem[]>(() => {
     if (!ehJoinville) return [];
@@ -329,30 +271,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       ],
     };
   }, [cidadeAtiva, ehJoinville]);
-
-  const chipsEspecialistaPasta = useMemo(() => {
-    if (!siglaPastaNorm) return [];
-    return [
-      {
-        id: 'diagnostico_pasta',
-        label: `Diagnóstico da Pasta ${siglaPastaNorm}`,
-        pergunta: `Qual o diagnóstico oficial da Pasta ${siglaPastaNorm} (rankings, Ouvidoria 2025 e painéis)?`,
-        icone: Sparkles,
-      },
-      {
-        id: 'playbook_pasta',
-        label: 'Prioridades da Pasta',
-        pergunta: `Quais são as prioridades da Pasta ${siglaPastaNorm} e o que é recomendado fazer?`,
-        icone: BookOpen,
-      },
-      {
-        id: 'ouvidoria_okrs_pasta',
-        label: 'Ouvidoria 2025 e Metas',
-        pergunta: `Como a Ouvidoria 2025 impacta a Pasta ${siglaPastaNorm} e quais metas devemos priorizar?`,
-        icone: MessageSquareText,
-      },
-    ];
-  }, [siglaPastaNorm]);
 
   const dadosReais = useMemo(() => {
     const ips = indicesCidade.find((i) => i.id === 'ips-2026');
@@ -665,168 +583,47 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     await executarPergunta(perguntaInput);
   };
 
-  const ultimaMensagem =
-    historicoConversa.length > 0 ? historicoConversa[historicoConversa.length - 1] : null;
-  const modoHeaderLlm = ultimaMensagem?.modo === 'LLM';
+  const titulo = siglaPastaNorm ? `Pergunte à IA da ${siglaPastaNorm}` : 'Pergunte à IA';
 
   return (
     <section
-      aria-label={
-        modoEspecialista
-          ? `Assistente Especialista da Pasta ${siglaPastaNorm}`
-          : 'Pergunte à IA'
-      }
+      aria-label={titulo}
       className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden"
     >
-      {modoEspecialista ? (
-        <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center gap-4">
-          <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
-            <LowPolyAvatar
-              ativo={historicoConversa.length > 0 || enviandoPergunta}
-            />
-
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight">
-                  Especialista da Pasta {siglaPastaNorm}
-                </h2>
-                <span
-                  className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap ${
-                    modoHeaderLlm
-                      ? 'border-cyan-200 bg-cyan-50 text-cyan-900'
-                      : 'border-teal-200 bg-teal-50 text-teal-800'
-                  }`}
-                >
-                  {modoHeaderLlm ? 'Consultor IA' : 'Dados oficiais'}
-                </span>
-                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
-                  {contextoPastaAtual?.temBiblioteca ? 'Com biblioteca da Pasta' : 'Base oficial da Pasta'}
-                </span>
-                {!ehJoinville && (
-                  <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap">
-                    Pastas de Joinville como modelo
-                  </span>
-                )}
-              </div>
-
-              {contextoPastaAtual && (
-                <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
-                  {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho !== null ? (
-                    <>
-                      <strong className="font-semibold text-slate-900">
-                        {contextoPastaAtual.ouvidoria.volumePrimeiroDespacho.toLocaleString('pt-BR')}{' '}
-                        manifestações
-                      </strong>{' '}
-                      na Ouvidoria 2025 (
-                      {formatarNumeroPtBr(contextoPastaAtual.ouvidoria.percentualTotal, 2)}%),{' '}
-                    </>
-                  ) : (
-                    <>Ouvidoria 2025 sem registro separado, </>
-                  )}
-                  {contextoPastaAtual.consultor ? (
-                    <>
-                      <strong className="font-semibold text-teal-800">
-                        Especialista preparado
-                      </strong>{' '}
-                      ({contextoPastaAtual.consultor.coberturaFepese.semDado}/
-                      {contextoPastaAtual.consultor.coberturaFepese.totalIndicadores} sem painel) e{' '}
-                    </>
-                  ) : (
-                    <>Especialista ainda em preparo e </>
-                  )}
-                  <strong className="font-semibold text-slate-900">
-                    {contextoPastaAtual.okrsPasta.length} meta(s)
-                  </strong>{' '}
-                  nesta Pasta.
-                </p>
-              )}
-
-              {/* Perguntas prontas da Pasta */}
-              <div className="pt-1 flex flex-wrap items-center gap-2">
-                {chipsEspecialistaPasta.map((chip) => {
-                      const Icone = chip.icone;
-                      return (
-                        <button
-                          key={chip.id}
-                          type="button"
-                          disabled={enviandoPergunta}
-                          onClick={() => void executarPergunta(chip.pergunta)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900 disabled:opacity-50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700"
-                        >
-                          <Icone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          {chip.label}
-                        </button>
-                      );
-                    })}
-              </div>
-
-              {/* Campo de pergunta livre com histórico na sessão */}
-              <form
-                onSubmit={(e) => void handleEnviarPergunta(e)}
-                className="pt-1.5 flex items-center gap-2 max-w-2xl"
-              >
-                <input
-                  type="text"
-                  value={perguntaInput}
-                  onChange={(e) => setPerguntaInput(e.target.value)}
-                  maxLength={500}
-                  disabled={enviandoPergunta}
-                  aria-label={`Pergunte ao Especialista da Pasta ${siglaPastaNorm}`}
-                  placeholder={`Pergunte ao Especialista da Pasta ${siglaPastaNorm}...`}
-                  className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600 transition-colors"
-                />
-                <button
-                  type="submit"
-                  disabled={enviandoPergunta || perguntaInput.trim().length < 2}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
-                >
-                  {enviandoPergunta ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                      <span>Consultando...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Enviar</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <form
-          onSubmit={(e) => void handleEnviarPergunta(e)}
-          className="p-4 sm:px-5 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3"
-        >
-          <img
-            src={AVATAR_IA_IMAGE_URL}
-            alt=""
-            className="w-12 h-12 shrink-0 rounded-full object-cover object-top bg-slate-100"
+      <form
+        onSubmit={(e) => void handleEnviarPergunta(e)}
+        className="p-4 sm:px-5 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3"
+      >
+        <img
+          src={AVATAR_IA_IMAGE_URL}
+          alt=""
+          className="w-12 h-12 shrink-0 rounded-full object-cover object-top bg-slate-100"
+        />
+        <label className="flex-1 min-w-0">
+          <span className="block text-sm font-semibold text-slate-900">{titulo}</span>
+          <input
+            type="text"
+            value={perguntaInput}
+            onChange={(e) => setPerguntaInput(e.target.value)}
+            maxLength={500}
+            disabled={enviandoPergunta}
+            ref={campoRef}
+            placeholder={
+              siglaPastaNorm
+                ? 'Por exemplo: por onde começar?'
+                : 'Por exemplo: o que precisa de atenção esta semana?'
+            }
+            className="w-full py-1 text-base text-slate-900 placeholder:text-slate-500 bg-transparent border-b border-transparent focus:border-teal-600 focus:outline-none"
           />
-          <label className="flex-1 min-w-0">
-            <span className="block text-sm font-semibold text-slate-900">Pergunte à IA</span>
-            <input
-              type="text"
-              value={perguntaInput}
-              onChange={(e) => setPerguntaInput(e.target.value)}
-              maxLength={500}
-              disabled={enviandoPergunta}
-              placeholder="Por exemplo: o que precisa de atenção esta semana?"
-              className="w-full py-1 text-base text-slate-900 placeholder:text-slate-500 bg-transparent border-b border-transparent focus:border-teal-600 focus:outline-none"
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={enviandoPergunta || perguntaInput.trim().length < 2}
-            className={`${BOTAO} w-full sm:w-auto`}
-          >
-            {enviandoPergunta ? 'Consultando…' : 'Perguntar'}
-          </button>
-        </form>
-      )}
+        </label>
+        <button
+          type="submit"
+          disabled={enviandoPergunta || perguntaInput.trim().length < 2}
+          className={`${BOTAO} w-full sm:w-auto`}
+        >
+          {enviandoPergunta ? 'Consultando…' : 'Perguntar'}
+        </button>
+      </form>
 
       {pedidoCodigo && (
         <CodigoConsultor

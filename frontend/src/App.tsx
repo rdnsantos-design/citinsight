@@ -225,7 +225,7 @@ function AppShell() {
       aba={rotaDaPasta.abaPasta}
       onMudarAba={(aba) =>
         navegar(
-          { ...rotaDaPasta, abaPasta: aba === 'arvore' ? undefined : aba },
+          { ...rotaDaPasta, abaPasta: aba },
           { manterRolagem: true }
         )
       }
