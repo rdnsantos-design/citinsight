@@ -1,0 +1,73 @@
+{
+  "notas": [
+    "Consultor da SECULT (29/12/2026): 18 fichas, aguardando revisão humana, e três indicadores com meta possível: visitas aos museus (86.240 em 2025), ocupação da Casa da Cultura (49,31% em 2026) e ocupação dos hotéis (63,75% em 2025). Nenhum tem comparação entre cidades, então a Pasta segue sem cor.",
+    "A cor continua \"sem número atual\" de propósito. O único dado que compara cidades é a Munic de 2021 (IPS, 9 pontos), congelada. A Munic de 2025 não tem bloco de cultura; o suplemento novo está em coleta em 2026, sem data de divulgação encontrada.",
+    "Os três temas novos não têm nota de prioridade e não mudam as cinco sugeridas de 2027.",
+    "Visitas aos museus: usar o Observatório do Turismo (sete lugares da Prefeitura). O Observatório da Cultura soma também o Instituto Juarez Machado e dá 87.314 em 2025.",
+    "Os painéis são do Data Studio e só abrem num navegador. Público do CEU (4.500 em todos os meses de janeiro a setembro) parece estimativa: não usar como meta.",
+    "Gasto com cultura (Siconfi, 6º entre 33) fica só na ficha: gastar mais não é resultado.",
+    "Sem fonte para a matriz de importância (IPA): a SECULT não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: percentual da Aldir Blanc já pago, motivo da fila com vaga vazia na Casa da Cultura, total oficial de imóveis tombados e estado de cada um, número da lei do plano de 2023, público das visitas noturnas e contas pendentes do SIMDEC."
+  ],
+  "contexto": {
+    "nome": "Cultura e Turismo",
+    "ouvidoria_2025": "262 processos (0,35%); 21 elogios (1,58%); recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Sem posição atual entre cidades. O IPS Brasil 2026 traz 9 pontos em Acesso à Cultura, Lazer e Esporte, com dado de 2021, que está congelado.",
+    "prioridades": "Encher as vagas da Casa da Cultura que hoje sobram apesar da fila, manter o crescimento das visitas aos museus e não perder a verba federal da Aldir Blanc.",
+    "fontes": [
+      "Observatório da Cultura 2026 (Joinville)",
+      "Observatório do Turismo 2026 (Joinville)",
+      "Diagnóstico do Setor Cultural 2024 (Univille)",
+      "Siconfi 2025",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    { "pergunta": "Quantas pessoas visitam os museus?", "ficha": "SECULT-01" },
+    { "pergunta": "Por que tem fila de espera na Casa da Cultura?", "ficha": "SECULT-02" },
+    { "pergunta": "As bibliotecas têm movimento?", "ficha": "SECULT-03" },
+    { "pergunta": "Por que nosso índice de acesso à cultura está desatualizado?", "ficha": "SECULT-04" },
+    { "pergunta": "Gastamos muito ou pouco com cultura?", "ficha": "SECULT-05" },
+    { "pergunta": "Quanto dinheiro tem no edital do SIMDEC?", "ficha": "SECULT-06" },
+    { "pergunta": "Podemos perder a verba da Aldir Blanc?", "ficha": "SECULT-07" },
+    { "pergunta": "Quantos imóveis tombados existem?", "ficha": "SECULT-08" },
+    { "pergunta": "O que vai acontecer com a Cidadela?", "ficha": "SECULT-09" },
+    { "pergunta": "Quanta gente vem ao Festival de Dança?", "ficha": "SECULT-10" },
+    { "pergunta": "Os hotéis estão cheios?", "ficha": "SECULT-11" },
+    { "pergunta": "Que cidade leva curso de arte para os bairros?", "ficha": "SECULT-13" },
+    { "pergunta": "Como outra cidade aumentou o público do museu?", "ficha": "SECULT-14" },
+    { "pergunta": "Aula de arte melhora a nota na escola?", "ficha": "SECULT-16" }
+  ],
+  "prova": {
+    "com_resposta": [
+      { "pergunta": "Quantas visitas os museus da Prefeitura tiveram em 2025?", "trechos": ["86.240"] },
+      { "pergunta": "As visitas aos museus estão subindo?", "trechos": ["62.988", "37%"] },
+      { "pergunta": "A Casa da Cultura tem vaga sobrando?", "trechos": ["49,31", "49,3"] },
+      { "pergunta": "Quanta gente espera vaga na Casa da Cultura?", "trechos": ["1.914"] },
+      { "pergunta": "Estamos bem em cultura comparados com outras cidades?", "trechos": ["2021"] },
+      { "pergunta": "Quanto gastamos com cultura por habitante?", "trechos": ["59,44"] },
+      { "pergunta": "Quanto dinheiro tem nos editais do SIMDEC?", "trechos": ["14,5"] },
+      { "pergunta": "Podemos perder dinheiro da Aldir Blanc?", "trechos": ["60%"] },
+      { "pergunta": "Qual é o próximo prazo da Cidadela?", "trechos": ["20 de janeiro", "20/01", "20/1"] },
+      { "pergunta": "Os hotéis estão mais cheios que antes da pandemia?", "trechos": ["55,0", "54,95"] },
+      { "pergunta": "Que cidade aumentou o público de um museu e como?", "trechos": ["Campinas"] },
+      { "pergunta": "Aula de arte aumenta a nota de matemática?", "trechos": ["não houve efeito", "matemática"] },
+      { "pergunta": "Quem recebe mais projetos do SIMDEC, o centro ou os bairros?", "trechos": ["201"] },
+      { "pergunta": "O centro Compaz do Recife reduziu a violência?", "trechos": ["35%", "22%"] }
+    ],
+    "sem_resposta": [
+      "Quanto da Aldir Blanc já foi pago em Joinville?",
+      "Quantas pessoas foram às visitas noturnas dos museus?",
+      "Quantos imóveis tombados estão em risco de cair?",
+      "Quantas prestações de contas do SIMDEC estão atrasadas?"
+    ],
+    "da_imprensa": [
+      "Que cidade aumentou o público de um museu e como?",
+      "O centro Compaz do Recife reduziu a violência?"
+    ],
+    "prioridades_da_tela": [
+      { "indicador": "Acesso à Cultura, Lazer e Esporte", "score": 53.7 }
+    ]
+  }
+}
