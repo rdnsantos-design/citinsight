@@ -389,7 +389,7 @@ const TEMA_METADADOS: Record<string, TemaMeta> = {
     fontePrimaria: 'Outros',
     pastaPrincipal: 'SDE',
     pastasCorresponsaveis: ['SEFAZ', 'SITEC'],
-    alavancagemNota: 'Mapa de Empresas (RedeSim) — alavanca direta de competitividade no CSC.',
+    alavancagemNota: 'Mapa de Empresas (RedeSim) — ação direta de competitividade no CSC.',
   },
   ecossistema_inovacao_startups: {
     nome: 'Startups e Crescimento da Economia Criativa',

@@ -67,7 +67,7 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
         <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
           <th className="py-2 pr-3 text-left font-medium">O que se vê</th>
           <th className="py-2 px-2 font-medium">{cidade}</th>
-          <th className="py-2 px-2 font-medium">Mediana das outras</th>
+          <th className="py-2 px-2 font-medium">Cidade do meio entre as outras</th>
           <th className="py-2 px-2 font-medium">Posição</th>
           <th className="py-2 pl-2 font-medium">Com dado</th>
         </tr>
@@ -100,7 +100,7 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
     </h4>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
       Entram os serviços com alíquota pelo menos {dados.distancia_minima.toLocaleString('pt-BR')}{' '}
-      pontos abaixo da mediana do país, abaixo também do estado e das cidades do mesmo porte, e sem
+      pontos abaixo da cidade do meio do país, abaixo também do estado e das cidades do mesmo porte, e sem
       mudança desde 2017. É uma triagem: estar na lista não quer dizer que a alíquota deva subir.
     </p>
     <div className="mt-3 overflow-x-auto">
@@ -137,7 +137,7 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
       </table>
     </div>
     <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-      Medianas do que as cidades informaram ao cadastro nacional em {dataBr(dados.data_do_cadastro)},
+      Cidade do meio, pelo que as cidades informaram ao cadastro nacional em {dataBr(dados.data_do_cadastro)},
       sem as que repetem a mesma alíquota em quase todos os serviços.
     </p>
   </div>
@@ -636,7 +636,7 @@ const Caso: React.FC<{
                     onClick={onAbrirMetas}
                     className="font-semibold text-teal-800 underline"
                   >
-                    Abrir em Metas e Projetos
+                    Abrir em Pastas e metas
                   </button>
                 </div>
               )}
@@ -661,7 +661,7 @@ const Caso: React.FC<{
                 </>
               ) : (
                 <p className="text-xs text-slate-500">
-                  Para criar a meta deste caso, libere a edição em Metas e Projetos.
+                  Para criar a meta deste caso, libere a edição em Pastas e metas.
                 </p>
               )}
             </div>
@@ -744,7 +744,7 @@ export const InvestigacoesArrecadacao: React.FC<{
         <p className="mt-1 text-sm text-slate-700">
           Cada caso junta o que os dados públicos mostram, o que pode explicar e o que falta saber. O
           foco é processo, gestão, treinamento e ferramenta; mudar a regra do imposto é estudo complementar.
-          A diferença para a mediana não é dinheiro garantido.
+          A diferença para a cidade do meio não é dinheiro garantido.
         </p>
         <MatrizOportunidades dados={dados} metaDoCaso={metaDoCaso} onAbrir={abrir} />
         <details className="mt-4 text-xs text-slate-600">

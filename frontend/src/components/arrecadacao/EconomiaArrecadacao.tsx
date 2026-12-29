@@ -38,7 +38,7 @@ export const EconomiaArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({
               <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
                 <th className="py-2 pr-3 text-left font-medium">Medida</th>
                 <th className="py-2 px-3 font-medium">{cidade.nome}</th>
-                <th className="py-2 px-3 font-medium">Mediana das outras</th>
+                <th className="py-2 px-3 font-medium">Cidade do meio entre as outras</th>
                 <th className="py-2 px-3 font-medium">Posição</th>
                 <th className="py-2 pl-3 font-medium">Com dado</th>
               </tr>

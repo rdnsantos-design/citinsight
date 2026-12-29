@@ -518,7 +518,7 @@ export const OBJETIVOS_ESTRATEGICOS: ObjetivoEstrategico[] = [
         meta: 7.0,
         unidade: 'pontos',
         fonte: 'INEP / MEC',
-        responsavel: 'Secretaria de Educação',
+        responsavel: 'Pasta de Educação',
       },
     ],
   },

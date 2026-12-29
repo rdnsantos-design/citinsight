@@ -81,7 +81,7 @@ export const MatrizUnificadaPanel: React.FC = () => {
       <td colSpan={7} className="p-4 border-t border-slate-100">
         <div className="space-y-3">
           <div className="text-xs text-slate-700">
-            <span className="font-semibold text-slate-900">Alavancagem de coleta:</span> {t.alavancagemNota}
+            <span className="font-semibold text-slate-900">Impacto da coleta:</span> {t.alavancagemNota}
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
             {/* IPS 2026 */}
@@ -207,7 +207,7 @@ export const MatrizUnificadaPanel: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-            <span>Alta Alavancagem (2 ou 3 índices)</span>
+            <span>Alto impacto (2 ou 3 índices)</span>
             <Database className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="mt-2 flex items-baseline gap-3">
@@ -245,7 +245,7 @@ export const MatrizUnificadaPanel: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">
-              Fontes Oficiais com Maior Alavancagem Multi-Índice
+              Fontes Oficiais com impacto em mais índices
             </h3>
             <p className="text-xs text-slate-500">
               Clique em uma fonte para filtrar a matriz abaixo e ver todos os indicadores alimentados por uma única

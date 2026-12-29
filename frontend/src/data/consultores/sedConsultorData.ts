@@ -4,7 +4,7 @@ import { coberturaDaPasta } from './cobertura';
 
 export const sedConsultorData: PastaConsultorData = {
   pastaSigla: 'SED',
-  pastaNome: 'Secretaria de Educação',
+  pastaNome: 'Pasta de Educação',
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {

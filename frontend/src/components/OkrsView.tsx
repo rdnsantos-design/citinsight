@@ -80,10 +80,10 @@ export const OkrsView: React.FC<OkrsViewProps> = ({ municipios }) => {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            OKRs Estratégicos — Prefeitura de Joinville
+            Metas estratégicas — Prefeitura de Joinville
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Desdobramento das metas das Duas Torres em resultados-chave auditáveis pelas fontes
+            Desdobramento das metas das Duas Torres em resultados esperados auditáveis pelas fontes
             oficiais
           </p>
         </div>
@@ -104,7 +104,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({ municipios }) => {
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
         <div
           role="tablist"
-          aria-label="Filtrar OKRs por torre"
+          aria-label="Filtrar metas por torre"
           className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto"
         >
           {(
@@ -133,7 +133,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({ municipios }) => {
 
         <div
           role="tablist"
-          aria-label="Filtrar OKRs por status"
+          aria-label="Filtrar metas por status"
           className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto shrink-0"
         >
           {(
@@ -166,10 +166,10 @@ export const OkrsView: React.FC<OkrsViewProps> = ({ municipios }) => {
       {objetivosFiltrados.length === 0 ? (
         <div className="bg-white border border-slate-200 rounded-xl px-6 py-14 text-center space-y-2">
           <p className="text-base font-semibold text-slate-900">
-            Nenhum resultado-chave encontrado para os filtros selecionados
+            Nenhum resultado esperado encontrado para os filtros selecionados
           </p>
           <p className="text-sm text-slate-500">
-            Altere a torre ou o filtro de status para visualizar todos os OKRs monitorados.
+            Altere a torre ou o filtro de status para visualizar todas as metas.
           </p>
           <div className="pt-3">
             <button

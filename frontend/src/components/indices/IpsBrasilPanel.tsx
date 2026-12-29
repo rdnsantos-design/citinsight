@@ -466,7 +466,7 @@ export const IpsBrasilPanel: React.FC = () => {
                 As 3 Dimensões do IPS ({ano})
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Comparativo de Joinville frente à mediana das cidades de porte 500k–1M{peer ? ` e ${peer.municipio}/${peer.uf}` : ''}.
+                Comparativo de Joinville com a cidade do meio entre as de porte 500k–1M{peer ? ` e ${peer.municipio}/${peer.uf}` : ''}.
               </p>
             </div>
           </div>
@@ -498,7 +498,7 @@ export const IpsBrasilPanel: React.FC = () => {
                         </span>
                       )}
                       <span className="text-slate-500">
-                        Mediana 500k–1M: {fmtNum(dim.mediana_porte_500k_1m)}
+                        Cidade do meio 500k–1M: {fmtNum(dim.mediana_porte_500k_1m)}
                       </span>
                       {peer && dim.valor_comparacao !== null && (
                         <span className="font-semibold text-amber-800">
@@ -515,7 +515,7 @@ export const IpsBrasilPanel: React.FC = () => {
                     />
                     {pctMediana !== null && (
                       <div
-                        title={`Mediana Porte 500k–1M: ${fmtNum(dim.mediana_porte_500k_1m)}`}
+                        title={`Cidade do meio do porte 500k–1M: ${fmtNum(dim.mediana_porte_500k_1m)}`}
                         className="absolute top-[-3px] bottom-[-3px] w-0.5 bg-slate-600"
                         style={{ left: `${pctMediana}%` }}
                       />
@@ -543,7 +543,7 @@ export const IpsBrasilPanel: React.FC = () => {
               Desempenho nos 12 Componentes ({ano})
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Escala oficial 0–100 · marcação vertical indica a mediana do porte 500k–1M{peer ? ` · barra âmbar indica ${peer.municipio}/${peer.uf}` : ''}.
+              Escala oficial 0–100 · marcação vertical indica a cidade do meio do porte 500k–1M{peer ? ` · barra âmbar indica ${peer.municipio}/${peer.uf}` : ''}.
             </p>
           </div>
           <span className="text-xs text-slate-500 tabular-nums">
@@ -591,7 +591,7 @@ export const IpsBrasilPanel: React.FC = () => {
                   />
                   {pctMediana !== null && (
                     <div
-                      title={`Mediana 500k–1M: ${fmtNum(comp.mediana_porte_500k_1m)}`}
+                      title={`Cidade do meio 500k–1M: ${fmtNum(comp.mediana_porte_500k_1m)}`}
                       className="absolute top-[-2px] bottom-[-2px] w-0.5 bg-slate-500"
                       style={{ left: `${pctMediana}%` }}
                     />
@@ -907,7 +907,7 @@ export const IpsBrasilPanel: React.FC = () => {
                     {peer.municipio} ({ano})
                   </th>
                 )}
-                <th className="py-3 px-3 text-right whitespace-nowrap">Med. / P80 (500k–1M)</th>
+                <th className="py-3 px-3 text-right whitespace-nowrap">Cidade do meio / 20% melhores (500k–1M)</th>
                 <th className="py-3 px-4 whitespace-nowrap">Pastas</th>
                 <th className="py-3 px-4 whitespace-nowrap">Sobreposição</th>
               </tr>

@@ -29,6 +29,9 @@ export type AbaComparar = (typeof ABAS_COMPARAR)[number];
 const ABAS_TECNICO = ['relatorio', 'auditoria', 'etl'] as const;
 export type AbaTecnico = (typeof ABAS_TECNICO)[number];
 
+/** Aba de Pastas e metas. Sem aba, é a Situação. */
+export type AbaPastas = 'metas' | 'indicadores';
+
 const ABAS_INDICES: readonly AbaIndices[] = ['ips', 'csc', 'iegm', 'matriz', 'importar'];
 const INDICES: readonly IndiceHomeId[] = [
   'ips-2026',
@@ -48,9 +51,10 @@ interface PastaNaRota {
 
 export type Rota =
   | ({ secao: 'prefeita'; indice?: IndiceHomeId; implantacao?: boolean } & PastaNaRota)
-  | ({ secao: 'secretario' | 'ouvidoria' | 'governanca' } & PastaNaRota)
+  | ({ secao: 'ouvidoria' } & PastaNaRota)
+  // `filtro` é a Pasta escolhida na lista de metas; `pasta` é a página da Pasta.
+  | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string } & PastaNaRota)
   | { secao: 'indices'; aba?: AbaIndices }
-  | { secao: 'okrs'; pasta?: string }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
   | { secao: 'tecnico'; aba?: AbaTecnico }
@@ -58,10 +62,8 @@ export type Rota =
 
 /** Início do endereço de cada parte do menu. */
 const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
-  secretario: '/secretario',
   indices: '/rankings',
-  governanca: '/pastas',
-  okrs: '/metas',
+  pastas: '/pastas',
   ouvidoria: '/ouvidoria',
   benchmarking: '/comparar',
   arrecadacao: '/arrecadacao',
@@ -119,17 +121,26 @@ export function lerEndereco(endereco: string): Rota | null {
         ? comPasta({ secao: 'prefeita' as const, indice }, quarto)
         : null;
     }
-    case 'secretario':
+    case 'secretario': // Endereço da antiga Visão do Secretário.
+      if (partes.length === 1) return { secao: 'pastas' };
+      return segundo === 'pastas' && partes.length === 3
+        ? comPasta({ secao: 'pastas' as const }, terceiro)
+        : null;
     case 'ouvidoria':
-      if (partes.length === 1) return { secao: inicio };
-      return segundo === 'pastas' && partes.length === 3 ? comPasta({ secao: inicio }, terceiro) : null;
+      if (partes.length === 1) return { secao: 'ouvidoria' };
+      return segundo === 'pastas' && partes.length === 3
+        ? comPasta({ secao: 'ouvidoria' as const }, terceiro)
+        : null;
     case 'pastas':
-      if (partes.length === 1) return { secao: 'governanca' };
-      return partes.length === 2 ? comPasta({ secao: 'governanca' as const }, segundo) : null;
+      if (partes.length === 1) return { secao: 'pastas' };
+      if (partes.length !== 2) return null;
+      return segundo === 'indicadores'
+        ? { secao: 'pastas', aba: 'indicadores' }
+        : comPasta({ secao: 'pastas' as const }, segundo);
     case 'metas': {
       if (partes.length !== 1) return null;
-      const pasta = siglaValida(url.searchParams.get('pasta'));
-      return { secao: 'okrs', ...(pasta && { pasta }) };
+      const filtro = siglaValida(url.searchParams.get('pasta'));
+      return { secao: 'pastas', aba: 'metas', ...(filtro && { filtro }) };
     }
     case 'rankings':
       return comAba({ secao: 'indices' as const }, ABAS_INDICES);
@@ -165,17 +176,14 @@ export function montarEndereco(rota: Rota): string {
       if (rota.indice) return `/indices/${rota.indice}`;
       return rota.implantacao ? '/implantacao' : '/';
     }
-    case 'secretario':
     case 'ouvidoria':
       return rota.pasta
-        ? comBusca(`${BASE[rota.secao]}/pastas/${rota.pasta}`, 'aba', rota.abaPasta)
-        : BASE[rota.secao];
-    case 'governanca':
-      return rota.pasta
-        ? comBusca(`${BASE.governanca}/${rota.pasta}`, 'aba', rota.abaPasta)
-        : BASE.governanca;
-    case 'okrs':
-      return comBusca(BASE.okrs, 'pasta', rota.pasta);
+        ? comBusca(`${BASE.ouvidoria}/pastas/${rota.pasta}`, 'aba', rota.abaPasta)
+        : BASE.ouvidoria;
+    case 'pastas':
+      if (rota.pasta) return comBusca(`${BASE.pastas}/${rota.pasta}`, 'aba', rota.abaPasta);
+      if (rota.aba === 'metas') return comBusca('/metas', 'pasta', rota.filtro);
+      return rota.aba ? `${BASE.pastas}/${rota.aba}` : BASE.pastas;
     case 'arrecadacao':
       if (rota.caso) return `${BASE.arrecadacao}/casos/${encodeURIComponent(rota.caso)}`;
       return rota.aba ? `${BASE.arrecadacao}/${rota.aba}` : BASE.arrecadacao;

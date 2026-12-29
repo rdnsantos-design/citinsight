@@ -4,7 +4,7 @@ import { coberturaDaPasta } from './cobertura';
 
 export const sitecConsultorData: PastaConsultorData = {
   pastaSigla: 'SITEC',
-  pastaNome: 'Secretaria de Inovação e Tecnologia',
+  pastaNome: 'Pasta de Inovação e Tecnologia',
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {

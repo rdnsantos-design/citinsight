@@ -58,7 +58,7 @@ const Quadro: React.FC<{ dados: PrincipalETotal }> = ({ dados }) => (
       <p className="mt-1 text-xs text-slate-600 leading-relaxed">
         O total também traz multas, juros e dívida de anos anteriores. Separar mostra quanto veio do
         próprio imposto. As quatro linhas usam as mesmas cidades: {dados.medidas.total.n} de{' '}
-        {dados.medidas.total.N}. A mediana não conta {dados.cidade.nome}.
+        {dados.medidas.total.N}. A cidade do meio não considera {dados.cidade.nome}.
       </p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm tabular-nums">
@@ -66,7 +66,7 @@ const Quadro: React.FC<{ dados: PrincipalETotal }> = ({ dados }) => (
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
               <th className="py-2 pr-2 text-left font-medium">Parte</th>
               <th className="py-2 px-2 font-medium">{dados.cidade.nome}</th>
-              <th className="py-2 px-2 font-medium">Mediana das outras</th>
+              <th className="py-2 px-2 font-medium">Cidade do meio entre as outras</th>
               <th className="py-2 pl-2 font-medium">Posição</th>
             </tr>
           </thead>

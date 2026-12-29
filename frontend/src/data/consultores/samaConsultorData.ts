@@ -7,7 +7,7 @@ const SEM_PAINEL_SAMA = `${COBERTURA_SAMA.semDado} / ${COBERTURA_SAMA.totalIndic
 
 export const samaConsultorData: PastaConsultorData = {
   pastaSigla: 'SAMA',
-  pastaNome: 'Secretaria de Agricultura e Meio Ambiente',
+  pastaNome: 'Pasta de Agricultura e Meio Ambiente',
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {

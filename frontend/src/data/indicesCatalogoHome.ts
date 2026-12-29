@@ -1326,8 +1326,8 @@ function buildIdgmIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceD
       valorOficial: nota,
       valorOficialTexto: `${formatarNotaIdgm(nota)} · #${posicao} BR`,
       referenciaAuxiliar: posicaoFaixa
-        ? `${posicaoFaixa.posicao}º de ${posicaoFaixa.total} cidades de 500 mil a 1 milhão de habitantes · mediana ${formatarNotaIdgm(IDGM_2024_MEDIANA_PORTE)}`
-        : `Mediana das ${IDGM_2024_TOTAL_PORTE} cidades de 500 mil a 1 milhão de habitantes: ${formatarNotaIdgm(IDGM_2024_MEDIANA_PORTE)}`,
+        ? `${posicaoFaixa.posicao}º de ${posicaoFaixa.total} cidades de 500 mil a 1 milhão de habitantes · cidade do meio ${formatarNotaIdgm(IDGM_2024_MEDIANA_PORTE)}`
+        : `Cidade do meio das ${IDGM_2024_TOTAL_PORTE} cidades de 500 mil a 1 milhão de habitantes: ${formatarNotaIdgm(IDGM_2024_MEDIANA_PORTE)}`,
       termometroPorte: null,
       termometroBrasil: null,
     },
@@ -1597,7 +1597,7 @@ export function avaliarTermometroPorte(
 
   if (mediana === null) {
     return {
-      faixaTexto: 'Sem mediana de porte',
+      faixaTexto: 'Sem comparação com o mesmo porte',
       tom: 'slate',
       posOficialPct,
       posSimuladoPct,
@@ -1615,7 +1615,7 @@ export function avaliarTermometroPorte(
 
   if (melhorQueP80) {
     return {
-      faixaTexto: 'Acima do P80',
+      faixaTexto: 'Entre as 20% melhores',
       tom: 'emerald',
       posOficialPct,
       posSimuladoPct,
@@ -1625,7 +1625,7 @@ export function avaliarTermometroPorte(
   }
   if (melhorQueMediana) {
     return {
-      faixaTexto: 'Acima da mediana',
+      faixaTexto: 'Acima da cidade do meio',
       tom: 'emerald',
       posOficialPct,
       posSimuladoPct,
@@ -1635,7 +1635,7 @@ export function avaliarTermometroPorte(
   }
   if (naMediana) {
     return {
-      faixaTexto: 'Na mediana',
+      faixaTexto: 'Na cidade do meio',
       tom: 'amber',
       posOficialPct,
       posSimuladoPct,
@@ -1644,7 +1644,7 @@ export function avaliarTermometroPorte(
     };
   }
   return {
-    faixaTexto: 'Abaixo da mediana',
+    faixaTexto: 'Abaixo da cidade do meio',
     tom: 'rose',
     posOficialPct,
     posSimuladoPct,
@@ -1679,7 +1679,7 @@ export function avaliarTermometroBrasil(
 
   if (medianaBrasil === null) {
     return {
-      faixaTexto: 'Sem mediana nacional',
+      faixaTexto: 'Sem comparação com o país',
       tom: 'slate',
       posOficialPct,
       posSimuladoPct,
@@ -1696,7 +1696,7 @@ export function avaliarTermometroBrasil(
 
   if (melhorQueMediana) {
     return {
-      faixaTexto: 'Acima da mediana nacional',
+      faixaTexto: 'Acima da cidade do meio do país',
       tom: 'emerald',
       posOficialPct,
       posSimuladoPct,
@@ -1706,7 +1706,7 @@ export function avaliarTermometroBrasil(
   }
   if (naMediana) {
     return {
-      faixaTexto: 'Na mediana nacional',
+      faixaTexto: 'Na cidade do meio do país',
       tom: 'amber',
       posOficialPct,
       posSimuladoPct,
@@ -1715,7 +1715,7 @@ export function avaliarTermometroBrasil(
     };
   }
   return {
-    faixaTexto: 'Abaixo da mediana nacional',
+    faixaTexto: 'Abaixo da cidade do meio do país',
     tom: 'rose',
     posOficialPct,
     posSimuladoPct,

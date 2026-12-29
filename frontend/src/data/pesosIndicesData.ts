@@ -78,7 +78,7 @@ export const BONUS_ALERTA_CLP_PONTOS = 10;
 
 export const FORMULA_ALAVANCAGEM_RESUMO = {
   titulo: 'Metodologia & Priorização de Investimento',
-  formula: 'Alavancagem (5 índices) = Peso × Sobreposição × Status + Alerta CLP (>100º)',
+  formula: 'Impacto (5 índices) = Peso × Sobreposição × Status + Alerta CLP (>100º)',
   fatores: [
     {
       rotulo: 'Peso relativo no índice',

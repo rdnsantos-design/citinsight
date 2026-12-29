@@ -2,6 +2,7 @@ import type {
   AcaoIA,
   AnaliseResposta,
   CasoConsulta,
+  CobrancaIA,
   SituacaoAcompanhamento,
 } from '../../services/metasApi';
 
@@ -59,3 +60,17 @@ export const MOTIVO_ESPERA: Record<CasoConsulta, string> = {
   ENTRE_PASTAS: 'O assunto envolve mais de uma Pasta.',
   PRIMEIRA_COBRANCA: 'É a primeira cobrança do assunto.',
 };
+
+/** O que espera a prefeita, na frase do cartão. `falou`: ela já escreveu neste assunto. */
+export function tituloDecisao(item: CobrancaIA, falou: boolean): string {
+  if (item.motivo === 'AUTORIZAR') {
+    return item.pendente?.envio === 'TERCEIRA'
+      ? 'duas cobranças sem resposta'
+      : 'a mensagem está pronta e espera o seu sim';
+  }
+  if (item.motivo === 'MEDIU') return 'a medição chegou e já está na meta';
+  if (item.motivo === 'SEM_RESPOSTA') {
+    return falou ? 'a Pasta não respondeu à sua mensagem no prazo' : `${item.cobrancas} cobranças sem resposta`;
+  }
+  return item.motivo === 'INCOMPLETA' ? 'a resposta ficou incompleta' : 'a Pasta respondeu';
+}

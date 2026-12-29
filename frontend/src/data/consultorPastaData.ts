@@ -72,7 +72,7 @@ export const CONSULTOR_PASTAS_CATALOGO: Readonly<Record<string, ConsultorPastaPe
     selo: SELO_REFERENCIA_CONSULTOR,
     okr: {
       objetivo:
-        'Acelerar a universalização do esgotamento sanitário e reduzir perdas hídricas na distribuição para fechar o principal gap estrutural dos rankings',
+        'Acelerar a universalização do esgotamento sanitário e reduzir perdas hídricas na distribuição para fechar o principal atraso dos rankings',
       krs: [
         'Ampliar ligações efetivas à rede de esgoto e o volume de esgoto tratado reportados ao SINISA com acompanhamento mensal por bacia',
         'Reduzir o índice de perdas na distribuição de água por meio de setorização, controle de pressão e troca programada de ramais',

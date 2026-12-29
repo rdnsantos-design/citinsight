@@ -324,7 +324,7 @@ export const FiltroGrupoCidades: React.FC<FiltroGrupoCidadesProps> = ({
             <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
               {municipioBase.nome} ({municipioBase.populacao_estimada.toLocaleString('pt-BR')}{' '}
               hab.) está fora da faixa selecionada. Os valores da cidade seguem visíveis ao lado
-              da média e mediana do grupo, mas posição e percentil só são calculados para
+              da média e cidade do meio do grupo, mas posição e percentil só são calculados para
               municípios dentro da faixa.
             </p>
           )}

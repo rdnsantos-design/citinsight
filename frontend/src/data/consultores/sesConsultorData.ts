@@ -4,7 +4,7 @@ import { coberturaDaPasta } from './cobertura';
 
 export const sesConsultorData: PastaConsultorData = {
   pastaSigla: 'SES',
-  pastaNome: 'Secretaria da Saúde',
+  pastaNome: 'Pasta da Saúde',
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {

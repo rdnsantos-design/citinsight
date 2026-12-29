@@ -176,7 +176,7 @@ def _classificar_evidencias(
 
     possui_evidencia = bool(indicadores_validos or okrs_pasta or alavancas_pasta)
     if not possui_evidencia:
-        return "SEM_DADOS", ["Sem indicador ou OKR vinculado"]
+        return "SEM_DADOS", ["Sem indicador ou meta ligada"]
 
     # O que vai bem aparece em qualquer cor, para o alerta não esconder um bom resultado.
     vai_bem = [f"{PREFIXO_NO_ALVO} {_nomear_indicadores(acima_alvo)}"] if acima_alvo else []
@@ -187,12 +187,12 @@ def _classificar_evidencias(
         if alavancas_bloqueadas_alto:
             qtd = len(alavancas_bloqueadas_alto)
             motivos.append(
-                f"{qtd} alavanca{'s' if qtd > 1 else ''} de alto impacto bloqueada{'s' if qtd > 1 else ''}"
+                f"{qtd} {'ações' if qtd > 1 else 'ação'} de alto impacto parada{'s' if qtd > 1 else ''}"
             )
         if alavancas_backlog_alto:
             qtd = len(alavancas_backlog_alto)
             motivos.append(
-                f"{qtd} alavanca{'s' if qtd > 1 else ''} de alto impacto em backlog"
+                f"{qtd} {'ações' if qtd > 1 else 'ação'} de alto impacto na fila"
             )
         if abaixo_alvo:
             motivos.append(f"Abaixo do alvo: {_nomear_indicadores(abaixo_alvo)}")
@@ -207,11 +207,11 @@ def _classificar_evidencias(
         if alavancas_pendentes_outros:
             qtd = len(alavancas_pendentes_outros)
             motivos_amarelo.append(
-                f"{qtd} alavanca{'s' if qtd > 1 else ''} em andamento na esteira"
+                f"{qtd} {'ações' if qtd > 1 else 'ação'} em andamento"
             )
         if okrs_abertos and not motivos_amarelo:
             qtd = len(okrs_abertos)
-            motivos_amarelo.append(f"{qtd} OKR{'s' if qtd > 1 else ''} em acompanhamento")
+            motivos_amarelo.append(f"{qtd} meta{'s' if qtd > 1 else ''} em acompanhamento")
         return "AMARELO", motivos_amarelo + vai_bem
 
     # VERDE: acima do alvo (P80), alavancas publicadas e/ou OKRs concluídos sem alertas pendentes
@@ -220,7 +220,7 @@ def _classificar_evidencias(
             return "VERDE", vai_bem
         return "VERDE", ["Entregas publicadas sem alertas críticos"]
 
-    return "SEM_DADOS", ["Sem indicador ou OKR vinculado"]
+    return "SEM_DADOS", ["Sem indicador ou meta ligada"]
 
 
 def montar_painel_visao_prefeita(

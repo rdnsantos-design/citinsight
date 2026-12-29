@@ -1,24 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, Building2, FileText, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, Building2, FileText, RefreshCw } from 'lucide-react';
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { Protecao } from '../components/Protecao';
 import {
   ApiBenchmarkFaixaResponse,
-  ApiGovernancaPrefeitaOverview,
   ApiMatrizImpactoResponse,
-  ApiSecretariaResumo,
   NivelImpactoOperacional,
-  SecretariaTipo,
   StatusAlvoGap,
   StatusEsteiraOperacional,
   getBenchmarkFaixaPopulacional,
   getGovernancaMatrizImpacto,
-  getGovernancaPrefeitaOverview,
-  getGovernancaSecretarias,
+  nomeDePasta,
 } from '../services/api';
 import { ROTULO_STATUS_ALVO, formatarEsforcoAlvo } from '../utils/benchmarkStats';
-import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import {
   CEGUEIRA_OPERACIONAL_FEPESE,
   PANORAMA_FEPESE_REAL,
@@ -43,10 +38,6 @@ import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesa
 import { contextoDaSugestao, contextoDoIndicador } from '../components/metas/contextoMeta';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
 import { listarIndicadoresPropostaApi } from '../services/metasApi';
-import {
-  buildPrefeitaOverviewLocalFallback,
-  buildSecretariasResumoLocalFallback,
-} from '../data/prefeitaOverviewFallback';
 import { PastaConsultorPanel } from '../components/governanca/PastaConsultorPanel';
 import {
   CONSULTORES_POR_PASTA,
@@ -55,14 +46,15 @@ import {
 import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
 import { useCidadeAtiva } from '../context/CidadeContext';
 
-type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO' | 'CONSULTOR_PASTA';
+type AbaIndicadores = 'ALVO' | 'MATRIZ_IMPACTO' | 'CONSULTOR_PASTA';
 type ModoListaLacunas = 'ALAVANCAGEM' | 'POR_PASTA';
-type FiltroTipo = 'TODAS' | SecretariaTipo;
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
 type FiltroStatusEsteira = 'TODOS' | StatusEsteiraOperacional;
 type FiltroStatusAlvo = 'TODOS' | StatusAlvoGap;
 type FiltroCoberturaLacuna = 'TODOS' | 'PRONTO' | 'BACKLOG_FEPESE' | 'INEXISTENTE';
 type FiltroIndiceLacuna = 'TODOS' | IndiceLacunaId;
+
+const ROTULO_ESTEIRA: Partial<Record<string, string>> = { Backlog: 'Na fila', QA: 'Em conferência' };
 
 const ROTULO_NIVEL_IMPACTO: Record<NivelImpactoOperacional, string> = {
   ALTO: 'Alto',
@@ -97,35 +89,25 @@ function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
 
 interface GovernancaViewProps {
   servidorConectado: boolean;
-  /** Página da Pasta aberta no lugar da lista. A lista continua montada, com os filtros. */
-  paginaDaPasta: React.ReactNode;
-  onAbrirPasta: (sigla: string) => void;
   onNavigateOkrs?: (pastaSigla?: string) => void;
 }
 
 export const GovernancaView: React.FC<GovernancaViewProps> = ({
   servidorConectado,
-  paginaDaPasta,
-  onAbrirPasta: abrirPastaDetalhe,
   onNavigateOkrs,
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
-  const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
+  const [abaAtiva, setAbaAtiva] = useState<AbaIndicadores>('ALVO');
   const [pastaConsultorAtiva, setPastaConsultorAtiva] = useState<string>(
     PASTAS_COM_CONSULTOR[0] ?? 'SAMA'
   );
 
-  const [overview, setOverview] = useState<ApiGovernancaPrefeitaOverview | null>(null);
-  const [secretarias, setSecretarias] = useState<ApiSecretariaResumo[]>([]);
   const [matrizImpacto, setMatrizImpacto] = useState<ApiMatrizImpactoResponse | null>(null);
   const [benchmarkFaixa, setBenchmarkFaixa] = useState<ApiBenchmarkFaixaResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [usandoBaseApoio, setUsandoBaseApoio] = useState<boolean>(false);
   const [erroMatriz, setErroMatriz] = useState<string | null>(null);
 
-  const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('TODAS');
-  const [busca, setBusca] = useState<string>('');
   const [filtroStatusAlvo, setFiltroStatusAlvo] = useState<FiltroStatusAlvo>('TODOS');
 
   const [filtroPastaImpacto, setFiltroPastaImpacto] = useState<string>('TODAS');
@@ -152,26 +134,13 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
 
   const carregarGovernanca = useCallback(async () => {
     setLoading(true);
-    setErroCarga(null);
     setErroMatriz(null);
     try {
-      const [overviewRes, secretariasRes, matrizRes, benchRes] = await Promise.allSettled([
-        getGovernancaPrefeitaOverview(),
-        getGovernancaSecretarias(),
+      const [matrizRes, benchRes] = await Promise.allSettled([
         getGovernancaMatrizImpacto(),
         getBenchmarkFaixaPopulacional(),
       ]);
-
-      if (overviewRes.status === 'fulfilled' && secretariasRes.status === 'fulfilled') {
-        setOverview(overviewRes.value);
-        setSecretarias(secretariasRes.value);
-        setUsandoBaseApoio(false);
-      } else {
-        setOverview(buildPrefeitaOverviewLocalFallback());
-        setSecretarias(buildSecretariasResumoLocalFallback());
-        setUsandoBaseApoio(true);
-        setErroCarga(null);
-      }
+      setUsandoBaseApoio(matrizRes.status === 'rejected' || benchRes.status === 'rejected');
 
       if (matrizRes.status === 'fulfilled') {
         setMatrizImpacto(matrizRes.value);
@@ -195,28 +164,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
     window.addEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
     return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
   }, [carregarGovernanca]);
-
-  const totalTodas = overview?.totais_secretarias.total_ativas ?? secretarias.length;
-  const totalDireta =
-    overview?.totais_secretarias.direta ??
-    secretarias.filter((s) => s.tipo === 'DIRETA').length;
-  const totalIndireta =
-    overview?.totais_secretarias.indireta ??
-    secretarias.filter((s) => s.tipo === 'INDIRETA').length;
-
-  const secretariasFiltradas = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
-    return secretarias.filter((sec) => {
-      if (filtroTipo !== 'TODAS' && sec.tipo !== filtroTipo) {
-        return false;
-      }
-      if (!termo) return true;
-      return (
-        sec.sigla.toLowerCase().includes(termo) ||
-        sec.nome.toLowerCase().includes(termo)
-      );
-    });
-  }, [secretarias, filtroTipo, busca]);
 
   const alavancasFiltradas = useMemo(() => {
     const itens = matrizImpacto?.itens ?? [];
@@ -282,59 +229,30 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
     [itensLacunaFiltrados]
   );
 
-  if (paginaDaPasta) return paginaDaPasta;
-
   return (
     <div className="space-y-6">
       {servidorConectado && usandoBaseApoio && (
         <AvisoServidor tentando={loading} onTentar={() => void carregarGovernanca()} />
       )}
 
-      {/* Cabeçalho */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Todas as Pastas (25)
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Pastas da Prefeitura de Joinville — Administração Direta e Indireta (IBGE 4209102), com
-            atribuição somente leitura de indicadores públicos e priorização de alavancas
-            operacionais
-          </p>
-        </div>
-
-        <button
-          type="button"
-          disabled={loading}
-          onClick={() => void carregarGovernanca()}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 self-start sm:self-auto transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          {loading ? 'Atualizando...' : 'Atualizar dados'}
-        </button>
-      </div>
-
-      {/* Aviso discreto quando cidade ativa não for Joinville */}
-      <AvisoModeloReferenciaBanner />
-
-      {/* Navegação interna entre Pastas e Matriz de Impacto */}
+      {/* Partes desta aba */}
       <div
         role="tablist"
-        aria-label="Seções de Governança"
+        aria-label="Indicadores e ações"
         className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
       >
         <button
           type="button"
           role="tab"
-          aria-selected={abaAtiva === 'PASTAS'}
-          onClick={() => setAbaAtiva('PASTAS')}
+          aria-selected={abaAtiva === 'ALVO'}
+          onClick={() => setAbaAtiva('ALVO')}
           className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            abaAtiva === 'PASTAS'
+            abaAtiva === 'ALVO'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Pastas da Prefeitura ({totalTodas || 25})
+          Quanto falta para o alvo
         </button>
         <button
           type="button"
@@ -347,7 +265,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Alavancas Operacionais (Impacto no Ranking)
+          Ações que melhoram os índices
           {matrizImpacto ? ` (${matrizImpacto.totais.total_vinculos})` : ''}
         </button>
         <button
@@ -361,339 +279,22 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Consultor por Pasta ({PASTAS_COM_CONSULTOR.length} calibrada
-          {PASTAS_COM_CONSULTOR.length === 1 ? '' : 's'})
+          Especialista por Pasta
         </button>
       </div>
 
-      {abaAtiva === 'PASTAS' ? (
+      {abaAtiva === 'ALVO' ? (
         <>
-      {/* Estado de erro amigável quando a API está indisponível */}
-      {!loading && erroCarga && (
-        <section
-          role="alert"
-          className="bg-white border border-amber-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-start gap-4"
-        >
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-          <div className="space-y-2 flex-1">
-            <h2 className="text-sm font-semibold text-slate-900">
-              API de Governança indisponível no momento
-            </h2>
-            <p className="text-xs text-slate-600 leading-relaxed">{erroCarga}</p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => void carregarGovernanca()}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Tentar novamente
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Visão Consolidada (KPIs do prefeita-overview) */}
-      {loading ? (
-        <section
-          aria-label="Carregando visão consolidada"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          {[0, 1, 2, 3].map((idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 animate-pulse"
-            >
-              <div className="h-3.5 w-32 bg-slate-200 rounded" />
-              <div className="h-7 w-20 bg-slate-200 rounded" />
-              <div className="h-3 w-40 bg-slate-100 rounded" />
-            </div>
-          ))}
-        </section>
-      ) : (
-        overview && (
-          <section
-            aria-label="Visão consolidada da Prefeitura"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-          >
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Pastas Ativas</p>
-              <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
-                {overview.totais_secretarias.total_ativas}
-              </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                {overview.totais_secretarias.direta} Direta · {overview.totais_secretarias.indireta}{' '}
-                Indireta
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Indicadores Mapeados</p>
-              <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
-                {overview.totais_indicadores.total_mapeados_governanca}
-                <span className="text-base font-normal text-slate-400">
-                  {' '}
-                  / {overview.totais_indicadores.total_catalogo_publico}
-                </span>
-              </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                {overview.cobertura.indicadores_publicos_mapeados_pct.toFixed(1)}% do catálogo
-                público
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Pastas com Vínculo</p>
-              <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
-                {overview.totais_secretarias.com_indicadores_vinculados}
-                <span className="text-base font-normal text-slate-400">
-                  {' '}
-                  / {overview.totais_secretarias.total_ativas}
-                </span>
-              </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                {overview.cobertura.secretarias_com_indicadores_pct.toFixed(1)}% de cobertura entre
-                as pastas
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500">Pastas sem Indicadores</p>
-              <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-amber-700">
-                {overview.totais_secretarias.sem_indicadores_vinculados}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Pastas ainda sem indicadores vinculados (lacunas explícitas)
-              </p>
-            </div>
-          </section>
-        )
-      )}
-
-      {/* Barra de filtros + Busca */}
-      {!erroCarga && (
-        <section className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div
-            role="group"
-            aria-label="Filtrar por tipo de administração"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start"
-          >
-            <button
-              type="button"
-              onClick={() => setFiltroTipo('TODAS')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                filtroTipo === 'TODAS'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Todas ({totalTodas})
-            </button>
-            <button
-              type="button"
-              onClick={() => setFiltroTipo('DIRETA')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                filtroTipo === 'DIRETA'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Administração Direta ({totalDireta})
-            </button>
-            <button
-              type="button"
-              onClick={() => setFiltroTipo('INDIRETA')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                filtroTipo === 'INDIRETA'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Administração Indireta ({totalIndireta})
-            </button>
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Search
-              aria-hidden="true"
-              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            />
-            <input
-              type="text"
-              aria-label="Buscar pasta por sigla ou nome"
-              value={busca}
-              onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar pasta por sigla ou nome..."
-              className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600"
-            />
-            {busca && (
-              <button
-                type="button"
-                aria-label="Limpar busca"
-                onClick={() => setBusca('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* Lista/Tabela de Pastas em largura total */}
-      {!erroCarga && (
-        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                Pastas da Prefeitura de Joinville
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                Exibindo {secretariasFiltradas.length} de {secretarias.length} pastas · Clique em
-                qualquer pasta para abrir a página dedicada (Árvore Estratégica, Consultor IPA e
-                OKRs / Congress)
-              </p>
-            </div>
-            {secretarias.some((s) => s.sigla === 'SITEC') && (
-              <button
-                type="button"
-                onClick={() => abrirPastaDetalhe('SITEC')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100/70 rounded-lg transition-colors whitespace-nowrap"
-              >
-                Abrir SITEC (referência TI)
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-
-          {loading ? (
-            <div className="divide-y divide-slate-100">
-              {[0, 1, 2, 3, 4, 5].map((idx) => (
-                <div key={idx} className="px-5 py-3.5 flex items-center justify-between animate-pulse">
-                  <div className="space-y-1.5">
-                    <div className="h-3.5 w-24 bg-slate-200 rounded" />
-                    <div className="h-3 w-52 bg-slate-100 rounded" />
-                  </div>
-                  <div className="h-4 w-16 bg-slate-100 rounded" />
-                </div>
-              ))}
-            </div>
-          ) : secretariasFiltradas.length === 0 ? (
-            <div className="p-8 text-center space-y-2">
-              <p className="text-sm font-medium text-slate-700">
-                Nenhuma pasta encontrada com os filtros atuais.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setFiltroTipo('TODAS');
-                  setBusca('');
-                }}
-                className="text-xs font-medium text-teal-700 hover:text-teal-800"
-              >
-                Limpar filtros
-              </button>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                    <th className="py-3 pl-5 pr-3">Sigla e Pasta</th>
-                    <th className="py-3 px-3">Tipo</th>
-                    <th className="py-3 px-3 text-right">Resp.</th>
-                    <th className="py-3 px-3 text-right">Corresp.</th>
-                    <th className="py-3 pl-3 pr-5 text-right">Página da Pasta</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
-                  {secretariasFiltradas.map((sec) => {
-                    const isSitec = sec.sigla === 'SITEC';
-                    const temConsultorCalibrado = Boolean(CONSULTORES_POR_PASTA[sec.sigla]);
-                    return (
-                      <tr
-                        key={sec.id}
-                        onClick={() => abrirPastaDetalhe(sec.sigla)}
-                        className={`cursor-pointer transition-colors ${
-                          isSitec
-                            ? 'bg-teal-50/35 hover:bg-teal-50/70'
-                            : 'hover:bg-slate-50'
-                        }`}
-                      >
-                        <td className="py-3 pl-5 pr-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              abrirPastaDetalhe(sec.sigla);
-                            }}
-                            className="text-left w-full focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
-                          >
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span
-                                className={`font-mono font-bold ${
-                                  isSitec ? 'text-teal-800' : 'text-slate-900'
-                                }`}
-                              >
-                                {sec.sigla}
-                              </span>
-                              {isSitec && (
-                                <span className="text-[11px] font-medium text-teal-700">
-                                  · Unidade de referência
-                                </span>
-                              )}
-                              {temConsultorCalibrado && (
-                                <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-teal-200 bg-teal-50 text-teal-800">
-                                  Consultor IPA
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-slate-600 mt-0.5 leading-snug">{sec.nome}</p>
-                          </button>
-                        </td>
-                        <td className="py-3 px-3 whitespace-nowrap text-slate-600">
-                          {sec.tipo === 'DIRETA' ? 'Direta' : 'Indireta'}
-                        </td>
-                        <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums text-slate-900">
-                          {sec.total_indicadores_responsavel}
-                        </td>
-                        <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-600">
-                          {sec.total_indicadores_corresponsavel}
-                        </td>
-                        <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              abrirPastaDetalhe(sec.sigla);
-                            }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded-md transition-colors"
-                          >
-                            Abrir Pasta
-                            <ArrowRight className="w-3 h-3" />
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      )}
-
       {/* Gap para o Alvo — Gestão de Pastas (Faixa 500k–1M) */}
       {!loading && benchmarkFaixa && benchmarkFaixa.indicadores.length > 0 && (
         <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
-                Gap para o Alvo — Gestão de Pastas (Faixa 500k–1M hab.)
+                Quanto falta para o alvo
               </h2>
               <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                Distância real de Joinville até a Mediana (P50) e o Top 20% (P80), preservando o
+                Distância real de Joinville até a cidade do meio e o nível das 20% melhores, preservando o
                 ano-base individual e a cobertura n / N de cada indicador
               </p>
             </div>
@@ -707,8 +308,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 [
                   ['TODOS', 'Todos'],
                   ['ABAIXO_DO_ALVO', 'Abaixo do alvo'],
-                  ['PROXIMO', 'Próximo'],
-                  ['ACIMA_DO_ALVO', 'Acima do alvo'],
+                  ['PROXIMO', 'Perto do alvo'],
+                  ['ACIMA_DO_ALVO', 'No alvo'],
                   ['SEM_DADOS', 'Sem dados'],
                 ] as const
               ).map(([valor, rotulo]) => (
@@ -748,8 +349,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                   <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
                     <th className="py-3 pl-5 pr-3">Indicador Estratégico · Ano-base</th>
                     <th className="py-3 px-3 text-right whitespace-nowrap">Joinville</th>
-                    <th className="py-3 px-3 text-right whitespace-nowrap">Mediana · P80</th>
-                    <th className="py-3 px-3 whitespace-nowrap">Gap para o Alvo</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Cidade do meio · 20% melhores</th>
+                    <th className="py-3 px-3 whitespace-nowrap">Quanto falta para o alvo</th>
                     <th className="py-3 px-3 whitespace-nowrap">Status</th>
                     <th className="py-3 pl-3 pr-5 text-right whitespace-nowrap">Amostra (n / N)</th>
                   </tr>
@@ -782,11 +383,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                             {formatarValorIndicador(ind.mediana, ind.unidade)}
                           </p>
                           <p className="text-[11px] text-amber-700">
-                            P80: {formatarValorIndicador(ind.p80, ind.unidade)}
+                            20% melhores: {formatarValorIndicador(ind.p80, ind.unidade)}
                           </p>
                         </td>
                         <td className="py-3 px-3 tabular-nums">
-                          <p className="font-medium text-slate-900 whitespace-nowrap">
+                          <p className="font-medium text-slate-900">
                             {formatarEsforcoAlvo(
                               ind.gap_para_p80,
                               'P80',
@@ -794,7 +395,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                               ind.menor_e_melhor
                             )}
                           </p>
-                          <p className="text-[11px] text-slate-500 whitespace-nowrap">
+                          <p className="text-[11px] text-slate-500">
                             {ind.gap_para_mediana !== null
                               ? formatarEsforcoAlvo(
                                   ind.gap_para_mediana,
@@ -826,23 +427,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
         </section>
       )}
 
-      {/* Transparência de lacunas (Prefeita Overview) */}
-      {!loading && overview && overview.secretarias_sem_indicadores.length > 0 && (
-        <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <h2 className="text-sm font-semibold text-slate-900">
-              Transparência de lacunas — pastas ainda sem indicadores vinculados (
-              {overview.secretarias_sem_indicadores.length})
-            </h2>
-            <span className="text-xs text-slate-500">
-              Fonte: GET /api/v1/governanca/prefeita-overview
-            </span>
-          </div>
-          <p className="text-xs text-slate-600 leading-relaxed font-mono">
-            {overview.secretarias_sem_indicadores.map((s) => s.sigla).join(' · ')}
-          </p>
-        </section>
-      )}
         </>
       ) : abaAtiva === 'CONSULTOR_PASTA' ? (
         <div className="space-y-5">
@@ -989,7 +573,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               </div>
 
               <div className="bg-white border border-rose-200 rounded-xl p-4">
-                <p className="text-xs font-medium text-rose-800">Em Backlog</p>
+                <p className="text-xs font-medium text-rose-800">Na fila</p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-rose-700">
                   {PANORAMA_FEPESE_REAL.backlog}{' '}
                   <span className="text-sm font-semibold text-rose-600">
@@ -1022,7 +606,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                         <th className="py-2 px-2 text-right whitespace-nowrap">Total</th>
                         <th className="py-2 px-2 text-right whitespace-nowrap">Prontas</th>
                         <th className="py-2 px-2 text-right whitespace-nowrap">Banco</th>
-                        <th className="py-2 px-2 text-right whitespace-nowrap">Backlog</th>
+                        <th className="py-2 px-2 text-right whitespace-nowrap">Na fila</th>
                         <th className="py-2 pl-2 pr-4 w-28">Avanço</th>
                       </tr>
                     </thead>
@@ -1390,13 +974,13 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
 
           {/* ==================== LACUNAS OPERACIONAIS (FEPESE × ÍNDICES — 3 ESTADOS & ALAVANCAGEM) ==================== */}
           <section
-            aria-label="Lacunas Operacionais FEPESE versus Índices por Alavancagem"
+            aria-label="Lacunas Operacionais FEPESE versus Índices por impacto"
             className="space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Priorização por Alavancagem &amp; Itens sem painel de acompanhamento
+                  Prioridade por impacto &amp; Itens sem painel de acompanhamento
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
                   {lacunasOperacionais.totais.totalAnalisado} indicadores de IPS 2026, CSC 2026,
@@ -1448,7 +1032,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
 
               <div className="bg-white border border-amber-200 rounded-xl p-4">
                 <p className="text-xs font-medium text-amber-800">
-                  Mapeados em Backlog (FEPESE)
+                  Na fila (FEPESE)
                 </p>
                 <p className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-amber-700">
                   {lacunasOperacionais.totais.backlogFepese}{' '}
@@ -1648,7 +1232,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                         [
                           ['TODOS', 'Todos'],
                           ['INEXISTENTE', 'Sem painel (Construir)'],
-                          ['BACKLOG_FEPESE', 'Em Backlog (FEPESE)'],
+                          ['BACKLOG_FEPESE', 'Na fila (FEPESE)'],
                           ['PRONTO', 'Prontos'],
                         ] as const
                       ).map(([valor, rotulo]) => (
@@ -1711,7 +1295,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                             : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
-                        Maior Alavancagem
+                        Maior impacto
                       </button>
                       <button
                         type="button"
@@ -1860,7 +1444,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                 </span>
                               ) : item.status === 'BACKLOG_FEPESE' ? (
                                 <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
-                                  Mapeado · Backlog FEPESE
+                                  Na fila da FEPESE
                                 </span>
                               ) : (
                                 <span
@@ -1900,7 +1484,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                     className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
                                   >
                                     <FileText className="w-3 h-3" />
-                                    Gerar rascunho de OKR
+                                    Criar meta com este indicador
                                   </button>
                                 )}
                               </div>
@@ -1934,7 +1518,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                             Pasta {grupo.pasta}
                           </span>
                           <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border border-slate-200 bg-white text-slate-700">
-                            Máx. alavancagem: {grupo.maiorAlavancagem}
+                            Maior impacto: {grupo.maiorAlavancagem}
                           </span>
                           {grupo.ehSitec ? (
                             <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded border border-teal-300 bg-white text-teal-800">
@@ -2032,7 +1616,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                     </span>
                                   ) : item.status === 'BACKLOG_FEPESE' ? (
                                     <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-amber-300 bg-amber-50 text-amber-900">
-                                      Mapeado · Backlog FEPESE
+                                      Na fila da FEPESE
                                     </span>
                                   ) : (
                                     <span
@@ -2065,7 +1649,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                           <span className="font-mono font-semibold text-slate-700">
                                             {v.pasta_sigla}
                                           </span>{' '}
-                                          · {v.indicador_operacional} ({v.status_esteira})
+                                          · {v.indicador_operacional} ({ROTULO_ESTEIRA[v.status_esteira] ?? v.status_esteira})
                                         </li>
                                       ))}
                                     </ul>
@@ -2080,7 +1664,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                         className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-teal-800 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 rounded transition-colors"
                                       >
                                         <FileText className="w-3 h-3" />
-                                        Gerar rascunho de OKR
+                                        Criar meta com este indicador
                                       </button>
                                     )}
                                   </div>
@@ -2143,11 +1727,11 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           ) : (
             matrizImpacto && (
               <section
-                aria-label="Resumo de alavancas operacionais"
+                aria-label="Resumo das ações"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
               >
                 <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <p className="text-xs font-medium text-slate-500">Alavancas Mapeadas</p>
+                  <p className="text-xs font-medium text-slate-500">Ações mapeadas</p>
                   <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
                     {matrizImpacto.totais.total_vinculos}
                   </p>
@@ -2165,7 +1749,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                     {matrizImpacto.totais.criticos_destravar}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                    Impacto Alto em Bloqueado ({matrizImpacto.totais.bloqueados}) ou Backlog (
+                    Impacto Alto em Bloqueado ({matrizImpacto.totais.bloqueados}) ou na fila (
                     {matrizImpacto.totais.backlog})
                   </p>
                 </div>
@@ -2204,7 +1788,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 <label className="flex items-center gap-2 text-xs text-slate-600">
                   <span className="font-medium whitespace-nowrap">Pasta</span>
                   <select
-                    aria-label="Filtrar alavancas por pasta"
+                    aria-label="Filtrar ações por pasta"
                     value={filtroPastaImpacto}
                     onChange={(e) => setFiltroPastaImpacto(e.target.value)}
                     className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
@@ -2258,7 +1842,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                   [
                     ['TODOS', 'Esteira: Todos'],
                     ['Bloqueado', 'Bloqueado'],
-                    ['Backlog', 'Backlog'],
+                    ['Backlog', 'Na fila'],
                     ['QA', 'QA'],
                     ['Publicado', 'Publicado'],
                   ] as const
@@ -2286,7 +1870,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
                   <h2 className="text-base font-semibold text-slate-900">
-                    Alavancas Operacionais (Impacto no Ranking)
+                    Ações que melhoram os índices
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
                     Ordenado do maior para o menor score de prioridade · Quais painéis operacionais
@@ -2317,7 +1901,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               ) : alavancasFiltradas.length === 0 ? (
                 <div className="p-8 text-center space-y-2">
                   <p className="text-sm font-medium text-slate-700">
-                    Nenhuma alavanca operacional encontrada para os filtros selecionados.
+                    Nenhuma ação encontrada para os filtros selecionados.
                   </p>
                   <button
                     type="button"
@@ -2336,7 +1920,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                        <th className="py-3 pl-5 pr-3">Alavanca Operacional</th>
+                        <th className="py-3 pl-5 pr-3">Ação</th>
                         <th className="py-3 px-3">Pasta</th>
                         <th className="py-3 px-3">Esteira</th>
                         <th className="py-3 px-3">Indicador Estratégico · Ranking Joinville</th>
@@ -2391,12 +1975,12 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                                 {item.pasta_sigla}
                               </p>
                               <p className="mt-0.5 text-[11px] text-slate-500 max-w-[180px] truncate">
-                                {item.pasta_nome}
+                                {nomeDePasta(item.pasta_nome)}
                               </p>
                             </td>
 
                             <td className="py-3.5 px-3 align-top whitespace-nowrap">
-                              <span className={statusCor}>{item.status_esteira}</span>
+                              <span className={statusCor}>{ROTULO_ESTEIRA[item.status_esteira] ?? item.status_esteira}</span>
                             </td>
 
                             <td className="py-3.5 px-3 align-top">

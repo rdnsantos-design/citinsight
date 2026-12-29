@@ -257,7 +257,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
               1. Scorecard de Benchmarking na Faixa ({municipiosFaixa.length} municípios)
             </h2>
             <p className="text-xs text-slate-500">
-              Média, mediana, posição e confiança amostral exata (<span className="font-mono">n / N</span>) por indicador público
+              Média, cidade do meio, posição e confiança amostral exata (<span className="font-mono">n / N</span>) por indicador público
             </p>
           </div>
 
@@ -268,7 +268,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
                   <th className="py-2.5 pl-4 pr-3">Indicador · Fonte/Ano</th>
                   <th className="py-2.5 px-3 text-right">{municipioBase?.nome}</th>
                   <th className="py-2.5 px-3 text-right">Média</th>
-                  <th className="py-2.5 px-3 text-right">Mediana</th>
+                  <th className="py-2.5 px-3 text-right">Cidade do meio</th>
                   <th className="py-2.5 px-3 text-right">Posição</th>
                   <th className="py-2.5 px-3 text-right">Amostra</th>
                   <th className="py-2.5 pl-3 pr-4">Confiança</th>
@@ -433,7 +433,7 @@ export const RelatorioFepeseView: React.FC<RelatorioFepeseViewProps> = ({
                 Estatísticas fiscais (<strong>Siconfi DCA</strong>: Receita, Despesa e Investimento
                 per capita) e base populacional (<strong>IBGE Tabela 6579 · {ANO_BASE_IBGE_PADRAO}</strong>) possuem
                 cobertura integral das <strong>{municipiosFaixa.length} cidades</strong> na faixa
-                selecionada, permitindo citar média, mediana, posição e percentil sem viés amostral.
+                selecionada, permitindo citar média, cidade do meio, posição e percentil sem viés amostral.
               </p>
             </div>
 

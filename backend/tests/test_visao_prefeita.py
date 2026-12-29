@@ -95,7 +95,7 @@ class TestVisaoPrefeitaSemaforo(unittest.TestCase):
     def test_classificacao_semaforo_sem_dados_explicito(self) -> None:
         status, motivos = _classificar_semaforo_pasta([], [], [])
         self.assertEqual(status, "SEM_DADOS")
-        self.assertEqual(motivos, ["Sem indicador ou OKR vinculado"])
+        self.assertEqual(motivos, ["Sem indicador ou meta ligada"])
 
         # Mesmo com indicador no catálogo cujo status_alvo seja SEM_DADOS, permanece SEM_DADOS
         status_nulo, _ = _classificar_semaforo_pasta(
@@ -122,7 +122,7 @@ class TestVisaoPrefeitaSemaforo(unittest.TestCase):
             alavancas_pasta=[{"nivel_impacto": "ALTO", "status_esteira": "Bloqueado"}],
         )
         self.assertEqual(st_bloq, "VERMELHO")
-        self.assertEqual(mot_bloq, ["1 alavanca de alto impacto bloqueada", "No alvo: IDEB_ANOS_INICIAIS"])
+        self.assertEqual(mot_bloq, ["1 ação de alto impacto parada", "No alvo: IDEB_ANOS_INICIAIS"])
 
         # AMARELO por indicador próximo do alvo (entre P50 e P80)
         st_prox, _ = _classificar_semaforo_pasta(

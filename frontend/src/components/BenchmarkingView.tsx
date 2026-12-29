@@ -395,7 +395,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                         </p>
                       </div>
                       <div>
-                        <p className="font-sans text-slate-500">Média · Mediana</p>
+                        <p className="font-sans text-slate-500">Média · Cidade do meio</p>
                         <p className="text-sm font-semibold text-slate-900">
                           {formatCellValue(statAtiva.media, statAtiva.meta.format)}
                           <span className="text-slate-300 mx-1">/</span>
@@ -435,7 +435,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                   {/* Gap para o Alvo (Mediana P50 e Top 20% / P80) */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs border border-slate-200 rounded-lg p-3.5 bg-slate-50/60">
                     <div>
-                      <p className="text-slate-500">Gap para o Alvo · Status</p>
+                      <p className="text-slate-500">Quanto falta para o alvo · Status</p>
                       <p
                         className={`mt-0.5 text-sm font-semibold ${
                           statAtiva.statusAlvo === 'ACIMA_DO_ALVO'
@@ -456,7 +456,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                     </div>
                     <div>
                       <p className="text-slate-500">
-                        Distância até a Mediana (P50:{' '}
+                        Distância até a cidade do meio ({' '}
                         <span className="font-mono text-slate-700">
                           {formatCellValue(statAtiva.mediana, statAtiva.meta.format)}
                         </span>
@@ -473,7 +473,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                     </div>
                     <div>
                       <p className="text-slate-500">
-                        Distância até o Top 20% (P80:{' '}
+                        Distância até o nível das 20% melhores ({' '}
                         <span className="font-mono text-slate-700">
                           {formatCellValue(statAtiva.p80, statAtiva.meta.format)}
                         </span>
@@ -520,12 +520,12 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <span className="w-4 border-t-2 border-dotted border-sky-600 inline-block" />
-                          Mediana ({formatCellValue(statAtiva.mediana, statAtiva.meta.format)})
+                          Cidade do meio ({formatCellValue(statAtiva.mediana, statAtiva.meta.format)})
                         </span>
                         {statAtiva.p80 !== null && (
                           <span className="inline-flex items-center gap-1.5">
                             <span className="w-4 border-t-2 border-dashed border-amber-600 inline-block" />
-                            Alvo P80 ({formatCellValue(statAtiva.p80, statAtiva.meta.format)})
+                            Alvo: 20% melhores ({formatCellValue(statAtiva.p80, statAtiva.meta.format)})
                           </span>
                         )}
                       </div>
@@ -685,8 +685,8 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                           {municipioBase?.nome}
                         </th>
                         <th className="py-3 px-3 text-right whitespace-nowrap">Média</th>
-                        <th className="py-3 px-3 text-right whitespace-nowrap">Mediana · P80</th>
-                        <th className="py-3 px-3 whitespace-nowrap">Gap para o Alvo</th>
+                        <th className="py-3 px-3 text-right whitespace-nowrap">Cidade do meio · 20% melhores</th>
+                        <th className="py-3 px-3 whitespace-nowrap">Quanto falta para o alvo</th>
                         <th className="py-3 px-3 text-right whitespace-nowrap">
                           Posição · Percentil
                         </th>
@@ -742,7 +742,7 @@ export const BenchmarkingView: React.FC<BenchmarkingViewProps> = ({
                                 {formatCellValue(row.mediana, row.meta.format)}
                               </span>
                               <p className="text-[11px] text-amber-700">
-                                P80: {formatCellValue(row.p80, row.meta.format)}
+                                20% melhores: {formatCellValue(row.p80, row.meta.format)}
                               </p>
                             </td>
                             <td className="py-3.5 px-3 text-xs tabular-nums">

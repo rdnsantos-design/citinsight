@@ -7,14 +7,13 @@ const ENDERECOS: [string, Rota][] = [
   ['/indices/clp-2026', { secao: 'prefeita', indice: 'clp-2026' }],
   ['/indices/clp-2026/pastas/SED', { secao: 'prefeita', indice: 'clp-2026', pasta: 'SED' }],
   ['/prefeita/pastas/SES?aba=metas', { secao: 'prefeita', pasta: 'SES', abaPasta: 'metas' }],
-  ['/secretario', { secao: 'secretario' }],
-  ['/secretario/pastas/CAJ', { secao: 'secretario', pasta: 'CAJ' }],
   ['/ouvidoria', { secao: 'ouvidoria' }],
   ['/ouvidoria/pastas/SEINFRA', { secao: 'ouvidoria', pasta: 'SEINFRA' }],
-  ['/pastas', { secao: 'governanca' }],
-  ['/pastas/SEFAZ', { secao: 'governanca', pasta: 'SEFAZ' }],
-  ['/metas', { secao: 'okrs' }],
-  ['/metas?pasta=SED', { secao: 'okrs', pasta: 'SED' }],
+  ['/pastas', { secao: 'pastas' }],
+  ['/pastas/indicadores', { secao: 'pastas', aba: 'indicadores' }],
+  ['/pastas/SEFAZ', { secao: 'pastas', pasta: 'SEFAZ' }],
+  ['/metas', { secao: 'pastas', aba: 'metas' }],
+  ['/metas?pasta=SED', { secao: 'pastas', aba: 'metas', filtro: 'SED' }],
   ['/rankings', { secao: 'indices' }],
   ['/rankings/csc', { secao: 'indices', aba: 'csc' }],
   ['/comparar/series', { secao: 'benchmarking', aba: 'series' }],
@@ -31,7 +30,12 @@ test.each(ENDERECOS)('%s abre a tela certa e a tela volta ao mesmo endereço', (
 });
 
 test('aceita sigla em minúsculas e barra no fim', () => {
-  expect(lerEndereco('/pastas/sed/')).toEqual({ secao: 'governanca', pasta: 'SED' });
+  expect(lerEndereco('/pastas/sed/')).toEqual({ secao: 'pastas', pasta: 'SED' });
+});
+
+test('os endereços da antiga Visão do Secretário seguem abrindo', () => {
+  expect(lerEndereco('/secretario')).toEqual({ secao: 'pastas' });
+  expect(lerEndereco('/secretario/pastas/CAJ')).toEqual({ secao: 'pastas', pasta: 'CAJ' });
 });
 
 test.each([

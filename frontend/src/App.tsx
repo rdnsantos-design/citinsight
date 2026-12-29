@@ -1,6 +1,7 @@
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { Download, FileText, Menu } from 'lucide-react';
-import { Sidebar, type NavSection } from './components/Sidebar';
+import { Download, FileText } from 'lucide-react';
+import { BarraCelular } from './components/BarraCelular';
+import { ROTULO_SECAO, Sidebar } from './components/Sidebar';
 import { AbrirDesatualizadosContext } from './components/dados/DadoDesatualizado';
 import { getIndiceCatalogoParaCidade } from './data/indicesCatalogoHome';
 import { LinkInterno } from './navegacao/LinkInterno';
@@ -38,9 +39,6 @@ const RelatorioFepeseView = telaSobDemanda(() =>
 const AuditoriaOnda1View = telaSobDemanda(() =>
   import('./components/AuditoriaOnda1View').then((m) => m.AuditoriaOnda1View)
 );
-const GovernancaView = telaSobDemanda(() =>
-  import('./views/GovernancaView').then((m) => m.GovernancaView)
-);
 const IndicesView = telaSobDemanda(() =>
   import('./views/IndicesView').then((m) => m.IndicesView)
 );
@@ -53,14 +51,11 @@ const VisaoPrefeitaView = telaSobDemanda(() =>
 const ImplantacaoView = telaSobDemanda(() =>
   import('./views/ImplantacaoView').then((m) => m.ImplantacaoView)
 );
-const VisaoSecretarioView = telaSobDemanda(() =>
-  import('./views/VisaoSecretarioView').then((m) => m.VisaoSecretarioView)
-);
 const PastaDetailView = telaSobDemanda(() =>
   import('./views/PastaDetailView').then((m) => m.PastaDetailView)
 );
-const OkrsView = telaSobDemanda(() =>
-  import('./views/OkrsView').then((m) => m.OkrsView)
+const PastasEMetasView = telaSobDemanda(() =>
+  import('./views/PastasEMetasView').then((m) => m.PastasEMetasView)
 );
 const ArrecadacaoView = telaSobDemanda(() =>
   import('./views/ArrecadacaoView').then((m) => m.ArrecadacaoView)
@@ -74,18 +69,6 @@ const DadosDesatualizadosView = telaSobDemanda(() =>
 const EtlPanelView = telaSobDemanda(() =>
   import('./components/EtlPanelView').then((m) => m.EtlPanelView)
 );
-
-const SECTION_LABELS: Record<NavSection, string> = {
-  prefeita: 'Visão da Prefeita',
-  secretario: 'Visão do Secretário',
-  indices: 'Rankings e Temas em Comum',
-  governanca: 'Todas as Pastas (25)',
-  okrs: 'Metas e Projetos',
-  ouvidoria: 'Ouvidoria (Voz do Cidadão)',
-  benchmarking: 'Comparar Cidades',
-  arrecadacao: 'Arrecadação',
-  tecnico: 'Configurações e Dados',
-};
 
 const Abrindo = () => (
   <p role="status" className="text-sm text-slate-600">
@@ -107,9 +90,9 @@ function montarTrilha(rota: Rota | null, nomeDoIndice: string | null): PassoTril
   if (!rota) return [{ nome: 'Página não encontrada' }];
   if (rota.secao === 'desatualizados') return [{ nome: 'Dados desatualizados' }];
   const indice = rota.secao === 'prefeita' ? rota.indice : undefined;
-  const pasta = rota.secao === 'okrs' || !('pasta' in rota) ? undefined : rota.pasta;
+  const pasta = 'pasta' in rota ? rota.pasta : undefined;
   const trilha: PassoTrilha[] = [
-    { nome: SECTION_LABELS[rota.secao], ...((indice || pasta) && { para: { secao: rota.secao } }) },
+    { nome: ROTULO_SECAO[rota.secao], ...((indice || pasta) && { para: { secao: rota.secao } }) },
   ];
   if (indice && nomeDoIndice) {
     trilha.push({ nome: nomeDoIndice, ...(pasta && { para: { secao: 'prefeita', indice } }) });
@@ -120,7 +103,7 @@ function montarTrilha(rota: Rota | null, nomeDoIndice: string | null): PassoTril
 
 const abrirOuvidoria = () => navegar({ secao: 'ouvidoria' });
 const abrirCaso = (caso: string) => navegar({ secao: 'arrecadacao', caso });
-const abrirMetas = (pasta?: string) => navegar({ secao: 'okrs', pasta });
+const abrirMetas = (filtro?: string) => navegar({ secao: 'pastas', aba: 'metas', filtro });
 const abrirTecnico = (aba: AbaTecnico) => navegar({ secao: 'tecnico', aba });
 const abrirComparar = (aba: AbaComparar) => navegar({ secao: 'benchmarking', aba });
 
@@ -141,7 +124,11 @@ function AppShell() {
     ? getIndiceCatalogoParaCidade(indiceAberto, cidadeAtiva).nome
     : null;
   const trilha = montarTrilha(rotaAberta, nomeDoIndice);
-  const inicioDaPrefeita = rota !== null && montarEndereco(rota) === '/';
+  // Estas duas telas têm título e botões próprios; a barra do topo só repetiria.
+  const semBarraNoTopo =
+    !desatualizados &&
+    rota !== null &&
+    (montarEndereco(rota) === '/' || (rota.secao === 'pastas' && !rota.pasta));
 
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
   useEffect(() => {
@@ -256,20 +243,12 @@ function AppShell() {
         activeSection={secao}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        totalMunicipios={municipios.length}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
+        {!semBarraNoTopo && (
         <header className="print:hidden sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Abrir navegação"
-              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 rounded-md"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
             <nav aria-label="Caminho de navegação" className="flex items-center gap-2 text-sm min-w-0">
               <span className="text-slate-500 whitespace-nowrap shrink-0">
                 {cidadeAtiva.nome}
@@ -301,8 +280,7 @@ function AppShell() {
           {/* Os botões exportam os indicadores gerais, e não os de Arrecadação. */}
           {!desatualizados &&
             secao !== null &&
-            secao !== 'arrecadacao' &&
-            !inicioDaPrefeita && (
+            secao !== 'arrecadacao' && (
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
@@ -325,8 +303,9 @@ function AppShell() {
             </div>
           )}
         </header>
+        )}
 
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-28 lg:pb-10 print:max-w-none print:px-0 print:py-0">
           {desatualizados && (
             <Protecao parte="os dados desatualizados">
               <Suspense fallback={<Abrindo />}>
@@ -341,9 +320,9 @@ function AppShell() {
           <div hidden={desatualizados !== null}>
           <Protecao parte="esta tela" chave={enderecoDaTela}>
           <Suspense fallback={<Abrindo />}>
-          {/* Metas e Projetos mostra a última lista recebida, e Arrecadação só mostra o que vem do
+          {/* A aba de metas mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
-          {mode !== 'live' && secao !== 'okrs' && secao !== 'arrecadacao' && (
+          {mode !== 'live' && !(rota?.secao === 'pastas' && rota.aba === 'metas') && secao !== 'arrecadacao' && (
             <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
           )}
           {!rota && (
@@ -387,25 +366,16 @@ function AppShell() {
                 onNavigateIndicesTab={(aba) => navegar({ secao: 'indices', aba })}
                 onExportBenchmarkCsv={handleExportBenchmarkCsv}
                 onNavigateRelatorioFepese={() => abrirTecnico('relatorio')}
-                onNavigateOuvidoria={abrirOuvidoria}
+                onAbrirPastas={() => navegar({ secao: 'pastas' })}
                 onAbrirArrecadacao={() => navegar({ secao: 'arrecadacao' })}
                 onAbrirCaso={abrirCaso}
                 onAbrirMetas={abrirMetas}
               />
             ))}
 
-          {rota?.secao === 'secretario' &&
-            (rota.pasta ? (
-              paginaDaPasta(rota, rota.pasta, 'Visão do Secretário / Pastas')
-            ) : (
-              <VisaoSecretarioView
-                onSelectPasta={(pasta) => navegar({ secao: 'secretario', pasta })}
-              />
-            ))}
-
           {rota?.secao === 'ouvidoria' &&
             (rota.pasta ? (
-              paginaDaPasta(rota, rota.pasta, 'Ouvidoria (Voz do Cidadão) / Pastas')
+              paginaDaPasta(rota, rota.pasta, 'Ouvidoria / Pastas')
             ) : (
               <OuvidoriaView onSelectPasta={(pasta) => navegar({ secao: 'ouvidoria', pasta })} />
             ))}
@@ -417,26 +387,20 @@ function AppShell() {
             />
           )}
 
-          {rota?.secao === 'governanca' && (
-            <GovernancaView
+          {rota?.secao === 'pastas' && (
+            <PastasEMetasView
               servidorConectado={mode === 'live'}
-              paginaDaPasta={
-                rota.pasta ? paginaDaPasta(rota, rota.pasta, 'Governança / Pastas') : null
-              }
-              onAbrirPasta={(pasta) => navegar({ secao: 'governanca', pasta })}
-              onNavigateOkrs={abrirMetas}
-            />
-          )}
-
-          {rota?.secao === 'okrs' && (
-            <OkrsView
-              siglaFiltro={rota.pasta ?? ''}
-              onFiltrarPasta={(sigla) =>
+              aba={rota.aba}
+              filtroMetas={rota.filtro ?? ''}
+              onFiltrarMetas={(sigla) =>
                 navegar(
-                  { secao: 'okrs', pasta: sigla || undefined },
+                  { secao: 'pastas', aba: 'metas', filtro: sigla || undefined },
                   { substituir: true, manterRolagem: true }
                 )
               }
+              paginaDaPasta={rota.pasta ? paginaDaPasta(rota, rota.pasta, 'Pastas e metas') : null}
+              onSelectPasta={(pasta) => navegar({ secao: 'pastas', pasta })}
+              onAbrirMetas={abrirMetas}
             />
           )}
 
@@ -575,6 +539,7 @@ function AppShell() {
           </AbrirDesatualizadosContext.Provider>
         </main>
       </div>
+      <BarraCelular activeSection={secao} onAbrirMenu={() => setMobileMenuOpen(true)} />
     </div>
   );
 }

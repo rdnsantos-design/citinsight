@@ -311,7 +311,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             id="modal-okr-crud-titulo"
             className="text-sm font-bold text-slate-900"
           >
-            {okr ? 'Editar OKR da Pasta' : 'Novo OKR por Pasta'}
+            {okr ? 'Editar meta da Pasta' : 'Nova meta da Pasta'}
           </h2>
           <button
             type="button"
@@ -426,7 +426,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-700">
-                Key Results (KRs)
+                Resultados esperados
               </span>
               <button
                 type="button"
@@ -450,7 +450,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                 className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
               >
                 <Plus className="w-3.5 h-3.5" />
-                Adicionar KR
+                Adicionar resultado
               </button>
             </div>
 
@@ -461,7 +461,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
               >
                 <div className="flex items-start gap-2">
                   <span className="pt-2 font-mono text-xs font-bold text-teal-800 shrink-0">
-                    KR{idx + 1}
+                    Resultado {idx + 1}
                   </span>
                   <input
                     type="text"
@@ -477,13 +477,13 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                         ),
                       }))
                     }
-                    placeholder="Resultado-chave mensurável..."
+                    placeholder="Resultado que dá para medir..."
                     className="flex-1 px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
                   />
                   {form.krs.length > 1 && (
                     <button
                       type="button"
-                      aria-label="Remover KR"
+                      aria-label="Remover resultado"
                       onClick={() =>
                         setForm((prev) => ({
                           ...prev,
@@ -513,7 +513,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                   className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
                 />
                 <CamposAlvo
-                  rotulo={`KR${idx + 1}`}
+                  rotulo={`Resultado ${idx + 1}`}
                   inicial={kr.valorInicial}
                   onInicial={(valorInicial) =>
                     setForm((prev) => ({
@@ -609,7 +609,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             disabled={!form.objetivo.trim() || salvando}
             className="px-4 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
           >
-            {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : 'Criar OKR'}
+            {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : 'Criar meta'}
           </button>
         </div>
       </form>

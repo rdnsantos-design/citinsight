@@ -87,7 +87,7 @@ const Ficha: React.FC<{
             onClick={onAbrirMetas}
             className="text-sm font-semibold text-teal-800 underline"
           >
-            Abrir em Metas e Projetos
+            Abrir em Pastas e metas
           </button>
         ) : podeCriar ? (
           <>
@@ -104,7 +104,7 @@ const Ficha: React.FC<{
           </>
         ) : (
           <p className="text-xs text-slate-500">
-            Para criar a meta, libere a edição em Metas e Projetos.
+            Para criar a meta, libere a edição em Pastas e metas.
           </p>
         )}
       </div>

@@ -1,160 +1,114 @@
 import React from 'react';
 import {
-  Briefcase,
   Building2,
-  ClipboardCheck,
+  ChartNoAxesColumn,
+  House,
   Landmark,
-  Layers,
   MessageSquareText,
   Scale,
-  ShieldCheck,
-  Target,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
+import { useCidadeAtiva } from '../context/CidadeContext';
 import { LinkInterno } from '../navegacao/LinkInterno';
-import { POPULACAO_JOINVILLE } from '../data/citinsightData';
+import { SeletorCidade } from './SeletorCidade';
 
 export type NavSection =
   | 'prefeita'
-  | 'secretario'
-  | 'indices'
-  | 'governanca'
-  | 'okrs'
-  | 'ouvidoria'
-  | 'benchmarking'
+  | 'pastas'
   | 'arrecadacao'
+  | 'indices'
+  | 'benchmarking'
+  | 'ouvidoria'
   | 'tecnico';
+
+export const ROTULO_SECAO: Record<NavSection, string> = {
+  prefeita: 'Visão da Prefeita',
+  pastas: 'Pastas e metas',
+  arrecadacao: 'Arrecadação',
+  indices: 'Índices',
+  benchmarking: 'Comparar cidades',
+  ouvidoria: 'Ouvidoria',
+  tecnico: 'Dados e ajustes',
+};
+
+export const ICONE_SECAO: Record<NavSection, React.ComponentType<{ className?: string }>> = {
+  prefeita: House,
+  pastas: Building2,
+  arrecadacao: Landmark,
+  indices: ChartNoAxesColumn,
+  benchmarking: Scale,
+  ouvidoria: MessageSquareText,
+  tecnico: SlidersHorizontal,
+};
+
+const GRUPOS: Array<{ titulo: string; secoes: NavSection[] }> = [
+  { titulo: 'Gestão', secoes: ['prefeita', 'pastas'] },
+  { titulo: 'Finanças', secoes: ['arrecadacao'] },
+  { titulo: 'Consultas', secoes: ['indices', 'benchmarking', 'ouvidoria'] },
+];
 
 interface SidebarProps {
   /** null quando nenhuma parte do menu está aberta. */
   activeSection: NavSection | null;
   mobileOpen: boolean;
   onCloseMobile: () => void;
-  totalMunicipios: number;
 }
 
-interface NavGroup {
-  title: string;
-  items: {
-    id: NavSection;
-    label: string;
-    icon: React.ComponentType<{ className?: string }>;
-  }[];
-}
+export const Sidebar: React.FC<SidebarProps> = ({ activeSection, mobileOpen, onCloseMobile }) => {
+  const { cidadeAtiva } = useCidadeAtiva();
 
-const NAV_GROUPS: NavGroup[] = [
-  {
-    title: 'Gestão da Cidade',
-    items: [
-      { id: 'prefeita', label: 'Visão da Prefeita', icon: ClipboardCheck },
-      { id: 'secretario', label: 'Visão do Secretário', icon: Briefcase },
-      { id: 'indices', label: 'Rankings e Temas em Comum', icon: Layers },
-      { id: 'okrs', label: 'Metas e Projetos', icon: Target },
-    ],
-  },
-  {
-    title: 'Finanças',
-    items: [{ id: 'arrecadacao', label: 'Arrecadação', icon: Landmark }],
-  },
-  {
-    title: 'Consultas',
-    items: [
-      { id: 'governanca', label: 'Todas as Pastas (25)', icon: Building2 },
-      { id: 'ouvidoria', label: 'Ouvidoria (Voz do Cidadão)', icon: MessageSquareText },
-      { id: 'benchmarking', label: 'Comparar Cidades', icon: Scale },
-    ],
-  },
-];
-
-export const Sidebar: React.FC<SidebarProps> = ({
-  activeSection,
-  mobileOpen,
-  onCloseMobile,
-  totalMunicipios,
-}) => {
-  const isTecnicoActive = activeSection === 'tecnico';
+  const item = (secao: NavSection) => {
+    const Icone = ICONE_SECAO[secao];
+    const ativo = activeSection === secao;
+    return (
+      <LinkInterno
+        key={secao}
+        para={{ secao }}
+        aria-current={ativo ? 'page' : undefined}
+        onClick={onCloseMobile}
+        className={`flex items-center gap-3 min-h-11 px-3 text-base font-medium rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+          ativo ? 'bg-teal-100 text-teal-900 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+        }`}
+      >
+        <Icone className={`w-5 h-5 shrink-0 ${ativo ? 'text-teal-800' : 'text-slate-500'}`} />
+        {ROTULO_SECAO[secao]}
+      </LinkInterno>
+    );
+  };
 
   const content = (
     <div className="flex h-full flex-col bg-white border-r border-slate-200">
-      <div className="flex items-center justify-between h-16 px-6 border-b border-slate-200">
-        <span className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
-          CitInsight
-        </span>
-        <button
-          type="button"
-          onClick={onCloseMobile}
-          aria-label="Fechar menu"
-          className="lg:hidden p-2 -mr-2 text-slate-500 hover:text-slate-900 rounded-md focus-visible:outline-2 focus-visible:outline-teal-700"
-        >
-          <X className="w-5 h-5" />
-        </button>
+      <div className="px-6 pt-6 pb-2">
+        <div className="flex items-start justify-between">
+          <span className="font-display text-xl font-bold tracking-tight text-slate-900">
+            CitInsight
+          </span>
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Fechar menu"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 -mt-2 -mr-3 text-slate-600 hover:text-slate-900 rounded-md focus-visible:outline-2 focus-visible:outline-teal-700"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <p className="text-sm text-slate-600">Prefeitura de {cidadeAtiva.nome}</p>
+        <SeletorCidade variant="menu" />
       </div>
 
-      <div className="px-6 py-4 border-b border-slate-100">
-        <p className="text-xs font-medium text-slate-500">Prefeitura de Joinville</p>
-        <p className="mt-0.5 text-sm font-semibold text-slate-900">Código IBGE 4209102</p>
-        <p className="mt-1 text-xs text-slate-500 tabular-nums">
-          {POPULACAO_JOINVILLE.toLocaleString('pt-BR')} hab · {totalMunicipios} municípios públicos
-        </p>
-      </div>
-
-      <nav aria-label="Navegação principal" className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.title}>
-            <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {group.title}
-            </p>
-            <div className="space-y-0.5">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id;
-                return (
-                  <LinkInterno
-                    key={item.id}
-                    para={{ secao: item.id }}
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={onCloseMobile}
-                    className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
-                      isActive
-                        ? 'bg-teal-50 text-teal-900'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                  >
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`}
-                    />
-                    <span className="truncate">{item.label}</span>
-                  </LinkInterno>
-                );
-              })}
+      <div className="flex-1 overflow-y-auto px-3 pb-4">
+        <nav aria-label="Navegação principal" className="space-y-4 pt-2">
+          {GRUPOS.map(({ titulo, secoes }) => (
+            <div key={titulo}>
+              <p className="px-3 mb-1 text-sm font-medium text-slate-600">{titulo}</p>
+              {secoes.map(item)}
             </div>
-          </div>
-        ))}
-      </nav>
-
-      {/* Rodapé discreto: Configurações e Dados + transparência de fontes */}
-      <div className="border-t border-slate-200 px-3 pt-2.5 pb-4 space-y-3">
-        <LinkInterno
-          para={{ secao: 'tecnico' }}
-          aria-current={isTecnicoActive ? 'page' : undefined}
-          onClick={onCloseMobile}
-          className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            isTecnicoActive
-              ? 'bg-slate-100 text-slate-900'
-              : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
-          }`}
-        >
-          <ShieldCheck
-            className={`w-3.5 h-3.5 shrink-0 ${isTecnicoActive ? 'text-teal-700' : 'text-slate-400'}`}
-          />
-          <span className="truncate">Configurações e Dados</span>
-        </LinkInterno>
-
-        <div className="px-3 text-[11px] text-slate-500 space-y-0.5">
-          <p className="font-medium text-slate-600">Apenas Dados Públicos/Abertos</p>
-          <p className="leading-relaxed">
-            IBGE (Tab. 6579) · Siconfi · SNIS · Inep · DataSUS · Transparência · Anatel · RedeSIM
-          </p>
+          ))}
+        </nav>
+        <div className="mt-4 pt-3 border-t border-slate-200">
+          {item('tecnico')}
+          <p className="px-3 pt-3 text-xs leading-relaxed text-slate-600">Só dados públicos.</p>
         </div>
       </div>
     </div>
@@ -162,7 +116,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      <aside className="hidden lg:block print:hidden w-64 shrink-0 h-screen sticky top-0">
+      <aside className="hidden lg:block print:hidden w-64 shrink-0 h-screen sticky top-0 z-40">
         {content}
       </aside>
       {mobileOpen && (

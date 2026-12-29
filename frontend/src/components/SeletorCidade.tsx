@@ -16,13 +16,13 @@ import {
 import { CidadeReferencia, normalizarTextoBusca } from '../data/cidadesCatalogo';
 
 interface SeletorCidadeProps {
-  /** Variante visual para alinhar perfeitamente ao topo da Home ou da Página Dedicada do Índice */
-  variant?: 'default' | 'compact';
+  /** `menu` é o link "Trocar cidade" do menu; `compact`, o botão da página do índice. */
+  variant: 'menu' | 'compact';
   className?: string;
 }
 
 export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
-  variant = 'default',
+  variant,
   className = '',
 }) => {
   const {
@@ -87,31 +87,43 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
 
   return (
     <div ref={containerRef} className={`relative inline-flex items-center gap-2 print:hidden ${className}`}>
-      <button
-        type="button"
-        onClick={() => setAberto((v) => !v)}
-        aria-expanded={aberto}
-        aria-haspopup="listbox"
-        className={`inline-flex items-center gap-2 rounded-lg border bg-white text-left transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${
-          ehJoinville
-            ? 'border-slate-300 text-slate-900 hover:border-blue-400 hover:bg-slate-50'
-            : 'border-blue-400 bg-blue-50/40 text-blue-950 hover:bg-blue-50'
-        } ${variant === 'compact' ? 'px-3 py-1.5 text-xs' : 'px-3.5 py-2 text-xs sm:text-sm'}`}
-      >
-        <MapPin className={`h-4 w-4 shrink-0 ${ehJoinville ? 'text-blue-600' : 'text-blue-700'}`} />
-        <span className="text-slate-500 font-medium whitespace-nowrap">Cidade Referência:</span>
-        <span className="font-semibold text-slate-900 whitespace-nowrap">
-          {cidadeAtiva.nome} — {cidadeAtiva.uf}
-        </span>
-        {cidadeAtiva.codigoIbge && (
-          <span className="hidden md:inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono text-slate-600">
-            IBGE {cidadeAtiva.codigoIbge}
+      {variant === 'menu' ? (
+        <button
+          type="button"
+          onClick={() => setAberto((v) => !v)}
+          aria-expanded={aberto}
+          aria-haspopup="listbox"
+          className="min-h-11 text-sm font-semibold text-teal-700 hover:text-teal-900 hover:underline focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+        >
+          Trocar cidade
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setAberto((v) => !v)}
+          aria-expanded={aberto}
+          aria-haspopup="listbox"
+          className={`inline-flex items-center gap-2 rounded-lg border bg-white text-left transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500/30 ${
+            ehJoinville
+              ? 'border-slate-300 text-slate-900 hover:border-teal-400 hover:bg-slate-50'
+              : 'border-teal-400 bg-teal-50/40 text-teal-950 hover:bg-teal-50'
+          } px-3 py-1.5 text-xs`}
+        >
+          <MapPin className={`h-4 w-4 shrink-0 ${ehJoinville ? 'text-teal-600' : 'text-teal-700'}`} />
+          <span className="text-slate-500 font-medium whitespace-nowrap">Cidade Referência:</span>
+          <span className="font-semibold text-slate-900 whitespace-nowrap">
+            {cidadeAtiva.nome} — {cidadeAtiva.uf}
           </span>
-        )}
-        <ChevronDown
-          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${aberto ? 'rotate-180' : ''}`}
-        />
-      </button>
+          {cidadeAtiva.codigoIbge && (
+            <span className="hidden md:inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono text-slate-600">
+              IBGE {cidadeAtiva.codigoIbge}
+            </span>
+          )}
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${aberto ? 'rotate-180' : ''}`}
+          />
+        </button>
+      )}
 
       {!ehJoinville && (
         <button
@@ -129,13 +141,15 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
         <div
           role="dialog"
           aria-label="Selecionar Cidade Referência"
-          className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,420px)] rounded-xl border border-slate-200 bg-white shadow-xl"
+          className={`absolute top-full z-50 rounded-xl border border-slate-200 bg-white shadow-xl ${
+            variant === 'menu' ? 'left-0 w-[min(80vw,420px)]' : 'right-0 mt-2 w-[min(92vw,420px)]'
+          }`}
         >
           {/* Busca */}
           <div className="border-b border-slate-100 p-3">
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                Trocar Cidade Referência ({cidadesDisponiveis.length} municípios oficiais)
+                Trocar cidade ({cidadesDisponiveis.length} disponíveis)
               </span>
               <button
                 type="button"
@@ -154,7 +168,7 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
                 placeholder="Buscar município ou UF (ex.: Curitiba, SC, Vitória...)"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20"
               />
               {busca && (
                 <button
@@ -173,7 +187,7 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
           {!busca && (
             <div className="border-b border-slate-100 bg-slate-50/70 px-3 py-2.5">
               <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Atalhos rápidos de referência
+                Mais usadas
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {cidadesAtalho.map((cidade) => {
@@ -185,12 +199,12 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
                       onClick={() => escolher(cidade)}
                       className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
                         selecionada
-                          ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900'
+                          ? 'border-teal-600 bg-teal-600 text-white'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-900'
                       }`}
                     >
                       <span>{cidade.nome}</span>
-                      <span className={selecionada ? 'text-blue-100' : 'text-slate-400'}>
+                      <span className={selecionada ? 'text-teal-100' : 'text-slate-400'}>
                         /{cidade.uf}
                       </span>
                     </button>
@@ -217,20 +231,20 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
                     aria-selected={selecionada}
                     onClick={() => escolher(cidade)}
                     className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors ${
-                      selecionada ? 'bg-blue-50/80' : 'hover:bg-slate-50'
+                      selecionada ? 'bg-teal-50/80' : 'hover:bg-slate-50'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`truncate text-xs font-semibold ${
-                            selecionada ? 'text-blue-900' : 'text-slate-900'
+                            selecionada ? 'text-teal-900' : 'text-slate-900'
                           }`}
                         >
                           {cidade.nome} — {cidade.uf}
                         </span>
                         {cidade.ehJoinville && (
-                          <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-semibold text-blue-800">
+                          <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
                             Padrão
                           </span>
                         )}
@@ -259,7 +273,7 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
                           Simular metas
                         </span>
                       )}
-                      {selecionada && <Check className="h-4 w-4 text-blue-600" />}
+                      {selecionada && <Check className="h-4 w-4 text-teal-600" />}
                     </div>
                   </button>
                 );

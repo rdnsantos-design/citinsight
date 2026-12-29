@@ -120,7 +120,7 @@ const TermometroBarra: React.FC<TermometroBarraProps> = ({
             <div
               className="absolute -top-1 bottom-[-4px] w-0.5 bg-slate-600"
               style={{ left: `${avaliacao.posMedianaPct}%` }}
-              title="Mediana"
+              title="Cidade do meio"
             />
           )}
 
@@ -420,11 +420,11 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               avaliacao={evalPorte}
               mostrarP80
               nomeCidade={nomeCidade}
-              detalheReferencia={`Mediana: ${
+              detalheReferencia={`Cidade do meio: ${
                 termPorte.mediana !== null
                   ? formatarValorIndicador(termPorte.mediana, ind.unidade)
                   : '—'
-              } · P80: ${
+              } · 20% melhores: ${
                 termPorte.p80 !== null
                   ? formatarValorIndicador(termPorte.p80, ind.unidade)
                   : '—'
@@ -443,7 +443,7 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               avaliacao={evalBrasil}
               mostrarP80={false}
               nomeCidade={nomeCidade}
-              detalheReferencia={`Mediana BR: ${
+              detalheReferencia={`Cidade do meio do país: ${
                 termBrasil.medianaBrasil !== null
                   ? formatarValorIndicador(termBrasil.medianaBrasil, ind.unidade)
                   : '—'
@@ -1346,7 +1346,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
                     <th className="py-2.5 px-3">Pilar</th>
-                    <th className="py-2.5 px-3">Enquadramento IPA</th>
+                    <th className="py-2.5 px-3">Importância e desempenho</th>
                     <th className="py-2.5 px-3">Dimensão</th>
                     <th className="py-2.5 px-3 text-right">Peso</th>
                     <th className="py-2.5 px-3 text-right">Ind.</th>
@@ -1681,11 +1681,11 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-0.5 h-3 bg-slate-600 inline-block" />
-                Mediana
+                Cidade do meio
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-0.5 h-3 bg-emerald-700 inline-block" />
-                P80 (Porte 500k–1M)
+                20% melhores (porte 500k–1M)
               </span>
             </div>
           )}

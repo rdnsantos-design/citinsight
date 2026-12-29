@@ -40,8 +40,8 @@ export const IpaScoreBadge: React.FC<IpaScoreBadgeProps> = ({
         : 'border-slate-200 bg-slate-50 text-slate-700';
 
   const tituloPadrao = ehCegueira
-    ? 'Enquadramento IPA: sem dado de desempenho (X: n/d · Sem painel de acompanhamento · valor null)'
-    : `Enquadramento IPA · Eixo Y (Importância): ${
+    ? 'Importância e desempenho: sem dado de desempenho (X: n/d · Sem painel de acompanhamento · valor null)'
+    : `Importância e desempenho · Eixo Y (Importância): ${
         importanciaValida ? Math.round(importancia!) : 'n/d'
       } · Eixo X (Desempenho): ${Math.round(desempenho!)} · Quadrante ${quadrante}`;
 
@@ -62,12 +62,12 @@ export interface IpaPendenteBadgeProps {
 
 export const IpaPendenteBadge: React.FC<IpaPendenteBadgeProps> = ({
   className = '',
-  title = 'Pasta ou indicador ainda sem calibração IPA no Consultor',
+  title = 'Pasta ou indicador ainda sem avaliação no Consultor',
 }) => (
   <span
     title={title}
     className={`inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded border border-slate-200/90 bg-slate-50 text-slate-500 whitespace-nowrap shrink-0 ${className}`}
   >
-    IPA pendente
+    Ainda sem avaliação
   </span>
 );

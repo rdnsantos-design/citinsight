@@ -403,8 +403,12 @@ export interface ApiGovernancaPrefeitaOverview {
   semaforo_pastas?: ApiPrefeitaSemaforoPasta[];
 }
 
+/** O banco guarda o nome antigo dos órgãos; na tela, todos são Pastas. */
+export const nomeDePasta = (nome: string): string => nome.replace(/^Secretaria (?=d[aeo]s? )/, 'Pasta ');
+
 export async function getGovernancaSecretarias(): Promise<ApiSecretariaResumo[]> {
-  return fetchJson<ApiSecretariaResumo[]>('/api/v1/governanca/secretarias');
+  const pastas = await fetchJson<ApiSecretariaResumo[]>('/api/v1/governanca/secretarias');
+  return pastas.map((pasta) => ({ ...pasta, nome: nomeDePasta(pasta.nome) }));
 }
 
 export async function getGovernancaSecretariaDetalhe(sigla: string): Promise<ApiSecretariaDetalhe> {
@@ -414,9 +418,17 @@ export async function getGovernancaSecretariaDetalhe(sigla: string): Promise<Api
 }
 
 export async function getGovernancaPrefeitaOverview(): Promise<ApiGovernancaPrefeitaOverview> {
-  return fetchJson<ApiGovernancaPrefeitaOverview>('/api/v1/governanca/prefeita-overview', {
-    headers: cabecalhoCodigoAcesso(),
-  });
+  const visao = await fetchJson<ApiGovernancaPrefeitaOverview>(
+    '/api/v1/governanca/prefeita-overview',
+    { headers: cabecalhoCodigoAcesso() }
+  );
+  return {
+    ...visao,
+    semaforo_pastas: visao.semaforo_pastas?.map((pasta) => ({
+      ...pasta,
+      nome: nomeDePasta(pasta.nome),
+    })),
+  };
 }
 
 export type NivelImpactoOperacional = 'ALTO' | 'MEDIO' | 'BAIXO';

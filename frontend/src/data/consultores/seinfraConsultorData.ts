@@ -3,7 +3,7 @@ import { coberturaDaPasta } from './cobertura';
 
 export const seinfraConsultorData: PastaConsultorData = {
   pastaSigla: 'SEINFRA',
-  pastaNome: 'Secretaria de Infraestrutura Urbana',
+  pastaNome: 'Pasta de Infraestrutura Urbana',
   versaoSchema: '1.0.0',
   atualizadoEm: '2026-12-23',
   avisoCalibracao: {

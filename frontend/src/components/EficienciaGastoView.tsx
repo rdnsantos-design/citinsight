@@ -52,7 +52,7 @@ export const EficienciaGastoView: React.FC<EficienciaGastoViewProps> = ({
     {
       titulo: 'Eficiência de Joinville',
       valor: fmt(base?.eficiencia ?? null, 2),
-      detalhe: `pontos por R$ 1.000/hab · mediana ${fmt(resultado.medianaEficiencia, 2)}`,
+      detalhe: `pontos por R$ 1.000/hab · cidade do meio ${fmt(resultado.medianaEficiencia, 2)}`,
     },
     {
       titulo: 'Posição de Joinville',
@@ -62,12 +62,12 @@ export const EficienciaGastoView: React.FC<EficienciaGastoViewProps> = ({
     {
       titulo: 'Entregas (0 a 1)',
       valor: fmt(base?.entregas ?? null, 3),
-      detalhe: `mediana ${fmt(resultado.medianaEntregas, 3)}`,
+      detalhe: `cidade do meio ${fmt(resultado.medianaEntregas, 3)}`,
     },
     {
       titulo: `Receita por habitante (${safra.receita ?? '—'})`,
       valor: fmtReais(base?.receitaPerCapita ?? null),
-      detalhe: `mediana ${fmtReais(resultado.medianaReceitaPerCapita)}`,
+      detalhe: `cidade do meio ${fmtReais(resultado.medianaReceitaPerCapita)}`,
     },
   ];
 

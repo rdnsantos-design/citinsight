@@ -37,7 +37,7 @@ export const LeiturasDoIss: React.FC<{ dados: CondicoesIguais }> = ({ dados }) =
               </span>
               {l.valor !== null && (
                 <span className="block text-xs text-slate-600">
-                  {SITUACAO[l.situacao]}. Mediana das outras: {moeda(l.mediana)}.{' '}
+                  {SITUACAO[l.situacao]}. Cidade do meio entre as outras: {moeda(l.mediana)}.{' '}
                   {posicaoTexto({ posicao: l.posicao, n: l.n, ordem: l.ordem ?? undefined })}, com dado em{' '}
                   {l.n} de {l.N}.
                 </span>
