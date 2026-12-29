@@ -63,6 +63,9 @@ const ColegiadoView = telaSobDemanda(() =>
 const ArrecadacaoView = telaSobDemanda(() =>
   import('./views/ArrecadacaoView').then((m) => m.ArrecadacaoView)
 );
+const CidadaoView = telaSobDemanda(() =>
+  import('./views/CidadaoView').then((m) => m.CidadaoView)
+);
 const OuvidoriaView = telaSobDemanda(() =>
   import('./views/OuvidoriaView').then((m) => m.OuvidoriaView)
 );
@@ -285,10 +288,11 @@ function AppShell() {
             </nav>
           </div>
 
-          {/* Os botões exportam os indicadores gerais, e não os de Arrecadação. */}
+          {/* Os botões exportam os indicadores gerais, e não os de Arrecadação ou Cidadão. */}
           {!desatualizados &&
             secao !== null &&
-            secao !== 'arrecadacao' && (
+            secao !== 'arrecadacao' &&
+            secao !== 'cidadao' && (
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
@@ -426,6 +430,10 @@ function AppShell() {
               onAbrirCaso={abrirCaso}
               onAbrirMetas={abrirMetas}
             />
+          )}
+
+          {rota?.secao === 'cidadao' && (
+            <CidadaoView servicoId={rota.servico} onAbrirMetas={abrirMetas} />
           )}
 
           {rota?.secao === 'benchmarking' && (

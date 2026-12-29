@@ -44,6 +44,10 @@ const INDICES: readonly IndiceHomeId[] = [
   'remf',
 ];
 
+/** Serviços com estudo; o conteúdo fica em `data/servicosCidadao.ts`. */
+const SERVICOS_CIDADAO = ['posto-de-saude', 'creche', 'iluminacao'] as const;
+export type ServicoCidadao = (typeof SERVICOS_CIDADAO)[number];
+
 interface PastaNaRota {
   pasta?: string;
   /** Aba da página da Pasta. */
@@ -59,6 +63,7 @@ export type Rota =
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
+  | { secao: 'cidadao'; servico?: ServicoCidadao }
   | { secao: 'tecnico'; aba?: AbaTecnico }
   | { secao: 'desatualizados'; item?: string };
 
@@ -70,6 +75,7 @@ const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
   ouvidoria: '/ouvidoria',
   benchmarking: '/comparar',
   arrecadacao: '/arrecadacao',
+  cidadao: '/cidadao',
   tecnico: '/configuracoes',
 };
 
@@ -158,6 +164,13 @@ export function lerEndereco(endereco: string): Rota | null {
         return terceiro && partes.length === 3 ? { secao: 'arrecadacao', caso: terceiro } : null;
       }
       return comAba({ secao: 'arrecadacao' as const }, ABAS_ARRECADACAO);
+    case 'cidadao': {
+      if (partes.length === 1) return { secao: 'cidadao' };
+      const servico = umDe(SERVICOS_CIDADAO, terceiro);
+      return segundo === 'servicos' && servico && partes.length === 3
+        ? { secao: 'cidadao', servico }
+        : null;
+    }
     case 'dados-desatualizados': {
       const item = url.searchParams.get('item');
       return partes.length === 1 ? { secao: 'desatualizados', ...(item && { item }) } : null;
@@ -192,6 +205,8 @@ export function montarEndereco(rota: Rota): string {
     case 'arrecadacao':
       if (rota.caso) return `${BASE.arrecadacao}/casos/${encodeURIComponent(rota.caso)}`;
       return rota.aba ? `${BASE.arrecadacao}/${rota.aba}` : BASE.arrecadacao;
+    case 'cidadao':
+      return rota.servico ? `${BASE.cidadao}/servicos/${rota.servico}` : BASE.cidadao;
     case 'colegiado':
       return BASE.colegiado;
     case 'desatualizados':

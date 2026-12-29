@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Building2,
   ChartNoAxesColumn,
+  HeartHandshake,
   House,
   Landmark,
   MessageSquareText,
@@ -19,6 +20,7 @@ export type NavSection =
   | 'pastas'
   | 'colegiado'
   | 'arrecadacao'
+  | 'cidadao'
   | 'indices'
   | 'benchmarking'
   | 'ouvidoria'
@@ -29,6 +31,7 @@ export const ROTULO_SECAO: Record<NavSection, string> = {
   pastas: 'Pastas e metas',
   colegiado: 'Colegiado',
   arrecadacao: 'Arrecadação',
+  cidadao: 'Cidadão',
   indices: 'Índices',
   benchmarking: 'Comparar cidades',
   ouvidoria: 'Ouvidoria',
@@ -40,6 +43,7 @@ export const ICONE_SECAO: Record<NavSection, React.ComponentType<{ className?: s
   pastas: Building2,
   colegiado: Users,
   arrecadacao: Landmark,
+  cidadao: HeartHandshake,
   indices: ChartNoAxesColumn,
   benchmarking: Scale,
   ouvidoria: MessageSquareText,
@@ -49,6 +53,7 @@ export const ICONE_SECAO: Record<NavSection, React.ComponentType<{ className?: s
 const GRUPOS: Array<{ titulo: string; secoes: NavSection[] }> = [
   { titulo: 'Gestão', secoes: ['prefeita', 'pastas', 'colegiado'] },
   { titulo: 'Finanças', secoes: ['arrecadacao'] },
+  { titulo: 'Serviços', secoes: ['cidadao'] },
   { titulo: 'Consultas', secoes: ['indices', 'benchmarking', 'ouvidoria'] },
 ];
 

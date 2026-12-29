@@ -13,6 +13,7 @@ test.each([
   'Pastas e metas',
   'Colegiado',
   'Arrecadação',
+  'Cidadão',
   'Índices',
   'Comparar cidades',
   'Ouvidoria',

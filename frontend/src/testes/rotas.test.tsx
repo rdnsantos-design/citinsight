@@ -23,6 +23,8 @@ const ENDERECOS: [string, Rota][] = [
   ['/arrecadacao', { secao: 'arrecadacao' }],
   ['/arrecadacao/mensal', { secao: 'arrecadacao', aba: 'mensal' }],
   ['/arrecadacao/casos/iss', { secao: 'arrecadacao', caso: 'iss' }],
+  ['/cidadao', { secao: 'cidadao' }],
+  ['/cidadao/servicos/creche', { secao: 'cidadao', servico: 'creche' }],
   ['/configuracoes/etl', { secao: 'tecnico', aba: 'etl' }],
   ['/dados-desatualizados?item=area-risco', { secao: 'desatualizados', item: 'area-risco' }],
 ];
@@ -43,6 +45,7 @@ test('os endereços da antiga Visão do Secretário seguem abrindo', () => {
 
 test.each([
   '/nao-existe',
+  '/cidadao/servicos/outro',
   '/pastas/XYZ',
   '/indices/outro',
   '/rankings/outra',
