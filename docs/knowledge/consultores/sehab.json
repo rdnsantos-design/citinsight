@@ -1,0 +1,208 @@
+{
+  "notas": [
+    "Consultor da SEHAB (29/12/2026): 20 fichas em `biblioteca/sehab/`, aguardando revisão humana, e quatro indicadores com meta possível. Piso e parede adequados entram no semáforo; lotes regularizados e cadastro válido não, por falta da mesma medida em outras cidades.",
+    "**Piso e parede são só das famílias do Cadastro Único, dado de 2025.** Quatro lugares comuns ainda dizem que a fonte é o IBGE: `matrizUnificadaData.ts`, `csc_matriz_data.json`, `2027-notas.json` e os textos que saem deles. Corrigir num PR à parte.",
+    "Nas prioridades de 2027, o piso tem nota 75,7, mas fica fora das cinco sugeridas porque quase tudo já é atendido (`quaseAtendido`). A regra é a mesma para todas as Pastas.",
+    "Os 11.493 do déficit são projeção feita em 2016: não usar como ponto de partida. Lotes de 2025 (1.087) são conta do CitInsight, pela diferença dos totais.",
+    "A importância (IPA) não tem fonte, por isso a Pasta não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: total de lotes irregulares, matrículas emitidas depois da Reurb, casas melhoradas por ano, tempo de espera no cadastro, entrega dos dois residenciais e a diferença entre 18.941 e 17.158 inscrições inativas."
+  ],
+  "contexto": {
+    "nome": "Habitação",
+    "ouvidoria_2025": "105 processos (0,14%); recorte por bairro: null.",
+    "fepese": "Sem perguntas prontas sobre habitação.",
+    "rankings": "IPS Brasil 2026, só com famílias do Cadastro Único: paredes adequadas em 94,05%, 1ª entre 33 cidades do mesmo porte; piso adequado em 96,92%, 28ª entre 33.",
+    "prioridades": "Regularizar terrenos até a matrícula no cartório, atualizar o Cadastro Habitacional e melhorar as casas de baixa renda, a começar pelo piso.",
+    "fontes": [
+      "IPS Brasil 2026",
+      "Prefeitura de Joinville",
+      "Censo 2022 (IBGE)",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas famílias estão na fila da habitação?",
+      "ficha": "SEHAB-06"
+    },
+    {
+      "pergunta": "Quantas casas faltam em Joinville?",
+      "ficha": "SEHAB-05"
+    },
+    {
+      "pergunta": "Quem mora em casa sem piso?",
+      "ficha": "SEHAB-01"
+    },
+    {
+      "pergunta": "Como regularizar terreno sem escritura?",
+      "ficha": "SEHAB-07"
+    },
+    {
+      "pergunta": "Quem paga a Reurb?",
+      "ficha": "SEHAB-18"
+    },
+    {
+      "pergunta": "Tem favela em Joinville?",
+      "ficha": "SEHAB-04"
+    },
+    {
+      "pergunta": "O que fazer com os moradores do bairro Fátima?",
+      "ficha": "SEHAB-08"
+    },
+    {
+      "pergunta": "Dá para ajudar a pagar o aluguel?",
+      "ficha": "SEHAB-14"
+    },
+    {
+      "pergunta": "Como ajudar a família a reformar a casa?",
+      "ficha": "SEHAB-11"
+    },
+    {
+      "pergunta": "As construtoras estão fazendo casa popular?",
+      "ficha": "SEHAB-10"
+    },
+    {
+      "pergunta": "Dar o título do terreno muda a vida da família?",
+      "ficha": "SEHAB-17"
+    },
+    {
+      "pergunta": "Como conseguir mais Minha Casa Minha Vida?",
+      "ficha": "SEHAB-20"
+    }
+  ],
+  "comparacoes": {
+    "sehab-piso-adequado": {
+      "base": "ips",
+      "coluna": "Domicílios com Pisos Adequados"
+    },
+    "sehab-parede-adequada": {
+      "base": "ips",
+      "coluna": "Domicílios com Paredes Adequadas"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas famílias estão no Cadastro Habitacional?",
+        "trechos": [
+          "6.046",
+          "23.204"
+        ]
+      },
+      {
+        "pergunta": "Quantos lotes regularizamos em 2026?",
+        "trechos": [
+          "864"
+        ]
+      },
+      {
+        "pergunta": "O ritmo da regularização está caindo?",
+        "trechos": [
+          "864",
+          "1.482"
+        ]
+      },
+      {
+        "pergunta": "Como estamos em piso e paredes comparados com outras cidades?",
+        "trechos": [
+          "28ª",
+          "1ª"
+        ]
+      },
+      {
+        "pergunta": "Esse número de piso vale para a cidade toda?",
+        "trechos": [
+          "Cadastro Único"
+        ]
+      },
+      {
+        "pergunta": "Qual é o déficit habitacional de Joinville?",
+        "trechos": [
+          "11.493"
+        ]
+      },
+      {
+        "pergunta": "Quantas pessoas moram em favela em Joinville?",
+        "trechos": [
+          "3.103"
+        ]
+      },
+      {
+        "pergunta": "O que fazer no bairro Fátima?",
+        "trechos": [
+          "embargo",
+          "90 dias",
+          "800"
+        ]
+      },
+      {
+        "pergunta": "Trocar o piso das casas adianta?",
+        "trechos": [
+          "parasitas",
+          "diarreia"
+        ]
+      },
+      {
+        "pergunta": "Quem paga a infraestrutura na regularização de baixa renda?",
+        "trechos": [
+          "município",
+          "Município",
+          "Prefeitura"
+        ]
+      },
+      {
+        "pergunta": "Vale a pena pagar aluguel em vez de construir?",
+        "trechos": [
+          "Belo Horizonte",
+          "201"
+        ]
+      },
+      {
+        "pergunta": "Quantas moradias do Mais Moradia vão para quem está na fila?",
+        "trechos": [
+          "36"
+        ]
+      },
+      {
+        "pergunta": "Quantos apartamentos do Minha Casa, Minha Vida estão em andamento?",
+        "trechos": [
+          "72",
+          "109",
+          "181"
+        ]
+      },
+      {
+        "pergunta": "O título do terreno dá acesso a crédito?",
+        "trechos": [
+          "4%"
+        ]
+      },
+      {
+        "pergunta": "Quanto custou a urbanização da Vigorelli?",
+        "trechos": [
+          "16,4",
+          "16.430"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos lotes irregulares ainda existem em Joinville?",
+      "Quanto tempo uma família espera até receber a casa?",
+      "Quantas casas foram reformadas pela Prefeitura em 2025?",
+      "Quando os apartamentos do Areia Branca serão entregues?"
+    ],
+    "da_imprensa": [
+      "Quantos apartamentos do Minha Casa, Minha Vida estão em andamento?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Domicílios com Pisos Adequados",
+        "score": 75.7
+      },
+      {
+        "indicador": "Domicílios com Paredes Adequadas",
+        "score": 42.1
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sehab-piso-adequado",
+    "pasta": "SEHAB",
+    "assunto": "Domicílios com Pisos Adequados",
+    "nome": "Piso adequado nas casas de baixa renda",
+    "motivo": "São cerca de 1.400 famílias do Cadastro Único, pela conta aproximada do CitInsight. É a 28ª entre 33 cidades, mas a 1,44 ponto da cidade do meio.",
+    "fonte": null,
+    "medicao": "Percentual do IPS, uma vez por ano, só com as famílias do Cadastro Único, e, todo mês, as casas com o piso refeito e vistoriado."
+  },
+  {
+    "id": "sehab-parede-adequada",
+    "pasta": "SEHAB",
+    "assunto": "Domicílios com Paredes Adequadas",
+    "nome": "Paredes adequadas nas casas de baixa renda",
+    "motivo": "Joinville já é a 1ª entre 33 cidades. É tema para manter.",
+    "fonte": null,
+    "medicao": "Percentual do IPS, uma vez por ano, só com as famílias do Cadastro Único, e, todo mês, as casas com paredes refeitas e vistoriadas."
+  },
+  {
+    "id": "sehab-lotes-regularizados",
+    "pasta": "SEHAB",
+    "assunto": null,
+    "nome": "Regularização de terrenos",
+    "motivo": "Foram 864 lotes em 2026 e 1.005 em 2024. No bairro Fátima, há decisão da Justiça e cerca de 800 proprietários que ainda não começaram.",
+    "fonte": null,
+    "medicao": "Certificados entregues pela Prefeitura e, ao lado, matrículas emitidas pelo cartório, uma vez por mês."
+  },
+  {
+    "id": "sehab-cadastro-valido",
+    "pasta": "SEHAB",
+    "assunto": null,
+    "nome": "Cadastro Habitacional em dia",
+    "motivo": "Só 6.046 das 23.204 inscrições valiam em julho de 2026. As outras famílias não podem ser chamadas.",
+    "fonte": null,
+    "medicao": "Inscrições válidas divididas pelo total de inscritos, na lista que a Prefeitura publica, uma vez por mês."
+  }
+]
