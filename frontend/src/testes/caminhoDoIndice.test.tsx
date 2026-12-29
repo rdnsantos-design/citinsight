@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import App from '../App';
 import { ASSUNTOS, PERGUNTAS } from '../data/caminhoDoIndice';
+import * as okrs from '../data/okrsLocalStore';
+import { fimDoCicloPadrao } from '../data/okrsLocalStore';
 import { calcularLacunasOperacionais } from '../data/lacunasOperacionaisData';
 
 const abrir = (endereco: string) => {
@@ -29,7 +31,26 @@ test('Do índice à meta abre pelos sem indicador operacional e cria a meta', as
   expect(sem.getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: 'Ver o caminho: Obesidade' }));
   fireEvent.click(screen.getByRole('button', { name: 'Criar meta' }));
-  expect(within(await screen.findByRole('dialog')).getByText('Obesidade')).toBeTruthy();
+  const dialogo = await screen.findByRole('dialog');
+  expect(within(dialogo).getByText('Obesidade')).toBeTruthy();
+  expect(within(dialogo).getByDisplayValue(fimDoCicloPadrao())).toBeTruthy();
+});
+
+test('assunto que já tem meta mostra o andamento e não oferece outra igual', async () => {
+  const obesidade = ASSUNTOS.find((a) => a.assunto === 'Obesidade')!;
+  const metas = vi.spyOn(okrs, 'carregarOkrs').mockReturnValue([
+    {
+      id: 'm', pastaSigla: obesidade.pasta, indicadorEstrategicoId: obesidade.id, indicadorOrigem: 'Obesidade',
+      objetivo: 'Reduzir a obesidade', status: 'PLANEJADO', prazo: '2027-12-31', krs: [], criadoEm: '2026-12-29',
+    } as unknown as okrs.OkrSalvoPasta,
+  ]);
+  abrir('/pastas/indicadores');
+  fireEvent.click(await screen.findByRole('button', { name: 'Ver o caminho: Obesidade' }));
+  expect(screen.getByText('Meta criada')).toBeTruthy();
+  expect(screen.getByText('Reduzir a obesidade')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Criar meta' })).toBeNull();
+  expect(screen.getByRole('link', { name: 'Acompanhar na página da Pasta' }).getAttribute('href')).toContain('SES');
+  metas.mockRestore();
 });
 
 test('assunto com dado congelado não oferece meta', async () => {

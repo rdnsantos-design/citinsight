@@ -166,12 +166,14 @@ export function ritmoDaMeta(meta: OkrSalvoPasta): RitmoMeta {
   return kr.progressoPct < esperado - TOLERANCIA_RITMO ? 'FORA_DO_RITMO' : 'NO_RITMO';
 }
 
+const semPartida = (kr: KeyResultSalvo): boolean => typeof kr.valorInicial !== 'number' && !medido(kr);
+
 /** Falta o ponto de partida ou passou mais de um mês desde a criação ou a última medição. */
 export function precisaMedir(meta: OkrSalvoPasta, hoje: Date): boolean {
   if (meta.status === 'CONCLUIDO' || dadoCongelado(meta.indicadorEstrategicoId)) return false;
   const krs = meta.krs.filter(krTemMedicao);
   if (krs.length === 0 || calcularProgressoOkr(meta) === 100) return false;
-  if (krs.some((kr) => typeof kr.valorInicial !== 'number' && !medido(kr))) return true;
+  if (krs.some(semPartida)) return true;
   const ultima = krs.map((kr) => kr.medidoEm ?? '').sort().at(-1) || meta.criadoEm.slice(0, 10);
   return hoje.getTime() - Date.parse(ultima) > 31 * DIA;
 }
@@ -296,12 +298,15 @@ export function proximoPasso(dados: DadosDoPasso): PassoDaPasta {
   const semMedir = metas.find((m) => precisaMedir(m, dados.hoje));
   if (semMedir) {
     const nunca = !semMedir.krs.some(medido);
+    const falta = semMedir.krs.filter(krTemMedicao).find(semPartida);
     return {
-      titulo: nunca ? 'Registrar a primeira medição' : 'Registrar a medição mais nova',
+      titulo: nunca || falta ? 'Registrar a primeira medição' : 'Registrar a medição mais nova',
       texto: `${comPonto(cortar(semMedir.objetivo))} ${
-        nunca
-          ? 'Sem o número de hoje, não dá para saber se a meta anda.'
-          : 'A última medição tem mais de um mês.'
+        falta
+          ? `Falta o primeiro número de um resultado: ${comPonto(minuscula(cortar(falta.descricao)))}`
+          : nunca
+            ? 'O ponto de partida já está registrado, e falta a primeira medição.'
+            : 'A última medição tem mais de um mês.'
       }`,
       principal: { rotulo: 'Abrir a meta', acao: { tipo: 'ABRIR_META', metaId: semMedir.id } },
       outro: VER_METAS,

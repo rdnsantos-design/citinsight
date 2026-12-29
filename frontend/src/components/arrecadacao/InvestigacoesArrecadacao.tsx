@@ -17,9 +17,9 @@ import { fimDoCicloPadrao, type OkrSalvoPasta } from '../../data/okrsLocalStore'
 import { okrParaIa } from '../assistant/okrParaIa';
 import { useEstadoMetas } from '../metas/AcessoMetas';
 import { FormularioMeta } from '../metas/FormularioMeta';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
 import {
   PASTA_ARRECADACAO,
-  andamentoDaMeta,
   nomeDaMeta,
   useMetaDoCaso,
   valorDoNumero,

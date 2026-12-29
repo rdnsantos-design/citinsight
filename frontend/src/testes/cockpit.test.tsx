@@ -5,6 +5,7 @@ import { PassoPrioridades } from '../components/implantacao/PassoPrioridades';
 import { Placar } from '../components/prefeita/Placar';
 import * as store from '../data/implantacaoStore';
 import * as okrs from '../data/okrsLocalStore';
+import { prioridadesParaIa } from '../utils/prioridadesDaPrefeita';
 import type { Acompanhamento, CobrancaIA, Implantacao, LinhaResumo, PropostaOkr } from '../services/metasApi';
 
 const tema = (n: number, extra: object = {}) => ({
@@ -206,12 +207,17 @@ const linha = (extra: Partial<LinhaResumo>): LinhaResumo =>
     situacao: 'NO_RITMO', meses: [], ...extra,
   }) as LinhaResumo;
 
-const placar = (quadro: LinhaResumo[], itens: object[] = []) => {
+const placar = (
+  quadro: LinhaResumo[],
+  itens: object[] = [],
+  implantacao: Implantacao | null = null,
+  onAbrir = () => undefined as void
+) => {
   const resumo = { data: '2027-04-05', quadro, feitos: [], decisoes: [] };
   const acompanhamento = {
     ciclo: '2027', quando: 'SEGUNDA', proximoResumo: '2027-04-12', resumo, itens,
   } as unknown as Acompanhamento;
-  render(<Placar acompanhamento={acompanhamento} resumo={resumo} onAbrir={() => undefined} />);
+  render(<Placar acompanhamento={acompanhamento} resumo={resumo} implantacao={implantacao} onAbrir={onAbrir} />);
 };
 
 test('o placar põe a decisão no assunto dela, no alto, e não inventa ritmo sem medição', () => {
@@ -241,6 +247,56 @@ test('o placar põe a decisão no assunto dela, no alto, e não inventa ritmo se
   expect(within(linhas[0]).getByLabelText('Mês a mês. jan: sem medição')).toBeTruthy();
   expect(linhas[2].textContent).toContain('Sem dado');
   expect(within(linhas[2]).getByLabelText('Caminho até o alvo: sem dado')).toBeTruthy();
+});
+
+test('o pedido de ajuste da Pasta conta como decisão e leva à meta, sem dizer que falta o dado', () => {
+  const onAbrir = vi.fn();
+  const semNumero = {
+    partida: null, medido: null, medidoEm: null, alvo: null, prazo: null, andouPct: null, esperadoPct: null,
+  };
+  const implantacao = dados({
+    prioridades: [
+      {
+        id: 'a', situacao: 'AJUSTE', resposta: { situacao: 'AJUSTE', texto: 'O prazo é curto.', em: '2027-01-08' },
+        termos: {
+          objetivo: 'x', prazo: '2027-12-31', medicao: 'x',
+          alvos: [{ descricao: 'x', de: 66, para: 75, unidade: '%' }],
+        },
+      },
+    ],
+  });
+  const quadro = [linha({ id: 'z', nome: 'Outro' }), linha({ ...semNumero, situacao: 'SEM_CONFIRMACAO' })];
+  placar(quadro, [], implantacao, onAbrir);
+  expect(screen.getByText('decisão espera por você').parentElement?.textContent).toContain('1');
+  const primeira = screen.getAllByRole('listitem')[0];
+  expect(primeira.textContent).toContain('A Pasta pediu ajuste na meta: “O prazo é curto.”');
+  expect(primeira.textContent).toContain('Proposta: de 66% para 75%');
+  expect(primeira.textContent).not.toContain('sem dado');
+  clicar('Rever a meta de Creche');
+  expect(onAbrir).toHaveBeenCalled();
+
+  const acompanhamento = { ciclo: '2027', itens: [], resumo: { quadro } } as unknown as Acompanhamento;
+  const paraIa = prioridadesParaIa(implantacao, acompanhamento);
+  expect(paraIa?.situacao).toContain('já foram escolhidas');
+  expect(paraIa?.situacao).toContain('Creche (Pasta SED): a Pasta pediu ajuste na meta');
+  expect(paraIa?.itens[1]).toBe('Creche (Pasta SED): A Pasta pediu ajuste.');
+});
+
+test('mês medido em outro resultado não aparece como se nada tivesse chegado', () => {
+  placar([
+    linha({
+      medido: null, medidoEm: null, andouPct: null, esperadoPct: null, situacao: 'AGUARDA_MEDICAO',
+      meses: [{ mes: '2027-02', situacao: 'MEDIU' }],
+    }),
+  ]);
+  expect(screen.getByText('A Pasta mediu outro resultado desta meta.')).toBeTruthy();
+  expect(screen.getByText('Falta medir o número do alvo')).toBeTruthy();
+});
+
+test('antes da escolha, a IA sabe quais são os cinco piores e que a lista dela é outra conta', () => {
+  const situacao = prioridadesParaIa(dados({ candidatas: [comPosicao(1, 10), comPosicao(6, 30)] }), null)?.situacao;
+  expect(situacao).toContain('Assunto 6 (Pasta SES); Assunto 1 (Pasta SES)');
+  expect(situacao).toContain('vem de outra conta');
 });
 
 test('na decisão, as perguntas da IA só aparecem quando a prefeita pede', () => {

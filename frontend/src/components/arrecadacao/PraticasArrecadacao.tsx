@@ -8,7 +8,8 @@ import {
 import { fimDoCicloPadrao } from '../../data/okrsLocalStore';
 import { useEstadoMetas } from '../metas/AcessoMetas';
 import { FormularioMeta } from '../metas/FormularioMeta';
-import { andamentoDaMeta, nomeDaInvestigacao, useMetaDoCaso } from './CasosEmGestao';
+import { andamentoDaMeta } from '../metas/andamentoDaMeta';
+import { nomeDaInvestigacao, useMetaDoCaso } from './CasosEmGestao';
 import { RespostaDeclarada } from './RespostaDeclarada';
 import { CARTAO, RodapeFontes, SemResposta } from './comuns';
 
