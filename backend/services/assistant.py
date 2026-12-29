@@ -416,6 +416,40 @@ def _formatar_bloco_proximo_passo_prompt(passo: dict[str, str]) -> str:
     )
 
 
+def _sanitizar_prioridades_da_tela(prioridades: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not isinstance(prioridades, dict):
+        return None
+    titulo = _limpar_texto_curto(prioridades.get("titulo"), 200)
+    itens = _limpar_lista(prioridades.get("itens"), 12, 500)
+    if not titulo or not itens:
+        return None
+    return {"titulo": titulo, "situacao": _limpar_texto_curto(prioridades.get("situacao"), 1500), "itens": itens}
+
+
+def _linhas_prioridades_da_tela(prioridades: dict[str, Any]) -> list[str]:
+    return [
+        f"{prioridades['titulo']}. {prioridades['situacao']}".rstrip(),
+        *(f"{n}. {item}" for n, item in enumerate(prioridades["itens"], start=1)),
+    ]
+
+
+def _formatar_bloco_prioridades_da_tela_prompt(prioridades: dict[str, Any]) -> str:
+    return "\n".join(
+        [
+            "\n\nPrioridades na tela da prefeita, na mesma ordem:",
+            *_linhas_prioridades_da_tela(prioridades),
+            "Como usar:",
+            "- Esta lista é a resposta quando perguntarem pelas prioridades da cidade, por onde começar ou onde focar. "
+            "Siga a ordem e não acrescente outro assunto como prioridade.",
+            "- Se a prefeita perguntar por onde ela começa, diga primeiro o que falta ela fazer, escrito logo após o "
+            "título, e depois a lista.",
+            "- Se forem sugestões, diga que são sugestões e que a escolha é da prefeita.",
+            "- Quadrante (Q1, Q2), 'prioridade máxima' e nota de prioridade dos playbooks não definem a ordem.",
+            "- Em perguntas sobre outros assuntos, não cite a lista.",
+        ]
+    )
+
+
 def _formatar_score_ptbr(score: float | None) -> str:
     if score is None:
         return "null (Sem dados)"
@@ -785,6 +819,7 @@ def _montar_system_prompt(
     com_governanca_ti: bool = False,
     com_arrecadacao: bool = False,
     proximo_passo: dict[str, str] | None = None,
+    prioridades_da_tela: dict[str, Any] | None = None,
 ) -> str:
     base = (
         SYSTEM_PROMPT + PROMPT_MODO_ESPECIALISTA
@@ -802,6 +837,8 @@ def _montar_system_prompt(
         base += PROMPT_GOVERNANCA_TI
     if proximo_passo:
         base += _formatar_bloco_proximo_passo_prompt(proximo_passo)
+    if prioridades_da_tela:
+        base += _formatar_bloco_prioridades_da_tela_prompt(prioridades_da_tela)
     if prioridades_contexto:
         base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
     if okrs_contexto or comparativo_contexto:
@@ -959,6 +996,7 @@ def _chamar_gemini(
     historico: list[dict[str, str]] | None = None,
     cobrancas_contexto: list[str] | None = None,
     proximo_passo: dict[str, str] | None = None,
+    prioridades_da_tela: dict[str, Any] | None = None,
 ) -> str | None:
     modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
     prompt_usuario = (
@@ -983,6 +1021,7 @@ def _chamar_gemini(
                             semaforo_contexto=semaforo_contexto,
                             cobrancas_contexto=cobrancas_contexto,
                             proximo_passo=proximo_passo,
+                            prioridades_da_tela=prioridades_da_tela,
                         )
                     }
                 ],
@@ -1392,6 +1431,7 @@ def responder_pergunta_assistente(
     investigacoes: dict[str, Any] | None = None,
     governanca_ti: dict[str, Any] | None = None,
     proximo_passo: dict[str, Any] | None = None,
+    prioridades_da_tela: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -1403,8 +1443,9 @@ def responder_pergunta_assistente(
     ibge_limpo = _sanitizar_cidade_ibge(cidade_ibge)
     pasta_limpa = _sanitizar_pasta_sigla(pasta_sigla)
     passo_limpo = _sanitizar_proximo_passo(proximo_passo) if pasta_limpa else None
-    # Duas ordens de prioridade se contradizem: com o próximo passo da página, a nota não entra.
-    prioridades_limpas = [] if passo_limpo else _sanitizar_prioridades_contexto(prioridades_contexto)
+    lista_da_tela = None if pasta_limpa else _sanitizar_prioridades_da_tela(prioridades_da_tela)
+    # Duas ordens de prioridade se contradizem: com a da tela, a nota não entra.
+    prioridades_limpas = [] if passo_limpo or lista_da_tela else _sanitizar_prioridades_contexto(prioridades_contexto)
     okrs_limpos = _sanitizar_okrs_contexto(okrs_contexto)
     comparativo_limpo = _sanitizar_comparativo_contexto(comparativo_contexto)
     semaforo_limpo = _sanitizar_semaforo_contexto(semaforo_contexto)
@@ -1460,6 +1501,7 @@ def responder_pergunta_assistente(
             historico=historico_limpo,
             cobrancas_contexto=_limpar_lista(cobrancas_contexto, 12, 1500),
             proximo_passo=passo_limpo,
+            prioridades_da_tela=lista_da_tela,
         )
         if texto_llm:
             texto_llm = tirar_citacoes_sem_ficha(texto_llm)
@@ -1485,6 +1527,8 @@ def responder_pergunta_assistente(
     )
     if passo_limpo:
         resposta_det = f"• Próximo passo da Pasta: {passo_limpo['titulo']}. {passo_limpo['texto']}\n{resposta_det}"
+    if lista_da_tela:
+        resposta_det = "\n".join([*_linhas_prioridades_da_tela(lista_da_tela), resposta_det])
     return {
         "resposta": _avisar_sem_ia(resposta_det, pasta_limpa),
         "modo": "FALLBACK_DETERMINISTICO",

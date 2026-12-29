@@ -6,6 +6,8 @@ import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { useLeituraPastas } from '../hooks/useLeituraPastas';
 import { useAcompanhamento } from '../data/acompanhamentoStore';
+import { useImplantacao } from '../data/implantacaoStore';
+import { prioridadesParaIa } from '../utils/prioridadesDaPrefeita';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { Protecao } from '../components/Protecao';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
@@ -108,7 +110,9 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const indices = useMemo(() => getIndicesCatalogoParaCidade(cidadeAtiva), [cidadeAtiva]);
-  const acompanhada = Boolean(useAcompanhamento()?.resumo);
+  const acompanhamento = useAcompanhamento();
+  const acompanhada = Boolean(acompanhamento?.resumo);
+  const { implantacao } = useImplantacao();
 
   const { dados, loading, baseDeApoio, carregar } = useLeituraPastas();
   const pastas = dados.semaforo_pastas ?? [];
@@ -171,7 +175,10 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         </div>
 
         <Protecao parte="o assistente">
-          <LowPolyAssistant semaforo={baseDeApoio ? undefined : pastas} />
+          <LowPolyAssistant
+            semaforo={baseDeApoio ? undefined : pastas}
+            prioridades={prioridadesParaIa(implantacao, acompanhamento)}
+          />
         </Protecao>
 
         {acompanhada && avisos}

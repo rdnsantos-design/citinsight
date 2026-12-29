@@ -417,6 +417,3 @@ function construirRankingPrioridadeIndicadores(): readonly IndicadorPrioridadeRa
  */
 export const RANKING_PRIORIDADE_INDICADORES: readonly IndicadorPrioridadeRankingItem[] =
   construirRankingPrioridadeIndicadores();
-
-export const TOP_5_PRIORIDADES_CIDADE: readonly IndicadorPrioridadeRankingItem[] =
-  RANKING_PRIORIDADE_INDICADORES.filter((item) => item.scoreFinal !== null).slice(0, 5);

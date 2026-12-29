@@ -12,6 +12,7 @@ import type { Acompanhamento, CandidataPrioridade, LinhaResumo } from '../../ser
 import { FEITO, SITUACAO } from '../acompanhamento/textos';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
 import { comUnidade } from '../metas/CamposMeta';
+import { fraseDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
 import { CARTAO, LINK, SIGLA, TITULO } from './estilos';
 
 const SELO = 'inline-block px-2.5 py-1 text-xs font-semibold rounded-md border text-center';
@@ -33,30 +34,8 @@ const Cabecalho: React.FC<{ titulo: string; subtitulo?: string; acao: string; ao
   </div>
 );
 
-/** O número da cidade e o da cidade do meio, quando os dois são da mesma medida. */
-function fraseDoTema({ indicador, nota }: CandidataPrioridade): string | null {
-  if (indicador) {
-    const numero = comUnidade(indicador.valor, indicador.unidade);
-    const mediana = indicador.comparacao?.mediana;
-    if (mediana != null) {
-      return `${numero}, em ${indicador.ano}. Na cidade do meio, ${comUnidade(
-        mediana,
-        indicador.unidade === '%' ? '%' : null
-      )}.`;
-    }
-    const posicaoDe = !indicador.comparacao && nota?.posicao != null ? nota.medidaMostrada : null;
-    return `${numero}, em ${indicador.ano} (${indicador.nome.toLowerCase()}).${
-      posicaoDe ? ` A posição é de outra medida: ${posicaoDe.toLowerCase()}.` : ''
-    }`;
-  }
-  if (nota?.medido == null) return null;
-  return `${comUnidade(nota.medido, nota.unidade)}${nota.ano ? `, em ${nota.ano}` : ''}.`;
-}
-
 const Sugerida: React.FC<{ tema: CandidataPrioridade }> = ({ tema }) => {
-  const comparacao = tema.indicador?.comparacao;
-  const posicao = comparacao?.posicao ?? tema.nota?.posicao ?? null;
-  const total = comparacao?.total ?? tema.nota?.totalCidades ?? null;
+  const { posicao, total } = posicaoDoTema(tema);
   const frase = fraseDoTema(tema);
   return (
     <li className="py-3.5 flex items-center justify-between gap-4">
