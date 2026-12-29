@@ -78,7 +78,7 @@ class TestCicloOkr(BaseMetasTeste):
                 self.assertIn(item["sentido"], ("maior_melhor", "menor_melhor"))
                 for ficha in [item["ficha"], *(r["ficha"] for r in item["referencias"])]:
                     self.assertIn(ficha, ids | {None})
-        self.assertEqual(self.client.get("/api/v1/metas/indicadores/SEHAB").json(), [])
+        self.assertEqual(self.client.get("/api/v1/metas/indicadores/PGM").json(), [])
 
     def test_comparacao_com_outras_cidades_confere_com_a_planilha(self) -> None:
         with PLANILHA_CLP.open(encoding="utf-8-sig", newline="") as arquivo:

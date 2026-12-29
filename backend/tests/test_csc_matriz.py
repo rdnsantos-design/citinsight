@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import unittest
+from pathlib import Path
 
 from backend.services.csc_matriz import montar_matriz_unificada, montar_resumo_csc
 from backend.services.governanca_seed import SECRETARIAS_JOINVILLE_SEED
 
+NOTAS = Path(__file__).resolve().parents[2] / "docs/knowledge/implantacao/2027-notas.json"
 SIGLAS_OFICIAIS = {item["sigla"] for item in SECRETARIAS_JOINVILLE_SEED}
 
 
@@ -73,6 +76,44 @@ class CscMatrizServiceTest(unittest.TestCase):
                     SIGLAS_OFICIAIS,
                     f"Corresponsável inválido no CSC #{ind['numero']}: {corr}",
                 )
+
+    def test_moradia_no_ips_vem_do_cadastro_unico(self) -> None:
+        """Relatório metodológico do IPS 2026, Anexo I: seis medidas são só do Cadastro Único."""
+        codigos = {
+            "abastecimento_agua_rede",
+            "esgotamento_sanitario_adequado",
+            "coleta_residuos_adequada",
+            "iluminacao_eletrica_adequada",
+            "paredes_adequadas",
+            "piso_adequado",
+        }
+        vistos = set()
+        for tema in montar_matriz_unificada()["temas"]:
+            achados = codigos & {i["codigo"] for i in tema["ips"]}
+            if achados:
+                fontes = {tema["fonte_normalizada"], *tema["fontes_secundarias"]}
+                self.assertIn("CadÚnico / MDS", fontes, tema["tema_id"])
+                self.assertNotIn("IBGE", fontes, tema["tema_id"])
+                vistos |= achados
+        self.assertEqual(vistos, codigos)
+
+        notas = json.loads(NOTAS.read_text("utf-8"))["assuntos"]
+        nomes = {
+            "Abastecimento de Água via Rede de Distribuição",
+            "Esgotamento Sanitário Adequado",
+            "Domicílios com Coleta de Resíduos Adequada",
+            "Domicílios com Iluminação Elétrica Adequada",
+            "Domicílios com Paredes Adequadas",
+            "Domicílios com Pisos Adequados",
+        }
+        conferidos = set()
+        for assunto in notas:
+            for medida in [assunto, *assunto.get("medidas", [])]:
+                nome = medida.get("medidaMostrada") or medida.get("nome")
+                if nome in nomes:
+                    self.assertIn("Cadastro Único", medida["fonte"], nome)
+                    conferidos.add(nome)
+        self.assertEqual(conferidos, nomes)
 
     def test_filtros_csc_por_uf_e_eixo(self) -> None:
         sc = montar_resumo_csc(uf="sc")

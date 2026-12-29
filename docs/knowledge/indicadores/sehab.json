@@ -1,0 +1,214 @@
+[
+  {
+    "id": "sehab-piso-adequado",
+    "arvore": [
+      "ips-piso_adequado"
+    ],
+    "nome": "Famílias de baixa renda com piso adequado em casa",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 96.92,
+    "ano": "2025",
+    "fonte": "IPS Brasil 2026, com dados do Cadastro Único de 2025",
+    "ficha": "SEHAB-01",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 28,
+      "total": 33,
+      "mediana": 98.36,
+      "p80": 99.14,
+      "melhores": [
+        {
+          "cidade": "São José do Rio Preto (SP)",
+          "valor": 99.48
+        },
+        {
+          "cidade": "Campo Grande (MS)",
+          "valor": 99.46
+        },
+        {
+          "cidade": "Natal (RN)",
+          "valor": 99.29
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Cidade do meio entre 33 do mesmo porte, em 2025",
+        "valor": 98.36,
+        "ficha": "SEHAB-02"
+      },
+      {
+        "texto": "Faltam cerca de 1.400 famílias em Joinville, pela conta aproximada do CitInsight",
+        "valor": null,
+        "ficha": "SEHAB-01"
+      },
+      {
+        "texto": "No México, trocar chão de terra por cimento reduziu em 19,6% os parasitas e em 12,8% a diarreia das crianças",
+        "valor": null,
+        "ficha": "SEHAB-16"
+      },
+      {
+        "texto": "O Rio Grande do Sul escolheu um só problema da casa, com obra padronizada e apoio técnico às prefeituras",
+        "valor": null,
+        "ficha": "SEHAB-15"
+      },
+      {
+        "texto": "Joinville já fornece material de construção com desconto a famílias cadastradas",
+        "valor": null,
+        "ficha": "SEHAB-11"
+      },
+      {
+        "texto": "Famílias com até 3 salários mínimos têm direito a projeto e acompanhamento técnico gratuitos",
+        "valor": null,
+        "ficha": "SEHAB-19"
+      }
+    ],
+    "observacao": "Vale só para as famílias do Cadastro Único, e não para todas as casas da cidade: dizer isso sempre. A informação é declarada, sem vistoria, então a primeira ação é visitar as casas e confirmar o problema. O alvo de um ano deve ser modesto: a cidade do meio está a 1,44 ponto. Casa nova e documento do terreno são outros assuntos e não mudam este número. Atualizar o cadastro pode mudar o número sem obra, então a medida do mês conta casas prontas. O Cadastro Habitacional é outra lista, de quem não tem imóvel: não usar como resultado desta meta.",
+    "medida_mensal": {
+      "descricao": "Casas do Cadastro Único com o piso refeito e vistoriado",
+      "unidade": "casas"
+    }
+  },
+  {
+    "id": "sehab-parede-adequada",
+    "arvore": [
+      "ips-paredes_adequadas"
+    ],
+    "nome": "Famílias de baixa renda com paredes adequadas em casa",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 94.05,
+    "ano": "2025",
+    "fonte": "IPS Brasil 2026, com dados do Cadastro Único de 2025",
+    "ficha": "SEHAB-01",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 1,
+      "total": 33,
+      "mediana": 84.88,
+      "p80": 91.3,
+      "melhores": [
+        {
+          "cidade": "Joinville (SC)",
+          "valor": 94.05
+        },
+        {
+          "cidade": "São José do Rio Preto (SP)",
+          "valor": 94.03
+        },
+        {
+          "cidade": "Florianópolis (SC)",
+          "valor": 93.83
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Faltam cerca de 2.800 famílias em Joinville, pela conta aproximada do CitInsight",
+        "valor": null,
+        "ficha": "SEHAB-01"
+      },
+      {
+        "texto": "Joinville tem 10.639 casas de madeira para construção, e a madeira em bom estado conta como adequada",
+        "valor": null,
+        "ficha": "SEHAB-03"
+      },
+      {
+        "texto": "Com o título do terreno, as famílias de um estudo na Argentina melhoraram a qualidade da casa em 37%",
+        "valor": null,
+        "ficha": "SEHAB-17"
+      },
+      {
+        "texto": "Joinville já fornece material de construção com desconto a famílias cadastradas",
+        "valor": null,
+        "ficha": "SEHAB-11"
+      }
+    ],
+    "observacao": "Joinville já é a 1ª entre 33 cidades, e já passou do nível das 20% melhores (91,3%), que não serve de alvo. O alvo precisa ser maior que 94,05% e modesto, como 94,5%. Vale só para as famílias do Cadastro Único e é informação declarada, sem vistoria. Não tratar casa de madeira como problema: em bom estado, ela conta como adequada. O Cadastro Habitacional é outra lista, de quem não tem imóvel: não usar como resultado desta meta.",
+    "medida_mensal": {
+      "descricao": "Casas do Cadastro Único com paredes refeitas e vistoriadas",
+      "unidade": "casas"
+    }
+  },
+  {
+    "id": "sehab-lotes-regularizados",
+    "arvore": [],
+    "nome": "Lotes regularizados no ano",
+    "sentido": "maior_melhor",
+    "unidade": "lotes",
+    "valor": 864,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, 15 de dezembro de 2026",
+    "ficha": "SEHAB-07",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não há a mesma medida para as outras. Em Joinville, foram 1.005 lotes em 2024 e 864 em 2026.",
+    "referencias": [
+      {
+        "texto": "Joinville em 2022, o melhor ano desde 2021",
+        "valor": 1482,
+        "ficha": "SEHAB-07"
+      },
+      {
+        "texto": "Joinville em 2024",
+        "valor": 1005,
+        "ficha": "SEHAB-07"
+      },
+      {
+        "texto": "No bairro Fátima, cerca de 800 proprietários ainda não começaram, e a Justiça exige a regularização",
+        "valor": null,
+        "ficha": "SEHAB-08"
+      },
+      {
+        "texto": "São Paulo conta separado o imóvel regularizado e o documento registrado em cartório",
+        "valor": null,
+        "ficha": "SEHAB-13"
+      },
+      {
+        "texto": "Na regularização de baixa renda, a Prefeitura paga o projeto e a infraestrutura essencial",
+        "valor": null,
+        "ficha": "SEHAB-18"
+      }
+    ],
+    "observacao": "São os certificados entregues pela Prefeitura no ano. Não usar os 6.504 lotes, que são a soma desde 2021, como ponto de partida nem como alvo. O certificado não é a escritura: falta a matrícula no cartório, que é a medida do mês. Falta saber quantos lotes seguem irregulares; levantar isso deve ser uma das primeiras ações. Área de risco e área de preservação dependem de estudo técnico: não prometer. O Cadastro Habitacional é outro assunto: não usar como resultado desta meta.",
+    "medida_mensal": {
+      "descricao": "Matrículas emitidas pelo cartório depois da regularização",
+      "unidade": "matrículas"
+    }
+  },
+  {
+    "id": "sehab-cadastro-valido",
+    "arvore": [],
+    "nome": "Inscrições válidas no Cadastro Habitacional",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 26.1,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, lista de inscritos de 9 de julho de 2026",
+    "ficha": "SEHAB-06",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: cada Prefeitura tem o próprio cadastro. Em julho de 2026, eram 6.046 inscrições válidas entre 23.204.",
+    "referencias": [
+      {
+        "texto": "Eram 6.046 inscrições válidas entre 23.204 inscritos em julho de 2026",
+        "valor": null,
+        "ficha": "SEHAB-06"
+      },
+      {
+        "texto": "A inscrição vale 2 anos, e a família pode validar os dados no aplicativo Joinville Fácil",
+        "valor": null,
+        "ficha": "SEHAB-06"
+      },
+      {
+        "texto": "Os dois residenciais em andamento somam 181 apartamentos",
+        "valor": null,
+        "ficha": "SEHAB-09"
+      }
+    ],
+    "observacao": "Meta de organização, e não de moradia entregue: dizer isso. Quem está sem atualização não pode ser chamado para casa nova. As ações são achar a família por telefone, aplicativo, assistência social e postos de saúde. Quem já resolveu a moradia deve sair da lista com registro do motivo: apagar cadastro só para melhorar o percentual não vale. Não chamar as 6.046 inscrições de déficit habitacional.",
+    "medida_mensal": {
+      "descricao": "Cadastros atualizados pelas famílias",
+      "unidade": "cadastros"
+    }
+  }
+]
