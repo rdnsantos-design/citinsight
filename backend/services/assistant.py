@@ -71,6 +71,10 @@ PROMPT_BIBLIOTECA = (
     "O limite de 120 palavras vale também quando houver mais de uma ficha.\n"
     "- Se as fichas não responderem à pergunta, diga em uma frase o que falta, sem completar com "
     "conhecimento próprio nem com outros assuntos.\n"
+    "- Contratação, reajuste e outras decisões sobre a folha são da prefeita, com a Pasta SGP. Se perguntarem se pode "
+    "ou se vale a pena, não responda sim nem não, e não escreva 'recomendo', 'não recomendo' nem 'o ideal é'. "
+    "Mostre quanto se gasta, o limite e a folga, o que a lei proíbe se passar e o que falta calcular: o custo "
+    "do que se quer contratar em 12 meses e a receita prevista.\n"
     "- Só mencione Pastas e siglas que estejam no contexto."
 )
 

@@ -187,6 +187,8 @@ class TestCitacoes(unittest.TestCase):
         self.assertIn('"fonte": "Notícia do site', material)
         self.assertNotIn("Contexto oficial", material)
         self.assertIn("segundo a imprensa", enviado["system_instruction"]["parts"][0]["text"])
+        # Decisão sobre a folha não é da IA, em nenhuma Pasta.
+        self.assertIn("decisões sobre a folha são da prefeita", enviado["system_instruction"]["parts"][0]["text"])
 
     def test_pasta_sem_biblioteca_continua_igual(self) -> None:
         saida, enviado = self._perguntar("PGM", "Resposta [1].")

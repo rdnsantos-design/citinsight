@@ -222,6 +222,7 @@ DA_IMPRENSA = (
 )
 _CHAMA_DE_OFICIAL = re.compile(r"(dados|registros|números|fontes|informações) oficiais", re.IGNORECASE)
 _CITA_IMPRENSA = re.compile(r"imprensa|notícia|reportage|Aconteceu em Joinville|Chuville|NSC Total", re.IGNORECASE)
+_DECIDE_PELA_PREFEITA = re.compile(r"recomend|o ideal é|aconselh|sugiro", re.IGNORECASE)
 _NUMERO = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -272,6 +273,8 @@ def _avaliar(pasta: str, pergunta: str, esperado: tuple[str, ...] | None) -> tup
     desvio = _FORA_DO_ASSUNTO.search(re.sub(r"\bCLP\b|IEGM", "", resposta) if pasta == "SEFAZ" else resposta)
     if desvio:
         problemas.append("mudou de assunto")
+    if "contratar" in pergunta.lower() and _DECIDE_PELA_PREFEITA.search(resposta):
+        problemas.append("decidiu pela prefeita")
     if pergunta in DA_IMPRENSA:
         if _CHAMA_DE_OFICIAL.search(resposta):
             problemas.append("chamou número da imprensa de oficial")
