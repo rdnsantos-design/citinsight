@@ -1418,7 +1418,7 @@ def overview_governanca_prefeita(
         municipio_ibge=municipio_ibge,
         safra_referencia=safra_referencia,
     )
-    okrs, key_results = _carregar_okrs_e_resultados(db)
+    okrs, key_results = _carregar_okrs_e_resultados(db, municipio_ibge)
 
     benchmark_faixa = _benchmark_da_faixa(db, municipio_ibge, pop_min, pop_max, ano_base)
 
@@ -1551,11 +1551,12 @@ def obter_matriz_impacto_operacional(
 
 
 def _carregar_okrs_e_resultados(
-    db: Session,
+    db: Session, municipio_ibge: str = MUNICIPIO_IBGE_JOINVILLE
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Carrega OKRs e Key Results via ORM parametrizado (somente leitura)."""
-    okrs_rows = db.query(Okr).options(selectinload(Okr.detalhe)).all()
-    krs_rows = db.query(OkrKeyResult).all()
+    da_cidade = Okr.cidade_ibge == municipio_ibge
+    okrs_rows = db.query(Okr).options(selectinload(Okr.detalhe)).filter(da_cidade).all()
+    krs_rows = db.query(OkrKeyResult).join(OkrKeyResult.okr).filter(da_cidade).all()
 
     okrs = [
         {

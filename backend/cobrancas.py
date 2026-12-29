@@ -10,6 +10,7 @@ from pydantic import Field
 from sqlalchemy.orm import Session, selectinload
 
 from .acesso import exigir_leitura_metas
+from .cidade_gestao import cidade_da_gestao
 from .database import get_db
 from .metas import (
     PADRAO_CHAVE,
@@ -17,6 +18,7 @@ from .metas import (
     _buscar_pasta,
     _Contrato,
     _iso,
+    buscar_da_cidade,
     exigir_dado_atual,
     verificar_codigo_metas,
 )
@@ -76,18 +78,21 @@ def _serializar(cobranca: Cobranca) -> dict[str, Any]:
     }
 
 
-def _buscar(db: Session, chave: str) -> Cobranca:
-    cobranca = db.get(Cobranca, chave)
+def _buscar(db: Session, cidade: str, chave: str) -> Cobranca:
+    cobranca = buscar_da_cidade(db, Cobranca, cidade, chave)
     if cobranca is None:
         raise HTTPException(status_code=404, detail="Esta cobrança foi excluída.")
     return cobranca
 
 
 @router.get("")
-def listar_cobrancas(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
+def listar_cobrancas(
+    db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> list[dict[str, Any]]:
     """Todas as cobranças, da mais recente para a mais antiga."""
     itens = (
         db.query(Cobranca)
+        .filter(Cobranca.cidade_ibge == cidade)
         .options(selectinload(Cobranca.mensagens))
         .order_by(Cobranca.criada_em.desc())
         .all()
@@ -97,16 +102,20 @@ def listar_cobrancas(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
 
 @router.put("/{chave}", dependencies=EDICAO)
 def criar_cobranca(
-    dados: CobrancaIn, chave: str = Chave, db: Session = Depends(get_db)
+    dados: CobrancaIn,
+    chave: str = Chave,
+    db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """Registra a cobrança. Repetir o envio devolve a que já foi gravada."""
     pasta = _buscar_pasta(db, dados.pastaSigla)
-    cobranca = db.get(Cobranca, chave)
+    cobranca = buscar_da_cidade(db, Cobranca, cidade, chave)
     if cobranca is None:
-        meta = _buscar_detalhe(db, dados.metaId) if dados.metaId else None
+        meta = _buscar_detalhe(db, cidade, dados.metaId) if dados.metaId else None
         exigir_dado_atual(meta.conteudo.get("indicadorEstrategicoId") if meta else None)
         cobranca = Cobranca(
             chave=chave,
+            cidade_ibge=cidade,
             pasta_sigla=pasta.sigla,
             assunto=dados.assunto,
             meta_chave=dados.metaId,
@@ -120,10 +129,13 @@ def criar_cobranca(
 
 @router.post("/{chave}/mensagens", dependencies=EDICAO)
 def enviar_mensagem(
-    dados: MensagemIn, chave: str = Chave, db: Session = Depends(get_db)
+    dados: MensagemIn,
+    chave: str = Chave,
+    db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """Resposta da Pasta ou nova fala da prefeita, que reabre a cobrança encerrada."""
-    cobranca = _buscar(db, chave)
+    cobranca = _buscar(db, cidade, chave)
     if any(m.chave == dados.id for m in cobranca.mensagens):
         return _serializar(cobranca)
     if dados.autor == "PASTA" and cobranca.encerrada_em:
@@ -140,17 +152,21 @@ def enviar_mensagem(
 
 
 @router.post("/{chave}/encerrar", dependencies=EDICAO)
-def encerrar_cobranca(chave: str = Chave, db: Session = Depends(get_db)) -> dict[str, Any]:
-    cobranca = _buscar(db, chave)
+def encerrar_cobranca(
+    chave: str = Chave, db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, Any]:
+    cobranca = _buscar(db, cidade, chave)
     cobranca.encerrada_em = cobranca.encerrada_em or utc_now()
     db.commit()
     return _serializar(cobranca)
 
 
 @router.delete("/{chave}", dependencies=EDICAO)
-def excluir_cobranca(chave: str = Chave, db: Session = Depends(get_db)) -> dict[str, bool]:
+def excluir_cobranca(
+    chave: str = Chave, db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, bool]:
     """Exclui a cobrança e a conversa. Se já foi excluída, também dá certo."""
-    cobranca = db.get(Cobranca, chave)
+    cobranca = buscar_da_cidade(db, Cobranca, cidade, chave)
     if cobranca is not None:
         db.delete(cobranca)
         db.commit()

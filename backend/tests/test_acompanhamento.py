@@ -114,7 +114,7 @@ class TestAcompanhamento(BaseMetasTeste):
         )
         self.assertEqual(self.client.post(f"{base}/ativar", headers=CABECALHO).status_code, 200)
         with self.Sessao() as db:
-            item = db.get(Implantacao, "2027")
+            item = db.get(Implantacao, ("4209102", "2027"))
             item.ativada_em = datetime.fromisoformat(f"{ativada}T12:00:00+00:00")
             db.commit()
 

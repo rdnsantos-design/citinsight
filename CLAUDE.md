@@ -71,6 +71,8 @@ npm run test:telas   # precisa das dependências do backend e do Chrome
 ## 5. Mapa do código
 
 - `backend/main.py`: rotas da API. `backend/metas.py`: metas compartilhadas. `backend/cobrancas.py`: cobranças da prefeita e respostas das Pastas. `backend/acesso.py`: conferência dos códigos de acesso. `backend/models.py`: tabelas. `backend/database.py`: conexão.
+- `backend/cidade_gestao.py`: a cidade de cada meta, indicador do dia a dia, cobrança, implantação e resumo (`cidade_ibge`). Toda consulta nova a essas tabelas filtra por ela. Sem o parâmetro `cidade_ibge`, vale Joinville; cidade fora de `CIDADES_COM_GESTAO` é recusada, porque as Pastas (`secretarias`) e as prioridades do ano ainda são só de Joinville. As telas não enviam a cidade.
+- `backend/migracoes.py`: ajusta tabelas que já existem, porque `create_all` só cria as que faltam. Roda ao iniciar, em uma transação, e não faz nada com o banco em dia. Coluna nova em tabela existente entra ali, com padrão no banco, para a versão anterior do servidor continuar funcionando.
 - `backend/services/assistant.py`: assistente IA (`POST /api/v1/assistant/chat`).
 - `backend/services/etl/`: coletores e parsers oficiais; `ingestao_lote.py` é o motor de carga em lote.
 - `backend/services/{governanca,governanca_seed,okrs,visao_prefeita,indices,planilhas_indices,matriz_impacto}.py`: governança, OKRs e índices.

@@ -177,9 +177,10 @@ class TestAcoes(BaseMetasTeste):
         self.assertEqual((enviada["situacao"], enviada["enviadaEm"]), ("CONGELADA", None))
         agora = datetime(2027, 7, 5, 9, tzinfo=FUSO_JOINVILLE)
         with self.Sessao() as db:
-            acompanhamento.executar(db, agora)
+            acompanhamento.executar(db, "4209102", agora)
             self.assertEqual(db.query(CobrancaIA).count(), 0)
-            resumo = acompanhamento._ultimo_resumo(db, "2027")
+            implantacao = db.get(Implantacao, ("4209102", "2027"))
+            resumo = acompanhamento._ultimo_resumo(db, implantacao)
             self.assertEqual(resumo.conteudo["quadro"][0]["situacao"], "CONGELADA")
 
 
