@@ -4,7 +4,7 @@ titulo: Nota de transparência da Prefeitura, de 2023 a 2026
 prateleira: diagnostico
 cidade: Joinville (SC)
 periodo: 2023 a 2026
-fonte: Prefeitura de Joinville, notícia da CGM de 11 de novembro de 2026, com o resultado do Programa Nacional de Transparência Pública
+fonte: Prefeitura de Joinville, notícia da CGM de 11 de novembro de 2026, conferida com a planilha oficial da Atricon
 url: https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-e-a-unica-de-santa-catarina-a-alcancar-a-nota-maxima-no-selo-de-qualidade-em-transparencia-publica/
 paginas: notícia completa
 conferido_em: 2026-12-29
@@ -22,6 +22,6 @@ palavras: transparência, selo, Diamante, Ouro, Prata, nota, portal, 100%, nota 
 - Publicar bem não prova que o pedido do cidadão é respondido bem. Esse é outro assunto, na ficha CGM-09.
 
 ## Limites
-- O número de 2026 foi lido na notícia da Prefeitura, e não na planilha oficial da Atricon.
+- Os números de 2023 a 2025 vêm da notícia. O de 2026 foi conferido na [planilha oficial](https://pntp.atricon.org.br/dados-abertos/): 100%, com validação e revisão do Tribunal de Contas.
 - A nota mede o que está publicado no site. Não mede corrupção, qualidade do gasto nem resultado dos serviços.
 - Os critérios mudam de um ano para outro, então a subida não é só melhora do portal.

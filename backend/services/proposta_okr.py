@@ -251,6 +251,10 @@ def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any
     indicador = _buscar_indicador(pasta_sigla, indicador_id)
     if congelado := dado_congelado(indicador_id):
         raise IndicadorCongelado(aviso_congelado(congelado))
+    if indicador["unidade"] == "%" and indicador["sentido"] == "maior_melhor" and indicador["valor"] >= 100:
+        raise PropostaIndisponivel(
+            "Este indicador já está em 100%, o máximo. Para manter o resultado, escreva a meta à mão."
+        )
     fichas = _escolher_fichas(pasta_sigla, indicador)
     medidos = {
         i["id"]: i
