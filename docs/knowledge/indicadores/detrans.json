@@ -66,7 +66,7 @@
         "ficha": "DETRANS-15"
       }
     ],
-    "observacao": "São 76 mortes de moradores em 2025, o mesmo número de 2024. Com a população atual, 10 mortes a menos por ano baixam a taxa em 1,5. O alvo de um ano deve ser modesto: as quedas grandes de outras cidades levaram anos. A conta inclui rodovias, que não são do DETRANS. O DETRANS conta de outro jeito (72 mortes em 2025) e os valores do IPS e do CLP são de outros períodos: não usar nenhum deles como ponto de partida. Não usar as internações por acidente, porque o registro dos hospitais é falho. Número de multas ou de radares não é resultado.",
+    "observacao": "São 76 mortes de moradores em 2025, o mesmo número de 2024. Com a população atual, 10 mortes a menos por ano baixam a taxa em 1,5. O alvo de um ano deve ser modesto: as quedas grandes de outras cidades levaram anos. A conta inclui rodovias, que não são do DETRANS. O DETRANS conta de outro jeito (72 mortes em 2025) e os valores do IPS e do CLP são de outros períodos: não usar nenhum deles como ponto de partida. Não usar as internações por acidente, porque o registro dos hospitais parece incompleto. Número de multas ou de radares não é resultado.",
     "medida_mensal": {
       "descricao": "Mortes no trânsito na cidade, pela contagem do DETRANS",
       "unidade": "mortes"
