@@ -10,11 +10,12 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from backend import main
+from backend import arrecadacao, main
 from backend.database import Base, get_db
 from backend.models import MedicaoIndicador
 from backend.services.governanca_seed import seed_secretarias
 from backend.services.memoria_temporaria import MemoriaTemporaria
+from backend.services.receitas_tributarias import carregar_receitas
 
 ROTA = "/api/v1/governanca/prefeita-overview"
 
@@ -116,6 +117,31 @@ class TestOverviewComMemoria(unittest.TestCase):
             main._executar_pipeline_background("job-inexistente", [], 2025, 2025, 2025, 2025)
         with self._como_no_servidor_publicado():
             self.assertEqual(receita(self._abrir()), antes + 100)
+
+    def test_arrecadacao_da_prefeita_nao_volta_ao_banco(self) -> None:
+        with self.Sessao() as db:
+            carregar_receitas(db)
+
+        def abrir() -> list[dict]:
+            self.consultas.clear()
+            rotas = ("prefeita", "investigacoes")
+            respostas = [self.cliente.get(f"/api/v1/arrecadacao/{rota}") for rota in rotas]
+            self.assertEqual([r.status_code for r in respostas], [200, 200])
+            return [r.json() for r in respostas]
+
+        arrecadacao.memoria_dados.esquecer()
+        self.addCleanup(arrecadacao.memoria_dados.esquecer)
+        sem_memoria = abrir()
+        with self._como_no_servidor_publicado():
+            self.assertEqual(abrir(), sem_memoria)
+            self.assertEqual(abrir(), sem_memoria)
+            # Só os achados da equipe, que mudam a qualquer hora, são lidos de novo.
+            self.assertEqual(len(self.consultas), 1)
+            self.assertIn("arrecadacao_achados", self.consultas[0])
+            with patch.object(main, "SessionLocal", self.Sessao):
+                main._executar_pipeline_background("job-inexistente", [], 2025, 2025, 2025, 2025)
+            abrir()
+            self.assertTrue([c for c in self.consultas if "receitas_tributarias" in c])
 
 
 if __name__ == "__main__":
