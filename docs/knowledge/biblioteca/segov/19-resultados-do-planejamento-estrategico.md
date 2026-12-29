@@ -13,8 +13,8 @@ palavras: planejamento estratégico, plano estratégico, metas da prefeitura, ge
 ---
 
 ## O que a fonte mostra
-- A Prefeitura tem um plano estratégico para 2025 a 2028, e os gestores monitoram 256 indicadores.
-- O relatório publicado traz 18 deles, com meta e resultado de 2025. Em 16, a meta foi cumprida.
+- A Prefeitura tem um plano estratégico para 2025 a 2028.
+- São 256 indicadores monitorados e 18 com resultado publicado. O relatório traz a meta e o resultado de 2025 desses 18. Em 16 deles, a meta foi cumprida.
 - Dois ficaram abaixo: transparência dos canais municipais (96,16%, para meta de 98%) e cobertura da rede de esgoto (54,8%, para meta de 56,3%, com obras em curso).
 - A SEGOV acompanha com as outras Pastas o cumprimento desse planejamento (ficha SEGOV-08).
 

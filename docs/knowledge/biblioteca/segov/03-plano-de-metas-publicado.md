@@ -16,8 +16,8 @@ palavras: plano de metas, publicado, 2025-2028, 2021-2024, gestão atual, relat�
 - A página traz o Plano de Metas 2021-2024 e três relatórios semestrais, todos publicados em 3 de agosto de 2023. O último é de 30 de junho de 2023.
 - Ela diz que o documento é de competência do Gabinete e da Pasta de Governo.
 - O [plano](https://www.joinville.sc.gov.br/wp-content/uploads/2023/08/Plano-de-Metas-da-Gestao-2021-2024-do-Municipio-de-Joinville.pdf) lista ações por tema, em geral sem número, prazo ou Pasta responsável.
-- Na busca feita no site em 29 de dezembro de 2026, não apareceu Plano de Metas 2025-2028 nem relatório semestral depois de junho de 2023. Isso não prova que não existam: podem ter ido à Câmara sem entrar no site.
-- A Prefeitura publicou outro documento da gestão atual: o [relatório de 2025 do planejamento estratégico 2025-2028](https://www.joinville.sc.gov.br/wp-content/uploads/2026/05/Relatorio-de-Resultados-2025-Planejamento-Estrategico-Municipio-de-Joinville.pdf), com metas e resultados (ficha SEGOV-19).
+- O CitInsight procurou no site em 29 de dezembro de 2026 e não encontrou o Plano de Metas 2025-2028 nem relatório semestral depois de junho de 2023. Ele pode estar em outra página ou ter ido só à Câmara.
+- A Prefeitura publicou outro documento da gestão atual: o [relatório de 2025 do planejamento estratégico 2025-2028](https://www.joinville.sc.gov.br/wp-content/uploads/2026/05/Relatorio-de-Resultados-2025-Planejamento-Estrategico-Municipio-de-Joinville.pdf), com o resultado de 18 dos 256 indicadores acompanhados (ficha SEGOV-19).
 
 ## Leitura para Joinville
 - Primeiro passo: a SEGOV e a PGM dizem se o planejamento estratégico vale como o Plano de Metas da Lei Orgânica e se ele foi enviado à Câmara. Se não valer, a PGM diz como regularizar.
