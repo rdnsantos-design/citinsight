@@ -31,7 +31,7 @@ test('erro nas cobranças não derruba a Visão da Prefeita', async () => {
   render(<App />);
   expect(await screen.findByText('Não foi possível mostrar as cobranças')).toBeTruthy();
   expect(menu().getByText('Arrecadação')).toBeTruthy();
-  expect(screen.getByText(/Como estão as 25 Pastas/)).toBeTruthy();
+  expect(screen.getByText(/Como estão as 24 Pastas/)).toBeTruthy();
 });
 
 test('sem servidor, as edições anteriores do IPS continuam disponíveis', async () => {

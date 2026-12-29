@@ -46,7 +46,7 @@ COMPONENTES_IPS: list[dict[str, str]] = [
 ]
 
 # Catálogo canônico completo dos 57 indicadores ativos no IPS Brasil 2026 + 1 histórico (2024: Trabalho Infantil).
-# Todas as siglas de Pastas pertencem às 25 Pastas oficiais de Joinville (21 Diretas + 4 Indiretas).
+# Todas as siglas de Pastas pertencem às 24 Pastas oficiais de Joinville (21 Diretas + 3 Indiretas).
 CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
     # 1. Nutrição e Cuidados Médicos Básicos
     {
@@ -57,7 +57,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "maior_melhor",
         "unidade": "%",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ"],
+        "pastas_corresponsaveis": [],
         "sobreposicao_indices": ["CSC", "ISO37120", "IGMA", "IEGM"],
         "aliases": ["Cobertura Vacinal (Poliomielite)", "Cobertura Vacinal (poliomielite)"],
         "ativo_2026": True,
@@ -70,7 +70,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "menor_melhor",
         "unidade": "por 100 mil hab.",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ"],
+        "pastas_corresponsaveis": [],
         "sobreposicao_indices": ["IGMA", "IEGM"],
         "aliases": ["Hospitalizações por Condições Sensíveis à Atenção Primária"],
         "ativo_2026": True,
@@ -83,7 +83,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "menor_melhor",
         "unidade": "por 100 mil hab.",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ"],
+        "pastas_corresponsaveis": [],
         "sobreposicao_indices": ["IGMA"],
         "aliases": ["Mortalidade Ajustada por Condições Sensíveis à Atenção Primária"],
         "ativo_2026": True,
@@ -96,7 +96,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "menor_melhor",
         "unidade": "por 1.000 NV",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ", "SAS"],
+        "pastas_corresponsaveis": ["SAS"],
         "sobreposicao_indices": ["CSC", "ISO37120", "IGMA", "REMF"],
         "aliases": ["Mortalidade Infantil até 5 Anos", "Mortalidade Infantil até 5 anos"],
         "ativo_2026": True,
@@ -430,7 +430,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "maior_melhor",
         "unidade": "anos",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ"],
+        "pastas_corresponsaveis": [],
         "sobreposicao_indices": ["ISO37120"],
         "aliases": ["Expectativa de Vida", "Expectativa de Vida "],
         "ativo_2026": True,
@@ -443,7 +443,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "menor_melhor",
         "unidade": "por 100 mil hab.",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ", "SEPROT"],
+        "pastas_corresponsaveis": ["SEPROT"],
         "sobreposicao_indices": [],
         "aliases": ["Mortalidade entre 15 e 50 anos"],
         "ativo_2026": True,
@@ -456,7 +456,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "menor_melhor",
         "unidade": "por 100 mil hab.",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ", "SESPORTE"],
+        "pastas_corresponsaveis": ["SESPORTE"],
         "sobreposicao_indices": [],
         "aliases": [
             "Mortalidade por Doenças Crônicas Não Transmissíveis",
@@ -486,7 +486,7 @@ CATALOGO_INDICADORES_IPS: list[dict[str, Any]] = [
         "polaridade": "menor_melhor",
         "unidade": "por 100 mil hab.",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["SAS", "HMSJ"],
+        "pastas_corresponsaveis": ["SAS"],
         "sobreposicao_indices": ["CSC", "ISO37120"],
         "aliases": ["Suicídios"],
         "ativo_2026": True,
@@ -864,7 +864,7 @@ DIMENSOES_IEGM: list[dict[str, Any]] = [
         "codigo": "i-Saúde",
         "nome": "Saúde",
         "pasta_principal": "SES",
-        "pastas_corresponsaveis": ["HMSJ"],
+        "pastas_corresponsaveis": [],
     },
     {
         "codigo": "i-Plan",

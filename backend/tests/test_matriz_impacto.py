@@ -165,7 +165,7 @@ class TestMatrizImpactoLogica(unittest.TestCase):
         self.assertEqual(ideb_iniciais["score_prioridade"], 0.0)
         self.assertFalse(ideb_iniciais["destaque_destravamento"])
 
-        # Todas as pastas do seed pertencem ao catálogo oficial de 25 pastas de Joinville
+        # Todas as pastas do seed pertencem ao catálogo oficial de 24 pastas de Joinville
         siglas_oficiais = {s["sigla"] for s in SECRETARIAS_JOINVILLE_SEED}
         for item in itens:
             self.assertIn(item["pasta_sigla"], siglas_oficiais)

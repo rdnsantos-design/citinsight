@@ -586,13 +586,13 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               </div>
             </div>
 
-            {/* 9 Pastas Contempladas × Card de Cegueira Operacional (16 Pastas fora do escopo) */}
+            {/* 9 Pastas Contempladas × Card de Cegueira Operacional (15 Pastas fora do escopo) */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
               {/* Tabela das 9 Pastas contempladas */}
               <div className="xl:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
                 <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-                    Perguntas FEPESE por Pasta Contemplada (9 de 25 Pastas)
+                    Perguntas FEPESE por Pasta Contemplada (9 de 24 Pastas)
                   </h3>
                   <span className="text-[11px] font-mono text-slate-500 tabular-nums">
                     417 perguntas
@@ -661,7 +661,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 </div>
               </div>
 
-              {/* Card de Destaque: Cegueira Operacional (16 Pastas fora do escopo FEPESE) */}
+              {/* Card de Destaque: Cegueira Operacional (15 Pastas fora do escopo FEPESE) */}
               <div className="xl:col-span-5 bg-rose-50/40 border border-rose-200 rounded-xl p-4 flex flex-col justify-between gap-3">
                 <div className="space-y-3">
                   <div className="flex items-start gap-2.5">

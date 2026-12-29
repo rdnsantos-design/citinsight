@@ -273,7 +273,7 @@ interface ClassificacaoFepeseIndicador {
 /**
  * Classificação auditável dos indicadores oficiais contra o escopo real da FEPESE
  * (Joinville 360 — PDF 22/12/2026: 141 perguntas prontas, 11 no banco e 265 em backlog em 9 Pastas).
- * Indicadores fora desta tabela (incluindo todas as 16 Pastas fora do escopo como CAJ, SAMA, SITEC,
+ * Indicadores fora desta tabela (incluindo todas as 15 Pastas fora do escopo como CAJ, SAMA, SITEC,
  * SEPUR, SEHAB, SEINFRA e as lacunas de resultado de SES) recebem explicitamente status INEXISTENTE.
  */
 const CLASSIFICACAO_FEPESE_POR_INDICADOR: Readonly<
@@ -799,8 +799,8 @@ export interface ItemCegueiraOperacional {
 export const PANORAMA_FEPESE_REAL = {
   titulo: 'Panorama Real da FEPESE (Joinville 360 — PDF 22/12/2026)',
   pastasContempladas: 9,
-  totalPastas: 25,
-  pastasForaEscopo: 16,
+  totalPastas: 24,
+  pastasForaEscopo: 15,
   diretorias: 25,
   totalPerguntas: 417,
   prontas: 141,

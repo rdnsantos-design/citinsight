@@ -365,7 +365,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
               onChange={(e) => setSiglaFiltro(e.target.value)}
               className="max-w-full px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
             >
-              <option value="">Todas as 25 Pastas</option>
+              <option value="">Todas as 24 Pastas</option>
               {PASTAS_JOINVILLE_CATALOGO.map((p) => (
                 <option key={p.sigla} value={p.sigla}>
                   {p.sigla} — {p.nome}
@@ -405,7 +405,7 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
         </div>
       </div>
 
-      {/* Aba 1: Matriz das 25 Pastas */}
+      {/* Aba 1: Matriz das 24 Pastas */}
       {abaAtiva === 'matriz' ? (
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {matrizFiltrada.map((pasta) => {

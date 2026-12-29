@@ -2611,9 +2611,7 @@
         "unidade": "leitos/100 mil hab.",
         "valorReferencia": "500",
         "pastaPrincipal": "SES",
-        "pastasCorresponsaveis": [
-          "HMSJ"
-        ],
+        "pastasCorresponsaveis": [],
         "temaCanonicoId": "capacidade_assistencial_saude"
       },
       {
@@ -2630,7 +2628,6 @@
         "valorReferencia": "630",
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "HMSJ",
           "SGP"
         ],
         "temaCanonicoId": "capacidade_assistencial_saude"
@@ -2648,9 +2645,7 @@
         "unidade": "%",
         "valorReferencia": "100",
         "pastaPrincipal": "SES",
-        "pastasCorresponsaveis": [
-          "HMSJ"
-        ],
+        "pastasCorresponsaveis": [],
         "temaCanonicoId": "imunizacao_cobertura_vacinal"
       },
       {
@@ -2667,7 +2662,6 @@
         "valorReferencia": "0,0",
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "HMSJ",
           "CAJ"
         ],
         "temaCanonicoId": "mortalidade_infantil_materna"
@@ -2686,7 +2680,6 @@
         "valorReferencia": "500",
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "HMSJ",
           "SGP"
         ],
         "temaCanonicoId": "capacidade_assistencial_saude"
@@ -2761,8 +2754,7 @@
         "valorReferencia": "100",
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "SITEC",
-          "HMSJ"
+          "SITEC"
         ],
         "temaCanonicoId": "saude_digital_prontuario_ti"
       },
@@ -3403,7 +3395,6 @@
         ],
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "HMSJ",
           "CAJ"
         ],
         "ips": [
@@ -3559,9 +3550,7 @@
           "TCE-SC / IRB"
         ],
         "pastaPrincipal": "SES",
-        "pastasCorresponsaveis": [
-          "HMSJ"
-        ],
+        "pastasCorresponsaveis": [],
         "ips": [
           {
             "codigo": "cobertura_vacinal_polio",
@@ -3754,7 +3743,6 @@
         ],
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "HMSJ",
           "SGP"
         ],
         "ips": [],
@@ -4427,8 +4415,7 @@
         ],
         "pastaPrincipal": "SES",
         "pastasCorresponsaveis": [
-          "SITEC",
-          "HMSJ"
+          "SITEC"
         ],
         "ips": [],
         "iegm": [
@@ -4644,9 +4631,7 @@
           "IBGE"
         ],
         "pastaPrincipal": "SES",
-        "pastasCorresponsaveis": [
-          "HMSJ"
-        ],
+        "pastasCorresponsaveis": [],
         "ips": [
           {
             "codigo": "consumo_ultraprocessados",
@@ -5411,13 +5396,6 @@
         "pasta": "SEPUR",
         "temasPrincipais": 0,
         "temasCorresponsavel": 7,
-        "temasMultiIndice": 0,
-        "totalIndicadoresBrutos": 0
-      },
-      {
-        "pasta": "HMSJ",
-        "temasPrincipais": 0,
-        "temasCorresponsavel": 5,
         "temasMultiIndice": 0,
         "totalIndicadoresBrutos": 0
       },

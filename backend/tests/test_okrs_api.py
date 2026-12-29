@@ -131,7 +131,7 @@ def _ler_dados_sqlite(
 
 
 class TestOkrsReadOnlyContrato(unittest.TestCase):
-    """Valida modelos, rotas GET somente leitura, estado vazio transparente e matriz de 25 secretarias."""
+    """Valida modelos, rotas GET somente leitura, estado vazio transparente e matriz de 24 secretarias."""
 
     def test_modelos_e_rotas_okrs_sao_exclusivamente_get_sem_seed_ficticio(self) -> None:
         models_src = pathlib.Path("backend/models.py").read_text(encoding="utf-8")
@@ -176,15 +176,15 @@ class TestOkrsReadOnlyContrato(unittest.TestCase):
             self.assertEqual(montar_lista_okrs(secretarias, okrs, key_results), [])
 
             matriz = montar_matriz_okrs(secretarias, okrs, key_results)
-            self.assertEqual(matriz["totais"]["total_secretarias_ativas"], 25)
+            self.assertEqual(matriz["totais"]["total_secretarias_ativas"], 24)
             self.assertEqual(matriz["totais"]["direta"], 21)
-            self.assertEqual(matriz["totais"]["indireta"], 4)
+            self.assertEqual(matriz["totais"]["indireta"], 3)
             self.assertEqual(matriz["totais"]["secretarias_com_okrs"], 0)
-            self.assertEqual(matriz["totais"]["secretarias_sem_okrs"], 25)
+            self.assertEqual(matriz["totais"]["secretarias_sem_okrs"], 24)
             self.assertEqual(matriz["totais"]["total_okrs"], 0)
             self.assertEqual(matriz["totais"]["total_key_results"], 0)
-            self.assertEqual(len(matriz["secretarias"]), 25)
-            self.assertEqual(len(matriz["secretarias_sem_okrs"]), 25)
+            self.assertEqual(len(matriz["secretarias"]), 24)
+            self.assertEqual(len(matriz["secretarias_sem_okrs"]), 24)
         finally:
             conn.close()
 
@@ -250,8 +250,8 @@ class TestOkrsReadOnlyContrato(unittest.TestCase):
 
             matriz = montar_matriz_okrs(secretarias, okrs, key_results, ciclo_referencia="2026")
             self.assertEqual(matriz["totais"]["secretarias_com_okrs"], 1)
-            self.assertEqual(matriz["totais"]["secretarias_sem_okrs"], 24)
-            self.assertEqual(len(matriz["secretarias_sem_okrs"]), 24)
+            self.assertEqual(matriz["totais"]["secretarias_sem_okrs"], 23)
+            self.assertEqual(len(matriz["secretarias_sem_okrs"]), 23)
         finally:
             conn.close()
 
@@ -299,16 +299,16 @@ class TestOkrsEndpointsFastAPI(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.json(), [])
 
-    def test_get_okrs_matriz_retorna_200_com_25_secretarias_e_lacunas(self) -> None:
+    def test_get_okrs_matriz_retorna_200_com_24_secretarias_e_lacunas(self) -> None:
         resp = self.client.get("/api/v1/okrs/matriz")
         self.assertEqual(resp.status_code, 200)
         body = resp.json()
-        self.assertEqual(body["totais"]["total_secretarias_ativas"], 25)
+        self.assertEqual(body["totais"]["total_secretarias_ativas"], 24)
         self.assertEqual(body["totais"]["direta"], 21)
-        self.assertEqual(body["totais"]["indireta"], 4)
-        self.assertEqual(body["totais"]["secretarias_sem_okrs"], 25)
-        self.assertEqual(len(body["secretarias"]), 25)
-        self.assertEqual(len(body["secretarias_sem_okrs"]), 25)
+        self.assertEqual(body["totais"]["indireta"], 3)
+        self.assertEqual(body["totais"]["secretarias_sem_okrs"], 24)
+        self.assertEqual(len(body["secretarias"]), 24)
+        self.assertEqual(len(body["secretarias_sem_okrs"]), 24)
 
 
 if __name__ == "__main__":

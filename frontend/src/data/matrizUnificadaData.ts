@@ -120,7 +120,7 @@ const TEMA_METADADOS: Record<string, TemaMeta> = {
     macroArea: 'Saúde e Bem-Estar',
     fontePrimaria: 'Ministério da Saúde',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ'],
+    pastasCorresponsaveis: [],
     alavancagemNota: 'Base SI-PNI / Ministério da Saúde impacta IPS, CSC (ISO 37123) e dimensão i-Saúde do IEGM.',
   },
   mortalidade_infantil_materna: {
@@ -128,7 +128,7 @@ const TEMA_METADADOS: Record<string, TemaMeta> = {
     macroArea: 'Saúde e Bem-Estar',
     fontePrimaria: 'DataSUS',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ', 'CAJ'],
+    pastasCorresponsaveis: ['CAJ'],
     alavancagemNota: 'DataSUS (SIM/SINASC/SIH) alimenta mortalidade infantil e CSAP no IPS, CSC e i-Saúde.',
   },
   qualidade_educacao_ideb: {
@@ -298,7 +298,7 @@ const TEMA_METADADOS: Record<string, TemaMeta> = {
     macroArea: 'Saúde e Bem-Estar',
     fontePrimaria: 'Ministério da Saúde',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['SITEC', 'HMSJ'],
+    pastasCorresponsaveis: ['SITEC'],
     alavancagemNota: 'Prontuário eletrônico (CSC) cruza diretamente com i-Saúde e i-GovTI no IEGM.',
   },
   conectividade_tecnologia_escolar: {
@@ -330,7 +330,7 @@ const TEMA_METADADOS: Record<string, TemaMeta> = {
     macroArea: 'Saúde e Bem-Estar',
     fontePrimaria: 'DataSUS',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ', 'SGP'],
+    pastasCorresponsaveis: ['SGP'],
     alavancagemNota: 'CNES/DataSUS (3 indicadores CSC) diretamente monitorado pela rede SUS no i-Saúde.',
   },
   drenagem_inundacoes_urbanas: {
@@ -452,7 +452,7 @@ const TEMA_METADADOS: Record<string, TemaMeta> = {
     macroArea: 'Saúde e Bem-Estar',
     fontePrimaria: 'DataSUS',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ'],
+    pastasCorresponsaveis: [],
     alavancagemNota: 'Bloco epidemiológico e nutricional (DataSUS/SISVAN) exclusivo do IPS Brasil.',
   },
   gravidez_adolescencia: {

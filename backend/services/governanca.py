@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .benchmark import INDICADORES_PUBLICOS_META
+from .governanca_seed import PASTAS_RETIRADAS
 from .indices import CATALOGO_INDICADORES_CANONICOS, ORDEM_INDICES_OFICIAIS
 
 MUNICIPIO_IBGE_JOINVILLE = "4209102"
@@ -20,14 +21,14 @@ _META_CANONICOS_POR_CODIGO: dict[str, dict[str, Any]] = {
 
 
 def _normalizar_corresponsaveis(bruto: Any) -> list[str]:
-    """Normaliza a lista JSON de siglas corresponsáveis em maiúsculas sem duplicatas."""
+    """Normaliza a lista JSON de siglas corresponsáveis em maiúsculas, sem duplicatas nem Pastas retiradas."""
     if not isinstance(bruto, list):
         return []
     saida: list[str] = []
     vistos: set[str] = set()
     for item in bruto:
         sigla = str(item).strip().upper()
-        if sigla and sigla not in vistos:
+        if sigla and sigla not in vistos and sigla not in PASTAS_RETIRADAS:
             vistos.add(sigla)
             saida.append(sigla)
     return saida
@@ -127,7 +128,7 @@ def montar_detalhe_secretaria(
         (s for s in secretarias if str(s["sigla"]).strip().upper() == sigla_alvo),
         None,
     )
-    if alvo is None:
+    if alvo is None or not bool(alvo.get("ativa", True)):
         return None
 
     alvo_id = int(alvo["id"])

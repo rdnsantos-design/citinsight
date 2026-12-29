@@ -1,7 +1,7 @@
-"""Serviço executivo da Visão da Prefeita (Semáforo das 25 Pastas e Top 5 Cobranças da Semana).
+"""Serviço executivo da Visão da Prefeita (Semáforo das 24 Pastas e Top 5 Cobranças da Semana).
 
 Consolida exclusivamente dados reais já existentes no CitInsight:
-- Cadastro das 25 Pastas (Administração Direta e Indireta de Joinville)
+- Cadastro das 24 Pastas (Administração Direta e Indireta de Joinville)
 - Vínculos de governança (indicador_governanca)
 - OKRs e Key Results (okrs / okr_key_results)
 - Benchmarking e Gap para o Alvo (Mediana P50 / Top 20% P80)
@@ -234,7 +234,7 @@ def montar_painel_visao_prefeita(
     hoje: date | None = None,
     usar_indicadores_com_fonte: bool = False,
 ) -> dict[str, Any]:
-    """Monta os blocos executivos da Visão da Prefeita: resumo, semáforo das 25 pastas e Top 5.
+    """Monta os blocos executivos da Visão da Prefeita: resumo, semáforo das 24 pastas e Top 5.
 
     `usar_indicadores_com_fonte` soma os indicadores de docs/knowledge/indicadores. Eles só valem
     para Joinville comparada às cidades de 500 mil a 1 milhão de habitantes.
