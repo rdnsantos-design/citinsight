@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Building2, FileText, RefreshCw } from 'lucide-react';
-import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
+import { buscarAoConectar } from '../utils/buscarAoConectar';
 import { AvisoServidor } from '../components/AvisoServidor';
 import { Protecao } from '../components/Protecao';
 import {
@@ -132,7 +132,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
     });
   }, []);
 
-  const carregarGovernanca = useCallback(async () => {
+  const carregarGovernanca = useCallback(async (): Promise<boolean> => {
     setLoading(true);
     setErroMatriz(null);
     try {
@@ -154,16 +154,13 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
       } else {
         setBenchmarkFaixa(null);
       }
+      return matrizRes.status === 'fulfilled' && benchRes.status === 'fulfilled';
     } finally {
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => {
-    void carregarGovernanca();
-    window.addEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
-    return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
-  }, [carregarGovernanca]);
+  useEffect(() => buscarAoConectar(carregarGovernanca), [carregarGovernanca]);
 
   const alavancasFiltradas = useMemo(() => {
     const itens = matrizImpacto?.itens ?? [];
