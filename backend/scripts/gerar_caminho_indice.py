@@ -2,7 +2,8 @@
 
     python3 -m backend.scripts.gerar_caminho_indice
 
-Lê backend/data/fepese_ligacoes.json e as prioridades do ano. Grava dois arquivos em frontend/src/data:
+Lê backend/data/fepese_ligacoes.json, as nossas propostas de indicador (propostasDeIndicadores.json, em
+frontend/src/data) e as prioridades do ano. Grava dois arquivos em frontend/src/data:
 caminhoDoIndice.json (as duas telas) e coberturaFepese.json (a situação de cada indicador na página da Pasta).
 Rodar de novo quando mudar uma ligação, uma nota ou um número: um teste confere se os arquivos estão em dia.
 """
@@ -24,6 +25,7 @@ NOTAS = INDICADORES_DIR.parent / "implantacao" / f"{CICLO}-notas.json"
 TELAS = DADOS.parents[1] / "frontend" / "src" / "data"
 SAIDA_CAMINHO = TELAS / "caminhoDoIndice.json"
 SAIDA_COBERTURA = TELAS / "coberturaFepese.json"
+PROPOSTAS = TELAS / "propostasDeIndicadores.json"
 
 # Da melhor situação para a pior.
 SITUACOES = ("PRONTO", "DEFINIDO", "MAPEADO")
@@ -52,6 +54,11 @@ def _medida(candidata: dict[str, Any], nota: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _frase(texto: str) -> str:
+    """O nome do indicador no meio da frase, sem mexer em sigla."""
+    return texto[0].lower() + texto[1:]
+
+
 def montar() -> tuple[dict[str, Any], dict[str, Any]]:
     ligacoes = json.loads(LIGACOES.read_text(encoding="utf-8"))
     perguntas = ligacoes["perguntas"]
@@ -68,6 +75,11 @@ def montar() -> tuple[dict[str, Any], dict[str, Any]]:
     candidatas = listar_candidatas(CICLO)
     fichas = {(c["pasta"], c["assunto"]): c["id"] for c in ler_complementos(CICLO) if c.get("assunto")}
 
+    propostas = {
+        (p["pasta"], p["assunto"]): p
+        for p in json.loads(PROPOSTAS.read_text(encoding="utf-8"))["assuntos"]
+    }
+
     assuntos, cobertura = [], {}
     for ligacao in ligacoes["assuntos"]:
         chave = (ligacao["pasta"], ligacao["assunto"])
@@ -79,6 +91,8 @@ def montar() -> tuple[dict[str, Any], dict[str, Any]]:
             key=lambda c: (SITUACOES.index(perguntas[c]["situacao"]), c not in ligacao["mede"]),
         )
         situacao = perguntas[ordem[0]]["situacao"] if ordem else SEM_OPERACIONAL
+        proposta = {} if ordem else propostas[chave]
+        sugestao = proposta.get("indicador")
         assuntos.append(
             {
                 "id": candidata["id"],
@@ -92,7 +106,8 @@ def montar() -> tuple[dict[str, Any], dict[str, Any]]:
                 "mede": [c for c in ordem if c in ligacao["mede"]],
                 "perguntas": ordem,
                 "medicao": candidata["medicao"],
-                "sugestao": ligacao["sugestao"],
+                "sugestao": _frase(sugestao) if sugestao else None,
+                "motivo": proposta.get("motivo"),
                 "indicadorId": candidata["indicador"] and candidata["indicador"]["id"],
             }
         )

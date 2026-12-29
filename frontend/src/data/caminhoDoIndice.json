@@ -994,7 +994,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "População com coleta de esgoto por rede, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os imóveis ligados à rede.",
-   "sugestao": "Imóveis ligados à rede de esgoto no mês",
+   "sugestao": "imóveis ligados à rede de esgoto no mês",
+   "motivo": null,
    "indicadorId": "caj-coleta-esgoto"
   },
   {
@@ -1027,6 +1028,7 @@
    ],
    "medicao": "Edificações em risco alto ou muito alto, pelo mapeamento municipal, sempre com o mesmo método. O percentual da população só muda quando sai novo levantamento federal.",
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "seprot-populacao-alto-risco"
   },
   {
@@ -1054,6 +1056,7 @@
    ],
    "medicao": "Famílias em situação de rua no Cadastro Único, uma vez por mês, junto com as pessoas que saíram da rua para uma moradia e continuaram nela.",
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "sas-situacao-de-rua"
   },
   {
@@ -1077,7 +1080,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Percentual do IPS, uma vez por ano, só com as famílias do Cadastro Único, e, todo mês, as casas com o piso refeito e vistoriado.",
-   "sugestao": null,
+   "sugestao": "casas do Cadastro Único com o piso refeito e vistoriado",
+   "motivo": null,
    "indicadorId": "sehab-piso-adequado"
   },
   {
@@ -1105,6 +1109,7 @@
    "perguntas": [],
    "medicao": "População atendida pela rede de água, pelo SINISA, uma vez por ano.",
    "sugestao": null,
+   "motivo": "Quase resolvido: 97,9% da população em 2025. Quem falta está na área rural, e o plano de saneamento prevê o início das obras em 2029.",
    "indicadorId": "caj-atendimento-agua"
   },
   {
@@ -1128,7 +1133,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Nota da Prefeitura no Programa Nacional de Transparência Pública, uma vez por ano, e, todo mês, o número de informações atrasadas no portal.",
-   "sugestao": null,
+   "sugestao": "informações atrasadas no portal",
+   "motivo": null,
    "indicadorId": "cgm-transparencia"
   },
   {
@@ -1152,7 +1158,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Moradias do Cadastro Único com energia e medidor próprio, uma vez por mês, pelo próprio cadastro.",
-   "sugestao": "Moradias do Cadastro Único com energia e medidor próprio, todo mês",
+   "sugestao": "moradias do Cadastro Único com energia e medidor próprio",
+   "motivo": null,
    "indicadorId": "seinfra-energia-com-medidor"
   },
   {
@@ -1177,7 +1184,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Taxa anual do DataSUS e, uma vez por mês, pessoas contatadas pela rede de saúde depois do atendimento de urgência.",
-   "sugestao": "Pessoas contatadas pela rede depois do atendimento de urgência, todo mês",
+   "sugestao": "pessoas contatadas pela rede depois do atendimento de urgência",
+   "motivo": null,
    "indicadorId": "ses-mortalidade-suicidio"
   },
   {
@@ -1201,7 +1209,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Adultos com peso e altura registrados na atenção primária e parte deles com obesidade, por mês",
+   "sugestao": "pessoas com peso e altura registrados na atenção primária",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1232,6 +1241,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "sde-tempo-abrir-empresa"
   },
   {
@@ -1259,6 +1269,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1290,6 +1301,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "sde-emprego-formal"
   },
   {
@@ -1323,6 +1335,7 @@
    ],
    "medicao": "Taxa anual do DataSUS, que só fica final no fim do ano seguinte, e, uma vez por mês, as mortes na cidade pela contagem do DETRANS, sempre com a mesma regra.",
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "detrans-mortes-transito"
   },
   {
@@ -1354,6 +1367,7 @@
    ],
    "medicao": "Cobertura média das vacinas infantis, uma vez por mês, pelo registro da Pasta SES, sempre com a mesma lista de vacinas.",
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "ses-cobertura-vacinal"
   },
   {
@@ -1378,6 +1392,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O salário é definido pelas empresas. A Prefeitura ajuda com qualificação e vagas, que já têm perguntas da FEPESE.",
    "indicadorId": null
   },
   {
@@ -1402,6 +1417,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A rede é das operadoras. A Prefeitura só licencia antenas, e isso já está na proposta da área sem sinal.",
    "indicadorId": null
   },
   {
@@ -1433,6 +1449,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1456,7 +1473,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Licenças de antena pedidas, emitidas e tempo de análise, por mês",
+   "sugestao": "pontos sem sinal mapeados que passaram a ter cobertura",
+   "motivo": null,
    "indicadorId": "sitec-area-sem-sinal"
   },
   {
@@ -1487,6 +1505,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1512,7 +1531,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Esgoto tratado sobre a água consumida",
+   "sugestao": "esgoto tratado sobre a água consumida",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1545,6 +1565,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1574,6 +1595,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1599,6 +1621,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A fiscalização é dividida com o Estado e a União.",
    "indicadorId": null
   },
   {
@@ -1627,6 +1650,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1655,6 +1679,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1679,6 +1704,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A oferta é federal, estadual e particular.",
    "indicadorId": null
   },
   {
@@ -1703,6 +1729,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende do clima, do Estado e dos donos das áreas.",
    "indicadorId": null
   },
   {
@@ -1747,6 +1774,7 @@
    ],
    "medicao": "Contagem da Pasta SED, uma vez por mês, sempre pelo mesmo critério.",
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "sed-fila-creche"
   },
   {
@@ -1770,7 +1798,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Famílias triadas para insegurança alimentar e famílias atendidas, por mês",
+   "sugestao": "famílias em risco de falta de comida com encaminhamento feito",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1794,7 +1823,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "mortes de mulheres em idade fértil investigadas no prazo",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1818,7 +1848,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Equipamentos abertos e público atendido, por mês",
+   "sugestao": "visitas do mês nos museus, por museu",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1843,6 +1874,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Conta linhas contratadas pelos moradores.",
    "indicadorId": null
   },
   {
@@ -1872,6 +1904,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1905,6 +1938,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1933,6 +1967,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1966,6 +2001,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -1993,6 +2029,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Resolvido: 100% pelo SINISA em 2024. O IPS mostra 97,3%, só entre famílias do Cadastro Único.",
    "indicadorId": null
   },
   {
@@ -2019,6 +2056,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Conta linhas contratadas pelos moradores.",
    "indicadorId": null
   },
   {
@@ -2045,7 +2083,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "recém-nascidos com a primeira consulta até 30 dias",
+   "motivo": null,
    "indicadorId": "ses-mortalidade-ate-5-anos"
   },
   {
@@ -2070,6 +2109,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende de empresas, universidades e centros de pesquisa.",
    "indicadorId": null
   },
   {
@@ -2093,7 +2133,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Programas em funcionamento e pessoas atendidas, por mês",
+   "sugestao": "programas de direitos humanos em funcionamento e com atendimento registrado",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2122,6 +2163,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2150,6 +2192,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2174,6 +2217,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A expansão é das operadoras. A parte da Prefeitura está na proposta da área sem sinal.",
    "indicadorId": null
   },
   {
@@ -2198,6 +2242,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "É um índice que junta muitos riscos (inundação, deslizamento, seca, saúde). Nenhuma rotina de uma Pasta explica o número sozinha. O dia a dia já está nas perguntas da SEPROT sobre áreas de risco e alertas.",
    "indicadorId": null
   },
   {
@@ -2222,6 +2267,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Conta contratos entre moradores e provedores.",
    "indicadorId": null
   },
   {
@@ -2246,6 +2292,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "É decisão de cada família. O transporte público já tem indicadores próprios.",
    "indicadorId": null
   },
   {
@@ -2275,6 +2322,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2299,7 +2347,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "usar o de Obesidade: pessoas com peso e altura registrados",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2326,6 +2375,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Conta contratos entre moradores e provedores.",
    "indicadorId": null
   },
   {
@@ -2351,6 +2401,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O salário é definido pelas empresas.",
    "indicadorId": null
   },
   {
@@ -2374,7 +2425,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "área em recuperação vistoriada e em dia",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2398,7 +2450,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Ruas com rede de chuva separada da rede de esgoto",
+   "sugestao": "ruas com rede de chuva separada da rede de esgoto",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2428,6 +2481,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "ses-atencao-primaria"
   },
   {
@@ -2452,7 +2506,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Gestantes com consultas em dia, por mês e por unidade",
+   "sugestao": "gestantes com as consultas em dia",
+   "motivo": null,
    "indicadorId": "ses-pre-natal"
   },
   {
@@ -2485,6 +2540,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2509,7 +2565,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Área verde urbana criada ou recuperada",
+   "sugestao": "área verde urbana criada ou recuperada",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2539,6 +2596,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2569,6 +2627,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2592,7 +2651,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Escolas municipais com internet na velocidade adequada, por mês",
+   "sugestao": "escolas municipais com internet na velocidade adequada",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2617,6 +2677,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Conta contratos entre moradores e provedores.",
    "indicadorId": null
   },
   {
@@ -2643,6 +2704,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2669,7 +2731,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Água perdida na distribuição, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os litros perdidos por ligação por dia.",
-   "sugestao": "Litros perdidos por ligação por dia, todo mês",
+   "sugestao": "litros de água perdidos por ligação por dia",
+   "motivo": null,
    "indicadorId": "caj-perdas-agua"
   },
   {
@@ -2693,7 +2756,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": "Valor reservado e valor usado para desastres, por mês",
+   "sugestao": "dinheiro reservado para desastres e quanto já foi usado",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2718,6 +2782,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende do hábito de cada família, da tarifa e do calor. Não há um nível certo: consumo muito baixo também pode ser falta de acesso.",
    "indicadorId": null
   },
   {
@@ -2745,6 +2810,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2770,6 +2836,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Reflete anos de estudo da população, com efeito lento.",
    "indicadorId": null
   },
   {
@@ -2793,7 +2860,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Percentual do IPS, uma vez por ano, só com as famílias do Cadastro Único, e, todo mês, as casas com paredes refeitas e vistoriadas.",
-   "sugestao": null,
+   "sugestao": "casas do Cadastro Único com paredes refeitas e vistoriadas",
+   "motivo": null,
    "indicadorId": "sehab-parede-adequada"
   },
   {
@@ -2846,6 +2914,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2869,7 +2938,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "escolas municipais com acessibilidade completa e vistoriada",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2893,7 +2963,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "ação para povos de terreiro criada e registrada",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2933,6 +3004,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2962,6 +3034,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -2986,6 +3059,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende da renda das famílias e de programas federais.",
    "indicadorId": null
   },
   {
@@ -3012,6 +3086,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A maior parte não vem da Prefeitura.",
    "indicadorId": null
   },
   {
@@ -3036,6 +3111,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende de quem instala os painéis e da concessionária.",
    "indicadorId": null
   },
   {
@@ -3059,7 +3135,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "envios ao Tesouro no prazo e sem erro",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3084,6 +3161,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A causa é definida por médicos, hospitais e perícia do Estado. A SES pode ajudar investigando os registros.",
    "indicadorId": null
   },
   {
@@ -3115,6 +3193,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3139,6 +3218,7 @@
    "perguntas": [],
    "medicao": "Matrículas em curso técnico, pelo Inep, uma vez por ano. Durante o ano, a Pasta SDE informa todo mês os moradores encaminhados pelo Cepat e matriculados.",
    "sugestao": null,
+   "motivo": "A maior parte das vagas não é da Prefeitura. A SDE já acompanha os encaminhados pelo Cepat.",
    "indicadorId": "sde-curso-tecnico"
   },
   {
@@ -3163,6 +3243,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Reflete o consumo de casas e indústrias.",
    "indicadorId": null
   },
   {
@@ -3190,6 +3271,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3222,6 +3304,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3251,6 +3334,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3277,6 +3361,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3311,6 +3396,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3341,6 +3427,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3365,6 +3452,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "É hábito alimentar e muda devagar. O número vem só de quem respondeu na unidade de saúde, com muito peso de quem recebe Bolsa Família.",
    "indicadorId": null
   },
   {
@@ -3392,6 +3480,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3416,6 +3505,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende do preço dos veículos e de regras federais.",
    "indicadorId": null
   },
   {
@@ -3439,7 +3529,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Percentual recuperado sobre o total coletado, uma vez por mês. O volume da coleta seletiva é outra conta e não substitui este número.",
-   "sugestao": "Percentual recuperado sobre o total coletado, todo mês",
+   "sugestao": "lixo recuperado sobre o total coletado",
+   "motivo": null,
    "indicadorId": "sama-residuos-recuperados"
   },
   {
@@ -3467,6 +3558,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3494,6 +3586,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3518,6 +3611,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A qualidade do serviço é fiscalizada pela Anatel.",
    "indicadorId": null
   },
   {
@@ -3542,6 +3636,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede quanto se gasta, e não o que melhora para as famílias. Gastar mais não é meta por si só.",
    "indicadorId": null
   },
   {
@@ -3565,7 +3660,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "usar o de Obesidade: pessoas com peso e altura registrados",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3594,6 +3690,7 @@
    ],
    "medicao": "Percentual do CLP, uma vez por ano, e, todo mês, os servidores que concluíram o ensino superior.",
    "sugestao": null,
+   "motivo": null,
    "indicadorId": "sgp-qualificacao-servidor"
   },
   {
@@ -3617,7 +3714,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "usar o de resíduos reciclados: lixo recuperado sobre o total coletado",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3642,6 +3740,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Muda muito devagar e já é alta: 62% do território, 2ª entre 33 cidades.",
    "indicadorId": null
   },
   {
@@ -3666,6 +3765,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O número por cidade ainda é o do Censo de 2010 e está congelado no site. Resume décadas de saúde, renda e segurança.",
    "indicadorId": null
   },
   {
@@ -3695,6 +3795,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3725,6 +3826,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3754,6 +3856,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3778,6 +3881,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "É uma média de emprego, educação e saúde, e esses assuntos já têm indicadores próprios. O dado é de 2023.",
    "indicadorId": null
   },
   {
@@ -3801,7 +3905,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "gasto com pessoas com deficiência registrado na conta certa",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3830,6 +3935,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3856,6 +3962,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3880,6 +3987,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Junta várias condições de vida das famílias, sem uma rotina que explique o número.",
    "indicadorId": null
   },
   {
@@ -3912,6 +4020,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -3936,6 +4045,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede gasto, e não resultado. Joinville é a 8ª entre 33 cidades.",
    "indicadorId": null
   },
   {
@@ -3960,6 +4070,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "As regras são federais, mas quem atualiza é a equipe da SAS. Pode virar indicador próprio, se a SAS quiser.",
    "indicadorId": null
   },
   {
@@ -3984,6 +4095,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Joinville já tem o 2º menor custo entre 33 cidades (4,87%). Cortar mais pode atrapalhar os serviços.",
    "indicadorId": null
   },
   {
@@ -4012,6 +4124,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4040,6 +4153,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4069,6 +4183,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4093,6 +4208,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Medida por satélite no território todo, que muda devagar. Joinville é a 4ª entre 33 cidades.",
    "indicadorId": null
   },
   {
@@ -4116,7 +4232,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "usar o de resíduos reciclados: lixo recuperado sobre o total coletado",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4141,6 +4258,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Quase resolvido: 98,7%, 3ª entre 33 cidades.",
    "indicadorId": null
   },
   {
@@ -4165,6 +4283,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede gasto. Joinville é a 2ª entre 33 cidades. O trabalho do dia a dia já está nas perguntas da SEPROT.",
    "indicadorId": null
   },
   {
@@ -4189,6 +4308,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Muda só com lei ou decreto. Já é 62,7% do território, 2ª entre 33 cidades.",
    "indicadorId": null
   },
   {
@@ -4213,6 +4333,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Reflete a economia da cidade e muda em décadas.",
    "indicadorId": null
   },
   {
@@ -4237,6 +4358,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Joinville é a 1ª entre 33 cidades. Ter o aparelho já está resolvido; o que importa agora é o uso.",
    "indicadorId": null
   },
   {
@@ -4265,6 +4387,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4289,6 +4412,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Resolvido: 0% de lixo em destino inadequado, 1ª entre 33 cidades.",
    "indicadorId": null
   },
   {
@@ -4313,6 +4437,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O ensino médio é da rede estadual. O dado mais novo é de 2021 e 2022.",
    "indicadorId": null
   },
   {
@@ -4337,6 +4462,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O ensino médio é da rede estadual.",
    "indicadorId": null
   },
   {
@@ -4361,6 +4487,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O ensino médio é da rede estadual.",
    "indicadorId": null
   },
   {
@@ -4385,6 +4512,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O ensino médio é da rede estadual.",
    "indicadorId": null
   },
   {
@@ -4409,6 +4537,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede o trabalho dos juízes, e não o da Procuradoria.",
    "indicadorId": null
   },
   {
@@ -4433,6 +4562,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O ensino médio é da rede estadual.",
    "indicadorId": null
   },
   {
@@ -4457,6 +4587,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O ensino médio é da rede estadual.",
    "indicadorId": null
   },
   {
@@ -4481,6 +4612,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede o tempo da Justiça.",
    "indicadorId": null
   },
   {
@@ -4506,6 +4638,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede alunos do ensino médio, que não é da Prefeitura.",
    "indicadorId": null
   },
   {
@@ -4530,6 +4663,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Mede processos parados na Justiça.",
    "indicadorId": null
   },
   {
@@ -4555,6 +4689,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Muda só na eleição, a cada quatro anos.",
    "indicadorId": null
   },
   {
@@ -4579,6 +4714,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Muda só na eleição, a cada quatro anos.",
    "indicadorId": null
   },
   {
@@ -4603,6 +4739,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Conta quem tem plano particular. Não é serviço da Prefeitura.",
    "indicadorId": null
   },
   {
@@ -4627,6 +4764,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "É do ensino médio, mas o atraso começa no fundamental, que já tem indicador na SED.",
    "indicadorId": null
   },
   {
@@ -4651,6 +4789,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Trata de processos previdenciários na Justiça, e não do IPREVILLE.",
    "indicadorId": null
   },
   {
@@ -4675,6 +4814,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "O orçamento é da Câmara.",
    "indicadorId": null
   },
   {
@@ -4698,7 +4838,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "decisão sobre a estação de qualidade do ar",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4722,7 +4863,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": null,
-   "sugestao": null,
+   "sugestao": "itens ambientais do Tribunal de Contas atendidos e com documento",
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4746,7 +4888,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Nota do Tribunal de Contas, uma vez por ano, e, todo mês, os programas com indicador, meta e resultado.",
-   "sugestao": null,
+   "sugestao": "programas com indicador, meta e resultado registrados",
+   "motivo": null,
    "indicadorId": "sap-nota-planejamento"
   },
   {
@@ -4771,6 +4914,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Depende de contratação das empresas e de escolaridade.",
    "indicadorId": null
   },
   {
@@ -4800,6 +4944,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4829,6 +4974,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4853,6 +4999,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Muda só na eleição, a cada quatro anos.",
    "indicadorId": null
   },
   {
@@ -4879,6 +5026,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4903,6 +5051,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "A instalação é feita por empresas. A cidade só autoriza.",
    "indicadorId": null
   },
   {
@@ -4930,6 +5079,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -4954,6 +5104,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Segurança pública é do Estado. Ainda falta dado para comparar.",
    "indicadorId": null
   },
   {
@@ -4992,6 +5143,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -5016,6 +5168,7 @@
    "perguntas": [],
    "medicao": null,
    "sugestao": null,
+   "motivo": "Segurança pública é do Estado. Ainda falta dado para comparar.",
    "indicadorId": null
   },
   {
@@ -5046,6 +5199,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -5076,6 +5230,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -5106,6 +5261,7 @@
    ],
    "medicao": null,
    "sugestao": null,
+   "motivo": null,
    "indicadorId": null
   },
   {
@@ -5129,7 +5285,8 @@
    "mede": [],
    "perguntas": [],
    "medicao": "Nota do i-GovTI, uma vez por ano, com atraso de um ano. Durante o ano, a Pasta SITEC informa todo mês os itens aprovados e em uso.",
-   "sugestao": "Itens aprovados e em uso, todo mês",
+   "sugestao": "itens de tecnologia aprovados e em uso",
+   "motivo": null,
    "indicadorId": "sitec-governanca-ti"
   }
  ]
