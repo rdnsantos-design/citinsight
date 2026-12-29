@@ -20,7 +20,7 @@ palavras: governança de TI, i-GovTI, IEGM, TCE, Tribunal de Contas, nota, segur
 - As faixas são: C até 0,49; C+ de 0,50 a 0,59; B de 0,60 a 0,74; B+ de 0,75 a 0,89; A a partir de 0,90.
 
 ## Depois de 2024
-- Em julho de 2025, uma portaria da Pasta SAP criou o comitê que vai elaborar o plano diretor de tecnologia ([Diário Oficial, p. 59](https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/5636457db0980ba30a895aac8c2185f3.pdf#page=59)). Não foi localizado plano aprovado.
+- Em julho de 2025, uma portaria da Pasta SAP criou o comitê que vai elaborar o plano diretor de tecnologia ([Diário Oficial, p. 59](https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/5636457db0980ba30a895aac8c2185f3.pdf#page=59)). Não encontramos o plano aprovado nem publicado: ele pode existir em outra página.
 
 ## Leitura para Joinville
 - A queda de 0,48 em 2023 para 0,43 em 2024 não prova piora: o questionário mudou. A única resposta que piorou foi a das atribuições da equipe, que em 2023 era sim, com a ressalva de que não havia norma publicada.

@@ -146,6 +146,8 @@ PROMPT_GOVERNANCA_TI = (
     "formalizar ou implantar algo que pode já existir. Se perguntarem se a cidade está atrasada, diga em que "
     "a resposta dela foi diferente e que isso não basta para concluir.\n"
     "- 'depois_de_2024' pode mudar a resposta antiga: cite junto, com o 'limite'.\n"
+    "- Se perguntarem se um documento existe ou está publicado e o 'limite' disser que não o encontramos, comece por "
+    "'Não encontramos'. Não diga que ele não foi publicado.\n"
     "- Não dê nota, não some respostas e não ligue tecnologia a ganho de arrecadação.\n"
     "- Não sugira comprar sistema. O que é do IPREVILLE não vale para a Prefeitura toda."
 )
