@@ -10,11 +10,13 @@ from backend.implantacao import (
     CASOS_PADRAO,
     PROPOSTAS_DIR,
     TOTAL_SUGERIDAS,
+    _avisos,
     _ler_notas,
     listar_candidatas,
 )
 from backend.metas import PADRAO_CHAVE
 from backend.models import Secretaria
+from backend.scripts import gerar_quedas_prioridade
 from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
 ROTA = "/api/v1/metas/implantacao/2027"
@@ -96,6 +98,20 @@ class TestImplantacao(BaseMetasTeste):
                     (c["nota"]["posicao"], c["nota"]["totalCidades"], c["fonte"]),
                     (lugar["posicao"], lugar["total"], c["indicador"]["fonte"]),
                 )
+
+    def test_avisos_conferem_com_a_origem_e_nao_mudam_as_sugeridas(self) -> None:
+        gravadas = json.loads((PROPOSTAS_DIR / "2027-quedas.json").read_text(encoding="utf-8"))
+        self.assertEqual(gravadas, gerar_quedas_prioridade.gerar())
+        todas = listar_candidatas("2027")
+        alfabetizacao = todas["sed-alfabetizacao"]
+        queda = alfabetizacao["avisos"]["queda"]
+        self.assertEqual((queda["de"], queda["para"], queda["lugar"]), (69, 66, 8))
+        self.assertEqual(alfabetizacao["avisos"]["metaNaoCumprida"]["valor"], 70)
+        self.assertEqual((alfabetizacao["nota"]["valor"], alfabetizacao["sugerida"]), (43.8, False))
+        self.assertIsNone(todas["ses-pre-natal"]["avisos"]["metaNaoCumprida"])
+        menor = {"valor": 8.5, "sentido": "menor_melhor", "meta": {"texto": "Meta", "valor": 8}}
+        self.assertIsNotNone(_avisos(menor, None)["metaNaoCumprida"])
+        self.assertIsNone(_avisos({**menor, "valor": 8}, None)["metaNaoCumprida"])
 
     def test_nota_que_falta_vem_nula_e_diz_o_que_falta(self) -> None:
         notas = [c["nota"] for c in listar_candidatas("2027").values() if c["nota"]]

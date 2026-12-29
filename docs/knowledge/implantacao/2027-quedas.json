@@ -1,0 +1,30 @@
+[
+  {
+    "pasta": "SED",
+    "assunto": "Crianças alfabetizadas ao fim do 2º ano",
+    "medida": "Crianças alfabetizadas ao fim do 2º ano",
+    "unidade": "%",
+    "de": 69,
+    "para": 66,
+    "anoAntes": "2024",
+    "ano": "2025",
+    "lugarAntes": 2,
+    "lugar": 8,
+    "totalCidades": 31,
+    "fonte": "Indicador Criança Alfabetizada (Inep)"
+  },
+  {
+    "pasta": "SDE",
+    "assunto": "Crescimento do PIB per capita",
+    "medida": "Crescimento do PIB per capita",
+    "unidade": "%",
+    "de": 22.4,
+    "para": 9.5,
+    "anoAntes": "2021",
+    "ano": "2023",
+    "lugarAntes": 6,
+    "lugar": 16,
+    "totalCidades": 33,
+    "fonte": "IBGE"
+  }
+]

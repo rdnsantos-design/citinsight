@@ -268,6 +268,21 @@ export interface CandidataPrioridade {
   fonte: string;
   medicao: string | null;
   indicador: IndicadorParaProposta | null;
+  /** O que a nota não considera. Falta na resposta de um servidor mais antigo. */
+  avisos?: {
+    queda: {
+      medida: string;
+      unidade: string;
+      de: number;
+      para: number;
+      anoAntes: string;
+      ano: string;
+      lugarAntes: number;
+      lugar: number;
+      totalCidades: number;
+    } | null;
+    metaNaoCumprida: { texto: string; valor: number } | null;
+  };
 }
 
 export interface TermosMeta {
