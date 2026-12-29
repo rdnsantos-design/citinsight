@@ -5,7 +5,7 @@ import {
   type Investigacoes,
 } from '../../services/arrecadacaoApi';
 import { CARTAO, LINK, TITULO } from '../prefeita/estilos';
-import { CasosEmGestao, PASTA_ARRECADACAO, casosDaGestao, useMetaDoCaso } from './CasosEmGestao';
+import { ListaDeCasos, PASTA_ARRECADACAO, casosDaGestao, useMetaDoCaso } from './CasosEmGestao';
 import { MESES, milhoes, moeda, periodoAte } from './comuns';
 
 interface Props {
@@ -93,8 +93,8 @@ export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
             Ver os casos e cobrar a SEFAZ
           </summary>
           <div className="pt-3">
-            <CasosEmGestao
-              codigoIbge={codigoIbge}
+            <ListaDeCasos
+              dados={investigacoes}
               papel="PREFEITA"
               onAbrirCaso={onAbrirCaso}
               onAbrirMeta={() => onAbrirMetas(PASTA_ARRECADACAO)}

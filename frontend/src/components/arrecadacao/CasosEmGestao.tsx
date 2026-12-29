@@ -90,17 +90,31 @@ export const casosDaGestao = (
       (c.situacao !== 'descartado' || Boolean(c.achados?.length))
   );
 
+interface AcoesDosCasos {
+  papel: AutorCobranca;
+  onAbrirCaso: (casoId: string) => void;
+  onAbrirMeta: (metaId: string) => void;
+}
+
 /**
  * Os casos de Arrecadação dentro de Gestão, com a meta de cada um. Só os que tratam do trabalho da
  * Prefeitura (P0 da CP-01). A cobrança fica na tela da prefeita, como nas outras Pastas.
  */
-export const CasosEmGestao: React.FC<{
-  codigoIbge: string;
-  papel: AutorCobranca;
-  onAbrirCaso: (casoId: string) => void;
-  onAbrirMeta: (metaId: string) => void;
-}> = ({ codigoIbge, papel, onAbrirCaso, onAbrirMeta }) => {
+export const CasosEmGestao: React.FC<AcoesDosCasos & { codigoIbge: string }> = ({
+  codigoIbge,
+  ...acoes
+}) => {
   const { dados } = useArrecadacao<Investigacoes>('investigacoes', { codigo_base: codigoIbge });
+  return <ListaDeCasos dados={dados} {...acoes} />;
+};
+
+/** A mesma lista, para a tela que já buscou os casos. */
+export const ListaDeCasos: React.FC<AcoesDosCasos & { dados: Investigacoes | null }> = ({
+  dados,
+  papel,
+  onAbrirCaso,
+  onAbrirMeta,
+}) => {
   const { conhecidas } = useEstadoMetas();
   const metaDoCaso = useMetaDoCaso();
   const casos = casosDaGestao(dados, metaDoCaso);

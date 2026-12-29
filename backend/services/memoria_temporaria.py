@@ -12,26 +12,28 @@ LIMITE_DE_ITENS = 32
 
 
 class MemoriaTemporaria:
-    def __init__(self, validade_s: float) -> None:
+    def __init__(self, validade_s: float, copiar: bool = True) -> None:
+        """`copiar=False` entrega o próprio objeto guardado: só para o que ninguém altera."""
         self.validade_s = validade_s
+        self._copiar = deepcopy if copiar else (lambda valor: valor)
         self._itens: dict[Hashable, tuple[float, Any]] = {}
         self._geracao = 0
         self._trava = Lock()
 
     def obter(self, chave: Hashable, calcular: Callable[[], Any]) -> Any:
-        """Devolve uma cópia do resultado guardado ou calcula de novo quando ele venceu."""
+        """Devolve o resultado guardado ou calcula de novo quando ele venceu."""
         with self._trava:
             guardado = self._itens.get(chave)
             geracao = self._geracao
         if guardado and monotonic() - guardado[0] < self.validade_s:
-            return deepcopy(guardado[1])
+            return self._copiar(guardado[1])
         valor = calcular()
         with self._trava:
             # Se os dados mudaram durante o cálculo, o resultado serve a este pedido, mas não fica.
             if geracao == self._geracao:
                 if len(self._itens) >= LIMITE_DE_ITENS:
                     self._itens.clear()
-                self._itens[chave] = (monotonic(), deepcopy(valor))
+                self._itens[chave] = (monotonic(), self._copiar(valor))
         return valor
 
     def esquecer(self) -> None:

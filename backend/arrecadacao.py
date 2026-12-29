@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
+from threading import Lock
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -27,6 +28,7 @@ from .services.arrecadacao_complementos import ler
 from .services.benchmark import classificar_confianca_amostral
 from .services.cidades_arrecadacao import CAMINHO_CIDADES_MAIORES
 from .services.medidas_arrecadacao import mediana_das_outras, posicao
+from .services.memoria_temporaria import MemoriaTemporaria
 from .services.receitas_tributarias import COMPONENTES, TOTAL, TRIBUTOS, montar_receita
 
 router = APIRouter(prefix="/api/v1/arrecadacao", tags=["Arrecadação"])
@@ -121,7 +123,21 @@ def _cidades_maiores() -> tuple[
     return cidades, receitas, populacao
 
 
+# O arquivo de receitas só é carregado quando o servidor inicia, e toda tela do módulo usa a base inteira.
+memoria_dados = MemoriaTemporaria(validade_s=3600, copiar=False)
+_uma_leitura_por_vez = Lock()
+
+
 def obter_dados(db: Session = Depends(get_db)) -> Dados:
+    """Base do módulo, guardada por até uma hora no servidor publicado. Ninguém pode alterá-la."""
+    if db.get_bind().dialect.name == "sqlite":
+        return _ler_dados(db)
+    # As telas abrem com vários pedidos juntos: o primeiro lê o banco e os outros aproveitam.
+    with _uma_leitura_por_vez:
+        return memoria_dados.obter("dados", lambda: _ler_dados(db))
+
+
+def _ler_dados(db: Session) -> Dados:
     lotes = {
         lote.conjunto: lote
         for lote in db.query(ArrecadacaoLote).filter_by(situacao="publicado")
@@ -145,6 +161,9 @@ def obter_dados(db: Session = Depends(get_db)) -> Dados:
         m.codigo_ibge: m
         for m in db.query(Municipio).filter(Municipio.codigo_ibge.in_(populacao))
     }
+    # Soltas da sessão, as linhas continuam legíveis depois que o pedido termina.
+    for linha in (*lotes.values(), *receitas.values(), *cidades.values()):
+        db.expunge(linha)
     demais, receitas_demais, populacao_demais = _cidades_maiores()
     return Dados(
         lotes=lotes,
