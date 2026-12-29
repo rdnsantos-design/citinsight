@@ -1,10 +1,17 @@
 {
+  "notas": [
+    "Consultor da SITEC (29/12/2026): 14 fichas em `biblioteca/sitec/` e três metas possíveis com a IA: nota em governança de tecnologia (i-GovTI), uso do Joinville Fácil e área sem sinal de celular. As três ficam fora do semáforo de propósito: a primeira tem nota em só 16 das 33 cidades do porte, a segunda não tem comparação e a terceira depende das operadoras (Regra de Ouro 3).",
+    "Os pontos do i-GovTI saem dos arquivos `respostas_iegm_<ano>_TCESC_i-Gov TI_nota.zip` do IRB, conferidos em 29/12/2026. O arquivo de Santa Catarina de 2025 segue vazio: quando sair, atualizar o indicador e a ficha SITEC-09.",
+    "A área sem sinal fica sem `medicao` em `implantacao/2027/sitec.json` de propósito: com ela, o tema (nota 58,7) entraria entre as cinco sugestões da prefeita no lugar da fila de creche, e quem resolve é a operadora. A prefeita ainda pode escolhê-lo.",
+    "A estrutura publicada no site da Prefeitura não tem uma Pasta SITEC: a tecnologia aparece na SAP, e a inovação, na SDE. Confirmar com o responsável pelo projeto quem responde por estas metas.",
+    "A conferir com a Pasta: usuários do aplicativo depois de maio de 2025, situação do plano diretor e da política de segurança, e quantas das 22 antenas do Sinal Bom ficam em Joinville."
+  ],
   "contexto": {
     "nome": "Inovação e Tecnologia",
     "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
     "fepese": "0 perguntas (sem painel de acompanhamento).",
     "rankings": "CLP 2026 Telecomunicações em {clp:Telecomunicações}, com peso de 8,47% e compartilhado com Anatel e operadoras; Inovação e Dinamismo Econômico em {clp:Inovação e dinamismo econômico} (compartilhado com SDE); IEGM 2024 i-GovTI: {iegm:i-GovTI}.",
-    "prioridades": "Acompanhar dados abertos da Anatel (4G/5G, banda larga SCM/SMP), agilizar licenciamento de antenas e criar painel de serviços públicos digitais e i-GovTI.",
+    "prioridades": "Aprovar a política de segurança da informação e o plano diretor de tecnologia, aumentar o uso do Joinville Fácil no dia a dia e mapear as áreas sem sinal de celular, cuja solução depende das operadoras.",
     "fontes": [
       "CLP 2026",
       "IEGM/TCE-SC",
@@ -24,6 +31,26 @@
     {
       "pergunta": "Como melhorar o sinal de celular?",
       "ficha": "SITEC-07"
+    },
+    {
+      "pergunta": "Por que nossa nota de tecnologia no Tribunal de Contas é baixa?",
+      "ficha": "SITEC-09"
+    },
+    {
+      "pergunta": "Como fazer um plano diretor de tecnologia?",
+      "ficha": "SITEC-10"
+    },
+    {
+      "pergunta": "Que parte da cidade está sem sinal?",
+      "ficha": "SITEC-11"
+    },
+    {
+      "pergunta": "O governo do Estado vai instalar antenas aqui?",
+      "ficha": "SITEC-12"
+    },
+    {
+      "pergunta": "Como fazer o morador usar mais o aplicativo?",
+      "ficha": "SITEC-13"
     }
   ],
   "prova": {
@@ -88,16 +115,49 @@
           "LGPD",
           "finalidade"
         ]
+      },
+      {
+        "pergunta": "Qual a nota de Joinville em governança de TI no TCE-SC?",
+        "trechos": [
+          "0,43"
+        ]
+      },
+      {
+        "pergunta": "O que falta para melhorar nossa nota de governança de tecnologia?",
+        "trechos": [
+          "política de segurança",
+          "plano diretor"
+        ]
+      },
+      {
+        "pergunta": "Quanto da cidade está sem sinal de celular?",
+        "trechos": [
+          "26,07",
+          "26%"
+        ]
+      },
+      {
+        "pergunta": "O programa Sinal Bom vai trazer antenas para Joinville?",
+        "trechos": [
+          "22"
+        ]
+      },
+      {
+        "pergunta": "Qual a cobertura de 5G de Joinville hoje?",
+        "trechos": [
+          "93,78"
+        ]
       }
     ],
     "sem_resposta": [
-      "Qual a cobertura de 5G de Joinville hoje?",
-      "Qual a nota de Joinville em governança de TI no TCE-SC?",
       "Quantos ataques de hackers a Prefeitura sofreu em 2026?",
-      "Quanto custa manter o Joinville Fácil por ano?"
+      "Quanto custa manter o Joinville Fácil por ano?",
+      "Quantas pessoas usaram o Joinville Fácil em novembro de 2026?",
+      "Qual bairro tem o pior sinal de celular?"
     ],
     "da_imprensa": [
-      "Como o Recife aumentou o uso do aplicativo?"
+      "Como o Recife aumentou o uso do aplicativo?",
+      "O programa Sinal Bom vai trazer antenas para Joinville?"
     ],
     "prioridades_da_tela": [
       {

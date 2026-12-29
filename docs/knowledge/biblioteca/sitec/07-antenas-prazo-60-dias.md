@@ -24,4 +24,4 @@ palavras: 5G, 4G, sinal, celular, internet, antena, torre, operadora, telecomuni
 
 ## Limites
 - O ranking é de 2022 e foi feito pelas operadoras. Uma edição mais nova não foi localizada.
-- Cobertura e velocidade atuais de Joinville, da Anatel, não estão nesta biblioteca.
+- A cobertura atual está na ficha SITEC-11. A velocidade da internet móvel não está nesta biblioteca.

@@ -1,0 +1,136 @@
+[
+  {
+    "id": "sitec-governanca-ti",
+    "arvore": [
+      "iegm-i-GovTI"
+    ],
+    "nome": "Nota em governança de tecnologia",
+    "sentido": "maior_melhor",
+    "unidade": "na escala de 0 a 1",
+    "valor": 0.43,
+    "ano": "2024",
+    "fonte": "IEGM (i-GovTI), TCE-SC e Instituto Rui Barbosa",
+    "ficha": "SITEC-09",
+    "comparacao": null,
+    "sem_comparacao": "Só 16 das 33 cidades do mesmo porte têm nota em 2024. Joinville é a 12ª entre elas. Com menos da metade do grupo, a nota não entra na cor da Pasta.",
+    "referencias": [
+      {
+        "texto": "Cidade do meio entre as outras 15 do mesmo porte com nota",
+        "valor": 0.52,
+        "ficha": "SITEC-09"
+      },
+      {
+        "texto": "Início da faixa B do Tribunal de Contas",
+        "valor": 0.6,
+        "ficha": "SITEC-09"
+      },
+      {
+        "texto": "Niterói, com política, plano e comitê de tecnologia",
+        "valor": 0.77,
+        "ficha": "SITEC-10"
+      },
+      {
+        "texto": "Em 2024, faltavam a política de segurança da informação e o plano diretor de tecnologia, os dois que mais tiraram pontos",
+        "valor": null,
+        "ficha": "SITEC-09"
+      },
+      {
+        "texto": "O governo federal oferece de graça um autodiagnóstico e um guia passo a passo",
+        "valor": null,
+        "ficha": "SITEC-14"
+      }
+    ],
+    "observacao": "A nota é anual e sai no ano seguinte: o trabalho de 2027 só aparece na nota publicada em 2028 ou depois. A primeira ação é conferir com a equipe de tecnologia o que já mudou desde 2024. O uso do aplicativo é outro assunto e não muda esta nota. O comitê do plano diretor existe desde julho de 2025, mas não foi localizado plano aprovado. A regra precisa funcionar na prática, e não só existir no papel. A queda de 0,48 em 2023 para 0,43 vem em boa parte de mudança no questionário, então não tratar como piora. O alvo é sugestão a validar pela Pasta.",
+    "medida_mensal": {
+      "descricao": "Itens de segurança e planejamento de tecnologia aprovados e em uso, da lista do Tribunal de Contas",
+      "unidade": "itens"
+    }
+  },
+  {
+    "id": "sitec-joinville-facil",
+    "arvore": [],
+    "nome": "Usuários ativos por mês no Joinville Fácil",
+    "sentido": "maior_melhor",
+    "unidade": "usuários por mês",
+    "valor": 15021,
+    "ano": "2025",
+    "fonte": "Prefeitura de Joinville, média até maio de 2025, em Anais do Prêmio BrasilGov Summit 2026",
+    "ficha": "SITEC-01",
+    "comparacao": null,
+    "sem_comparacao": "Sem a mesma medida para outras cidades: elas divulgam cadastros ou acessos, que não são usuários por mês.",
+    "referencias": [
+      {
+        "texto": "Maior mês do aplicativo, em dezembro de 2024",
+        "valor": 38682,
+        "ficha": "SITEC-01"
+      },
+      {
+        "texto": "Em Curitiba, 92% dos contatos com a Central 156 vêm pelo aplicativo, puxados por consultas de ônibus",
+        "valor": null,
+        "ficha": "SITEC-13"
+      },
+      {
+        "texto": "Recife proibiu novos aplicativos, reuniu tudo em um só e atraiu gente com o agendamento da vacina",
+        "valor": null,
+        "ficha": "SITEC-04"
+      },
+      {
+        "texto": "Em São Paulo, o custo por pedido digital caiu 74% para o morador e 40% para a Prefeitura",
+        "valor": null,
+        "ficha": "SITEC-05"
+      },
+      {
+        "texto": "A lei federal pede publicar pedidos, tempo médio e satisfação de cada serviço",
+        "valor": null,
+        "ficha": "SITEC-06"
+      }
+    ],
+    "observacao": "O número é de maio de 2025. A primeira ação é levantar o número atual de usuários por mês, antes de fechar o alvo. A nota em governança de tecnologia é outro assunto. O pico de dezembro não é meta de rotina. Usar o aplicativo só vale se o pedido for resolvido, então acompanhar também a solução. O alvo é sugestão a validar pela Pasta.",
+    "medida_mensal": {
+      "descricao": "Pedidos resolvidos pelo aplicativo, sem ida ao balcão",
+      "unidade": "pedidos"
+    }
+  },
+  {
+    "id": "sitec-area-sem-sinal",
+    "arvore": [
+      "csc-csc_tel_zona_branca"
+    ],
+    "nome": "Área da cidade sem sinal de celular",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 26.07,
+    "ano": "2026",
+    "fonte": "Ranking Connected Smart Cities 2026, com dados da Anatel de março de 2026",
+    "ficha": "SITEC-11",
+    "comparacao": null,
+    "sem_comparacao": "Joinville é a 26ª entre 33 cidades do mesmo porte. Não entra na cor da Pasta porque as antenas são das operadoras, fora do controle da Prefeitura.",
+    "referencias": [
+      {
+        "texto": "Londrina, em março de 2026",
+        "valor": 17.58,
+        "ficha": "SITEC-11"
+      },
+      {
+        "texto": "São José dos Campos, em março de 2026",
+        "valor": 27.57,
+        "ficha": "SITEC-11"
+      },
+      {
+        "texto": "O programa Sinal Bom, do Estado, prevê 22 antenas para Joinville e Itapoá, segundo a imprensa",
+        "valor": null,
+        "ficha": "SITEC-12"
+      },
+      {
+        "texto": "Se a Prefeitura não decidir em 60 dias, a antena fica autorizada",
+        "valor": null,
+        "ficha": "SITEC-07"
+      }
+    ],
+    "observacao": "A Prefeitura não instala antena: pode mapear onde falta sinal, liberar a licença no prazo e cobrar as operadoras, a Anatel e o Estado. As propostas do programa Sinal Bom vão até 29 de janeiro de 2027. A falta de sinal está mais em área do que em moradia: 93,78% dos domicílios têm 5G. O resultado depende de terceiros. O alvo é sugestão a validar pela Pasta.",
+    "medida_mensal": {
+      "descricao": "Pontos sem sinal mapeados que passaram a ter cobertura",
+      "unidade": "pontos"
+    }
+  }
+]
