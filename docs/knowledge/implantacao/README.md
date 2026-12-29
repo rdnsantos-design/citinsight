@@ -7,6 +7,7 @@ Dois arquivos por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a 
 - `pesos` e `pontosClasse`: a regra usada. Os pontos por classe são provisórios, sem pesquisa com cidadãos.
 - `parcial` e `falta`: a nota foi feita sem um dos dados. A tela mostra "nota parcial" e diz o que falta.
 - `null` é dado que não existe. Nunca trocar por 0.
+- `peso` zero é diferente de `null`: o assunto não está em CLP, IPS nem CSC, os três índices da conta. É o caso da alfabetização, incluída em 29/12/2026 pela mesma regra.
 
 **`2027.json`**: o que a nota não diz sobre alguns temas.
 

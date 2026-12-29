@@ -16,7 +16,7 @@ palavras: nota da escola, qualidade do ensino, ler e escrever, prova, Saeb, port
 - Ideb dos anos iniciais: 7,2 em 2017; 7,2 em 2019; 6,8 em 2021; 7,0 em 2023; 7,1 em 2025.
 - Ideb dos anos finais: 6,0 em 2023 e 6,0 em 2025.
 - Saeb do 5º ano, de 2023 para 2025: português de 234,6 para 236,1 e matemática de 251,9 para 254,7.
-- Crianças alfabetizadas ao fim do 2º ano: 66% em 2023, 69% em 2024 e 66% em 2025. A meta de Joinville era 70,4%.
+- Crianças alfabetizadas ao fim do 2º ano: 66% em 2023, 69% em 2024 e 66% em 2025. O documento traz 70,4% como meta de 2025; o Inep publica 70% (ficha SED-14).
 
 ## Leitura para Joinville
 - O Ideb dos anos iniciais ainda não voltou ao nível de 2019, e a alfabetização caiu em 2025, abaixo da meta. A alfabetização é o ponto a vigiar, mesmo com o Ideb alto.

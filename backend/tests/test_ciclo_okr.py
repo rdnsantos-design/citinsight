@@ -32,7 +32,10 @@ COLUNAS_CLP = {
 COLUNAS_CSC = {
     "seprot-populacao-alto-risco": "% da população exposta a alto risco de ameaças naturais",
 }
-COLUNAS_RECENTES = {"caj-coleta-esgoto": "Esgoto: população atendida pela rede de coleta"}
+COLUNAS_RECENTES = {
+    "caj-coleta-esgoto": "Esgoto: população atendida pela rede de coleta",
+    "sed-alfabetizacao": "Crianças alfabetizadas ao fim do 2º ano",
+}
 COLUNAS_IPS = {
     "sas-situacao-de-rua": "Famílias em Situação de Rua",
     "seinfra-energia-com-medidor": "Domicílios com Iluminação Elétrica Adequada",
@@ -116,9 +119,9 @@ class TestCicloOkr(BaseMetasTeste):
                 valores = {n: origem[n] for n in nomes if n in grupo and origem[n] is not None}
                 self._conferir_comparacao(medidos[chave], valores)
 
-    def test_comparacao_do_esgoto_confere_com_o_sinisa(self) -> None:
+    def test_comparacao_dos_dados_recentes_confere_com_a_fonte(self) -> None:
         recentes = json.loads(DADOS_RECENTES.read_text(encoding="utf-8"))
-        medidos = {i["id"]: i for i in listar_indicadores("CAJ")}
+        medidos = {i["id"]: i for sigla in ("CAJ", "SED") for i in listar_indicadores(sigla)}
         for chave, nome in COLUNAS_RECENTES.items():
             indicador = next(i for i in recentes["indicadores"] if i["nome"] == nome)
             valores = {
@@ -144,7 +147,10 @@ class TestCicloOkr(BaseMetasTeste):
         ordem = sorted(valores, key=valores.get, reverse=cresce)
         esperado = item["comparacao"]
         self.assertAlmostEqual(item["valor"], valores["Joinville (SC)"], delta=0.051)
-        self.assertEqual(ordem.index("Joinville (SC)") + 1, esperado["posicao"])
+        # Empate divide o mesmo lugar: conta só quem está na frente.
+        joinville = valores["Joinville (SC)"]
+        na_frente = [v for v in valores.values() if (v > joinville if cresce else v < joinville)]
+        self.assertEqual(len(na_frente) + 1, esperado["posicao"])
         self.assertEqual(len(valores), esperado["total"])
         self.assertAlmostEqual(statistics.median(valores.values()), esperado["mediana"], delta=0.051)
         p80 = calcular_percentil_alvo(list(valores.values()), 80, not cresce)
