@@ -151,6 +151,8 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
       });
   }, [matrizImpacto, filtroPastaImpacto, filtroNivelImpacto, filtroStatusEsteira]);
 
+  // Sem ação com fonte no banco, a lista e os números dela não aparecem: zero pareceria um resultado.
+  const temAcoes = (matrizImpacto?.totais.total_vinculos ?? 0) > 0;
   const pastasImpactoDisponiveis = matrizImpacto?.filtros_disponiveis.pastas ?? [];
 
   const indicadoresGapFiltrados = useMemo(() => {
@@ -213,8 +215,9 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Ações que melhoram os índices
-          {matrizImpacto ? ` (${matrizImpacto.totais.total_vinculos})` : ''}
+          {temAcoes
+            ? `Ações que melhoram os índices (${matrizImpacto?.totais.total_vinculos})`
+            : 'Resumo da FEPESE e do CLP'}
         </button>
         <button
           type="button"
@@ -949,80 +952,62 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           )}
 
           {/* KPIs da Matriz de Impacto */}
-          {loading ? (
+          {matrizImpacto && temAcoes && (
             <section
-              aria-label="Carregando matriz de impacto"
+              aria-label="Resumo das ações"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
             >
-              {[0, 1, 2, 3].map((idx) => (
-                <div
-                  key={idx}
-                  className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 animate-pulse"
-                >
-                  <div className="h-3.5 w-32 bg-slate-200 rounded" />
-                  <div className="h-7 w-20 bg-slate-200 rounded" />
-                  <div className="h-3 w-44 bg-slate-100 rounded" />
-                </div>
-              ))}
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Ações mapeadas</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                  {matrizImpacto.totais.total_vinculos}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  {matrizImpacto.totais.impacto_alto} Alto · {matrizImpacto.totais.impacto_medio}{' '}
+                  Médio · {matrizImpacto.totais.impacto_baixo} Baixo
+                </p>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">
+                  Críticas para Destravar
+                </p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-700">
+                  {matrizImpacto.totais.criticos_destravar}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  Impacto Alto em Bloqueado ({matrizImpacto.totais.bloqueados}) ou na fila (
+                  {matrizImpacto.totais.backlog})
+                </p>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Em QA ou Publicadas</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
+                  {matrizImpacto.totais.qa + matrizImpacto.totais.publicados}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  {matrizImpacto.totais.publicados} Publicadas · {matrizImpacto.totais.qa} em QA
+                </p>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-xl p-5">
+                <p className="text-xs font-medium text-slate-500">Maior Score de Prioridade</p>
+                <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+                  {matrizImpacto.totais.maior_score_prioridade.toLocaleString('pt-BR', {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                  Atraso relativo (%) × peso (escala 0–300)
+                </p>
+              </div>
             </section>
-          ) : (
-            matrizImpacto && (
-              <section
-                aria-label="Resumo das ações"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-              >
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <p className="text-xs font-medium text-slate-500">Ações mapeadas</p>
-                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
-                    {matrizImpacto.totais.total_vinculos}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                    {matrizImpacto.totais.impacto_alto} Alto · {matrizImpacto.totais.impacto_medio}{' '}
-                    Médio · {matrizImpacto.totais.impacto_baixo} Baixo
-                  </p>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <p className="text-xs font-medium text-slate-500">
-                    Críticas para Destravar
-                  </p>
-                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-700">
-                    {matrizImpacto.totais.criticos_destravar}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                    Impacto Alto em Bloqueado ({matrizImpacto.totais.bloqueados}) ou na fila (
-                    {matrizImpacto.totais.backlog})
-                  </p>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <p className="text-xs font-medium text-slate-500">Em QA ou Publicadas</p>
-                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-teal-800">
-                    {matrizImpacto.totais.qa + matrizImpacto.totais.publicados}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                    {matrizImpacto.totais.publicados} Publicadas · {matrizImpacto.totais.qa} em QA
-                  </p>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-xl p-5">
-                  <p className="text-xs font-medium text-slate-500">Maior Score de Prioridade</p>
-                  <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
-                    {matrizImpacto.totais.maior_score_prioridade.toLocaleString('pt-BR', {
-                      minimumFractionDigits: 1,
-                      maximumFractionDigits: 1,
-                    })}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                    Atraso relativo (%) × peso (escala 0–300)
-                  </p>
-                </div>
-              </section>
-            )
           )}
 
           {/* Filtros da Matriz de Impacto */}
-          {!erroMatriz && (
+          {temAcoes && (
             <section className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 {/* Filtro por Pasta */}
@@ -1106,7 +1091,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           )}
 
           {/* Tabela Principal: Alavancas Operacionais (Impacto no Ranking) */}
-          {!erroMatriz && (
+          {temAcoes && (
             <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
