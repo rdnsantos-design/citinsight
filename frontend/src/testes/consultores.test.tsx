@@ -18,22 +18,25 @@ test('cada arquivo de Pasta é encontrado sozinho, na ordem de sempre', () => {
 // O jsdom não rola a página.
 Element.prototype.scrollIntoView = () => undefined;
 
-test.each([
-  ['SEFAZ', /a biblioteca desta Pasta tem \d+ fichas com fonte/],
-  ['PGM', /ainda não possui calibração dedicada/],
-])('sem servidor, o resumo da %s diz a verdade sobre a biblioteca', async (sigla, texto) => {
+const perguntar = async (sigla: string) => {
   render(<LowPolyAssistant pastaSigla={sigla} />);
   fireEvent.change(await screen.findByLabelText(`Pergunte à IA da ${sigla}`, { selector: 'input' }), {
     target: { value: `Qual o diagnóstico da Pasta ${sigla}?` },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
+};
+
+test.each([
+  ['SEFAZ', /a biblioteca desta Pasta tem \d+ fichas com fonte/],
+  ['PGM', /ainda não possui calibração dedicada/],
+])('sem servidor, o resumo da %s diz a verdade sobre a biblioteca', async (sigla, texto) => {
+  await perguntar(sigla);
   expect(await screen.findByText(texto)).toBeTruthy();
 });
 
 test('a IA recebe a nota de Joinville e a das cidades do porte no CSC e no CLP', async () => {
   const envio = vi.spyOn(api, 'enviarPerguntaAssistente').mockRejectedValue(new Error('sem servidor'));
-  render(<LowPolyAssistant pastaSigla="SEFAZ" />);
-  fireEvent.click(await screen.findByText('Diagnóstico da Pasta SEFAZ'));
+  await perguntar('SEFAZ');
   const eixos = envio.mock.calls[0][0].comparativo_contexto?.eixos ?? [];
   const nota = (nome: string) => eixos.find((e) => e.eixo.includes(nome));
   expect(nota('CSC 2026')?.valor_cidade).toBe(55.9);
