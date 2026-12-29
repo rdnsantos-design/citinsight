@@ -8,6 +8,7 @@
     "O relatório de 2025 é imagem, sem texto: os números da página 44 foram lidos na figura.",
     "As 34 perguntas da FEPESE tratam de obras, filas de saúde e assistência, creche, hospital, turismo e diárias. `lacunasOperacionaisData.ts` ainda as descreve como governança; a correção espera a decisão de Rodrigo sobre a FEPESE.",
     "Não consultados: o sistema da Câmara (camara.joinville.br), que pede verificação contra robôs, a Lei 9.868/2025 no SEI e o texto atual da Lei Orgânica.",
+    "A IA chegou a dizer no site que o Plano de Metas 2025-2028 'não está publicado' e que eram '18 indicadores monitorados'. O campo `plano_de_metas_atual` do contexto corrige as duas falhas. Escrever ali só fatos: quando havia uma ordem, a IA a repetia na resposta.",
     "Sem fonte para a matriz de importância (IPA): a SEGOV não está em `CONSULTORES_POR_PASTA`.",
     "A pedir à Pasta: Plano de Metas 2025-2028 e relatórios semestrais, pedidos de informação da Câmara com data de chegada e de resposta, indicações recebidas e atendidas por Pasta e bairro, lista de projetos estratégicos com prazo e situação, lista de emendas com valor e fase, e situação do Conselho da Juventude."
   ],
@@ -16,6 +17,7 @@
     "ouvidoria_2025": "27 processos (0,04%); recorte por bairro: null.",
     "fepese": "34 perguntas, nenhuma pronta: todas na fila. Tratam de obras, filas de saúde, assistência e creche, hospital, turismo e diárias, que dependem de dados de outras Pastas.",
     "rankings": "Sem posição que meça o trabalho da Pasta. Mulheres eleitas, participação dos eleitores e custo da Câmara são decididos pelo eleitor, pelos partidos e pela Câmara.",
+    "plano_de_metas_atual": "Não encontramos o Plano de Metas 2025-2028 no site da Prefeitura. Ele pode estar em outra página ou na Câmara, e ainda não se sabe se foi publicado. O que encontramos foi o planejamento estratégico 2025-2028, com 256 indicadores monitorados e 18 com resultado publicado.",
     "prioridades": "Confirmar com a PGM se o planejamento estratégico 2025-2028 vale como o Plano de Metas que a Lei Orgânica exige, levar ao colegiado as metas dele que estão abaixo do alvo, controlar o prazo de resposta aos pedidos de informação da Câmara e ter uma lista única dos projetos estratégicos com prazo e responsável.",
     "fontes": [
       "Lei Orgânica de Joinville e Emenda 22/2015",
