@@ -35,11 +35,13 @@ const ItemCobranca: React.FC<{
   papel: AutorCobranca;
   onSelectPasta?: (sigla: string) => void;
   onAbrirMeta?: (metaId: string) => void;
-}> = ({ cobranca, papel, onSelectPasta, onAbrirMeta }) => {
+  /** Já abre com o campo de resposta. */
+  responder?: boolean;
+}> = ({ cobranca, papel, onSelectPasta, onAbrirMeta, responder = false }) => {
   const { podeEditar } = useEstadoMetas();
   const daIA = useAcompanhamento()?.itens.find((i) => i.chave === cobranca.id);
   const analises = daIA?.analises ?? [];
-  const [escrevendo, setEscrevendo] = useState(false);
+  const [escrevendo, setEscrevendo] = useState(responder);
   const [confirmando, setConfirmando] = useState(false);
   const [idMensagem, setIdMensagem] = useState(novoId);
   const [texto, setTexto] = useState('');
@@ -145,7 +147,7 @@ const ItemCobranca: React.FC<{
         })}
       </ul>
 
-      {escrevendo ? (
+      {escrevendo && podeEscrever ? (
         <form onSubmit={(e) => void enviar(e)} className="space-y-2">
           <textarea
             required
@@ -265,7 +267,9 @@ export const PainelCobrancas: React.FC<{
   pastaSigla?: string;
   onSelectPasta?: (sigla: string) => void;
   onAbrirMeta?: (metaId: string) => void;
-}> = ({ papel, pastaSigla, onSelectPasta, onAbrirMeta }) => {
+  /** Cobrança que a pessoa escolheu responder. */
+  responderId?: string;
+}> = ({ papel, pastaSigla, onSelectPasta, onAbrirMeta, responderId }) => {
   const { cobrancas, leitura } = useCobrancas();
   const { podeEditar } = useEstadoMetas();
   const [criando, setCriando] = useState(false);
@@ -282,7 +286,14 @@ export const PainelCobrancas: React.FC<{
   const lista = (itens: Cobranca[]) => (
     <ul className="divide-y divide-slate-200">
       {itens.map((c) => (
-        <ItemCobranca key={c.id} cobranca={c} papel={papel} onSelectPasta={onSelectPasta} onAbrirMeta={onAbrirMeta} />
+        <ItemCobranca
+          key={c.id}
+          cobranca={c}
+          papel={papel}
+          onSelectPasta={onSelectPasta}
+          onAbrirMeta={onAbrirMeta}
+          responder={c.id === responderId}
+        />
       ))}
     </ul>
   );
