@@ -256,6 +256,14 @@ class TestAssistantServiceFallback(unittest.TestCase):
             self.assertNotIn("Próximo passo da Pasta", instrucao)
             self.assertIn("69,5", instrucao)
 
+            lista = {"titulo": "Prioridades sugeridas para 2027", "situacao": "São sugestões.", "itens": ["Suicídio (SES)"]}
+            responder_pergunta_assistente(
+                "4209102", "Quais as prioridades?", prioridades_contexto=nota, prioridades_da_tela=lista
+            )
+            instrucao = enviado["corpo"]["system_instruction"]["parts"][0]["text"]
+            self.assertIn("1. Suicídio (SES)", instrucao)
+            self.assertNotIn("69,5", instrucao)
+
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "", "LLM_API_KEY": ""}):
             self.assertIn("Próximo passo da Pasta: Criar a meta sobre prevenção", perguntar("SES")["resposta"])
 

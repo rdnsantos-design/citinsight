@@ -1912,6 +1912,12 @@ class ProximoPassoItem(BaseModel):
     texto: str = Field(default="", max_length=2000)
 
 
+class PrioridadesDaTelaItem(BaseModel):
+    titulo: str = Field(..., min_length=1, max_length=300)
+    situacao: str = Field(default="", max_length=3000)
+    itens: list[str] = Field(default_factory=list, max_length=20)
+
+
 class TrocaConversa(BaseModel):
     pergunta: str = Field(..., min_length=1, max_length=1000)
     resposta: str = Field(..., min_length=1, max_length=8000)
@@ -1975,6 +1981,10 @@ class AssistantChatRequest(BaseModel):
     proximo_passo: ProximoPassoItem | None = Field(
         default=None,
         description="Próximo passo mostrado na página da Pasta. Com ele, a nota de prioridade não é usada.",
+    )
+    prioridades_da_tela: PrioridadesDaTelaItem | None = Field(
+        default=None,
+        description="Lista de prioridades da Visão da Prefeita. Com ela, a nota de prioridade não é usada.",
     )
     historico: list[TrocaConversa] | None = Field(
         default=None,
@@ -2069,6 +2079,7 @@ def conversar_assistente(
             semaforo_contexto=[item.model_dump() for item in payload.semaforo_contexto or []],
             cobrancas_contexto=payload.cobrancas_contexto,
             proximo_passo=payload.proximo_passo.model_dump() if payload.proximo_passo else None,
+            prioridades_da_tela=payload.prioridades_da_tela.model_dump() if payload.prioridades_da_tela else None,
             historico=[item.model_dump() for item in payload.historico or []],
             investigacoes=(
                 casos_para_ia(db, payload.cidade_ibge)

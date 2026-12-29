@@ -47,7 +47,6 @@ import {
   type AssistantCitacao,
   type AssistantComparativoContexto,
   type AssistantOkrContextoItem,
-  type AssistantPrioridadeContextoItem,
   type ApiPrefeitaSemaforoPasta,
 } from '../../services/api';
 import {
@@ -55,14 +54,9 @@ import {
   JOINVILLE_PADRAO,
   type CidadeReferencia,
 } from '../../data/cidadesCatalogo';
-import {
-  RANKING_PRIORIDADE_INDICADORES,
-  ROTULO_FAIXA_PRIORIDADE,
-  TOP_5_PRIORIDADES_CIDADE,
-  formatarScorePrioridade,
-} from '../../utils/prioridadeScore';
 import { descreverCobranca, useCobrancas } from '../../data/cobrancasStore';
 import { ROTULO_SEMAFORO_CURTO } from '../../utils/leituraPasta';
+import type { PrioridadesDaTela } from '../../utils/prioridadesDaPrefeita';
 import { prazoVencido } from '../metas/CamposMeta';
 import { BOTAO } from '../prefeita/estilos';
 
@@ -79,6 +73,8 @@ export interface LowPolyAssistantProps {
   rascunho?: { texto: string } | null;
   /** O próximo passo que a página da Pasta mostra, para a IA dizer o mesmo. */
   proximoPasso?: { titulo: string; texto: string } | null;
+  /** A lista de prioridades que a Visão da Prefeita mostra, para a IA dizer o mesmo. */
+  prioridades?: PrioridadesDaTela | null;
 }
 
 interface MensagemSessaoAssistente {
@@ -107,6 +103,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   semaforo,
   rascunho = null,
   proximoPasso = null,
+  prioridades = null,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const siglaPastaNorm = pastaSigla ? pastaSigla.trim().toUpperCase() : null;
@@ -160,20 +157,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     () => getIndicesCatalogoParaCidade(cidadeAtiva),
     [cidadeAtiva]
   );
-
-  const prioridadesContexto = useMemo<AssistantPrioridadeContextoItem[]>(() => {
-    // Na página da Pasta, quem diz por onde começar é o próximo passo, e não esta nota.
-    if (!ehJoinville || siglaPastaNorm) return [];
-
-    return TOP_5_PRIORIDADES_CIDADE.map((item) => ({
-      indicador: item.indicador,
-      pasta: item.pastaTitularRaw,
-      score_final: item.scoreFinal,
-      faixa: ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade],
-      pesos_aplicados: item.ouvidoriaNull ? '60/40 · ouvidoria null' : '45/30/25',
-      posicao_oficial: item.posicaoOficial,
-    }));
-  }, [ehJoinville, siglaPastaNorm]);
 
   const okrsContexto = useMemo<AssistantOkrContextoItem[]>(() => {
     if (!ehJoinville) return [];
@@ -357,33 +340,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           ...(docConhecimento ? [docConhecimento] : []),
         ];
 
-        if (!siglaPastaNorm && /playbook|benchmark|ipa|priorid|score/.test(norm)) {
-          const topPasta = RANKING_PRIORIDADE_INDICADORES.filter(
-            (item) => item.pastaSigla.toUpperCase() === consultor.pastaSigla
-          ).slice(0, 3);
-          const linhasScore = topPasta.map(
-            (item, idx) =>
-              `${idx + 1}. ${item.indicador} — Score ${formatarScorePrioridade(item.scoreFinal)} (${ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade]} · ${item.ouvidoriaNull ? '60/40 · ouvidoria null' : '45/30/25'})`
-          );
-          const eixos = consultor.playbook
-            .slice(0, 2)
-            .map((e) => `• ${e.titulo} (${e.prazoSugerido ?? 'contínuo'}): ${e.acoes[0]}`);
-          const refs = consultor.benchmarking
-            .map((b) => `${b.cidade}/${b.uf}`)
-            .join(', ');
-          return {
-            pergunta,
-            modo: 'FALLBACK_DETERMINISTICO',
-            resposta: [
-              `Especialista da Pasta ${consultor.pastaSigla} · Prioridades IPA (45% Performance / 30% IPA / 25% Ouvidoria; ou 60/40 quando Ouvidoria = null):`,
-              ...linhasScore,
-              ...eixos,
-              `• Benchmarking de referência: ${refs} (resultados numéricos pendentes de pesquisa mantidos como null).`,
-            ].join('\n'),
-            fontesUsadas: [...fontes, 'Score de Prioridade IPA (45/30/25)'],
-          };
-        }
-
         if (norm.includes('ouvidoria') || norm.includes('meta') || norm.includes('okr')) {
           const linhaOuv =
             ouvPasta.volumePrimeiroDespacho !== null
@@ -473,15 +429,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       norm.includes('pilar') ||
       norm.includes('comecar')
     ) {
-      const top5Linhas = TOP_5_PRIORIDADES_CIDADE.map(
-        (item, idx) =>
-          `${idx + 1}. [${item.pastaTitularRaw}] ${item.indicador} — Score ${formatarScorePrioridade(item.scoreFinal)} (${ROTULO_FAIXA_PRIORIDADE[item.faixaPrioridade]} · ${item.ouvidoriaNull ? '60/40 · ouvidoria null' : '45/30/25'} · ${item.posicaoOficial})`
-      ).join('\n');
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Orquestrador da Prefeita · Top 5 Prioridades da Cidade (Score IPA 0–100: 45% Performance / 30% IPA / 25% Ouvidoria, ou redistribuição 60/40 quando Ouvidoria é null):\n${top5Linhas}`,
-        fontesUsadas: ['Score de Prioridade IPA (45/30/25)', 'CLP 2026 (7ª Edição)', 'Ouvidoria 2025 (Joinville)'],
+        resposta: prioridades
+          ? [`${prioridades.titulo}. ${prioridades.situacao}`, ...prioridades.itens.map((i) => `• ${i}`)].join('\n')
+          : 'As prioridades da prefeita ainda não carregaram.',
+        fontesUsadas: prioridades ? ['Prioridades da Visão da Prefeita'] : [],
       };
     }
 
@@ -511,8 +465,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         cidade_ibge: cidadeAtiva.codigoIbge || '4209102',
         pasta_sigla: siglaPastaNorm,
         pergunta: textoLimpo,
-        prioridades_contexto:
-          prioridadesContexto.length > 0 ? prioridadesContexto : undefined,
+        prioridades_da_tela: ehJoinville && prioridades ? prioridades : undefined,
         okrs_contexto: okrsContexto.length > 0 ? okrsContexto : undefined,
         comparativo_contexto: comparativoContexto,
         semaforo_contexto: ehJoinville

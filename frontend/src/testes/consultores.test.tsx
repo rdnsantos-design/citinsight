@@ -4,6 +4,8 @@ import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import { CONSULTORES_POR_PASTA, PASTAS_COM_CONSULTOR } from '../data/consultores';
 import { obterModeloOkr } from '../data/okrsLocalStore';
 import * as api from '../services/api';
+import type { Implantacao } from '../services/metasApi';
+import { prioridadesParaIa } from '../utils/prioridadesDaPrefeita';
 
 test('cada arquivo de Pasta é encontrado sozinho, na ordem de sempre', () => {
   expect(PASTAS_COM_CONSULTOR).toEqual(expect.arrayContaining(['SAMA', 'SES', 'SED', 'SEINFRA', 'SITEC']));
@@ -50,7 +52,34 @@ test('a IA da Pasta recebe o próximo passo da página, e não a nota de priorid
   const passo = { titulo: 'Criar a meta sobre prevenção do suicídio', texto: 'Joinville está em 26º.' };
   await perguntar('SES', passo);
   expect(envio.mock.calls[0][0].proximo_passo).toEqual(passo);
-  expect(envio.mock.calls[0][0].prioridades_contexto).toBeUndefined();
   expect(await screen.findByText(/Próximo passo da Pasta: Criar a meta sobre prevenção/)).toBeTruthy();
   envio.mockRestore();
+});
+
+test('a IA da prefeita recebe a lista da tela e diz que sugestão não é escolha', () => {
+  const tema = (id: string, sugerida: boolean) => ({
+    id,
+    pastaSigla: 'SES',
+    nome: `Assunto ${id}`,
+    nota: { posicao: 26, totalCidades: 33, medido: null },
+    sugerida,
+    congelado: false,
+    indicador: null,
+  });
+  const implantacao = {
+    candidatas: [tema('a', true), tema('b', false)],
+    prioridades: [],
+  } as unknown as Implantacao;
+  const sugeridas = prioridadesParaIa(implantacao, null);
+  expect(sugeridas?.titulo).toMatch(/^Prioridades sugeridas/);
+  expect(sugeridas?.situacao).toMatch(/ainda não escolheu/);
+  expect(sugeridas?.itens).toEqual(['Assunto a (Pasta SES): 26º de 33 cidades do mesmo porte.']);
+
+  const escolhidas = prioridadesParaIa(
+    { ...implantacao, prioridades: [{ id: 'b', situacao: 'CONFIRMADA' }] } as unknown as Implantacao,
+    null
+  );
+  expect(escolhidas?.titulo).toMatch(/escolhidas pela prefeita$/);
+  expect(escolhidas?.itens).toHaveLength(1);
+  expect(prioridadesParaIa(null, null)).toBeNull();
 });

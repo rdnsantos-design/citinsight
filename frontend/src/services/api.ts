@@ -1242,15 +1242,6 @@ export async function getIegmPlanilhaResumo(
 
 export type AssistantChatModo = 'LLM' | 'FALLBACK_DETERMINISTICO';
 
-export interface AssistantPrioridadeContextoItem {
-  indicador: string;
-  pasta: string;
-  score_final: number | null;
-  faixa: string;
-  pesos_aplicados: string;
-  posicao_oficial: string;
-}
-
 export interface AssistantOkrContextoItem {
   titulo: string;
   pasta: string;
@@ -1291,7 +1282,8 @@ export interface AssistantChatPayload {
   cidade_ibge: string;
   pasta_sigla?: string | null;
   pergunta: string;
-  prioridades_contexto?: AssistantPrioridadeContextoItem[];
+  /** A lista que a Visão da Prefeita mostra. */
+  prioridades_da_tela?: { titulo: string; situacao: string; itens: string[] };
   okrs_contexto?: AssistantOkrContextoItem[];
   comparativo_contexto?: AssistantComparativoContexto;
   semaforo_contexto?: AssistantSemaforoContextoItem[];
@@ -1379,9 +1371,7 @@ export async function enviarPerguntaAssistente(
       pasta_sigla: payload.pasta_sigla ?? null,
       pergunta: payload.pergunta,
     };
-    if (payload.prioridades_contexto && payload.prioridades_contexto.length > 0) {
-      corpo.prioridades_contexto = payload.prioridades_contexto;
-    }
+    if (payload.prioridades_da_tela) corpo.prioridades_da_tela = payload.prioridades_da_tela;
     if (payload.okrs_contexto && payload.okrs_contexto.length > 0) {
       corpo.okrs_contexto = payload.okrs_contexto;
     }
