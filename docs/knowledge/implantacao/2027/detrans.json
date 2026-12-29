@@ -1,0 +1,11 @@
+[
+  {
+    "id": "detrans-mortes-transito",
+    "pasta": "DETRANS",
+    "assunto": "Mortes no trânsito",
+    "nome": null,
+    "motivo": "O total ficou em 76 mortes em 2024 e em 2025, mas os motociclistas passaram de 25 para 35.",
+    "fonte": null,
+    "medicao": "Taxa anual do DataSUS, que só fica final no fim do ano seguinte, e, uma vez por mês, as mortes na cidade pela contagem do DETRANS, sempre com a mesma regra."
+  }
+]
