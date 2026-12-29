@@ -93,6 +93,23 @@ COM_RESPOSTA: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Como melhorar o sinal de celular na cidade?", ("operadora", "antena")),
         ("Podemos usar reconhecimento facial nas câmeras?", ("impacto", "LGPD", "finalidade")),
     ),
+    "CAJ": (
+        ("Quanto da nossa água se perde?", ("30,87",)),
+        ("Nossa perda de água é maior que a das outras cidades?", ("34,58", "13ª")),
+        ("Já cumprimos a meta de perdas de 2033?", ("25",)),
+        ("Quantos moradores não têm rede de água?", ("97,9", "2,10")),
+        ("Quanto o plano prevê gastar para reduzir as perdas?", ("114,9", "420,8")),
+        ("Por que falta água quando a estação Piraí para?", ("moderniza", "obra")),
+        ("Quando a estação Piraí Sul fica pronta?", ("não há data", "sem data", "não há previsão", "não informa", "não há uma data")),
+        ("Por que a conta de água vai aumentar?", ("2,47",)),
+        ("Quantas famílias têm tarifa social?", ("10.031",)),
+        ("Que cidade reduziu muito as perdas e como?", ("Campo Grande", "Campinas")),
+        ("Vale a pena controlar a pressão da rede?", ("1%", "1,4")),
+        ("O que a lei exige sobre perdas de água?", ("plano", "limite")),
+        ("Quanto da cidade tem coleta de esgoto?", ("46,44",)),
+        ("Qual a meta de esgoto para 2027?", ("59,51",)),
+        ("O que fazer com casas que não se ligam à rede de esgoto?", ("visita", "vistoria", "orientação")),
+    ),
 }
 SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
     "SED": (
@@ -127,6 +144,12 @@ SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
         "Quantos ataques de hackers a Prefeitura sofreu em 2026?",
         "Quanto custa manter o Joinville Fácil por ano?",
     ),
+    "CAJ": (
+        "Quantas vezes faltou água no bairro Aventureiro em 2026?",
+        "Qual foi o lucro da Águas de Joinville em 2025?",
+        "Quantos imóveis têm rede de esgoto na rua e não estão ligados?",
+        "Quantos vazamentos foram consertados em 2025?",
+    ),
 }
 # O Gemini limita as chamadas por minuto; em 25/12/2026, 20 seguidas já deram erro 429.
 # O plano gratuito também limita a 500 chamadas por dia, por projeto do Google; cada prova gasta de 13 a 20.
@@ -151,6 +174,7 @@ PRIORIDADES_DA_TELA: dict[str, tuple[tuple[str, float], ...]] = {
     "SEINFRA": (("Iluminação Pública (Troca de lâmpada / LED)", 78.0), ("Drenagem (Boca de lobo / Erosão)", 70.0)),
     "SAMA": (("Saneamento", 78.0), ("Meio Ambiente", 60.0)),
     "SITEC": (("Telecomunicações", 78.0), ("Inovação e Dinamismo Econômico", 60.0)),
+    "CAJ": (("Saneamento", 78.0), ("Perdas de água", 60.0)),
 }
 # Perguntas cujos números vêm da imprensa: a resposta deve dizer isso e não pode chamá-los de oficiais.
 DA_IMPRENSA = (
@@ -165,6 +189,7 @@ DA_IMPRENSA = (
     "O que os catadores reclamam?",
     "Como Florianópolis aumentou a compostagem?",
     "Como o Recife aumentou o uso do aplicativo?",
+    "Já cumprimos a meta de perdas de 2033?",
 )
 _CHAMA_DE_OFICIAL = re.compile(r"(dados|registros|números|fontes|informações) oficiais", re.IGNORECASE)
 _CITA_IMPRENSA = re.compile(r"imprensa|notícia|reportage|Aconteceu em Joinville|Chuville|NSC Total", re.IGNORECASE)

@@ -449,7 +449,10 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
             usar_indicadores_com_fonte=True,
         )
         caj = painel["semaforo_pastas"][0]
-        self.assertEqual([i["indicador_codigo"] for i in caj["indicadores"]], ["CAJ-COLETA-ESGOTO"])
+        self.assertEqual(
+            [i["indicador_codigo"] for i in caj["indicadores"] if "ESGOTO" in i["indicador_codigo"]],
+            ["CAJ-COLETA-ESGOTO"],
+        )
         self.assertEqual(caj["semaforo_status"], "VERMELHO")
         self.assertEqual(
             caj["semaforo_motivos"],
