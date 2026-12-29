@@ -1,0 +1,29 @@
+[
+  {
+    "id": "secult-casa-cultura-ocupacao",
+    "pasta": "SECULT",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Em 2026, só 49,31% das vagas ficaram ocupadas, enquanto a lista de espera marca 1.914.",
+    "fonte": null,
+    "medicao": "Ocupação geral da Casa da Cultura no Observatório da Cultura, uma vez por mês, comparada com o mesmo mês do ano anterior, junto com o número de matriculados."
+  },
+  {
+    "id": "secult-visitas-museus",
+    "pasta": "SECULT",
+    "assunto": null,
+    "nome": null,
+    "motivo": "As visitas subiram de 62.988 em 2024 para 86.240 em 2025, e metade do público fica em um museu só.",
+    "fonte": null,
+    "medicao": "Soma das visitas nos sete museus e espaços de memória da Prefeitura, no Observatório do Turismo, uma vez por mês, sempre com a mesma lista de lugares."
+  },
+  {
+    "id": "secult-ocupacao-hoteleira",
+    "pasta": "SECULT",
+    "assunto": null,
+    "nome": null,
+    "motivo": "A ocupação dos hotéis parou perto de 64% desde 2024. O resultado depende dos hotéis e da economia, então a forma de medir o trabalho da Pasta precisa ser combinada.",
+    "fonte": null,
+    "medicao": null
+  }
+]

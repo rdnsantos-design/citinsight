@@ -1,0 +1,117 @@
+[
+  {
+    "id": "secult-casa-cultura-ocupacao",
+    "arvore": [],
+    "nome": "Vagas ocupadas nos cursos da Casa da Cultura",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 49.31,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, Observatório da Cultura, média de janeiro a novembro de 2026",
+    "ficha": "SECULT-02",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: é um número só da Casa da Cultura de Joinville.",
+    "referencias": [
+      {
+        "texto": "O melhor mês de 2026 foi abril",
+        "valor": 62.7,
+        "ficha": "SECULT-02"
+      },
+      {
+        "texto": "O CEU do Aventureiro, no bairro, em 2026. A conta pode ser diferente",
+        "valor": 82.2,
+        "ficha": "SECULT-03"
+      },
+      {
+        "texto": "A lista de espera da Casa da Cultura marca 1.914",
+        "valor": null,
+        "ficha": "SECULT-02"
+      },
+      {
+        "texto": "Belo Horizonte oferece cursos gratuitos em 23 unidades, nas nove regiões da cidade",
+        "valor": null,
+        "ficha": "SECULT-13"
+      }
+    ],
+    "observacao": "É a média do ano, que inclui janeiro (15,2%), quando quase não há aula. Comparar o ano com o ano, ou o mês com o mesmo mês: novembro de 2026 ficou em 52,6%. Há fila e lugar vazio ao mesmo tempo, e o painel não explica por quê. A primeira ação é descobrir o motivo, por curso e horário. Cortar vagas aumenta a porcentagem sem atender mais gente: acompanhar também o número de matriculados (1.565).",
+    "medida_mensal": {
+      "descricao": "Pessoas chamadas da lista de espera da Casa da Cultura",
+      "unidade": "pessoas"
+    }
+  },
+  {
+    "id": "secult-visitas-museus",
+    "arvore": [],
+    "nome": "Visitas aos museus da Prefeitura no ano",
+    "sentido": "maior_melhor",
+    "unidade": "visitas",
+    "valor": 86240,
+    "ano": "2025",
+    "fonte": "Prefeitura de Joinville, Observatório do Turismo, soma de sete museus e espaços de memória",
+    "ficha": "SECULT-01",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não há a mesma contagem de visitas para as outras.",
+    "referencias": [
+      {
+        "texto": "Em 2024 foram 62.988 visitas",
+        "valor": 62988,
+        "ficha": "SECULT-01"
+      },
+      {
+        "texto": "Em 2023 foram 54.193 visitas",
+        "valor": 54193,
+        "ficha": "SECULT-01"
+      },
+      {
+        "texto": "O Museu da Imagem e do Som de Campinas subiu de 12.583 para 23.421 visitas em um ano, com visitas guiadas e atividades",
+        "valor": null,
+        "ficha": "SECULT-14"
+      },
+      {
+        "texto": "Famílias de alunos que visitaram um museu com a escola voltaram 18% mais",
+        "valor": null,
+        "ficha": "SECULT-17"
+      }
+    ],
+    "observacao": "Contar sempre os mesmos sete lugares: Imigração, Sambaqui, Estação da Memória, Museu de Arte, Arquivo Histórico, Casa Fritz Alt e Cemitério do Imigrante. Não usar os 87.314 do Observatório da Cultura, que incluem o Instituto Juarez Machado, nem os anos de 2018 a 2021, com registro incompleto. 2026 já soma 75.733, sem dizer até que mês: não é o ano fechado. São visitas, e não pessoas diferentes. A alta de 37% em 2025 não deve ser repetida como alvo sem motivo.",
+    "medida_mensal": {
+      "descricao": "Visitas do mês, com o número de cada museu",
+      "unidade": "visitas"
+    }
+  },
+  {
+    "id": "secult-ocupacao-hoteleira",
+    "arvore": [],
+    "nome": "Quartos de hotel ocupados, média do ano",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 63.75,
+    "ano": "2025",
+    "fonte": "Sindicato dos hotéis (SIHRBES), no Observatório do Turismo da Prefeitura de Joinville",
+    "ficha": "SECULT-11",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não achamos a mesma conta para as outras. O resultado depende dos hotéis e da economia, não só da Prefeitura.",
+    "referencias": [
+      {
+        "texto": "Em 2024",
+        "valor": 64.27,
+        "ficha": "SECULT-11"
+      },
+      {
+        "texto": "Em 2019, antes da pandemia",
+        "valor": 54.95,
+        "ficha": "SECULT-11"
+      },
+      {
+        "texto": "O hóspede ficou em média 2,5 dias em 2025",
+        "valor": null,
+        "ficha": "SECULT-11"
+      }
+    ],
+    "observacao": "A Prefeitura influencia, mas não controla: a meta deve medir também o que a Pasta faz, como eventos fora de julho, roteiros e atendimento ao turista. A notícia da Prefeitura traz 63,89% para 2025; usar o painel, que tem todos os anos. Não propor mudança de imposto.",
+    "medida_mensal": {
+      "descricao": "Atendimentos nos centros de atendimento ao turista",
+      "unidade": "atendimentos"
+    }
+  }
+]
