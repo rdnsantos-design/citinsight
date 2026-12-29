@@ -1,12 +1,190 @@
 {
+  "notas": [
+    "Consultor do DETRANS (29/12/2026): 17 fichas, aguardando revisão humana, e dois indicadores: mortes no trânsito por 100 mil habitantes (11,44 em 2025, 14ª de 33), que entra no semáforo, e motociclistas mortos (35 em 2025), sem comparação entre cidades.",
+    "Três contagens diferentes, que não se misturam: 76 mortes de moradores (DataSUS), 73 mortes ocorridas na cidade (DataSUS) e 72 informadas pelo DETRANS, todas de 2025.",
+    "O 4º lugar do CLP em internações por acidente ficou fora dos indicadores de propósito: só 7,1% das internações por causas externas em Joinville são registradas como trânsito, contra 22,4% na cidade do meio (ficha DETRANS-07).",
+    "A importância (IPA) não tem fonte, por isso a Pasta não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: acidentes com vítimas de 2024 a 2026, mortes por rua e horário, pontos dos radares, destino do dinheiro das multas e fim do contrato dos radares."
+  ],
   "contexto": {
     "nome": "Departamento de Trânsito",
     "ouvidoria_2025": "4.280 processos (5,71%); 653 reclamações de sinalização/placas e 672 denúncias de infração de trânsito; 20 elogios (1,50%); recorte por bairro: null.",
     "fepese": "Acompanhamento vinculado aos indicadores de segurança viária e mortalidade no trânsito (IPS/CSC).",
+    "rankings": "CSC 2026: 14ª menor taxa de mortes no trânsito entre 33 cidades do mesmo porte (11,44 por 100 mil habitantes, dado de 2025).",
+    "prioridades": "Reduzir as mortes no trânsito, sobretudo de motociclistas, e saber em que ruas elas acontecem.",
     "fontes": [
       "Ouvidoria 2025 (Joinville)",
       "IPS Brasil 2026",
-      "CSC 2026"
+      "CSC 2026",
+      "DataSUS (SIM) 2025"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas pessoas morreram no trânsito?",
+      "ficha": "DETRANS-01"
+    },
+    {
+      "pergunta": "Quem mais morre, moto ou carro?",
+      "ficha": "DETRANS-02"
+    },
+    {
+      "pergunta": "Onde colocar radar novo?",
+      "ficha": "DETRANS-06"
+    },
+    {
+      "pergunta": "Radar adianta mesmo?",
+      "ficha": "DETRANS-12"
+    },
+    {
+      "pergunta": "Que cidade conseguiu reduzir as mortes?",
+      "ficha": "DETRANS-10"
+    },
+    {
+      "pergunta": "Para onde vai o dinheiro das multas?",
+      "ficha": "DETRANS-16"
+    },
+    {
+      "pergunta": "Vale a pena copiar a faixa azul?",
+      "ficha": "DETRANS-14"
+    },
+    {
+      "pergunta": "Patinete pode andar na calçada?",
+      "ficha": "DETRANS-17"
+    },
+    {
+      "pergunta": "Por que o semáforo demora tanto?",
+      "ficha": "DETRANS-08"
+    },
+    {
+      "pergunta": "Existe uma meta nacional de mortes?",
+      "ficha": "DETRANS-15"
+    }
+  ],
+  "comparacoes": {
+    "detrans-mortes-transito": {
+      "base": "csc",
+      "coluna": "Mortes no trânsito por 100 mil habitantes"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas pessoas morreram no trânsito em 2025?",
+        "trechos": [
+          "76",
+          "72"
+        ]
+      },
+      {
+        "pergunta": "Estamos melhor ou pior que as outras cidades em mortes no trânsito?",
+        "trechos": [
+          "14ª",
+          "13,97"
+        ]
+      },
+      {
+        "pergunta": "Quem mais morre no trânsito de Joinville?",
+        "trechos": [
+          "motociclista"
+        ]
+      },
+      {
+        "pergunta": "As mortes de motociclistas aumentaram?",
+        "trechos": [
+          "de 25"
+        ]
+      },
+      {
+        "pergunta": "As mortes caíram desde 2015?",
+        "trechos": [
+          "102"
+        ]
+      },
+      {
+        "pergunta": "Quantos radares o contrato prevê?",
+        "trechos": [
+          "101",
+          "47"
+        ]
+      },
+      {
+        "pergunta": "Quando acaba o contrato dos radares?",
+        "trechos": [
+          "50 meses",
+          "2027"
+        ]
+      },
+      {
+        "pergunta": "Radar funciona mesmo?",
+        "trechos": [
+          "11%"
+        ]
+      },
+      {
+        "pergunta": "Que cidade conseguiu reduzir muito as mortes e como?",
+        "trechos": [
+          "Fortaleza"
+        ]
+      },
+      {
+        "pergunta": "Devemos copiar a faixa azul de São Paulo?",
+        "trechos": [
+          "cruzamento",
+          "teste"
+        ]
+      },
+      {
+        "pergunta": "Em que posso gastar o dinheiro das multas?",
+        "trechos": [
+          "sinalização"
+        ]
+      },
+      {
+        "pergunta": "Quanto entrou de multas em 2025?",
+        "trechos": [
+          "55,62",
+          "46,13"
+        ]
+      },
+      {
+        "pergunta": "Qual é a meta nacional para as mortes no trânsito?",
+        "trechos": [
+          "metade"
+        ]
+      },
+      {
+        "pergunta": "Somos mesmo o 4º melhor em internações por acidente?",
+        "trechos": [
+          "7,1",
+          "registro"
+        ]
+      },
+      {
+        "pergunta": "Os acidentes com patinete e bicicleta elétrica aumentaram?",
+        "trechos": [
+          "105"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Qual rua de Joinville tem mais mortes no trânsito?",
+      "Quantos acidentes com vítimas tivemos em 2025?",
+      "Quanto tempo o motorista perde no congestionamento em Joinville?",
+      "Quantos agentes de trânsito temos?"
+    ],
+    "da_imprensa": [
+      "Os acidentes com patinete e bicicleta elétrica aumentaram?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Mortes no trânsito",
+        "score": 63.0
+      },
+      {
+        "indicador": "Automóveis por habitante",
+        "score": 49.0
+      }
     ]
   }
 }
