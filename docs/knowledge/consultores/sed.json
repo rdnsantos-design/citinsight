@@ -1,0 +1,174 @@
+{
+  "contexto": {
+    "nome": "Educação",
+    "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
+    "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
+    "rankings": "IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2026 Qualidade da Educação em {clp:Qualidade da educação}; alertas em Acesso à Educação em {clp:Acesso à educação} e Capital Humano em {clp:Capital humano}; IEGM 2024 i-Educ: {iegm:i-Educ}.",
+    "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
+    "fontes": [
+      "Ouvidoria 2025 (Joinville)",
+      "CLP 2026",
+      "IDGM 2024",
+      "IEGM/TCE-SC",
+      "Consultor IPA SED"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas crianças estão na fila de creche hoje?",
+      "ficha": "SED-02"
+    },
+    {
+      "pergunta": "O que Sobral fez para melhorar o Ideb?",
+      "ficha": "SED-07"
+    },
+    {
+      "pergunta": "As famílias podem entrar na justiça por vaga?",
+      "ficha": "SED-10"
+    },
+    {
+      "pergunta": "Vagas para bebês",
+      "ficha": "SED-02"
+    },
+    {
+      "pergunta": "Quantas crianças sabem ler no 2º ano?",
+      "ficha": "SED-03"
+    }
+  ],
+  "comparacoes": {
+    "sed-educacao-infantil": {
+      "base": "clp",
+      "coluna": "Taxa de atendimento - Educação infantil"
+    },
+    "sed-alfabetizacao": {
+      "base": "recentes",
+      "coluna": "Crianças alfabetizadas ao fim do 2º ano"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas crianças estão na fila de creche?",
+        "trechos": [
+          "4.713",
+          "5,1 mil",
+          "5.565"
+        ]
+      },
+      {
+        "pergunta": "A fila de creche diminuiu desde 2022?",
+        "trechos": [
+          "10.925"
+        ]
+      },
+      {
+        "pergunta": "Qual percentual das crianças de 0 a 3 anos é atendido em creche?",
+        "trechos": [
+          "38,01"
+        ]
+      },
+      {
+        "pergunta": "Quantas crianças estão em creches conveniadas?",
+        "trechos": [
+          "4.585"
+        ]
+      },
+      {
+        "pergunta": "Qual o Ideb dos anos iniciais de Joinville em 2025?",
+        "trechos": [
+          "7,1"
+        ]
+      },
+      {
+        "pergunta": "Quantas crianças estão alfabetizadas no fim do 2º ano?",
+        "trechos": [
+          "66%"
+        ]
+      },
+      {
+        "pergunta": "Como Londrina reduziu a fila de creche?",
+        "trechos": [
+          "Central de Vagas"
+        ]
+      },
+      {
+        "pergunta": "Que resultado Sobral teve no Ideb?",
+        "trechos": [
+          "9,1"
+        ]
+      },
+      {
+        "pergunta": "O que Teresina fez para melhorar a aprendizagem?",
+        "trechos": [
+          "frequência",
+          "reforço",
+          "currículo"
+        ]
+      },
+      {
+        "pergunta": "Como São Paulo aumentou as vagas de creche?",
+        "trechos": [
+          "374.631",
+          "parceria",
+          "sociedade civil"
+        ]
+      },
+      {
+        "pergunta": "A família pode ir à justiça por uma vaga de creche?",
+        "trechos": [
+          "STF",
+          "Supremo",
+          "Tema 548"
+        ]
+      },
+      {
+        "pergunta": "O que a lei manda publicar sobre a demanda de creche?",
+        "trechos": [
+          "14.851",
+          "anualmente"
+        ]
+      },
+      {
+        "pergunta": "Qual a meta nacional de creche e até quando?",
+        "trechos": [
+          "60%"
+        ]
+      },
+      {
+        "pergunta": "Quando vence o prazo do plano municipal de educação?",
+        "trechos": [
+          "15 meses",
+          "julho de 2027"
+        ]
+      },
+      {
+        "pergunta": "Investir na gestão dos diretores melhora as notas?",
+        "trechos": [
+          "0,068",
+          "0,078",
+          "pequen"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quanto custa a merenda escolar por aluno?",
+      "Qual o salário médio dos professores da rede?",
+      "Quantas crianças estão na fila de creche no bairro Aventureiro?",
+      "Quantas ações judiciais por vaga de creche Joinville respondeu em 2026?",
+      "Qual foi o Ideb de Joinville em 2024?"
+    ],
+    "da_imprensa": [
+      "Quantas crianças estão na fila de creche?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Acesso à educação · Creche (0–3 anos) e vagas em CEIs",
+        "score": 78.0
+      },
+      {
+        "indicador": "Capital humano e permanência escolar",
+        "score": 77.0
+      }
+    ]
+  }
+}

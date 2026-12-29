@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sed-fila-creche",
+    "pasta": "SED",
+    "assunto": "Vagas em creche e pré-escola",
+    "nome": null,
+    "motivo": "Quatro números diferentes para a fila circularam em 2026, então a forma de medir precisa ser combinada.",
+    "fonte": null,
+    "medicao": "Contagem da Pasta SED, uma vez por mês, sempre pelo mesmo critério."
+  },
+  {
+    "id": "sed-alfabetizacao",
+    "pasta": "SED",
+    "assunto": "Crianças alfabetizadas ao fim do 2º ano",
+    "nome": null,
+    "motivo": "A participação na prova subiu de 72% para 91% em 2025, e parte da queda pode vir daí. A meta do Inep para 2027 é 75%. O peso é zero porque CLP, IPS e CSC não medem alfabetização.",
+    "fonte": null,
+    "medicao": "Resultado do Inep, uma vez por ano: o de 2025 saiu em março de 2026. Durante o ano, a Pasta SED informa todo mês quantas crianças do 2º ano ainda não leem no nível esperado, pela avaliação da própria rede. As duas medidas não se misturam."
+  }
+]

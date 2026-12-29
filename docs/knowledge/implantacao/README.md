@@ -1,6 +1,6 @@
 # Prioridades propostas para a implantação
 
-Três arquivos por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
+Dois arquivos e uma pasta por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
 
 **`2027-notas.json`**: a nota de prioridade de cada assunto, vinda do inventário de indicadores. Não editar à mão.
 
@@ -9,7 +9,7 @@ Três arquivos por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a
 - `null` é dado que não existe. Nunca trocar por 0.
 - `peso` zero é diferente de `null`: o assunto não está em CLP, IPS nem CSC, os três índices da conta. É o caso da alfabetização, incluída em 29/12/2026 pela mesma regra.
 
-**`2027.json`**: o que a nota não diz sobre alguns temas.
+**`2027/<pasta>.json`**: o que a nota não diz sobre alguns temas, um arquivo por Pasta.
 
 - `id`: o mesmo de `docs/knowledge/indicadores/<pasta>.json`. Liga a nota ao número da Pasta, e é o que permite à IA propor o alvo. `null` quando o tema não está na biblioteca da Pasta.
 - `assunto`: o nome exato em `2027-notas.json`, ou `null` quando o tema não tem nota.

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ses-cobertura-vacinal",
+    "pasta": "SES",
+    "assunto": "Cobertura vacinal",
+    "nome": null,
+    "motivo": "As fontes divergem: 2º lugar na pólio (IPS), 6º no calendário vacinal (CSC) e 9º no conjunto de vacinas (CLP).",
+    "fonte": null,
+    "medicao": "Cobertura média das vacinas infantis, uma vez por mês, pelo registro da Pasta SES, sempre com a mesma lista de vacinas."
+  },
+  {
+    "id": "ses-fila-reumatologia",
+    "pasta": "SES",
+    "assunto": null,
+    "nome": "Espera por reumatologista",
+    "motivo": "Entram 58 pessoas por mês e são feitas cerca de 20 consultas, então a fila cresce. O número foi publicado pela imprensa, e a Pasta precisa confirmar antes de virar prioridade.",
+    "fonte": "Comissão de Saúde da Câmara, setembro de 2026, em notícia do Aconteceu em Joinville",
+    "medicao": "Pessoas à espera da primeira consulta, uma vez por mês, pela regulação da Pasta SES."
+  },
+  {
+    "id": "ses-pre-natal",
+    "pasta": "SES",
+    "assunto": "Pré-natal com 7 ou mais consultas",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "ses-mortalidade-ate-5-anos",
+    "pasta": "SES",
+    "assunto": "Mortalidade de crianças até 5 anos",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "ses-atencao-primaria",
+    "pasta": "SES",
+    "assunto": "Cobertura da atenção primária",
+    "nome": null,
+    "motivo": null,
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "ses-mortalidade-suicidio",
+    "pasta": "SES",
+    "assunto": "Suicídios",
+    "nome": "Prevenção do suicídio",
+    "motivo": "São poucos casos por ano, e o número oscila. Por isso a meta deve medir também o cuidado oferecido.",
+    "fonte": null,
+    "medicao": "Taxa anual do DataSUS e, uma vez por mês, pessoas contatadas pela rede de saúde depois do atendimento de urgência."
+  }
+]
