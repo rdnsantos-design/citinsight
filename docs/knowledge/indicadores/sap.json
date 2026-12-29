@@ -1,0 +1,154 @@
+[
+  {
+    "id": "sap-tempo-pregao",
+    "arvore": [],
+    "nome": "Dias que um pregão leva, do edital à homologação",
+    "sentido": "menor_melhor",
+    "unidade": "dias",
+    "valor": 56,
+    "ano": "2025",
+    "fonte": "Prefeitura de Joinville, lista de editais, com conta do CitInsight sobre 236 pregões",
+    "ficha": "SAP-02",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não achamos a mesma conta para as outras 32. A comparação é com Joinville em 2024, quando metade dos pregões levava até 38 dias.",
+    "referencias": [
+      {
+        "texto": "Joinville, nos editais de 2024",
+        "valor": 38,
+        "ficha": "SAP-02"
+      },
+      {
+        "texto": "Joinville, nos editais de 2023",
+        "valor": 40,
+        "ficha": "SAP-02"
+      },
+      {
+        "texto": "Joinville, nos editais de 2026 já homologados, número que ainda pode subir",
+        "valor": 52,
+        "ficha": "SAP-02"
+      },
+      {
+        "texto": "Pregões com mais de 90 dias passaram de 13% em 2024 para 30% em 2025",
+        "valor": null,
+        "ficha": "SAP-02"
+      },
+      {
+        "texto": "Os pregões com contestação do edital, recurso ou suspensão são os mais demorados",
+        "valor": null,
+        "ficha": "SAP-04"
+      },
+      {
+        "texto": "A lei pede ao menos 8 dias úteis entre o edital e as propostas, no caso de bens",
+        "valor": null,
+        "ficha": "SAP-06"
+      },
+      {
+        "texto": "Fortaleza treinou mais de 200 servidores de todas as Pastas para planejar as compras, sem publicar o ganho em dias",
+        "valor": null,
+        "ficha": "SAP-14"
+      }
+    ],
+    "observacao": "O número é a metade dos pregões (mediana), não a média. Um alvo modesto é voltar ao nível de 2024, 38 dias; nunca propor menos que isso em um ano. A primeira ação é separar, em cada pregão, os dias em que ele ficou com a SAP, com a Pasta que pediu e parado por recurso. Não culpar a equipe: a fonte não diz a causa. Não propor pular etapa, parecer jurídico ou prazo de recurso. O tempo antes do edital fica fora e só a Prefeitura tem. O alvo é sugestão a validar pela Pasta.",
+    "medida_mensal": {
+      "descricao": "Dias do edital à homologação nos pregões homologados no mês, pela metade deles",
+      "unidade": "dias"
+    }
+  },
+  {
+    "id": "sap-pregoes-sem-vencedor",
+    "arvore": [],
+    "nome": "Pregões que terminam sem vencedor",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 8.5,
+    "ano": "2025",
+    "fonte": "Prefeitura de Joinville, lista de editais, com conta do CitInsight sobre 260 pregões",
+    "ficha": "SAP-03",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não achamos a mesma conta para as outras 32. A comparação é com Joinville em 2024, quando 12,5% ficaram sem vencedor.",
+    "referencias": [
+      {
+        "texto": "Joinville, nos editais de 2024",
+        "valor": 12.5,
+        "ficha": "SAP-03"
+      },
+      {
+        "texto": "Joinville, nos editais de 2018, o maior desde então",
+        "valor": 17.3,
+        "ficha": "SAP-03"
+      },
+      {
+        "texto": "Em 2026, até 29 de dezembro",
+        "valor": 9.6,
+        "ficha": "SAP-03"
+      },
+      {
+        "texto": "Em 2025, foram 19 pregões sem proposta válida e 3 sem nenhum interessado",
+        "valor": null,
+        "ficha": "SAP-03"
+      },
+      {
+        "texto": "Na Paraíba, o preço de referência e a falta de interesse das empresas foram os motivos mais comuns",
+        "valor": null,
+        "ficha": "SAP-19"
+      },
+      {
+        "texto": "O TCU não aceita compra direta quando a falha veio de erro no edital",
+        "valor": null,
+        "ficha": "SAP-07"
+      }
+    ],
+    "observacao": "O resultado melhorou de 2024 para 2025, então é tema para manter e melhorar aos poucos: não tratar como crise. A primeira ação é registrar o motivo de cada pregão sem vencedor. Pregão com vários itens conta como homologado mesmo que parte dos itens falhe: pedir à SAP também a conta por item. Não propor aceitar preço acima do mercado nem compra direta para baixar o número. O alvo é sugestão a validar pela Pasta.",
+    "medida_mensal": {
+      "descricao": "Pregões sem vencedor com o motivo registrado",
+      "unidade": "pregões"
+    }
+  },
+  {
+    "id": "sap-nota-planejamento",
+    "arvore": [
+      "iegm-i-Plan"
+    ],
+    "nome": "Nota em planejamento",
+    "sentido": "maior_melhor",
+    "unidade": "na escala de 0 a 1",
+    "valor": 0.4,
+    "ano": "2024",
+    "fonte": "IEGM (i-Plan), TCE-SC e Instituto Rui Barbosa",
+    "ficha": "SAP-08",
+    "comparacao": null,
+    "sem_comparacao": "Só 16 das 33 cidades do mesmo porte têm nota em 2024. Joinville é a 6ª entre elas. Com menos da metade do grupo, a nota não entra na cor da Pasta.",
+    "referencias": [
+      {
+        "texto": "Joinville, em 2023",
+        "valor": 0.34,
+        "ficha": "SAP-08"
+      },
+      {
+        "texto": "Cidade do meio entre as outras 15 do mesmo porte com nota",
+        "valor": 0.32,
+        "ficha": "SAP-08"
+      },
+      {
+        "texto": "Niterói, a maior nota do grupo",
+        "valor": 0.6,
+        "ficha": "SAP-08"
+      },
+      {
+        "texto": "Joinville ficou com zero nas duas contas que comparam o prometido, o feito e o gasto em cada programa, que valem metade dos pontos",
+        "valor": null,
+        "ficha": "SAP-08"
+      },
+      {
+        "texto": "O planejamento estratégico já acompanha 256 indicadores, que podem ser ligados aos programas",
+        "valor": null,
+        "ficha": "SAP-10"
+      }
+    ],
+    "observacao": "A nota é anual e sai no ano seguinte: o trabalho de 2027 só aparece na nota publicada em 2028 ou depois. A primeira ação é dar um indicador, com meta e resultado, a cada um dos 9 programas do plano de quatro anos, junto com a Pasta SEFAZ. Não calcular quantos pontos a nota vai ganhar. A nota de tecnologia é outro assunto, da Pasta SITEC. O alvo é sugestão a validar pela Pasta.",
+    "medida_mensal": {
+      "descricao": "Programas do plano de quatro anos com indicador, meta e resultado registrados",
+      "unidade": "programas"
+    }
+  }
+]
