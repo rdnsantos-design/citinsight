@@ -34,6 +34,8 @@ COLUNAS_CSC = {
 }
 COLUNAS_RECENTES = {
     "caj-coleta-esgoto": "Esgoto: população atendida pela rede de coleta",
+    "caj-perdas-agua": "Água perdida na distribuição",
+    "caj-atendimento-agua": "Água: população atendida pela rede",
     "sed-alfabetizacao": "Crianças alfabetizadas ao fim do 2º ano",
 }
 COLUNAS_IPS = {

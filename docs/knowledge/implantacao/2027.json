@@ -81,6 +81,24 @@
     "medicao": "População com coleta de esgoto por rede, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os imóveis ligados à rede."
   },
   {
+    "id": "caj-perdas-agua",
+    "pasta": "CAJ",
+    "assunto": "Perdas de água",
+    "nome": null,
+    "motivo": "Em 2025, a perda foi de 30,9% no SINISA, quase a meta de 2027 do plano municipal (30,8%). A nota foi calculada com a medida do IPS (41,35%), que é outra conta.",
+    "fonte": null,
+    "medicao": "Água perdida na distribuição, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os litros perdidos por ligação por dia."
+  },
+  {
+    "id": "caj-atendimento-agua",
+    "pasta": "CAJ",
+    "assunto": "Abastecimento de água",
+    "nome": null,
+    "motivo": "Tema para manter: na área urbana, o atendimento já é de 99,3%. O que falta está na área rural.",
+    "fonte": null,
+    "medicao": "População atendida pela rede de água, pelo SINISA, uma vez por ano."
+  },
+  {
     "id": "seprot-populacao-alto-risco",
     "pasta": "SEPROT",
     "assunto": "% da população exposta a alto risco de ameaças naturais",

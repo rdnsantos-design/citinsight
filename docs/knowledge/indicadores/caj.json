@@ -58,5 +58,128 @@
     ],
     "observacao": "Usar só a medida do SINISA. Em 2024 eram 41,45%. O percentual de 52% divulgado em 2026 e o de 66,7% do IPS seguem outras contas e não servem de ponto de partida nem de alvo.",
     "medida_mensal": { "descricao": "Imóveis ligados à rede de esgoto", "unidade": "imóveis" }
+  },
+  {
+    "id": "caj-perdas-agua",
+    "arvore": [
+      "idgm-san-perdas-agua",
+      "csc-csc_san_perdas_agua"
+    ],
+    "nome": "Água perdida na distribuição",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 30.87,
+    "ano": "2025",
+    "fonte": "SINISA 2026, com dados de 2025",
+    "ficha": "CAJ-07",
+    "comparacao": {
+      "grupo": "32 cidades de 500 mil a 1 milhão de habitantes com dado",
+      "posicao": 13,
+      "total": 32,
+      "mediana": 34.58,
+      "p80": 23.55,
+      "melhores": [
+        {
+          "cidade": "Niterói (RJ)",
+          "valor": 12.98
+        },
+        {
+          "cidade": "Teresina (PI)",
+          "valor": 19.56
+        },
+        {
+          "cidade": "Campo Grande (MS)",
+          "valor": 19.59
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Meta do plano municipal para 2027",
+        "valor": 30.8,
+        "ficha": "CAJ-07"
+      },
+      {
+        "texto": "Meta do plano municipal para 2033",
+        "valor": 25,
+        "ficha": "CAJ-07"
+      },
+      {
+        "texto": "Campinas, com companhia municipal, em 2025",
+        "valor": 16.58,
+        "ficha": "CAJ-14"
+      },
+      {
+        "texto": "Campo Grande levou perto de duas décadas para cair de 56% para menos de 20%",
+        "valor": null,
+        "ficha": "CAJ-13"
+      },
+      {
+        "texto": "Cortar 1% da pressão da rede reduz perto de 1% dos vazamentos",
+        "valor": null,
+        "ficha": "CAJ-15"
+      }
+    ],
+    "meta": {
+      "texto": "Meta do plano municipal para 2025",
+      "valor": 33.6
+    },
+    "observacao": "Usar só a medida do SINISA. Eram 36,15% em 2023 e 34,86% em 2024. O resultado de 2025 já quase cumpre a meta de 2027 do plano, então o alvo novo precisa ir além de 30,8%. A imprensa citou 29,4% em março e 25% em setembro de 2026, sem explicar a conta: confirmar com a Pasta. Se a conta de março for a mesma, um alvo de 29,4% ou mais já estaria cumprido. Ampliar o atendimento pela rede de água é outro assunto e não reduz a perda. Os 41,35% do IPS são outra medida.",
+    "medida_mensal": {
+      "descricao": "Água perdida por ligação",
+      "unidade": "litros por ligação por dia"
+    }
+  },
+  {
+    "id": "caj-atendimento-agua",
+    "arvore": [
+      "idgm-san-abastecimento-agua",
+      "csc-csc_san_abastecimento_agua"
+    ],
+    "nome": "População atendida pela rede de água",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 97.9,
+    "ano": "2025",
+    "fonte": "SINISA 2026, com dados de 2025",
+    "ficha": "CAJ-09",
+    "comparacao": {
+      "grupo": "32 cidades de 500 mil a 1 milhão de habitantes com dado",
+      "posicao": 20,
+      "total": 32,
+      "mediana": 98.5,
+      "p80": 99.63,
+      "melhores": [
+        {
+          "cidade": "Juiz de Fora (MG)",
+          "valor": 100
+        },
+        {
+          "cidade": "Niterói (RJ)",
+          "valor": 100
+        },
+        {
+          "cidade": "Osasco (SP)",
+          "valor": 100
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Meta do plano municipal para 2032",
+        "valor": 98.7,
+        "ficha": "CAJ-09"
+      },
+      {
+        "texto": "Exigência da lei federal para 2033",
+        "valor": 99,
+        "ficha": "CAJ-16"
+      }
+    ],
+    "meta": {
+      "texto": "Meta do plano municipal para 2025",
+      "valor": 97.39
+    },
+    "observacao": "Tema para manter: na área urbana o atendimento já é de 99,32%, e o que falta está na área rural. Mede quem tem rede, e não se falta água na torneira."
   }
 ]
