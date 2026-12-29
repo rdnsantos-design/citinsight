@@ -201,6 +201,6 @@ CP-01: CONFORME. Finalidade P0. ISS-H02a é E1, porque há comparação de respo
 - [x] Pergunta sem dado público recebe "não está disponível", sem estimativa.
 - [x] O semáforo da SEFAZ não muda.
 - [ ] Fichas revisadas por alguém da SEFAZ.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 CP-01: PARCIAL. Finalidade P0. Evidência E1: há sinal nos números, e a causa da alta do saldo não foi confirmada em Joinville. Falta a explicação da SEFAZ e a idade das dívidas. CP-02: PARCIAL, porque só Joinville tem fichas. CP-03: NÃO APLICÁVEL, sem posição nem nota entre cidades.
