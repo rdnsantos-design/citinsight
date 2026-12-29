@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sgp-professores-temporarios",
+    "pasta": "SGP",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Em 2025, 32,3% dos professores da rede municipal eram temporários. A lei nova limita a 30% até 2031, e o Tribunal de Contas já cobra explicações, segundo a imprensa.",
+    "fonte": null,
+    "medicao": "Professores temporários divididos pelo total, no Censo Escolar, uma vez por ano, e, todo mês, os temporários em vaga permanente, contados pela SGP com a SED."
+  },
+  {
+    "id": "sgp-temporarios",
+    "pasta": "SGP",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Os temporários caíram de 23,40% para 16,64% em um ano. É tema para manter.",
+    "fonte": null,
+    "medicao": "Percentual da pesquisa do IBGE, uma vez por ano, e, todo mês, os temporários em vaga permanente, por Pasta."
+  },
+  {
+    "id": "sgp-qualificacao-servidor",
+    "pasta": "SGP",
+    "assunto": "Qualificação do servidor",
+    "nome": "Servidores com ensino superior",
+    "motivo": "Joinville está a 1,63 ponto da cidade do meio e subiu 2,03 pontos em um ano.",
+    "fonte": null,
+    "medicao": "Percentual do CLP, uma vez por ano, e, todo mês, os servidores que concluíram o ensino superior."
+  }
+]

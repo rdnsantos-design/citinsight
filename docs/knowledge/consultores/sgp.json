@@ -1,0 +1,229 @@
+{
+  "notas": [
+    "Consultor da SGP (29/12/2026): 20 fichas em `biblioteca/sgp/`, aguardando revisão humana, e três indicadores com meta possível: professores temporários (32,3% em 2025), temporários na administração direta (16,64% em 2025) e servidores com ensino superior (63,78% em 2024).",
+    "**A Pasta segue sem cor de propósito.** Dois números têm posição entre 33 cidades, mas nenhum mede bem o trabalho da SGP: a Munic 2025 do IBGE é atual, só que nove cidades declaram menos de 1% de temporários; a qualificação do CLP depende dos cargos e da terceirização. Com a qualificação no semáforo, a Pasta ficaria vermelha por 1,63 ponto. Mudar isso é decisão de Rodrigo.",
+    "As cinco sugeridas de 2027 não mudam. Qualificação do servidor já tinha nota (37,9); os outros dois temas não têm.",
+    "Contas da Munic: colunas MREH011 a MREH016 (administração direta) e MREH031 a MREH036 (indireta), com total que inclui estagiários. São Gonçalo não respondeu em 2024, por isso não há posição daquele ano.",
+    "O teto de 30% até 2031 (Meta 17.d) vem de sites que resumem a lei, e a decisão do TCE-SC vem da imprensa: ler a Lei 15.388/2026 e o processo ACO 25/80008211. O diagnóstico da educação é versão preliminar.",
+    "Folha de pagamento (SGP-08) repete a SEFAZ-03: atualizar as duas quando sair dezembro de 2026.",
+    "Só totais: nada de nome, salário individual ou dado de saúde de servidor, porque o repositório é público.",
+    "Sem fonte para a matriz de importância (IPA): a SGP não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: dias de afastamento por mês e por Pasta, temporários por motivo, aprovados já nomeados, tempo para preencher uma vaga, saídas por ano, servidores perto de se aposentar, participação na Uniservir e resultado da avaliação de 2026."
+  ],
+  "contexto": {
+    "nome": "Gestão de Pessoas",
+    "ouvidoria_2025": "543 processos (0,72%); recorte por bairro: null.",
+    "fepese": "29 perguntas: 11 prontas em painel, 2 no banco e 16 na fila.",
+    "rankings": "Sem posição que meça direto o trabalho da Pasta. Indiretos: servidores com ensino superior, 20ª entre 33 cidades do mesmo porte (CLP 2026, dado de 2024); temporários na administração direta, 18ª menor parcela entre 33 (IBGE 2025), com cidades que contam de formas diferentes.",
+    "prioridades": "Baixar os professores temporários para até 30%, separar temporário que cobre licença do que ocupa vaga permanente, e publicar o total de dias de afastamento, que hoje não existe.",
+    "fontes": [
+      "Munic 2025 (IBGE)",
+      "CLP 2026",
+      "Diagnóstico da Educação Pública de Joinville 2026",
+      "Siconfi 2026",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantos funcionários tem a Prefeitura?",
+      "ficha": "SGP-01"
+    },
+    {
+      "pergunta": "Temos comissionados demais?",
+      "ficha": "SGP-02"
+    },
+    {
+      "pergunta": "Os temporários aumentaram ou diminuíram?",
+      "ficha": "SGP-01"
+    },
+    {
+      "pergunta": "Quantos professores são temporários?",
+      "ficha": "SGP-03"
+    },
+    {
+      "pergunta": "Quantas vagas teve o último concurso?",
+      "ficha": "SGP-04"
+    },
+    {
+      "pergunta": "Como escolhemos o professor substituto?",
+      "ficha": "SGP-05"
+    },
+    {
+      "pergunta": "Nossos servidores têm faculdade?",
+      "ficha": "SGP-06"
+    },
+    {
+      "pergunta": "Que cursos os servidores fazem?",
+      "ficha": "SGP-07"
+    },
+    {
+      "pergunta": "Posso contratar sem passar do limite da folha?",
+      "ficha": "SGP-08"
+    },
+    {
+      "pergunta": "Como funciona a nova avaliação dos servidores?",
+      "ficha": "SGP-09"
+    },
+    {
+      "pergunta": "Os servidores faltam muito?",
+      "ficha": "SGP-10"
+    },
+    {
+      "pergunta": "O que acontece com quem não pode voltar à mesma função?",
+      "ficha": "SGP-11"
+    },
+    {
+      "pergunta": "Que cidade trocou temporário por concursado?",
+      "ficha": "SGP-12"
+    },
+    {
+      "pergunta": "Vale a pena pagar bônus para quem não falta?",
+      "ficha": "SGP-13"
+    },
+    {
+      "pergunta": "Quando a lei deixa contratar temporário?",
+      "ficha": "SGP-14"
+    },
+    {
+      "pergunta": "Existe limite de professor temporário?",
+      "ficha": "SGP-15"
+    },
+    {
+      "pergunta": "O que funciona para reduzir faltas?",
+      "ficha": "SGP-16"
+    },
+    {
+      "pergunta": "Professor temporário prejudica a nota do aluno?",
+      "ficha": "SGP-17"
+    },
+    {
+      "pergunta": "Como escolher melhor as chefias?",
+      "ficha": "SGP-19"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas pessoas trabalham na Prefeitura?",
+        "trechos": [
+          "12.235"
+        ]
+      },
+      {
+        "pergunta": "Os temporários aumentaram ou diminuíram?",
+        "trechos": [
+          "2.036",
+          "16,6",
+          "23,4"
+        ]
+      },
+      {
+        "pergunta": "Temos mais comissionados que outras cidades?",
+        "trechos": [
+          "2,15",
+          "4ª"
+        ]
+      },
+      {
+        "pergunta": "Quantos professores da rede municipal são temporários?",
+        "trechos": [
+          "32,3"
+        ]
+      },
+      {
+        "pergunta": "Há limite na lei para professor temporário?",
+        "trechos": [
+          "30%"
+        ]
+      },
+      {
+        "pergunta": "Quantas vagas de professor teve o concurso de 2026?",
+        "trechos": [
+          "323"
+        ]
+      },
+      {
+        "pergunta": "Quantos servidores têm ensino superior?",
+        "trechos": [
+          "63,78"
+        ]
+      },
+      {
+        "pergunta": "Posso contratar mais gente agora?",
+        "trechos": [
+          "50,50",
+          "50,5"
+        ]
+      },
+      {
+        "pergunta": "O que mudou na avaliação de desempenho?",
+        "trechos": [
+          "14",
+          "360"
+        ]
+      },
+      {
+        "pergunta": "O que é a Uniservir?",
+        "trechos": [
+          "Decreto",
+          "universidade",
+          "Educação Permanente"
+        ]
+      },
+      {
+        "pergunta": "Que cidade conseguiu aumentar os concursados na educação?",
+        "trechos": [
+          "Chapecó"
+        ]
+      },
+      {
+        "pergunta": "Pagar bônus reduz atestados?",
+        "trechos": [
+          "Balneário Camboriú",
+          "42,8"
+        ]
+      },
+      {
+        "pergunta": "Quando posso contratar temporário?",
+        "trechos": [
+          "tempor",
+          "excepcional"
+        ]
+      },
+      {
+        "pergunta": "O que mais ajuda quem está afastado há muito tempo a voltar?",
+        "trechos": [
+          "parcial",
+          "meio período",
+          "gradual"
+        ]
+      },
+      {
+        "pergunta": "Professor temporário atrapalha o aluno?",
+        "trechos": [
+          "3,1",
+          "causa"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos dias de atestado os servidores tiveram em 2026?",
+      "Quantos aprovados no concurso já foram nomeados?",
+      "Quantos servidores vão se aposentar em 2027?",
+      "Quantos servidores fizeram cursos na Uniservir em 2026?",
+      "Qual foi a nota média da avaliação de desempenho de 2026?"
+    ],
+    "da_imprensa": [
+      "Há limite na lei para professor temporário?",
+      "Que cidade conseguiu aumentar os concursados na educação?",
+      "Pagar bônus reduz atestados?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Qualificação do servidor",
+        "score": 37.9
+      }
+    ]
+  }
+}
