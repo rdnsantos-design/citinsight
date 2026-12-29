@@ -90,8 +90,11 @@ const QUANDO_AGE: ReadonlyArray<[string, string, string]> = [
 ];
 
 /** Número de partida do tema: o da biblioteca da Pasta ou, sem ele, o do ranking. */
-function numeroDoTema({ indicador, nota }: CandidataPrioridade): { valor: string; ano: string } | null {
+function numeroDoTema({ indicador, nota, avisos }: CandidataPrioridade): { valor: string; ano: string } | null {
   if (indicador) return { valor: comUnidade(indicador.valor, indicador.unidade), ano: indicador.ano };
+  // A queda traz a medição mais nova; a nota pode ter sido feita com a edição anterior do índice.
+  const queda = avisos?.queda;
+  if (queda) return { valor: comUnidade(queda.para, queda.unidade), ano: queda.ano };
   if (nota?.medido == null) return null;
   return { valor: comUnidade(nota.medido, nota.unidade), ano: nota.ano ?? 'ano não informado' };
 }
@@ -142,6 +145,36 @@ const MotivosDaNota: React.FC<{ nota: NotaPrioridade; nome: string }> = ({ nota,
   );
 };
 
+const temAviso = ({ avisos }: CandidataPrioridade) =>
+  Boolean(avisos?.queda || avisos?.metaNaoCumprida);
+
+const SELO_AVISO =
+  'px-2 py-0.5 text-xs font-semibold rounded border border-amber-200 bg-amber-50 text-amber-900';
+
+const DetalheAvisos: React.FC<{ tema: CandidataPrioridade }> = ({ tema: { avisos, indicador } }) => {
+  const queda = avisos?.queda;
+  const meta = avisos?.metaNaoCumprida;
+  return (
+    <>
+      {queda && (
+        <span className="block text-amber-900">
+          <strong className="font-semibold">Piorou:</strong> de {comUnidade(queda.de, queda.unidade)} (
+          {queda.anoAntes}) para {comUnidade(queda.para, queda.unidade)} ({queda.ano}), e foi do{' '}
+          {queda.lugarAntes}º para o {queda.lugar}º lugar entre as {queda.totalCidades} cidades com dado nos
+          dois anos.
+        </span>
+      )}
+      {meta && indicador && (
+        <span className="block text-amber-900">
+          <strong className="font-semibold">Meta não cumprida:</strong> {meta.texto}:{' '}
+          {comUnidade(meta.valor, indicador.unidade)}. Joinville tem{' '}
+          {comUnidade(indicador.valor, indicador.unidade)}.
+        </span>
+      )}
+    </>
+  );
+};
+
 const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () => void }> = ({
   tema,
   marcada,
@@ -175,6 +208,8 @@ const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () 
         <span className="flex flex-wrap gap-1.5">
           <SeloDesatualizado chave={tema.id} />
           <AcoesCongeladas chave={tema.id} />
+          {tema.avisos?.queda && <span className={SELO_AVISO}>Piorou</span>}
+          {tema.avisos?.metaNaoCumprida && <span className={SELO_AVISO}>Meta não cumprida</span>}
         </span>
       </span>
       <span className="flex-1 basis-28 min-w-0">
@@ -192,6 +227,7 @@ const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () 
       </span>
       <span className="flex-[2] basis-80 min-w-0 space-y-1.5 text-sm text-slate-700">
         {nota && <MotivosDaNota nota={nota} nome={tema.nome} />}
+        <DetalheAvisos tema={tema} />
         {tema.motivo && <span className="block">{tema.motivo}</span>}
         {nota?.observacao && <span className="block">{nota.observacao}</span>}
         {nota?.quaseAtendido && (
@@ -201,7 +237,9 @@ const Tema: React.FC<{ tema: CandidataPrioridade; marcada: boolean; onMudar: () 
         )}
         {nota?.antiga && (
           <span className="block font-semibold text-amber-900">
-            Número antigo ({nota.ano}): confira antes de escolher.
+            {tema.avisos?.queda
+              ? `A nota e a posição acima ainda usam o número de ${nota.ano}.`
+              : `Número antigo (${nota.ano}): confira antes de escolher.`}
           </span>
         )}
         {nota && !nota.municipal && (
@@ -238,13 +276,17 @@ const PassoPrioridades: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, ex
     setMarcadas((antes) => (antes.includes(id) ? antes.filter((x) => x !== id) : [...antes, id]));
 
   const [pasta, setPasta] = useState('');
+  const [soAvisos, setSoAvisos] = useState(false);
   // O que já foi escolhido fica à vista, e não perdido no meio da lista longa.
   const [escolhidasAntes] = useState(marcadas);
   const sugeridas = dados.candidatas.filter((c) => c.sugerida);
   const jaEscolhidas = dados.candidatas.filter((c) => !c.sugerida && escolhidasAntes.includes(c.id));
   const outras = dados.candidatas.filter((c) => !c.sugerida && !escolhidasAntes.includes(c.id));
   const pastas = [...new Set(outras.map((c) => c.pastaSigla))].sort();
-  const visiveis = outras.filter((c) => !pasta || c.pastaSigla === pasta);
+  const visiveis = outras.filter(
+    (c) => (!pasta || c.pastaSigla === pasta) && (!soAvisos || temAviso(c))
+  );
+  const comAviso = outras.filter(temAviso).length;
   const pesos = dados.pesosNota;
   const retiradas = dados.prioridades.filter((p) => p.resposta && !marcadas.includes(p.id));
 
@@ -288,20 +330,43 @@ const PassoPrioridades: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, ex
           <details>
             <summary className="px-5 py-4 border-t border-slate-200 text-sm font-semibold text-teal-800 cursor-pointer">
               Ver os outros {outras.length} temas, da maior nota para a menor
+              {comAviso > 0 && ` (${comAviso} com aviso de piora ou de meta não cumprida)`}
             </summary>
-            <label className="flex flex-wrap items-center gap-3 px-5 py-4 border-t border-slate-200 text-sm font-semibold text-slate-900">
-              Mostrar
-              <select
-                value={pasta}
-                onChange={(e) => setPasta(e.target.value)}
-                className="min-h-11 px-3 font-normal bg-white border border-slate-300 rounded-lg"
-              >
-                <option value="">Todas as Pastas</option>
-                {pastas.map((sigla) => (
-                  <option key={sigla}>{sigla}</option>
-                ))}
-              </select>
-            </label>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 border-t border-slate-200 text-sm font-semibold text-slate-900">
+              <label className="flex flex-wrap items-center gap-3">
+                Mostrar
+                <select
+                  value={pasta}
+                  onChange={(e) => setPasta(e.target.value)}
+                  className="min-h-11 px-3 font-normal bg-white border border-slate-300 rounded-lg"
+                >
+                  <option value="">Todas as Pastas</option>
+                  {pastas.map((sigla) => (
+                    <option key={sigla}>{sigla}</option>
+                  ))}
+                </select>
+              </label>
+              {comAviso > 0 && (
+                <label className="flex items-center gap-2 min-h-11">
+                  <input
+                    type="checkbox"
+                    checked={soAvisos}
+                    onChange={(e) => setSoAvisos(e.target.checked)}
+                    className="w-5 h-5 accent-teal-700"
+                  />
+                  Só os que têm aviso
+                </label>
+              )}
+              <p className="basis-full font-normal text-slate-600">
+                Os avisos não mudam a nota. “Piorou” aparece quando o número piorou e a
+                cidade perdeu 3 ou mais lugares. Tema sem ano anterior para comparar não recebe esse aviso.
+              </p>
+            </div>
+            {visiveis.length === 0 && (
+              <p className="px-5 py-4 border-t border-slate-200 text-sm text-slate-600">
+                Nenhum tema com esses filtros.
+              </p>
+            )}
             {visiveis.map((c) => (
               <Tema key={c.id} tema={c} marcada={marcadas.includes(c.id)} onMudar={() => alternar(c.id)} />
             ))}

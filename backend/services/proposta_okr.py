@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 TEMPO_LIMITE_S = 40
 MAX_FICHAS = 6
 # Ligam o indicador às telas; não ajudam a IA a escrever o OKR.
-CAMPOS_INTERNOS = frozenset({"arvore", "substitui", "medida_mensal"})
+CAMPOS_INTERNOS = frozenset({"arvore", "substitui", "medida_mensal", "meta"})
 
 INSTRUCOES = """Você ajuda o titular de uma Pasta da Prefeitura de Joinville/SC a escrever um OKR para melhorar um indicador.
 Regras:

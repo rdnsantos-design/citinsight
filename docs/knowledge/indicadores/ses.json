@@ -24,6 +24,7 @@
     "referencias": [
       { "texto": "Meta de cobertura usada pela Prefeitura", "valor": 95, "ficha": "SES-06" }
     ],
+    "meta": { "texto": "Meta de cobertura usada pela Prefeitura", "valor": 95 },
     "observacao": "Média simples de 11 vacinas. Pode passar de 100% quando há mais doses do que crianças estimadas. A Prefeitura mede por idade e chega a números mais altos, que não devem ser misturados com este."
   },
   {
@@ -40,6 +41,7 @@
     "referencias": [
       { "texto": "Meta de cobertura usada pela Prefeitura", "valor": 95, "ficha": "SES-06" }
     ],
+    "meta": { "texto": "Meta de cobertura usada pela Prefeitura", "valor": 95 },
     "observacao": null
   },
   {

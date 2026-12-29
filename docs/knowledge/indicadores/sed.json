@@ -86,6 +86,7 @@
       { "texto": "Teresina usa reforço por nível de aprendizagem e avaliações frequentes", "valor": null, "ficha": "SED-08" },
       { "texto": "No Ceará, um estudo compara escolas vizinhas e encontra aprendizagem maior onde há o programa de alfabetização", "valor": null, "ficha": "SED-09" }
     ],
+    "meta": { "texto": "Meta do Inep para Joinville em 2025", "valor": 70 },
     "observacao": "Eram 66% em 2023 e 69% em 2024. A participação na prova subiu de 72% para 91% em 2025, e parte da queda pode vir daí.",
     "medida_mensal": {
       "descricao": "Crianças do 2º ano que ainda não leem no nível esperado, na avaliação da própria rede",

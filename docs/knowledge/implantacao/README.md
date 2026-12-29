@@ -1,6 +1,6 @@
 # Prioridades propostas para a implantação
 
-Dois arquivos por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
+Três arquivos por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
 
 **`2027-notas.json`**: a nota de prioridade de cada assunto, vinda do inventário de indicadores. Não editar à mão.
 
@@ -15,6 +15,8 @@ Dois arquivos por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a 
 - `assunto`: o nome exato em `2027-notas.json`, ou `null` quando o tema não tem nota.
 - `nome`, `motivo` e `fonte`: opcionais, só com fatos que têm fonte.
 - `medicao`: proposta de como medir, que a Pasta confirma.
+
+**`2027-quedas.json`**: os assuntos em que Joinville piorou e perdeu 3 ou mais lugares entre as cidades do porte. Gerado por `backend/scripts/gerar_quedas_prioridade.py`; não editar à mão. Vira aviso na lista, assim como a meta pública não cumprida (`meta` em `docs/knowledge/indicadores/`). **Aviso não muda a nota nem as sugeridas**, por decisão de Rodrigo em 28/12/2026. Assunto sem ano anterior comparável fica sem aviso, o que não quer dizer que melhorou.
 
 Vêm marcadas na primeira abertura as cinco maiores notas, uma por Pasta, só entre assuntos que a Prefeitura controla e que o cidadão percebe (classe diferente de "Interno"). Ficam fora as que têm `quaseAtendido` (tema para manter) e as medidas há mais de cinco anos. A escolha é sempre da prefeita.
 

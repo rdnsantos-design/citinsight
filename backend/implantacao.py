@@ -82,6 +82,16 @@ def _ler_notas(ciclo: str) -> dict[str, Any]:
     return _ler(PROPOSTAS_DIR / f"{ciclo}-notas.json", {})
 
 
+def _avisos(indicador: dict[str, Any] | None, queda: dict[str, Any] | None) -> dict[str, Any]:
+    """O que a nota não enxerga: piora recente e meta pública não cumprida. Não muda a nota."""
+    meta = (indicador or {}).get("meta")
+    if meta:
+        sobra = indicador["valor"] - meta["valor"]
+        if (sobra if indicador["sentido"] == "maior_melhor" else -sobra) >= 0:
+            meta = None
+    return {"queda": queda, "metaNaoCumprida": meta}
+
+
 def _sem_acento(texto: str) -> str:
     simples = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", simples).strip("-")
@@ -145,6 +155,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
     complementos = _ler(PROPOSTAS_DIR / f"{ciclo}.json", [])
     por_assunto = {(c["pasta"], c["assunto"]): c for c in complementos if c.get("assunto")}
     assuntos = _ler_notas(ciclo).get("assuntos", [])
+    quedas = {(q["pasta"], q["assunto"]): q for q in _ler(PROPOSTAS_DIR / f"{ciclo}-quedas.json", [])}
     candidatas = []
     for a in assuntos:
         extra = por_assunto.get((a["pasta"], a["assunto"]), {})
@@ -172,6 +183,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
                 "medicao": extra.get("medicao"),
                 "indicador": indicador,
                 "nota": nota,
+                "avisos": _avisos(indicador, quedas.get((a["pasta"], a["assunto"]))),
             }
         )
     candidatas.sort(
@@ -197,6 +209,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
                 "medicao": extra.get("medicao"),
                 "indicador": item,
                 "nota": None,
+                "avisos": _avisos(item, None),
             }
         )
     for c in candidatas:
