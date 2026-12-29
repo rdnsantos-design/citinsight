@@ -17,3 +17,15 @@ for (const endereco of ['/', '/pastas', '/pastas/SED']) {
     expect(pedidos).toBe(1);
   });
 }
+
+test('a Visão da Prefeita pede os casos de Arrecadação uma vez só', async ({ page }) => {
+  let pedidos = 0;
+  page.on('request', (pedido) => {
+    if (pedido.method() === 'GET' && pedido.url().includes('/arrecadacao/investigacoes')) pedidos += 1;
+  });
+  await page.goto('/');
+  await page.getByText('Ver os casos e cobrar a SEFAZ').click();
+  await expect(page.getByText('Onde a arrecadação pode melhorar')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(pedidos).toBe(1);
+});

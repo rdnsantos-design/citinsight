@@ -32,7 +32,6 @@ from .arrecadacao import (
 )
 from .arrecadacao_aliquotas import (
     MINIMO_DE_SERVICOS,
-    aliquota_na_contagem,
     mediana_da_contagem,
     regioes,
     repete,
@@ -303,6 +302,8 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
         c: v for c, v in documento["cidades"].items() if len(v) >= MINIMO_DE_SERVICOS
     }
     atuais = completas.get(codigo, {})
+    # Cidade que repete a mesma alíquota não está na contagem do estado e do país.
+    contadas = {} if not atuais or repete(atuais) else atuais
     # As outras cidades: a avaliada não entra na mediana.
     do_grupo = [completas[c] for c in consulta.grupo if c in completas and c != codigo]
     variadas = [v for v in do_grupo if not repete(v)]
@@ -325,7 +326,7 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
         medianas = {
             sigla: mediana_da_contagem(
                 r["sem_repetidas"]["servicos"][servico],
-                aliquota_na_contagem(atuais, servico, sem_repetidas=True),
+                uma_aliquota(contadas.get(servico)),
             )
             for sigla, r in por_regiao.items()
         }
@@ -352,7 +353,7 @@ def _aliquotas_a_rever(consulta: Consulta) -> dict[str, Any]:
     return {
         "data_do_cadastro": documento["data_do_cadastro"],
         "distancia_minima": DISTANCIA_DO_PAIS,
-        "cidades_grupo": len(variadas) + (bool(atuais) and not repete(atuais)),
+        "cidades_grupo": len(variadas) + bool(contadas),
         "cidades_estado": por_regiao["SC"]["sem_repetidas"]["cidades"],
         "cidades_pais": por_regiao["BR"]["sem_repetidas"]["cidades"],
         "servicos": servicos,

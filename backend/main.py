@@ -41,6 +41,7 @@ from .models import (
 )
 from .acompanhamento import router as acompanhamento_router
 from .achados import router as achados_router
+from .arrecadacao import memoria_dados, obter_dados
 from .arrecadacao_investigacoes import casos_para_ia
 from .arrecadacao_posicao import router as arrecadacao_router
 from .arrecadacao_praticas import governanca_ti_para_ia
@@ -597,6 +598,7 @@ def _executar_pipeline_background(
     finally:
         # As medições podem ter mudado, mesmo se a carga parou no meio.
         memoria_benchmark.esquecer()
+        memoria_dados.esquecer()
         db.close()
 
 
@@ -714,6 +716,8 @@ async def lifespan(_app: FastAPI):
         seed_governanca_indicadores_canonicos(db)
         try:
             carregar_receitas(db)
+            # Já deixa a base pronta, para a primeira visita não esperar por ela.
+            obter_dados(db)
         except Exception:  # noqa: BLE001
             # Sem esta carga, só o módulo de Arrecadação fica fora: o resto do site sobe.
             db.rollback()
