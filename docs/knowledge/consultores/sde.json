@@ -1,0 +1,186 @@
+{
+  "notas": [
+    "Consultor da SDE (29/12/2026): 18 fichas em `biblioteca/sde/`, aguardando revisão humana, e três indicadores com meta possível. Só o tempo para abrir empresa entra no semáforo; emprego e curso técnico ficam fora de propósito, porque dependem mais da economia e de outras instituições.",
+    "O tempo para abrir empresa tem três números (23,8 horas no CLP, menos de 14 horas na Prefeitura e 1,5 dia no CSC de junho de 2026). Por isso `implantacao/2027/sde.json` deixa `medicao` como null nele e no emprego: com a forma de medir preenchida, o tema passaria a ser um dos cinco sugeridos à prefeita, no lugar da creche. Preencher só quando a Pasta explicar a conta, e com aprovação de Rodrigo.",
+    "Sem fonte para a matriz de importância (IPA): a SDE não está em `CONSULTORES_POR_PASTA`. Os números das comparações são conferidos em `test_consultor_sde.py`.",
+    "Na prova, a conferência automática aponta \"mudou de assunto\" quando a resposta cita o CLP. Na SDE o CLP é a fonte dos números, então esse aviso não é erro: ler a resposta."
+  ],
+  "contexto": {
+    "nome": "Desenvolvimento Econômico e Inovação",
+    "ouvidoria_2025": "102 processos (0,13%); recorte por bairro: null.",
+    "fepese": "55 perguntas prontas e 37 em fila de espera, com painéis de emprego, empresas, renda e tempo de abertura de empresa.",
+    "rankings": "CLP 2026: Inserção Econômica em {clp:Inserção Econômica}; Inovação e Dinamismo Econômico em {clp:Inovação e dinamismo econômico}, compartilhado com SITEC; Capital Humano em {clp:Capital humano}, compartilhado com SED.",
+    "prioridades": "Abrir empresa mais rápido, ligar moradores às vagas de emprego que já existem e ampliar a formação técnica com escolas e empresas.",
+    "fontes": [
+      "CLP 2026",
+      "CSC 2026",
+      "Ouvidoria 2025 (Joinville)",
+      "Joinville 360 (FEPESE)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quanto tempo leva para abrir uma empresa?",
+      "ficha": "SDE-01"
+    },
+    {
+      "pergunta": "Que cidade do nosso tamanho abre empresa mais rápido?",
+      "ficha": "SDE-02"
+    },
+    {
+      "pergunta": "Por que falta mão de obra na cidade?",
+      "ficha": "SDE-04"
+    },
+    {
+      "pergunta": "Como o MEI consegue empréstimo?",
+      "ficha": "SDE-07"
+    },
+    {
+      "pergunta": "Como Curitiba reduziu a burocracia do alvará?",
+      "ficha": "SDE-12"
+    },
+    {
+      "pergunta": "Que curso faz a pessoa ganhar mais?",
+      "ficha": "SDE-16"
+    },
+    {
+      "pergunta": "A Prefeitura pode exigir alvará de baixo risco?",
+      "ficha": "SDE-17"
+    },
+    {
+      "pergunta": "Como comprar mais de empresas pequenas da cidade?",
+      "ficha": "SDE-18"
+    },
+    {
+      "pergunta": "O que fazemos pelo agricultor?",
+      "ficha": "SDE-11"
+    }
+  ],
+  "comparacoes": {
+    "sde-tempo-abrir-empresa": {
+      "base": "clp",
+      "coluna": "Tempo para abertura de empresas"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quanto tempo leva para abrir uma empresa em Joinville?",
+        "trechos": [
+          "23,8"
+        ]
+      },
+      {
+        "pergunta": "Já cumprimos a meta de abrir empresa em menos de 20 horas?",
+        "trechos": [
+          "14"
+        ]
+      },
+      {
+        "pergunta": "Quem abre empresa mais rápido que a gente?",
+        "trechos": [
+          "Florianópolis",
+          "Aracaju",
+          "Ananindeua",
+          "Curitiba"
+        ]
+      },
+      {
+        "pergunta": "O que Curitiba fez para abrir empresa mais rápido?",
+        "trechos": [
+          "1.200"
+        ]
+      },
+      {
+        "pergunta": "O emprego está crescendo em Joinville?",
+        "trechos": [
+          "1,14"
+        ]
+      },
+      {
+        "pergunta": "Por que as empresas não acham trabalhador?",
+        "trechos": [
+          "máquinas",
+          "automação"
+        ]
+      },
+      {
+        "pergunta": "Quantas vagas de emprego estão abertas no Cepat?",
+        "trechos": [
+          "2.156"
+        ]
+      },
+      {
+        "pergunta": "Que tipo de curso profissional vale a pena pagar?",
+        "trechos": [
+          "setor"
+        ]
+      },
+      {
+        "pergunta": "Estamos bem em curso técnico?",
+        "trechos": [
+          "12,19",
+          "10ª"
+        ]
+      },
+      {
+        "pergunta": "Quanto o MEI pode pegar no Juro Zero?",
+        "trechos": [
+          "6 mil",
+          "6.000"
+        ]
+      },
+      {
+        "pergunta": "Simplificar a abertura de empresas gera emprego?",
+        "trechos": [
+          "2,2"
+        ]
+      },
+      {
+        "pergunta": "O salário em Joinville é bom?",
+        "trechos": [
+          "3.516"
+        ]
+      },
+      {
+        "pergunta": "Que incentivo existe para empresa se instalar no Paranaguamirim?",
+        "trechos": [
+          "15 anos",
+          "ISS",
+          "IPTU"
+        ]
+      },
+      {
+        "pergunta": "Podemos dar preferência a empresas da cidade nas compras?",
+        "trechos": [
+          "10%"
+        ]
+      },
+      {
+        "pergunta": "Quantas propriedades rurais o Juntos pelo Campo atendeu?",
+        "trechos": [
+          "496"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos empréstimos o Juro Zero já fez em 2026?",
+      "Quantas pessoas encaminhadas pelo Cepat foram contratadas?",
+      "Quantas empresas aderiram ao incentivo do Paranaguamirim?",
+      "Qual é o desemprego só de Joinville hoje?"
+    ],
+    "da_imprensa": [
+      "Por que as empresas não acham trabalhador?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Inserção Econômica",
+        "score": 60.0
+      },
+      {
+        "indicador": "Capital humano",
+        "score": 78.0
+      }
+    ]
+  }
+}

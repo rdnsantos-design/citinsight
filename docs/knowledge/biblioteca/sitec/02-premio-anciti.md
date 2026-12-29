@@ -21,4 +21,4 @@ palavras: ranking, prêmio, ANCITI, posição, transformação digital, inovaç�
 
 ## Limites
 - A avaliação junta dados declarados pela cidade e indicadores públicos. As notas por item não foram divulgadas na notícia.
-- Não substitui a nota de governança de TI do TCE-SC, que segue sem resultado de Joinville nesta biblioteca.
+- Não substitui a nota de governança de TI do TCE-SC (ficha SITEC-09), que é baixa e olha outras coisas, como política de segurança e plano diretor.

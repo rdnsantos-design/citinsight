@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sde-tempo-abrir-empresa",
+    "pasta": "SDE",
+    "assunto": "Tempo para abrir empresa",
+    "nome": null,
+    "motivo": "Três números circulam: 23,8 horas em 2025 no CLP, menos de 14 horas em 2025 pela Prefeitura e 1,5 dia em junho de 2026 no CSC. Falta a Pasta dizer de onde saem as 14 horas antes de combinar como medir.",
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "sde-emprego-formal",
+    "pasta": "SDE",
+    "assunto": "Crescimento do emprego formal",
+    "nome": null,
+    "motivo": "O emprego cresceu 1,14% em 2025, e a cidade do meio, 2,21%. O resultado depende mais da economia que da Prefeitura, então a forma de medir o trabalho da Pasta precisa ser combinada.",
+    "fonte": null,
+    "medicao": null
+  },
+  {
+    "id": "sde-curso-tecnico",
+    "pasta": "SDE",
+    "assunto": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
+    "nome": null,
+    "motivo": "A cidade já é a 10ª entre 33, e faltam operadores de máquinas, profissionais de informática e de automação. Os cursos são de outras instituições: a Prefeitura articula, encaminha e pode pagar vagas.",
+    "fonte": null,
+    "medicao": "Matrículas em curso técnico, pelo Inep, uma vez por ano. Durante o ano, a Pasta SDE informa todo mês os moradores encaminhados pelo Cepat e matriculados."
+  }
+]

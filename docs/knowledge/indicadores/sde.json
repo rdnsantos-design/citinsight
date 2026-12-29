@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sde-tempo-abrir-empresa",
+    "arvore": [
+      "csc-csc_ino_tempo_abertura_empresas"
+    ],
+    "substitui": "REDESIM_TEMPO_ABERTURA_HORAS",
+    "nome": "Tempo para abrir empresa",
+    "sentido": "menor_melhor",
+    "unidade": "horas",
+    "valor": 23.8,
+    "ano": "2025",
+    "fonte": "CLP 2026, com dados da Redesim de 2025",
+    "ficha": "SDE-02",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 22,
+      "total": 33,
+      "mediana": 16.2,
+      "p80": 9.18,
+      "melhores": [
+        {
+          "cidade": "Ananindeua (PA)",
+          "valor": 1.5
+        },
+        {
+          "cidade": "Aracaju (SE)",
+          "valor": 1.6
+        },
+        {
+          "cidade": "Florianópolis (SC)",
+          "valor": 4.0
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Curitiba, em 2025. Desde fevereiro de 2026, 1.200 atividades não precisam de alvará nem licença",
+        "valor": 2.0,
+        "ficha": "SDE-12"
+      },
+      {
+        "texto": "São José dos Campos passou a responder a consulta de viabilidade em 3 minutos, mas o prazo inteiro lá segue maior que o de Joinville",
+        "valor": null,
+        "ficha": "SDE-13"
+      },
+      {
+        "texto": "A lei federal pede resposta automática na consulta de viabilidade e alvará automático no médio risco",
+        "valor": null,
+        "ficha": "SDE-17"
+      }
+    ],
+    "observacao": "Usar só a medida do CLP, que soma a consulta de viabilidade e o registro e não inclui MEI. Eram 41,7 horas na edição anterior. A Prefeitura informa menos de 14 horas em 2025, sem explicar a conta, e outro ranking mostra 1,5 dia em junho de 2026: são outras contas, assim como a meta de 20 horas da Prefeitura, e não servem de ponto de partida nem de alvo. A primeira ação é descobrir em qual etapa o tempo é gasto. A consulta depende também das Pastas SEPUR, SAMA e SES, e o registro é da Junta Comercial do Estado. Crédito, cursos e atendimento ao empreendedor são outros assuntos e não reduzem o prazo.",
+    "medida_mensal": {
+      "descricao": "Tempo médio da resposta da Prefeitura na consulta de viabilidade",
+      "unidade": "horas"
+    }
+  },
+  {
+    "id": "sde-emprego-formal",
+    "arvore": [
+      "csc-csc_eco_crescimento_empregos"
+    ],
+    "nome": "Crescimento do emprego com carteira no ano",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 1.14,
+    "ano": "2025",
+    "fonte": "Connected Smart Cities 2026, com dados do Caged de 2025",
+    "ficha": "SDE-03",
+    "comparacao": null,
+    "sem_comparacao": "Fora da cor da Pasta, porque o emprego depende mais da economia que da Prefeitura. Em 2025, o crescimento foi o 26º entre 33 cidades do mesmo porte.",
+    "referencias": [
+      {
+        "texto": "Cidade do meio entre 33 do mesmo porte, em 2025",
+        "valor": 2.21,
+        "ficha": "SDE-03"
+      },
+      {
+        "texto": "Em julho de 2026 havia 2.156 vagas abertas no Cepat, 980 delas na indústria",
+        "valor": null,
+        "ficha": "SDE-04"
+      },
+      {
+        "texto": "Curitiba paga curso a desempregados de renda baixa, encaminhados pelo Sine",
+        "valor": null,
+        "ficha": "SDE-14"
+      },
+      {
+        "texto": "Cursos ligados a um setor que contrata aumentaram a renda dos alunos de 11% a 40% nos Estados Unidos",
+        "valor": null,
+        "ficha": "SDE-16"
+      }
+    ],
+    "observacao": "A Prefeitura influencia, mas não controla este número: o alvo é uma direção a validar com a Pasta, e não uma promessa. Os 5,47% de 2024 são da Rais, outra conta, e não servem de ponto de partida nem de alvo. Há mais vaga aberta que gente preparada, então as ações devem ligar pessoas às vagas que já existem. Não propor isenção nem desconto de imposto.",
+    "medida_mensal": {
+      "descricao": "Pessoas contratadas depois de encaminhadas pelo Cepat",
+      "unidade": "pessoas"
+    }
+  },
+  {
+    "id": "sde-curso-tecnico",
+    "arvore": [],
+    "nome": "Matrículas em curso técnico, em relação à população de 15 a 24 anos",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 12.19,
+    "ano": "2025",
+    "fonte": "CLP 2026, com dados do Inep de 2025",
+    "ficha": "SDE-05",
+    "comparacao": null,
+    "sem_comparacao": "Fora da cor da Pasta, porque os cursos são do Estado, da União, do Sistema S e de escolas particulares. Em 2025, a taxa foi a 10ª maior entre 33 cidades do mesmo porte.",
+    "referencias": [
+      {
+        "texto": "As 20% melhores entre 33 cidades do mesmo porte têm esta taxa ou mais",
+        "valor": 13.24,
+        "ficha": "SDE-05"
+      },
+      {
+        "texto": "Florianópolis, a maior taxa do grupo",
+        "valor": 28.92,
+        "ficha": "SDE-05"
+      },
+      {
+        "texto": "Faltam operadores e programadores de máquinas, profissionais de informática e de automação",
+        "valor": null,
+        "ficha": "SDE-04"
+      },
+      {
+        "texto": "Cursos com certificado reconhecido e ligação com empresas têm a melhor prova",
+        "valor": null,
+        "ficha": "SDE-16"
+      },
+      {
+        "texto": "Curitiba encaminha desempregados pelo Sine para 54 cursos em escolas conveniadas",
+        "valor": null,
+        "ficha": "SDE-14"
+      }
+    ],
+    "observacao": "A cidade já está acima da do meio, de 10,38%. A Prefeitura não oferece a maioria dos cursos: as ações são articular com escolas e empresas, encaminhar pelo Cepat e pagar vagas quando couber. Curso rápido de qualificação não entra nesta conta, que é só de curso técnico.",
+    "medida_mensal": {
+      "descricao": "Moradores encaminhados pelo Cepat e matriculados em curso técnico",
+      "unidade": "pessoas"
+    }
+  }
+]
