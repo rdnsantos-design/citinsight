@@ -18,8 +18,8 @@ test('cada arquivo de Pasta é encontrado sozinho, na ordem de sempre', () => {
 // O jsdom não rola a página.
 Element.prototype.scrollIntoView = () => undefined;
 
-const perguntar = async (sigla: string) => {
-  render(<LowPolyAssistant pastaSigla={sigla} />);
+const perguntar = async (sigla: string, passo?: { titulo: string; texto: string }) => {
+  render(<LowPolyAssistant pastaSigla={sigla} proximoPasso={passo} />);
   fireEvent.change(await screen.findByLabelText(`Pergunte à IA da ${sigla}`, { selector: 'input' }), {
     target: { value: `Qual o diagnóstico da Pasta ${sigla}?` },
   });
@@ -42,5 +42,15 @@ test('a IA recebe a nota de Joinville e a das cidades do porte no CSC e no CLP',
   expect(nota('CSC 2026')?.valor_cidade).toBe(55.9);
   expect(nota('CLP 2026')?.valor_cidade).toBe(59.3);
   expect(eixos.every((e) => e.valor_cidade !== null && e.valor_referencia !== null)).toBe(true);
+  envio.mockRestore();
+});
+
+test('a IA da Pasta recebe o próximo passo da página, e não a nota de prioridade', async () => {
+  const envio = vi.spyOn(api, 'enviarPerguntaAssistente').mockRejectedValue(new Error('sem servidor'));
+  const passo = { titulo: 'Criar a meta sobre prevenção do suicídio', texto: 'Joinville está em 26º.' };
+  await perguntar('SES', passo);
+  expect(envio.mock.calls[0][0].proximo_passo).toEqual(passo);
+  expect(envio.mock.calls[0][0].prioridades_contexto).toBeUndefined();
+  expect(await screen.findByText(/Próximo passo da Pasta: Criar a meta sobre prevenção/)).toBeTruthy();
   envio.mockRestore();
 });

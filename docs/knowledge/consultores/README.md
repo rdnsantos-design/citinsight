@@ -26,4 +26,4 @@ Todos são opcionais para o servidor. Os testes exigem `busca` de quem tem bibli
   - Nota de índice entra por marcador, nunca digitada: `{clp:Saneamento}` (pilar do CLP) e `{iegm:i-Amb}` (dimensão do IEGM).
 - `busca`: perguntas do dia a dia e a `ficha` que a busca deve achar.
 - `comparacoes`: de onde sai a comparação de cada indicador, para o teste refazer a conta. `base` é `clp`, `csc`, `ips` ou `recentes`; `coluna` é o nome exato na origem.
-- `prova`: perguntas de `python3 -m backend.scripts.prova_consultor <PASTA>`. `com_resposta` traz `trechos`, dos quais ao menos um deve aparecer; `sem_resposta`, o que a IA deve dizer que falta; `da_imprensa`, as perguntas cujos números vêm de notícia; `prioridades_da_tela`, o ranking de exemplo enviado junto.
+- `prova`: perguntas de `python3 -m backend.scripts.prova_consultor <PASTA>`. `com_resposta` traz `trechos`, dos quais ao menos um deve aparecer; `sem_resposta`, o que a IA deve dizer que falta; `da_imprensa`, as perguntas cujos números vêm de notícia; `prioridades_da_tela`, cujo primeiro assunto vai junto como próximo passo de exemplo.

@@ -216,6 +216,49 @@ class TestAssistantServiceFallback(unittest.TestCase):
         self.assertEqual(resultado["modo"], "FALLBACK_DETERMINISTICO")
         self.assertTrue(any("Erro HTTP 404" in msg and "segredo" not in msg for msg in logs.output))
 
+    def test_proximo_passo_da_pagina_vale_no_lugar_da_nota_de_prioridade(self) -> None:
+        passo = {"titulo": "Criar a meta sobre prevenção do suicídio", "texto": "Joinville está em 26º entre 33 cidades."}
+        nota = [{"indicador": "Atenção básica", "pasta": "SES", "score_final": 69.5}]
+        enviado: dict[str, str] = {}
+
+        class Resposta:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self) -> bytes:
+                return json.dumps({"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}).encode()
+
+        def abrir(req, timeout=None):
+            enviado["corpo"] = json.loads(req.data)
+            return Resposta()
+
+        def perguntar(pasta: str | None) -> dict:
+            return responder_pergunta_assistente(
+                "4209102", "Por onde começar?", pasta_sigla=pasta, prioridades_contexto=nota, proximo_passo=passo
+            )
+
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "teste"}), mock.patch("urllib.request.urlopen", abrir):
+            resposta = perguntar("SES")
+            instrucao = enviado["corpo"]["system_instruction"]["parts"][0]["text"]
+            material = enviado["corpo"]["contents"][-1]["parts"][0]["text"]
+            self.assertIn("prevenção do suicídio. Joinville está em 26º", instrucao)
+            self.assertNotIn("69,5", instrucao)
+            self.assertNotIn("prioridades_score_ipa", material)
+            self.assertNotIn("Consolidar Acesso à Saúde", material)
+            self.assertNotIn("Score de Prioridade IPA (45/30/25)", resposta["fontes_usadas"])
+
+            # Sem Pasta, na Visão da Prefeita, não há próximo passo de página nenhuma.
+            perguntar(None)
+            instrucao = enviado["corpo"]["system_instruction"]["parts"][0]["text"]
+            self.assertNotIn("Próximo passo da Pasta", instrucao)
+            self.assertIn("69,5", instrucao)
+
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "", "LLM_API_KEY": ""}):
+            self.assertIn("Próximo passo da Pasta: Criar a meta sobre prevenção", perguntar("SES")["resposta"])
+
     def test_prioridades_contexto_injetadas_no_prompt_gemini_e_no_fallback(self) -> None:
         import json
 

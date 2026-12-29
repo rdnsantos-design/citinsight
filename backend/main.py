@@ -1911,6 +1911,11 @@ class SemaforoContextoItem(BaseModel):
     motivos: list[str] = Field(default_factory=list, max_length=10)
 
 
+class ProximoPassoItem(BaseModel):
+    titulo: str = Field(..., min_length=1, max_length=400)
+    texto: str = Field(default="", max_length=2000)
+
+
 class TrocaConversa(BaseModel):
     pergunta: str = Field(..., min_length=1, max_length=1000)
     resposta: str = Field(..., min_length=1, max_length=8000)
@@ -1970,6 +1975,10 @@ class AssistantChatRequest(BaseModel):
         default=None,
         max_length=20,
         description="Cobranças da prefeita ainda não encerradas, uma por texto.",
+    )
+    proximo_passo: ProximoPassoItem | None = Field(
+        default=None,
+        description="Próximo passo mostrado na página da Pasta. Com ele, a nota de prioridade não é usada.",
     )
     historico: list[TrocaConversa] | None = Field(
         default=None,
@@ -2063,6 +2072,7 @@ def conversar_assistente(
             comparativo_contexto=comparativo,
             semaforo_contexto=[item.model_dump() for item in payload.semaforo_contexto or []],
             cobrancas_contexto=payload.cobrancas_contexto,
+            proximo_passo=payload.proximo_passo.model_dump() if payload.proximo_passo else None,
             historico=[item.model_dump() for item in payload.historico or []],
             investigacoes=(
                 casos_para_ia(db, payload.cidade_ibge)

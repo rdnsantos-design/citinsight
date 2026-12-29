@@ -416,6 +416,7 @@ const Resumo: React.FC<
           pastaSigla={pastaSigla}
           semaforo={leitura ? [leitura] : undefined}
           rascunho={rascunho}
+          proximoPasso={passo}
         />
       </Protecao>
     </div>

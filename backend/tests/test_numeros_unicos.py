@@ -63,8 +63,8 @@ class NumerosUnicosTest(unittest.TestCase):
             self.assertEqual(ranking["posicao_nacional"], porte[nomes.index("Joinville")]["colocacaoGeral"])
 
     def test_textos_das_pastas_usam_os_dados_do_clp(self) -> None:
-        self.assertIn("38º (nota 55,52 · Δ +90)", CONTEXTO_PASTAS["SEFAZ"]["rankings"])
-        self.assertIn("254º (nota 28,88 · Δ -13)", CONTEXTO_PASTAS["SED"]["rankings"])
+        self.assertIn("38º (nota 55,52 · subiu 90 posições desde a edição de 2025)", CONTEXTO_PASTAS["SEFAZ"]["rankings"])
+        self.assertIn("254º (nota 28,88 · caiu 13 posições desde a edição de 2025)", CONTEXTO_PASTAS["SED"]["rankings"])
 
     def test_iegm_de_joinville_igual_ao_arquivo_oficial(self) -> None:
         self.assertEqual(IEGM, gerar_iegm())

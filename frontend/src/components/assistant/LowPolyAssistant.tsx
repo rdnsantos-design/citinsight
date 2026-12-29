@@ -77,6 +77,8 @@ export interface LowPolyAssistantProps {
   semaforo?: ApiPrefeitaSemaforoPasta[];
   /** Pergunta já escrita no campo, para a pessoa rever e enviar. Um objeto novo repõe o texto. */
   rascunho?: { texto: string } | null;
+  /** O próximo passo que a página da Pasta mostra, para a IA dizer o mesmo. */
+  proximoPasso?: { titulo: string; texto: string } | null;
 }
 
 interface MensagemSessaoAssistente {
@@ -104,6 +106,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   pastaSigla = null,
   semaforo,
   rascunho = null,
+  proximoPasso = null,
 }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const siglaPastaNorm = pastaSigla ? pastaSigla.trim().toUpperCase() : null;
@@ -159,15 +162,10 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   );
 
   const prioridadesContexto = useMemo<AssistantPrioridadeContextoItem[]>(() => {
-    if (!ehJoinville) return [];
+    // Na página da Pasta, quem diz por onde começar é o próximo passo, e não esta nota.
+    if (!ehJoinville || siglaPastaNorm) return [];
 
-    const origem = siglaPastaNorm
-      ? RANKING_PRIORIDADE_INDICADORES.filter(
-          (item) => item.pastaSigla.toUpperCase() === siglaPastaNorm
-        ).slice(0, 5)
-      : TOP_5_PRIORIDADES_CIDADE;
-
-    return origem.map((item) => ({
+    return TOP_5_PRIORIDADES_CIDADE.map((item) => ({
       indicador: item.indicador,
       pasta: item.pastaTitularRaw,
       score_final: item.scoreFinal,
@@ -359,7 +357,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           ...(docConhecimento ? [docConhecimento] : []),
         ];
 
-        if (norm.includes('playbook') || norm.includes('benchmark') || norm.includes('ipa') || norm.includes('priorid') || norm.includes('score')) {
+        if (!siglaPastaNorm && /playbook|benchmark|ipa|priorid|score/.test(norm)) {
           const topPasta = RANKING_PRIORIDADE_INDICADORES.filter(
             (item) => item.pastaSigla.toUpperCase() === consultor.pastaSigla
           ).slice(0, 3);
@@ -535,6 +533,10 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
               .slice(0, 12)
               .map(descreverCobranca)
           : undefined,
+        proximo_passo:
+          ehJoinville && proximoPasso
+            ? { titulo: proximoPasso.titulo, texto: proximoPasso.texto }
+            : undefined,
         // O resumo sem IA não responde à pergunta, então não conta como conversa.
         historico: historicoConversa
           .filter((troca) => troca.modo === 'LLM')
@@ -575,7 +577,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         {
           id: idMensagem,
           ...fallback,
-          resposta: `${avisoSemServidor}\n${fallback.resposta}`,
+          resposta: [
+            avisoSemServidor,
+            ehJoinville && proximoPasso && `Próximo passo da Pasta: ${proximoPasso.titulo}.`,
+            fallback.resposta,
+          ]
+            .filter(Boolean)
+            .join('\n'),
           horario,
         },
       ]);
