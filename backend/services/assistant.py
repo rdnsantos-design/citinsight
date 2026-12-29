@@ -20,6 +20,7 @@ from .biblioteca import (
     carregar_fichas,
     conferir_citacoes,
     fichas_para_contexto,
+    tirar_citacoes_sem_ficha,
 )
 from .clausula_cp01 import DIRETRIZ_IA, trata_de_arrecadacao
 from .clausulas_produto import DIRETRIZ_CIDADE, DIRETRIZ_CP03, DIRETRIZES_ARRECADACAO
@@ -230,15 +231,17 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
             "total_indicadores": 57,
         },
         "csc_2026": {
-            "posicao_top100": _CSC_JOINVILLE["posicao2026"],
+            "posicao_nacional": _CSC_JOINVILLE["posicao2026"],
+            "posicao_entre_33_cidades_de_500_mil_a_1_milhao": 7,
             "nota_2026": _CSC_JOINVILLE["nota2026"],
-            "posicao_2024": _CSC_JOINVILLE["posicao2024"],
+            "posicao_nacional_2024": _CSC_JOINVILLE["posicao2024"],
             "nota_2024": _CSC_JOINVILLE["nota2024"],
-            "delta_posicao": f"{_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}",
+            "delta_posicao_nacional_desde_2024": f"{_CSC_JOINVILLE['deltaPosicao2024_2026']:+d}",
             "total_indicadores": 75,
         },
         "clp_2026": {
-            "posicao_geral": _CLP_2026["geral"]["colocacao"],
+            "posicao_nacional": _CLP_2026["geral"]["colocacao"],
+            "posicao_entre_33_cidades_de_500_mil_a_1_milhao": 3,
             "nota_geral": _CLP_2026["geral"]["nota"],
             "delta_geral": _CLP_2026["geral"]["delta"],
             "pilares_abaixo_100": [
@@ -1410,6 +1413,7 @@ def responder_pergunta_assistente(
             cobrancas_contexto=_limpar_lista(cobrancas_contexto, 12, 1500),
         )
         if texto_llm:
+            texto_llm = tirar_citacoes_sem_ficha(texto_llm)
             citacoes: list[dict[str, Any]] = []
             if fichas or diretriz:
                 texto_llm, citacoes = conferir_citacoes(texto_llm, fichas)

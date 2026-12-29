@@ -44,9 +44,23 @@ class NumerosUnicosTest(unittest.TestCase):
         csc = CONTEXTO_JOINVILLE["rankings_ativos"]["csc_2026"]
         self.assertEqual(csc["nota_2026"], 55.87)
         self.assertIn("nota2026: 55.87,", TELAS_CSC)
-        self.assertIn(f"posicaoTop100: {csc['posicao_top100']},", TELAS_CSC)
-        self.assertIn(f"posicao2024: {csc['posicao_2024']},", TELAS_CSC)
+        self.assertIn(f"posicaoTop100: {csc['posicao_nacional']},", TELAS_CSC)
+        self.assertIn(f"posicao2024: {csc['posicao_nacional_2024']},", TELAS_CSC)
         self.assertIn(f"nota2024: {csc['nota_2024']},", TELAS_CSC)
+
+    def test_posicao_entre_cidades_do_mesmo_porte_igual_a_do_comparativo(self) -> None:
+        """Sem ela, a IA dizia que a posição nacional era a do porte."""
+        for indice in ("csc", "clp"):
+            arquivo = RAIZ / f"frontend/src/data/{indice}2026Comparativo.json"
+            cidades = json.loads(arquivo.read_text("utf-8"))["cidades"]
+            porte = sorted((c for c in cidades if c["mesmoPorte"]), key=lambda c: c["colocacaoGeral"])
+            self.assertEqual(len(porte), 33)
+            nomes = [c["nome"] for c in porte]
+            ranking = CONTEXTO_JOINVILLE["rankings_ativos"][f"{indice}_2026"]
+            self.assertEqual(
+                ranking["posicao_entre_33_cidades_de_500_mil_a_1_milhao"], nomes.index("Joinville") + 1
+            )
+            self.assertEqual(ranking["posicao_nacional"], porte[nomes.index("Joinville")]["colocacaoGeral"])
 
     def test_textos_das_pastas_usam_os_dados_do_clp(self) -> None:
         self.assertIn("38º (nota 55,52 · Δ +90)", CONTEXTO_PASTAS["SEFAZ"]["rankings"])

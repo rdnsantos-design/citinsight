@@ -93,6 +93,20 @@ class TestCitacoes(unittest.TestCase):
         texto, citacoes = conferir_citacoes("Melhorar o trabalho vem antes [CP-01 v1.0].", [])
         self.assertEqual((texto, citacoes), ("Melhorar o trabalho vem antes.", []))
 
+    def test_retira_nome_tecnico_e_indice_citados_como_ficha(self) -> None:
+        for escrito, esperado in (
+            ("Em 38º (nota 55,52) [Pasta SEFAZ]. Fim [Pasta SEFAZ, ouvidoria_2025].", "Em 38º (nota 55,52). Fim."),
+            ("Em 1º no Ideb [SED, IDGM 2024]. [CLP 2026] Na Ouvidoria, 5 [1].", "Em 1º no Ideb. Na Ouvidoria, 5."),
+            ("1. [Pasta SED] Mais creches\n- **[Pasta SES]** Filas", "1. Pasta SED Mais creches\n- **Pasta SES** Filas"),
+            ("Veja [o painel](https://x.br).", "Veja [o painel](https://x.br)."),
+        ):
+            with self.subTest(escrito):
+                self.assertEqual(conferir_citacoes(escrito, []), (esperado, []))
+
+    def test_aproveita_o_numero_da_ficha_escrito_junto_do_nome(self) -> None:
+        texto, citacoes = conferir_citacoes("Subiu 38,9% [Pasta SEFAZ, 1].", carregar_fichas("SEFAZ")[:1])
+        self.assertEqual((texto, [c["numero"] for c in citacoes]), ("Subiu 38,9% [1].", [1]))
+
     def _perguntar(self, sigla: str, resposta_ia: str) -> tuple[dict, dict]:
         enviado: dict = {}
 
@@ -140,6 +154,8 @@ class TestCitacoes(unittest.TestCase):
     def test_pasta_sem_biblioteca_continua_igual(self) -> None:
         saida, enviado = self._perguntar("PGM", "Resposta [1].")
         self.assertEqual(saida["resposta"], "Resposta [1].")
+        saida, _ = self._perguntar("PGM", "Resposta [Pasta PGM, ouvidoria_2025].")
+        self.assertEqual(saida["resposta"], "Resposta.")
         self.assertEqual(saida["citacoes"], [])
         self.assertNotIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
 

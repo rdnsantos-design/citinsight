@@ -27,6 +27,12 @@ import {
   PILARES_CLP_2026_ABAIXO_100,
 } from '../../data/clp2026Data';
 import { CSC_2026_JOINVILLE } from '../../data/csc2026Data';
+import {
+  COMPARATIVO_CLP_2026,
+  COMPARATIVO_CSC_2026,
+  notaGeralNoIndice,
+  type ComparativoIndice,
+} from '../../data/comparativoIndicadores';
 import { CONSULTORES_POR_PASTA } from '../../data/consultores';
 import {
   OKRS_UPDATED_EVENT,
@@ -279,12 +285,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     const extrairEducacao = (c: CidadeReferencia) => comp(c, 'conhecimento_basico');
     const extrairSama = (c: CidadeReferencia) =>
       mediaDois(c.ips2026?.componentes?.meio_ambiente, c.ips2026?.componentes?.agua_saneamento);
-    const extrairClp = (c: CidadeReferencia) =>
-      c.ehJoinville ? round1(CLP_2026_JOINVILLE.geral.nota) : null;
-    const extrairCsc = (c: CidadeReferencia) => {
-      const nota = c.csc2026?.nota2026;
-      return typeof nota === 'number' && Number.isFinite(nota) ? round1(nota) : null;
+    // As notas gerais ficam no comparativo dos índices; o catálogo de cidades só traz a do 1º lugar do CSC.
+    const extrairNotaGeral = (dados: ComparativoIndice) => (c: CidadeReferencia) => {
+      const nota = notaGeralNoIndice(dados, c.nome, c.uf);
+      return nota === null ? null : round1(nota);
     };
+    const extrairClp = extrairNotaGeral(COMPARATIVO_CLP_2026);
+    const extrairCsc = extrairNotaGeral(COMPARATIVO_CSC_2026);
 
     return {
       cidade_referencia: `${cidadeAtiva.nome}/${cidadeAtiva.uf}`,

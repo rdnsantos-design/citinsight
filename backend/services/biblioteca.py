@@ -190,8 +190,26 @@ def buscar_fichas(
 _CITACAO_REGEX = re.compile(r"\s?\[(\d{1,3}(?:\s*[,;]\s*\d{1,3})*)\]")
 
 
-# A IA às vezes cita a diretriz interna como se fosse fonte.
-_CITACAO_DE_CLAUSULA = re.compile(r"\s?\[CP-\d{2}[^\]]*\]")
+# A IA às vezes cita a diretriz, um índice ou um campo interno como se fosse ficha: [CP-01], [CLP 2026],
+# [Pasta SEFAZ, ouvidoria_2025]. Só número de ficha fica entre colchetes; link de Markdown não entra aqui.
+_COLCHETE_COM_TEXTO = r"\[(?=[^\[\]\n]*[^\W\d_])([^\[\]\n]{1,160})\](?!\()"
+# No começo da linha é rótulo, como "1. [Pasta SED] Título": sai o colchete e fica o texto.
+_ROTULO_DE_LINHA = re.compile(r"^(\s*(?:[-*•]\s+|\d+[.)]\s+)?\**)" + _COLCHETE_COM_TEXTO, re.MULTILINE)
+_CITACAO_SEM_FICHA = re.compile(r"[ \t]?" + _COLCHETE_COM_TEXTO)
+_NOME_TECNICO = re.compile(r"\w_\w|\bCP-\d{2}")
+
+
+def _so_numeros_de_ficha(achado: re.Match[str]) -> str:
+    """[Pasta SEFAZ, 1] vira [1]; sem número de ficha, sai inteiro."""
+    numeros = [p.strip() for p in re.split(r"[,;]", achado.group(1)) if re.fullmatch(r"\s*\d{1,3}\s*", p)]
+    return f" [{', '.join(numeros)}]" if numeros else ""
+
+
+def tirar_citacoes_sem_ficha(texto: str) -> str:
+    texto = _ROTULO_DE_LINHA.sub(
+        lambda a: a.group(0) if _NOME_TECNICO.search(a.group(2)) else a.group(1) + a.group(2), texto
+    )
+    return _CITACAO_SEM_FICHA.sub(_so_numeros_de_ficha, texto)
 
 
 def conferir_citacoes(texto: str, fichas: list[Ficha]) -> tuple[str, list[dict[str, str | int]]]:
@@ -204,7 +222,7 @@ def conferir_citacoes(texto: str, fichas: list[Ficha]) -> tuple[str, list[dict[s
         usadas.update(validos)
         return "".join(f" [{n}]" for n in validos)
 
-    texto_conferido = _CITACAO_REGEX.sub(_filtrar, _CITACAO_DE_CLAUSULA.sub("", texto))
+    texto_conferido = _CITACAO_REGEX.sub(_filtrar, tirar_citacoes_sem_ficha(texto))
     citacoes: list[dict[str, str | int]] = [
         {
             "numero": n,
