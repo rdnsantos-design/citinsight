@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Building2,
   ChartNoAxesColumn,
+  Database,
   HeartHandshake,
   House,
   Landmark,
@@ -24,6 +25,7 @@ export type NavSection =
   | 'indices'
   | 'benchmarking'
   | 'ouvidoria'
+  | 'banco'
   | 'tecnico';
 
 export const ROTULO_SECAO: Record<NavSection, string> = {
@@ -35,6 +37,7 @@ export const ROTULO_SECAO: Record<NavSection, string> = {
   indices: 'Índices',
   benchmarking: 'Comparar cidades',
   ouvidoria: 'Ouvidoria',
+  banco: 'Status do banco',
   tecnico: 'Dados e ajustes',
 };
 
@@ -47,6 +50,7 @@ export const ICONE_SECAO: Record<NavSection, React.ComponentType<{ className?: s
   indices: ChartNoAxesColumn,
   benchmarking: Scale,
   ouvidoria: MessageSquareText,
+  banco: Database,
   tecnico: SlidersHorizontal,
 };
 
@@ -54,7 +58,7 @@ const GRUPOS: Array<{ titulo: string; secoes: NavSection[] }> = [
   { titulo: 'Gestão', secoes: ['prefeita', 'pastas', 'colegiado'] },
   { titulo: 'Finanças', secoes: ['arrecadacao'] },
   { titulo: 'Serviços', secoes: ['cidadao'] },
-  { titulo: 'Consultas', secoes: ['indices', 'benchmarking', 'ouvidoria'] },
+  { titulo: 'Consultas', secoes: ['indices', 'benchmarking', 'ouvidoria', 'banco'] },
 ];
 
 interface SidebarProps {

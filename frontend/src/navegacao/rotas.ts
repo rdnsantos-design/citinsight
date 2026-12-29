@@ -60,6 +60,7 @@ export type Rota =
   // `filtro` é a Pasta escolhida na lista de metas; `pasta` é a página da Pasta.
   | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string } & PastaNaRota)
   | { secao: 'colegiado' }
+  | { secao: 'banco' }
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
@@ -74,6 +75,7 @@ const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
   colegiado: '/colegiado',
   ouvidoria: '/ouvidoria',
   benchmarking: '/comparar',
+  banco: '/status-do-banco',
   arrecadacao: '/arrecadacao',
   cidadao: '/cidadao',
   tecnico: '/configuracoes',
@@ -153,6 +155,8 @@ export function lerEndereco(endereco: string): Rota | null {
     }
     case 'colegiado':
       return partes.length === 1 ? { secao: 'colegiado' } : null;
+    case 'status-do-banco':
+      return partes.length === 1 ? { secao: 'banco' } : null;
     case 'rankings':
       return comAba({ secao: 'indices' as const }, ABAS_INDICES);
     case 'comparar':
@@ -208,7 +212,8 @@ export function montarEndereco(rota: Rota): string {
     case 'cidadao':
       return rota.servico ? `${BASE.cidadao}/servicos/${rota.servico}` : BASE.cidadao;
     case 'colegiado':
-      return BASE.colegiado;
+    case 'banco':
+      return BASE[rota.secao];
     case 'desatualizados':
       return comBusca('/dados-desatualizados', 'item', rota.item);
     default:

@@ -17,6 +17,7 @@ test.each([
   'Índices',
   'Comparar cidades',
   'Ouvidoria',
+  'Status do banco',
 ])('%s abre mesmo com o servidor fora do ar', async (nome) => {
   render(<App />);
   fireEvent.click(menu().getByText(nome));

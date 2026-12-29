@@ -60,6 +60,9 @@ const PastasEMetasView = telaSobDemanda(() =>
 const ColegiadoView = telaSobDemanda(() =>
   import('./views/ColegiadoView').then((m) => m.ColegiadoView)
 );
+const StatusBancoView = telaSobDemanda(() =>
+  import('./views/StatusBancoView').then((m) => m.StatusBancoView)
+);
 const ArrecadacaoView = telaSobDemanda(() =>
   import('./views/ArrecadacaoView').then((m) => m.ArrecadacaoView)
 );
@@ -136,6 +139,7 @@ function AppShell() {
     rota !== null &&
     (montarEndereco(rota) === '/' ||
       rota.secao === 'colegiado' ||
+      rota.secao === 'banco' ||
       (rota.secao === 'pastas' && !rota.pasta));
 
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
@@ -334,7 +338,7 @@ function AppShell() {
           <Suspense fallback={<Abrindo />}>
           {/* A aba de metas mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
-          {mode !== 'live' && !(rota?.secao === 'pastas' && rota.aba === 'metas') && secao !== 'arrecadacao' && (
+          {mode !== 'live' && !(rota?.secao === 'pastas' && rota.aba === 'metas') && secao !== 'arrecadacao' && secao !== 'banco' && (
             <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
           )}
           {!rota && (
@@ -390,6 +394,8 @@ function AppShell() {
               onAbrirImplantacao={() => navegar({ secao: 'prefeita', implantacao: true })}
             />
           )}
+
+          {rota?.secao === 'banco' && <StatusBancoView />}
 
           {rota?.secao === 'ouvidoria' &&
             (rota.pasta ? (

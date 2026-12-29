@@ -107,6 +107,11 @@ def _sem_acento(texto: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", simples).strip("-")
 
 
+def id_sem_ficha(pasta: str, assunto: str) -> str:
+    """Id do assunto que ainda não tem número na biblioteca da Pasta."""
+    return f"nota-{_sem_acento(pasta)}-{_sem_acento(assunto)}"[:80]
+
+
 def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
     """Nota como a tela lê. Fração vira percentual, com três algarismos significativos."""
     valor, unidade = a.get("valor"), a.get("unidade")
@@ -192,7 +197,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
     candidatas = []
     for a in assuntos:
         extra = por_assunto.get((a["pasta"], a["assunto"]), {})
-        chave = extra.get("id") or f"nota-{_sem_acento(a['pasta'])}-{_sem_acento(a['assunto'])}"[:80]
+        chave = extra.get("id") or id_sem_ficha(a["pasta"], a["assunto"])
         indicador = medidos.get(chave, (None, None))[1]
         nota, fonte = _montar_nota(a, ciclo), a["fonte"]
         if indicador and indicador["comparacao"]:
