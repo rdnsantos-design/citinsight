@@ -1407,5 +1407,62 @@ export async function enviarPerguntaAssistente(
   }
 }
 
+export interface ColegiadoPayload {
+  cidade_ibge: string;
+  pergunta: string;
+  prioridades_da_tela?: { titulo: string; situacao: string; itens: string[] };
+  semaforo_contexto: AssistantSemaforoContextoItem[];
+  okrs_contexto: AssistantOkrContextoItem[];
+  cobrancas_contexto: string[];
+  historico: AssistantTrocaConversa[];
+}
 
+export interface ColegiadoFonte {
+  numero: number;
+  tipo:
+    | 'ficha'
+    | 'indicador'
+    | 'comparacao'
+    | 'ouvidoria'
+    | 'indice'
+    | 'arrecadacao'
+    | 'prioridades'
+    | 'situacao'
+    | 'meta'
+    | 'cobranca';
+  titulo: string;
+  origem: string;
+  pasta: string | null;
+  url: string | null;
+  caso: string | null;
+  aguarda_revisao: boolean;
+}
 
+export interface ColegiadoResposta {
+  modo: 'LLM' | 'SEM_IA';
+  resposta: string;
+  pastas: { sigla: string; nome: string; texto: string; sugestao: boolean }[];
+  falta: { texto: string; pasta: string | null }[];
+  fontes: ColegiadoFonte[];
+}
+
+/** Espera mais que as outras perguntas: a IA lê todas as Pastas e pode refazer a resposta uma vez. */
+export async function perguntarAoColegiado(payload: ColegiadoPayload): Promise<ColegiadoResposta> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 65_000);
+  try {
+    const res = await fetch(`${getConfiguredApiBase()}/api/v1/assistant/colegiado`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json', ...cabecalhoCodigoAcesso() },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const erro = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+      throw new ErroAssistente(typeof erro?.detail === 'string' ? erro.detail : '', res.status);
+    }
+    return (await res.json()) as ColegiadoResposta;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}

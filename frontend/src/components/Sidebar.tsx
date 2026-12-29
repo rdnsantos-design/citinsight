@@ -7,6 +7,7 @@ import {
   MessageSquareText,
   Scale,
   SlidersHorizontal,
+  Users,
   X,
 } from 'lucide-react';
 import { useCidadeAtiva } from '../context/CidadeContext';
@@ -16,6 +17,7 @@ import { SeletorCidade } from './SeletorCidade';
 export type NavSection =
   | 'prefeita'
   | 'pastas'
+  | 'colegiado'
   | 'arrecadacao'
   | 'indices'
   | 'benchmarking'
@@ -25,6 +27,7 @@ export type NavSection =
 export const ROTULO_SECAO: Record<NavSection, string> = {
   prefeita: 'Visão da Prefeita',
   pastas: 'Pastas e metas',
+  colegiado: 'Colegiado',
   arrecadacao: 'Arrecadação',
   indices: 'Índices',
   benchmarking: 'Comparar cidades',
@@ -35,6 +38,7 @@ export const ROTULO_SECAO: Record<NavSection, string> = {
 export const ICONE_SECAO: Record<NavSection, React.ComponentType<{ className?: string }>> = {
   prefeita: House,
   pastas: Building2,
+  colegiado: Users,
   arrecadacao: Landmark,
   indices: ChartNoAxesColumn,
   benchmarking: Scale,
@@ -43,7 +47,7 @@ export const ICONE_SECAO: Record<NavSection, React.ComponentType<{ className?: s
 };
 
 const GRUPOS: Array<{ titulo: string; secoes: NavSection[] }> = [
-  { titulo: 'Gestão', secoes: ['prefeita', 'pastas'] },
+  { titulo: 'Gestão', secoes: ['prefeita', 'pastas', 'colegiado'] },
   { titulo: 'Finanças', secoes: ['arrecadacao'] },
   { titulo: 'Consultas', secoes: ['indices', 'benchmarking', 'ouvidoria'] },
 ];

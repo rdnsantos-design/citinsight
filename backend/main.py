@@ -97,6 +97,7 @@ from .services.planilhas_indices import (
     montar_resumo_ips,
 )
 from .services.assistant import responder_pergunta_assistente
+from .services.colegiado import responder_colegiado
 from .services.limite_uso import limite_assistente
 from .services.etl.anatel_redesim import (
     SILVER_TORRE2_PATH,
@@ -2097,6 +2098,74 @@ def conversar_assistente(
                 if (payload.pasta_sigla or "").upper() in ("SITEC", "SAP", "SECOM")
                 else None
             ),
+            permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class ColegiadoRequest(BaseModel):
+    cidade_ibge: str = Field(default=MUNICIPIO_IBGE_JOINVILLE, min_length=1, max_length=20)
+    pergunta: str = Field(..., min_length=2, max_length=1000)
+    prioridades_da_tela: PrioridadesDaTelaItem | None = None
+    semaforo_contexto: list[SemaforoContextoItem] = Field(default_factory=list, max_length=30)
+    okrs_contexto: list[OkrContextoItem] = Field(default_factory=list, max_length=20)
+    cobrancas_contexto: list[str] = Field(default_factory=list, max_length=20)
+    historico: list[TrocaConversa] = Field(default_factory=list, max_length=10)
+
+
+class ColegiadoPasta(BaseModel):
+    sigla: str
+    nome: str
+    texto: str
+    sugestao: bool = Field(description="Verdadeiro quando a frase é conclusão da IA, sem fonte citada.")
+
+
+class ColegiadoFalta(BaseModel):
+    texto: str
+    pasta: str | None
+
+
+class ColegiadoFonte(BaseModel):
+    numero: int
+    tipo: str
+    titulo: str
+    origem: str
+    pasta: str | None
+    url: str | None
+    caso: str | None
+    aguarda_revisao: bool
+
+
+class ColegiadoResponse(BaseModel):
+    modo: Literal["LLM", "SEM_IA"]
+    resposta: str
+    pastas: list[ColegiadoPasta]
+    falta: list[ColegiadoFalta]
+    fontes: list[ColegiadoFonte]
+    diretriz: str | None
+
+
+@app.post(
+    "/api/v1/assistant/colegiado",
+    response_model=ColegiadoResponse,
+    tags=["Assistente"],
+    dependencies=[Depends(verificar_codigo_assistente)],
+)
+def conversar_colegiado(
+    payload: ColegiadoRequest, request: Request, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Responde sobre todas as Pastas e a Arrecadação juntas, com a fonte de cada afirmação."""
+    try:
+        return responder_colegiado(
+            payload.pergunta,
+            cidade_ibge=payload.cidade_ibge,
+            investigacoes=casos_para_ia(db, payload.cidade_ibge),
+            semaforo=[item.model_dump() for item in payload.semaforo_contexto],
+            metas=[item.model_dump() for item in payload.okrs_contexto],
+            cobrancas=payload.cobrancas_contexto,
+            prioridades=payload.prioridades_da_tela.model_dump() if payload.prioridades_da_tela else None,
+            historico=[item.model_dump() for item in payload.historico],
             permitir_llm=lambda: limite_assistente.permitir(_identificar_visitante(request)),
         )
     except ValueError as exc:

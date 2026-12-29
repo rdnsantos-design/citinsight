@@ -11,6 +11,7 @@ const menu = () => within(screen.getByRole('navigation', { name: 'Navegação pr
 test.each([
   'Visão da Prefeita',
   'Pastas e metas',
+  'Colegiado',
   'Arrecadação',
   'Índices',
   'Comparar cidades',
