@@ -45,10 +45,9 @@ export const PASTAS_JOINVILLE_CATALOGO: readonly PastaCatalogoItem[] = [
   { id: 19, sigla: 'SEHAB', nome: 'Pasta de Habitação', tipo: 'DIRETA' },
   { id: 20, sigla: 'SECULT', nome: 'Pasta de Cultura e Turismo', tipo: 'DIRETA' },
   { id: 21, sigla: 'SESPORTE', nome: 'Pasta de Esportes', tipo: 'DIRETA' },
-  // Administração Indireta (4 entidades)
+  // Administração Indireta (3 entidades)
   { id: 22, sigla: 'CAJ', nome: 'Companhia Águas de Joinville', tipo: 'INDIRETA' },
   { id: 23, sigla: 'DETRANS', nome: 'Departamento de Trânsito de Joinville', tipo: 'INDIRETA' },
-  { id: 24, sigla: 'HMSJ', nome: 'Hospital Municipal São José', tipo: 'INDIRETA' },
   {
     id: 25,
     sigla: 'IPREVILLE',

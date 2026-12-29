@@ -5,7 +5,7 @@ import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
 import { carregarLeituraPastas } from '../utils/leituraPasta';
 import { SERVIDOR_CONECTADO_EVENT } from './useCitinsightData';
 
-/** Situação das 25 Pastas. Sem o servidor, devolve a base de apoio e avisa em `baseDeApoio`. */
+/** Situação das 24 Pastas. Sem o servidor, devolve a base de apoio e avisa em `baseDeApoio`. */
 export function useLeituraPastas() {
   const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview>(() =>
     buildPrefeitaOverviewLocalFallback()

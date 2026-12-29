@@ -36,13 +36,12 @@ A estrutura municipal é composta por **25 unidades** divididas entre Administra
 | **SECULT** | Secretaria de Cultura e Turismo | Equipamentos culturais, patrimônio e turismo |
 | **SESPORTE** | Secretaria de Esportes | Esporte, lazer e equipamentos esportivos |
 
-### Administração Indireta (4 entidades)
+### Administração Indireta (3 entidades)
 
 | Sigla | Nome Oficial | Escopo Principal |
 | :--- | :--- | :--- |
 | **CAJ** | Companhia Águas de Joinville | Água potável e esgotamento sanitário (SNIS/SINISA) |
 | **DETRANS** | Departamento de Trânsito de Joinville | Gestão e fiscalização do trânsito municipal |
-| **HMSJ** | Hospital Municipal São José | Atenção hospitalar e leitos SUS |
 | **IPREVILLE** | Instituto de Previdência Social dos Servidores Públicos do Município de Joinville | Regime Próprio de Previdência Social (RPPS) |
 
 ---
@@ -92,18 +91,18 @@ Este ciclo consolidou a base somente leitura de governança organizacional e OKR
 
 1. **Banco de Dados e Seed (PR 1 e PR 3):**
    - 4 novas tabelas não destrutivas criadas em `backend/models.py`: `secretarias`, `indicador_governanca`, `okrs` e `okr_key_results`.
-   - Seed idempotente em `backend/services/governanca_seed.py` populando exatamente as **25 secretarias** (21 Direta com `SITEC` como unidade de referência + 4 Indireta), sem criar OKRs fictícios em produção.
+   - Seed idempotente em `backend/services/governanca_seed.py` populando exatamente as **24 secretarias** (21 Direta com `SITEC` como unidade de referência + 3 Indireta), sem criar OKRs fictícios em produção.
 
 2. **5 Endpoints GET Somente Leitura (PR 2 e PR 3):**
-   - `GET /api/v1/governanca/secretarias` — lista as 25 secretarias ativas ordenadas por tipo e sigla com contagens de responsável principal e corresponsável.
+   - `GET /api/v1/governanca/secretarias` — lista as 24 secretarias ativas ordenadas por tipo e sigla com contagens de responsável principal e corresponsável.
    - `GET /api/v1/governanca/secretarias/{sigla}` — detalhes case-insensitive de uma secretaria e seus indicadores vinculados (HTTP 404 para sigla inexistente).
    - `GET /api/v1/governanca/prefeita-overview` — visão executiva consolidada da Prefeitura destacando lacunas de atribuição.
    - `GET /api/v1/okrs` — lista OKRs e `key_results` aninhados (filtros opcionais `sigla` e `ciclo`; retorna `[]` de forma transparente enquanto não houver metas cadastradas).
-   - `GET /api/v1/okrs/matriz` — matriz consolidada de OKRs e KRs nas 25 secretarias com lacunas explícitas.
+   - `GET /api/v1/okrs/matriz` — matriz consolidada de OKRs e KRs nas 24 secretarias com lacunas explícitas.
 
 3. **Telas Somente Leitura no Frontend (PR 4 e PR 5):**
    - `frontend/src/views/GovernancaView.tsx` — visão consolidada da Prefeitura, filtros por Direta/Indireta + busca, destaque para `SITEC` e painel de detalhe por secretaria.
-   - `frontend/src/views/OkrsView.tsx` — visão consolidada, matriz das 25 secretarias, lista de OKRs e Key Results com filtros por secretaria e ciclo, e tratamento transparente de lacunas/indisponibilidade da API.
+   - `frontend/src/views/OkrsView.tsx` — visão consolidada, matriz das 24 secretarias, lista de OKRs e Key Results com filtros por secretaria e ciclo, e tratamento transparente de lacunas/indisponibilidade da API.
 
 4. **Diretriz de Segurança para Próximos PRs (Escrita/Cadastro):**
    - Todas as consultas `GET` permanecem abertas para transparência e leitura no painel.

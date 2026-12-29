@@ -23,4 +23,4 @@ palavras: orçamento, dinheiro, recurso, investimento, despesa, custo, por habit
 ## Limites
 - Os números vêm da imprensa. O relatório oficial do 2º quadrimestre de 2026 não foi localizado.
 - No relatório do 1º quadrimestre de 2026, as tabelas trazem 31,16% e o texto final traz 34,16%. Confirmar com a Pasta.
-- O percentual parcial muda ao longo do ano. O Hospital São José é da Pasta HMSJ.
+- O percentual parcial muda ao longo do ano. O Hospital São José, em estatização, não faz parte do CitInsight.

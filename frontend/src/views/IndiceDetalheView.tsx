@@ -1088,7 +1088,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
         )}
       </section>
 
-      {/* Aviso discreto de modelo-referência de 25 Pastas quando cidade ativa não for Joinville */}
+      {/* Aviso discreto de modelo-referência de 24 Pastas quando cidade ativa não for Joinville */}
       <AvisoModeloReferenciaBanner />
 
       {/* Aviso metodológico / transparência (quando aplicável) */}

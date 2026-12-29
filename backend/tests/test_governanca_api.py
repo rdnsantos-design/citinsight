@@ -133,19 +133,19 @@ class TestGovernancaReadOnlyContrato(unittest.TestCase):
         # Nenhuma rota de escrita sob /governanca
         self.assertTrue(all(metodo == "GET" for metodo, _ in rotas_gov))
 
-    def test_lista_25_secretarias_ordenadas_por_tipo_e_sigla(self) -> None:
+    def test_lista_24_secretarias_ordenadas_por_tipo_e_sigla(self) -> None:
         conn, secretarias, governancas = _criar_banco_sqlite_governanca()
         try:
             lista = montar_lista_secretarias(secretarias, governancas)
-            self.assertEqual(len(lista), 25)
+            self.assertEqual(len(lista), 24)
 
             siglas = [s["sigla"] for s in lista]
             self.assertIn("SITEC", siglas)
 
-            # Primeiras 21 devem ser DIRETA (ordenadas por sigla) e últimas 4 INDIRETA
+            # Primeiras 21 devem ser DIRETA (ordenadas por sigla) e últimas 3 INDIRETA
             tipos = [s["tipo"] for s in lista]
             self.assertEqual(tipos[:21], ["DIRETA"] * 21)
-            self.assertEqual(tipos[21:], ["INDIRETA"] * 4)
+            self.assertEqual(tipos[21:], ["INDIRETA"] * 3)
             self.assertEqual(siglas[:21], sorted(siglas[:21]))
             self.assertEqual(siglas[21:], sorted(siglas[21:]))
         finally:
@@ -186,18 +186,18 @@ class TestGovernancaReadOnlyContrato(unittest.TestCase):
         finally:
             conn.close()
 
-    def test_prefeita_overview_contagens_21_direta_4_indireta_e_lacunas(self) -> None:
+    def test_prefeita_overview_contagens_21_direta_3_indireta_e_lacunas(self) -> None:
         conn, secretarias, governancas = _criar_banco_sqlite_governanca()
         try:
             overview = montar_prefeita_overview(secretarias, governancas)
             self.assertEqual(overview["municipio_ibge"], "4209102")
-            self.assertEqual(overview["totais_secretarias"]["total_ativas"], 25)
+            self.assertEqual(overview["totais_secretarias"]["total_ativas"], 24)
             self.assertEqual(overview["totais_secretarias"]["direta"], 21)
-            self.assertEqual(overview["totais_secretarias"]["indireta"], 4)
-            self.assertEqual(overview["totais_secretarias"]["sem_indicadores_vinculados"], 25)
-            self.assertEqual(len(overview["secretarias_sem_indicadores"]), 25)
+            self.assertEqual(overview["totais_secretarias"]["indireta"], 3)
+            self.assertEqual(overview["totais_secretarias"]["sem_indicadores_vinculados"], 24)
+            self.assertEqual(len(overview["secretarias_sem_indicadores"]), 24)
             self.assertEqual(overview["resumo_por_tipo"]["DIRETA"]["total"], 21)
-            self.assertEqual(overview["resumo_por_tipo"]["INDIRETA"]["total"], 4)
+            self.assertEqual(overview["resumo_por_tipo"]["INDIRETA"]["total"], 3)
         finally:
             conn.close()
 
@@ -235,11 +235,11 @@ class TestGovernancaEndpointsFastAPI(unittest.TestCase):
         app.dependency_overrides.clear()
         self.engine.dispose()
 
-    def test_get_secretarias_retorna_200_e_25_secretarias_com_sitec(self) -> None:
+    def test_get_secretarias_retorna_200_e_24_secretarias_com_sitec(self) -> None:
         resp = self.client.get("/api/v1/governanca/secretarias")
         self.assertEqual(resp.status_code, 200)
         dados = resp.json()
-        self.assertEqual(len(dados), 25)
+        self.assertEqual(len(dados), 24)
         self.assertIn("SITEC", {item["sigla"] for item in dados})
 
     def test_get_secretaria_sitec_200_case_insensitive_e_inexistente_404(self) -> None:
@@ -255,13 +255,13 @@ class TestGovernancaEndpointsFastAPI(unittest.TestCase):
         self.assertEqual(resp_404.status_code, 404)
         self.assertIn("não encontrada", resp_404.json()["detail"].lower())
 
-    def test_get_prefeita_overview_retorna_200_com_21_direta_e_4_indireta(self) -> None:
+    def test_get_prefeita_overview_retorna_200_com_21_direta_e_3_indireta(self) -> None:
         resp = self.client.get("/api/v1/governanca/prefeita-overview")
         self.assertEqual(resp.status_code, 200)
         body = resp.json()
-        self.assertEqual(body["totais_secretarias"]["total_ativas"], 25)
+        self.assertEqual(body["totais_secretarias"]["total_ativas"], 24)
         self.assertEqual(body["totais_secretarias"]["direta"], 21)
-        self.assertEqual(body["totais_secretarias"]["indireta"], 4)
+        self.assertEqual(body["totais_secretarias"]["indireta"], 3)
 
 
 if __name__ == "__main__":
