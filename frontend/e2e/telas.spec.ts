@@ -44,6 +44,8 @@ const TELAS = [
   '/arrecadacao/aliquotas',
   '/arrecadacao/fontes',
   '/cidadao',
+  '/cidadao/indicadores',
+  '/cidadao/catalogo',
   '/cidadao/servicos/posto-de-saude',
   '/cidadao/servicos/creche',
   '/cidadao/servicos/iluminacao',

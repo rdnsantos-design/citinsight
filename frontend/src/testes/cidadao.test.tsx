@@ -1,10 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import creche from '../../../docs/knowledge/indicadores/sed.json';
 import saude from '../../../docs/knowledge/indicadores/ses.json';
 import App from '../App';
+import { PERGUNTAS as PERGUNTAS_DO_BANCO } from '../data/caminhoDoIndice';
+import { FICHAS, LIGACOES, ligacaoDe } from '../data/cartaServicos';
 import {
   PERGUNTAS,
+  PERGUNTAS_FEPESE,
   SERVICOS,
   piorMedida,
   servicoPorId,
@@ -62,4 +65,48 @@ test('o percentual de 2025 da região Sul, que não fecha, não aparece', () => 
     expect(texto).not.toMatch(/62,7|62,8/);
     expect(texto).toContain('50,2%');
   });
+});
+
+const FICHA_DO_ESTUDO = {
+  'posto-de-saude': 'obter-consulta-medica-na-atencao-basica',
+  creche: 'efetuar-matricula-na-educacao-infantil-de-0-a-3-anos',
+  iluminacao: 'reclamar-ou-sugerir-manutencao-de-iluminacao-publica',
+};
+
+test('a Carta de Serviços segue sem informar o tempo dos três estudos, como as telas dizem', () => {
+  for (const [estudo, id] of Object.entries(FICHA_DO_ESTUDO)) {
+    const ligacao = ligacaoDe(id);
+    expect(ligacao?.estudo).toBe(estudo);
+    expect(ligacao?.ficha.situacaoPrazo).toBe('NAO_INFORMA');
+  }
+});
+
+test('toda pergunta citada existe, e nenhum número da FEPESE é inventado', () => {
+  const citadas = [
+    ...LIGACOES.flatMap((l) => l.perguntas),
+    ...SERVICOS.flatMap((s) => s.respostas.flatMap((r) => r.fepese ?? [])),
+  ];
+  for (const codigo of citadas) expect(PERGUNTAS_FEPESE[codigo]?.texto).toBeTruthy();
+  for (const [codigo, p] of Object.entries(PERGUNTAS_FEPESE)) {
+    if (PERGUNTAS_DO_BANCO[codigo]) expect(p.situacao).toBe(PERGUNTAS_DO_BANCO[codigo].situacao);
+  }
+});
+
+test('o catálogo não repete serviço e o tempo ausente fica vazio, sem número', () => {
+  expect(new Set(FICHAS.map((f) => f.nome.toLowerCase())).size).toBe(FICHAS.length);
+  expect(FICHAS.length).toBeGreaterThan(400);
+  for (const f of FICHAS) if (!f.prazo) expect(f.situacaoPrazo).toBe('NAO_INFORMA');
+});
+
+test('a busca do catálogo ignora acento e soma os filtros', async () => {
+  window.history.pushState(null, '', '/cidadao/catalogo');
+  render(<App />);
+  fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar serviço' }), {
+    target: { value: 'iluminacao publica' },
+  });
+  expect(
+    screen.getByRole('heading', { name: /Reclamar ou sugerir manutenção de iluminação pública/ })
+  ).toBeTruthy();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Pasta' }), { target: { value: 'SES' } });
+  expect(screen.getByText('Nenhum serviço com esses filtros.')).toBeTruthy();
 });

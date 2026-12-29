@@ -1,6 +1,8 @@
 import ipsServicos from '../../../backend/data/ips_servicos_cidadao.json';
+import ligacoes from './ligacoesCarta.json';
 import type { ServicoCidadao } from '../navegacao/rotas';
 import type { SituacaoCaso } from '../services/arrecadacaoApi';
+import type { SituacaoOperacional } from './caminhoDoIndice';
 import {
   COMPARATIVO_CLP_2026,
   montarLinhas,
@@ -24,6 +26,11 @@ export const PERGUNTAS = {
   percepcao: 'O que o cidadão acha do serviço?',
 } as const;
 export type PerguntaId = keyof typeof PERGUNTAS;
+
+export const PERGUNTAS_FEPESE = ligacoes.perguntas as Record<
+  string,
+  { texto: string; situacao: SituacaoOperacional }
+>;
 
 interface Fonte {
   nome: string;
@@ -53,9 +60,11 @@ export interface MedidaLocal {
 
 export type Medida = MedidaComparada | MedidaLocal;
 
-export type Resposta =
-  | { pergunta: PerguntaId; medidas: Medida[] }
-  | { pergunta: PerguntaId; medidas: []; falta: string; ondeBuscar: string };
+/** `fepese` são os códigos das perguntas da FEPESE que medem o mesmo, por hipótese nossa. */
+export type Resposta = { pergunta: PerguntaId; fepese?: string[] } & (
+  | { medidas: Medida[] }
+  | { medidas: []; falta: string; ondeBuscar: string }
+);
 
 export interface Servico {
   id: ServicoCidadao;
@@ -78,7 +87,7 @@ export interface CasoCidadao {
   pergunta: string;
   certeza: string;
   condicoesIguais: string;
-  explicacoes: { texto: string; apoio: 'tem_indicio' | 'sem_dado' }[];
+  explicacoes: { texto: string; apoio: 'tem_indicio' | 'sem_dado'; fonte?: Fonte }[];
   falta: string[];
   proximoPasso: string;
   refuta: string;
@@ -140,6 +149,11 @@ const CRECHES_TODOS: Fonte = {
   url: 'https://educacaoquedacerto.todospelaeducacao.org.br/wp-content/uploads/2021/11/educacaoquedacerto-creches-todospelaeducacao-digital.pdf',
 };
 
+const naCarta = (ficha: string): Fonte => ({
+  nome: 'Carta de Serviços',
+  url: `https://www.joinville.sc.gov.br/servicos/${ficha}/`,
+});
+
 export const SERVICOS: readonly Servico[] = [
   {
     id: 'posto-de-saude',
@@ -151,6 +165,7 @@ export const SERVICOS: readonly Servico[] = [
     respostas: [
       {
         pergunta: 'acesso',
+        fepese: ['SES 24'],
         medidas: [
           {
             tipo: 'comparada',
@@ -177,6 +192,7 @@ export const SERVICOS: readonly Servico[] = [
       },
       {
         pergunta: 'resultado',
+        fepese: ['SES 12', 'SES 13', 'SES 14'],
         medidas: [
           {
             tipo: 'comparada',
@@ -214,6 +230,11 @@ export const SERVICOS: readonly Servico[] = [
     ],
     assuntoOuvidoria: null,
     divergencias: [
+      {
+        texto:
+          'A Carta de Serviços não informa quanto tempo leva para conseguir a consulta.',
+        fonte: naCarta('obter-consulta-medica-na-atencao-basica'),
+      },
       {
         texto:
           'Faltas de 2025: o relatório de gestão diz 19,18%. A pesquisa do módulo achou 220.186 faltas e 1.108.319 agendamentos, que dariam 19,87%. Não sabemos qual conta foi feita. Vale o percentual publicado, sem corrigir.',
@@ -295,6 +316,7 @@ export const SERVICOS: readonly Servico[] = [
     respostas: [
       {
         pergunta: 'acesso',
+        fepese: ['SED 44', 'SED 60', 'SED 50'],
         medidas: [
           {
             tipo: 'comparada',
@@ -312,6 +334,7 @@ export const SERVICOS: readonly Servico[] = [
       },
       {
         pergunta: 'espera',
+        fepese: ['SED 43', 'SED 45'],
         medidas: [
           {
             tipo: 'local',
@@ -338,6 +361,7 @@ export const SERVICOS: readonly Servico[] = [
       },
       {
         pergunta: 'diferenca',
+        fepese: ['SED 46', 'SED 57'],
         medidas: [
           {
             tipo: 'local',
@@ -367,6 +391,11 @@ export const SERVICOS: readonly Servico[] = [
     ],
     assuntoOuvidoria: null,
     divergencias: [
+      {
+        texto:
+          'A Carta de Serviços não informa quanto tempo leva para conseguir a vaga.',
+        fonte: naCarta('efetuar-matricula-na-educacao-infantil-de-0-a-3-anos'),
+      },
       {
         texto:
           'Fila de 2025: as regiões somam 7.072 crianças, mas o total publicado é 6.072. Por isso, não mostramos a divisão por região desse ano. Em 2026, a soma fecha.',
@@ -399,8 +428,10 @@ export const SERVICOS: readonly Servico[] = [
           apoio: 'sem_dado',
         },
         {
-          texto: 'A chamada da família pode demorar, e a vaga fica parada nesse tempo.',
+          texto:
+            'A vaga pode ficar parada até a família ser chamada. O cadastro para 2027 mudou: a vaga que sobra aparece na internet, e a família tem dois dias úteis para ir à unidade.',
           apoio: 'sem_dado',
+          fonte: naCarta('efetuar-matricula-na-educacao-infantil-de-0-a-3-anos'),
         },
         { texto: 'Pode faltar creche na região Sul, mesmo com sobra em outras.', apoio: 'sem_dado' },
       ],
@@ -490,6 +521,11 @@ export const SERVICOS: readonly Servico[] = [
     ],
     assuntoOuvidoria: 'Troca de lâmpada',
     divergencias: [
+      {
+        texto:
+          'A Carta de Serviços não informa prazo para o conserto, embora a Prefeitura divulgue resultado em 48 horas.',
+        fonte: naCarta('reclamar-ou-sugerir-manutencao-de-iluminacao-publica'),
+      },
       {
         texto:
           'A pesquisa do módulo localizou os dez índices de desempenho do contrato, mas não os resultados. O relatório do agente que cuida do pagamento trata de dinheiro, e não substitui essa medição.',

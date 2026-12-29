@@ -48,6 +48,10 @@ const INDICES: readonly IndiceHomeId[] = [
 const SERVICOS_CIDADAO = ['posto-de-saude', 'creche', 'iluminacao'] as const;
 export type ServicoCidadao = (typeof SERVICOS_CIDADAO)[number];
 
+/** Sem aba, é a lista de estudos. */
+const ABAS_CIDADAO = ['indicadores', 'catalogo'] as const;
+export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
+
 interface PastaNaRota {
   pasta?: string;
   /** Aba da página da Pasta. */
@@ -64,7 +68,7 @@ export type Rota =
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
-  | { secao: 'cidadao'; servico?: ServicoCidadao }
+  | { secao: 'cidadao'; servico?: ServicoCidadao; aba?: AbaCidadao }
   | { secao: 'tecnico'; aba?: AbaTecnico }
   | { secao: 'desatualizados'; item?: string };
 
@@ -169,11 +173,9 @@ export function lerEndereco(endereco: string): Rota | null {
       }
       return comAba({ secao: 'arrecadacao' as const }, ABAS_ARRECADACAO);
     case 'cidadao': {
-      if (partes.length === 1) return { secao: 'cidadao' };
+      if (segundo !== 'servicos') return comAba({ secao: 'cidadao' as const }, ABAS_CIDADAO);
       const servico = umDe(SERVICOS_CIDADAO, terceiro);
-      return segundo === 'servicos' && servico && partes.length === 3
-        ? { secao: 'cidadao', servico }
-        : null;
+      return servico && partes.length === 3 ? { secao: 'cidadao', servico } : null;
     }
     case 'dados-desatualizados': {
       const item = url.searchParams.get('item');
@@ -210,7 +212,8 @@ export function montarEndereco(rota: Rota): string {
       if (rota.caso) return `${BASE.arrecadacao}/casos/${encodeURIComponent(rota.caso)}`;
       return rota.aba ? `${BASE.arrecadacao}/${rota.aba}` : BASE.arrecadacao;
     case 'cidadao':
-      return rota.servico ? `${BASE.cidadao}/servicos/${rota.servico}` : BASE.cidadao;
+      if (rota.servico) return `${BASE.cidadao}/servicos/${rota.servico}`;
+      return rota.aba ? `${BASE.cidadao}/${rota.aba}` : BASE.cidadao;
     case 'colegiado':
     case 'banco':
       return BASE[rota.secao];

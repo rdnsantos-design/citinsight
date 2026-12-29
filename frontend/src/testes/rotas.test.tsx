@@ -25,6 +25,8 @@ const ENDERECOS: [string, Rota][] = [
   ['/arrecadacao/mensal', { secao: 'arrecadacao', aba: 'mensal' }],
   ['/arrecadacao/casos/iss', { secao: 'arrecadacao', caso: 'iss' }],
   ['/cidadao', { secao: 'cidadao' }],
+  ['/cidadao/indicadores', { secao: 'cidadao', aba: 'indicadores' }],
+  ['/cidadao/catalogo', { secao: 'cidadao', aba: 'catalogo' }],
   ['/cidadao/servicos/creche', { secao: 'cidadao', servico: 'creche' }],
   ['/configuracoes/etl', { secao: 'tecnico', aba: 'etl' }],
   ['/dados-desatualizados?item=area-risco', { secao: 'desatualizados', item: 'area-risco' }],

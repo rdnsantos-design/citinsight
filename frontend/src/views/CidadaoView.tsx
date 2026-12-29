@@ -10,9 +10,10 @@ import {
   nomeDaMeta,
   useMetaDoCaso,
 } from '../components/arrecadacao/CasosEmGestao';
+import { SinalSituacao } from '../components/caminho/SinalSituacao';
+import { SoJoinville, TituloCidadao } from '../components/cidadao/moldura';
 import { useEstadoMetas } from '../components/metas/AcessoMetas';
 import { FormularioMeta } from '../components/metas/FormularioMeta';
-import { useCidadeAtiva } from '../context/CidadeContext';
 import { formatarValorComparativo } from '../data/comparativoIndicadores';
 import { fimDoCicloPadrao } from '../data/okrsLocalStore';
 import { OUVIDORIA_EVOLUCAO_2024_2025 } from '../data/ouvidoria2025Data';
@@ -21,6 +22,7 @@ import {
   ESCRITO_EM,
   MINIMO_PARA_POSICAO,
   PERGUNTAS,
+  PERGUNTAS_FEPESE,
   SERVICOS,
   perguntasRespondidas,
   piorMedida,
@@ -85,13 +87,9 @@ const Destaque: React.FC<{ servico: Servico }> = ({ servico }) => {
 
 const Lista: React.FC = () => (
   <div className="space-y-6">
-    <header>
-      <h1 className="text-2xl font-bold text-slate-900">Cidadão</h1>
-      <p className="mt-1 max-w-3xl text-base text-slate-700">
-        Onde os serviços da Prefeitura entregam menos ao cidadão do que poderiam, e o que pode
-        explicar.
-      </p>
-    </header>
+    <TituloCidadao>
+      Onde os serviços da Prefeitura entregam menos ao cidadão do que poderiam, e o que pode explicar.
+    </TituloCidadao>
 
     <ul className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       {SERVICOS.map((servico) => (
@@ -227,6 +225,25 @@ const BlocoMedida: React.FC<{ medida: Medida }> = ({ medida }) => (
   </div>
 );
 
+/** O que a FEPESE já se propôs a medir. Não traz número: só diz se o painel existe. */
+const PerguntasFepese: React.FC<{ codigos: string[] }> = ({ codigos }) => (
+  <details className="text-sm text-slate-700">
+    <summary className={`cursor-pointer py-1.5 ${LINK}`}>
+      {codigos.length === 1 ? 'Ver a pergunta da FEPESE' : `Ver as ${codigos.length} perguntas da FEPESE`}
+    </summary>
+    <ul className="mt-1 space-y-2.5">
+      {codigos.map((codigo) => (
+        <li key={codigo}>
+          <SinalSituacao situacao={PERGUNTAS_FEPESE[codigo].situacao} />
+          <p className="pl-8">
+            {PERGUNTAS_FEPESE[codigo].texto} <span className="text-xs text-slate-600">({codigo})</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </details>
+);
+
 const Bloco: React.FC<{ titulo: string; children: React.ReactNode }> = ({ titulo, children }) => (
   <div>
     <h3 className="text-sm font-semibold text-slate-900">{titulo}</h3>
@@ -258,7 +275,7 @@ const Caso: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void }
               <strong className="font-medium text-slate-900">
                 {e.apoio === 'tem_indicio' ? 'Há indício: ' : 'Ainda sem dado: '}
               </strong>
-              {e.texto}
+              {e.texto} {e.fonte && <LinkFonte fonte={e.fonte} />}
             </li>
           ))}
         </ul>
@@ -388,10 +405,16 @@ const Estudo: React.FC<{ servico: Servico; onAbrirMetas: (pasta: string) => void
                 ) : (
                   r.medidas.map((m) => <BlocoMedida key={m.nome} medida={m} />)
                 )}
+                {r.fepese && <PerguntasFepese codigos={r.fepese} />}
               </div>
             </div>
           ))}
         </div>
+        <p className="border-t border-slate-200 pt-4 text-sm text-slate-700">
+          {servico.respostas.some((r) => r.fepese)
+            ? 'As perguntas da FEPESE foram ligadas por nós, como hipótese. A Pasta precisa confirmar.'
+            : 'Nenhuma das 417 perguntas estratégicas da FEPESE trata deste serviço.'}
+        </p>
       </section>
 
       <section className={`${CARTAO} space-y-4`}>
@@ -432,17 +455,10 @@ export const CidadaoView: React.FC<{
   servicoId?: ServicoCidadao;
   onAbrirMetas: (pasta: string) => void;
 }> = ({ servicoId, onAbrirMetas }) => {
-  const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
-  if (!ehJoinville) {
-    return (
-      <section className={CARTAO}>
-        <h1 className="text-lg font-bold text-slate-900">Cidadão</h1>
-        <p className="mt-1 text-sm text-slate-700">
-          Os estudos foram escritos só para Joinville. Ainda não há estudo para {cidadeAtiva.nome}.
-        </p>
-      </section>
-    );
-  }
   const servico = servicoId ? servicoPorId(servicoId) : undefined;
-  return servico ? <Estudo servico={servico} onAbrirMetas={onAbrirMetas} /> : <Lista />;
+  return (
+    <SoJoinville>
+      {servico ? <Estudo servico={servico} onAbrirMetas={onAbrirMetas} /> : <Lista />}
+    </SoJoinville>
+  );
 };
