@@ -1,0 +1,47 @@
+import { expect, test } from 'vitest';
+import { lerEndereco, montarEndereco, type Rota } from '../navegacao/rotas';
+
+const ENDERECOS: [string, Rota][] = [
+  ['/', { secao: 'prefeita' }],
+  ['/implantacao', { secao: 'prefeita', implantacao: true }],
+  ['/indices/clp-2026', { secao: 'prefeita', indice: 'clp-2026' }],
+  ['/indices/clp-2026/pastas/SED', { secao: 'prefeita', indice: 'clp-2026', pasta: 'SED' }],
+  ['/prefeita/pastas/SES?aba=metas', { secao: 'prefeita', pasta: 'SES', abaPasta: 'metas' }],
+  ['/secretario', { secao: 'secretario' }],
+  ['/secretario/pastas/CAJ', { secao: 'secretario', pasta: 'CAJ' }],
+  ['/ouvidoria', { secao: 'ouvidoria' }],
+  ['/ouvidoria/pastas/SEINFRA', { secao: 'ouvidoria', pasta: 'SEINFRA' }],
+  ['/pastas', { secao: 'governanca' }],
+  ['/pastas/SEFAZ', { secao: 'governanca', pasta: 'SEFAZ' }],
+  ['/metas', { secao: 'okrs' }],
+  ['/metas?pasta=SED', { secao: 'okrs', pasta: 'SED' }],
+  ['/rankings', { secao: 'indices' }],
+  ['/rankings/csc', { secao: 'indices', aba: 'csc' }],
+  ['/comparar/series', { secao: 'benchmarking', aba: 'series' }],
+  ['/arrecadacao', { secao: 'arrecadacao' }],
+  ['/arrecadacao/mensal', { secao: 'arrecadacao', aba: 'mensal' }],
+  ['/arrecadacao/casos/iss', { secao: 'arrecadacao', caso: 'iss' }],
+  ['/configuracoes/etl', { secao: 'tecnico', aba: 'etl' }],
+  ['/dados-desatualizados?item=area-risco', { secao: 'desatualizados', item: 'area-risco' }],
+];
+
+test.each(ENDERECOS)('%s abre a tela certa e a tela volta ao mesmo endereço', (endereco, rota) => {
+  expect(lerEndereco(endereco)).toEqual(rota);
+  expect(montarEndereco(rota)).toBe(endereco);
+});
+
+test('aceita sigla em minúsculas e barra no fim', () => {
+  expect(lerEndereco('/pastas/sed/')).toEqual({ secao: 'governanca', pasta: 'SED' });
+});
+
+test.each([
+  '/nao-existe',
+  '/pastas/XYZ',
+  '/indices/outro',
+  '/rankings/outra',
+  '/metas/SED',
+  '/arrecadacao/casos',
+  '/pastas/%',
+])('%s não corresponde a nenhuma tela', (endereco) => {
+  expect(lerEndereco(endereco)).toBeNull();
+});

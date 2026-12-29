@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { Download, FileText, Menu } from 'lucide-react';
-import { Sidebar, NavSection } from './components/Sidebar';
+import { Sidebar, type NavSection } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
 import { BenchmarkingView } from './components/BenchmarkingView';
 import { EficienciaGastoView } from './components/EficienciaGastoView';
@@ -8,7 +8,7 @@ import { SeriesHistoricasView } from './components/SeriesHistoricasView';
 import { RelatorioFepeseView } from './components/RelatorioFepeseView';
 import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
 import { GovernancaView } from './views/GovernancaView';
-import { IndicesView, type AbaIndices } from './views/IndicesView';
+import { IndicesView } from './views/IndicesView';
 import { IndiceDetalheView } from './views/IndiceDetalheView';
 import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
 import { ImplantacaoView } from './views/ImplantacaoView';
@@ -19,10 +19,16 @@ import { ArrecadacaoView } from './views/ArrecadacaoView';
 import { OuvidoriaView } from './views/OuvidoriaView';
 import { DadosDesatualizadosView } from './views/DadosDesatualizadosView';
 import { AbrirDesatualizadosContext } from './components/dados/DadoDesatualizado';
+import { getIndiceCatalogoParaCidade } from './data/indicesCatalogoHome';
+import { LinkInterno } from './navegacao/LinkInterno';
+import { navegar, useEndereco } from './navegacao/navegador';
 import {
-  getIndiceCatalogoParaCidade,
-  type IndiceHomeId,
-} from './data/indicesCatalogoHome';
+  lerEndereco,
+  montarEndereco,
+  type AbaComparar,
+  type AbaTecnico,
+  type Rota,
+} from './navegacao/rotas';
 import { AvisoServidor } from './components/AvisoServidor';
 import { Protecao } from './components/Protecao';
 import { EtlPanelView } from './components/EtlPanelView';
@@ -30,9 +36,6 @@ import { sincronizarComCodigo, sincronizarMetas } from './data/okrsLocalStore';
 import { CODIGO_ACESSO_EVENT } from './services/api';
 import { SERVIDOR_CONECTADO_EVENT, useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
-
-type BenchmarkSubTab = 'nacional' | 'eficiencia' | 'series' | 'duas_torres';
-type TecnicoSubTab = 'relatorio' | 'auditoria' | 'etl';
 
 const SECTION_LABELS: Record<NavSection, string> = {
   prefeita: 'Visão da Prefeita',
@@ -46,31 +49,68 @@ const SECTION_LABELS: Record<NavSection, string> = {
   tecnico: 'Configurações e Dados',
 };
 
+type RotaComPasta = Extract<Rota, { abaPasta?: unknown }>;
+
+interface PassoTrilha {
+  nome: string;
+  /** Sem rota, é a tela aberta. */
+  para?: Rota;
+  sigla?: boolean;
+}
+
+/** Caminho no topo da tela, da parte do menu até a tela aberta. */
+function montarTrilha(rota: Rota | null, nomeDoIndice: string | null): PassoTrilha[] {
+  if (!rota) return [{ nome: 'Página não encontrada' }];
+  if (rota.secao === 'desatualizados') return [{ nome: 'Dados desatualizados' }];
+  const indice = rota.secao === 'prefeita' ? rota.indice : undefined;
+  const pasta = rota.secao === 'okrs' || !('pasta' in rota) ? undefined : rota.pasta;
+  const trilha: PassoTrilha[] = [
+    { nome: SECTION_LABELS[rota.secao], ...((indice || pasta) && { para: { secao: rota.secao } }) },
+  ];
+  if (indice && nomeDoIndice) {
+    trilha.push({ nome: nomeDoIndice, ...(pasta && { para: { secao: 'prefeita', indice } }) });
+  }
+  if (pasta) trilha.push({ nome: pasta, sigla: true });
+  return trilha;
+}
+
+const abrirOuvidoria = () => navegar({ secao: 'ouvidoria' });
+const abrirCaso = (caso: string) => navegar({ secao: 'arrecadacao', caso });
+const abrirMetas = (pasta?: string) => navegar({ secao: 'okrs', pasta });
+const abrirTecnico = (aba: AbaTecnico) => navegar({ secao: 'tecnico', aba });
+const abrirComparar = (aba: AbaComparar) => navegar({ secao: 'benchmarking', aba });
+
 function AppShell() {
   const { cidadeAtiva } = useCidadeAtiva();
-  const [activeSection, setActiveSection] = useState<NavSection>('prefeita');
-  const [indicesTab, setIndicesTab] = useState<AbaIndices>('ips');
-  const [benchmarkSubTab, setBenchmarkSubTab] = useState<BenchmarkSubTab>('nacional');
-  const [tecnicoSubTab, setTecnicoSubTab] = useState<TecnicoSubTab>('relatorio');
-  const [selectedIndiceId, setSelectedIndiceId] = useState<IndiceHomeId | null>(null);
-  const [selectedPastaSigla, setSelectedPastaSigla] = useState<string | null>(null);
-  const [pastaOkrInicial, setPastaOkrInicial] = useState<string | null>(null);
-  const [casoArrecadacao, setCasoArrecadacao] = useState<string | null>(null);
-  const [implantacaoAberta, setImplantacaoAberta] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // null: fechada. O conteúdo de antes fica montado, para a volta cair no mesmo lugar.
-  const [desatualizados, setDesatualizados] = useState<{ foco: string | null } | null>(null);
-  const rolagemAnterior = useRef(0);
 
-  const abrirDesatualizados = useCallback((foco?: string) => {
-    rolagemAnterior.current = window.scrollY;
-    setDesatualizados({ foco: foco ?? null });
-  }, []);
+  const { endereco, fundo } = useEndereco();
+  const rotaAberta = useMemo(() => lerEndereco(endereco), [endereco]);
+  const desatualizados = rotaAberta?.secao === 'desatualizados' ? rotaAberta : null;
+  // Embaixo da página de dados desatualizados, a tela de antes fica montada, com os filtros dela.
+  const enderecoDaTela = desatualizados ? (fundo ?? '/') : endereco;
+  const rota = useMemo(() => lerEndereco(enderecoDaTela), [enderecoDaTela]);
 
-  const voltarDosDesatualizados = () => {
-    setDesatualizados(null);
-    requestAnimationFrame(() => window.scrollTo({ top: rolagemAnterior.current }));
-  };
+  const secao = rota?.secao === 'desatualizados' ? null : (rota?.secao ?? null);
+  const indiceAberto = rota?.secao === 'prefeita' ? (rota.indice ?? null) : null;
+  const nomeDoIndice = indiceAberto
+    ? getIndiceCatalogoParaCidade(indiceAberto, cidadeAtiva).nome
+    : null;
+  const trilha = montarTrilha(rotaAberta, nomeDoIndice);
+  const inicioDaPrefeita = rota !== null && montarEndereco(rota) === '/';
+
+  const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
+  useEffect(() => {
+    document.title = `${titulo} | CitInsight`;
+  }, [titulo]);
+
+  const abrirDesatualizados = useCallback(
+    (item?: string) => navegar({ secao: 'desatualizados', item }),
+    []
+  );
+  // Com a tela de antes no histórico, voltar por ele devolve também a rolagem.
+  const voltarDosDesatualizados = () =>
+    fundo ? window.history.back() : navegar({ secao: 'prefeita' });
 
   useEffect(() => {
     void sincronizarMetas();
@@ -83,66 +123,6 @@ function AppShell() {
       window.removeEventListener(CODIGO_ACESSO_EVENT, aoInformarCodigo);
     };
   }, []);
-
-  const handleSelectSection = (section: NavSection) => {
-    setDesatualizados(null);
-    setImplantacaoAberta(false);
-    setSelectedIndiceId(null);
-    setSelectedPastaSigla(null);
-    setCasoArrecadacao(null);
-    setActiveSection(section);
-  };
-
-  const handleAbrirCaso = (casoId: string) => {
-    handleSelectSection('arrecadacao');
-    setCasoArrecadacao(casoId);
-  };
-
-  const handleSelectIndice = useCallback((indiceId: IndiceHomeId) => {
-    setSelectedPastaSigla(null);
-    setSelectedIndiceId(indiceId);
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
-
-  const handleOpenPastaFromPrefeita = useCallback((pastaSigla: string) => {
-    setSelectedPastaSigla(pastaSigla);
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
-
-  const handleNavigateIndicesTab = (tab: AbaIndices) => {
-    setSelectedIndiceId(null);
-    setSelectedPastaSigla(null);
-    setIndicesTab(tab);
-    setActiveSection('indices');
-  };
-
-  const handleNavigateOkrs = useCallback((pastaSigla?: string) => {
-    setSelectedIndiceId(null);
-    setSelectedPastaSigla(null);
-    setPastaOkrInicial(pastaSigla ?? null);
-    setActiveSection('okrs');
-  }, []);
-
-  // Quem vem de um caso está no meio da página.
-  const handleAbrirMetasDoCaso = (pastaSigla: string) => {
-    handleNavigateOkrs(pastaSigla);
-    window.scrollTo({ top: 0 });
-  };
-
-  const handleLimparPastaOkrInicial = useCallback(() => {
-    setPastaOkrInicial(null);
-  }, []);
-
-  const handleNavigateTecnico = (subTab: TecnicoSubTab) => {
-    setSelectedIndiceId(null);
-    setSelectedPastaSigla(null);
-    setTecnicoSubTab(subTab);
-    setActiveSection('tecnico');
-  };
 
   const {
     mode,
@@ -208,11 +188,28 @@ function AppShell() {
     URL.revokeObjectURL(url);
   };
 
+  const paginaDaPasta = (rotaDaPasta: RotaComPasta, pasta: string, caminho: string) => (
+    <PastaDetailView
+      pastaSigla={pasta}
+      aba={rotaDaPasta.abaPasta}
+      onMudarAba={(aba) =>
+        navegar(
+          { ...rotaDaPasta, abaPasta: aba === 'arvore' ? undefined : aba },
+          { manterRolagem: true }
+        )
+      }
+      breadcrumbPrefix={caminho}
+      onVoltar={() => navegar({ ...rotaDaPasta, pasta: undefined, abaPasta: undefined })}
+      onNavigateOkrs={abrirMetas}
+      onAbrirCaso={abrirCaso}
+      onNavigateOuvidoria={abrirOuvidoria}
+    />
+  );
+
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] print:bg-white text-slate-900">
       <Sidebar
-        activeSection={activeSection}
-        onSelectSection={handleSelectSection}
+        activeSection={secao}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         totalMunicipios={municipios.length}
@@ -233,102 +230,39 @@ function AppShell() {
               <span className="text-slate-500 whitespace-nowrap shrink-0">
                 {cidadeAtiva.nome}
               </span>
-              <span aria-hidden="true" className="text-slate-300">
-                /
-              </span>
-              {desatualizados ? (
-                <span className="font-semibold text-slate-900 truncate">Dados desatualizados</span>
-              ) : activeSection === 'prefeita' && (selectedIndiceId || selectedPastaSigla) ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedPastaSigla(null);
-                      setSelectedIndiceId(null);
-                    }}
-                    className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
-                  >
-                    {SECTION_LABELS.prefeita}
-                  </button>
-                  {selectedIndiceId && (
-                    <>
-                      <span aria-hidden="true" className="text-slate-300">
-                        /
-                      </span>
-                      {selectedPastaSigla ? (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedPastaSigla(null)}
-                          className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded truncate max-w-[200px]"
-                        >
-                          {getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome}
-                        </button>
-                      ) : (
-                        <span className="font-semibold text-slate-900 truncate">
-                          {getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome}
-                        </span>
-                      )}
-                    </>
-                  )}
-                  {selectedPastaSigla && (
-                    <>
-                      <span aria-hidden="true" className="text-slate-300">
-                        /
-                      </span>
-                      <span className="font-mono font-semibold text-slate-900 truncate">
-                        {selectedPastaSigla}
-                      </span>
-                    </>
-                  )}
-                </>
-              ) : activeSection === 'secretario' && selectedPastaSigla ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPastaSigla(null)}
-                    className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
-                  >
-                    {SECTION_LABELS.secretario}
-                  </button>
+              {trilha.map((passo) => (
+                <Fragment key={passo.nome}>
                   <span aria-hidden="true" className="text-slate-300">
                     /
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 truncate">
-                    {selectedPastaSigla}
-                  </span>
-                </>
-              ) : activeSection === 'ouvidoria' && selectedPastaSigla ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPastaSigla(null)}
-                    className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
-                  >
-                    {SECTION_LABELS.ouvidoria}
-                  </button>
-                  <span aria-hidden="true" className="text-slate-300">
-                    /
-                  </span>
-                  <span className="font-mono font-semibold text-slate-900 truncate">
-                    {selectedPastaSigla}
-                  </span>
-                </>
-              ) : (
-                <span className="font-semibold text-slate-900 truncate">
-                  {SECTION_LABELS[activeSection]}
-                </span>
-              )}
+                  {passo.para ? (
+                    <LinkInterno
+                      para={passo.para}
+                      className="text-slate-600 hover:text-teal-800 font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 rounded truncate max-w-[200px]"
+                    >
+                      {passo.nome}
+                    </LinkInterno>
+                  ) : (
+                    <span
+                      className={`font-semibold text-slate-900 truncate ${passo.sigla ? 'font-mono' : ''}`}
+                    >
+                      {passo.nome}
+                    </span>
+                  )}
+                </Fragment>
+              ))}
             </nav>
           </div>
 
           {/* Os botões exportam os indicadores gerais, e não os de Arrecadação. */}
           {!desatualizados &&
-            activeSection !== 'arrecadacao' &&
-            !(activeSection === 'prefeita' && !selectedIndiceId && !selectedPastaSigla) && (
+            secao !== null &&
+            secao !== 'arrecadacao' &&
+            !inicioDaPrefeita && (
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={() => handleNavigateTecnico('relatorio')}
+                onClick={() => abrirTecnico('relatorio')}
                 className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700"
               >
                 <FileText className="w-3.5 h-3.5 text-teal-700" />
@@ -351,110 +285,123 @@ function AppShell() {
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
           {desatualizados && (
             <DadosDesatualizadosView
-              foco={desatualizados.foco}
+              foco={desatualizados.item ?? null}
               onVoltar={voltarDosDesatualizados}
             />
           )}
           <AbrirDesatualizadosContext.Provider value={abrirDesatualizados}>
           <div hidden={desatualizados !== null}>
-          <Protecao
-            parte="esta tela"
-            chave={[activeSection, selectedIndiceId, selectedPastaSigla, casoArrecadacao].join('/')}
-          >
+          <Protecao parte="esta tela" chave={enderecoDaTela}>
           {/* Metas e Projetos mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
-          {mode !== 'live' && activeSection !== 'okrs' && activeSection !== 'arrecadacao' && (
+          {mode !== 'live' && secao !== 'okrs' && secao !== 'arrecadacao' && (
             <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
           )}
-          {activeSection === 'prefeita' &&
-            (selectedPastaSigla ? (
-              <PastaDetailView
-                pastaSigla={selectedPastaSigla}
-                breadcrumbPrefix={
-                  selectedIndiceId
-                    ? `${getIndiceCatalogoParaCidade(selectedIndiceId, cidadeAtiva).nome} / Pastas`
-                    : 'Visão da Prefeita / Pastas'
-                }
-                onVoltar={() => setSelectedPastaSigla(null)}
-                onNavigateOkrs={handleNavigateOkrs}
-                onAbrirCaso={handleAbrirCaso}
-                onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
-              />
-            ) : selectedIndiceId ? (
+          {!rota && (
+            <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2.5">
+              <h1 className="text-base font-semibold text-slate-900">Esta página não existe</h1>
+              <p className="text-sm text-slate-600">
+                Confira o endereço ou volte para a{' '}
+                <LinkInterno
+                  para={{ secao: 'prefeita' }}
+                  className="font-semibold text-teal-800 underline"
+                >
+                  Visão da Prefeita
+                </LinkInterno>
+                .
+              </p>
+            </section>
+          )}
+
+          {rota?.secao === 'prefeita' &&
+            (rota.pasta ? (
+              paginaDaPasta(
+                rota,
+                rota.pasta,
+                nomeDoIndice ? `${nomeDoIndice} / Pastas` : 'Visão da Prefeita / Pastas'
+              )
+            ) : rota.indice ? (
               <IndiceDetalheView
-                indiceId={selectedIndiceId}
-                onVoltar={() => setSelectedIndiceId(null)}
-                onNavigateIndicesTab={handleNavigateIndicesTab}
-                onOpenPasta={handleOpenPastaFromPrefeita}
+                indiceId={rota.indice}
+                onVoltar={() => navegar({ secao: 'prefeita' })}
+                onNavigateIndicesTab={(aba) => navegar({ secao: 'indices', aba })}
+                onOpenPasta={(pasta) => navegar({ secao: 'prefeita', indice: rota.indice, pasta })}
               />
-            ) : implantacaoAberta ? (
-              <ImplantacaoView onVoltar={() => setImplantacaoAberta(false)} />
+            ) : rota.implantacao ? (
+              <ImplantacaoView onVoltar={() => navegar({ secao: 'prefeita' })} />
             ) : (
               <VisaoPrefeitaView
-                onAbrirImplantacao={() => setImplantacaoAberta(true)}
+                onAbrirImplantacao={() => navegar({ secao: 'prefeita', implantacao: true })}
                 servidorConectado={mode === 'live'}
-                onSelectIndice={handleSelectIndice}
-                onSelectPasta={handleOpenPastaFromPrefeita}
-                onNavigateIndicesTab={handleNavigateIndicesTab}
+                onSelectIndice={(indice) => navegar({ secao: 'prefeita', indice })}
+                onSelectPasta={(pasta) => navegar({ secao: 'prefeita', pasta })}
+                onNavigateIndicesTab={(aba) => navegar({ secao: 'indices', aba })}
                 onExportBenchmarkCsv={handleExportBenchmarkCsv}
-                onNavigateRelatorioFepese={() => handleNavigateTecnico('relatorio')}
-                onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
-                onAbrirArrecadacao={() => handleSelectSection('arrecadacao')}
-                onAbrirCaso={handleAbrirCaso}
-                onAbrirMetas={handleAbrirMetasDoCaso}
+                onNavigateRelatorioFepese={() => abrirTecnico('relatorio')}
+                onNavigateOuvidoria={abrirOuvidoria}
+                onAbrirArrecadacao={() => navegar({ secao: 'arrecadacao' })}
+                onAbrirCaso={abrirCaso}
+                onAbrirMetas={abrirMetas}
               />
             ))}
 
-          {activeSection === 'secretario' &&
-            (selectedPastaSigla ? (
-              <PastaDetailView
-                pastaSigla={selectedPastaSigla}
-                breadcrumbPrefix="Visão do Secretário / Pastas"
-                onVoltar={() => setSelectedPastaSigla(null)}
-                onNavigateOkrs={handleNavigateOkrs}
-                onAbrirCaso={handleAbrirCaso}
-                onNavigateOuvidoria={() => handleSelectSection('ouvidoria')}
-              />
+          {rota?.secao === 'secretario' &&
+            (rota.pasta ? (
+              paginaDaPasta(rota, rota.pasta, 'Visão do Secretário / Pastas')
             ) : (
-              <VisaoSecretarioView onSelectPasta={handleOpenPastaFromPrefeita} />
-            ))}
-
-          {activeSection === 'ouvidoria' &&
-            (selectedPastaSigla ? (
-              <PastaDetailView
-                pastaSigla={selectedPastaSigla}
-                breadcrumbPrefix="Ouvidoria (Voz do Cidadão) / Pastas"
-                onVoltar={() => setSelectedPastaSigla(null)}
-                onNavigateOkrs={handleNavigateOkrs}
-                onAbrirCaso={handleAbrirCaso}
-                onNavigateOuvidoria={() => setSelectedPastaSigla(null)}
+              <VisaoSecretarioView
+                onSelectPasta={(pasta) => navegar({ secao: 'secretario', pasta })}
               />
-            ) : (
-              <OuvidoriaView onSelectPasta={handleOpenPastaFromPrefeita} />
             ))}
 
-          {activeSection === 'indices' && <IndicesView initialTab={indicesTab} />}
+          {rota?.secao === 'ouvidoria' &&
+            (rota.pasta ? (
+              paginaDaPasta(rota, rota.pasta, 'Ouvidoria (Voz do Cidadão) / Pastas')
+            ) : (
+              <OuvidoriaView onSelectPasta={(pasta) => navegar({ secao: 'ouvidoria', pasta })} />
+            ))}
 
-          {activeSection === 'governanca' && (
+          {rota?.secao === 'indices' && (
+            <IndicesView
+              aba={rota.aba}
+              onMudarAba={(aba) => navegar({ secao: 'indices', aba }, { manterRolagem: true })}
+            />
+          )}
+
+          {rota?.secao === 'governanca' && (
             <GovernancaView
               servidorConectado={mode === 'live'}
-              onNavigateOkrs={handleNavigateOkrs}
-              onAbrirCaso={handleAbrirCaso}
+              paginaDaPasta={
+                rota.pasta ? paginaDaPasta(rota, rota.pasta, 'Governança / Pastas') : null
+              }
+              onAbrirPasta={(pasta) => navegar({ secao: 'governanca', pasta })}
+              onNavigateOkrs={abrirMetas}
             />
           )}
 
-          {activeSection === 'okrs' && (
+          {rota?.secao === 'okrs' && (
             <OkrsView
-              pastaInicialSigla={pastaOkrInicial}
-              onLimparPastaInicial={handleLimparPastaOkrInicial}
+              siglaFiltro={rota.pasta ?? ''}
+              onFiltrarPasta={(sigla) =>
+                navegar(
+                  { secao: 'okrs', pasta: sigla || undefined },
+                  { substituir: true, manterRolagem: true }
+                )
+              }
             />
           )}
 
-          {activeSection === 'arrecadacao' && (
-            <ArrecadacaoView casoInicial={casoArrecadacao} onAbrirMetas={handleAbrirMetasDoCaso} />
+          {rota?.secao === 'arrecadacao' && (
+            <ArrecadacaoView
+              aba={rota.aba}
+              casoInicial={rota.caso ?? null}
+              onMudarAba={(aba) => navegar({ secao: 'arrecadacao', aba }, { manterRolagem: true })}
+              onAbrirCaso={abrirCaso}
+              onAbrirMetas={abrirMetas}
+            />
           )}
 
-          {activeSection === 'benchmarking' && (
+          {rota?.secao === 'benchmarking' && (
             <div className="space-y-6">
               <div className="print:hidden flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
                 {(
@@ -468,9 +415,11 @@ function AppShell() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setBenchmarkSubTab(tab.id)}
+                    onClick={() =>
+                      navegar({ secao: 'benchmarking', aba: tab.id }, { manterRolagem: true })
+                    }
                     className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
-                      benchmarkSubTab === tab.id
+                      (rota.aba ?? 'nacional') === tab.id
                         ? 'bg-teal-50 border-teal-300 text-teal-900'
                         : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
@@ -480,38 +429,38 @@ function AppShell() {
                 ))}
               </div>
 
-              {benchmarkSubTab === 'nacional' && (
+              {(rota.aba ?? 'nacional') === 'nacional' && (
                 <BenchmarkingView
                   municipios={municipios}
                   medicoes={medicoes}
-                  onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
+                  onNavigateAuditoria={() => abrirTecnico('auditoria')}
                 />
               )}
-              {benchmarkSubTab === 'eficiencia' && (
+              {(rota.aba ?? 'nacional') === 'eficiencia' && (
                 <EficienciaGastoView municipios={municipios} medicoes={medicoes} />
               )}
-              {benchmarkSubTab === 'series' && (
+              {(rota.aba ?? 'nacional') === 'series' && (
                 <SeriesHistoricasView
                   municipios={municipios}
                   medicoes={medicoes}
-                  onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
+                  onNavigateAuditoria={() => abrirTecnico('auditoria')}
                 />
               )}
-              {benchmarkSubTab === 'duas_torres' && (
+              {(rota.aba ?? 'nacional') === 'duas_torres' && (
                 <OverviewView
                   municipios={municipios}
                   medicoes={medicoes}
                   auditoria={auditoriaOnda1}
                   lastSyncLabel={lastSyncLabel}
-                  onNavigateBenchmarking={() => setBenchmarkSubTab('nacional')}
-                  onNavigateOkrs={() => handleNavigateOkrs()}
-                  onNavigateAuditoria={() => handleNavigateTecnico('auditoria')}
+                  onNavigateBenchmarking={() => abrirComparar('nacional')}
+                  onNavigateOkrs={() => abrirMetas()}
+                  onNavigateAuditoria={() => abrirTecnico('auditoria')}
                 />
               )}
             </div>
           )}
 
-          {activeSection === 'tecnico' && (
+          {rota?.secao === 'tecnico' && (
             <div className="space-y-6">
               <div className="print:hidden flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
                 {(
@@ -524,9 +473,9 @@ function AppShell() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setTecnicoSubTab(tab.id)}
+                    onClick={() => navegar({ secao: 'tecnico', aba: tab.id }, { manterRolagem: true })}
                     className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
-                      tecnicoSubTab === tab.id
+                      (rota.aba ?? 'relatorio') === tab.id
                         ? 'bg-teal-50 border-teal-300 text-teal-900'
                         : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
@@ -536,17 +485,17 @@ function AppShell() {
                 ))}
               </div>
 
-              {tecnicoSubTab === 'relatorio' && (
+              {(rota.aba ?? 'relatorio') === 'relatorio' && (
                 <RelatorioFepeseView
                   mode={mode}
                   municipios={municipios}
                   medicoes={medicoes}
                   auditoria={auditoriaOnda1}
                   lastSyncLabel={lastSyncLabel}
-                  onBack={() => handleSelectSection('prefeita')}
+                  onBack={() => navegar({ secao: 'prefeita' })}
                 />
               )}
-              {tecnicoSubTab === 'auditoria' && (
+              {(rota.aba ?? 'relatorio') === 'auditoria' && (
                 <AuditoriaOnda1View
                   mode={mode}
                   municipios={municipios}
@@ -554,14 +503,11 @@ function AppShell() {
                   auditoria={auditoriaOnda1}
                   isRefreshing={isRefreshing}
                   onRefresh={syncWithApi}
-                  onNavigateBenchmarking={() => {
-                    setBenchmarkSubTab('nacional');
-                    handleSelectSection('benchmarking');
-                  }}
-                  onNavigateEtl={() => setTecnicoSubTab('etl')}
+                  onNavigateBenchmarking={() => abrirComparar('nacional')}
+                  onNavigateEtl={() => abrirTecnico('etl')}
                 />
               )}
-              {tecnicoSubTab === 'etl' && (
+              {(rota.aba ?? 'relatorio') === 'etl' && (
                 <EtlPanelView
                   mode={mode}
                   etlTokenRequerido={etlTokenRequerido}

@@ -18,6 +18,8 @@ frontend/dist/
 .vite/
 *.local
 npm-debug.log*
+test-results/
+playwright-report/
 
 # Variáveis de ambiente e bancos locais
 .env

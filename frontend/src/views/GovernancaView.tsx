@@ -54,7 +54,6 @@ import {
 } from '../data/consultores';
 import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
 import { useCidadeAtiva } from '../context/CidadeContext';
-import { PastaDetailView } from './PastaDetailView';
 
 type AbaGovernanca = 'PASTAS' | 'MATRIZ_IMPACTO' | 'CONSULTOR_PASTA';
 type ModoListaLacunas = 'ALAVANCAGEM' | 'POR_PASTA';
@@ -98,14 +97,17 @@ function classeTagSobreposicao(faixa: FaixaSobreposicao): string {
 
 interface GovernancaViewProps {
   servidorConectado: boolean;
+  /** Página da Pasta aberta no lugar da lista. A lista continua montada, com os filtros. */
+  paginaDaPasta: React.ReactNode;
+  onAbrirPasta: (sigla: string) => void;
   onNavigateOkrs?: (pastaSigla?: string) => void;
-  onAbrirCaso?: (casoId: string) => void;
 }
 
 export const GovernancaView: React.FC<GovernancaViewProps> = ({
   servidorConectado,
+  paginaDaPasta,
+  onAbrirPasta: abrirPastaDetalhe,
   onNavigateOkrs,
-  onAbrirCaso,
 }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const [abaAtiva, setAbaAtiva] = useState<AbaGovernanca>('PASTAS');
@@ -136,7 +138,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
   const [filtroPastaLacuna, setFiltroPastaLacuna] = useState<string>('TODAS');
   const [modoListaLacunas, setModoListaLacunas] = useState<ModoListaLacunas>('ALAVANCAGEM');
   const [apenasPilaresClpCriticos, setApenasPilaresClpCriticos] = useState<boolean>(false);
-  const [pastaDetalheSigla, setPastaDetalheSigla] = useState<string | null>(null);
 
   const [formulario, setFormulario] = useState<Omit<FormularioMetaProps, 'onFechar'> | null>(null);
 
@@ -194,13 +195,6 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
     window.addEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
     return () => window.removeEventListener(SERVIDOR_CONECTADO_EVENT, carregarGovernanca);
   }, [carregarGovernanca]);
-
-  const abrirPastaDetalhe = useCallback((sigla: string) => {
-    setPastaDetalheSigla(sigla);
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
 
   const totalTodas = overview?.totais_secretarias.total_ativas ?? secretarias.length;
   const totalDireta =
@@ -288,16 +282,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
     [itensLacunaFiltrados]
   );
 
-  if (pastaDetalheSigla) {
-    return (
-      <PastaDetailView
-        pastaSigla={pastaDetalheSigla}
-        onVoltar={() => setPastaDetalheSigla(null)}
-        onNavigateOkrs={onNavigateOkrs}
-        onAbrirCaso={onAbrirCaso}
-      />
-    );
-  }
+  if (paginaDaPasta) return paginaDaPasta;
 
   return (
     <div className="space-y-6">

@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { dadoCongelado } from '../data/dadosDesatualizados';
 import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
+import type { AbaPasta } from '../navegacao/rotas';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
@@ -98,10 +99,11 @@ import type {
   IpaQuadrant,
 } from '../types/pastaConsultor';
 
-type AbaDetalhePasta = 'ARVORE' | 'COMPARAR' | 'CONSULTOR' | 'OKRS_CONGRESS';
 
 export interface PastaDetailViewProps {
   pastaSigla: string;
+  aba?: AbaPasta;
+  onMudarAba: (aba: AbaPasta) => void;
   onVoltar: () => void;
   onNavigateOkrs?: (pastaSigla?: string) => void;
   onNavigateOuvidoria?: () => void;
@@ -135,6 +137,8 @@ function isUrlSegura(url: string | null): boolean {
 
 export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   pastaSigla,
+  aba: abaAtiva = 'arvore',
+  onMudarAba: setAbaAtiva,
   onVoltar,
   onNavigateOkrs,
   onNavigateOuvidoria,
@@ -147,7 +151,6 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   const consultorData = CONSULTORES_POR_PASTA[siglaNorm] ?? null;
   const ouvidoriaPasta = useMemo(() => getResumoOuvidoriaPorPasta(siglaNorm), [siglaNorm]);
 
-  const [abaAtiva, setAbaAtiva] = useState<AbaDetalhePasta>('ARVORE');
   const [todosOkrs, setTodosOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const [operacionaisDerivados, setOperacionaisDerivados] = useState<
     IndicadorOperacionalDerivado[]
@@ -210,7 +213,6 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   }, []);
 
   useEffect(() => {
-    setAbaAtiva('ARVORE');
     setDrawerContexto(null);
     setFormulario(null);
     setNosAbertos({});
@@ -263,7 +265,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
   const [metaAberta, setMetaAberta] = useState<{ id: string } | null>(null);
   const abrirMeta = (id: string) => {
-    setAbaAtiva('OKRS_CONGRESS');
+    setAbaAtiva('metas');
     setMetaAberta({ id });
   };
   // Só depois de a aba aparecer o cartão da meta existe.
@@ -727,10 +729,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         <button
           type="button"
           role="tab"
-          aria-selected={abaAtiva === 'ARVORE'}
-          onClick={() => setAbaAtiva('ARVORE')}
+          aria-selected={abaAtiva === 'arvore'}
+          onClick={() => setAbaAtiva('arvore')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-            abaAtiva === 'ARVORE'
+            abaAtiva === 'arvore'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
@@ -742,10 +744,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         <button
           type="button"
           role="tab"
-          aria-selected={abaAtiva === 'COMPARAR'}
-          onClick={() => setAbaAtiva('COMPARAR')}
+          aria-selected={abaAtiva === 'comparar'}
+          onClick={() => setAbaAtiva('comparar')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-            abaAtiva === 'COMPARAR'
+            abaAtiva === 'comparar'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
@@ -757,10 +759,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         <button
           type="button"
           role="tab"
-          aria-selected={abaAtiva === 'CONSULTOR'}
-          onClick={() => setAbaAtiva('CONSULTOR')}
+          aria-selected={abaAtiva === 'consultor'}
+          onClick={() => setAbaAtiva('consultor')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-            abaAtiva === 'CONSULTOR'
+            abaAtiva === 'consultor'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
@@ -772,10 +774,10 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         <button
           type="button"
           role="tab"
-          aria-selected={abaAtiva === 'OKRS_CONGRESS'}
-          onClick={() => setAbaAtiva('OKRS_CONGRESS')}
+          aria-selected={abaAtiva === 'metas'}
+          onClick={() => setAbaAtiva('metas')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-            abaAtiva === 'OKRS_CONGRESS'
+            abaAtiva === 'metas'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
@@ -786,7 +788,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       </div>
 
       {/* ABA 1: ÁRVORE ESTRATÉGICA (2 níveis) */}
-      {abaAtiva === 'ARVORE' && (
+      {abaAtiva === 'arvore' && (
         <section className="space-y-4">
           {!drawerContexto && <ErroAoSalvarMeta mensagem={erroMeta} />}
           {podeEditar && pendentesDoNavegador.length > 0 && (
@@ -1382,7 +1384,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         </section>
       )}
 
-      {abaAtiva === 'COMPARAR' && (
+      {abaAtiva === 'comparar' && (
         <div className="space-y-4">
           {comparativosDaPasta.length === 0 && (
             <p className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-700">
@@ -1408,7 +1410,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       )}
 
       {/* ABA 2: CONSULTOR IPA & BENCHMARKING */}
-      {abaAtiva === 'CONSULTOR' &&
+      {abaAtiva === 'consultor' &&
         (consultorData ? (
           <Protecao parte="o consultor da Pasta">
             <PastaConsultorPanel
@@ -1433,7 +1435,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         ))}
 
       {/* ABA 3: OKRs & PROJETOS (CONGRESS) */}
-      {abaAtiva === 'OKRS_CONGRESS' && (
+      {abaAtiva === 'metas' && (
         <section className="space-y-4">
           <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
@@ -1684,7 +1686,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           {...formulario}
           pastaFixa
           onFechar={() => setFormulario(null)}
-          onSalvo={() => setAbaAtiva('OKRS_CONGRESS')}
+          onSalvo={() => setAbaAtiva('metas')}
         />
       )}
 

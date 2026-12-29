@@ -21,6 +21,7 @@ import { PosicaoEstrategica } from '../components/arrecadacao/PosicaoEstrategica
 import { PrincipalArrecadacao } from '../components/arrecadacao/PrincipalArrecadacao';
 import { PRIMEIRO_ANO_TAXAS, TaxasArrecadacao } from '../components/arrecadacao/TaxasArrecadacao';
 import { CARTAO, CIDADE_COM_CASOS, SemResposta, Selecao } from '../components/arrecadacao/comuns';
+import type { AbaArrecadacao } from '../navegacao/rotas';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import {
   useArrecadacao,
@@ -30,25 +31,17 @@ import {
   type Tributo,
 } from '../services/arrecadacaoApi';
 
-type Aba =
-  | 'resumo'
-  | 'mensal'
-  | 'evolucao'
-  | 'comparar'
-  | 'economia'
-  | 'aliquotas'
-  | 'investigacoes'
-  | 'qualidade';
+type Aba = AbaArrecadacao;
 
 const ABAS: { id: Aba; label: string }[] = [
-  { id: 'investigacoes', label: 'Oportunidades' },
+  { id: 'oportunidades', label: 'Oportunidades' },
   { id: 'resumo', label: 'Resumo' },
   { id: 'mensal', label: 'Mês a mês' },
   { id: 'evolucao', label: 'Evolução' },
   { id: 'comparar', label: 'Comparar' },
   { id: 'economia', label: 'Economia' },
   { id: 'aliquotas', label: 'Alíquotas' },
-  { id: 'qualidade', label: 'Fontes e qualidade' },
+  { id: 'fontes', label: 'Fontes e qualidade' },
 ];
 type Oportunidade = 'casos' | 'fiscal' | 'ti';
 
@@ -80,16 +73,19 @@ function classeBotao(ativo: boolean): string {
 }
 
 export interface ArrecadacaoViewProps {
+  /** Sem aba, abre a primeira que serve à cidade. */
+  aba?: Aba;
   /** Caso que já abre em Oportunidades. */
   casoInicial: string | null;
+  onMudarAba: (aba: Aba) => void;
+  onAbrirCaso: (caso: string) => void;
   onAbrirMetas: (pastaSigla: string) => void;
 }
 
 const Painel: React.FC<
-  ArrecadacaoViewProps & {
+  Omit<ArrecadacaoViewProps, 'aba' | 'onMudarAba'> & {
     cidades: CidadeFiltro[];
     aba: Aba;
-    onAbrirCaso: (caso: string) => void;
   }
 > = ({
   cidades,
@@ -272,7 +268,7 @@ const Painel: React.FC<
           )}
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
           {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
-          {aba === 'investigacoes' && (
+          {aba === 'oportunidades' && (
             <div
               className="print:hidden flex flex-wrap gap-1.5"
               role="group"
@@ -291,7 +287,7 @@ const Painel: React.FC<
               ))}
             </div>
           )}
-          {aba === 'investigacoes' && oportunidade !== 'casos' && (
+          {aba === 'oportunidades' && oportunidade !== 'casos' && (
             <PraticasArrecadacao
               key={oportunidade}
               filtros={filtros}
@@ -299,27 +295,32 @@ const Painel: React.FC<
               onAbrirMetas={onAbrirMetas}
             />
           )}
-          {aba === 'investigacoes' && oportunidade === 'casos' && (
+          {aba === 'oportunidades' && oportunidade === 'casos' && (
             <InvestigacoesArrecadacao
               filtros={filtros}
               casoInicial={casoInicial}
               onAbrirMetas={onAbrirMetas}
             />
           )}
-          {aba === 'qualidade' && <QualidadeArrecadacao filtros={filtros} />}
+          {aba === 'fontes' && <QualidadeArrecadacao filtros={filtros} />}
         </>
       )}
     </>
   );
 };
 
-export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({ casoInicial, onAbrirMetas }) => {
+export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({
+  aba: abaEscolhida,
+  casoInicial,
+  onMudarAba,
+  onAbrirCaso,
+  onAbrirMetas,
+}) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const consulta = useArrecadacao<CidadeArrecadacao[]>('cidades');
-  const [aba, setAba] = useState<Aba>(() =>
-    casoInicial || cidadeAtiva.codigoIbge === CIDADE_COM_CASOS ? 'investigacoes' : 'resumo'
-  );
-  const [caso, setCaso] = useState(casoInicial);
+  const aba =
+    abaEscolhida ??
+    (casoInicial || cidadeAtiva.codigoIbge === CIDADE_COM_CASOS ? 'oportunidades' : 'resumo');
   const cidades = useMemo<CidadeFiltro[]>(
     () =>
       (consulta.dados ?? []).map((c) => ({
@@ -351,10 +352,7 @@ export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({ casoInicial, o
             key={item.id}
             type="button"
             aria-pressed={aba === item.id}
-            onClick={() => {
-              setCaso(null);
-              setAba(item.id);
-            }}
+            onClick={() => onMudarAba(item.id)}
             className={classeBotao(aba === item.id)}
           >
             {item.label}
@@ -368,12 +366,9 @@ export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({ casoInicial, o
         <Painel
           cidades={cidades}
           aba={aba}
-          casoInicial={caso}
+          casoInicial={casoInicial}
           onAbrirMetas={onAbrirMetas}
-          onAbrirCaso={(novo) => {
-            setCaso(novo);
-            setAba('investigacoes');
-          }}
+          onAbrirCaso={onAbrirCaso}
         />
       )}
     </div>

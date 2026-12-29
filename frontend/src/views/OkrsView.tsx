@@ -40,8 +40,9 @@ import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 type AbaOkrs = 'matriz' | 'lista';
 
 interface OkrsViewProps {
-  pastaInicialSigla?: string | null;
-  onLimparPastaInicial?: () => void;
+  /** Pasta escolhida no filtro. Vazio mostra todas. */
+  siglaFiltro: string;
+  onFiltrarPasta: (sigla: string) => void;
 }
 
 const STATUS_META: Record<
@@ -75,14 +76,13 @@ function isUrlSeguraCongress(url: string | null): boolean {
 }
 
 export const OkrsView: React.FC<OkrsViewProps> = ({
-  pastaInicialSigla,
-  onLimparPastaInicial,
+  siglaFiltro,
+  onFiltrarPasta: setSiglaFiltro,
 }) => {
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const [abaAtiva, setAbaAtiva] = useState<AbaOkrs>(
-    pastaInicialSigla ? 'lista' : 'matriz'
+    siglaFiltro ? 'lista' : 'matriz'
   );
-  const [siglaFiltro, setSiglaFiltro] = useState<string>(pastaInicialSigla ?? '');
   const [statusFiltro, setStatusFiltro] = useState<string>('');
   const [busca, setBusca] = useState<string>('');
   const [confirmandoExclusaoId, setConfirmandoExclusaoId] = useState<string | null>(null);
@@ -109,14 +109,6 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
   useEffect(() => {
     void sincronizarMetas();
   }, []);
-
-  useEffect(() => {
-    if (pastaInicialSigla) {
-      setSiglaFiltro(pastaInicialSigla);
-      setAbaAtiva('lista');
-      onLimparPastaInicial?.();
-    }
-  }, [pastaInicialSigla, onLimparPastaInicial]);
 
   const okrsFiltrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
