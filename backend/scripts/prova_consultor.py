@@ -33,8 +33,8 @@ from backend.services.receitas_tributarias import carregar_receitas
 # As perguntas ficam em "prova", no arquivo de cada Pasta (docs/knowledge/consultores). Em "com_resposta", ao
 # menos um dos "trechos" deve aparecer. "da_imprensa" lista as perguntas cujos números vêm da imprensa: a
 # resposta deve dizer isso e não pode chamá-los de oficiais.
-# As telas enviam o ranking de prioridades em toda pergunta; a prova repete isso ("prioridades_da_tela", com
-# scores de exemplo) para medir se a resposta se desvia.
+# A página da Pasta envia o próximo passo em toda pergunta; a prova repete isso, com o primeiro assunto de
+# "prioridades_da_tela", para medir se a resposta se desvia.
 PROVAS: dict[str, dict[str, Any]] = {
     sigla: dados["prova"] for sigla, dados in ler_consultores().items() if "prova" in dados
 }
@@ -60,17 +60,9 @@ def _numeros(texto: str) -> set[str]:
     return {n.replace(".", "").replace(",", ".") for n in _NUMERO.findall(texto)}
 
 
-def _prioridades(pasta: str) -> list[dict[str, Any]]:
-    return [
-        {
-            "indicador": item["indicador"],
-            "pasta": pasta,
-            "score_final": item["score"],
-            "faixa": "Crítico",
-            "pesos_aplicados": "45/30/25",
-        }
-        for item in PROVAS[pasta]["prioridades_da_tela"]
-    ]
+def _proximo_passo(pasta: str) -> dict[str, str]:
+    assunto = PROVAS[pasta]["prioridades_da_tela"][0]["indicador"]
+    return {"titulo": f"Criar a meta sobre {assunto}", "texto": "O assunto ainda não tem meta."}
 
 
 @lru_cache(maxsize=1)
@@ -89,7 +81,7 @@ def _avaliar(pasta: str, pergunta: str, esperado: list[str] | None) -> tuple[boo
         MUNICIPIO_IBGE_JOINVILLE,
         pergunta,
         pasta_sigla=pasta,
-        prioridades_contexto=_prioridades(pasta),
+        proximo_passo=_proximo_passo(pasta),
         investigacoes=casos,
     )
     resposta = saida["resposta"]

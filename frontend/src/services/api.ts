@@ -1296,6 +1296,8 @@ export interface AssistantChatPayload {
   comparativo_contexto?: AssistantComparativoContexto;
   semaforo_contexto?: AssistantSemaforoContextoItem[];
   cobrancas_contexto?: string[];
+  /** O que a página da Pasta mostra como próximo passo. */
+  proximo_passo?: { titulo: string; texto: string };
   historico?: AssistantTrocaConversa[];
 }
 
@@ -1390,6 +1392,7 @@ export async function enviarPerguntaAssistente(
     if (payload.cobrancas_contexto?.length) {
       corpo.cobrancas_contexto = payload.cobrancas_contexto;
     }
+    if (payload.proximo_passo) corpo.proximo_passo = payload.proximo_passo;
     if (payload.historico?.length) corpo.historico = payload.historico;
 
     const res = await fetch(`${base}/api/v1/assistant/chat`, {
