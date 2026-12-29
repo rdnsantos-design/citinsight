@@ -343,7 +343,8 @@ CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
         "nome": "Companhia Águas de Joinville",
         "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
         "rankings": f"CLP 2026 Saneamento em {_clp('Saneamento')}, com peso de 7,63%; tema com impacto simultâneo nos 5 rankings ativos.",
-        "fontes": ["CLP 2026", "IPS Brasil 2026", "CSC 2026", "IDGM 2024"],
+        "prioridades": "Ampliar a coleta de esgoto, reduzir as perdas de água e evitar interrupções no abastecimento.",
+        "fontes": ["CLP 2026", "IPS Brasil 2026", "CSC 2026", "IDGM 2024", "SINISA 2026"],
     },
     "SEFAZ": {
         "nome": "Fazenda",
@@ -1443,7 +1444,7 @@ def responder_pergunta_assistente(
         )
         if texto_llm:
             citacoes: list[dict[str, Any]] = []
-            if fichas:
+            if fichas or diretriz:
                 texto_llm, citacoes = conferir_citacoes(texto_llm, fichas)
             return {
                 "resposta": texto_llm,

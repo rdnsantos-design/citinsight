@@ -27,7 +27,7 @@ const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ ind
           .
         </p>
       ) : (
-        <p>Sem a mesma medida para outras cidades.</p>
+        <p>{indicador.sem_comparacao ?? 'Sem a mesma medida para outras cidades.'}</p>
       )}
       {indicador.referencias.map((r) => (
         <p key={r.texto}>

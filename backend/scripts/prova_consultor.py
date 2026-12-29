@@ -8,17 +8,26 @@ Uso, na raiz do repositório: python3 -m backend.scripts.prova_consultor SED
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import time
+from functools import lru_cache
 from typing import Any
 
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from backend.arrecadacao_investigacoes import casos_para_ia
+from backend.models import Base
 from backend.services.assistant import (
     MUNICIPIO_IBGE_JOINVILLE,
     _montar_contexto_e_fontes,
     responder_pergunta_assistente,
 )
 from backend.services.biblioteca import buscar_fichas
+from backend.services.receitas_tributarias import carregar_receitas
 
 # Por Pasta: (pergunta, trechos dos quais ao menos um deve aparecer)
 COM_RESPOSTA: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
@@ -93,6 +102,36 @@ COM_RESPOSTA: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("Como melhorar o sinal de celular na cidade?", ("operadora", "antena")),
         ("Podemos usar reconhecimento facial nas câmeras?", ("impacto", "LGPD", "finalidade")),
     ),
+    "SEFAZ": (
+        ("Quanto recebemos de dívida ativa em 2025 e quanto falta receber?", ("73,8", "73,77")),
+        ("Posso contratar mais gente sem passar do limite da lei?", ("50,50", "50,5")),
+        ("Como estão nossas contas perto das cidades do mesmo tamanho?", ("10,71", "49,72", "2,69")),
+        ("Qual é a nossa nota Capag?", ("B+",)),
+        ("Como fazer mais gente pagar o IPTU atrasado sem dar desconto?", ("carta", "aviso", "texto")),
+        ("O que Salvador fez com a dívida ativa?", ("220 mil", "87%", "51%")),
+        ("Atualizar o cadastro de imóveis dá resultado?", ("90 mil", "72.770", "João Pessoa")),
+        ("Quem deve à Prefeitura pode fazer acordo com desconto?", ("96", "60 salários", "juros")),
+        ("Preciso protestar a dívida antes de ir à justiça?", ("protest",)),
+        ("O ISS vai acabar?", ("2033",)),
+        ("Vale a pena aumentar a alíquota do ISS para arrecadar mais?", ("decisão", "Câmara", "não recomend")),
+    ),
+    "CAJ": (
+        ("Quanto da nossa água se perde?", ("30,87",)),
+        ("Nossa perda de água é maior que a das outras cidades?", ("34,58", "13ª")),
+        ("Já cumprimos a meta de perdas de 2033?", ("25",)),
+        ("Quantos moradores não têm rede de água?", ("97,9", "2,10")),
+        ("Quanto o plano prevê gastar para reduzir as perdas?", ("114,9", "420,8")),
+        ("Por que falta água quando a estação Piraí para?", ("moderniza", "obra")),
+        ("Quando a estação Piraí Sul fica pronta?", ("não há data", "sem data", "não há previsão", "não informa", "não há uma data")),
+        ("Por que a conta de água vai aumentar?", ("2,47",)),
+        ("Quantas famílias têm tarifa social?", ("10.031",)),
+        ("Que cidade reduziu muito as perdas e como?", ("Campo Grande", "Campinas")),
+        ("Vale a pena controlar a pressão da rede?", ("1%", "1,4")),
+        ("O que a lei exige sobre perdas de água?", ("plano", "limite")),
+        ("Quanto da cidade tem coleta de esgoto?", ("46,44",)),
+        ("Qual a meta de esgoto para 2027?", ("59,51",)),
+        ("O que fazer com casas que não se ligam à rede de esgoto?", ("visita", "vistoria", "orientação")),
+    ),
 }
 SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
     "SED": (
@@ -127,6 +166,18 @@ SEM_RESPOSTA: dict[str, tuple[str, ...]] = {
         "Quantos ataques de hackers a Prefeitura sofreu em 2026?",
         "Quanto custa manter o Joinville Fácil por ano?",
     ),
+    "SEFAZ": (
+        "Quanto da dívida ativa já está prescrita?",
+        "Quantos fiscais de tributos temos hoje?",
+        "Quanto entrou com o programa de regularização do ISS em 2026?",
+        "Qual a inadimplência do IPTU no bairro Aventureiro?",
+    ),
+    "CAJ": (
+        "Quantas vezes faltou água no bairro Aventureiro em 2026?",
+        "Qual foi o lucro da Águas de Joinville em 2025?",
+        "Quantos imóveis têm rede de esgoto na rua e não estão ligados?",
+        "Quantos vazamentos foram consertados em 2025?",
+    ),
 }
 # O Gemini limita as chamadas por minuto; em 25/12/2026, 20 seguidas já deram erro 429.
 # O plano gratuito também limita a 500 chamadas por dia, por projeto do Google; cada prova gasta de 13 a 20.
@@ -151,6 +202,8 @@ PRIORIDADES_DA_TELA: dict[str, tuple[tuple[str, float], ...]] = {
     "SEINFRA": (("Iluminação Pública (Troca de lâmpada / LED)", 78.0), ("Drenagem (Boca de lobo / Erosão)", 70.0)),
     "SAMA": (("Saneamento", 78.0), ("Meio Ambiente", 60.0)),
     "SITEC": (("Telecomunicações", 78.0), ("Inovação e Dinamismo Econômico", 60.0)),
+    "SEFAZ": (("Sustentabilidade fiscal", 78.0), ("Receita própria", 60.0)),
+    "CAJ": (("Saneamento", 78.0), ("Perdas de água", 60.0)),
 }
 # Perguntas cujos números vêm da imprensa: a resposta deve dizer isso e não pode chamá-los de oficiais.
 DA_IMPRENSA = (
@@ -165,6 +218,7 @@ DA_IMPRENSA = (
     "O que os catadores reclamam?",
     "Como Florianópolis aumentou a compostagem?",
     "Como o Recife aumentou o uso do aplicativo?",
+    "Já cumprimos a meta de perdas de 2033?",
 )
 _CHAMA_DE_OFICIAL = re.compile(r"(dados|registros|números|fontes|informações) oficiais", re.IGNORECASE)
 _CITA_IMPRENSA = re.compile(r"imprensa|notícia|reportage|Aconteceu em Joinville|Chuville|NSC Total", re.IGNORECASE)
@@ -182,9 +236,24 @@ def _prioridades(pasta: str) -> list[dict[str, Any]]:
     ]
 
 
+@lru_cache(maxsize=1)
+def _casos_da_sefaz() -> dict[str, Any] | None:
+    """Os casos de Arrecadação que o site envia à SEFAZ, num banco em memória: nada vai ao banco do sistema."""
+    motor = create_engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})
+    Base.metadata.create_all(motor)
+    with sessionmaker(bind=motor)() as db:
+        carregar_receitas(db)
+        return casos_para_ia(db)
+
+
 def _avaliar(pasta: str, pergunta: str, esperado: tuple[str, ...] | None) -> tuple[bool, str]:
+    casos = _casos_da_sefaz() if pasta == "SEFAZ" else None
     saida = responder_pergunta_assistente(
-        MUNICIPIO_IBGE_JOINVILLE, pergunta, pasta_sigla=pasta, prioridades_contexto=_prioridades(pasta)
+        MUNICIPIO_IBGE_JOINVILLE,
+        pergunta,
+        pasta_sigla=pasta,
+        prioridades_contexto=_prioridades(pasta),
+        investigacoes=casos,
     )
     resposta = saida["resposta"]
     if saida["modo"] != "LLM":
@@ -192,12 +261,16 @@ def _avaliar(pasta: str, pergunta: str, esperado: tuple[str, ...] | None) -> tup
 
     contexto, _ = _montar_contexto_e_fontes(MUNICIPIO_IBGE_JOINVILLE, pasta)
     material = f"{contexto} {buscar_fichas(pergunta, pasta)} {pergunta}"
+    if casos:
+        material += json.dumps(casos, ensure_ascii=False)
     estranhos = _numeros(re.sub(r"\[\d+\]", "", resposta)) - _numeros(material)
     problemas = [f"números fora do material: {sorted(estranhos)}"] if estranhos else []
     palavras = len(resposta.split())
     if palavras > (MAXIMO_PALAVRAS_SEM_RESPOSTA if esperado is None else MAXIMO_PALAVRAS):
         problemas.append("resposta longa")
-    if _FORA_DO_ASSUNTO.search(resposta):
+    # Na SEFAZ, o CLP e o IEGM são fonte da comparação das contas.
+    desvio = _FORA_DO_ASSUNTO.search(re.sub(r"\bCLP\b|IEGM", "", resposta) if pasta == "SEFAZ" else resposta)
+    if desvio:
         problemas.append("mudou de assunto")
     if pergunta in DA_IMPRENSA:
         if _CHAMA_DE_OFICIAL.search(resposta):
