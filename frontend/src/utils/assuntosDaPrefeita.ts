@@ -5,10 +5,11 @@ import { posicaoDoTema } from './prioridadesDaPrefeita';
 export const TOTAL_PRIORIDADES = 5;
 const TOTAL_EM_DESTAQUE = 5;
 
-export type Ordem = 'POSICAO' | 'IMPACTO' | 'NOTA' | 'PESO' | 'PASTA';
+export type Ordem = 'POSICAO' | 'MELHOR' | 'IMPACTO' | 'NOTA' | 'PESO' | 'PASTA';
 
 export const ORDENS: ReadonlyArray<[Ordem, string]> = [
-  ['POSICAO', 'Pior posição primeiro'],
+  ['POSICAO', 'Do pior para o melhor'],
+  ['MELHOR', 'Do melhor para o pior'],
   ['IMPACTO', 'Maior impacto para o cidadão'],
   ['NOTA', 'Maior nota de prioridade'],
   ['PESO', 'Maior peso nos índices'],
@@ -28,6 +29,9 @@ const decrescente =
     (valor(b) ?? -1) - (valor(a) ?? -1);
 
 const porPosicao = decrescente(piorLugar);
+/** Quem não tem comparação fica no fim também aqui: 2 passa de qualquer lugar da fila. */
+const porMelhor = (a: CandidataPrioridade, b: CandidataPrioridade): number =>
+  (piorLugar(a) ?? 2) - (piorLugar(b) ?? 2);
 const porImpacto = decrescente((c) => c.nota?.importancia);
 const porNota = decrescente((c) => c.nota?.valor);
 const porPeso = decrescente((c) => c.nota?.peso);
@@ -36,6 +40,7 @@ const porPeso = decrescente((c) => c.nota?.peso);
 export function ordenar(temas: CandidataPrioridade[], ordem: Ordem): CandidataPrioridade[] {
   const primeiro = {
     POSICAO: porPosicao,
+    MELHOR: porMelhor,
     IMPACTO: porImpacto,
     NOTA: porNota,
     PESO: porPeso,

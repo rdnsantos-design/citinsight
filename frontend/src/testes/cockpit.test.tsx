@@ -91,6 +91,11 @@ test('abre com os cinco piores e, abaixo, os outros do pior para o melhor', () =
     ['Assunto 5', 'Assunto 10', 'Assunto 8', 'Assunto 1', 'Assunto 3']
   );
   expect(screen.getByText('A Prefeitura não controla.')).toBeTruthy();
+  // Do melhor para o pior, quem não tem comparação continua no fim.
+  fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'MELHOR' } });
+  expect(nomes('Todos os outros assuntos')).toEqual(
+    ['Assunto 1', 'Assunto 8', 'Assunto 10', 'Assunto 5', 'Assunto 3']
+  );
   fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'NOTA' } });
   expect(nomes('Todos os outros assuntos')[0]).toBe('Assunto 1');
   fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'IMPACTO' } });
