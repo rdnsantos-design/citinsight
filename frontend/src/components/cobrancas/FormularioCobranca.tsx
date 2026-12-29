@@ -9,6 +9,8 @@ export interface ContextoCobranca {
   pastaSigla: string;
   assunto: string;
   metaId: string | null;
+  /** Pedido já escrito, para a pessoa rever e enviar. */
+  texto?: string;
 }
 
 export const CLASSE_CAMPO =
@@ -23,7 +25,7 @@ export const FormularioCobranca: React.FC<{
   const [id] = useState(novoId);
   const [pastaSigla, setPastaSigla] = useState(contexto?.pastaSigla ?? '');
   const [assunto, setAssunto] = useState(contexto?.assunto.slice(0, 300) ?? '');
-  const [texto, setTexto] = useState('');
+  const [texto, setTexto] = useState(contexto?.texto?.slice(0, 2000) ?? '');
   const [responderAte, setResponderAte] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);

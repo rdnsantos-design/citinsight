@@ -15,6 +15,7 @@ beforeEach(() => {
   window.localStorage.clear();
   window.history.replaceState(null, '', '/');
   window.scrollTo = () => undefined;
+  Element.prototype.scrollIntoView = () => undefined;
   vi.stubGlobal('ResizeObserver', ResizeObserverDeTeste);
   // Os testes nunca chamam o servidor de verdade: aqui ele está sempre fora do ar.
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Servidor fora do ar no teste')));

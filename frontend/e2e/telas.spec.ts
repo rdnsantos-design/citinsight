@@ -22,6 +22,7 @@ const TELAS = [
   '/pastas/CAJ?aba=arvore',
   '/pastas/CGM',
   '/pastas/SEPROT',
+  '/colegiado',
   '/metas',
   '/metas?pasta=SES',
   '/rankings',

@@ -57,6 +57,9 @@ const PastaDetailView = telaSobDemanda(() =>
 const PastasEMetasView = telaSobDemanda(() =>
   import('./views/PastasEMetasView').then((m) => m.PastasEMetasView)
 );
+const ColegiadoView = telaSobDemanda(() =>
+  import('./views/ColegiadoView').then((m) => m.ColegiadoView)
+);
 const ArrecadacaoView = telaSobDemanda(() =>
   import('./views/ArrecadacaoView').then((m) => m.ArrecadacaoView)
 );
@@ -124,11 +127,13 @@ function AppShell() {
     ? getIndiceCatalogoParaCidade(indiceAberto, cidadeAtiva).nome
     : null;
   const trilha = montarTrilha(rotaAberta, nomeDoIndice);
-  // Estas duas telas têm título e botões próprios; a barra do topo só repetiria.
+  // Estas telas têm título e botões próprios; a barra do topo só repetiria.
   const semBarraNoTopo =
     !desatualizados &&
     rota !== null &&
-    (montarEndereco(rota) === '/' || (rota.secao === 'pastas' && !rota.pasta));
+    (montarEndereco(rota) === '/' ||
+      rota.secao === 'colegiado' ||
+      (rota.secao === 'pastas' && !rota.pasta));
 
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
   useEffect(() => {
@@ -372,6 +377,8 @@ function AppShell() {
                 onAbrirMetas={abrirMetas}
               />
             ))}
+
+          {rota?.secao === 'colegiado' && <ColegiadoView />}
 
           {rota?.secao === 'ouvidoria' &&
             (rota.pasta ? (

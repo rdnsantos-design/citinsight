@@ -55,6 +55,7 @@ export type Rota =
   | ({ secao: 'ouvidoria' } & PastaNaRota)
   // `filtro` é a Pasta escolhida na lista de metas; `pasta` é a página da Pasta.
   | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string } & PastaNaRota)
+  | { secao: 'colegiado' }
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
@@ -65,6 +66,7 @@ export type Rota =
 const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
   indices: '/rankings',
   pastas: '/pastas',
+  colegiado: '/colegiado',
   ouvidoria: '/ouvidoria',
   benchmarking: '/comparar',
   arrecadacao: '/arrecadacao',
@@ -143,6 +145,8 @@ export function lerEndereco(endereco: string): Rota | null {
       const filtro = siglaValida(url.searchParams.get('pasta'));
       return { secao: 'pastas', aba: 'metas', ...(filtro && { filtro }) };
     }
+    case 'colegiado':
+      return partes.length === 1 ? { secao: 'colegiado' } : null;
     case 'rankings':
       return comAba({ secao: 'indices' as const }, ABAS_INDICES);
     case 'comparar':
@@ -188,6 +192,8 @@ export function montarEndereco(rota: Rota): string {
     case 'arrecadacao':
       if (rota.caso) return `${BASE.arrecadacao}/casos/${encodeURIComponent(rota.caso)}`;
       return rota.aba ? `${BASE.arrecadacao}/${rota.aba}` : BASE.arrecadacao;
+    case 'colegiado':
+      return BASE.colegiado;
     case 'desatualizados':
       return comBusca('/dados-desatualizados', 'item', rota.item);
     default:

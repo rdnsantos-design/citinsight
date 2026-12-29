@@ -16,6 +16,7 @@ const ENDERECOS: [string, Rota][] = [
   ['/pastas/SES?aba=comparar', { secao: 'pastas', pasta: 'SES', abaPasta: 'comparar' }],
   ['/metas', { secao: 'pastas', aba: 'metas' }],
   ['/metas?pasta=SED', { secao: 'pastas', aba: 'metas', filtro: 'SED' }],
+  ['/colegiado', { secao: 'colegiado' }],
   ['/rankings', { secao: 'indices' }],
   ['/rankings/csc', { secao: 'indices', aba: 'csc' }],
   ['/comparar/series', { secao: 'benchmarking', aba: 'series' }],
@@ -46,6 +47,7 @@ test.each([
   '/indices/outro',
   '/rankings/outra',
   '/metas/SED',
+  '/colegiado/SED',
   '/arrecadacao/casos',
   '/pastas/%',
 ])('%s não corresponde a nenhuma tela', (endereco) => {

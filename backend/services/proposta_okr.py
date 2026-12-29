@@ -138,13 +138,21 @@ def _escolher_fichas(pasta_sigla: str, indicador: dict[str, Any]) -> list[Ficha]
 
 
 def chamar_gemini_json(
-    instrucoes: str, pedido_texto: str, esquema: dict[str, Any], tempo_limite: int = TEMPO_LIMITE_S
+    instrucoes: str,
+    pedido_texto: str,
+    esquema: dict[str, Any],
+    tempo_limite: int = TEMPO_LIMITE_S,
+    modelo: str | None = None,
+    raciocinio: str | None = None,
 ) -> str | None:
-    """Pede ao Gemini uma resposta em JSON no esquema dado. None quando não há chave ou resposta."""
+    """Pede ao Gemini uma resposta em JSON no esquema dado. None quando não há chave ou resposta.
+
+    `modelo` troca o modelo só neste pedido; `raciocinio` é o quanto ele pensa antes ("minimal", "low"...).
+    """
     chave = _obter_chave_llm()
     if not chave:
         return None
-    modelo = _sanitizar_modelo_gemini(os.getenv("GEMINI_MODEL"))
+    modelo = _sanitizar_modelo_gemini(modelo or os.getenv("GEMINI_MODEL"))
     pedido = urllib.request.Request(
         GEMINI_GENERATE_CONTENT_URL_TEMPLATE.format(model=modelo),
         data=json.dumps(
@@ -154,6 +162,7 @@ def chamar_gemini_json(
                 "generationConfig": {
                     "responseMimeType": "application/json",
                     "responseSchema": esquema,
+                    **({"thinkingConfig": {"thinkingLevel": raciocinio}} if raciocinio else {}),
                 },
             }
         ).encode("utf-8"),
