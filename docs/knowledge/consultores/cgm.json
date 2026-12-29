@@ -1,0 +1,223 @@
+{
+  "notas": [
+    "Consultor da CGM (29/12/2026): 20 fichas, aguardando revisão humana, e um indicador com meta possível, a nota de transparência.",
+    "Existe número mais novo que o de 2020: o CLP 2026 usa o Radar da Transparência de 2025 (95,86%, 3ª de 33). Ele entra no semáforo e dá cor à Pasta. Junta Prefeitura e Câmara.",
+    "A Prefeitura sozinha teve 96,16% em 2025 e informou 100% em 2026. O valor de 2026 veio de notícia da Prefeitura e não tem comparação entre as 33 cidades: fica nas fichas e nas referências, e não no semáforo.",
+    "Para trocar 2025 por 2026: planilha `dados_pntp_2026.zip` da Atricon (pntp.atricon.org.br/dados-abertos). Nota de Joinville na avaliação da CGU: planilha em mbt.cgu.gov.br. Os dois endereços estavam bloqueados no ambiente em 29/12/2026.",
+    "O tema tem nota 45,2 e não entra nas cinco prioridades sugeridas de 2027.",
+    "O IGMA mostra 99,05% de transparência, sem dizer ano nem método: não usar no lugar deste indicador.",
+    "Sem fonte para a matriz de importância (IPA): a CGM não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: Pastas com comitê e com plano de integridade aprovado, recomendações de auditoria feitas e cumpridas, processos disciplinares e de empresas abertos e concluídos com o tempo médio, servidores treinados no Código de Ética, pedidos de informação respondidos no prazo (com a Ouvidoria) e uso do robô Alice."
+  ],
+  "contexto": {
+    "nome": "Controladoria-Geral do Município",
+    "ouvidoria_2025": "552 processos (0,73%); recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Transparência municipal no CLP 2026: 95,86%, 3ª entre 33 cidades do mesmo porte, com dado de 2025 que junta Prefeitura e Câmara. A Prefeitura sozinha informou 100% em 2026, ainda sem comparação entre as cidades.",
+    "prioridades": "Manter a nota máxima de transparência com conferência todo mês, saber quantas Pastas já têm plano de integridade aprovado e começar a medir auditorias, processos e prazos, que hoje não têm número público.",
+    "fontes": [
+      "CLP 2026 e Radar Nacional da Transparência Pública 2025",
+      "Programa Nacional de Transparência Pública 2026",
+      "Diário Oficial de Joinville",
+      "Escala Brasil Transparente 2025/2026 (CGU)",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Qual é a nossa nota de transparência?",
+      "ficha": "CGM-01"
+    },
+    {
+      "pergunta": "Estamos melhor que outras cidades em transparência?",
+      "ficha": "CGM-02"
+    },
+    {
+      "pergunta": "Como a nota de transparência é calculada?",
+      "ficha": "CGM-03"
+    },
+    {
+      "pergunta": "O que fizemos para ganhar o selo Diamante?",
+      "ficha": "CGM-04"
+    },
+    {
+      "pergunta": "Todas as Pastas precisam ter plano de integridade?",
+      "ficha": "CGM-05"
+    },
+    {
+      "pergunta": "O código de ética vale para estagiário?",
+      "ficha": "CGM-06"
+    },
+    {
+      "pergunta": "Quanto tempo leva o processo contra uma empresa que frauda licitação?",
+      "ficha": "CGM-07"
+    },
+    {
+      "pergunta": "Como o servidor faz uma denúncia?",
+      "ficha": "CGM-08"
+    },
+    {
+      "pergunta": "Respondemos os pedidos de informação do cidadão no prazo?",
+      "ficha": "CGM-09"
+    },
+    {
+      "pergunta": "Como a CGU avalia as prefeituras?",
+      "ficha": "CGM-10"
+    },
+    {
+      "pergunta": "Que cidade confere o portal todo mês?",
+      "ficha": "CGM-11"
+    },
+    {
+      "pergunta": "Como medir a integridade de cada Pasta?",
+      "ficha": "CGM-12"
+    },
+    {
+      "pergunta": "Outra cidade certificou a auditoria interna?",
+      "ficha": "CGM-13"
+    },
+    {
+      "pergunta": "Existe robô para achar problema em licitação?",
+      "ficha": "CGM-14"
+    },
+    {
+      "pergunta": "Auditoria reduz a corrupção?",
+      "ficha": "CGM-15"
+    },
+    {
+      "pergunta": "Quem fiscaliza as compras, a CGM ou a Pasta?",
+      "ficha": "CGM-18"
+    },
+    {
+      "pergunta": "O que faz o fiscal de contrato?",
+      "ficha": "CGM-19"
+    }
+  ],
+  "comparacoes": {
+    "cgm-transparencia": {
+      "base": "clp",
+      "coluna": "Transparência municipal"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Qual foi a nota de transparência da Prefeitura em 2026?",
+        "trechos": [
+          "100%"
+        ]
+      },
+      {
+        "pergunta": "Quanto a transparência da Prefeitura subiu desde 2023?",
+        "trechos": [
+          "78,48"
+        ]
+      },
+      {
+        "pergunta": "Em que lugar estamos em transparência entre as cidades do nosso tamanho?",
+        "trechos": [
+          "3ª",
+          "3º",
+          "terceir"
+        ]
+      },
+      {
+        "pergunta": "A nota de transparência inclui a Câmara de Vereadores?",
+        "trechos": [
+          "Câmara"
+        ]
+      },
+      {
+        "pergunta": "O que faz a gente perder o selo Diamante?",
+        "trechos": [
+          "essencial",
+          "95%"
+        ]
+      },
+      {
+        "pergunta": "Quem precisa fazer o plano de integridade?",
+        "trechos": [
+          "cada Pasta",
+          "Cada Pasta",
+          "comitê"
+        ]
+      },
+      {
+        "pergunta": "O código de ética vale para a Águas de Joinville?",
+        "trechos": [
+          "fora",
+          "não",
+          "Não"
+        ]
+      },
+      {
+        "pergunta": "Qual é o prazo do processo contra empresa pela Lei Anticorrupção?",
+        "trechos": [
+          "180"
+        ]
+      },
+      {
+        "pergunta": "Quanto uma empresa pode pagar de multa por corrupção?",
+        "trechos": [
+          "20%"
+        ]
+      },
+      {
+        "pergunta": "Um servidor pode denunciar sem se identificar?",
+        "trechos": [
+          "sigilo",
+          "e-mail"
+        ]
+      },
+      {
+        "pergunta": "Que cidade perto daqui teve nota máxima na avaliação da CGU?",
+        "trechos": [
+          "Jaraguá"
+        ]
+      },
+      {
+        "pergunta": "O que Mogi das Cruzes faz para manter a transparência?",
+        "trechos": [
+          "mês",
+          "mensal"
+        ]
+      },
+      {
+        "pergunta": "Auditar reduz a corrupção?",
+        "trechos": [
+          "7,9"
+        ]
+      },
+      {
+        "pergunta": "O robô Alice custa quanto?",
+        "trechos": [
+          "gratuit",
+          "de graça",
+          "sem custo"
+        ]
+      },
+      {
+        "pergunta": "Qual é o prazo para responder um pedido de informação?",
+        "trechos": [
+          "20 dias"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos processos disciplinares estão abertos?",
+      "Quantas Pastas já têm o plano de integridade aprovado?",
+      "Quantos pedidos de informação respondemos no prazo?",
+      "Quanto dinheiro as auditorias da CGM economizaram?"
+    ],
+    "da_imprensa": [
+      "O que Mogi das Cruzes faz para manter a transparência?",
+      "Que cidade perto daqui teve nota máxima na avaliação da CGU?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Transparência municipal",
+        "score": 45.2
+      }
+    ]
+  }
+}
