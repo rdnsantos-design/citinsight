@@ -1,0 +1,233 @@
+{
+  "notas": [
+    "Consultor da SEGOV (29/12/2026): 18 fichas em `biblioteca/segov/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "**Sem indicador e sem cor de propósito.** Os quatro números que os índices ligam à SEGOV (mulheres eleitas, participação dos eleitores, custo da Câmara e paridade racial na Câmara) dependem do eleitor ou da Câmara. Leis e decretos medem volume. Por isso não há `indicadores/segov.json`.",
+    "Achado: a Lei Orgânica (artigo 77-A) exige Plano de Metas até 120 dias após a posse e relatório a cada seis meses. No site da Prefeitura só há o plano 2021-2024 e relatórios até junho de 2023. Não achar no site não prova que não existe: confirmar com a SEGOV e a PGM antes de afirmar em reunião.",
+    "O modelo de meta (`modelosMeta/segov.ts`) usa só obrigações da Lei Orgânica: o Plano de Metas com relatório e a resposta à Câmara em 30 dias. A cópia lida da Lei Orgânica é antiga: conferir o prazo com a PGM.",
+    "Emendas (SEGOV-10): RREO, Anexo 3, 6º bimestre, conta `RREO3TransferenciasObrigatoriasDaUniaoRelativasAsEmendasIndividuais`, total de 12 meses, por habitante de 2025. Só receita corrente. Niterói sem dado em 2025. Fica só na ficha: receber mais não prova boa gestão.",
+    "O relatório de 2025 é imagem, sem texto: os números da página 44 foram lidos na figura.",
+    "As 34 perguntas da FEPESE tratam de obras, filas de saúde e assistência, creche, hospital, turismo e diárias. `lacunasOperacionaisData.ts` ainda as descreve como governança; a correção espera a decisão de Rodrigo sobre a FEPESE.",
+    "Não consultados: o sistema da Câmara (camara.joinville.br), que pede verificação contra robôs, a Lei 9.868/2025 no SEI e o texto atual da Lei Orgânica.",
+    "Sem fonte para a matriz de importância (IPA): a SEGOV não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: Plano de Metas 2025-2028 e relatórios semestrais, pedidos de informação da Câmara com data de chegada e de resposta, indicações recebidas e atendidas por Pasta e bairro, lista de projetos estratégicos com prazo e situação, lista de emendas com valor e fase, e situação do Conselho da Juventude."
+  ],
+  "contexto": {
+    "nome": "Governo",
+    "ouvidoria_2025": "27 processos (0,04%); recorte por bairro: null.",
+    "fepese": "34 perguntas, nenhuma pronta: todas na fila. Tratam de obras, filas de saúde, assistência e creche, hospital, turismo e diárias, que dependem de dados de outras Pastas.",
+    "rankings": "Sem posição que meça o trabalho da Pasta. Mulheres eleitas, participação dos eleitores e custo da Câmara são decididos pelo eleitor, pelos partidos e pela Câmara.",
+    "prioridades": "Confirmar e publicar o Plano de Metas que a Lei Orgânica exige, controlar o prazo de resposta aos pedidos de informação da Câmara e ter uma lista única dos projetos estratégicos com prazo e responsável.",
+    "fontes": [
+      "Lei Orgânica de Joinville e Emenda 22/2015",
+      "Relatórios de Transparência 2022 a 2025 (Joinville)",
+      "Siconfi 2025",
+      "CSC 2026 e CLP 2026",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que a SEGOV faz?",
+      "ficha": "SEGOV-01"
+    },
+    {
+      "pergunta": "A lei exige um plano de metas?",
+      "ficha": "SEGOV-02"
+    },
+    {
+      "pergunta": "O plano de metas 2025-2028 está publicado?",
+      "ficha": "SEGOV-03"
+    },
+    {
+      "pergunta": "Quantas leis foram sancionadas?",
+      "ficha": "SEGOV-04"
+    },
+    {
+      "pergunta": "Quantos pedidos de informação a Câmara fez?",
+      "ficha": "SEGOV-04"
+    },
+    {
+      "pergunta": "Quantas pessoas foram atendidas nos gabinetes?",
+      "ficha": "SEGOV-05"
+    },
+    {
+      "pergunta": "Qual o prazo para responder um vereador?",
+      "ficha": "SEGOV-06"
+    },
+    {
+      "pergunta": "Até quando a prefeita pode vetar um projeto?",
+      "ficha": "SEGOV-06"
+    },
+    {
+      "pergunta": "As indicações dos vereadores são atendidas?",
+      "ficha": "SEGOV-07"
+    },
+    {
+      "pergunta": "Quais projetos estratégicos estão atrasados?",
+      "ficha": "SEGOV-08"
+    },
+    {
+      "pergunta": "Como evitar aditivo e atraso nas obras?",
+      "ficha": "SEGOV-09"
+    },
+    {
+      "pergunta": "Quanto recebemos de emendas de deputados?",
+      "ficha": "SEGOV-10"
+    },
+    {
+      "pergunta": "É verdade que recebemos só 4,2% das emendas?",
+      "ficha": "SEGOV-11"
+    },
+    {
+      "pergunta": "Que regras valem para as emendas agora?",
+      "ficha": "SEGOV-12"
+    },
+    {
+      "pergunta": "Que cidade publica o balanço das metas?",
+      "ficha": "SEGOV-13"
+    },
+    {
+      "pergunta": "Com que frequência reunir o colegiado para cobrar metas?",
+      "ficha": "SEGOV-14"
+    },
+    {
+      "pergunta": "Quantas prioridades a prefeita deve acompanhar?",
+      "ficha": "SEGOV-15"
+    },
+    {
+      "pergunta": "Acompanhar a meta de perto funciona?",
+      "ficha": "SEGOV-16"
+    },
+    {
+      "pergunta": "Temos muitas mulheres eleitas?",
+      "ficha": "SEGOV-17"
+    },
+    {
+      "pergunta": "O Conselho da Juventude está ativo?",
+      "ficha": "SEGOV-18"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "O que a SEGOV faz?",
+        "trechos": [
+          "Câmara",
+          "articula"
+        ]
+      },
+      {
+        "pergunta": "A lei exige um plano de metas?",
+        "trechos": [
+          "120"
+        ]
+      },
+      {
+        "pergunta": "O plano de metas da gestão atual está publicado?",
+        "trechos": [
+          "2021-2024",
+          "não apareceu",
+          "junho de 2023"
+        ]
+      },
+      {
+        "pergunta": "Quantas leis foram sancionadas em 2025?",
+        "trechos": [
+          "350"
+        ]
+      },
+      {
+        "pergunta": "Quantas indicações de vereadores recebemos em 2023?",
+        "trechos": [
+          "6.780"
+        ]
+      },
+      {
+        "pergunta": "Quantas pessoas foram atendidas em 2025?",
+        "trechos": [
+          "3,6 mil"
+        ]
+      },
+      {
+        "pergunta": "Qual o prazo para responder um pedido de informação da Câmara?",
+        "trechos": [
+          "30"
+        ]
+      },
+      {
+        "pergunta": "Quanto tempo a prefeita tem para vetar um projeto?",
+        "trechos": [
+          "15"
+        ]
+      },
+      {
+        "pergunta": "Quanto recebemos de emendas federais em 2025?",
+        "trechos": [
+          "10,64",
+          "16,01"
+        ]
+      },
+      {
+        "pergunta": "É verdade que recebemos só 4,2% das emendas possíveis?",
+        "trechos": [
+          "projeção",
+          "1 bilhão",
+          "campanha"
+        ]
+      },
+      {
+        "pergunta": "Que regras valem para as emendas desde 2026?",
+        "trechos": [
+          "rastre",
+          "Tribunal de Contas"
+        ]
+      },
+      {
+        "pergunta": "Que cidade publica quantas metas cumpriu?",
+        "trechos": [
+          "São Paulo",
+          "65"
+        ]
+      },
+      {
+        "pergunta": "Quantas prioridades devo acompanhar?",
+        "trechos": [
+          "cinco",
+          "poucas",
+          "35"
+        ]
+      },
+      {
+        "pergunta": "Acompanhar a meta de perto funciona?",
+        "trechos": [
+          "138",
+          "0,40",
+          "indício"
+        ]
+      },
+      {
+        "pergunta": "O número de mulheres eleitas depende da SEGOV?",
+        "trechos": [
+          "eleitor",
+          "partidos"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos pedidos de informação da Câmara foram respondidos no prazo em 2026?",
+      "Quantos projetos estratégicos estão atrasados hoje?",
+      "Quantas indicações de vereadores foram atendidas em 2026?",
+      "Quantas metas do plano 2021-2024 foram cumpridas?",
+      "Quanto a Prefeitura gastou com diárias em 2026?"
+    ],
+    "da_imprensa": [
+      "É verdade que recebemos só 4,2% das emendas possíveis?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Mulheres eleitas",
+        "score": 31.8
+      }
+    ]
+  }
+}
