@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+import { BarraDePartes, type Parte } from '../components/caminho/BarraDePartes';
 import { LigacoesAConfirmar } from '../components/caminho/LigacoesAConfirmar';
+import { PerguntasMapeadas } from '../components/caminho/PerguntasMapeadas';
+import { PropostaNossa } from '../components/caminho/PropostaNossa';
 import { SinalSituacao } from '../components/caminho/SinalSituacao';
 import { BOTAO, CARTAO, SIGLA, TITULO } from '../components/prefeita/estilos';
 import {
@@ -18,6 +21,18 @@ import {
   type SituacaoAssunto,
   type SituacaoOperacional,
 } from '../data/caminhoDoIndice';
+import {
+  COM_NUMERO_PUBLICO,
+  NOME_ORIGEM,
+  NOME_SUGESTAO,
+  PROPOSTAS_DAS_PERGUNTAS,
+  contarOrigem,
+  contarSugestao,
+  propostaDoAssunto,
+  sugestaoDe,
+  temIndicador,
+  type Sugestao,
+} from '../data/propostasDeIndicadores';
 
 const POR_VEZ = 14;
 const CAMPO =
@@ -55,7 +70,7 @@ const NUMEROS = [
   },
 ];
 
-const BARRAS = [
+const BARRAS: { titulo: string; partes: Parte[] }[] = [
   {
     titulo: 'Situação',
     partes: [
@@ -77,6 +92,27 @@ const BARRAS = [
       { nome: 'Sem acesso ao dado', total: contarColeta('SEM_ACESSO'), cor: 'bg-orange-800' },
       { nome: 'Origem a identificar', total: contarColeta('ORIGEM_A_DEFINIR'), cor: 'bg-slate-400' },
     ].filter((p) => p.total > 0),
+  },
+];
+
+const BARRAS_PROPOSTAS: { titulo: string; partes: Parte[] }[] = [
+  {
+    titulo: `Os ${ASSUNTOS.length - COM_OPERACIONAL} indicadores estratégicos sem operacional`,
+    partes: [
+      { nome: NOME_SUGESTAO.INDICADOR, total: contarSugestao('INDICADOR'), cor: 'bg-teal-700' },
+      { nome: NOME_SUGESTAO.SO_ACOMPANHAR, total: contarSugestao('SO_ACOMPANHAR'), cor: 'bg-blue-500' },
+      { nome: NOME_SUGESTAO.OUTROS_DECIDEM, total: contarSugestao('OUTROS_DECIDEM'), cor: 'bg-slate-400' },
+    ],
+  },
+  {
+    titulo: `As ${PROPOSTAS_DAS_PERGUNTAS.length} perguntas que a FEPESE só mapeou, pela origem do dado`,
+    partes: [
+      { nome: NOME_ORIGEM.PUBLICO, total: contarOrigem('PUBLICO'), cor: 'bg-teal-700' },
+      { nome: NOME_ORIGEM.RECEBIDA, total: contarOrigem('RECEBIDA'), cor: 'bg-blue-500' },
+      { nome: NOME_ORIGEM.ACESSO_PEDIDO, total: contarOrigem('ACESSO_PEDIDO'), cor: 'bg-orange-800' },
+      { nome: NOME_ORIGEM.PASTA, total: contarOrigem('PASTA'), cor: 'bg-amber-600' },
+      { nome: NOME_ORIGEM.ESTUDO, total: contarOrigem('ESTUDO'), cor: 'bg-slate-400' },
+    ],
   },
 ];
 
@@ -117,6 +153,32 @@ const Operacional: React.FC<{ codigo: string }> = ({ codigo }) => {
   );
 };
 
+/** Sem pergunta da FEPESE: o indicador que propomos ou o motivo de só acompanhar o índice. */
+const SemOperacional: React.FC<{ item: AssuntoDoIndice }> = ({ item }) => {
+  const proposta = propostaDoAssunto(item.pasta, item.assunto);
+  return (
+    <div className="lg:col-span-4 space-y-2">
+      <SinalSituacao situacao="SEM_OPERACIONAL" />
+      <div className="lg:pl-8">
+        {proposta && temIndicador(proposta) && <PropostaNossa proposta={proposta} />}
+        {proposta && !temIndicador(proposta) && (
+          <p className="text-sm text-slate-700">
+            <strong className="font-semibold text-slate-900">
+              {proposta.tipo === 'OUTROS_DECIDEM'
+                ? `O resultado depende de: ${proposta.dependeDe}.`
+                : 'Sugerimos só acompanhar o índice.'}
+            </strong>{' '}
+            {proposta.motivo}
+            {proposta.tipo === 'SO_ACOMPANHAR' &&
+              proposta.seQuiserMedir &&
+              ` Se a Pasta quiser medir algo: ${proposta.seQuiserMedir}.`}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
+
 const Linha: React.FC<{
   item: AssuntoDoIndice;
   perguntas: string[];
@@ -147,14 +209,7 @@ const Linha: React.FC<{
         {primeira ? (
           <Operacional codigo={primeira} />
         ) : (
-          <div className="lg:col-span-4">
-            <SinalSituacao situacao="SEM_OPERACIONAL" />
-            <p className="pl-8 text-sm text-slate-600">
-              {item.municipal
-                ? 'Nenhuma pergunta da FEPESE trata deste assunto.'
-                : 'O resultado depende de outro órgão.'}
-            </p>
-          </div>
+          <SemOperacional item={item} />
         )}
       </div>
       {aberta && (
@@ -176,6 +231,7 @@ export const StatusBancoView: React.FC = () => {
   const [pasta, setPasta] = useState('');
   const [situacao, setSituacao] = useState<SituacaoAssunto | ''>('');
   const [coleta, setColeta] = useState<Coleta | ''>('');
+  const [sugestao, setSugestao] = useState<Sugestao | ''>('');
   const [mostrarTodos, setMostrarTodos] = useState(false);
   const [aberta, setAberta] = useState<string | null>(null);
 
@@ -185,7 +241,7 @@ export const StatusBancoView: React.FC = () => {
     setAberta(null);
   };
 
-  const filtrando = situacao !== '' || coleta !== '';
+  const filtrando = situacao !== '' || coleta !== '' || sugestao !== '';
   const lista = EM_ORDEM.filter((a) => !pasta || a.pasta === pasta)
     .map((item) => ({
       item,
@@ -194,9 +250,13 @@ export const StatusBancoView: React.FC = () => {
           (!situacao || PERGUNTAS[c].situacao === situacao) && (!coleta || PERGUNTAS[c].coleta === coleta)
       ),
     }))
+    .filter(({ item }) => {
+      const proposta = propostaDoAssunto(item.pasta, item.assunto);
+      return !sugestao || (proposta && sugestaoDe(proposta) === sugestao);
+    })
     .filter(({ item, perguntas }) =>
-      situacao === 'SEM_OPERACIONAL'
-        ? item.situacao === 'SEM_OPERACIONAL' && !coleta
+      sugestao || situacao === 'SEM_OPERACIONAL'
+        ? item.situacao === 'SEM_OPERACIONAL' && !coleta && (!situacao || situacao === 'SEM_OPERACIONAL')
         : !filtrando || perguntas.length > 0
     );
 
@@ -229,24 +289,23 @@ export const StatusBancoView: React.FC = () => {
           Os {TODAS.length} indicadores operacionais ligados
         </h2>
         <div className="mt-3 grid gap-6 md:grid-cols-2 md:gap-10">
-          {BARRAS.map(({ titulo, partes }) => (
-            <div key={titulo}>
-              <h3 className="text-sm font-semibold text-slate-900">{titulo}</h3>
-              <div aria-hidden="true" className="mt-2 flex gap-0.5 h-3.5 rounded-full overflow-hidden">
-                {partes.map(({ nome, total, cor }) => (
-                  <span key={nome} className={cor} style={{ flexGrow: total }} />
-                ))}
-              </div>
-              <ul className="mt-2.5 space-y-1 text-sm text-slate-800">
-                {partes.map(({ nome, total, cor }) => (
-                  <li key={nome} className="flex items-baseline gap-2">
-                    <span aria-hidden="true" className={`w-2.5 h-2.5 shrink-0 rounded-sm ${cor}`} />
-                    <strong className="tabular-nums">{total}</strong>
-                    <span>{nome}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {BARRAS.map((barra) => (
+            <BarraDePartes key={barra.titulo} {...barra} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="propostas-nossas" className={CARTAO}>
+        <h2 id="propostas-nossas" className={TITULO}>
+          O que propomos para o que falta
+        </h2>
+        <p className="mt-0.5 max-w-3xl text-sm text-slate-700">
+          São propostas nossas, com dono a definir e ainda não confirmadas pelas Pastas. Não entram nas contas acima.
+          Em {COM_NUMERO_PUBLICO} delas já existe um número público.
+        </p>
+        <div className="mt-3 grid gap-6 md:grid-cols-2 md:gap-10">
+          {BARRAS_PROPOSTAS.map((barra) => (
+            <BarraDePartes key={barra.titulo} {...barra} />
           ))}
         </div>
       </section>
@@ -259,7 +318,7 @@ export const StatusBancoView: React.FC = () => {
           <h2 id="indicador-por-indicador" className={TITULO}>
             Indicador por indicador
           </h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="text-sm font-semibold text-slate-900">
               Pasta
               <select value={pasta} onChange={(e) => mudar(() => setPasta(e.target.value))} className={CAMPO}>
@@ -293,6 +352,21 @@ export const StatusBancoView: React.FC = () => {
               >
                 <option value="">Todas</option>
                 {Object.entries(FILTRO_COLETA).map(([valor, nome]) => (
+                  <option key={valor} value={valor}>
+                    {nome}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-sm font-semibold text-slate-900">
+              Nossa sugestão
+              <select
+                value={sugestao}
+                onChange={(e) => mudar(() => setSugestao(e.target.value as Sugestao | ''))}
+                className={CAMPO}
+              >
+                <option value="">Todas</option>
+                {Object.entries(NOME_SUGESTAO).map(([valor, nome]) => (
                   <option key={valor} value={valor}>
                     {nome}
                   </option>
@@ -334,6 +408,8 @@ export const StatusBancoView: React.FC = () => {
           </div>
         )}
       </section>
+
+      <PerguntasMapeadas />
 
       <LigacoesAConfirmar>
         A ligação entre indicadores e a origem de cada dado foram deduzidas da leitura das perguntas e dos nomes dos

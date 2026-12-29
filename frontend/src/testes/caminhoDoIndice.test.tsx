@@ -48,6 +48,24 @@ test('Status do banco filtra pela coleta e mostra só os indicadores que servem'
   expect(screen.queryByText('Não, depende de planilha')).toBeNull();
 });
 
+test('Status do banco mostra a proposta com o número público e sem dono confirmado', async () => {
+  abrir('/status-do-banco');
+  fireEvent.change(await screen.findByLabelText('Nossa sugestão'), { target: { value: 'INDICADOR' } });
+  expect(screen.getByText(/^34 indicadores estratégicos/)).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Pasta'), { target: { value: 'CAJ' } });
+  expect(screen.getByText('319 litros por ligação por dia em 2025')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /Ver a proposta: Litros de água/ }));
+  expect(screen.getByText('A definir com a Pasta')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Situação'), { target: { value: 'PRONTO' } });
+  expect(screen.getByText(/^0 indicadores estratégicos/)).toBeTruthy();
+});
+
+test('as propostas não entram na conta dos indicadores operacionais', () => {
+  expect(Object.keys(PERGUNTAS).length).toBe(161);
+  expect(ASSUNTOS.filter((a) => a.perguntas.length > 0).length).toBe(59);
+  expect(ASSUNTOS.filter((a) => a.sugestao && a.situacao !== 'SEM_OPERACIONAL')).toEqual([]);
+});
+
 test('sem ação com fonte, a aba não mostra zero ação nem lista vazia', async () => {
   abrir('/pastas/indicadores');
   fireEvent.click(await screen.findByRole('tab', { name: 'Resumo da FEPESE e do CLP' }));

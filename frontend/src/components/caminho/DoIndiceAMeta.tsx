@@ -66,11 +66,8 @@ function apoioDaSituacao(a: AssuntoDoIndice): string {
 }
 
 function oQueFalta(a: AssuntoDoIndice): string {
-  if (!a.municipal) {
-    return 'O resultado depende de outro órgão. A sugestão é acompanhar o índice, sem indicador operacional.';
-  }
   if (a.sugestao) return `Sugestão de indicador para a equipe medir: ${a.sugestao}.`;
-  return 'Ainda não há sugestão. A Pasta decide se cria um indicador operacional ou só acompanha o índice.';
+  return `A sugestão é só acompanhar o índice, sem indicador operacional. ${a.motivo}`;
 }
 
 const Detalhe: React.FC<{ item: AssuntoDoIndice; onCriarMeta: () => void }> = ({ item, onCriarMeta }) => {

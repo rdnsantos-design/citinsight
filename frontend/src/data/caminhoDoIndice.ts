@@ -39,7 +39,10 @@ export interface AssuntoDoIndice {
   /** Códigos das perguntas, da situação melhor para a pior. */
   perguntas: string[];
   medicao: string | null;
+  /** Indicador que propomos, quando nenhuma pergunta da FEPESE trata do assunto. */
   sugestao: string | null;
+  /** Por que só acompanhar o índice, sem propor indicador. */
+  motivo: string | null;
   indicadorId: string | null;
 }
 
