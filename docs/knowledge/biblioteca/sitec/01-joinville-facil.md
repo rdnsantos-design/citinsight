@@ -16,6 +16,7 @@ palavras: app, celular, serviço digital, online, download, usuários, atendimen
 - O aplicativo tem 148.040 downloads.
 - A média de usuários ativos por mês passou de 1.618 em 2022 para 15.021 até maio de 2025. O pico foi de 38.682, em dezembro de 2024.
 - Ele reúne dez áreas, entre elas saúde e infraestrutura.
+- Em 2025, a Ouvidoria recebeu mais de 20 mil manifestações pelo aplicativo ([Relatório da Ouvidoria de 2025](https://www.joinville.sc.gov.br/wp-content/uploads/2026/01/Relatorio-de-Manifestacoes-a-Ouvidoria-2025.pdf), p. 12).
 
 ## Leitura para Joinville
 - O pico de dezembro pode ter relação com os agendamentos de Natal, mas a fonte não afirma isso. O desafio é fazer o morador voltar para serviços do dia a dia.

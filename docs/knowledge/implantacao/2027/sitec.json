@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sitec-governanca-ti",
+    "pasta": "SITEC",
+    "assunto": "i-GovTI — Governança em Tecnologia da Informação",
+    "nome": "Nota em governança de tecnologia",
+    "motivo": "Em 2024, a nota foi 0,43 de 1. Faltavam a política de segurança da informação e o plano diretor de tecnologia, segundo a resposta da própria Prefeitura.",
+    "fonte": "IEGM 2024, TCE-SC e Instituto Rui Barbosa",
+    "medicao": "Nota do i-GovTI, uma vez por ano, com atraso de um ano. Durante o ano, a Pasta SITEC informa todo mês os itens aprovados e em uso."
+  },
+  {
+    "id": "sitec-joinville-facil",
+    "pasta": "SITEC",
+    "assunto": null,
+    "nome": "Uso do aplicativo Joinville Fácil",
+    "motivo": "A média foi de 15.021 usuários por mês até maio de 2025. A Pasta precisa informar o número atual antes de fechar o alvo.",
+    "fonte": "Prefeitura de Joinville, em Anais do Prêmio BrasilGov Summit 2026",
+    "medicao": "Usuários ativos no mês, pelo registro do aplicativo, junto com os pedidos resolvidos sem ida ao balcão."
+  },
+  {
+    "id": "sitec-area-sem-sinal",
+    "pasta": "SITEC",
+    "assunto": "% de área da cidade sob zona branca / ponto morto",
+    "nome": "Área da cidade sem sinal de celular",
+    "motivo": "Depende das operadoras. O Estado recebe até 29 de janeiro de 2027 propostas para 22 antenas em Joinville e Itapoá, segundo a imprensa.",
+    "fonte": null,
+    "medicao": null
+  }
+]

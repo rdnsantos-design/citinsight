@@ -21,4 +21,4 @@ palavras: startup, desafio, empresa, solução, compra pública, CPSI, edital, i
 - Educação, Saúde e obras têm mercado interessado. Vale escolher poucos desafios, com resultado esperado e prazo de teste.
 
 ## Limites
-- É uma consulta, e não uma contratação. A Prefeitura ainda decidiria se faria o edital. O andamento depois de janeiro de 2026 não foi localizado.
+- É uma consulta, e não uma contratação. A Prefeitura ainda decidiria se faria o edital. Uma segunda consulta, de maio a junho de 2026, recebeu 111 propostas para 15 desafios ([relatório](https://www.joinville.sc.gov.br/wp-content/uploads/2026/07/Relatorio-Final-Consulta-para-Compra-Publica-Solucoes-Inovadoras-2026.pdf)). Contratação ainda não foi localizada.
