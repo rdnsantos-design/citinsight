@@ -1,0 +1,137 @@
+[
+  {
+    "id": "sgp-professores-temporarios",
+    "arvore": [],
+    "nome": "Professores temporários na rede municipal",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 32.3,
+    "ano": "2025",
+    "fonte": "Diagnóstico da Educação Pública de Joinville (versão preliminar, 2026), com o Censo Escolar 2025",
+    "ficha": "SGP-03",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: a mesma medida não foi levantada para as outras 32. No país, são 40,7%, e a lei nova limita a 30% até 2036.",
+    "referencias": [
+      {
+        "texto": "Teto do novo Plano Nacional de Educação, para cumprir até 2036",
+        "valor": 30,
+        "ficha": "SGP-15"
+      },
+      {
+        "texto": "Brasil, em 2025",
+        "valor": 40.7,
+        "ficha": "SGP-03"
+      },
+      {
+        "texto": "O concurso de 2026 abriu 323 vagas para professores",
+        "valor": null,
+        "ficha": "SGP-04"
+      },
+      {
+        "texto": "Chapecó fez metas por etapa e publica o número todo mês. Os concursados da educação foram de 42,6% em 2023 para 50,7% em março de 2026, segundo a imprensa",
+        "valor": null,
+        "ficha": "SGP-12"
+      },
+      {
+        "texto": "Temporário só vale para necessidade passageira, prevista em lei",
+        "valor": null,
+        "ficha": "SGP-14"
+      },
+      {
+        "texto": "Alunos com professor temporário tiveram nota um pouco menor em redes estaduais, sem prova de causa",
+        "valor": null,
+        "ficha": "SGP-17"
+      }
+    ],
+    "observacao": "Meta dividida com a Pasta SED, que define quantos professores precisa. A primeira ação é separar quem cobre licença de quem ocupa vaga permanente. O alvo de um ano deve ser modesto, como 30%, que é o teto da lei. Não propor acelerar nem fazer nomeações: a ação é calcular com a Pasta SEFAZ quantos aprovados cabem no limite da folha e levar a escolha à prefeita. Não propor demitir temporário no meio do ano letivo. Não usar os números de Chapecó como alvo: incluem auxiliares.",
+    "medida_mensal": {
+      "descricao": "Professores temporários em vaga permanente",
+      "unidade": "professores"
+    }
+  },
+  {
+    "id": "sgp-temporarios",
+    "arvore": [],
+    "nome": "Temporários na administração direta",
+    "sentido": "menor_melhor",
+    "unidade": "%",
+    "valor": 16.64,
+    "ano": "2025",
+    "fonte": "IBGE, Munic 2025",
+    "ficha": "SGP-02",
+    "comparacao": null,
+    "sem_comparacao": "Sem cor: Joinville tem a 18ª menor parcela entre 33 cidades, mas nove delas declaram menos de 1%, sinal de que contam os temporários de outro jeito.",
+    "referencias": [
+      {
+        "texto": "Joinville em 2024",
+        "valor": 23.4,
+        "ficha": "SGP-02"
+      },
+      {
+        "texto": "Cidade do meio entre 33 do mesmo porte, em 2025",
+        "valor": 15.64,
+        "ficha": "SGP-02"
+      },
+      {
+        "texto": "Eram 2.036 temporários entre 12.235 pessoas em 2025",
+        "valor": null,
+        "ficha": "SGP-01"
+      },
+      {
+        "texto": "Os concursos de 2025 e 2026 abriram 678 vagas, na conta do CitInsight",
+        "valor": null,
+        "ficha": "SGP-04"
+      },
+      {
+        "texto": "Temporário só vale para necessidade passageira, prevista em lei",
+        "valor": null,
+        "ficha": "SGP-14"
+      }
+    ],
+    "observacao": "Já caiu 6,76 pontos em um ano. O alvo deve ser modesto, perto da cidade do meio (15,64%). Zero não é alvo: temporário cobre licença e férias. A primeira ação é separar quem cobre licença de quem ocupa vaga permanente, por Pasta. Não propor acelerar nem fazer nomeações: a ação é calcular com a Pasta SEFAZ quantos aprovados cabem no limite da folha e levar a escolha à prefeita. Trocar temporário por terceirizado melhora a conta sem resolver o problema. A saída do Hospital São José muda o total: comparar com cuidado.",
+    "medida_mensal": {
+      "descricao": "Temporários em vaga permanente",
+      "unidade": "pessoas"
+    }
+  },
+  {
+    "id": "sgp-qualificacao-servidor",
+    "arvore": [],
+    "nome": "Servidores com ensino superior",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 63.78,
+    "ano": "2024",
+    "fonte": "CLP 2026, com dados da RAIS de 2024",
+    "ficha": "SGP-06",
+    "comparacao": null,
+    "sem_comparacao": "Sem cor: Joinville é a 20ª entre 33 cidades, mas o número depende dos cargos que cada cidade tem e do que ela terceiriza.",
+    "referencias": [
+      {
+        "texto": "Joinville em 2023",
+        "valor": 61.75,
+        "ficha": "SGP-06"
+      },
+      {
+        "texto": "Cidade do meio entre 33 do mesmo porte, em 2024",
+        "valor": 65.41,
+        "ficha": "SGP-06"
+      },
+      {
+        "texto": "A Uniservir prepara o levantamento de treinamentos de 2027",
+        "valor": null,
+        "ficha": "SGP-07"
+      },
+      {
+        "texto": "Entrevista com perguntas iguais para todos é o que melhor prevê o desempenho",
+        "valor": null,
+        "ficha": "SGP-19"
+      }
+    ],
+    "observacao": "É um número indireto: sobe quando entram cargos de nível superior e quando o servidor atual se forma. Subiu 2,03 pontos em um ano, então o alvo deve ser modesto, perto da cidade do meio (65,41%). Curso rápido da Uniservir não muda este número: só graduação completa. Clima, bem-estar e faltas são outro assunto. Não propor cortar vagas de nível médio. A primeira ação é levantar quantos servidores querem ou já cursam faculdade.",
+    "medida_mensal": {
+      "descricao": "Servidores que concluíram o ensino superior",
+      "unidade": "servidores"
+    }
+  }
+]
