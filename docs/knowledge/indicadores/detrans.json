@@ -1,0 +1,120 @@
+[
+  {
+    "id": "detrans-mortes-transito",
+    "arvore": [
+      "idgm-seg-mortes-transito",
+      "csc-csc_mob_mortes_transito",
+      "ips-mortes_acidente_transporte"
+    ],
+    "nome": "Mortes no trânsito por 100 mil habitantes",
+    "sentido": "menor_melhor",
+    "unidade": "mortes por 100 mil habitantes",
+    "valor": 11.44,
+    "ano": "2025",
+    "fonte": "DataSUS (SIM), dados finais de 2025, no Ranking Connected Smart Cities 2026",
+    "ficha": "DETRANS-01",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 14,
+      "total": 33,
+      "mediana": 13.97,
+      "p80": 9.48,
+      "melhores": [
+        {
+          "cidade": "Santo André (SP)",
+          "valor": 5.37
+        },
+        {
+          "cidade": "Belford Roxo (RJ)",
+          "valor": 5.59
+        },
+        {
+          "cidade": "Natal (RN)",
+          "valor": 6.25
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Florianópolis, em 2025",
+        "valor": 8.85,
+        "ficha": "DETRANS-04"
+      },
+      {
+        "texto": "Joinville já teve um ano com 62 mortes, em 2019. Em 2025 foram 76",
+        "valor": null,
+        "ficha": "DETRANS-01"
+      },
+      {
+        "texto": "Fortaleza baixou o limite para 50 km/h nas avenidas com mais mortes: em 8 vias, os acidentes com morte caíram 68,1%",
+        "valor": null,
+        "ficha": "DETRANS-10"
+      },
+      {
+        "texto": "Porto Alegre analisa cada morte e escolhe os cruzamentos onde agir: de janeiro a outubro, as mortes caíram de 74 para 68",
+        "valor": null,
+        "ficha": "DETRANS-11"
+      },
+      {
+        "texto": "Perto dos radares, os acidentes graves caíram de 11% a 44%, conforme o estudo",
+        "valor": null,
+        "ficha": "DETRANS-12"
+      },
+      {
+        "texto": "O plano nacional quer cortar pela metade o índice de mortes até 2030, partindo de 2020. Não há meta oficial por cidade",
+        "valor": null,
+        "ficha": "DETRANS-15"
+      }
+    ],
+    "observacao": "São 76 mortes de moradores em 2025, o mesmo número de 2024. Com a população atual, 10 mortes a menos por ano baixam a taxa em 1,5. O alvo de um ano deve ser modesto: as quedas grandes de outras cidades levaram anos. A conta inclui rodovias, que não são do DETRANS. O DETRANS conta de outro jeito (72 mortes em 2025) e os valores do IPS e do CLP são de outros períodos: não usar nenhum deles como ponto de partida. Não usar as internações por acidente, porque o registro dos hospitais é falho. Número de multas ou de radares não é resultado.",
+    "medida_mensal": {
+      "descricao": "Mortes no trânsito na cidade, pela contagem do DETRANS",
+      "unidade": "mortes"
+    }
+  },
+  {
+    "id": "detrans-mortes-motociclistas",
+    "arvore": [],
+    "nome": "Motociclistas mortos no trânsito no ano",
+    "sentido": "menor_melhor",
+    "unidade": "mortes",
+    "valor": 35,
+    "ano": "2025",
+    "fonte": "DataSUS (SIM), dados finais de 2025, moradores de Joinville",
+    "ficha": "DETRANS-02",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: em várias delas, muitas mortes são registradas sem dizer se a vítima estava de moto.",
+    "referencias": [
+      {
+        "texto": "Em 2024 foram 25 motociclistas mortos",
+        "valor": 25,
+        "ficha": "DETRANS-02"
+      },
+      {
+        "texto": "Pela contagem do DETRANS, foram 41 motociclistas entre 72 mortes em 2025",
+        "valor": null,
+        "ficha": "DETRANS-03"
+      },
+      {
+        "texto": "O capacete usado do jeito certo pode dividir por mais de 6 o risco de morte",
+        "valor": null,
+        "ficha": "DETRANS-13"
+      },
+      {
+        "texto": "Fortaleza combinou limite de 50 km/h, desenho da via e aviso antes da multa",
+        "valor": null,
+        "ficha": "DETRANS-10"
+      },
+      {
+        "texto": "A faixa azul de São Paulo tem resultado contestado: um estudo achou mais mortes de motociclistas nos cruzamentos",
+        "valor": null,
+        "ficha": "DETRANS-14"
+      }
+    ],
+    "observacao": "São números pequenos, que variam de um ano para o outro: foram 25 em 2024 e 35 em 2025. Usar só a contagem do DataSUS como ponto de partida; a do DETRANS (41) segue outra conta. Não propor faixa azul como ação decidida, só como teste medido. Campanha e palestra sozinhas não são resultado.",
+    "medida_mensal": {
+      "descricao": "Acidentes com motociclista ferido na cidade",
+      "unidade": "acidentes"
+    }
+  }
+]
