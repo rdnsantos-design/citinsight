@@ -2,49 +2,39 @@
   {
     "id": "cgm-transparencia",
     "arvore": [],
-    "nome": "Transparência da Prefeitura e da Câmara",
+    "nome": "Transparência do portal da Prefeitura",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 95.86,
-    "ano": "2025",
-    "fonte": "CLP 2026, com dados do Radar Nacional da Transparência Pública de 2025",
-    "ficha": "CGM-02",
+    "valor": 100,
+    "ano": "2026",
+    "fonte": "Atricon, Programa Nacional de Transparência Pública 2026",
+    "ficha": "CGM-01",
     "comparacao": {
       "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
-      "posicao": 3,
+      "posicao": 1,
       "total": 33,
-      "mediana": 77.57,
-      "p80": 90.7,
+      "mediana": 89.13,
+      "p80": 95.43,
       "melhores": [
         {
-          "cidade": "Ananindeua (PA)",
-          "valor": 98.72
+          "cidade": "Joinville (SC)",
+          "valor": 100
+        },
+        {
+          "cidade": "Campo Grande (MS)",
+          "valor": 99.23
         },
         {
           "cidade": "Aracaju (SE)",
-          "valor": 98.01
-        },
-        {
-          "cidade": "Joinville (SC)",
-          "valor": 95.86
+          "valor": 99.04
         }
       ]
     },
     "referencias": [
       {
-        "texto": "A Prefeitura sozinha, em 2026, segundo a notícia oficial. O teto já foi alcançado",
-        "valor": 100,
-        "ficha": "CGM-01"
-      },
-      {
-        "texto": "A Prefeitura sozinha, em 2025",
+        "texto": "A própria Prefeitura, em 2025",
         "valor": 96.16,
         "ficha": "CGM-01"
-      },
-      {
-        "texto": "Mogi das Cruzes confere as informações todo mês e chegou a 99,7% em 2026, segundo a imprensa",
-        "valor": 99.7,
-        "ficha": "CGM-11"
       },
       {
         "texto": "Informação atualizada vale 30% da nota de cada critério, o mesmo peso de estar publicada",
@@ -52,10 +42,60 @@
         "ficha": "CGM-03"
       }
     ],
-    "observacao": "O número é de 2025 e junta a Prefeitura e a Câmara de Vereadores. A Prefeitura já informou 100% em 2026, então o único alvo que faz sentido é 100%: manter o que já alcançou na avaliação de 2027, e não crescer. A CGM não responde pelo portal da Câmara. Não chamar de ganho novo o que já aconteceu. O trabalho do ciclo é a rotina: um responsável por informação e conferência todo mês. Vale propor também um segundo resultado sem ponto de partida, como planos de integridade aprovados ou pedidos de informação respondidos no prazo.",
+    "observacao": "A nota já está no teto: 100%, só da Prefeitura, sem a Câmara. Não há o que crescer. O trabalho é manter, com um responsável por informação e conferência todo mês, porque basta a informação envelhecer para perder ponto."
+  },
+  {
+    "id": "cgm-resposta-cidadao",
+    "arvore": [],
+    "nome": "Resposta ao cidadão e transparência, nota da CGU",
+    "sentido": "maior_melhor",
+    "unidade": "nota de 0 a 10",
+    "valor": 8.85,
+    "ano": "2026",
+    "fonte": "CGU, Escala Brasil Transparente 2025/2026",
+    "ficha": "CGM-10",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 13,
+      "total": 33,
+      "mediana": 8.62,
+      "p80": 9.51,
+      "melhores": [
+        {
+          "cidade": "Londrina (PR)",
+          "valor": 9.96
+        },
+        {
+          "cidade": "Serra (ES)",
+          "valor": 9.92
+        },
+        {
+          "cidade": "Porto Velho (RO)",
+          "valor": 9.91
+        }
+      ]
+    },
+    "referencias": [
+      {
+        "texto": "Jaraguá do Sul, vizinha de Joinville",
+        "valor": 10,
+        "ficha": "CGM-10"
+      },
+      {
+        "texto": "Um dos três pedidos de teste da CGU ficou sem resposta e custou 1 ponto inteiro",
+        "valor": null,
+        "ficha": "CGM-10"
+      },
+      {
+        "texto": "Joinville recebeu 2.775 pedidos de informação em 2025, e o relatório não diz quantos foram respondidos no prazo",
+        "valor": null,
+        "ficha": "CGM-09"
+      }
+    ],
+    "observacao": "A nota junta o portal e a resposta a três pedidos feitos sem identificação. O portal foi bem; os pontos perdidos estão quase todos na resposta: um pedido sem resposta, falta de aviso sobre o recurso, exigência no formulário e falta de acompanhamento pela internet. A escala vai até 10. Quem recebe os pedidos é a Ouvidoria, na SECOM, e quem responde é a Pasta dona da informação: a meta precisa ser combinada. A próxima avaliação da CGU não tem data divulgada, então o segundo resultado deve ser medido pela Prefeitura.",
     "medida_mensal": {
-      "descricao": "Informações do portal que estão atrasadas na conferência do mês",
-      "unidade": "itens"
+      "descricao": "Pedidos de informação respondidos dentro do prazo no mês",
+      "unidade": "%"
     }
   }
 ]
