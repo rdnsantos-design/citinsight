@@ -1,25 +1,63 @@
 import type { CandidataPrioridade } from '../services/metasApi';
-
-const TOTAL_NA_FILA = 12;
+import { posicaoDoTema } from './prioridadesDaPrefeita';
 
 /** Vagas de prioridade do ano: poucas, para serem acompanhadas de perto. */
 export const TOTAL_PRIORIDADES = 5;
+const TOTAL_EM_DESTAQUE = 5;
 
-/** O que vale uma decisão: a Prefeitura controla, o cidadão percebe e o número é atual. */
-const pedeDecisao = ({ nota, congelado }: CandidataPrioridade): boolean =>
-  nota?.valor != null &&
-  nota.municipal &&
-  nota.classe !== 'Interno' &&
-  !congelado &&
-  !nota.quaseAtendido &&
-  !nota.antiga;
+export type Ordem = 'POSICAO' | 'IMPACTO' | 'NOTA' | 'PESO' | 'PASTA';
 
-/**
- * Os assuntos que a prefeita vê um por vez, da maior nota para a menor: os primeiros da lista e
- * os que têm aviso de piora ou de meta não cumprida. As candidatas já vêm em ordem do servidor.
- */
-export function assuntosPrincipais(candidatas: CandidataPrioridade[]): CandidataPrioridade[] {
-  const validos = candidatas.filter(pedeDecisao);
-  const primeiros = new Set(validos.slice(0, TOTAL_NA_FILA));
-  return validos.filter((c) => primeiros.has(c) || c.avisos?.queda || c.avisos?.metaNaoCumprida);
+export const ORDENS: ReadonlyArray<[Ordem, string]> = [
+  ['POSICAO', 'Pior posição primeiro'],
+  ['IMPACTO', 'Maior impacto para o cidadão'],
+  ['NOTA', 'Maior nota de prioridade'],
+  ['PESO', 'Maior peso nos índices'],
+  ['PASTA', 'Pasta, de A a Z'],
+];
+
+/** De 0 a 1: quanto mais perto de 1, mais no fim da fila das cidades. null: sem comparação. */
+function piorLugar(tema: CandidataPrioridade): number | null {
+  const { posicao, total } = posicaoDoTema(tema);
+  return posicao !== null && total ? posicao / total : null;
 }
+
+/** Do maior para o menor, e o que não tem dado fica no fim. */
+const decrescente =
+  (valor: (c: CandidataPrioridade) => number | null | undefined) =>
+  (a: CandidataPrioridade, b: CandidataPrioridade): number =>
+    (valor(b) ?? -1) - (valor(a) ?? -1);
+
+const porPosicao = decrescente(piorLugar);
+const porImpacto = decrescente((c) => c.nota?.importancia);
+const porNota = decrescente((c) => c.nota?.valor);
+const porPeso = decrescente((c) => c.nota?.peso);
+
+/** Empate se decide pelo impacto para o cidadão e, depois, pela nota. */
+export function ordenar(temas: CandidataPrioridade[], ordem: Ordem): CandidataPrioridade[] {
+  const primeiro = {
+    POSICAO: porPosicao,
+    IMPACTO: porImpacto,
+    NOTA: porNota,
+    PESO: porPeso,
+    PASTA: (a: CandidataPrioridade, b: CandidataPrioridade) => a.pastaSigla.localeCompare(b.pastaSigla),
+  }[ordem];
+  return [...temas].sort(
+    (a, b) => primeiro(a, b) || porPosicao(a, b) || porImpacto(a, b) || porNota(a, b)
+  );
+}
+
+/** Por que um assunto em posição ruim não vai para o destaque. null: pode ir. */
+export function foraDoDestaque({ nota, congelado }: CandidataPrioridade): string | null {
+  if (congelado || nota?.antiga) return 'Dado desatualizado';
+  if (nota && !nota.municipal) return 'A Prefeitura não controla';
+  if (nota?.quaseAtendido) return 'Quase todos já atendidos';
+  if (!nota || nota.classe === 'Interno') return 'O cidadão não percebe direto';
+  return null;
+}
+
+/** Os cinco assuntos em que Joinville está mais atrás das cidades do mesmo porte. */
+export const cincoPiores = (candidatas: CandidataPrioridade[]): CandidataPrioridade[] =>
+  ordenar(
+    candidatas.filter((c) => piorLugar(c) !== null && foraDoDestaque(c) === null),
+    'POSICAO'
+  ).slice(0, TOTAL_EM_DESTAQUE);

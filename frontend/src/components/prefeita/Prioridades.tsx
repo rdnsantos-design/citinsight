@@ -7,15 +7,15 @@ import {
   useImplantacao,
 } from '../../data/implantacaoStore';
 import type { CandidataPrioridade } from '../../services/metasApi';
-import { assuntosPrincipais } from '../../utils/assuntosDaPrefeita';
+import { cincoPiores } from '../../utils/assuntosDaPrefeita';
 import { fraseDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
 import { BOTAO_IA } from '../implantacao/comum';
+import { ImpactoNoCidadao } from '../implantacao/ImpactoNoCidadao';
 import { Placar } from './Placar';
 import { ReguaCidades } from './ReguaCidades';
 import { SimboloDoTema } from './SimboloDoTema';
 import { CARTAO, LINK, SIGLA, TITULO } from './estilos';
 
-const TOTAL_NA_VISAO = 5;
 const SELO = 'inline-block px-2.5 py-1 text-xs font-semibold rounded-md border text-center';
 
 const Cabecalho: React.FC<{ titulo: string; subtitulo?: string; acao: string; aoClicar: () => void }> = ({
@@ -47,7 +47,8 @@ const Ponto: React.FC<{ tema: CandidataPrioridade; comSugestao: boolean }> = ({ 
         <p className="text-base font-semibold text-slate-900 leading-snug">
           {tema.nome} <span className={SIGLA}>{tema.pastaSigla}</span>
         </p>
-        {frase && <p className="mt-0.5 text-sm text-slate-600 leading-relaxed">{frase}</p>}
+        {frase && <p className="mt-0.5 mb-1 text-sm text-slate-600 leading-relaxed">{frase}</p>}
+        <ImpactoNoCidadao nota={tema.nota} />
         {comSugestao && (
           <p className="mt-1 text-sm font-semibold text-violet-900">
             {tema.sugerida ? 'A IA sugere como prioridade' : 'A IA não sugere agora'}
@@ -72,14 +73,14 @@ const PontosPrincipais: React.FC<{ candidatas: CandidataPrioridade[]; onAbrir: (
   onAbrir,
 }) => {
   const [comSugestao, setComSugestao] = useState(false);
-  const principais = assuntosPrincipais(candidatas).slice(0, TOTAL_NA_VISAO);
+  const principais = cincoPiores(candidatas);
   const outras = candidatas.filter((c) => c.sugerida && !principais.includes(c));
   return (
     <section className={`${CARTAO} space-y-3`}>
       <Cabecalho
-        titulo="Pontos principais"
-        subtitulo="Os assuntos de maior nota, e o lugar de Joinville entre as cidades do mesmo porte"
-        acao="Decidir um por um"
+        titulo="Os cinco piores"
+        subtitulo="Onde Joinville está mais atrás das cidades do mesmo porte, no que a Prefeitura controla"
+        acao="Ver todos e escolher"
         aoClicar={onAbrir}
       />
       <ul className="divide-y divide-slate-200 border-t border-slate-200">
