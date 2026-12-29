@@ -13,7 +13,7 @@ palavras: projeto, projetos, estratégico, prioritário, obra, obras, atraso, at
 ---
 
 ## O que a fonte mostra
-- A SEGOV acompanha, com as outras Pastas, o cumprimento do planejamento estratégico.
+- A SEGOV acompanha, com as outras Pastas, o cumprimento do planejamento estratégico. Os resultados de 2025 estão na ficha SEGOV-19.
 - A Unidade de Projetos apoia os projetos estratégicos e a articulação com a engenharia da AMUNESC, a associação de municípios da região.
 - Em 2025, ela elaborou 11 requisições para contratar obras, e outros 41 processos de compras passaram pelo setor.
 
