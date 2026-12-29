@@ -150,6 +150,49 @@ def ler_meta(
     return {**leitura, "situacao": "FORA_DO_RITMO" if fora else "NO_RITMO"}
 
 
+def meses_medidos(
+    prioridade: dict[str, Any],
+    conteudo: dict[str, Any] | None,
+    historico: list[list[dict[str, Any]]],
+    inicio: date,
+    hoje: date,
+) -> list[dict[str, str]]:
+    """Mês a mês, se a Pasta mediu e se estava no ritmo. Vazio quando a medição não é mensal."""
+    mensal = re.search(r"\bm[êe]s\b|mensal", prioridade["medicao"] or "", re.IGNORECASE)
+    if conteudo is None or prioridade["situacao"] != "CONFIRMADA" or not mensal:
+        return []
+    total = max((date.fromisoformat(conteudo["prazo"]) - inicio).days, 1)
+    # O retrato mais novo vale para a mesma data de medição.
+    lidas: dict[tuple[str, str], float] = {}
+    for krs in [*historico, conteudo["krs"]]:
+        for kr in krs:
+            if kr.get("valorAtual") is not None and kr.get("medidoEm"):
+                lidas[(kr["medidoEm"], kr["id"])] = kr["valorAtual"]
+    alvos = {kr["id"]: kr for kr in conteudo["krs"] if _mensuravel(kr)}
+    meses = []
+    mes, ultimo = inicio.replace(day=1), mes_anterior(hoje)
+    # O mês aberto só entra depois de medido: antes disso, ainda não faltou.
+    while mes <= hoje:
+        chave = mes.isoformat()[:7]
+        do_mes = sorted(
+            (d, i) for d, i in lidas if d[:7] == chave and inicio.isoformat() <= d <= hoje.isoformat()
+        )
+        if mes > ultimo and not do_mes:
+            break
+        com_alvo = [(d, i) for d, i in do_mes if i in alvos]
+        situacao = "MEDIU" if do_mes else "FALTOU"
+        if com_alvo:
+            dia, i = com_alvo[-1]
+            partida, alvo = alvos[i]["valorInicial"], alvos[i]["valorAlvo"]
+            andou = max(0.0, min(100.0, (lidas[(dia, i)] - partida) / (alvo - partida) * 100))
+            passou = min(100.0, (date.fromisoformat(dia) - inicio).days / total * 100)
+            if andou < 100 and round(andou) < round(passou) - TOLERANCIA_RITMO:
+                situacao = "ABAIXO"
+        meses.append({"mes": chave, "situacao": situacao})
+        mes = (mes + timedelta(days=32)).replace(day=1)
+    return meses
+
+
 def motivo_de_cobranca(leitura: dict[str, Any]) -> tuple[str, str] | None:
     """Tipo e período da cobrança que as regras pedem hoje, ou None."""
     situacao = leitura["situacao"]

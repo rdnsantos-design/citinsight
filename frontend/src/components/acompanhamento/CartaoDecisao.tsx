@@ -10,6 +10,7 @@ import {
 import { mensagemDeErro } from '../../data/okrsLocalStore';
 import type { CobrancaIA } from '../../services/metasApi';
 import { CLASSE_CAMPO } from '../cobrancas/FormularioCobranca';
+import { BOTAO_IA } from '../implantacao/comum';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
 import { AnaliseDaResposta } from './AnaliseDaResposta';
 import { AVISO_IA, MOTIVO_ESPERA, tituloDecisao } from './textos';
@@ -27,6 +28,7 @@ export const CartaoDecisao: React.FC<{
   const { podeEditar } = useEstadoMetas();
   const cobranca = useCobrancas().cobrancas.find((c) => c.id === item.chave);
   const [escrevendo, setEscrevendo] = useState(false);
+  const [comSugestao, setComSugestao] = useState(false);
   const [idMensagem] = useState(novoId);
   const [texto, setTexto] = useState('');
   const [responderAte, setResponderAte] = useState('');
@@ -50,7 +52,8 @@ export const CartaoDecisao: React.FC<{
   const resposta = cobranca?.mensagens.find((m) => m.id === analise?.mensagemId);
 
   const escrever = () => {
-    setTexto(analise?.perguntas.join('\n') ?? '');
+    // As perguntas da IA só entram no texto se a prefeita pediu para ver a sugestão.
+    setTexto((comSugestao && analise?.perguntas.join('\n')) || '');
     setEscrevendo(true);
   };
 
@@ -105,14 +108,20 @@ export const CartaoDecisao: React.FC<{
         </details>
       )}
       {analise && analise.perguntas.length > 0 && !escrevendo && (
-        <div className="text-sm text-slate-800">
-          <p className="font-semibold">Vale perguntar</p>
-          <ul className="list-disc pl-5">
-            {analise.perguntas.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-        </div>
+        comSugestao ? (
+          <div className="rounded-lg bg-violet-50 p-3 text-sm text-violet-950">
+            <p className="font-semibold">Antes de encerrar, a IA perguntaria à Pasta</p>
+            <ul className="mt-1 list-disc pl-5">
+              {analise.perguntas.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <button type="button" onClick={() => setComSugestao(true)} className={BOTAO_IA}>
+            Ver a sugestão da IA
+          </button>
+        )
       )}
 
       {escrevendo ? (

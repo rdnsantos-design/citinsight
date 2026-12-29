@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import { decidirCobranca, useAcompanhamento } from '../../data/acompanhamentoStore';
-import { formatarDia } from '../../data/cobrancasStore';
+import { useAcompanhamento } from '../../data/acompanhamentoStore';
 import {
   COR_SITUACAO,
   ROTULO_SITUACAO,
   anoImplantacao,
   useImplantacao,
 } from '../../data/implantacaoStore';
-import { mensagemDeErro } from '../../data/okrsLocalStore';
-import type { Acompanhamento, CandidataPrioridade, LinhaResumo } from '../../services/metasApi';
-import { FEITO, SITUACAO } from '../acompanhamento/textos';
-import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
-import { comUnidade } from '../metas/CamposMeta';
+import type { CandidataPrioridade } from '../../services/metasApi';
+import { assuntosPrincipais } from '../../utils/assuntosDaPrefeita';
 import { fraseDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
+import { BOTAO_IA } from '../implantacao/comum';
+import { Placar } from './Placar';
+import { ReguaCidades } from './ReguaCidades';
+import { SimboloDoTema } from './SimboloDoTema';
 import { CARTAO, LINK, SIGLA, TITULO } from './estilos';
 
+const TOTAL_NA_VISAO = 5;
 const SELO = 'inline-block px-2.5 py-1 text-xs font-semibold rounded-md border text-center';
 
 const Cabecalho: React.FC<{ titulo: string; subtitulo?: string; acao: string; aoClicar: () => void }> = ({
@@ -34,147 +35,89 @@ const Cabecalho: React.FC<{ titulo: string; subtitulo?: string; acao: string; ao
   </div>
 );
 
-const Sugerida: React.FC<{ tema: CandidataPrioridade }> = ({ tema }) => {
+const Ponto: React.FC<{ tema: CandidataPrioridade; comSugestao: boolean }> = ({ tema, comSugestao }) => {
   const { posicao, total } = posicaoDoTema(tema);
   const frase = fraseDoTema(tema);
   return (
-    <li className="py-3.5 flex items-center justify-between gap-4">
+    <li className="py-4 grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3.5 gap-y-2">
+      <span className="grid place-items-center w-11 h-11 rounded-xl bg-teal-50 text-teal-800">
+        <SimboloDoTema nome={tema.nome} pastaSigla={tema.pastaSigla} />
+      </span>
       <div className="min-w-0">
         <p className="text-base font-semibold text-slate-900 leading-snug">
           {tema.nome} <span className={SIGLA}>{tema.pastaSigla}</span>
         </p>
         {frase && <p className="mt-0.5 text-sm text-slate-600 leading-relaxed">{frase}</p>}
-      </div>
-      <p className="shrink-0 w-16 text-center text-sm text-slate-600 tabular-nums">
-        {posicao !== null && total !== null ? (
-          <>
-            <span className="block text-2xl font-bold text-slate-900">{posicao}º</span>
-            de {total}
-          </>
-        ) : (
-          'Sem posição'
-        )}
-      </p>
-    </li>
-  );
-};
-
-const Valor: React.FC<{ rotulo: string; children: React.ReactNode }> = ({ rotulo, children }) => (
-  <div className="tabular-nums">
-    <dt className="text-xs text-slate-600">{rotulo}</dt>
-    <dd className="text-sm font-semibold text-slate-900">{children}</dd>
-  </div>
-);
-
-const Linha: React.FC<{ linha: LinhaResumo }> = ({ linha }) => {
-  const valor = (v: number | null) => (v === null ? 'Sem dado' : comUnidade(v, linha.unidade));
-  return (
-    <li className="py-4 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_10rem] lg:items-center">
-      <div>
-        <p className="text-base font-semibold text-slate-900 leading-snug">
-          {linha.nome} <span className={SIGLA}>{linha.pastaSigla}</span>
-        </p>
-        {linha.resultado && <p className="text-sm text-slate-600">{linha.resultado}</p>}
-      </div>
-      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Valor rotulo="Começou em">{valor(linha.partida)}</Valor>
-        <Valor rotulo={linha.medidoEm ? `Agora, em ${formatarDia(linha.medidoEm)}` : 'Agora'}>
-          {linha.medido === null ? 'Sem medição' : valor(linha.medido)}
-        </Valor>
-        <Valor rotulo="Alvo">{valor(linha.alvo)}</Valor>
-        <Valor rotulo="Prazo">{linha.prazo ? formatarDia(linha.prazo) : 'Sem prazo'}</Valor>
-      </dl>
-      <div>
-        <span className={`${SELO} ${SITUACAO[linha.situacao].cor}`}>
-          {SITUACAO[linha.situacao].rotulo}
-        </span>
-        {linha.situacao === 'FORA_DO_RITMO' && (
-          <p className="mt-1 text-xs text-slate-600">
-            Andou {linha.andouPct}% do caminho em {linha.esperadoPct}% do prazo
+        {comSugestao && (
+          <p className="mt-1 text-sm font-semibold text-violet-900">
+            {tema.sugerida ? 'A IA sugere como prioridade' : 'A IA não sugere agora'}
           </p>
         )}
       </div>
+      {posicao !== null && total !== null && (
+        <div className="col-start-2 grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-3">
+          <ReguaCidades posicao={posicao} total={total} />
+          <p className="text-sm text-slate-600 tabular-nums">
+            <strong className="text-lg font-bold text-slate-900">{posicao}ª</strong> de {total}
+          </p>
+        </div>
+      )}
     </li>
   );
 };
 
-const OQueAIaFez: React.FC<{ acompanhamento: Acompanhamento }> = ({ acompanhamento }) => {
-  const { podeEditar } = useEstadoMetas();
-  const [erro, setErro] = useState<string | null>(null);
-  const feitos = acompanhamento.resumo?.feitos ?? [];
-  const colegiado = acompanhamento.itens.filter((i) => i.fase === 'COLEGIADO');
+/** Antes da escolha: os fatos primeiro. A sugestão da IA só aparece quando a prefeita pede. */
+const PontosPrincipais: React.FC<{ candidatas: CandidataPrioridade[]; onAbrir: () => void }> = ({
+  candidatas,
+  onAbrir,
+}) => {
+  const [comSugestao, setComSugestao] = useState(false);
+  const principais = assuntosPrincipais(candidatas).slice(0, TOTAL_NA_VISAO);
+  const outras = candidatas.filter((c) => c.sugerida && !principais.includes(c));
   return (
-    <>
-      {colegiado.length > 0 && (
-        <div className="border-t border-slate-200 pt-4">
-          <h3 className="text-sm font-semibold text-slate-900">Para o colegiado</h3>
-          <ul className="mt-1 space-y-1.5 text-sm text-slate-800">
-            {colegiado.map((i) => (
-              <li key={i.chave} className="flex flex-wrap items-center gap-3">
-                <span>
-                  <strong>{i.pastaSigla}</strong>, {i.assunto}
-                </span>
-                {podeEditar && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setErro(null);
-                      decidirCobranca(i.chave, 'VOLTAR').catch((falha) =>
-                        setErro(mensagemDeErro(falha))
-                      );
-                    }}
-                    className={LINK}
-                  >
-                    Desfazer
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-          <ErroAoSalvarMeta mensagem={erro} />
-        </div>
-      )}
-      <details className="border-t border-slate-200 pt-4">
-        <summary className="text-sm font-semibold text-teal-700 cursor-pointer">
-          O que a IA fez desde o resumo anterior
-        </summary>
-        {feitos.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-700">Nada precisou de cobrança.</p>
-        ) : (
-          <ul className="mt-2 space-y-1 text-sm text-slate-800">
-            {feitos.map((f) => (
-              <li key={`${f.chave}-${f.acao}-${f.em}`}>
-                {formatarDia(f.em)}, <strong>{f.pastaSigla}</strong>, {f.nome}: {FEITO[f.acao]}.
-              </li>
-            ))}
-          </ul>
-        )}
-      </details>
-    </>
+    <section className={`${CARTAO} space-y-3`}>
+      <Cabecalho
+        titulo="Pontos principais"
+        subtitulo="Os assuntos de maior nota, e o lugar de Joinville entre as cidades do mesmo porte"
+        acao="Decidir um por um"
+        aoClicar={onAbrir}
+      />
+      <ul className="divide-y divide-slate-200 border-t border-slate-200">
+        {[...principais, ...(comSugestao ? outras : [])].map((tema) => (
+          <Ponto key={tema.id} tema={tema} comSugestao={comSugestao} />
+        ))}
+      </ul>
+      <div className="border-t border-slate-200 pt-4">
+        <button
+          type="button"
+          aria-pressed={comSugestao}
+          onClick={() => setComSugestao((v) => !v)}
+          className={BOTAO_IA}
+        >
+          {comSugestao ? 'Esconder a sugestão da IA' : 'Ver a sugestão da IA'}
+        </button>
+      </div>
+    </section>
   );
 };
 
-/** Uma lista só: as sugeridas, as escolhidas ou, com o acompanhamento, as escolhidas e seu andamento. */
-export const Prioridades: React.FC<{ onAbrir: () => void }> = ({ onAbrir }) => {
+/** Uma lista só: os pontos principais, as escolhidas ou, com o acompanhamento, o placar delas. */
+export const Prioridades: React.FC<{
+  onAbrir: () => void;
+  onSelectPasta?: (sigla: string) => void;
+}> = ({ onAbrir, onSelectPasta }) => {
   const { implantacao, leitura } = useImplantacao();
   const acompanhamento = useAcompanhamento();
   const ano = anoImplantacao();
 
   if (acompanhamento?.resumo) {
     return (
-      <section className={`${CARTAO} space-y-2`}>
-        <Cabecalho
-          titulo={`Suas prioridades de ${acompanhamento.ciclo}`}
-          acao="Rever as escolhas"
-          aoClicar={onAbrir}
-        />
-        <ul className="divide-y divide-slate-200 border-t border-slate-200">
-          {acompanhamento.resumo.quadro.map((linha) => (
-            <Linha key={linha.id} linha={linha} />
-          ))}
-        </ul>
-        <OQueAIaFez acompanhamento={acompanhamento} />
-      </section>
+      <Placar
+        acompanhamento={acompanhamento}
+        resumo={acompanhamento.resumo}
+        onAbrir={onAbrir}
+        onSelectPasta={onSelectPasta}
+      />
     );
   }
 
@@ -213,20 +156,5 @@ export const Prioridades: React.FC<{ onAbrir: () => void }> = ({ onAbrir }) => {
     );
   }
 
-  const sugeridas = candidatas.filter((c) => c.sugerida);
-  return (
-    <section className={`${CARTAO} space-y-3`}>
-      <Cabecalho
-        titulo="Prioridades sugeridas"
-        subtitulo="Posição entre as cidades de 500 mil a 1 milhão de habitantes"
-        acao="Ver todos os assuntos"
-        aoClicar={onAbrir}
-      />
-      <ul className="divide-y divide-slate-200 border-t border-slate-200">
-        {sugeridas.map((tema) => (
-          <Sugerida key={tema.id} tema={tema} />
-        ))}
-      </ul>
-    </section>
-  );
+  return <PontosPrincipais candidatas={candidatas} onAbrir={onAbrir} />;
 };

@@ -20,7 +20,7 @@ export function fraseDoTema({ indicador, nota }: CandidataPrioridade): string | 
     }`;
   }
   if (nota?.medido == null) return null;
-  return `${comUnidade(nota.medido, nota.unidade)}${nota.ano ? `, em ${nota.ano}` : ''}.`;
+  return `${comUnidade(nota.medido, nota.unidade)}${nota.ano ? `, ${/^edição/i.test(nota.ano) ? 'na' : 'em'} ${nota.ano}` : ''}.`;
 }
 
 export function posicaoDoTema({ indicador, nota }: CandidataPrioridade): {
@@ -81,7 +81,7 @@ export function prioridadesParaIa(
   if (sugeridas.length === 0) return null;
   return {
     titulo: `Prioridades sugeridas para ${anoImplantacao()}`,
-    situacao: `São sugestões do sistema. A prefeita ainda não escolheu as prioridades de ${anoImplantacao()}: escolher é o primeiro passo dela.`,
+    situacao: `São sugestões do sistema. A prefeita ainda não escolheu as prioridades de ${anoImplantacao()}: escolher é o primeiro passo dela. A tela mostra antes os pontos principais, e estas sugestões só aparecem quando ela pede.`,
     itens: sugeridas.map((tema) => {
       const { posicao, total } = posicaoDoTema(tema);
       const lugar =

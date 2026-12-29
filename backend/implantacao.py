@@ -57,6 +57,10 @@ class ImplantacaoIn(_Contrato):
     # Versão lida pela tela. None cria; um número só grava se ninguém mudou antes.
     versao: int | None = Field(default=None, ge=1)
     prioridades: list[PrioridadeIn] = Field(max_length=20)
+    # O que a prefeita viu e não escolheu. None: a tela não informou, e fica como estava.
+    respostas: dict[str, Literal["NAO", "COLEGIADO"]] | None = Field(default=None, max_length=300)
+    # O que ela disse do método que ordena os assuntos. None: idem.
+    metodo: Literal["CONCORDA", "DISCUTIR"] | None = None
     consultarAntes: list[Caso] = Field(max_length=6)
     resumo: Resumo
 
@@ -129,25 +133,48 @@ def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
     }
 
 
-def _escolher_sugeridas(candidatas: list[dict[str, Any]]) -> set[str]:
-    """Maiores notas, uma por Pasta, só do que a Prefeitura controla e o cidadão percebe."""
-    escolhidas: dict[str, str] = {}
+def _impedimento(c: dict[str, Any]) -> str | None:
+    """Por que o assunto não pode ser sugerido, seja qual for a nota."""
+    nota = c["nota"]
+    if nota is None or nota["valor"] is None:
+        return "O assunto não tem nota."
+    if not nota["municipal"]:
+        return "A Prefeitura não controla este resultado."
+    if nota["classe"] == "Interno":
+        return "É um assunto interno: o cidadão não percebe direto."
+    # Quase tudo atendido é para manter; número antigo se confere antes de propor.
+    if c["congelado"] or nota["antiga"]:
+        return "O dado está desatualizado."
+    if nota["quaseAtendido"]:
+        return "Quase todos já são atendidos: é um assunto para manter."
+    # Sem indicador e forma de medir, a meta não anda.
+    if not c["indicador"]:
+        return "A biblioteca da Pasta ainda não tem o número deste assunto."
+    if not c["medicao"]:
+        return "Falta combinar com a Pasta como medir."
+    return None
+
+
+def _sugerir(candidatas: list[dict[str, Any]]) -> dict[str, tuple[bool, str]]:
+    """Maiores notas, uma por Pasta, só do que a Prefeitura controla e o cidadão percebe.
+
+    Diz também o porquê de cada assunto, que a tela mostra quando a prefeita pede a sugestão.
+    """
+    escolhidas: set[str] = set()
+    sugestoes = {}
     for c in candidatas:
-        nota = c["nota"]
-        if nota is None or nota["valor"] is None:
-            continue
-        if not nota["municipal"] or nota["classe"] == "Interno":
-            continue
-        # Quase tudo atendido é para manter; número antigo se confere antes de propor.
-        # Dado desatualizado não puxa ação, e sem indicador e forma de medir a meta não anda.
-        if c["congelado"] or not c["indicador"] or not c["medicao"]:
-            continue
-        if nota["quaseAtendido"] or nota["antiga"] or c["pastaSigla"] in escolhidas:
-            continue
-        escolhidas[c["pastaSigla"]] = c["id"]
-        if len(escolhidas) == TOTAL_SUGERIDAS:
-            break
-    return set(escolhidas.values())
+        motivo = _impedimento(c)
+        sugerida = False
+        if motivo is None and c["pastaSigla"] in escolhidas:
+            motivo = f"A Pasta {c['pastaSigla']} já tem um assunto com nota maior, e a regra é um por Pasta."
+        elif motivo is None and len(escolhidas) == TOTAL_SUGERIDAS:
+            motivo = f"Há {TOTAL_SUGERIDAS} assuntos com nota maior, de outras Pastas."
+        elif motivo is None:
+            sugerida = True
+            escolhidas.add(c["pastaSigla"])
+            motivo = "Está entre as cinco maiores notas, uma por Pasta, do que a Prefeitura controla."
+        sugestoes[c["id"]] = (sugerida, motivo)
+    return sugestoes
 
 
 @lru_cache(maxsize=8)
@@ -220,8 +247,11 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
         )
     for c in candidatas:
         c["congelado"] = bool(dado_congelado(c["id"]))
-    sugeridas = _escolher_sugeridas(candidatas)
-    return {c["id"]: {**c, "sugerida": c["id"] in sugeridas} for c in candidatas}
+    sugestoes = _sugerir(candidatas)
+    return {
+        c["id"]: {**c, "sugerida": sugestoes[c["id"]][0], "motivoSugestao": sugestoes[c["id"]][1]}
+        for c in candidatas
+    }
 
 
 def _termos(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str, Any] | None:
@@ -315,6 +345,8 @@ def _serializar(db: Session, cidade: str, ciclo: str, item: Implantacao | None) 
         "pesosNota": _ler_notas(ciclo).get("pesos"),
         "candidatas": list(listar_candidatas(ciclo).values()),
         "prioridades": [_situar(p, detalhes.get(p["metaId"])) for p in prioridades],
+        "respostas": (conteudo or {}).get("respostas") or {},
+        "metodo": (conteudo or {}).get("metodo"),
         "consultarAntes": conteudo["consultarAntes"] if conteudo else list(CASOS_PADRAO),
         "resumo": conteudo["resumo"] if conteudo else "SEGUNDA",
     }
@@ -365,7 +397,8 @@ def salvar_implantacao(
 ) -> dict[str, Any]:
     """Grava as escolhas da prefeita, sem perder o que as Pastas já responderam."""
     candidatas = listar_candidatas(ciclo)
-    desconhecidas = [p.id for p in dados.prioridades if p.id not in candidatas]
+    pedidas = [p.id for p in dados.prioridades]
+    desconhecidas = [i for i in [*pedidas, *(dados.respostas or {})] if i not in candidatas]
     if desconhecidas:
         raise HTTPException(status_code=422, detail=f"Prioridade desconhecida: {desconhecidas[0]}.")
     item = db.get(Implantacao, (cidade, ciclo))
@@ -373,12 +406,18 @@ def salvar_implantacao(
     novas = [c for p in dados.prioridades if p.id not in antes and (c := dado_congelado(p.id))]
     if novas:
         raise HTTPException(status_code=409, detail=aviso_congelado(novas[0]))
+    respostas = dados.respostas
+    if respostas is None:
+        respostas = (item.conteudo.get("respostas") or {}) if item else {}
     vazia = {"enviados": None, "enviadaEm": None, "resposta": None}
     conteudo = {
         "prioridades": [
             {**vazia, **antes.get(p.id, {}), **p.model_dump(), "medicao": p.medicao or None}
             for p in dados.prioridades
         ],
+        # Assunto escolhido deixa de ser recusado.
+        "respostas": {i: r for i, r in respostas.items() if i not in pedidas},
+        "metodo": dados.metodo or (item.conteudo.get("metodo") if item else None),
         "consultarAntes": dados.consultarAntes,
         "resumo": dados.resumo,
     }
