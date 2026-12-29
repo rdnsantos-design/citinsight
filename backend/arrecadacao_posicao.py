@@ -226,6 +226,81 @@ def principal(m: Mensal = Depends(obter_mensal), tributo: Tributo = "ISS") -> di
     }
 
 
+# Piloto da pesquisa ISS-04D: seis serviços em seis cidades. Nenhuma combinação tem todos os dados.
+PILOTO = {"servicos": 6, "cidades": 6, "combinacoes": 36, "prontas": 0}
+
+
+def _leituras(m: Mensal) -> list[dict[str, Any]]:
+    """As leituras do ISS lado a lado: o que se observa, o que é aproximação e o que ninguém publica."""
+    consulta, dados = m.consulta, m.consulta.dados
+    ano = dados.anos[-1]
+    economia = ler(CAMINHO_ECONOMIA)["cidades"]
+    setores = ler(CAMINHO_SETORES)
+    ano_empresas, ano_pib = setores["ano_setores"], setores["ano_pib"]
+
+    def por_empresa(c: str) -> float | None:
+        receita = dados.valor(c, ano_empresas, "ISS", "liquida")
+        empresas = economia.get(c, {}).get(str(ano_empresas), {}).get("estabelecimentos")
+        return None if receita is None or not empresas else receita / empresas
+
+    def servicos_por_habitante(c: str) -> float | None:
+        valor = setores["cidades"].get(c, {}).get("valor_adicionado", {}).get("servicos_privados")
+        return None if valor is None else valor / dados.populacao[c][dados.ano_populacao(ano_pib)]
+
+    def linha(id_: str, nome: str, situacao: str, nota: str, medida: Any = None) -> dict[str, Any]:
+        """Sem medida, o valor vai nulo: a tela escreve o motivo, e nunca zero."""
+        ano_, comparacao = medida or (None, {"valor": None, "mediana": None, "posicao": None, "n": 0})
+        return {
+            "id": id_,
+            "nome": nome,
+            "situacao": situacao,
+            "nota": nota,
+            "ano": ano_,
+            "N": len(consulta.grupo),
+            **{k: comparacao.get(k) for k in ("valor", "mediana", "posicao", "ordem", "n")},
+        }
+
+    ordem_empresa = MEDIDAS["iss_estabelecimento"].ordem
+    return [
+        linha(
+            "observada",
+            "Receita observada, por habitante",
+            "pronto",
+            "O que entrou de ISS, como declarado ao Tesouro. Inclui multa, juros e dívida ativa.",
+            (ano, _comparar(consulta, lambda c: dados.por_habitante(c, ano, "ISS", "liquida"))),
+        ),
+        linha(
+            "base_economica",
+            "Tamanho da economia de serviços, por habitante",
+            "aproximado",
+            "Valor produzido pelos serviços privados, do IBGE. Não é a base do imposto.",
+            (ano_pib, _comparar(consulta, servicos_por_habitante)),
+        ),
+        linha(
+            "por_registrada",
+            "Receita por empresa registrada",
+            "aproximado",
+            "Conta empresas abertas de todos os setores, e não quem paga ISS.",
+            (ano_empresas, _comparar(consulta, por_empresa, ordem=ordem_empresa)),
+        ),
+        linha("por_pagador", "Receita por empresa que paga ISS", "falta", REQUISITOS["pagadores"] + "."),
+        linha("base", "Base do imposto declarada", "falta", REQUISITOS["base"] + "."),
+        linha(
+            "realizacao",
+            "Parte do imposto devido que foi paga",
+            "falta",
+            "Precisa do imposto devido e do pago, do mesmo mês e do mesmo serviço.",
+        ),
+        linha(
+            "igualada",
+            "Receita com a mesma regra para todas as cidades",
+            "falta",
+            "Precisa da lei da época, da base, do devido e do pago. Dividir o total por uma alíquota "
+            "daria um número falso.",
+        ),
+    ]
+
+
 @router.get("/condicoes-iguais")
 def condicoes_iguais(m: Mensal = Depends(obter_mensal)) -> dict[str, Any]:
     """O que já existe e o que falta para comparar o ISS com a mesma regra em todas as cidades.
@@ -288,8 +363,15 @@ def condicoes_iguais(m: Mensal = Depends(obter_mensal)) -> dict[str, Any]:
             {"id": id_, "nome": nome, "estado": situacao[id_][0], "n": situacao[id_][1], "nota": situacao[id_][2]}
             for id_, nome in REQUISITOS.items()
         ],
+        "leituras": _leituras(m),
+        "piloto": PILOTO,
         "regras_que_mudaram_depois": mudancas,
-        "fontes": [*_fontes(CAMINHO_ALIQUOTAS), *(f for f in _fontes(CAMINHO_MENSAL) if "Matriz" in f["fonte"])],
+        "fontes": [
+            _fonte(consulta.dados),
+            *_fontes(CAMINHO_ALIQUOTAS),
+            *(f for f in _fontes(CAMINHO_MENSAL) if "Matriz" in f["fonte"]),
+            *_fontes(CAMINHO_ECONOMIA),
+        ],
     }
 
 

@@ -20,7 +20,7 @@ O propósito do módulo está na [Cláusula Pétrea CP-01 v1.0](CitInsight_Arrec
 | `backend/services/clausula_cp01.py` | Confere cada caso e recusa mudança de situação sem evidência, busca de dados sem critério, plano sem causa confirmada e ganho estimado |
 | `backend/arrecadacao_investigacoes.py` | Só mostra caso que passa na conferência; a melhoria do trabalho da Prefeitura vem primeiro |
 | `backend/services/assistant.py` | Envia a diretriz à IA em toda pergunta da SEFAZ ou sobre arrecadação, e devolve a versão no campo `diretriz` |
-| Tela Investigações | Mostra a finalidade do caso, o que já se sabe, por que a comparação em condições iguais ainda não existe e onde buscar o dado |
+| Tela Oportunidades | Mostra a finalidade do caso, o que já se sabe, por que a comparação em condições iguais ainda não existe e onde buscar o dado |
 
 ## Contrato de cada caso
 
@@ -53,7 +53,11 @@ Registradas, sem mudança no site. A decisão é do responsável pelo projeto.
 | Mediana | Dos 32 pares, sem Joinville | Das outras cidades, sem a avaliada, em todo o módulo | **Resolvida em 28/12/2026**, com o aceite do responsável. Mudam as medianas, e não as posições |
 | Cidades com o imposto principal conferido | 31 de 33, sem Niterói e Belford Roxo | 32 de 33, sem Belford Roxo | Mantido o site: em Niterói, a soma dos meses de 2025 bate com a declaração anual |
 | ISS por empresa no quadrante de cima à esquerda | "Cenário desejável" | "É o lado que uma cidade procura", seguido do que falta para afirmar isso | Mantido o aviso: a contagem é de empresas registradas, e não de pagadores |
-| Matriz de oportunidades | Tela própria na especificação v1.7 | A ficha da cidade abre o caso em Investigações; meta e cobrança só em Gestão | Mantido o site, com o aceite do responsável: não repetir |
+| Matriz de oportunidades | Tela própria na especificação v1.7 e entrada do módulo na ISS05E | O resumo dos casos virou a matriz e a primeira tela; meta e cobrança seguem só em Gestão | **Resolvida em 29/12/2026**, a pedido do responsável, sem criar tela repetida |
+| Evidência das hipóteses ISS-H02 a H06 | E1, pelo sinal em documento | E0, menos ISS-H02a, que tem comparação de respostas | Documento de outra cidade não é sinal em Joinville |
+| Alíquotas na equalização (ISS05E) | Nenhuma alíquota obtida | 22 das 33 cidades têm alíquota no cadastro nacional | As duas valem: o cadastro mostra a alíquota de hoje, sem prova da lei do período |
+| Respostas de São Paulo no questionário | Somadas às das outras cidades | À parte quando o texto ou as opções são outros | Mudam as contagens de plano de tecnologia, compras e prescrição |
+| Limites de alerta de queda de notas (6 meses, 50%) | Propostos | Fora do sistema | Sem homologação da SEFAZ |
 | Alíquotas de ISS | 333 códigos, 20 cidades: 128 abaixo, 205 iguais, nenhuma acima | 199 serviços, 22 cidades: 86 abaixo, 113 na mediana, nenhuma acima | Listas diferentes, com a mesma conclusão |
 | Matriz com 13 estados e nova ligação com OKR | Proposta na especificação v1.2 | Quatro situações; metas só em Gestão | Mantido o site: não repetir Gestão |
 | Meta com evidência E0 ou E1 | Plano e OKR só com evidência suficiente | O botão cria meta **de investigação**, que a pessoa confirma | Mantido: a meta é descobrir a causa, e não executar uma solução |

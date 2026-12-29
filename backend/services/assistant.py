@@ -105,9 +105,34 @@ PROMPT_INVESTIGACOES = (
     "que a equipe escreveu, e lembre que falta comparar custo, risco e prazo antes de decidir a ação. Aí "
     "não fale em meta de investigação: o único botão do caso é 'Preparar meta de melhoria'. Em "
     "'descartado', diga por que saiu e não proponha meta nem ação.\n"
+    "- Caso com 'parte_de' é uma linha de investigação dentro de outro caso: não some os dois nem conte "
+    "como problemas separados.\n"
+    "- 'praticas_declaradas' é o que a cidade respondeu sobre aquele ano: diga 'declarou' e o ano. Resposta "
+    "'Não' em 2024 não prova que a prática falta hoje, e 'Sim' não prova que funciona.\n"
+    "- Quem respondeu foi a Prefeitura, e não a Pasta. Repita a resposta como ela é, sem completar: 'Não' "
+    "é não ter a rotina, nem à mão nem por sistema.\n"
+    "- Só chame de indício a explicação com 'apoio' igual a 'tem_indicio'. As de 'sem_dado' são hipóteses.\n"
+    "- 'praticas_documentadas' é documento de cidade: diga o tipo (plano, norma, caso) e o 'limite'. Plano "
+    "ou norma não prova execução nem resultado. Só cite as que estão no caso.\n"
+    "- 'refuta' é o que faria descartar o caso, e 'medida' é como acompanhar. Use quando perguntarem como "
+    "saber se é verdade ou como medir.\n"
+    "- Não sugira comprar sistema: primeiro é preciso confirmar o que a Prefeitura já faz.\n"
     "- Se 'okrs_ativos' já tiver a meta do caso, diga em que pé ela está e não proponha criar outra.\n"
     "- Falta de dado aqui não prova nada: não diga que a Prefeitura não tem o dado nem negue o que ele "
     "mostraria. Diga que não há como saber com a base atual."
+)
+
+PROMPT_GOVERNANCA_TI = (
+    "\n\nGovernança de tecnologia (campo 'governanca_ti' do contexto): fichas a confirmar, feitas com o que "
+    "a Prefeitura declarou aos Tribunais de Contas sobre 2024 e com documentos mais novos. Use só se a "
+    "pergunta for desse assunto.\n"
+    "- Diga 'declarou' e o ano. Nunca afirme que a prática falta hoje: diga o 'proximo_passo' para confirmar.\n"
+    "- Se perguntarem o que fazer, o primeiro passo é confirmar o que mudou desde 2024. Não mande criar, "
+    "formalizar ou implantar algo que pode já existir. Se perguntarem se a cidade está atrasada, diga em que "
+    "a resposta dela foi diferente e que isso não basta para concluir.\n"
+    "- 'depois_de_2024' pode mudar a resposta antiga: cite junto, com o 'limite'.\n"
+    "- Não dê nota, não some respostas e não ligue tecnologia a ganho de arrecadação.\n"
+    "- Não sugira comprar sistema. O que é do IPREVILLE não vale para a Prefeitura toda."
 )
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -767,6 +792,7 @@ def _montar_system_prompt(
     semaforo_contexto: list[dict[str, Any]] | None = None,
     cobrancas_contexto: list[str] | None = None,
     com_investigacoes: bool = False,
+    com_governanca_ti: bool = False,
     com_arrecadacao: bool = False,
 ) -> str:
     base = (
@@ -781,6 +807,8 @@ def _montar_system_prompt(
         base += DIRETRIZ_IA + DIRETRIZ_CP03
     if com_investigacoes:
         base += PROMPT_INVESTIGACOES
+    if com_governanca_ti:
+        base += PROMPT_GOVERNANCA_TI
     if prioridades_contexto:
         base += _formatar_bloco_prioridades_prompt(prioridades_contexto, pasta_sigla)
     if okrs_contexto or comparativo_contexto:
@@ -952,6 +980,7 @@ def _chamar_gemini(
                             comparativo_contexto=comparativo_contexto,
                             com_biblioteca=bool(contexto.get("biblioteca")),
                             com_investigacoes=bool(contexto.get("investigacoes_arrecadacao")),
+                            com_governanca_ti=bool(contexto.get("governanca_ti")),
                             com_arrecadacao=bool(contexto.get("diretriz_arrecadacao")),
                             semaforo_contexto=semaforo_contexto,
                             cobrancas_contexto=cobrancas_contexto,
@@ -1346,6 +1375,7 @@ def responder_pergunta_assistente(
     historico: list[dict[str, Any]] | None = None,
     cobrancas_contexto: list[str] | None = None,
     investigacoes: dict[str, Any] | None = None,
+    governanca_ti: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Processa pergunta livre com LLM (quando configurado) ou fallback determinístico seguro."""
     pergunta_limpa = pergunta.strip()
@@ -1381,6 +1411,9 @@ def responder_pergunta_assistente(
     if investigacoes:
         contexto["investigacoes_arrecadacao"] = investigacoes
         _anexar_fontes_unicas(fontes_contexto, ["Contas oficiais de arrecadação (Tesouro Nacional)"])
+
+    if governanca_ti:
+        contexto["governanca_ti"] = governanca_ti
 
     if ibge_limpo == MUNICIPIO_IBGE_JOINVILLE and "igma" in _normalizar_texto(pergunta_limpa):
         contexto["indicadores_igma"] = indicadores_igma_para_contexto()

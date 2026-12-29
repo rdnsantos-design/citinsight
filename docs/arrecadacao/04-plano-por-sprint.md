@@ -66,6 +66,10 @@ Pedido de Rodrigo na rodada v1.8, com as cláusulas CP-02 e CP-03. Só leitura, 
 - **Condições iguais:** a conta e a conferência do arquivo estão prontas e testadas com números inventados. A tela mostra só o que falta, porque nenhuma cidade tem o dado.
 - **Próximo passo, quando houver dado:** totais de base, devido, pago e pagadores por serviço, mês e regime, sem contribuinte; lei de 2025 conferida; escolha da alíquota de referência e da cobertura mínima (95% é proposta).
 
+## Rodada ISS05E (29/12/2026)
+
+A matriz de oportunidades virou a primeira tela, o caso do ISS ganhou seis perguntas de trabalho, e entraram as práticas declaradas, a governança de tecnologia, as leituras do ISS e o conector da NFS-e, desligado. Matriz de conformidade, decisões e pendências em [09](09-iss05e.md).
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |

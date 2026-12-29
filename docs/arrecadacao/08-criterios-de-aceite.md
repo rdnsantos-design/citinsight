@@ -156,7 +156,7 @@ CP-01: CONFORME. Finalidade P0; a evidência dos casos não mudou (E0 a E1). A m
 - [x] Caso descartado reabre com informação nova, e nenhum registro se perde.
 - [x] Com a causa confirmada, a meta sugerida passa a ser de melhoria, e a pessoa escreve o objetivo.
 - [x] O achado fica gravado com a cidade e não aparece em outra (CP-02).
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 CP-01: CONFORME. Finalidade P0. Nenhum caso mudou de evidência nesta entrega: só o registro da equipe muda. Causa confirmada leva a comparar alternativas (custo, risco e prazo), e não a um plano pronto. O sistema confere os campos; se a causa é verdadeira, responde quem conferiu. Falta identificar a pessoa que registra, o que depende do login. CP-02: PARCIAL, o achado fica preso à cidade, mas a permissão por cidade depende do login. CP-03: NÃO APLICÁVEL, a entrega não compara nem ordena cidades.
 
@@ -174,3 +174,19 @@ CP-01: CONFORME. Finalidade P0. Nenhum caso mudou de evidência nesta entrega: s
 - [x] PR aprovado por Rodrigo e conferido no site depois de publicado (28/12/2026).
 
 CP-01: CONFORME. Finalidade: a matriz e a separação do imposto são P1, complementares; o caso do ISS segue P0. Evidência E1. CP-02: PARCIAL, falta separar dados e permissões por cidade. CP-03: CONFORME no que tem dado público; os modos com pagadores e com regras iguais estão BLOQUEADOS por falta de dado.
+
+## Rodada ISS05E: oportunidades, práticas e tecnologia
+
+- [x] Com Joinville, o módulo abre na matriz de oportunidades. Com outra cidade, abre no Resumo.
+- [x] Cada linha da matriz diz o que se vê, com quem aprender, o que fazer agora e em que pé está a meta.
+- [x] As seis perguntas novas do ISS ficam dentro do caso do ISS. ISS-H02a fica dentro de ISS-H02, e os resultados não se somam.
+- [x] Cada pergunta tem o que a descartaria, como acompanhar e o que falta. Nenhuma promete ganho nem afirma causa.
+- [x] As leituras do ISS ficam lado a lado, e a que não tem dado mostra o motivo, nunca zero.
+- [x] Respostas aos Tribunais de Contas aparecem literais, com cidades, cobertura e ano. Opções diferentes não são somadas.
+- [x] Sem resposta da cidade, não há comparação, e o silêncio nunca vira "Não".
+- [x] As fichas de tecnologia não falam de receita e só geram meta de investigação, que a pessoa confirma.
+- [x] O conector da NFS-e só lê, fica desligado sem certificado e marca resposta simulada como simulada.
+- [x] Nenhuma ficha de Joinville aparece em outra cidade.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: CONFORME. Finalidade P0. ISS-H02a é E1, porque há comparação de respostas; as outras cinco são E0. Todas levam a buscar dados. CP-02: PARCIAL, faltam permissões por cidade (login) e fichas para outras cidades. CP-03: CONFORME, sem nota única e sem posição nas práticas; a comparação em condições iguais segue BLOQUEADA, com 0 de 36 combinações prontas. Detalhes em [09](09-iss05e.md).

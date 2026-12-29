@@ -230,6 +230,8 @@ export interface ReceitaMensal {
   /** Nulo quando a cidade não enviou nenhum mês ao Tesouro. */
   ultimo_mes: { ano: number; mes: number } | null;
   confere_com_anual?: boolean;
+  /** Fatos de 2026 que mudam a leitura do mês. Vazio nas cidades sem levantamento. */
+  eventos?: { inicio: string; fim: string | null; texto: string; fonte: string; url: string }[];
   ano_conferido?: number;
   meses?: { mes: number; atual: number | null; anterior: number | null }[];
   /** Até o último mês enviado pela cidade. */
@@ -472,11 +474,84 @@ export interface CasoArrecadacao {
     url?: string;
   }[];
   cuidado?: string;
+  /** Campos da rodada ISS05E. Ausentes enquanto o servidor publicado for anterior. */
+  codigo?: string;
+  /** Caso de que este é uma linha de investigação: os dois nunca se somam. */
+  parte_de?: string;
+  sinal?: string | null;
+  /** O que faria descartar o caso. */
+  refuta?: string;
+  /** Como acompanhar. */
+  medida?: string;
+  cidades_estudo?: string[];
+  praticas_declaradas?: PerguntaDeclarada[];
+  praticas_documentadas?: PraticaDocumentada[];
   meta: { objetivo: string; resultados: string[] } | null;
   /** Do mais novo ao mais antigo. Ausente enquanto o servidor publicado for anterior. */
   achados?: AchadoCaso[];
   /** Ausente enquanto o servidor publicado for anterior à cláusula. */
   cp01?: ContratoCp01;
+}
+
+/** Resposta da cidade a um Tribunal de Contas, ao lado das outras do grupo. Não é auditoria. */
+export interface PerguntaDeclarada {
+  codigo: string;
+  dimensao: 'fiscal' | 'ti';
+  nome: string;
+  pergunta: string;
+  /** Nula quando a cidade não respondeu: nunca vira "Não". */
+  resposta: string | null;
+  outras: { resposta: string; cidades: string[] }[];
+  n: number;
+  N: number;
+  diferente: boolean | null;
+  /** Cidades paulistas que responderam a outro texto ou a outras opções: nunca somadas. */
+  parecida: {
+    pergunta: string;
+    outras: { resposta: string; cidades: string[] }[];
+  } | null;
+  estado: { uf: string; n: number; N: number; contagem: Record<string, number> } | null;
+}
+
+export interface PraticaDocumentada {
+  id: string;
+  data: string | null;
+  tipo: string;
+  texto: string;
+  limite: string;
+  url: string;
+  conferido_na_fonte: boolean;
+  cidade: CidadeResumida;
+}
+
+export interface FichaTecnologia {
+  id: string;
+  titulo: string;
+  perguntas: string[];
+  pasta_sugerida: string;
+  situacao: 'A_CONFIRMAR' | 'CONFERIR_HOJE' | 'FALTA_DADO';
+  depois_de_2024: string | null;
+  limite: string;
+  fontes: { fonte: string; url: string }[];
+  proximo_passo: string;
+  medida: string;
+  refuta: string;
+  meta: { objetivo: string; resultados: string[] };
+}
+
+export interface PraticasDeclaradas {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  ano: number;
+  aviso: string;
+  cidades_com_resposta: number;
+  N: number;
+  sem_resposta: string[];
+  /** Código IBGE e nome das cidades do grupo. */
+  nomes: Record<string, string>;
+  perguntas: PerguntaDeclarada[];
+  fichas: FichaTecnologia[];
+  fontes: FonteReceita[];
 }
 
 export interface AliquotasARever {
@@ -520,6 +595,18 @@ export interface Investigacoes {
   aliquotas_a_rever: AliquotasARever | null;
   /** Ausente enquanto o servidor publicado for anterior. */
   simples_nacional?: SimplesNacional | null;
+  cidades_em_estudo?: {
+    ano: number;
+    aviso: string;
+    cidades: (CidadeResumida & {
+      iss_por_habitante: number | null;
+      principal_por_habitante: number | null;
+      rotina_de_queda: string | null;
+    })[];
+  } | null;
+  /** Ano do questionário e nome das cidades do grupo, para ler as respostas declaradas. */
+  ano_das_respostas?: number;
+  nomes?: Record<string, string>;
   /** Há registro da equipe, e falta o código para ler. */
   achados_ocultos?: boolean;
   fontes: FonteReceita[];
@@ -595,6 +682,21 @@ export interface CondicoesIguais {
     n: number;
     nota: string;
   }[];
+  /** Leituras do ISS lado a lado. Ausente enquanto o servidor publicado for anterior. */
+  leituras?: {
+    id: string;
+    nome: string;
+    situacao: 'pronto' | 'aproximado' | 'falta';
+    nota: string;
+    ano: number | null;
+    valor: number | null;
+    mediana: number | null;
+    posicao: number | null;
+    ordem: 'maior' | 'menor' | null;
+    n: number;
+    N: number;
+  }[];
+  piloto?: { servicos: number; cidades: number; combinacoes: number; prontas: number };
   regras_que_mudaram_depois: {
     desde: string;
     ato: string | null;

@@ -1,0 +1,158 @@
+{
+ "consultado_em": "2026-12-28",
+ "praticas": [
+  {
+   "id": "SOR-2026",
+   "cidade": "3552205",
+   "data": "2026",
+   "tipo": "PLANO",
+   "texto": "Previu para 2026 ligar os sistemas à nota de serviço nacional, rever benefícios fiscais e completar o quadro de servidores.",
+   "limite": "É plano: não mostra se foi feito nem quanto rendeu.",
+   "url": "https://informacoeslai.sorocaba.sp.gov.br/wp-content/anexos/SEF/Transparencia/01%20-%20Informacoes%20de%20Prestacoes%20de%20Contas%20-%20Lei%20de%20Responsabilidade%20Fiscal/Programacao%20Financeira/2026/PROGRAMA%C3%87%C3%83O%20FINANCEIRA%202026.pdf",
+   "casos": [
+    "iss"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SOR-2025",
+   "cidade": "3552205",
+   "data": "2025-01",
+   "tipo": "PLANO",
+   "texto": "Previu conferir declarações do Simples corrigidas para menos, avisar quem tem ISS em aberto, acompanhar a declaração dos bancos e rever quem paga valor fixo.",
+   "limite": "É plano: não mostra se foi feito nem quanto rendeu.",
+   "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2025/01/noticias.sorocaba.sp.gov.br-3642-27-de-janeiro-de-2025.pdf#page=4",
+   "casos": [
+    "iss_malha",
+    "iss_cobranca",
+    "iss_bancos",
+    "iss_enquadramento"
+   ],
+   "conferido_na_fonte": false
+  },
+  {
+   "id": "SBC-2024",
+   "cidade": "3548708",
+   "data": "2024-10",
+   "tipo": "CASO",
+   "texto": "Publicou um caso em que comparou notas com a declaração do Simples e chamou a empresa a regularizar.",
+   "limite": "Um caso não mostra quantas empresas são conferidas nem o resultado.",
+   "url": "https://www.saobernardo.sp.gov.br/documents/10181/1812128/NM%2B2478%2Bde%2B04.10.2024%2B-%2BConteu%CC%81do%2BIntegral.pdf/e550ff10-10c0-cddc-f7a4-64217c122cd3#page=18",
+   "casos": [
+    "iss_malha",
+    "iss_orientacao"
+   ],
+   "conferido_na_fonte": false
+  },
+  {
+   "id": "SJC-2020",
+   "cidade": "3549904",
+   "data": "2020",
+   "tipo": "NORMA",
+   "texto": "Decreto permite avisar a pequena empresa do Simples antes de fiscalizar, para que ela mesma corrija.",
+   "limite": "É a regra de 2020. Falta conferir se vale hoje e se é usada.",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Decretos/2020/DE_2020_00018561.pdf#page=3",
+   "casos": [
+    "iss_orientacao"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SJC-2019",
+   "cidade": "3549904",
+   "data": "2019",
+   "tipo": "NORMA",
+   "texto": "Decreto criou a declaração eletrônica de serviços dos bancos.",
+   "limite": "É a regra de 2019, já alterada. Não mostra resultado.",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Decretos/2019/DE_2019_00018311.pdf",
+   "casos": [
+    "iss_bancos"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CON-2020",
+   "cidade": "3118601",
+   "data": "2020",
+   "tipo": "NORMA",
+   "texto": "Decreto prevê acompanhar o comportamento de grupos de contribuintes e cruzar dados por computador antes de fiscalizar.",
+   "limite": "A regra não prova que a rotina funciona. A cidade trocou o sistema de notas em janeiro de 2026.",
+   "url": "https://legislacao.contagem.mg.gov.br/legislacao/view/180355",
+   "casos": [
+    "iss_queda_notas",
+    "iss_malha"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CON-2021",
+   "cidade": "3118601",
+   "data": "2021",
+   "tipo": "CONTRATO",
+   "texto": "Exigiu, em edital, sistema que ligue notas, pagamentos e declarações do Simples.",
+   "limite": "É exigência de compra: não prova que o sistema foi entregue ou usado.",
+   "url": "https://consultapublica.contagem.mg.gov.br/storage/anexos/3TN24ORu6lqC2g764ZYsWZXID33bMpLCwl17EIHD.pdf",
+   "casos": [
+    "iss_malha",
+    "iss_queda_notas"
+   ],
+   "conferido_na_fonte": false
+  },
+  {
+   "id": "JOI-UFT",
+   "cidade": "4209102",
+   "data": "2026-11",
+   "tipo": "PAGINA",
+   "texto": "A Unidade de Fiscalização de Tributos da SEFAZ já responde por lançar imposto e fiscalizar.",
+   "limite": "A página descreve a função, e não a rotina.",
+   "url": "https://www.joinville.sc.gov.br/institucional/sefaz/uft/",
+   "casos": [
+    "iss_malha",
+    "iss_queda_notas",
+    "iss_enquadramento"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "JOI-UGA",
+   "cidade": "4209102",
+   "data": "2026-11",
+   "tipo": "PAGINA",
+   "texto": "A Unidade de Gestão da Arrecadação da SEFAZ já responde por cobrança, dívida ativa e atendimento.",
+   "limite": "A página descreve a função, e não a rotina.",
+   "url": "https://www.joinville.sc.gov.br/institucional/sefaz/uga-sefaz/",
+   "casos": [
+    "iss_cobranca",
+    "iss_orientacao"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "JOI-DIF",
+   "cidade": "4209102",
+   "data": "2018",
+   "tipo": "NORMA",
+   "texto": "Joinville já tem em lei a Declaração de Instituições Financeiras, mensal, com as contas do banco.",
+   "limite": "A lei não mostra quantos bancos entregam nem se a declaração é conferida.",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/41511a23d4a4903572f1ca1cb5cb5112.pdf#page=31",
+   "casos": [
+    "iss_bancos"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "JOI-DADOS",
+   "cidade": "4209102",
+   "data": "2026-06",
+   "tipo": "DECLARACAO",
+   "texto": "Em resposta pública a empresas, a SEFAZ disse ter notas, cadastro, dívida, parcelamentos e declarações do Simples.",
+   "limite": "Não diz se os dados já são cruzados, e não autoriza o uso deles aqui.",
+   "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2026/06/Esclarecimento-de-duvidas-Consulta-para-Compra-Publica-de-Solucoes-Inovadoras-2026.pdf#page=2",
+   "casos": [
+    "iss",
+    "iss_malha"
+   ],
+   "conferido_na_fonte": true
+  }
+ ]
+}

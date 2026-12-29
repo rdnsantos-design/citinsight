@@ -257,11 +257,11 @@ class TestConformidade(unittest.TestCase):
 class TestCp01NaApi(TestArrecadacaoApi):
     def test_casos_publicados_cumprem_a_clausula(self) -> None:
         dados = self._get("investigacoes")
-        self.assertEqual((dados["diretriz"], len(dados["casos"])), (IDENTIFICACAO, 7))
+        self.assertEqual((dados["diretriz"], len(dados["casos"])), (IDENTIFICACAO, 13))
         # P0 na frente, política tributária depois, descartado no fim.
         self.assertEqual(
             [c["cp01"]["finalidade"] for c in dados["casos"]],
-            ["P0", "P0", "P0", "P0", "HABILITADORA", "P2", "HABILITADORA"],
+            ["P0"] * 10 + ["HABILITADORA", "P2", "HABILITADORA"],
         )
         for caso in dados["casos"]:
             with self.subTest(caso["id"]):

@@ -13,13 +13,14 @@ import { BaseArrecadacaoSecao } from '../components/arrecadacao/BaseArrecadacao'
 import { EconomiaArrecadacao } from '../components/arrecadacao/EconomiaArrecadacao';
 import { EvolucaoArrecadacao } from '../components/arrecadacao/EvolucaoArrecadacao';
 import { InvestigacoesArrecadacao } from '../components/arrecadacao/InvestigacoesArrecadacao';
+import { PraticasArrecadacao } from '../components/arrecadacao/PraticasArrecadacao';
 import { MensalArrecadacao } from '../components/arrecadacao/MensalArrecadacao';
 import { QualidadeArrecadacao } from '../components/arrecadacao/QualidadeArrecadacao';
 import { ResumoArrecadacao } from '../components/arrecadacao/ResumoArrecadacao';
 import { PosicaoEstrategica } from '../components/arrecadacao/PosicaoEstrategica';
 import { PrincipalArrecadacao } from '../components/arrecadacao/PrincipalArrecadacao';
 import { PRIMEIRO_ANO_TAXAS, TaxasArrecadacao } from '../components/arrecadacao/TaxasArrecadacao';
-import { CARTAO, SemResposta, Selecao } from '../components/arrecadacao/comuns';
+import { CARTAO, CIDADE_COM_CASOS, SemResposta, Selecao } from '../components/arrecadacao/comuns';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import {
   useArrecadacao,
@@ -40,14 +41,21 @@ type Aba =
   | 'qualidade';
 
 const ABAS: { id: Aba; label: string }[] = [
+  { id: 'investigacoes', label: 'Oportunidades' },
   { id: 'resumo', label: 'Resumo' },
   { id: 'mensal', label: 'Mês a mês' },
   { id: 'evolucao', label: 'Evolução' },
   { id: 'comparar', label: 'Comparar' },
   { id: 'economia', label: 'Economia' },
   { id: 'aliquotas', label: 'Alíquotas' },
-  { id: 'investigacoes', label: 'Investigações' },
   { id: 'qualidade', label: 'Fontes e qualidade' },
+];
+type Oportunidade = 'casos' | 'fiscal' | 'ti';
+
+const OPORTUNIDADES: { id: Oportunidade; nome: string }[] = [
+  { id: 'casos', nome: 'Oportunidades de arrecadação' },
+  { id: 'fiscal', nome: 'Como as cidades cobram' },
+  { id: 'ti', nome: 'Governança de tecnologia' },
 ];
 type Comparacao = 'lista' | 'posicao' | 'principal';
 
@@ -72,7 +80,7 @@ function classeBotao(ativo: boolean): string {
 }
 
 export interface ArrecadacaoViewProps {
-  /** Caso que já abre em Investigações. Sem ele, a tela começa no Resumo. */
+  /** Caso que já abre em Oportunidades. */
   casoInicial: string | null;
   onAbrirMetas: (pastaSigla: string) => void;
 }
@@ -104,6 +112,7 @@ const Painel: React.FC<
   const [base, setBase] = useState<BaseValor>('liquida');
   const [tributo, setTributo] = useState<Tributo>('TOTAL_IMPOSTOS_TAXAS');
 
+  const [oportunidade, setOportunidade] = useState<Oportunidade>('casos');
   const [comparacao, setComparacao] = useState<Comparacao>('lista');
 
   const { popMin, popMax, valida } = limitesDaFaixa(grupo);
@@ -233,7 +242,13 @@ const Painel: React.FC<
             </div>
           )}
           {aba === 'comparar' && comparacao === 'posicao' && (
-            <PosicaoEstrategica filtros={filtros} onAbrirCaso={onAbrirCaso} />
+            <PosicaoEstrategica
+              filtros={filtros}
+              onAbrirCaso={(caso) => {
+                setOportunidade('casos');
+                onAbrirCaso(caso);
+              }}
+            />
           )}
           {aba === 'comparar' && comparacao === 'principal' && (
             <PrincipalArrecadacao
@@ -258,6 +273,33 @@ const Painel: React.FC<
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
           {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
           {aba === 'investigacoes' && (
+            <div
+              className="print:hidden flex flex-wrap gap-1.5"
+              role="group"
+              aria-label="O que ver em Oportunidades"
+            >
+              {OPORTUNIDADES.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  aria-pressed={oportunidade === o.id}
+                  onClick={() => setOportunidade(o.id)}
+                  className={classeBotao(oportunidade === o.id)}
+                >
+                  {o.nome}
+                </button>
+              ))}
+            </div>
+          )}
+          {aba === 'investigacoes' && oportunidade !== 'casos' && (
+            <PraticasArrecadacao
+              key={oportunidade}
+              filtros={filtros}
+              dimensao={oportunidade}
+              onAbrirMetas={onAbrirMetas}
+            />
+          )}
+          {aba === 'investigacoes' && oportunidade === 'casos' && (
             <InvestigacoesArrecadacao
               filtros={filtros}
               casoInicial={casoInicial}
@@ -272,8 +314,11 @@ const Painel: React.FC<
 };
 
 export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({ casoInicial, onAbrirMetas }) => {
+  const { cidadeAtiva } = useCidadeAtiva();
   const consulta = useArrecadacao<CidadeArrecadacao[]>('cidades');
-  const [aba, setAba] = useState<Aba>(casoInicial ? 'investigacoes' : 'resumo');
+  const [aba, setAba] = useState<Aba>(() =>
+    casoInicial || cidadeAtiva.codigoIbge === CIDADE_COM_CASOS ? 'investigacoes' : 'resumo'
+  );
   const [caso, setCaso] = useState(casoInicial);
   const cidades = useMemo<CidadeFiltro[]>(
     () =>
@@ -295,8 +340,8 @@ export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({ casoInicial, o
           Arrecadação
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Quanto a cidade arrecada em impostos e taxas e como fica ao lado de outras cidades, com as
-          contas oficiais enviadas ao Tesouro Nacional.
+          Onde a cidade pode arrecadar melhor com processo, gestão, treinamento e ferramenta, e como
+          ela fica ao lado de outras cidades nas contas oficiais.
         </p>
       </div>
 

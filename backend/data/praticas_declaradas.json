@@ -1,0 +1,1636 @@
+{
+ "ano": 2024,
+ "coletado_em": "2026-12-28",
+ "aviso": "É o que cada prefeitura declarou sobre 2024. Não é auditoria nem retrato de hoje, e responder sim não prova que a prática funciona.",
+ "fontes": {
+  "irb": {
+   "fonte": "Questionário do IEGM 2024, respostas por cidade (Instituto Rui Barbosa e Tribunais de Contas)",
+   "url": "https://iegm.irbcontas.org.br/index.php?r=site%2Fdados-abertos&exercicio=2024"
+  },
+  "tcesp": {
+   "fonte": "Questionário do IEGM 2024, cidades de São Paulo (Tribunal de Contas do Estado)",
+   "url": "https://painel.tce.sp.gov.br/arquivos/iegm/Base_2024.zip"
+  }
+ },
+ "perguntas": [
+  {
+   "codigo": "M04Q00300",
+   "dimensao": "fiscal",
+   "nome": "Estrutura própria para cuidar dos tributos",
+   "pergunta": "Há estrutura administrativa voltada para a administração tributária?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 272,
+     "Não": 22
+    }
+   }
+  },
+  {
+   "codigo": "M04Q00352",
+   "dimensao": "fiscal",
+   "nome": "Lei que define a estrutura da administração tributária",
+   "pergunta": "O Município possui lei que defina a estrutura organizacional da Administração Tributária?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Não",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Não",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 271,
+    "N": 294,
+    "contagem": {
+     "Sim": 198,
+     "Não": 73
+    }
+   }
+  },
+  {
+   "codigo": "M04Q00350",
+   "dimensao": "fiscal",
+   "nome": "Funções separadas entre quem lança, arrecada e fiscaliza",
+   "pergunta": "Há segregação de funções entre os setores de lançadoria, arrecadação, fiscalização e contabilidade?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Não",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 271,
+    "N": 294,
+    "contagem": {
+     "Não": 148,
+     "Sim": 123
+    }
+   }
+  },
+  {
+   "codigo": "M04Q00351",
+   "dimensao": "fiscal",
+   "nome": "Sistema que respeita essa separação de funções",
+   "pergunta": "Há segregação nas permissões de acesso do sistema, com identificação do usuário e registro das transações efetuadas?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 123,
+    "N": 294,
+    "contagem": {
+     "Sim": 120,
+     "Não": 3
+    }
+   }
+  },
+  {
+   "codigo": "M04Q00400",
+   "dimensao": "fiscal",
+   "nome": "Medidas para aumentar a arrecadação",
+   "pergunta": "O Município adotou medidas efetivas para aumento da arrecadação?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 210,
+     "Não": 84
+    }
+   }
+  },
+  {
+   "codigo": "M04Q10200",
+   "dimensao": "fiscal",
+   "nome": "Revisão do cadastro de imóveis",
+   "pergunta": "Foi instituído procedimento de revisão do cadastro imobiliário estabelecendo a sua periodicidade?",
+   "respostas": {
+    "2507507": "Não",
+    "2704302": "Não",
+    "2800308": "Sim",
+    "3118601": "Não",
+    "3136702": "Sim",
+    "3170206": "Não",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Não",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Não",
+    "3543402": "Sim",
+    "3547809": "Não",
+    "3548708": "Sim",
+    "3549805": "Não",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 50,
+     "Não": 244
+    }
+   }
+  },
+  {
+   "codigo": "M04Q10202",
+   "dimensao": "fiscal",
+   "nome": "Cadastro atualizado depois da revisão",
+   "pergunta": "O cadastro imobiliário está com a revisão periódica ou geral atualizada?",
+   "respostas": {
+    "2800308": "Sim",
+    "3136702": "Sim",
+    "3300456": "Não",
+    "3301009": "Sim",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Não",
+    "3543402": "Sim",
+    "3548708": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 50,
+    "N": 294,
+    "contagem": {
+     "Sim": 38,
+     "Não": 12
+    }
+   }
+  },
+  {
+   "codigo": "M04Q00510",
+   "dimensao": "fiscal",
+   "nome": "Revisão periódica do valor dos imóveis prevista em lei",
+   "pergunta": "O Código Tributário Municipal ou Lei específica que tenha instituído o IPTU prevê a revisão periódica obrigatória da Planta Genérica de Valores (PGV)?",
+   "respostas": {
+    "2507507": "Não",
+    "2704302": "Não",
+    "2800308": "Não",
+    "3118601": "Não",
+    "3136702": "Não",
+    "3170206": "Não",
+    "3300456": "Sim",
+    "3301009": "Não",
+    "3301702": "Não",
+    "3303500": "Sim",
+    "3304904": "Não",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Não",
+    "3548708": "Sim",
+    "3549805": "Não",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 250,
+    "N": 294,
+    "contagem": {
+     "Não": 126,
+     "Sim": 124
+    }
+   }
+  },
+  {
+   "codigo": "M04Q00550",
+   "dimensao": "fiscal",
+   "nome": "Atualização da base do IPTU",
+   "pergunta": "Os dados da Planta Genérica de Valores (PGV) e do Cadastro Imobiliário atualizam a base de cálculo do IPTU?",
+   "respostas": {
+    "2507507": "Sim, de forma automática no sistema",
+    "2704302": "Sim, de forma automática no sistema",
+    "2800308": "Sim, de forma automática no sistema",
+    "3118601": "Sim, de forma automática no sistema",
+    "3136702": "Sim, de forma automática no sistema",
+    "3170206": "Sim, de forma automática no sistema",
+    "3300456": "Sim, de forma automática no sistema",
+    "3301009": "Sim, de forma automática no sistema",
+    "3301702": "Sim, de forma automática no sistema",
+    "3303500": "Não",
+    "3304904": "Sim, de forma automática no sistema",
+    "3534401": "Sim, de forma automática no sistema",
+    "3543402": "Sim, de forma automática no sistema",
+    "3547809": "Sim, de forma automática no sistema",
+    "3548708": "Sim, de forma automática no sistema",
+    "3549805": "Sim, de forma automática no sistema",
+    "3549904": "Sim, de forma automática no sistema",
+    "3552205": "Sim, de forma automática no sistema",
+    "4205407": "Sim, de forma manual",
+    "4209102": "Sim, de forma automática no sistema",
+    "5002704": "Sim, de forma automática no sistema",
+    "5201405": "Sim, de forma automática no sistema"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 250,
+    "N": 294,
+    "contagem": {
+     "Sim, de forma automática no sistema": 195,
+     "Sim, de forma manual": 40,
+     "Não": 15
+    }
+   }
+  },
+  {
+   "codigo": "M04Q10401",
+   "dimensao": "fiscal",
+   "nome": "Lei do ISS adaptada à regra nacional de 2016",
+   "pergunta": "O Município atualizou sua legislação conforme as novas hipóteses de incidência de ISS previstas na LC 157/2016?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 293,
+    "N": 294,
+    "contagem": {
+     "Sim": 226,
+     "Não": 67
+    }
+   }
+  },
+  {
+   "codigo": "M04Q01000",
+   "dimensao": "fiscal",
+   "nome": "Rotina para achar empresa que parou de emitir nota ou teve queda forte",
+   "pergunta": "Houve rotina de fiscalização para detectar contribuintes que deixaram de emitir a Nota Fiscal de Serviços por determinado período ou que apresentaram queda acentuada em suas operações, a fim de detectar o fim das atividades ou a sonegação do ISSQN?",
+   "respostas": {
+    "2507507": "Sim, manualmente",
+    "2704302": "Sim por meio de sistema automatizado",
+    "2800308": "Sim por meio de sistema automatizado",
+    "3118601": "Sim por meio de sistema automatizado",
+    "3136702": "Sim por meio de sistema automatizado",
+    "3170206": "Sim, manualmente",
+    "3300456": "Sim por meio de sistema automatizado",
+    "3301009": "Sim por meio de sistema automatizado",
+    "3301702": "Sim, manualmente",
+    "3303302": "Sim por meio de sistema automatizado",
+    "3303500": "Sim por meio de sistema automatizado",
+    "3304904": "Sim por meio de sistema automatizado",
+    "3534401": "Sim por meio de sistema automatizado",
+    "3543402": "Sim por meio de sistema automatizado",
+    "3547809": "Não",
+    "3548708": "Sim por meio de sistema automatizado",
+    "3549805": "Sim por meio de sistema automatizado",
+    "3549904": "Sim por meio de sistema automatizado",
+    "3552205": "Sim, manualmente",
+    "4205407": "Sim por meio de sistema automatizado",
+    "4209102": "Não",
+    "5002704": "Sim por meio de sistema automatizado",
+    "5201405": "Sim por meio de sistema automatizado"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Não": 140,
+     "Sim por meio de sistema automatizado": 74,
+     "Sim, manualmente": 80
+    }
+   }
+  },
+  {
+   "codigo": "M04Q01010",
+   "dimensao": "fiscal",
+   "nome": "Consulta da autenticidade da nota de serviço",
+   "pergunta": "A pesquisa de autenticidade de notas fiscais eletrônicas está disponível ao público?",
+   "respostas": {
+    "2507507": "Sim, sem restrição",
+    "2704302": "Sim, sem restrição",
+    "2800308": "Sim, sem restrição",
+    "3118601": "Sim, sem restrição",
+    "3136702": "Sim, sem restrição",
+    "3170206": "Sim, sem restrição",
+    "3300456": "Sim, sem restrição",
+    "3301009": "Sim, sem restrição",
+    "3301702": "Sim, sem restrição",
+    "3303302": "Sim, sem restrição",
+    "3303500": "Sim, sem restrição",
+    "3304904": "Sim, sem restrição",
+    "3534401": "Sim, sem restrição",
+    "3543402": "Sim, sem restrição",
+    "3547809": "Sim, sem restrição",
+    "3548708": "Sim, sem restrição",
+    "3549805": "Sim, sem restrição",
+    "3549904": "Sim, sem restrição",
+    "3552205": "Sim, sem restrição",
+    "4205407": "Sim, sem restrição",
+    "4209102": "Sim, sem restrição",
+    "5002704": "Sim, sem restrição",
+    "5201405": "Sim, sem restrição"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 238,
+    "N": 294,
+    "contagem": {
+     "Sim, sem restrição": 238
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02252",
+   "dimensao": "fiscal",
+   "nome": "Regra que obriga cartórios a informar vendas de imóveis",
+   "pergunta": "O município instituiu normativo que obrigue o(s) Cartório(s) de Registro de Imóveis e Distribuidor(es) a informar periodicamente as transmissões imobiliárias realizadas no seu território, para fins de incidência do ITBI?",
+   "respostas": {
+    "2507507": "Não",
+    "2704302": "Não",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Não",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Não",
+    "3303302": "Sim",
+    "3304904": "Sim",
+    "3534401": "Não",
+    "3543402": "Sim",
+    "3547809": "Não",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Não",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 276,
+    "N": 294,
+    "contagem": {
+     "Não": 207,
+     "Sim": 69
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02253",
+   "dimensao": "fiscal",
+   "nome": "Penalidade para cartório que não informa",
+   "pergunta": "O município aplica penalidade ou multa aos Cartórios, quando não cumpridos os termos da lei mencionada na resposta do item anterior?",
+   "respostas": {
+    "2800308": "Sim",
+    "3118601": "Não",
+    "3136702": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3303302": "Sim",
+    "3304904": "Não",
+    "3543402": "Não",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "4209102": "Não",
+    "5002704": "Não",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 69,
+    "N": 294,
+    "contagem": {
+     "Não": 43,
+     "Sim": 26
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02420",
+   "dimensao": "fiscal",
+   "nome": "Regras para conceder renúncia de receita",
+   "pergunta": "Há normas e procedimentos relativos à renúncia de receita?",
+   "respostas": {
+    "2507507": "Não",
+    "2800308": "Não",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Não",
+    "3301009": "Não",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Sim",
+    "3534401": "Não",
+    "3543402": "Sim",
+    "3548708": "Sim",
+    "3549805": "Não",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Não",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 82,
+    "N": 294,
+    "contagem": {
+     "Sim": 49,
+     "Não": 33
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02440",
+   "dimensao": "fiscal",
+   "nome": "Publicação dos benefícios fiscais concedidos",
+   "pergunta": "Houve publicidade e transparência dos benefícios concedidos por Renúncia de Receitas em 2024?",
+   "respostas": {
+    "2507507": "Não",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Não",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 82,
+    "N": 294,
+    "contagem": {
+     "Não": 36,
+     "Sim": 46
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02500",
+   "dimensao": "fiscal",
+   "nome": "Regra da dívida ativa",
+   "pergunta": "O município possui regulamentação sobre dívida ativa?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Não",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 280,
+     "Não": 14
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02800",
+   "dimensao": "fiscal",
+   "nome": "Dívidas prescritas no ano",
+   "pergunta": "No exercício de 2024 houve dívidas prescritas?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim"
+   },
+   "pergunta_parecida": {
+    "pergunta": "No exercício de 2024 houve dívidas prescritas?",
+    "respostas": {
+     "3534401": "Sim, houve prescrição ordinária",
+     "3543402": "Não houve prescrição de dívidas em 2024",
+     "3547809": "Não houve prescrição de dívidas em 2024",
+     "3548708": "Não houve prescrição de dívidas em 2024",
+     "3549805": "Sim, houve prescrição intercorrente",
+     "3549904": "Sim, houve prescrição intercorrente",
+     "3552205": "Sim, houve prescrição intercorrente"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 173,
+    "N": 294,
+    "contagem": {
+     "Sim": 173
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02830",
+   "dimensao": "fiscal",
+   "nome": "Prescrição considerada na previsão de perdas",
+   "pergunta": "O montante da dívida ativa prescrita cobrada de forma judicial e extrajudicial estava registrado na conta de Provisão para Perdas de Dívida Ativa?",
+   "respostas": {
+    "2507507": "Não",
+    "2704302": "Não",
+    "2800308": "Não",
+    "3118601": "Sim",
+    "3136702": "Não",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301009": "Não",
+    "3301702": "Não",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Não",
+    "3534401": "Sim",
+    "3549805": "Não",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 173,
+    "N": 294,
+    "contagem": {
+     "Não": 101,
+     "Sim": 72
+    }
+   }
+  },
+  {
+   "codigo": "M04Q02900",
+   "dimensao": "fiscal",
+   "nome": "Receita divulgada em tempo real",
+   "pergunta": "Houve divulgação das receitas arrecadadas em tempo real?",
+   "respostas": {
+    "2507507": "Não",
+    "2704302": "Não",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Não",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Não",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Não",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 245,
+     "Não": 49
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03300",
+   "dimensao": "ti",
+   "nome": "Área que cuida de tecnologia",
+   "pergunta": "A Prefeitura possui uma área ou setor que cuida de Tecnologia da Informação e Comunicação (TIC)?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Não": 123,
+     "Sim": 171
+    }
+   }
+  },
+  {
+   "codigo": "M07Q00300",
+   "dimensao": "ti",
+   "nome": "Equipe própria de tecnologia",
+   "pergunta": "O departamento de Tecnologia da Informação possui funcionários efetivos e/ou comissionados e/ou estagiários?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 171,
+    "N": 294,
+    "contagem": {
+     "Sim": 153,
+     "Não": 18
+    }
+   }
+  },
+  {
+   "codigo": "M07Q00400",
+   "dimensao": "ti",
+   "nome": "Atribuições da equipe de tecnologia definidas formalmente",
+   "pergunta": "A prefeitura municipal definiu formalmente as atribuições do pessoal do setor de Tecnologia da Informação e Comunicação (TIC)?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Não",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Não",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 153,
+    "N": 294,
+    "contagem": {
+     "Sim": 128,
+     "Não": 25
+    }
+   }
+  },
+  {
+   "codigo": "M07Q00500",
+   "dimensao": "ti",
+   "nome": "Capacitação para a equipe de tecnologia",
+   "pergunta": "A prefeitura disponibilizou capacitação para o pessoal da área de Tecnologia da Informação e Comunicação (TIC)?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Não",
+    "2800308": "Não",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Não",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Não",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 153,
+    "N": 294,
+    "contagem": {
+     "Sim": 49,
+     "Não": 104
+    }
+   }
+  },
+  {
+   "codigo": "M07Q00100",
+   "dimensao": "ti",
+   "nome": "Plano diretor de tecnologia em vigor",
+   "pergunta": "A prefeitura municipal possui um PDTIC – Plano Diretor de Tecnologia da Informação e Comunicação – vigente que estabeleça diretrizes e metas de atingimento no futuro?",
+   "respostas": {
+    "2507507": "Não possui",
+    "2704302": "Sim",
+    "2800308": "Não possui",
+    "3118601": "Não possui",
+    "3136702": "Não possui",
+    "3170206": "Não possui",
+    "3300456": "Não possui",
+    "3301009": "Não possui",
+    "3301702": "Não possui",
+    "3303302": "Sim",
+    "3303500": "Não possui",
+    "3304904": "Não possui",
+    "4205407": "Não possui",
+    "4209102": "Não possui",
+    "5002704": "Não possui",
+    "5201405": "Não possui"
+   },
+   "pergunta_parecida": {
+    "pergunta": "A prefeitura municipal possui um PDTIC – Plano Diretor de Tecnologia da Informação e Comunicação – vigente que estabeleça diretrizes e metas de atingimento no futuro?",
+    "respostas": {
+     "3534401": "SIM, com metas acima de 02 anos",
+     "3543402": "SIM, com metas para até 02 anos",
+     "3547809": "SIM, com metas acima de 02 anos",
+     "3548708": "SIM, com metas acima de 02 anos",
+     "3549805": "SIM, com metas acima de 02 anos",
+     "3549904": "SIM, com metas acima de 02 anos",
+     "3552205": "SIM, com metas acima de 02 anos"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Não possui": 283,
+     "Sim": 11
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03400",
+   "dimensao": "ti",
+   "nome": "Política de segurança da informação formal",
+   "pergunta": "A Prefeitura dispõe de Política de Segurança da informação formalmente instituída e de cumprimento obrigatório?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Não",
+    "2800308": "Não",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Não",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Não",
+    "3304904": "Sim",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Sim",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Não": 208,
+     "Sim": 86
+    }
+   }
+  },
+  {
+   "codigo": "M07Q00200",
+   "dimensao": "ti",
+   "nome": "Termo de responsabilidade no uso dos sistemas",
+   "pergunta": "A Prefeitura estabelece procedimentos quanto ao uso da tecnologia da informação pelos funcionários municipais, conhecido como Termo de Responsabilidade/Compromisso?",
+   "respostas": {
+    "2507507": "Não",
+    "3118601": "Não",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": null
+  },
+  {
+   "codigo": "M07Q03442",
+   "dimensao": "ti",
+   "nome": "Gestão de risco pela norma ISO 27000",
+   "pergunta": "Os riscos de TIC são identificados de acordo com as normas brasileiras da família ISO/IEC 27000?",
+   "respostas": {
+    "2507507": "Sim",
+    "3118601": "Não",
+    "3136702": "Não",
+    "3170206": "Não",
+    "3300456": "Não",
+    "3301702": "Não",
+    "3303302": "Não",
+    "3304904": "Não",
+    "4205407": "Sim",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": null
+  },
+  {
+   "codigo": "M07Q03410",
+   "dimensao": "ti",
+   "nome": "Gestão de risco pela norma ISO 31000",
+   "pergunta": "Os riscos de TIC são identificados de acordo com as normas da ABNT NBR ISO/IEC 31000?",
+   "respostas": {
+    "2507507": "Sim",
+    "3118601": "Não",
+    "3136702": "Não",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301702": "Não",
+    "3303302": "Não",
+    "3304904": "Não",
+    "4205407": "Sim",
+    "5002704": "Não",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": null
+  },
+  {
+   "codigo": "M07Q03420",
+   "dimensao": "ti",
+   "nome": "Plano para manter os sistemas em caso de falha",
+   "pergunta": "A Prefeitura possui um Plano de Continuidade dos Serviços de Tecnologia da Informação e Comunicação (TIC)?",
+   "respostas": {
+    "2507507": "Sim",
+    "3118601": "Não",
+    "3136702": "Não",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301702": "Não",
+    "3303302": "Não",
+    "3304904": "Não",
+    "4205407": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": null
+  },
+  {
+   "codigo": "M07Q03430",
+   "dimensao": "ti",
+   "nome": "Política de cópia de segurança",
+   "pergunta": "A Prefeitura dispõe de política de cópias de segurança (backup) formalmente instituída como norma de cumprimento obrigatório?",
+   "respostas": {
+    "2507507": "Sim",
+    "3118601": "Não",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3304904": "Não",
+    "4205407": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": null
+  },
+  {
+   "codigo": "M07Q03440",
+   "dimensao": "ti",
+   "nome": "Inventário de equipamentos e sistemas",
+   "pergunta": "A Prefeitura possui inventário atualizado dos ativos de TIC?",
+   "respostas": {
+    "2507507": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": null,
+   "estado": null
+  },
+  {
+   "codigo": "M07Q00630",
+   "dimensao": "ti",
+   "nome": "Relatórios para baixar em formato aberto",
+   "pergunta": "O site possibilita o download de relatórios em diversos formatos eletrônicos, inclusive abertos e não proprietários, tais como planilhas e texto (CSV), de modo a facilitar a análise das informações?",
+   "respostas": {
+    "2507507": "Possibilita para todos os relatórios",
+    "2704302": "Possibilita para a maior parte dos relatórios",
+    "2800308": "Possibilita para a maior parte dos relatórios",
+    "3118601": "Possibilita para a maior parte dos relatórios",
+    "3136702": "Possibilita para todos os relatórios",
+    "3170206": "Possibilita para a maior parte dos relatórios",
+    "3300456": "Possibilita para todos os relatórios",
+    "3301009": "Possibilita para a menor parte dos relatórios",
+    "3301702": "Possibilita para todos os relatórios",
+    "3303302": "Possibilita para todos os relatórios",
+    "3303500": "Possibilita para a maior parte dos relatórios",
+    "3304904": "Possibilita para a menor parte dos relatórios",
+    "4205407": "Possibilita para a maior parte dos relatórios",
+    "4209102": "Não",
+    "5002704": "Possibilita para todos os relatórios",
+    "5201405": "Possibilita para a maior parte dos relatórios"
+   },
+   "pergunta_parecida": {
+    "pergunta": "O site possibilita o download de dados/informações em formatos abertos e não proprietários?",
+    "respostas": {
+     "3534401": "Possibilita para a maior parte dos relatórios",
+     "3543402": "Possibilita para a maior parte dos relatórios",
+     "3547809": "Possibilita para a menor parte dos relatórios",
+     "3548708": "Possibilita para todos os relatórios",
+     "3549805": "Possibilita para todos os relatórios",
+     "3549904": "Possibilita para todos os relatórios",
+     "3552205": "Possibilita para todos os relatórios"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 290,
+    "N": 294,
+    "contagem": {
+     "Possibilita para todos os relatórios": 92,
+     "Possibilita para a maior parte dos relatórios": 154,
+     "Possibilita para a menor parte dos relatórios": 28,
+     "Não": 16
+    }
+   }
+  },
+  {
+   "codigo": "M07Q02320",
+   "dimensao": "ti",
+   "nome": "Acompanhamento do pedido de informação pelo cidadão",
+   "pergunta": "Apresenta possibilidade de acompanhamento posterior da solicitação?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "4209102": "Não",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": {
+    "pergunta": "O Serviço de Informação ao Cidadão/e-SIC apresentou possibilidade de acompanhamento da solicitação?",
+    "respostas": {
+     "3534401": "Sim",
+     "3543402": "Sim",
+     "3547809": "Sim",
+     "3548708": "Sim",
+     "3549805": "Sim",
+     "3549904": "Sim",
+     "3552205": "Sim"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 235,
+    "N": 294,
+    "contagem": {
+     "Sim": 217,
+     "Não": 18
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03500",
+   "dimensao": "ti",
+   "nome": "Sistema para gerir processos",
+   "pergunta": "A Prefeitura possui softwares para gestão de processos?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": {
+    "pergunta": "A Prefeitura possui programas de computador (softwares) para gestão de processos?",
+    "respostas": {
+     "3534401": "Sim",
+     "3543402": "Sim",
+     "3547809": "Sim",
+     "3548708": "Sim",
+     "3549805": "Sim",
+     "3549904": "Sim",
+     "3552205": "Sim"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 273,
+     "Não": 21
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03531",
+   "dimensao": "ti",
+   "nome": "Ligação entre o sistema da dívida ativa e o da contabilidade",
+   "pergunta": "Informe o nível de integração entre o Sistema da Dívida Ativa e o de Contabilidade:",
+   "respostas": {
+    "2507507": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "2704302": "Somente as Inscrições /Atualizações estão integrados",
+    "3118601": "Somente as Baixas estão integradas",
+    "3170206": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3300456": "Somente as Inscrições /Atualizações estão integrados",
+    "3301009": "Somente as Inscrições /Atualizações estão integrados",
+    "3303302": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3303500": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3304904": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3534401": "Somente as Baixas estão integradas",
+    "3543402": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3548708": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3549805": "Somente as Baixas estão integradas",
+    "3549904": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "3552205": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "4209102": "Totalmente integrado (Inscrição / Atualização e Baixa)",
+    "5201405": "Somente as Baixas estão integradas"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 216,
+    "N": 294,
+    "contagem": {
+     "Totalmente integrado (Inscrição / Atualização e Baixa)": 172,
+     "Somente as Baixas estão integradas": 25,
+     "Somente as Inscrições /Atualizações estão integrados": 19
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03600",
+   "dimensao": "ti",
+   "nome": "Serviços pela internet",
+   "pergunta": "A Prefeitura oferece serviços de forma online?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Sim"
+   },
+   "pergunta_parecida": {
+    "pergunta": "A Prefeitura ofereceu serviços de forma online?",
+    "respostas": {
+     "3534401": "Sim",
+     "3543402": "Sim",
+     "3547809": "Sim",
+     "3548708": "Sim",
+     "3549805": "Sim",
+     "3549904": "Sim",
+     "3552205": "Sim"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Sim": 286,
+     "Não": 8
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03900",
+   "dimensao": "ti",
+   "nome": "Lei de proteção de dados regulamentada na cidade",
+   "pergunta": "A Prefeitura Municipal regulamentou o tratamento de dados pessoais, inclusive nos meios digitais, segundo a LGPD (Lei Federal nº 13.709, de 14 de agosto de 2018)?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Não",
+    "3301009": "Sim",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Não",
+    "3534401": "Sim",
+    "3543402": "Sim",
+    "3547809": "Sim",
+    "3548708": "Não",
+    "3549805": "Sim",
+    "3549904": "Sim",
+    "3552205": "Sim",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Não": 145,
+     "Sim": 149
+    }
+   }
+  },
+  {
+   "codigo": "M07Q03920",
+   "dimensao": "ti",
+   "nome": "Contratos revisados pela lei de proteção de dados",
+   "pergunta": "Os contratos com os prestadores de serviços foram revisados acrescentando cláusula sobre observância da LGPD?",
+   "respostas": {
+    "2507507": "Não",
+    "2704302": "Não",
+    "2800308": "A maior parte dos contratos vigentes",
+    "3118601": "Não",
+    "3136702": "A maior parte dos contratos vigentes",
+    "3170206": "A menor parte dos contratos vigentes",
+    "3301009": "A menor parte dos contratos vigentes",
+    "3301702": "A maior parte dos contratos vigentes",
+    "3303302": "A maior parte dos contratos vigentes",
+    "3303500": "A maior parte dos contratos vigentes",
+    "4205407": "Todos os contratos vigentes",
+    "4209102": "A menor parte dos contratos vigentes",
+    "5002704": "A maior parte dos contratos vigentes"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 149,
+    "N": 294,
+    "contagem": {
+     "Todos os contratos vigentes": 43,
+     "Não": 16,
+     "A menor parte dos contratos vigentes": 22,
+     "A maior parte dos contratos vigentes": 68
+    }
+   }
+  },
+  {
+   "codigo": "M07Q04100",
+   "dimensao": "ti",
+   "nome": "Encarregado de dados pessoais nomeado",
+   "pergunta": "A Prefeitura Municipal designou um encarregado para o tratamento de dados pessoais (DPO)?",
+   "respostas": {
+    "2507507": "Sim",
+    "2704302": "Sim",
+    "2800308": "Sim",
+    "3118601": "Sim",
+    "3136702": "Sim",
+    "3170206": "Sim",
+    "3300456": "Sim",
+    "3301009": "Não",
+    "3301702": "Sim",
+    "3303302": "Sim",
+    "3303500": "Sim",
+    "3304904": "Não",
+    "4205407": "Sim",
+    "4209102": "Sim",
+    "5002704": "Sim",
+    "5201405": "Não"
+   },
+   "pergunta_parecida": {
+    "pergunta": "A Prefeitura Municipal designou um encarregado para as operações de tratamento de dados pessoais?",
+    "respostas": {
+     "3534401": "Sim",
+     "3543402": "Sim",
+     "3547809": "Sim",
+     "3548708": "Não",
+     "3549805": "Sim",
+     "3549904": "Sim",
+     "3552205": "Sim"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 294,
+    "N": 294,
+    "contagem": {
+     "Não": 161,
+     "Sim": 133
+    }
+   }
+  },
+  {
+   "codigo": "M07Q01000",
+   "dimensao": "ti",
+   "nome": "Equipe de tecnologia participa das compras da área",
+   "pergunta": "Nas licitações e contratos que tenham como soluções o uso de Tecnologia da Informação e Comunicação, houve participação formalizada do pessoal de TIC?",
+   "respostas": {
+    "2507507": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "2704302": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "2800308": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3118601": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3136702": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3170206": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3300456": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3301009": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3301702": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3303302": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3303500": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "3304904": "Não há pessoal de TI envolvido no processo de compra",
+    "4205407": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "4209102": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "5002704": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)",
+    "5201405": "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)"
+   },
+   "pergunta_parecida": {
+    "pergunta": "Nas licitações e contratos que tenham como soluções o uso de Tecnologia da Informação e Comunicação, houve participação formalizada do pessoal de TIC?",
+    "respostas": {
+     "3534401": "Sim",
+     "3543402": "Sim",
+     "3547809": "Sim",
+     "3548708": "Sim",
+     "3549805": "Sim",
+     "3549904": "Sim",
+     "3552205": "Sim"
+    }
+   },
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 153,
+    "N": 294,
+    "contagem": {
+     "Há participação do pessoal de TI no processo de compra (especificação técnica, comissão de julgamento, recebimento do objeto)": 131,
+     "Não há pessoal de TI envolvido no processo de compra": 22
+    }
+   }
+  },
+  {
+   "codigo": "M07Q01020",
+   "dimensao": "ti",
+   "nome": "Análise antes de comprar ou fazer software",
+   "pergunta": "Sobre programas de computador (softwares) adquiridos ou licenciados nos últimos 5 anos, foi realizada análise ou estudo antes de sua contratação com a participação do pessoal de Tecnologia da Informação e Comunicação (TIC)?",
+   "respostas": {
+    "2507507": "Sim, para todos os softwares",
+    "2704302": "Sim, para a maior parte dos softwares",
+    "2800308": "Sim, para a maior parte dos softwares",
+    "3118601": "Sim, para a maior parte dos softwares",
+    "3136702": "Sim, para a maior parte dos softwares",
+    "3170206": "Sim, para todos os softwares",
+    "3300456": "Não foi realizado",
+    "3301009": "Sim, para a maior parte dos softwares",
+    "3301702": "Não foi realizado",
+    "3303302": "Sim, para todos os softwares",
+    "3303500": "Sim, para a maior parte dos softwares",
+    "3534401": "Sim, para todos os softwares",
+    "3543402": "Sim, para a maior parte dos softwares",
+    "3547809": "Sim, para a maior parte dos softwares",
+    "3548708": "Sim, para todos os softwares",
+    "3549805": "Sim, para todos os softwares",
+    "3549904": "Sim, para todos os softwares",
+    "3552205": "Sim, para a maior parte dos softwares",
+    "4205407": "Sim, para a maior parte dos softwares",
+    "4209102": "Sim, para a maior parte dos softwares",
+    "5002704": "Sim, para todos os softwares",
+    "5201405": "Sim, para a maior parte dos softwares"
+   },
+   "pergunta_parecida": null,
+   "estado": {
+    "uf": "SC",
+    "sem_a_cidade": "4209102",
+    "n": 130,
+    "N": 294,
+    "contagem": {
+     "Sim, para todos os softwares": 28,
+     "Sim, para a maior parte dos softwares": 76,
+     "Sim, para a menor parte dos softwares": 15,
+     "Não foi realizado": 11
+    }
+   }
+  }
+ ]
+}

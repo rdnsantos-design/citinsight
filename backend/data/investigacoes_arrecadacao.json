@@ -1,5 +1,5 @@
 {
- "escrito_em": "2026-12-28",
+ "escrito_em": "2026-12-29",
  "cidade": "4209102",
  "casos": [
   {
@@ -94,7 +94,10 @@
       "motivo": "Primeiro registro com a CP-01."
      }
     ]
-   }
+   },
+   "cidades_estudo": [],
+   "refuta": "Com o mesmo exemplo de empresa ou imóvel, o valor cobrado e o total de licenças são parecidos.",
+   "medida": "Licenças cobradas sobre licenças ativas, por tipo de taxa."
   },
   {
    "id": "aliquotas",
@@ -294,6 +297,529 @@
       "motivo": "Correção da leitura: ISS menor por empresa pode ser imposto menor ou imposto devido que não foi pago. O número sozinho não diz qual, então a hipótese de falta de recolhimento segue sem prova."
      }
     ]
+   },
+   "codigo": "ISS-H01",
+   "refuta": "Com o ISS separado por serviço e regime, a diferença para as outras cidades some.",
+   "medida": "ISS com as mesmas regras, por habitante e por empresa que paga.",
+   "cidades_estudo": [
+    "Sorocaba (SP)",
+    "São Bernardo do Campo (SP)",
+    "São José dos Campos (SP)"
+   ]
+  },
+  {
+   "id": "iss_malha",
+   "codigo": "ISS-H02",
+   "parte_de": "iss",
+   "titulo": "Cruzamento da nota de serviço com a declaração do Simples",
+   "situacao": "falta_dado",
+   "pergunta": "Joinville compara a nota emitida com o que a empresa do Simples declarou, e em quantas delas?",
+   "sinal": "Os dados públicos não mostram se o cruzamento é feito. A SEFAZ informou ter as duas bases.",
+   "explicacoes": [
+    {
+     "texto": "A SEFAZ informou, em 2026, que tem as notas de serviço e as declarações do Simples. O dado para cruzar existe.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, consulta pública de 2026",
+     "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2026/06/Esclarecimento-de-duvidas-Consulta-para-Compra-Publica-de-Solucoes-Inovadoras-2026.pdf#page=2"
+    },
+    {
+     "texto": "O cruzamento pode já existir e funcionar bem. Aí este caso é descartado.",
+     "apoio": "sem_dado"
+    },
+    {
+     "texto": "A diferença entre nota e declaração pode ser legítima: mês de competência, imposto retido, nota cancelada ou serviço pago em outra cidade.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Se o cruzamento é feito hoje, com que frequência e em quantas empresas. Só a Prefeitura tem.",
+    "Quantas diferenças eram reais depois da conferência. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Mapear com a Unidade de Fiscalização de Tributos como a nota e a declaração do Simples são comparadas hoje, sem abrir dado de empresa.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Combinar um passo fixo por mês para comparar, separar o que tem explicação e só então avisar a empresa."
+    },
+    {
+     "tipo": "ferramenta",
+     "texto": "Usar o sistema que a Prefeitura já tem antes de pensar em comprar outro."
+    }
+   ],
+   "cidades_estudo": [
+    "Sorocaba (SP)",
+    "São Bernardo do Campo (SP)",
+    "Contagem (MG)"
+   ],
+   "refuta": "O cruzamento já é feito, cobre as empresas do Simples, e as diferenças encontradas têm explicação.",
+   "medida": "Diferenças confirmadas sobre diferenças conferidas, e dias até resolver.",
+   "meta": {
+    "objetivo": "Saber se a nota de serviço e a declaração do Simples são comparadas em Joinville",
+    "resultados": [
+     "Passos do cruzamento atual descritos e validados pela equipe",
+     "Parte das empresas do Simples conferida no ano"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Simples Nacional",
+    "atividade": "Todos os serviços",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "FERRAMENTA_TECNOLOGIA",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Equipe de fiscalização e sistema da Prefeitura",
+     "responsavel_proposto": "SEFAZ, com apoio de tecnologia",
+     "escopo": "Totais por mês e regime, sem nome de empresa",
+     "criterio": "Quantas empresas deveriam ser conferidas, quantas foram e quantas diferenças se confirmaram"
+    },
+    "limites": "Plano, norma ou caso de outra cidade não prova resultado, nem que Joinville não faça o mesmo.",
+    "gatilho": "Aprofundar quando a equipe descrever a rotina atual.",
+    "historico": [
+     {
+      "data": "2026-12-29",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_queda_notas",
+   "codigo": "ISS-H02a",
+   "parte_de": "iss_malha",
+   "titulo": "Empresas que param de emitir nota ou têm queda forte",
+   "situacao": "falta_dado",
+   "pergunta": "A Prefeitura percebe cedo quando uma empresa para de emitir nota de serviço?",
+   "sinal": "",
+   "explicacoes": [
+    {
+     "texto": "No questionário dos Tribunais de Contas sobre 2024, Joinville respondeu que não teve essa rotina. Quase todas as outras cidades com resposta disseram ter.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Ter sistema automático não explica sozinho a receita: Sorocaba, que recebe mais ISS por habitante do que Joinville, declarou fazer à mão.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "A rotina pode ter sido criada depois de 2024, ou o questionário pode ter sido respondido sem ouvir a fiscalização.",
+     "apoio": "sem_dado"
+    },
+    {
+     "texto": "A queda de notas em 2026 pode vir da mudança para o portal nacional, em 20 de julho, e não da empresa.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 16/07/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/a-partir-de-segunda-feira-20-7-a-emissao-de-nota-fiscal-de-servicos-eletronica-devera-ser-feita-exclusivamente-pelo-portal-do-governo-federal/"
+    }
+   ],
+   "falta": [
+    "Se a rotina existe hoje e quantas empresas ela cobre. Só a Prefeitura tem.",
+    "Se as notas do portal nacional chegam completas ao sistema da Prefeitura. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Confirmar com a Unidade de Fiscalização de Tributos se a rotina existe hoje e conferir se as notas de antes e depois de 20 de julho estão completas.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Olhar todo mês quem parou de emitir, separar fechamento, época do ano e mudança de regime, e uma pessoa decide o que fazer."
+    },
+    {
+     "tipo": "ferramenta",
+     "texto": "Começar com uma lista simples, feita à mão, e só automatizar se ela se mostrar útil."
+    }
+   ],
+   "cidades_estudo": [
+    "Sorocaba (SP)",
+    "São Bernardo do Campo (SP)",
+    "São José dos Campos (SP)",
+    "Contagem (MG)"
+   ],
+   "refuta": "A rotina existe hoje, cobre as empresas que deveria e os avisos são tratados.",
+   "medida": "Empresas cobertas pela rotina e avisos que se confirmaram depois da conferência.",
+   "meta": {
+    "objetivo": "Saber se Joinville percebe cedo a queda na emissão de notas de serviço",
+    "resultados": [
+     "Rotina atual confirmada, com quantas empresas cobre",
+     "Notas de antes e depois da mudança de portal conferidas"
+    ]
+   },
+   "cuidado": "Faz parte do cruzamento de notas: o resultado dos dois casos não pode ser somado.",
+   "praticas": [
+    "M04Q01000"
+   ],
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Todos, separados na conferência",
+    "atividade": "Todos os serviços",
+    "evidencia": "E1",
+    "dimensoes": [
+     "PROCESSO",
+     "FERRAMENTA_TECNOLOGIA",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Equipe de fiscalização e sistema da Prefeitura",
+     "responsavel_proposto": "SEFAZ, com apoio de tecnologia",
+     "escopo": "Contagem de empresas e de avisos por mês, sem nome de empresa",
+     "criterio": "Empresas cobertas, avisos conferidos por uma pessoa e quantos tinham motivo para fiscalizar"
+    },
+    "limites": "É o que a Prefeitura declarou sobre 2024, e não auditoria. Parar de emitir nota não é sonegação: a empresa pode ter fechado.",
+    "gatilho": "Aprofundar quando a equipe confirmar que a rotina não existe ou cobre pouco.",
+    "historico": [
+     {
+      "data": "2026-12-29",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_cobranca",
+   "codigo": "ISS-H03",
+   "parte_de": "iss",
+   "titulo": "Cobrança do ISS declarado e não pago no mês",
+   "situacao": "falta_dado",
+   "pergunta": "Quanto do ISS que venceu no mês é pago, e em quanto tempo?",
+   "sinal": "A conta pública mostra o total recebido, e não quanto venceu. Não dá para dizer se a cobrança é boa ou ruim.",
+   "explicacoes": [
+    {
+     "texto": "Em 2026 houve um programa com desconto para dívidas vencidas até 2025. O que entrou por ele não mede a cobrança do mês.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, Lei 10.040/2025",
+     "url": "https://www.joinville.sc.gov.br/servicos/aderir-a-programa-de-regularizacao-fiscal/"
+    },
+    {
+     "texto": "Pode haver demora entre o vencimento e o primeiro aviso.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quanto venceu, quanto foi pago no prazo e quanto depois, mês a mês. Só a Prefeitura tem.",
+    "Quanto entrou em 2026 pelo programa com desconto. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Pedir à Unidade de Gestão da Arrecadação o total vencido e o total pago de cada mês, com o programa de desconto separado.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Definir em quantos dias sai o primeiro aviso e quem acompanha até resolver."
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Acompanhar todo mês quanto do que venceu foi pago."
+    }
+   ],
+   "cidades_estudo": [
+    "Sorocaba (SP)"
+   ],
+   "refuta": "A maior parte do que vence é paga no prazo, e os avisos saem logo.",
+   "medida": "Parte do imposto vencido no mês que foi paga, medida depois de prazo igual para todos os meses.",
+   "meta": {
+    "objetivo": "Saber quanto do ISS vencido em cada mês é pago",
+    "resultados": [
+     "Total vencido e total pago por mês, sem o programa de desconto",
+     "Dias entre o vencimento e o primeiro aviso"
+    ]
+   },
+   "cuidado": "O programa com desconto terminou em 16/12/2026. Este caso não propõe outro.",
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Todos, separados na conferência",
+    "atividade": "Todos os serviços",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Sistema de arrecadação da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por mês de vencimento, sem nome de empresa",
+     "criterio": "Imposto vencido e imposto pago do mesmo mês, com dívida antiga e parcelamento à parte"
+    },
+    "limites": "Separar imposto do mês, dívida antiga, parcelamento e programa com desconto. Em 2026, somar tudo daria uma melhora falsa.",
+    "gatilho": "Aprofundar quando houver o total vencido por mês.",
+    "historico": [
+     {
+      "data": "2026-12-29",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_bancos",
+   "codigo": "ISS-H04",
+   "parte_de": "iss",
+   "titulo": "Declaração de serviços dos bancos",
+   "situacao": "falta_dado",
+   "pergunta": "Todos os bancos entregam a declaração mensal, e alguém a confere com o imposto pago?",
+   "sinal": "Joinville já tem a declaração em lei. Falta saber quantos entregam e se ela é conferida.",
+   "explicacoes": [
+    {
+     "texto": "A lei de Joinville já obriga os bancos a declarar as contas de serviço todo mês. Não falta a regra.",
+     "apoio": "tem_indicio",
+     "fonte": "Diário oficial de Joinville, março de 2018",
+     "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/41511a23d4a4903572f1ca1cb5cb5112.pdf#page=31"
+    },
+    {
+     "texto": "Pode haver declaração não entregue, entregue fora do prazo ou nunca comparada com o pagamento.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantas instituições deveriam declarar e quantas declaram no prazo. Só a Prefeitura tem.",
+    "Se as contas declaradas são comparadas com o imposto pago. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Levantar com a Unidade de Fiscalização de Tributos quantas declarações eram esperadas e quantas chegaram no último ano.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Conferir todo mês quem não entregou e comparar a declaração com o pagamento."
+    },
+    {
+     "tipo": "treinamento",
+     "texto": "Preparar parte da equipe para ler as contas dos bancos."
+    }
+   ],
+   "cidades_estudo": [
+    "Sorocaba (SP)",
+    "São José dos Campos (SP)"
+   ],
+   "refuta": "Quase todas são entregues no prazo e já são comparadas com o pagamento.",
+   "medida": "Declarações entregues no prazo sobre as esperadas.",
+   "meta": {
+    "objetivo": "Saber se a declaração dos bancos é entregue e conferida",
+    "resultados": [
+     "Declarações esperadas e entregues no ano",
+     "Declarações comparadas com o imposto pago"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Instituições financeiras",
+    "atividade": "Serviços bancários",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "CAPACITACAO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Equipe de fiscalização da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Contagem de declarações, sem nome de banco",
+     "criterio": "Entregues no prazo sobre as esperadas e quantas foram conferidas"
+    },
+    "limites": "Outras cidades têm a mesma declaração em norma. Isso não mostra que elas recebem mais por causa dela.",
+    "gatilho": "Aprofundar quando houver a contagem de entregas.",
+    "historico": [
+     {
+      "data": "2026-12-29",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_orientacao",
+   "codigo": "ISS-H05",
+   "parte_de": "iss",
+   "titulo": "Orientar a empresa para ela mesma corrigir",
+   "situacao": "falta_dado",
+   "pergunta": "A empresa com diferença recebe aviso claro e consegue resolver sem abrir processo?",
+   "sinal": "Não há dado público sobre avisos, tempo de solução ou retorno das empresas.",
+   "explicacoes": [
+    {
+     "texto": "Joinville já tem atendimento, domicílio eletrônico e serviços pela internet para o contribuinte. A base existe.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, Unidade de Gestão da Arrecadação",
+     "url": "https://www.joinville.sc.gov.br/institucional/sefaz/uga-sefaz/"
+    },
+    {
+     "texto": "O aviso pode chegar tarde, ser difícil de entender ou exigir ida ao balcão.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantas empresas são avisadas antes da multa e quantas corrigem. Só a Prefeitura tem.",
+    "Os motivos mais comuns de atendimento sobre ISS. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Desenhar com a Unidade de Gestão da Arrecadação o caminho da empresa, do aviso à solução, e listar os motivos mais comuns de atendimento.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Mandar primeiro um aviso com a diferença, o que fazer e o prazo."
+    },
+    {
+     "tipo": "treinamento",
+     "texto": "Dar à equipe de atendimento respostas prontas para as dúvidas mais comuns."
+    }
+   ],
+   "cidades_estudo": [
+    "São Bernardo do Campo (SP)",
+    "São José dos Campos (SP)"
+   ],
+   "refuta": "As empresas já recebem aviso claro e resolvem rápido.",
+   "medida": "Empresas avisadas que resolveram sem reabrir, e dias até a solução.",
+   "meta": {
+    "objetivo": "Saber se a empresa consegue corrigir uma diferença sozinha",
+    "resultados": [
+     "Caminho do aviso à solução descrito",
+     "Empresas avisadas que resolveram sem abrir processo"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Todos",
+    "atividade": "Todos os serviços",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "CAPACITACAO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Equipe de atendimento e de arrecadação da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Contagem de avisos e de soluções, sem nome de empresa",
+     "criterio": "Avisos enviados, resolvidos e reabertos, com o tempo de cada um"
+    },
+    "limites": "Orientar não é perdoar dívida nem dar desconto. Quem corrige rápido pode ser quem já corrigiria sem aviso.",
+    "gatilho": "Aprofundar quando houver a contagem de avisos e soluções.",
+    "historico": [
+     {
+      "data": "2026-12-29",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_enquadramento",
+   "codigo": "ISS-H06",
+   "parte_de": "iss",
+   "titulo": "Cadastro de quem paga ISS em valor fixo",
+   "situacao": "falta_dado",
+   "pergunta": "Quem paga ISS em valor fixo ainda cumpre as condições para isso?",
+   "sinal": "Não há dado público sobre quantos pagam valor fixo. Pode ser um grupo pequeno.",
+   "explicacoes": [
+    {
+     "texto": "Desde julho de 2026, quem usava nota avulsa precisou virar MEI ou autônomo com valor fixo por ano. O cadastro pode ter crescido.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 16/07/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/a-partir-de-segunda-feira-20-7-a-emissao-de-nota-fiscal-de-servicos-eletronica-devera-ser-feita-exclusivamente-pelo-portal-do-governo-federal/"
+    },
+    {
+     "texto": "Pode haver cadastro antigo que não foi conferido.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantos pagam valor fixo e quando o cadastro foi conferido pela última vez. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Contar quantos cadastros pagam valor fixo e quando cada tipo foi conferido, antes de decidir se vale aprofundar.",
+   "caminhos": [
+    {
+     "tipo": "gestao",
+     "texto": "Conferir por amostra se o cadastro cumpre a regra em vigor, sem mudar a regra."
+    }
+   ],
+   "cidades_estudo": [
+    "Sorocaba (SP)"
+   ],
+   "refuta": "O grupo é pequeno ou já foi conferido há pouco tempo.",
+   "medida": "Cadastros conferidos sobre o total com valor fixo.",
+   "meta": {
+    "objetivo": "Saber se o cadastro de quem paga ISS em valor fixo está em dia",
+    "resultados": [
+     "Cadastros com valor fixo contados",
+     "Amostra conferida com a regra em vigor"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Valor fixo",
+    "atividade": "Autônomos e sociedades de profissionais",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Cadastro da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Contagem por tipo, sem nome",
+     "criterio": "Total de cadastros e parte conferida no último ano"
+    },
+    "limites": "É a última da fila: falta saber se o valor envolvido é relevante. O caso confere o cadastro, e não o valor cobrado.",
+    "gatilho": "Aprofundar só se a contagem mostrar um grupo relevante.",
+    "historico": [
+     {
+      "data": "2026-12-29",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
    }
   },
   {
@@ -364,7 +890,12 @@
       "motivo": "Primeiro registro com a CP-01."
      }
     ]
-   }
+   },
+   "cidades_estudo": [
+    "São José dos Campos (SP)"
+   ],
+   "refuta": "Uma amostra mostra que a área do cadastro é igual à construída.",
+   "medida": "Imóveis da amostra com diferença de área e IPTU pago sobre o lançado."
   },
   {
    "id": "divida_ativa",
@@ -446,7 +977,12 @@
       "motivo": "Primeiro registro com a CP-01."
      }
     ]
-   }
+   },
+   "cidades_estudo": [
+    "Salvador (BA)"
+   ],
+   "refuta": "O balanço explica o salto por inscrição de dívidas antigas ou mudança no registro.",
+   "medida": "Recebido sobre a dívida que ainda pode ser cobrada, por idade."
   },
   {
    "id": "cosip",
@@ -552,5 +1088,15 @@
     ]
    }
   }
- ]
+ ],
+ "cidades_em_estudo": {
+  "codigos": [
+   "3552205",
+   "3548708",
+   "3549904",
+   "3118601",
+   "3205002"
+  ],
+  "aviso": "Cidades de economia parecida escolhidas na pesquisa para estudar como trabalham. Receber mais não prova que cobram melhor."
+ }
 }

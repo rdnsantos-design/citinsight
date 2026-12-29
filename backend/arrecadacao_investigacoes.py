@@ -66,9 +66,19 @@ from .services.clausula_cp01 import (
     validar_caso,
 )
 from .services.medidas_arrecadacao import MEDIDAS, Ordem
+from .services.praticas_municipais import (
+    CAMINHO_DECLARADAS,
+    CAMINHO_DOCUMENTADAS,
+    TIPOS_DE_DOCUMENTO,
+    comparar_resposta,
+    sinal_da_rotina,
+)
 from .services.receitas_tributarias import TOTAL
 
 logger = logging.getLogger(__name__)
+
+# Pergunta do questionário dos Tribunais de Contas sobre empresa que para de emitir nota.
+ROTINA_DE_QUEDA = "M04Q01000"
 
 NOMES_TAXAS = {
     "fiscalizacao": "Fiscalização e licenças",
@@ -529,6 +539,67 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
     }
 
 
+def nomes_do_grupo(consulta: Consulta) -> dict[str, str]:
+    """Nome de cada cidade do grupo, para as respostas que chegam só com o código."""
+    return {c: f"{consulta.cidade(c)['nome']} ({consulta.cidade(c)['uf']})" for c in consulta.grupo}
+
+
+def _cidades_em_estudo(m: Mensal, documento: dict[str, Any]) -> dict[str, Any]:
+    """As cidades que a pesquisa do ISS estuda, com a receita e o que declararam. Sem posição."""
+    consulta, dados = m.consulta, m.consulta.dados
+    ano, estudo = dados.anos[-1], documento["cidades_em_estudo"]
+    rotina = next(
+        p for p in ler(CAMINHO_DECLARADAS)["perguntas"] if p["codigo"] == ROTINA_DE_QUEDA
+    )["respostas"]
+
+    def principal(codigo: str) -> float | None:
+        """Imposto sem multa, juros e dívida ativa, só quando os meses batem com a declaração anual."""
+        soma = m.acumulado(codigo, ano, 12, "ISS") if m.confere(codigo, "ISS") else None
+        return None if soma is None else soma[0] / dados.populacao[codigo][dados.ano_populacao(ano)]
+
+    return {
+        "ano": ano,
+        "aviso": estudo["aviso"],
+        "cidades": [
+            {
+                **consulta.cidade(c),
+                "iss_por_habitante": _r(dados.por_habitante(c, ano, "ISS", "liquida")),
+                "principal_por_habitante": _r(principal(c)),
+                "rotina_de_queda": rotina.get(c),
+            }
+            for c in (consulta.codigo_base, *estudo["codigos"])
+            if c in dados.cidades
+        ],
+    }
+
+
+def _com_praticas(caso: dict[str, Any], consulta: Consulta) -> dict[str, Any]:
+    """Junta ao caso o que as cidades declararam e o que está em documento, com o limite de cada um."""
+    declaradas = [
+        comparar_resposta(p, consulta.codigo_base, consulta.grupo)
+        for p in ler(CAMINHO_DECLARADAS)["perguntas"]
+        if p["codigo"] in caso.get("praticas", [])
+    ]
+    documentadas = [
+        {
+            **{k: p[k] for k in ("id", "data", "texto", "limite", "url", "conferido_na_fonte")},
+            "tipo": TIPOS_DE_DOCUMENTO[p["tipo"]],
+            "cidade": consulta.cidade(p["cidade"]),
+        }
+        for p in ler(CAMINHO_DOCUMENTADAS)["praticas"]
+        if caso["id"] in p["casos"]
+    ]
+    return {
+        **caso,
+        # Sem outra cidade com resposta no grupo escolhido, não há sinal para contar.
+        "sinal": sinal_da_rotina(declaradas[0])
+        if declaradas and declaradas[0]["n"]
+        else caso.get("sinal") or None,
+        "praticas_declaradas": declaradas,
+        "praticas_documentadas": documentadas,
+    }
+
+
 def _casos_conformes(casos: list[dict[str, Any]], cidade: str = JOINVILLE) -> list[dict[str, Any]]:
     """Só os casos que cumprem a CP-01, com a eficiência interna (P0) na frente."""
     aceitos = []
@@ -558,24 +629,34 @@ def montar(m: Mensal, achados: Mapping[str, list[AchadoArrecadacao]]) -> dict[st
         "casos": [],
         "aliquotas_a_rever": None,
         "simples_nacional": None,
+        "cidades_em_estudo": None,
         "fontes": [],
     }
     # Os textos foram escritos para uma cidade. Para outra, não há caso, e não um texto genérico.
     if consulta.codigo_base != documento["cidade"]:
         return resposta
     numeros = _numeros(m)
-    arquivos = (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_SETORES, CAMINHO_SIMPLES, CAMINHO_ALIQUOTAS)
+    # As linhas de investigação do ISS partem do mesmo número do caso principal.
+    for caso in documento["casos"]:
+        numeros.setdefault(caso["id"], numeros["iss"][:1] if caso.get("parte_de") else [])
+    arquivos = (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_SETORES, CAMINHO_SIMPLES, CAMINHO_ALIQUOTAS, CAMINHO_DECLARADAS)
     return {
         **resposta,
         "casos": _casos_conformes(
             [
-                aplicar_achados({**c, "numeros": numeros[c["id"]]}, achados.get(c["id"], []))
+                aplicar_achados(
+                    _com_praticas({**c, "numeros": numeros[c["id"]]}, consulta),
+                    achados.get(c["id"], []),
+                )
                 for c in documento["casos"]
             ],
             consulta.codigo_base,
         ),
         "aliquotas_a_rever": _aliquotas_a_rever(consulta),
         "simples_nacional": _simples_nacional(consulta),
+        "cidades_em_estudo": _cidades_em_estudo(m, documento),
+        "ano_das_respostas": ler(CAMINHO_DECLARADAS)["ano"],
+        "nomes": nomes_do_grupo(consulta),
         "fontes": [_fonte(consulta.dados), *(f for a in arquivos for f in _fontes(a))],
     }
 
@@ -592,6 +673,25 @@ def investigacoes(
     return {**montar(m, achados if liberada else {}), "achados_ocultos": bool(achados) and not liberada}
 
 
+def _caso_para_ia(caso: dict[str, Any], consulta: Consulta) -> dict[str, Any]:
+    # A meta sugerida fica fora: quem a cria é a pessoa, no formulário de Gestão.
+    enxuto = {k: v for k, v in caso.items() if k not in ("meta", "praticas")}
+    # Quantas cidades deram cada resposta, com nome, no lugar do código.
+    enxuto["praticas_declaradas"] = [
+        {
+            "pergunta": p["pergunta"],
+            "ano": ler(CAMINHO_DECLARADAS)["ano"],
+            "resposta_da_cidade": p["resposta"],
+            "outras_cidades": [
+                {"resposta": o["resposta"], "cidades": [consulta.cidade(c)["nome"] for c in o["cidades"]]}
+                for o in p["outras"]
+            ],
+        }
+        for p in caso["praticas_declaradas"]
+    ]
+    return enxuto
+
+
 def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None:
     """Os casos com o grupo padrão, para o consultor da SEFAZ. Nulo enquanto não há carga.
 
@@ -606,14 +706,14 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
     except HTTPException:
         return None
     resposta = montar(obter_mensal(consulta), achados_por_caso(db, cidade))
-    # A meta sugerida fica fora: quem a cria é a pessoa, no formulário de Gestão.
-    casos = [{k: v for k, v in c.items() if k != "meta"} for c in resposta["casos"]]
+    casos = [_caso_para_ia(c, consulta) for c in resposta["casos"]]
     rever = resposta["aliquotas_a_rever"]
     return {
         "cidade": resposta["cidade"]["nome"],
         "grupo": resposta["grupo"]["descricao"],
         "casos": casos,
         "simples_nacional": resposta["simples_nacional"],
+        "cidades_em_estudo": resposta["cidades_em_estudo"],
         "posicionamento": posicionamento_para_ia(consulta),
         "aliquotas_a_rever": rever
         and {

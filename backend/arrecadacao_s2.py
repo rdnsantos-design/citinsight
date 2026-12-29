@@ -31,6 +31,7 @@ from .services.arrecadacao_complementos import (
 )
 from .services.benchmark import classificar_confianca_amostral
 from .services.medidas_arrecadacao import MEDIDAS, Ordem, mediana_das_outras, posicao
+from .services.praticas_municipais import CAMINHO_EVENTOS
 from .services.receitas_tributarias import COMPONENTES, TOTAL
 
 # A matriz mensal só vale se a soma dos 12 meses bater com a declaração anual (T-21).
@@ -270,6 +271,11 @@ def mensal(m: Mensal = Depends(obter_mensal), tributo: Tributo = TOTAL) -> dict[
         "nome": NOMES[tributo],
         "ultimo_mes": None,
         "divida": _divida(m),
+        "eventos": [
+            e
+            for e in ler(CAMINHO_EVENTOS).get(codigo, [])
+            if tributo == TOTAL or tributo in e["tributos"]
+        ],
         "fontes": _fontes(CAMINHO_MENSAL),
     }
     if ultimo is None:
