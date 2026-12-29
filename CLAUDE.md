@@ -122,6 +122,7 @@ npm run build
   - **Esgoto:** coleta de 2025 (SINISA 2026, IES0001) nas 35 cidades, a mesma medida do CLP, que para em 2024. Vale em Comparar Cidades, no semáforo e nas metas da CAJ. `gerar_medicoes_clp.py` junta os dois anos.
   - **Siconfi sem IDEB:** `python3 -m backend.scripts.gerar_medicoes_oficiais`, sem argumentos, atualiza só as contas. O ano das telas é `ano_competencia_padrao` (backend) e `ANO_SICONFI` (frontend): mudar os dois juntos.
 - **Arrecadação, Sprints S1 e S2:** painel com contas oficiais de 157 cidades (o grupo padrão segue com 33), receita mês a mês, dívida ativa, economia e bloco na Visão da Prefeita. A aba Alíquotas compara o ISS por serviço em 22 das 33 cidades, pelo cadastro da NFS-e, e também com Santa Catarina e o Brasil. A aba Oportunidades traz sete casos, só com dados públicos, com seis perguntas de trabalho dentro do caso do ISS (rodada ISS05E, `docs/arrecadacao/09-iss05e.md`). Faltam a conferência lei a lei (S3), S4 e S5 (`docs/arrecadacao/04-plano-por-sprint.md`).
+- **Consultor da CAJ (29/12/2026):** 17 fichas (esgoto, perdas de água, abastecimento, tarifa e segurança da água), aguardando revisão humana. Dois indicadores novos em `indicadores/caj.json`, do SINISA 2025: perdas de água (30,87%, 13ª de 32) e atendimento de água (97,9%, para manter). Não comparar com as perdas do IPS, que usa outra conta. A importância (IPA) da CAJ segue sem fonte, por isso ela não está em `CONSULTORES_POR_PASTA`.
 - **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com semáforo e *Preparar Despacho (PDF)*; Ouvidoria 2025 (75.577 processos).
 - **Índices ativos (6):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2026 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa), IGMA 2026 (98) e IEGM TCE-SC 2024 (7 dimensões, nota de Joinville 0,538, 41º de 295 em SC; para refazer, `backend/scripts/gerar_iegm_municipal.py`).
 - **IGMA 2026 (28/12/2026):** só Joinville, 98 indicadores em `backend/data/igma_2026.json`, lido pelo backend (`services/assistant.py`) e pelo frontend (`data/igma2026.ts`). Copiado da tela, sem coletor; a plataforma não informa o ano dos dados. Não entra em semáforo, metas nem prioridade. As outras cidades ficaram só na planilha do projeto. Uso e fontes em `docs/dados/igma.md`.
@@ -136,7 +137,7 @@ npm run build
 ## 8. Roadmap
 
 1. **Dados oficiais para a Proxy REM-F:** receita e IDEB já conferidos. Falta conferir e carregar atenção básica e esgoto das 33 cidades da faixa (hoje `n = 10 / N = 33`).
-2. **Novos consultores:** a SEFAZ tem biblioteca e meta (falta a revisão pela Pasta); completar a CAJ, para simular a reunião de colegiado completa.
+2. **Novos consultores:** SEFAZ e CAJ têm fichas e metas e aguardam a revisão das Pastas. Depois, simular a reunião de colegiado completa.
 3. **Pós-recesso (04/01):** cruzar microdados da Ouvidoria 2025 por bairro com a votação TSE 2024 por seção/local (`votacao_secao_2024_SC.zip` + eleitorado por local de votação).
 
 ## 9. Divergências encontradas na recepção (24/12/2026)
