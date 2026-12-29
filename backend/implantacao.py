@@ -78,6 +78,11 @@ def _ler(arquivo: Caminho, vazio: Any) -> Any:
     return json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.is_file() else vazio
 
 
+def ler_complementos(ciclo: str) -> list[dict[str, Any]]:
+    """O que a nota não diz sobre alguns temas: um arquivo por Pasta em docs/knowledge/implantacao/<ano>/."""
+    return [c for arquivo in sorted((PROPOSTAS_DIR / ciclo).glob("*.json")) for c in _ler(arquivo, [])]
+
+
 def _ler_notas(ciclo: str) -> dict[str, Any]:
     return _ler(PROPOSTAS_DIR / f"{ciclo}-notas.json", {})
 
@@ -152,7 +157,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
         for arquivo in sorted(INDICADORES_DIR.glob("*.json"))
         for item in listar_indicadores(arquivo.stem.upper())
     }
-    complementos = _ler(PROPOSTAS_DIR / f"{ciclo}.json", [])
+    complementos = ler_complementos(ciclo)
     por_assunto = {(c["pasta"], c["assunto"]): c for c in complementos if c.get("assunto")}
     assuntos = _ler_notas(ciclo).get("assuntos", [])
     quedas = {(q["pasta"], q["assunto"]): q for q in _ler(PROPOSTAS_DIR / f"{ciclo}-quedas.json", [])}

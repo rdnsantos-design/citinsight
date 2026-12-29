@@ -12,6 +12,7 @@ from backend.implantacao import (
     TOTAL_SUGERIDAS,
     _avisos,
     _ler_notas,
+    ler_complementos,
     listar_candidatas,
 )
 from backend.metas import PADRAO_CHAVE
@@ -125,7 +126,7 @@ class TestImplantacao(BaseMetasTeste):
     def test_complementos_apontam_para_assuntos_e_indicadores_que_existem(self) -> None:
         assuntos = {(a["pasta"], a["assunto"]) for a in _ler_notas("2027")["assuntos"]}
         todas = listar_candidatas("2027")
-        for c in json.loads((PROPOSTAS_DIR / "2027.json").read_text(encoding="utf-8")):
+        for c in ler_complementos("2027"):
             if c["id"]:
                 self.assertIsNotNone(todas[c["id"]]["indicador"], c["id"])
             if c["assunto"]:

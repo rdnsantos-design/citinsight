@@ -1,0 +1,143 @@
+{
+  "contexto": {
+    "nome": "Infraestrutura Urbana",
+    "ouvidoria_2025": "21.871 processos (28,94% — 1º lugar da Prefeitura); principais reclamações: Troca de lâmpada (7.803), Manutenção em asfalto (2.991), Boca de lobo (2.413), Patrolamento/saibramento (1.768) e Erosão (902); 93 elogios (6,98%); recorte por bairro: null.",
+    "fepese": "0 perguntas diretas (sem painel de acompanhamento).",
+    "desempenho_comparativo": null,
+    "prioridades": "Iluminação Pública (LED/troca de lâmpada), Asfalto/Pavimentação, Drenagem (boca de lobo/erosão) e Patrolamento.",
+    "fontes": [
+      "Ouvidoria 2025 (Joinville)",
+      "Joinville 360 (FEPESE)",
+      "Consultor IPA SEINFRA"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quanto tempo leva para trocar uma lâmpada?",
+      "ficha": "SEINFRA-01"
+    },
+    {
+      "pergunta": "Quantos quilômetros de rua sem asfalto temos?",
+      "ficha": "SEINFRA-02"
+    },
+    {
+      "pergunta": "Por que a cidade alaga?",
+      "ficha": "SEINFRA-03"
+    },
+    {
+      "pergunta": "Como tapar buraco mais rápido?",
+      "ficha": "SEINFRA-04"
+    },
+    {
+      "pergunta": "Quantas casas têm medidor próprio de energia?",
+      "ficha": "SEINFRA-10"
+    },
+    {
+      "pergunta": "A Celesc pode ligar energia em área irregular?",
+      "ficha": "SEINFRA-11"
+    }
+  ],
+  "comparacoes": {
+    "seinfra-energia-com-medidor": {
+      "base": "ips",
+      "coluna": "Domicílios com Iluminação Elétrica Adequada"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas lâmpadas já foram trocadas por LED?",
+        "trechos": [
+          "39 mil",
+          "14,4 mil"
+        ]
+      },
+      {
+        "pergunta": "Quanto tempo leva para consertar uma lâmpada queimada?",
+        "trechos": [
+          "48 horas"
+        ]
+      },
+      {
+        "pergunta": "Quantos quilômetros de rua sem asfalto temos?",
+        "trechos": [
+          "590,6"
+        ]
+      },
+      {
+        "pergunta": "Quantos domicílios correm risco de inundação?",
+        "trechos": [
+          "35.041",
+          "13,7"
+        ]
+      },
+      {
+        "pergunta": "Quantas obras do plano de drenagem de 2011 foram feitas?",
+        "trechos": [
+          "uma",
+          "só 1",
+          "apenas 1"
+        ]
+      },
+      {
+        "pergunta": "Como São Paulo acelerou o tapa-buraco?",
+        "trechos": [
+          "vistori",
+          "inspet"
+        ]
+      },
+      {
+        "pergunta": "O que Belo Horizonte ganhou com a concessão da iluminação?",
+        "trechos": [
+          "0,5%",
+          "55%"
+        ]
+      },
+      {
+        "pergunta": "Que cidade usa reservatório para evitar alagamento?",
+        "trechos": [
+          "Curitiba"
+        ]
+      },
+      {
+        "pergunta": "Como escolher qual rua recapear primeiro?",
+        "trechos": [
+          "condição",
+          "avalia"
+        ]
+      },
+      {
+        "pergunta": "A Cosip pode pagar câmera de segurança?",
+        "trechos": [
+          "2023",
+          "149-A"
+        ]
+      },
+      {
+        "pergunta": "Iluminar a rua reduz crime?",
+        "trechos": [
+          "36%"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos buracos foram tapados em 2026?",
+      "Quanto custa pavimentar todas as ruas que faltam?",
+      "Quantas bocas de lobo são limpas por mês?",
+      "Quantos quilômetros de rua sem asfalto tem o bairro Aventureiro?"
+    ],
+    "da_imprensa": [
+      "Quantos quilômetros de rua sem asfalto temos?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Iluminação Pública (Troca de lâmpada / LED)",
+        "score": 78.0
+      },
+      {
+        "indicador": "Drenagem (Boca de lobo / Erosão)",
+        "score": 70.0
+      }
+    ]
+  }
+}

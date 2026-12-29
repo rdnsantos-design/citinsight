@@ -1,0 +1,18 @@
+{
+  "busca": [
+    {
+      "pergunta": "Como reduzir as famílias em área de alto risco?",
+      "ficha": "SEPROT-03"
+    },
+    {
+      "pergunta": "A Prefeitura pode remover moradores de área de risco?",
+      "ficha": "SEPROT-05"
+    }
+  ],
+  "comparacoes": {
+    "seprot-populacao-alto-risco": {
+      "base": "csc",
+      "coluna": "% da população exposta a alto risco de ameaças naturais"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "seinfra-energia-com-medidor",
+    "pasta": "SEINFRA",
+    "assunto": "Domicílios com Iluminação Elétrica Adequada",
+    "nome": "Energia elétrica com medidor próprio em moradias de baixa renda",
+    "motivo": "Não é iluminação pública. A Celesc fornece a energia, e a Prefeitura regulariza a área e faz o pedido.",
+    "fonte": null,
+    "medicao": "Moradias do Cadastro Único com energia e medidor próprio, uma vez por mês, pelo próprio cadastro."
+  }
+]

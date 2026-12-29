@@ -1,0 +1,11 @@
+[
+  {
+    "id": "seprot-populacao-alto-risco",
+    "pasta": "SEPROT",
+    "assunto": "% da população exposta a alto risco de ameaças naturais",
+    "nome": "População em área de alto risco de desastre natural",
+    "motivo": "O número é de 2022, por método federal, e só 19 das 33 cidades têm dado.",
+    "fonte": null,
+    "medicao": "Edificações em risco alto ou muito alto, pelo mapeamento municipal, sempre com o mesmo método. O percentual da população só muda quando sai novo levantamento federal."
+  }
+]

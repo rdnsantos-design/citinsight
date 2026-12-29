@@ -2,7 +2,8 @@ import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
-export const sesConsultorData: PastaConsultorData = {
+export const consultor: PastaConsultorData = {
+  ordem: 2,
   pastaSigla: 'SES',
   pastaNome: 'Pasta da Saúde',
   versaoSchema: '1.0.0',
@@ -202,4 +203,28 @@ export const sesConsultorData: PastaConsultorData = {
       ],
     },
   ],
+  termosIpa: {
+    'ses-acesso-saude-aps': [
+      'acesso a saude',
+      'atencao basica',
+      'atencao primaria',
+      'csap',
+      'leitos',
+      'medicos',
+      'enfermagem',
+      'nutricao e cuidados medicos',
+    ],
+    'ses-vacinacao-imunizacao': ['vacin', 'imuniz', 'poliomielite'],
+    'ses-qualidade-saude': [
+      'qualidade da saude',
+      'dgm 2024',
+      'area saude',
+      'saude e bem-estar',
+      'expectativa de vida',
+    ],
+    'ses-prontuario-eletronico': ['prontuario'],
+    'ses-mortalidade-dcnt': ['dcnt', 'doencas cronicas', 'cronicas nao transmissiveis'],
+    'ses-mortalidade-infantil-prenatal': ['mortalidade infantil', 'criancas 5 anos', 'pre-natal'],
+    'ses-isaude-iegm': ['i-saude', 'iegm'],
+  },
 };

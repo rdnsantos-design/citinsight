@@ -1,0 +1,22 @@
+{
+  "busca": [
+    {
+      "pergunta": "Quantas pessoas em situação de rua há em Joinville?",
+      "ficha": "SAS-01"
+    },
+    {
+      "pergunta": "O que é moradia primeiro?",
+      "ficha": "SAS-04"
+    },
+    {
+      "pergunta": "Pode haver internação involuntária?",
+      "ficha": "SAS-06"
+    }
+  ],
+  "comparacoes": {
+    "sas-situacao-de-rua": {
+      "base": "ips",
+      "coluna": "Famílias em Situação de Rua"
+    }
+  }
+}

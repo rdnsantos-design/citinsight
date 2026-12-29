@@ -1,7 +1,8 @@
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
-export const seinfraConsultorData: PastaConsultorData = {
+export const consultor: PastaConsultorData = {
+  ordem: 4,
   pastaSigla: 'SEINFRA',
   pastaNome: 'Pasta de Infraestrutura Urbana',
   versaoSchema: '1.0.0',
@@ -151,4 +152,10 @@ export const seinfraConsultorData: PastaConsultorData = {
       ],
     },
   ],
+  termosIpa: {
+    'seinfra-iluminacao-publica': ['iluminacao', 'lampada', 'led', 'energia'],
+    'seinfra-asfalto-pavimentacao': ['asfalto', 'paviment', 'infraestrutura', 'vias', 'calcada'],
+    'seinfra-drenagem-boca-lobo': ['drenagem', 'boca de lobo', 'erosao', 'alagamento', 'macrodrenagem'],
+    'seinfra-patrolamento-saibramento': ['patrolamento', 'saibramento', 'zeladoria'],
+  },
 };
