@@ -19,7 +19,8 @@ palavras: folha, pessoal, servidores, salário, contratação, contratar, reajus
 - Nos 12 meses até agosto de 2026, a despesa foi de R$ 1,95 bilhão, para uma receita ajustada de R$ 3,86 bilhões.
 
 ## Leitura para Joinville
-- O limite de alerta já foi passado, e a folga até o prudencial é pequena. Contratação nova pede conta antes.
+- O limite de alerta já foi passado. Antes de decidir por contratação ou reajuste, falta calcular o custo em 12 meses e a receita prevista.
+- A folga de 0,80 ponto equivale a cerca de R$ 31 milhões em 12 meses, com a receita de agosto (conta do CitInsight). Se a receita mudar, a folga muda.
 - Se passar de 51,30%, a lei proíbe reajuste, cargo novo, contratação e hora extra, com exceções (ficha SEFAZ-12). O efeito chega a todas as Pastas.
 - A Pasta SEFAZ mede e projeta; a decisão sobre a folha envolve a Pasta SGP e a prefeita.
 
