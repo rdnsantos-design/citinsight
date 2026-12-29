@@ -1203,6 +1203,13 @@ function buildIpsIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
   });
 }
 
+const SENTIDO_CSC = new Map(COMPARATIVO_CSC_2026.indicadores.map((i) => [i.nome, i.polaridade]));
+
+/** O comparativo não traz quatro dos 75: três sem dado comparável e a população de rua, que mudou de medida. */
+function sentidoCsc(id: string, nome: string): 'maior_melhor' | 'menor_melhor' {
+  return SENTIDO_CSC.get(nome) ?? (id === 'csc_hab_sem_teto' ? 'menor_melhor' : 'maior_melhor');
+}
+
 function buildCscIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDetalhe[] {
   if (!cidade.csc2026) return [];
 
@@ -1235,7 +1242,7 @@ function buildCscIndicadoresDetalhe(cidade: CidadeReferencia): IndicadorIndiceDe
       fonte: ind.fonteOficial,
       anoReferencia: ind.periodo,
       unidade: ind.unidade,
-      polaridade: 'maior_melhor',
+      polaridade: sentidoCsc(ind.id, ind.nome),
       sobreposto: sobrepostos.length > 0,
       indicesSobrepostos: sobrepostos,
       simulavel: false,
