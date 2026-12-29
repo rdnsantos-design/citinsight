@@ -177,7 +177,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         {acompanhada && avisos}
 
         <Protecao parte="o quadro das Pastas">
-          <QuadroPastas pastas={pastas} onSelectPasta={onSelectPasta} onAbrirPastas={onAbrirPastas} />
+          <QuadroPastas
+            pastas={pastas}
+            carregada={!baseDeApoio}
+            onSelectPasta={onSelectPasta}
+            onAbrirPastas={onAbrirPastas}
+          />
         </Protecao>
 
         <Protecao parte="as cobranças">

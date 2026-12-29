@@ -176,14 +176,25 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
     let atual = true;
     let restantes = TENTATIVAS;
     let novaTentativa: number | undefined;
+    let espera: number | undefined;
+    let emCurso = false;
+    let chegou = false;
     const buscar = () => {
+      window.clearTimeout(espera);
       window.clearTimeout(novaTentativa);
+      emCurso = true;
       // O dado anterior continua na tela, esmaecido, até a resposta chegar.
       setEstado((anterior) => ({ ...anterior, carregando: true }));
       fetchJson<T>(caminho, { headers: cabecalhoCodigoAcesso() })
-        .then((dados) => atual && setEstado({ dados, carregando: false, erro: false }))
+        .then((dados) => {
+          emCurso = false;
+          chegou = true;
+          if (atual) setEstado({ dados, carregando: false, erro: false });
+        })
         // Sem resposta, some o número antigo: ele não corresponde mais aos filtros.
         .catch(() => {
+          emCurso = false;
+          chegou = false;
           if (!atual) return;
           setEstado({ dados: null, carregando: false, erro: true });
           window.clearTimeout(novaTentativa);
@@ -191,15 +202,19 @@ export function useArrecadacao<T>(rota: string, filtros: FiltrosArrecadacao = {}
           if (restantes > 0) novaTentativa = window.setTimeout(buscar, ESPERA_NOVA_TENTATIVA_MS);
         });
     };
+    // A busca em curso já serve; se ela falhar, a nova tentativa cuida do resto.
+    const aoConectar = () => {
+      if (!emCurso && !chegou) buscar();
+    };
     // Espera a digitação da faixa de habitantes terminar antes de consultar.
-    const espera = window.setTimeout(buscar, 250);
-    window.addEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
+    espera = window.setTimeout(buscar, 250);
+    window.addEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
     window.addEventListener(ACHADO_REGISTRADO_EVENT, buscar);
     return () => {
       atual = false;
       window.clearTimeout(espera);
       window.clearTimeout(novaTentativa);
-      window.removeEventListener(SERVIDOR_CONECTADO_EVENT, buscar);
+      window.removeEventListener(SERVIDOR_CONECTADO_EVENT, aoConectar);
       window.removeEventListener(ACHADO_REGISTRADO_EVENT, buscar);
     };
   }, [caminho]);
