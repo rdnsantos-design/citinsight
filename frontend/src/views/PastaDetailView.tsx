@@ -29,6 +29,7 @@ import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesa
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
+import { Protecao } from '../components/Protecao';
 import { PastaConsultorPanel } from '../components/governanca/PastaConsultorPanel';
 import {
   IpaPendenteBadge,
@@ -684,18 +685,24 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         </div>
       </section>
 
-      <ConfirmarMetas pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
+      <Protecao parte="a confirmação das metas">
+        <ConfirmarMetas pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
+      </Protecao>
 
-      <PainelCobrancas papel="PASTA" pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
+      <Protecao parte="as cobranças">
+        <PainelCobrancas papel="PASTA" pastaSigla={siglaNorm} onAbrirMeta={abrirMeta} />
+      </Protecao>
 
       {siglaNorm === PASTA_ARRECADACAO && cidadeAtiva.codigoIbge && onAbrirCaso && (
         <div className="bg-white border border-slate-200 rounded-xl p-5 empty:hidden">
-          <CasosEmGestao
-            codigoIbge={cidadeAtiva.codigoIbge}
-            papel="PASTA"
-            onAbrirCaso={onAbrirCaso}
-            onAbrirMeta={abrirMeta}
-          />
+          <Protecao parte="os casos de Arrecadação">
+            <CasosEmGestao
+              codigoIbge={cidadeAtiva.codigoIbge}
+              papel="PASTA"
+              onAbrirCaso={onAbrirCaso}
+              onAbrirMeta={abrirMeta}
+            />
+          </Protecao>
         </div>
       )}
 
@@ -703,11 +710,13 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       <AvisoModeloReferenciaBanner />
 
       {/* Assistente Especialista da Pasta (chips contextuais + histórico na sessão) */}
-      <LowPolyAssistant
-        pastaSigla={siglaNorm}
-        semaforo={leitura ? [leitura] : undefined}
-        onNavigateOuvidoria={onNavigateOuvidoria}
-      />
+      <Protecao parte="o assistente">
+        <LowPolyAssistant
+          pastaSigla={siglaNorm}
+          semaforo={leitura ? [leitura] : undefined}
+          onNavigateOuvidoria={onNavigateOuvidoria}
+        />
+      </Protecao>
 
       {/* 3 Abas Internas */}
       <div
@@ -1401,14 +1410,16 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
       {/* ABA 2: CONSULTOR IPA & BENCHMARKING */}
       {abaAtiva === 'CONSULTOR' &&
         (consultorData ? (
-          <PastaConsultorPanel
-            data={consultorData}
-            municipioReferencia={cidadeAtiva.nome}
-            ocultarAvisoCidadeReferencia
-            onUsarOkr={(okr) =>
-              setFormulario({ pastaSigla: siglaNorm, contexto: contextoDaSugestao(okr) })
-            }
-          />
+          <Protecao parte="o consultor da Pasta">
+            <PastaConsultorPanel
+              data={consultorData}
+              municipioReferencia={cidadeAtiva.nome}
+              ocultarAvisoCidadeReferencia
+              onUsarOkr={(okr) =>
+                setFormulario({ pastaSigla: siglaNorm, contexto: contextoDaSugestao(okr) })
+              }
+            />
+          </Protecao>
         ) : (
           <section className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2.5">
             <Compass className="w-8 h-8 text-slate-300 mx-auto" />

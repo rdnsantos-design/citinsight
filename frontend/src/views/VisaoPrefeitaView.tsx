@@ -31,6 +31,7 @@ import { AvisoModeloReferenciaBanner, SeletorCidade } from '../components/Seleto
 import { buildPrefeitaOverviewLocalFallback } from '../data/prefeitaOverviewFallback';
 import { SERVIDOR_CONECTADO_EVENT } from '../hooks/useCitinsightData';
 import { AvisoServidor } from '../components/AvisoServidor';
+import { Protecao } from '../components/Protecao';
 import { OKRS_UPDATED_EVENT, lerEstadoMetas } from '../data/okrsLocalStore';
 import { AtencaoIndice } from '../components/dados/DadoDesatualizado';
 import { BotaoCobrar } from '../components/cobrancas/BotaoCobrar';
@@ -405,16 +406,22 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           </div>
         </div>
 
-        <ResumoSemana onSelectPasta={onSelectPasta} onRever={onAbrirImplantacao} />
-        <CartaoImplantacao onAbrir={onAbrirImplantacao} />
+        <Protecao parte="o resumo da semana">
+          <ResumoSemana onSelectPasta={onSelectPasta} onRever={onAbrirImplantacao} />
+        </Protecao>
+        <Protecao parte="a implantação do ano">
+          <CartaoImplantacao onAbrir={onAbrirImplantacao} />
+        </Protecao>
 
         {/* Assistente Executivo Low Poly (Fase 1 Determinística) */}
-        <LowPolyAssistant
-          semaforo={usandoFallbackLocal ? undefined : semaforoPastas}
-          onSelectIndice={onSelectIndice}
-          onSelectPasta={onSelectPasta}
-          onNavigateOuvidoria={onNavigateOuvidoria}
-        />
+        <Protecao parte="o assistente">
+          <LowPolyAssistant
+            semaforo={usandoFallbackLocal ? undefined : semaforoPastas}
+            onSelectIndice={onSelectIndice}
+            onSelectPasta={onSelectPasta}
+            onNavigateOuvidoria={onNavigateOuvidoria}
+          />
+        </Protecao>
 
         {/* Nível 1 — Home "Índices-First": Todos os Índices Acompanhados */}
         <section
@@ -672,9 +679,13 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           )
         )}
 
-        <PainelCobrancas papel="PREFEITA" onSelectPasta={onSelectPasta} />
+        <Protecao parte="as cobranças">
+          <PainelCobrancas papel="PREFEITA" onSelectPasta={onSelectPasta} />
+        </Protecao>
 
-        <MetasVencidas onSelectPasta={onSelectPasta} />
+        <Protecao parte="as metas vencidas">
+          <MetasVencidas onSelectPasta={onSelectPasta} />
+        </Protecao>
 
         {/* Card compacto Top 5 Prioridades da Cidade (Score IPA 45/30/25 ou 60/40) */}
         <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -957,13 +968,15 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         )}
 
         {cidadeAtiva.codigoIbge && (
-          <ArrecadacaoDaPrefeita
-            codigoIbge={cidadeAtiva.codigoIbge}
-            onAbrirArrecadacao={onAbrirArrecadacao}
-            onAbrirCaso={onAbrirCaso}
-            onAbrirMetas={onAbrirMetas}
-            onSelectPasta={onSelectPasta}
-          />
+          <Protecao parte="o bloco de Arrecadação">
+            <ArrecadacaoDaPrefeita
+              codigoIbge={cidadeAtiva.codigoIbge}
+              onAbrirArrecadacao={onAbrirArrecadacao}
+              onAbrirCaso={onAbrirCaso}
+              onAbrirMetas={onAbrirMetas}
+              onSelectPasta={onSelectPasta}
+            />
+          </Protecao>
         )}
 
         {/* Bloco Semáforo das 25 Pastas */}

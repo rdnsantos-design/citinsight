@@ -24,6 +24,7 @@ import {
   type IndiceHomeId,
 } from './data/indicesCatalogoHome';
 import { AvisoServidor } from './components/AvisoServidor';
+import { Protecao } from './components/Protecao';
 import { EtlPanelView } from './components/EtlPanelView';
 import { sincronizarComCodigo, sincronizarMetas } from './data/okrsLocalStore';
 import { CODIGO_ACESSO_EVENT } from './services/api';
@@ -356,6 +357,10 @@ function AppShell() {
           )}
           <AbrirDesatualizadosContext.Provider value={abrirDesatualizados}>
           <div hidden={desatualizados !== null}>
+          <Protecao
+            parte="esta tela"
+            chave={[activeSection, selectedIndiceId, selectedPastaSigla, casoArrecadacao].join('/')}
+          >
           {/* Metas e Projetos mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
           {mode !== 'live' && activeSection !== 'okrs' && activeSection !== 'arrecadacao' && (
@@ -569,6 +574,7 @@ function AppShell() {
               )}
             </div>
           )}
+          </Protecao>
           </div>
           </AbrirDesatualizadosContext.Provider>
         </main>
