@@ -1,0 +1,97 @@
+[
+  {
+    "id": "sesporte-iniciacao-vagas-ocupadas",
+    "arvore": [],
+    "nome": "Vagas ocupadas na Iniciação Esportiva (6 a 17 anos)",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 71.2,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, notícia de 10 de junho de 2026: 3,7 mil inscritos em 5,2 mil vagas (conta nossa)",
+    "ficha": "SESPORTE-01",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não há a mesma conta para as outras.",
+    "referencias": [
+      {
+        "texto": "Em agosto de 2023, no máximo: sobravam mais de 1.300 de 4.110 vagas",
+        "valor": 68.4,
+        "ficha": "SESPORTE-01"
+      },
+      {
+        "texto": "Curitiba tinha 87% das turmas preenchidas em fevereiro de 2024, segundo a imprensa. A conta pode ser diferente",
+        "valor": null,
+        "ficha": "SESPORTE-13"
+      },
+      {
+        "texto": "Em agosto de 2026 havia cerca de 850 vagas abertas para o segundo semestre",
+        "valor": null,
+        "ficha": "SESPORTE-01"
+      }
+    ],
+    "observacao": "A conta usa números arredondados da Prefeitura. Inscrito não quer dizer frequente, e a lista de espera não é publicada. A primeira ação é ver onde sobra vaga e onde há fila, por modalidade, bairro e horário. Cortar vagas aumenta a porcentagem sem atender mais crianças: acompanhar também o número de alunos (3,7 mil).",
+    "medida_mensal": {
+      "descricao": "Alunos inscritos na Iniciação Esportiva no fim do mês",
+      "unidade": "alunos"
+    }
+  },
+  {
+    "id": "sesporte-adultos-vagas-ocupadas",
+    "arvore": [],
+    "nome": "Vagas ocupadas nas aulas gratuitas para adultos",
+    "sentido": "maior_melhor",
+    "unidade": "%",
+    "valor": 50.0,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, notícia de 3 de março de 2026: cerca de 1,6 mil alunos ativos em 3,2 mil vagas (conta nossa)",
+    "ficha": "SESPORTE-02",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: não há a mesma conta para as outras.",
+    "referencias": [
+      {
+        "texto": "Em abril de 2023, com metade da oferta: 1.490 inscritos e 175 vagas abertas",
+        "valor": 89.5,
+        "ficha": "SESPORTE-02"
+      },
+      {
+        "texto": "Curitiba tinha 87% das turmas preenchidas em fevereiro de 2024, segundo a imprensa. A conta pode ser diferente",
+        "valor": null,
+        "ficha": "SESPORTE-13"
+      }
+    ],
+    "observacao": "É um retrato de março, começo do ano, com números arredondados. Medir de novo antes de fixar o alvo e comparar sempre o mesmo mês. A oferta quase dobrou desde 2023 e o número de alunos quase não mudou: a primeira ação é descobrir por que as vagas não enchem, antes de abrir outras. Cortar vagas aumenta a porcentagem sem atender mais gente: acompanhar também o número de alunos (1,6 mil).",
+    "medida_mensal": {
+      "descricao": "Alunos ativos nas aulas para adultos no fim do mês",
+      "unidade": "alunos"
+    }
+  },
+  {
+    "id": "sesporte-jiti-inscritos",
+    "arvore": [],
+    "nome": "Inscritos nos jogos da terceira idade (JITI)",
+    "sentido": "maior_melhor",
+    "unidade": "inscritos",
+    "valor": 877,
+    "ano": "2026",
+    "fonte": "Prefeitura de Joinville, notícia de 11 de novembro de 2026",
+    "ficha": "SESPORTE-03",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição entre cidades: é um evento só de Joinville.",
+    "referencias": [
+      {
+        "texto": "Em 2025 foram mais de 800 inscritos; o número exato não foi publicado",
+        "valor": null,
+        "ficha": "SESPORTE-03"
+      },
+      {
+        "texto": "Joinville tinha 85.926 moradores com 60 anos ou mais em 2022",
+        "valor": null,
+        "ficha": "SESPORTE-03"
+      }
+    ],
+    "observacao": "Conta quem tem 55 anos ou mais e se inscreveu, não quem treina o ano todo. O número sai uma vez por ano, no fim dos jogos. O ganho maior é levar os inscritos para as aulas gratuitas, que têm vaga.",
+    "medida_mensal": {
+      "descricao": "Pessoas com 55 anos ou mais ativas nas aulas para adultos",
+      "unidade": "alunos"
+    }
+  }
+]
