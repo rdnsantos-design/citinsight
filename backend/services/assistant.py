@@ -14,9 +14,16 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import Any, Literal
 
-from .biblioteca import FichaInvalida, buscar_fichas, conferir_citacoes, fichas_para_contexto
+from .biblioteca import (
+    FichaInvalida,
+    buscar_fichas,
+    carregar_fichas,
+    conferir_citacoes,
+    fichas_para_contexto,
+)
 from .clausula_cp01 import DIRETRIZ_IA, trata_de_arrecadacao
 from .clausulas_produto import DIRETRIZ_CIDADE, DIRETRIZ_CP03, DIRETRIZES_ARRECADACAO
+from .consultores import montar_contextos
 from .dados_desatualizados import ITENS
 from .visao_prefeita import FUSO_JOINVILLE, PREFIXO_NO_ALVO
 
@@ -296,67 +303,8 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
     },
 }
 
-CONTEXTO_PASTAS: dict[str, dict[str, Any]] = {
-    "SEINFRA": {
-        "nome": "Infraestrutura Urbana",
-        "ouvidoria_2025": "21.871 processos (28,94% — 1º lugar da Prefeitura); principais reclamações: Troca de lâmpada (7.803), Manutenção em asfalto (2.991), Boca de lobo (2.413), Patrolamento/saibramento (1.768) e Erosão (902); 93 elogios (6,98%); recorte por bairro: null.",
-        "fepese": "0 perguntas diretas (sem painel de acompanhamento).",
-        "desempenho_comparativo": None,
-        "prioridades": "Iluminação Pública (LED/troca de lâmpada), Asfalto/Pavimentação, Drenagem (boca de lobo/erosão) e Patrolamento.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "Joinville 360 (FEPESE)", "Consultor IPA SEINFRA"],
-    },
-    "SAMA": {
-        "nome": "Meio Ambiente",
-        "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
-        "fepese": "30 de 31 indicadores sem painel de acompanhamento e 1 em fila.",
-        "rankings": f"CLP 2026 Meio Ambiente em {_clp('Meio ambiente')}; Saneamento em {_clp('Saneamento')} (compartilhado com CAJ); IEGM 2024 i-Amb: {_iegm('i-Amb')}.",
-        "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IEGM/TCE-SC", "Consultor IPA SAMA"],
-    },
-    "SES": {
-        "nome": "Saúde",
-        "ouvidoria_2025": "10.428 processos (13,80% — 3º lugar entre as Pastas); Qualidade do serviço SES (1.459 reclamações) e Demora em consulta especializada (1.269 reclamações); 775 elogios (58,18% — 1º lugar em elogios); recorte por bairro: null.",
-        "fepese": "3 perguntas prontas e 31 em fila de espera; desfechos clínicos (mortalidade infantil, pré-natal 7+ e DCNT) sem painel entregue (null).",
-        "rankings": f"IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2026 Qualidade da Saúde em {_clp('Qualidade da saúde')} e Acesso à Saúde em {_clp('Acesso à saúde')}; IEGM 2024 i-Saúde: {_iegm('i-Saúde')}.",
-        "prioridades": "Consolidar Acesso à Saúde (Atenção Primária, consultas especializadas e vacinação) e proteger a excelência assistencial.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "IEGM/TCE-SC", "Consultor IPA SES"],
-    },
-    "SED": {
-        "nome": "Educação",
-        "ouvidoria_2025": "3.050 processos (4,04%); 571 reclamações sobre qualidade do serviço SED; 132 elogios (9,91% — 2º lugar em elogios); recorte por bairro: null.",
-        "fepese": "Painel de fila de creches mapeado em fila de espera; pré-escola (4–5 anos) sem painel operacional entregue (null).",
-        "rankings": f"IDGM 2024: 1º lugar no IDEB Anos Finais (EF II) entre as 100 maiores cidades, empatada com Teresina (PI); CLP 2026 Qualidade da Educação em {_clp('Qualidade da educação')}; alertas em Acesso à Educação em {_clp('Acesso à educação')} e Capital Humano em {_clp('Capital humano')}; IEGM 2024 i-Educ: {_iegm('i-Educ')}.",
-        "prioridades": "Ampliar vagas de creche (0–3 anos), destravar acesso à educação infantil e manter a liderança no IDEB.",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "CLP 2026", "IDGM 2024", "IEGM/TCE-SC", "Consultor IPA SED"],
-    },
-    "SITEC": {
-        "nome": "Inovação e Tecnologia",
-        "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
-        "fepese": "0 perguntas (sem painel de acompanhamento).",
-        "rankings": f"CLP 2026 Telecomunicações em {_clp('Telecomunicações')}, com peso de 8,47% e compartilhado com Anatel e operadoras; Inovação e Dinamismo Econômico em {_clp('Inovação e dinamismo econômico')} (compartilhado com SDE); IEGM 2024 i-GovTI: {_iegm('i-GovTI')}.",
-        "prioridades": "Acompanhar dados abertos da Anatel (4G/5G, banda larga SCM/SMP), agilizar licenciamento de antenas e criar painel de serviços públicos digitais e i-GovTI.",
-        "fontes": ["CLP 2026", "IEGM/TCE-SC", "Joinville 360 (FEPESE)", "Consultor IPA SITEC"],
-    },
-    "DETRANS": {
-        "nome": "Departamento de Trânsito",
-        "ouvidoria_2025": "4.280 processos (5,71%); 653 reclamações de sinalização/placas e 672 denúncias de infração de trânsito; 20 elogios (1,50%); recorte por bairro: null.",
-        "fepese": "Acompanhamento vinculado aos indicadores de segurança viária e mortalidade no trânsito (IPS/CSC).",
-        "fontes": ["Ouvidoria 2025 (Joinville)", "IPS Brasil 2026", "CSC 2026"],
-    },
-    "CAJ": {
-        "nome": "Companhia Águas de Joinville",
-        "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
-        "rankings": f"CLP 2026 Saneamento em {_clp('Saneamento')}, com peso de 7,63%; tema com impacto simultâneo nos 5 rankings ativos.",
-        "prioridades": "Ampliar a coleta de esgoto, reduzir as perdas de água e evitar interrupções no abastecimento.",
-        "fontes": ["CLP 2026", "IPS Brasil 2026", "CSC 2026", "IDGM 2024", "SINISA 2026"],
-    },
-    "SEFAZ": {
-        "nome": "Fazenda",
-        "ouvidoria_2025": "1.558 processos (2,06%); 31 elogios (2,33%); recorte por bairro: null.",
-        "rankings": f"CLP 2026 Sustentabilidade fiscal em {_clp('Sustentabilidade fiscal')}.",
-        "fontes": ["CLP 2026", "Ouvidoria 2025 (Joinville)", "IEGM/TCE-SC"],
-    },
-}
+# Cada Pasta tem o próprio arquivo em docs/knowledge/consultores.
+CONTEXTO_PASTAS = montar_contextos({"clp": _clp, "iegm": _iegm})
 
 
 def _normalizar_texto(valor: str) -> str:
@@ -1176,6 +1124,13 @@ def _gerar_resposta_deterministica(
             if comparativo_contexto:
                 blocos.append(_formatar_resumo_comparativo_fallback(comparativo_contexto, max_eixos=3))
             return "\n".join(blocos), fontes_pasta
+        total_fichas = _contar_fichas(pasta_sigla)
+        if total_fichas:
+            return (
+                f"Agente Especialista · Pasta {pasta_sigla}: a biblioteca desta Pasta tem {total_fichas} fichas com fonte, "
+                "mas elas só respondem a perguntas com a inteligência artificial disponível.",
+                fontes_pasta,
+            )
         return (
             f"Agente Especialista · Pasta {pasta_sigla}: esta Pasta ainda não possui calibração dedicada no Consultor IPA nem playbook documental carregado na base atual (status: null). "
             "Nenhum dado municipal é estimado sem fonte oficial verificada.",
@@ -1355,6 +1310,14 @@ def _avisar_sem_ia(resposta: str, pasta_sigla: str | None) -> str:
         "A inteligência artificial não está disponível agora, por isso não consigo responder a esta pergunta em específico. "
         f"Veja abaixo o resumo geral {alvo}, com dados oficiais.\n{resposta}"
     )
+
+
+def _contar_fichas(pasta_sigla: str) -> int:
+    try:
+        return len(carregar_fichas(pasta_sigla))
+    except (FichaInvalida, OSError) as exc:
+        logger.warning("Biblioteca indisponível (%s): %s", type(exc).__name__, exc)
+        return 0
 
 
 def _buscar_na_biblioteca(cidade_ibge: str, pasta_sigla: str | None, pergunta: str) -> list[Any]:

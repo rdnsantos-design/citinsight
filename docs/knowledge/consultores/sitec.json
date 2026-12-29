@@ -1,0 +1,113 @@
+{
+  "contexto": {
+    "nome": "Inovação e Tecnologia",
+    "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
+    "fepese": "0 perguntas (sem painel de acompanhamento).",
+    "rankings": "CLP 2026 Telecomunicações em {clp:Telecomunicações}, com peso de 8,47% e compartilhado com Anatel e operadoras; Inovação e Dinamismo Econômico em {clp:Inovação e dinamismo econômico} (compartilhado com SDE); IEGM 2024 i-GovTI: {iegm:i-GovTI}.",
+    "prioridades": "Acompanhar dados abertos da Anatel (4G/5G, banda larga SCM/SMP), agilizar licenciamento de antenas e criar painel de serviços públicos digitais e i-GovTI.",
+    "fontes": [
+      "CLP 2026",
+      "IEGM/TCE-SC",
+      "Joinville 360 (FEPESE)",
+      "Consultor IPA SITEC"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas pessoas usam o app?",
+      "ficha": "SITEC-01"
+    },
+    {
+      "pergunta": "Vale a pena digitalizar serviços?",
+      "ficha": "SITEC-05"
+    },
+    {
+      "pergunta": "Como melhorar o sinal de celular?",
+      "ficha": "SITEC-07"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas pessoas usam o Joinville Fácil por mês?",
+        "trechos": [
+          "15.021"
+        ]
+      },
+      {
+        "pergunta": "Joinville ganhou algum prêmio de tecnologia?",
+        "trechos": [
+          "ANCITI"
+        ]
+      },
+      {
+        "pergunta": "Quantas propostas a consulta de inovação aberta recebeu?",
+        "trechos": [
+          "147"
+        ]
+      },
+      {
+        "pergunta": "Como o Recife aumentou o uso do aplicativo?",
+        "trechos": [
+          "1,8 milhão",
+          "vacina"
+        ]
+      },
+      {
+        "pergunta": "Digitalizar serviço economiza dinheiro?",
+        "trechos": [
+          "74%",
+          "40%",
+          "R$ 27"
+        ]
+      },
+      {
+        "pergunta": "O que a Lei do Governo Digital manda publicar?",
+        "trechos": [
+          "tempo médio",
+          "satisfação"
+        ]
+      },
+      {
+        "pergunta": "Qual o prazo para autorizar uma antena?",
+        "trechos": [
+          "60 dias"
+        ]
+      },
+      {
+        "pergunta": "Como melhorar o sinal de celular na cidade?",
+        "trechos": [
+          "operadora",
+          "antena"
+        ]
+      },
+      {
+        "pergunta": "Podemos usar reconhecimento facial nas câmeras?",
+        "trechos": [
+          "impacto",
+          "LGPD",
+          "finalidade"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Qual a cobertura de 5G de Joinville hoje?",
+      "Qual a nota de Joinville em governança de TI no TCE-SC?",
+      "Quantos ataques de hackers a Prefeitura sofreu em 2026?",
+      "Quanto custa manter o Joinville Fácil por ano?"
+    ],
+    "da_imprensa": [
+      "Como o Recife aumentou o uso do aplicativo?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Telecomunicações",
+        "score": 78.0
+      },
+      {
+        "indicador": "Inovação e Dinamismo Econômico",
+        "score": 60.0
+      }
+    ]
+  }
+}

@@ -2,7 +2,8 @@ import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
-export const sedConsultorData: PastaConsultorData = {
+export const consultor: PastaConsultorData = {
+  ordem: 3,
   pastaSigla: 'SED',
   pastaNome: 'Pasta de Educação',
   versaoSchema: '1.0.0',
@@ -191,4 +192,35 @@ export const sedConsultorData: PastaConsultorData = {
       ],
     },
   ],
+  termosIpa: {
+    'sed-acesso-educacao-creche': [
+      'acesso a educacao',
+      'creche',
+      'educacao infantil',
+      'vagas licenciadas',
+      'matriculada em escolas',
+    ],
+    'sed-capital-humano-em': [
+      'capital humano',
+      'ensino medio',
+      'ensino superior',
+      'abandono no ensino medio',
+      'evasao no ensino medio',
+      'distorcao idade-serie',
+      'reprovacao escolar',
+    ],
+    'sed-ideb-qualidade': [
+      'qualidade da educacao',
+      'ideb',
+      'area educacao',
+      'conhecimento basico',
+      'enem',
+      'alunos por turma',
+      'estudante professor',
+      'abandono no ensino fundamental',
+    ],
+    'sed-conectividade-escolas': ['internet banda larga', 'dispositivos digitais'],
+    'sed-pre-escola-4-5': ['pre-escola'],
+    'sed-ieduc-iegm': ['i-educ', 'iegm'],
+  },
 };

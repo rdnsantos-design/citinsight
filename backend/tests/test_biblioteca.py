@@ -19,9 +19,10 @@ from backend.services.biblioteca import (
     conferir_citacoes,
     ler_ficha,
 )
+from backend.services.consultores import ler_consultores
 
 
-PASTAS_COM_BIBLIOTECA = ("SED", "SES", "SEINFRA", "SAMA", "SITEC", "CAJ", "SEPROT", "SAS", "SEFAZ")
+PASTAS_COM_BIBLIOTECA = tuple(sorted(p.name.upper() for p in BIBLIOTECA_DIR.iterdir() if p.is_dir()))
 
 
 class TestFichas(unittest.TestCase):
@@ -63,68 +64,14 @@ class TestFichas(unittest.TestCase):
 
 class TestBusca(unittest.TestCase):
     def test_encontra_a_ficha_certa_com_palavras_do_dia_a_dia(self) -> None:
-        for pergunta, esperada in (
-            ("Quantas crianças estão na fila de creche hoje?", "SED-02"),
-            ("O que Sobral fez para melhorar o Ideb?", "SED-07"),
-            ("As famílias podem entrar na justiça por vaga?", "SED-10"),
-            ("Vagas para bebês", "SED-02"),
-            ("Quantas crianças sabem ler no 2º ano?", "SED-03"),
-        ):
-            with self.subTest(pergunta=pergunta):
-                self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, "SED")])
-
-    def test_encontra_a_ficha_certa_da_saude(self) -> None:
-        for pergunta, esperada in (
-            ("Quantas pessoas esperam por reumatologista?", "SES-02"),
-            ("Quantos pacientes faltam às consultas?", "SES-04"),
-            ("Quantos bebês morreram em 2024?", "SES-05"),
-            ("As crianças estão com a vacina em dia?", "SES-06"),
-            ("Como outras cidades aumentaram a vacinação?", "SES-18"),
-            ("Como trazer mais gestantes ao pré-natal?", "SES-19"),
-            ("Como outra cidade reduziu a fila de especialistas?", "SES-09"),
-            ("O que muda no dinheiro do Ministério da Saúde em 2027?", "SES-15"),
-        ):
-            with self.subTest(pergunta=pergunta):
-                self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, "SES")])
-
-    def test_encontra_a_ficha_certa_de_infraestrutura_ambiente_e_tecnologia(self) -> None:
-        for pergunta, esperada in (
-            ("Quanto tempo leva para trocar uma lâmpada?", "SEINFRA-01"),
-            ("Quantos quilômetros de rua sem asfalto temos?", "SEINFRA-02"),
-            ("Por que a cidade alaga?", "SEINFRA-03"),
-            ("Como tapar buraco mais rápido?", "SEINFRA-04"),
-            ("Quanto do lixo é reciclado?", "SAMA-01"),
-            ("O que fazer com maus-tratos a animais?", "SAMA-07"),
-            ("Qual o prazo da licença ambiental?", "SAMA-08"),
-            ("Quantas pessoas usam o app?", "SITEC-01"),
-            ("Vale a pena digitalizar serviços?", "SITEC-05"),
-            ("Como melhorar o sinal de celular?", "SITEC-07"),
-            ("Como ampliar a rede de esgoto?", "CAJ-04"),
-            ("O que fazer com imóvel não ligado ao esgoto?", "CAJ-05"),
-            ("Quanto da água é desperdiçada?", "CAJ-07"),
-            ("Quem ainda não tem água encanada?", "CAJ-09"),
-            ("Por que faltou água no meu bairro?", "CAJ-11"),
-            ("Por que a conta de água aumentou?", "CAJ-12"),
-            ("Que cidade reduziu os vazamentos?", "CAJ-13"),
-            ("Quem tem direito à tarifa social?", "CAJ-17"),
-            ("Como reduzir as famílias em área de alto risco?", "SEPROT-03"),
-            ("A Prefeitura pode remover moradores de área de risco?", "SEPROT-05"),
-            ("Quantas pessoas em situação de rua há em Joinville?", "SAS-01"),
-            ("O que é moradia primeiro?", "SAS-04"),
-            ("Pode haver internação involuntária?", "SAS-06"),
-            ("Quantas casas têm medidor próprio de energia?", "SEINFRA-10"),
-            ("A Celesc pode ligar energia em área irregular?", "SEINFRA-11"),
-            ("Como prevenir o suicídio depois do pronto-socorro?", "SES-22"),
-            ("A notificação de tentativa de suicídio é obrigatória?", "SES-25"),
-            ("Quanto temos a receber de quem está devendo?", "SEFAZ-01"),
-            ("Posso contratar mais gente sem passar do limite?", "SEFAZ-03"),
-            ("Como fazer mais gente pagar o IPTU atrasado?", "SEFAZ-06"),
-            ("Preciso protestar antes de ir à justiça?", "SEFAZ-11"),
-            ("O ISS vai acabar?", "SEFAZ-13"),
-        ):
-            with self.subTest(pergunta=pergunta):
-                pasta = esperada.split("-")[0]
-                self.assertIn(esperada, [f.id for f in buscar_fichas(pergunta, pasta)])
+        """As perguntas de cada Pasta ficam em "busca", em docs/knowledge/consultores/<pasta>.json."""
+        consultores = ler_consultores()
+        for sigla in PASTAS_COM_BIBLIOTECA:
+            self.assertTrue(consultores.get(sigla, {}).get("busca"), f"{sigla} sem perguntas de busca")
+        for sigla, dados in consultores.items():
+            for item in dados.get("busca", []):
+                with self.subTest(pasta=sigla, pergunta=item["pergunta"]):
+                    self.assertIn(item["ficha"], [f.id for f in buscar_fichas(item["pergunta"], sigla)])
 
     def test_pergunta_sem_assunto_ou_pasta_sem_biblioteca(self) -> None:
         self.assertEqual(buscar_fichas("bom dia", "SED"), [])

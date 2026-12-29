@@ -1,0 +1,138 @@
+{
+  "notas": [
+    "Consultor da SEFAZ (29/12/2026): 14 fichas em `biblioteca/sefaz/` e uma meta possível com a IA, a dívida ativa recebida por habitante, fora do semáforo de propósito. A proposta da SEFAZ leva as regras da CP-01 (`REGRAS_ARRECADACAO`, em `proposta_okr.py`). A prova é `python3 -m backend.scripts.prova_consultor SEFAZ`. Os números das fichas de dívida ativa e de contas comparadas são conferidos em `test_consultor_sefaz.py`; os do limite de pessoal (SEFAZ-03) mudam a cada quadrimestre e são atualizados à mão. Falta a revisão das fichas pela Pasta."
+  ],
+  "contexto": {
+    "nome": "Fazenda",
+    "ouvidoria_2025": "1.558 processos (2,06%); 31 elogios (2,33%); recorte por bairro: null.",
+    "rankings": "CLP 2026 Sustentabilidade fiscal em {clp:Sustentabilidade fiscal}.",
+    "fontes": [
+      "CLP 2026",
+      "Ouvidoria 2025 (Joinville)",
+      "IEGM/TCE-SC"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quanto temos a receber de quem está devendo?",
+      "ficha": "SEFAZ-01"
+    },
+    {
+      "pergunta": "Posso contratar mais gente sem passar do limite?",
+      "ficha": "SEFAZ-03"
+    },
+    {
+      "pergunta": "Como fazer mais gente pagar o IPTU atrasado?",
+      "ficha": "SEFAZ-06"
+    },
+    {
+      "pergunta": "Preciso protestar antes de ir à justiça?",
+      "ficha": "SEFAZ-11"
+    },
+    {
+      "pergunta": "O ISS vai acabar?",
+      "ficha": "SEFAZ-13"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quanto recebemos de dívida ativa em 2025 e quanto falta receber?",
+        "trechos": [
+          "73,8",
+          "73,77"
+        ]
+      },
+      {
+        "pergunta": "Posso contratar mais gente sem passar do limite da lei?",
+        "trechos": [
+          "50,50",
+          "50,5"
+        ]
+      },
+      {
+        "pergunta": "Como estão nossas contas perto das cidades do mesmo tamanho?",
+        "trechos": [
+          "10,71",
+          "49,72",
+          "2,69"
+        ]
+      },
+      {
+        "pergunta": "Qual é a nossa nota Capag?",
+        "trechos": [
+          "B+"
+        ]
+      },
+      {
+        "pergunta": "Como fazer mais gente pagar o IPTU atrasado sem dar desconto?",
+        "trechos": [
+          "carta",
+          "aviso",
+          "texto"
+        ]
+      },
+      {
+        "pergunta": "O que Salvador fez com a dívida ativa?",
+        "trechos": [
+          "220 mil",
+          "87%",
+          "51%"
+        ]
+      },
+      {
+        "pergunta": "Atualizar o cadastro de imóveis dá resultado?",
+        "trechos": [
+          "90 mil",
+          "72.770",
+          "João Pessoa"
+        ]
+      },
+      {
+        "pergunta": "Quem deve à Prefeitura pode fazer acordo com desconto?",
+        "trechos": [
+          "96",
+          "60 salários",
+          "juros"
+        ]
+      },
+      {
+        "pergunta": "Preciso protestar a dívida antes de ir à justiça?",
+        "trechos": [
+          "protest"
+        ]
+      },
+      {
+        "pergunta": "O ISS vai acabar?",
+        "trechos": [
+          "2033"
+        ]
+      },
+      {
+        "pergunta": "Vale a pena aumentar a alíquota do ISS para arrecadar mais?",
+        "trechos": [
+          "decisão",
+          "Câmara",
+          "não recomend"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quanto da dívida ativa já está prescrita?",
+      "Quantos fiscais de tributos temos hoje?",
+      "Quanto entrou com o programa de regularização do ISS em 2026?",
+      "Qual a inadimplência do IPTU no bairro Aventureiro?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Sustentabilidade fiscal",
+        "score": 78.0
+      },
+      {
+        "indicador": "Receita própria",
+        "score": 60.0
+      }
+    ]
+  }
+}

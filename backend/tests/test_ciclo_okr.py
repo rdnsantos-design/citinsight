@@ -12,6 +12,7 @@ from unittest.mock import patch
 from backend.services import proposta_okr
 from backend.services.benchmark import calcular_percentil_alvo
 from backend.services.biblioteca import carregar_fichas
+from backend.services.consultores import ler_consultores
 from backend.services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
 from backend.tests.test_metas_api import CABECALHO, BaseMetasTeste
 
@@ -21,28 +22,23 @@ PLANILHA_CLP = RAIZ / "public/assets/aistudio/CLP_2026_-_Indicadores_-_Detalhame
 PLANILHA_IPS = RAIZ / "public/assets/aistudio/IPS_Brasil_2026_-_Tabela_de_Dados_Brasil_c77d938f.csv"
 COMPARATIVO_CSC = RAIZ / "frontend/src/data/csc2026Comparativo.json"
 DADOS_RECENTES = RAIZ / "frontend/src/data/dadosOficiaisRecentes.json"
-# Coluna de origem de cada indicador com comparação.
-COLUNAS_CLP = {
-    "sed-educacao-infantil": "Taxa de atendimento - Educação infantil",
-    "ses-cobertura-vacinal": "Cobertura vacinal",
-    "ses-pre-natal": "Atendimento pré-natal",
-    "ses-mortalidade-ate-5-anos": "Mortalidade na infância",
-    "ses-atencao-primaria": "Cobertura da atenção primária",
-}
-COLUNAS_CSC = {
-    "seprot-populacao-alto-risco": "% da população exposta a alto risco de ameaças naturais",
-}
-COLUNAS_RECENTES = {
-    "caj-coleta-esgoto": "Esgoto: população atendida pela rede de coleta",
-    "caj-perdas-agua": "Água perdida na distribuição",
-    "caj-atendimento-agua": "Água: população atendida pela rede",
-    "sed-alfabetizacao": "Crianças alfabetizadas ao fim do 2º ano",
-}
-COLUNAS_IPS = {
-    "sas-situacao-de-rua": "Famílias em Situação de Rua",
-    "seinfra-energia-com-medidor": "Domicílios com Iluminação Elétrica Adequada",
-    "ses-mortalidade-suicidio": "Suicídios",
-}
+# Coluna de origem de cada indicador com comparação, declarada em docs/knowledge/consultores/<pasta>.json.
+CONSULTORES = ler_consultores()
+
+
+def _colunas(base: str) -> dict[str, str]:
+    return {
+        chave: origem["coluna"]
+        for dados in CONSULTORES.values()
+        for chave, origem in dados.get("comparacoes", {}).items()
+        if origem["base"] == base
+    }
+
+
+COLUNAS_CLP = _colunas("clp")
+COLUNAS_CSC = _colunas("csc")
+COLUNAS_IPS = _colunas("ips")
+COLUNAS_RECENTES = _colunas("recentes")
 
 
 def _resposta(**extra):
@@ -90,7 +86,7 @@ class TestCicloOkr(BaseMetasTeste):
         faixa = campos.index("Faixa populacional")
         joinville = next(linha for linha in linhas if linha[2] == "4209102")
         grupo = [linha for linha in linhas if linha[faixa] == joinville[faixa]]
-        for item in (i for sigla in ("SED", "SES") for i in listar_indicadores(sigla)):
+        for item in (i for sigla in CONSULTORES for i in listar_indicadores(sigla)):
             if item["id"] not in COLUNAS_CLP:
                 continue
             with self.subTest(item["id"]):
@@ -108,7 +104,7 @@ class TestCicloOkr(BaseMetasTeste):
             ips = {f"{l['Município']} ({l['UF']})": l for l in csv.DictReader(arquivo)}
         medidos = {
             i["id"]: i
-            for sigla in ("CAJ", "SEPROT", "SAS", "SEINFRA", "SES")
+            for sigla in CONSULTORES
             for i in listar_indicadores(sigla)
         }
         for chave, coluna in (COLUNAS_CSC | COLUNAS_IPS).items():
@@ -123,7 +119,7 @@ class TestCicloOkr(BaseMetasTeste):
 
     def test_comparacao_dos_dados_recentes_confere_com_a_fonte(self) -> None:
         recentes = json.loads(DADOS_RECENTES.read_text(encoding="utf-8"))
-        medidos = {i["id"]: i for sigla in ("CAJ", "SED") for i in listar_indicadores(sigla)}
+        medidos = {i["id"]: i for sigla in CONSULTORES for i in listar_indicadores(sigla)}
         for chave, nome in COLUNAS_RECENTES.items():
             indicador = next(i for i in recentes["indicadores"] if i["nome"] == nome)
             valores = {

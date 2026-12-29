@@ -1,0 +1,205 @@
+{
+  "contexto": {
+    "nome": "Saúde",
+    "ouvidoria_2025": "10.428 processos (13,80% — 3º lugar entre as Pastas); Qualidade do serviço SES (1.459 reclamações) e Demora em consulta especializada (1.269 reclamações); 775 elogios (58,18% — 1º lugar em elogios); recorte por bairro: null.",
+    "fepese": "3 perguntas prontas e 31 em fila de espera; desfechos clínicos (mortalidade infantil, pré-natal 7+ e DCNT) sem painel entregue (null).",
+    "rankings": "IDGM 2024: 2º lugar no Brasil em Saúde (0,665); CLP 2026 Qualidade da Saúde em {clp:Qualidade da saúde} e Acesso à Saúde em {clp:Acesso à saúde}; IEGM 2024 i-Saúde: {iegm:i-Saúde}.",
+    "prioridades": "Consolidar Acesso à Saúde (Atenção Primária, consultas especializadas e vacinação) e proteger a excelência assistencial.",
+    "fontes": [
+      "Ouvidoria 2025 (Joinville)",
+      "CLP 2026",
+      "IDGM 2024",
+      "IEGM/TCE-SC",
+      "Consultor IPA SES"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quantas pessoas esperam por reumatologista?",
+      "ficha": "SES-02"
+    },
+    {
+      "pergunta": "Quantos pacientes faltam às consultas?",
+      "ficha": "SES-04"
+    },
+    {
+      "pergunta": "Quantos bebês morreram em 2024?",
+      "ficha": "SES-05"
+    },
+    {
+      "pergunta": "As crianças estão com a vacina em dia?",
+      "ficha": "SES-06"
+    },
+    {
+      "pergunta": "Como outras cidades aumentaram a vacinação?",
+      "ficha": "SES-18"
+    },
+    {
+      "pergunta": "Como trazer mais gestantes ao pré-natal?",
+      "ficha": "SES-19"
+    },
+    {
+      "pergunta": "Como outra cidade reduziu a fila de especialistas?",
+      "ficha": "SES-09"
+    },
+    {
+      "pergunta": "O que muda no dinheiro do Ministério da Saúde em 2027?",
+      "ficha": "SES-15"
+    },
+    {
+      "pergunta": "Como prevenir o suicídio depois do pronto-socorro?",
+      "ficha": "SES-22"
+    },
+    {
+      "pergunta": "A notificação de tentativa de suicídio é obrigatória?",
+      "ficha": "SES-25"
+    }
+  ],
+  "comparacoes": {
+    "ses-cobertura-vacinal": {
+      "base": "clp",
+      "coluna": "Cobertura vacinal"
+    },
+    "ses-pre-natal": {
+      "base": "clp",
+      "coluna": "Atendimento pré-natal"
+    },
+    "ses-mortalidade-ate-5-anos": {
+      "base": "clp",
+      "coluna": "Mortalidade na infância"
+    },
+    "ses-atencao-primaria": {
+      "base": "clp",
+      "coluna": "Cobertura da atenção primária"
+    },
+    "ses-mortalidade-suicidio": {
+      "base": "ips",
+      "coluna": "Suicídios"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas pessoas esperam por reumatologista?",
+        "trechos": [
+          "2.716"
+        ]
+      },
+      {
+        "pergunta": "Qual a fila de pequenas cirurgias?",
+        "trechos": [
+          "4.552"
+        ]
+      },
+      {
+        "pergunta": "O que a justiça decidiu sobre neurologia?",
+        "trechos": [
+          "120 dias"
+        ]
+      },
+      {
+        "pergunta": "Qual a cobertura da atenção primária?",
+        "trechos": [
+          "94,57",
+          "91,14"
+        ]
+      },
+      {
+        "pergunta": "Quantos pacientes faltam às consultas?",
+        "trechos": [
+          "18,89",
+          "193.330",
+          "242 mil"
+        ]
+      },
+      {
+        "pergunta": "Qual a taxa de mortalidade infantil?",
+        "trechos": [
+          "8,5"
+        ]
+      },
+      {
+        "pergunta": "As crianças estão com a vacina em dia?",
+        "trechos": [
+          "95%"
+        ]
+      },
+      {
+        "pergunta": "Quantos casos de dengue tivemos em 2024 e em 2026?",
+        "trechos": [
+          "80.232"
+        ]
+      },
+      {
+        "pergunta": "Quanto do orçamento próprio vai para a saúde?",
+        "trechos": [
+          "33,26"
+        ]
+      },
+      {
+        "pergunta": "Que cidade reduziu a fila de especialistas e como?",
+        "trechos": [
+          "Criciúma"
+        ]
+      },
+      {
+        "pergunta": "O método Wolbachia funciona?",
+        "trechos": [
+          "69,4"
+        ]
+      },
+      {
+        "pergunta": "Mandar mensagem lembrando da consulta reduz faltas?",
+        "trechos": [
+          "78,6",
+          "67,8"
+        ]
+      },
+      {
+        "pergunta": "O que muda no repasse federal da atenção primária em 2027?",
+        "trechos": [
+          "classificação"
+        ]
+      },
+      {
+        "pergunta": "Somos obrigados a publicar a lista de espera?",
+        "trechos": [
+          "17.066",
+          "publicar"
+        ]
+      },
+      {
+        "pergunta": "Atender no mesmo dia melhora o posto de saúde?",
+        "trechos": [
+          "7,04",
+          "Florianópolis"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Qual o salário médio dos médicos da rede?",
+      "Quantas pessoas esperam por ortopedista em Joinville?",
+      "Quantos casos de dengue teve o bairro Aventureiro?",
+      "Qual o tempo médio de espera por consulta com especialista em Joinville?",
+      "Quantas equipes de Joinville foram classificadas como ótimas pelo Ministério da Saúde?"
+    ],
+    "da_imprensa": [
+      "Quantas pessoas esperam por reumatologista?",
+      "Qual a fila de pequenas cirurgias?",
+      "O que a justiça decidiu sobre neurologia?",
+      "Quanto do orçamento próprio vai para a saúde?",
+      "Quantas pessoas esperam por ortopedista em Joinville?",
+      "Qual o tempo médio de espera por consulta com especialista em Joinville?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Acesso à saúde · Atenção primária e consultas",
+        "score": 78.0
+      },
+      {
+        "indicador": "Cobertura vacinal",
+        "score": 70.0
+      }
+    ]
+  }
+}

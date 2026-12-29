@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sama-residuos-recuperados",
+    "pasta": "SAMA",
+    "assunto": "% de resíduos sólidos urbanos reciclados",
+    "nome": "Reaproveitamento do lixo",
+    "motivo": "A coleta já chega a 100% da área urbana, mas pouco do que é coletado volta a ser usado. O problema parece estar na separação e na triagem.",
+    "fonte": null,
+    "medicao": "Percentual recuperado sobre o total coletado, uma vez por mês. O volume da coleta seletiva é outra conta e não substitui este número."
+  }
+]

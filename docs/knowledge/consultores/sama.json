@@ -1,0 +1,125 @@
+{
+  "contexto": {
+    "nome": "Meio Ambiente",
+    "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
+    "fepese": "30 de 31 indicadores sem painel de acompanhamento e 1 em fila.",
+    "rankings": "CLP 2026 Meio Ambiente em {clp:Meio ambiente}; Saneamento em {clp:Saneamento} (compartilhado com CAJ); IEGM 2024 i-Amb: {iegm:i-Amb}.",
+    "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
+    "fontes": [
+      "Ouvidoria 2025 (Joinville)",
+      "CLP 2026",
+      "IEGM/TCE-SC",
+      "Consultor IPA SAMA"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Quanto do lixo é reciclado?",
+      "ficha": "SAMA-01"
+    },
+    {
+      "pergunta": "O que fazer com maus-tratos a animais?",
+      "ficha": "SAMA-07"
+    },
+    {
+      "pergunta": "Qual o prazo da licença ambiental?",
+      "ficha": "SAMA-08"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quanto do nosso lixo é reciclado?",
+        "trechos": [
+          "5,4"
+        ]
+      },
+      {
+        "pergunta": "O que os catadores reclamam?",
+        "trechos": [
+          "rejeito",
+          "aluguel"
+        ]
+      },
+      {
+        "pergunta": "Quanto do lixo orgânico queremos tirar do aterro?",
+        "trechos": [
+          "50%"
+        ]
+      },
+      {
+        "pergunta": "Como Florianópolis aumentou a compostagem?",
+        "trechos": [
+          "6.002",
+          "14%"
+        ]
+      },
+      {
+        "pergunta": "Quantos moradores vivem em rua com árvore?",
+        "trechos": [
+          "55,3",
+          "55,6"
+        ]
+      },
+      {
+        "pergunta": "Plantar árvore salva vidas no calor?",
+        "trechos": [
+          "2.644",
+          "um terço"
+        ]
+      },
+      {
+        "pergunta": "Quantos animais o Centro de Bem-Estar Animal atendeu?",
+        "trechos": [
+          "2 mil"
+        ]
+      },
+      {
+        "pergunta": "O que fazer para reduzir maus-tratos a animais?",
+        "trechos": [
+          "castra"
+        ]
+      },
+      {
+        "pergunta": "Qual o prazo máximo para analisar uma licença de operação?",
+        "trechos": [
+          "3 meses",
+          "três meses"
+        ]
+      },
+      {
+        "pergunta": "Se o prazo da licença vencer, ela sai automaticamente?",
+        "trechos": [
+          "não"
+        ]
+      },
+      {
+        "pergunta": "A Prefeitura responde na justiça por carro de som?",
+        "trechos": [
+          "Tubarão",
+          "secundária"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantas castrações a Prefeitura fez em 2025?",
+      "Quanto tempo demora uma licença ambiental em Joinville?",
+      "Quantas multas por barulho foram aplicadas em 2026?",
+      "Quantas árvores foram plantadas no bairro Aventureiro?"
+    ],
+    "da_imprensa": [
+      "O que os catadores reclamam?",
+      "Como Florianópolis aumentou a compostagem?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Saneamento",
+        "score": 78.0
+      },
+      {
+        "indicador": "Meio Ambiente",
+        "score": 60.0
+      }
+    ]
+  }
+}

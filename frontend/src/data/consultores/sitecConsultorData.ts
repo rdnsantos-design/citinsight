@@ -2,7 +2,8 @@ import { desempenhoIegm, textoDimensaoJoinville } from '../iegmMunicipal';
 import type { PastaConsultorData } from '../../types/pastaConsultor';
 import { coberturaDaPasta } from './cobertura';
 
-export const sitecConsultorData: PastaConsultorData = {
+export const consultor: PastaConsultorData = {
+  ordem: 5,
   pastaSigla: 'SITEC',
   pastaNome: 'Pasta de Inovação e Tecnologia',
   versaoSchema: '1.0.0',
@@ -140,4 +141,28 @@ export const sitecConsultorData: PastaConsultorData = {
       ],
     },
   ],
+  termosIpa: {
+    'sitec-telecomunicacoes-conectividade': [
+      'telecomunicacoes',
+      'banda larga',
+      '5g',
+      '4g',
+      'fibra',
+      'conectividade',
+      'internet',
+      'anatel',
+      'scm',
+      'smp',
+    ],
+    'sitec-servicos-publicos-digitais': [
+      'servicos publicos digitais',
+      'governo digital',
+      'protocolo',
+      'digitaliz',
+      'transformacao digital',
+      'dados abertos',
+      'cidades inteligentes',
+    ],
+    'sitec-governanca-ti-igovti': ['i-govti', 'governanca de ti', 'iegm', 'seguranca da informacao'],
+  },
 };

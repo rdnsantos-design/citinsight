@@ -1,0 +1,192 @@
+{
+  "notas": [
+    "Consultor da CAJ (29/12/2026): 17 fichas (esgoto, perdas de água, abastecimento, tarifa e segurança da água), aguardando revisão humana. Dois indicadores novos em `indicadores/caj.json`, do SINISA 2025: perdas de água (30,87%, 13ª de 32) e atendimento de água (97,9%, para manter). Não comparar com as perdas do IPS, que usa outra conta. A importância (IPA) da CAJ segue sem fonte, por isso ela não está em `CONSULTORES_POR_PASTA`."
+  ],
+  "contexto": {
+    "nome": "Companhia Águas de Joinville",
+    "ouvidoria_2025": "Sem registro nominal separado no consolidado da Ouvidoria 2025 (null).",
+    "rankings": "CLP 2026 Saneamento em {clp:Saneamento}, com peso de 7,63%; tema com impacto simultâneo nos 5 rankings ativos.",
+    "prioridades": "Ampliar a coleta de esgoto, reduzir as perdas de água e evitar interrupções no abastecimento.",
+    "fontes": [
+      "CLP 2026",
+      "IPS Brasil 2026",
+      "CSC 2026",
+      "IDGM 2024",
+      "SINISA 2026"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "Como ampliar a rede de esgoto?",
+      "ficha": "CAJ-04"
+    },
+    {
+      "pergunta": "O que fazer com imóvel não ligado ao esgoto?",
+      "ficha": "CAJ-05"
+    },
+    {
+      "pergunta": "Quanto da água é desperdiçada?",
+      "ficha": "CAJ-07"
+    },
+    {
+      "pergunta": "Quem ainda não tem água encanada?",
+      "ficha": "CAJ-09"
+    },
+    {
+      "pergunta": "Por que faltou água no meu bairro?",
+      "ficha": "CAJ-11"
+    },
+    {
+      "pergunta": "Por que a conta de água aumentou?",
+      "ficha": "CAJ-12"
+    },
+    {
+      "pergunta": "Que cidade reduziu os vazamentos?",
+      "ficha": "CAJ-13"
+    },
+    {
+      "pergunta": "Quem tem direito à tarifa social?",
+      "ficha": "CAJ-17"
+    }
+  ],
+  "comparacoes": {
+    "caj-coleta-esgoto": {
+      "base": "recentes",
+      "coluna": "Esgoto: população atendida pela rede de coleta"
+    },
+    "caj-perdas-agua": {
+      "base": "recentes",
+      "coluna": "Água perdida na distribuição"
+    },
+    "caj-atendimento-agua": {
+      "base": "recentes",
+      "coluna": "Água: população atendida pela rede"
+    }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quanto da nossa água se perde?",
+        "trechos": [
+          "30,87"
+        ]
+      },
+      {
+        "pergunta": "Nossa perda de água é maior que a das outras cidades?",
+        "trechos": [
+          "34,58",
+          "13ª"
+        ]
+      },
+      {
+        "pergunta": "Já cumprimos a meta de perdas de 2033?",
+        "trechos": [
+          "25"
+        ]
+      },
+      {
+        "pergunta": "Quantos moradores não têm rede de água?",
+        "trechos": [
+          "97,9",
+          "2,10"
+        ]
+      },
+      {
+        "pergunta": "Quanto o plano prevê gastar para reduzir as perdas?",
+        "trechos": [
+          "114,9",
+          "420,8"
+        ]
+      },
+      {
+        "pergunta": "Por que falta água quando a estação Piraí para?",
+        "trechos": [
+          "moderniza",
+          "obra"
+        ]
+      },
+      {
+        "pergunta": "Quando a estação Piraí Sul fica pronta?",
+        "trechos": [
+          "não há data",
+          "sem data",
+          "não há previsão",
+          "não informa",
+          "não há uma data"
+        ]
+      },
+      {
+        "pergunta": "Por que a conta de água vai aumentar?",
+        "trechos": [
+          "2,47"
+        ]
+      },
+      {
+        "pergunta": "Quantas famílias têm tarifa social?",
+        "trechos": [
+          "10.031"
+        ]
+      },
+      {
+        "pergunta": "Que cidade reduziu muito as perdas e como?",
+        "trechos": [
+          "Campo Grande",
+          "Campinas"
+        ]
+      },
+      {
+        "pergunta": "Vale a pena controlar a pressão da rede?",
+        "trechos": [
+          "1%",
+          "1,4"
+        ]
+      },
+      {
+        "pergunta": "O que a lei exige sobre perdas de água?",
+        "trechos": [
+          "plano",
+          "limite"
+        ]
+      },
+      {
+        "pergunta": "Quanto da cidade tem coleta de esgoto?",
+        "trechos": [
+          "46,44"
+        ]
+      },
+      {
+        "pergunta": "Qual a meta de esgoto para 2027?",
+        "trechos": [
+          "59,51"
+        ]
+      },
+      {
+        "pergunta": "O que fazer com casas que não se ligam à rede de esgoto?",
+        "trechos": [
+          "visita",
+          "vistoria",
+          "orientação"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantas vezes faltou água no bairro Aventureiro em 2026?",
+      "Qual foi o lucro da Águas de Joinville em 2025?",
+      "Quantos imóveis têm rede de esgoto na rua e não estão ligados?",
+      "Quantos vazamentos foram consertados em 2025?"
+    ],
+    "da_imprensa": [
+      "Já cumprimos a meta de perdas de 2033?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Saneamento",
+        "score": 78.0
+      },
+      {
+        "indicador": "Perdas de água",
+        "score": 60.0
+      }
+    ]
+  }
+}
