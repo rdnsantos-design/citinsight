@@ -408,7 +408,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Para ${cidadeAtiva.nome}/${cidadeAtiva.uf}, o CitInsight exibe ${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com dados oficiais carregados. O diagnóstico detalhado de 25 Pastas, cobertura FEPESE e Ouvidoria 2025 pertence ao modelo-referência de Joinville/SC (IBGE 4209102); demais dados municipais permanecem como null.`,
+        resposta: `Para ${cidadeAtiva.nome}/${cidadeAtiva.uf}, o CitInsight exibe ${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com dados oficiais carregados. O diagnóstico detalhado de 24 Pastas, cobertura FEPESE e Ouvidoria 2025 pertence ao modelo-referência de Joinville/SC (IBGE 4209102); demais dados municipais permanecem como null.`,
         fontesUsadas: ['Catálogo Multi-Cidade CitInsight (dados oficiais)'],
       };
     }

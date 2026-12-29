@@ -1602,7 +1602,7 @@ export const CSC_INDICADORES_2026: CscIndicador2026[] = [
     unidade: 'leitos/100 mil hab.',
     valorReferencia: '500',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ'],
+    pastasCorresponsaveis: [],
     temaCanonicoId: 'capacidade_assistencial_saude',
   },
   {
@@ -1618,7 +1618,7 @@ export const CSC_INDICADORES_2026: CscIndicador2026[] = [
     unidade: 'médicos/100 mil hab.',
     valorReferencia: '630',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ', 'SGP'],
+    pastasCorresponsaveis: ['SGP'],
     temaCanonicoId: 'capacidade_assistencial_saude',
   },
   {
@@ -1634,7 +1634,7 @@ export const CSC_INDICADORES_2026: CscIndicador2026[] = [
     unidade: '%',
     valorReferencia: '100',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ'],
+    pastasCorresponsaveis: [],
     temaCanonicoId: 'imunizacao_cobertura_vacinal',
   },
   {
@@ -1650,7 +1650,7 @@ export const CSC_INDICADORES_2026: CscIndicador2026[] = [
     unidade: 'óbitos/1.000 NV',
     valorReferencia: '0,0',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ', 'CAJ'],
+    pastasCorresponsaveis: ['CAJ'],
     temaCanonicoId: 'mortalidade_infantil_materna',
   },
   {
@@ -1666,7 +1666,7 @@ export const CSC_INDICADORES_2026: CscIndicador2026[] = [
     unidade: 'profissionais/100 mil hab.',
     valorReferencia: '500',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ', 'SGP'],
+    pastasCorresponsaveis: ['SGP'],
     temaCanonicoId: 'capacidade_assistencial_saude',
   },
   {
@@ -1730,7 +1730,7 @@ export const CSC_INDICADORES_2026: CscIndicador2026[] = [
     unidade: '%',
     valorReferencia: '100',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['SITEC', 'HMSJ'],
+    pastasCorresponsaveis: ['SITEC'],
     temaCanonicoId: 'saude_digital_prontuario_ti',
   },
   {

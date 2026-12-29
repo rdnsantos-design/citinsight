@@ -7,7 +7,7 @@ import unittest
 from backend.services.csc_matriz import montar_matriz_unificada, montar_resumo_csc
 from backend.services.governanca_seed import SECRETARIAS_JOINVILLE_SEED
 
-SIGLAS_OFICIAIS_25 = {item["sigla"] for item in SECRETARIAS_JOINVILLE_SEED}
+SIGLAS_OFICIAIS = {item["sigla"] for item in SECRETARIAS_JOINVILLE_SEED}
 
 
 class CscMatrizServiceTest(unittest.TestCase):
@@ -64,13 +64,13 @@ class CscMatrizServiceTest(unittest.TestCase):
         for ind in indicadores:
             self.assertIn(
                 ind["pasta_principal"],
-                SIGLAS_OFICIAIS_25,
+                SIGLAS_OFICIAIS,
                 f"Pasta principal inválida no CSC #{ind['numero']}: {ind['pasta_principal']}",
             )
             for corr in ind["pastas_corresponsaveis"]:
                 self.assertIn(
                     corr,
-                    SIGLAS_OFICIAIS_25,
+                    SIGLAS_OFICIAIS,
                     f"Corresponsável inválido no CSC #{ind['numero']}: {corr}",
                 )
 
@@ -106,9 +106,9 @@ class CscMatrizServiceTest(unittest.TestCase):
         )
 
         for tema in matriz["temas"]:
-            self.assertIn(tema["pasta_principal"], SIGLAS_OFICIAIS_25)
+            self.assertIn(tema["pasta_principal"], SIGLAS_OFICIAIS)
             for corr in tema["pastas_corresponsaveis"]:
-                self.assertIn(corr, SIGLAS_OFICIAIS_25)
+                self.assertIn(corr, SIGLAS_OFICIAIS)
 
     def test_filtros_matriz_unificada(self) -> None:
         somente_3 = montar_matriz_unificada(min_indices=3)

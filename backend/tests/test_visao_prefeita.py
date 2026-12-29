@@ -1,4 +1,4 @@
-"""Testes unitários da Visão da Prefeita (Semáforo das 25 Pastas e Top 5 Cobranças)."""
+"""Testes unitários da Visão da Prefeita (Semáforo das 24 Pastas e Top 5 Cobranças)."""
 
 from __future__ import annotations
 
@@ -159,10 +159,10 @@ class TestVisaoPrefeitaSemaforo(unittest.TestCase):
             matriz_impacto={"itens": []},
         )
         resumo = painel["resumo_executivo"]
-        self.assertEqual(resumo["total_pastas"], 25)
+        self.assertEqual(resumo["total_pastas"], 24)
         self.assertEqual(resumo["pastas_com_dados"], 0)
-        self.assertEqual(resumo["pastas_sem_dados"], 25)
-        self.assertEqual(resumo["semaforo_contagem"]["SEM_DADOS"], 25)
+        self.assertEqual(resumo["pastas_sem_dados"], 24)
+        self.assertEqual(resumo["semaforo_contagem"]["SEM_DADOS"], 24)
         self.assertEqual(painel["top_5_cobrancas"], [])
         self.assertTrue(
             all(p["semaforo_status"] == "SEM_DADOS" for p in painel["semaforo_pastas"])
@@ -503,23 +503,23 @@ class TestVisaoPrefeitaTop5EIntegracao(unittest.TestCase):
 
         # Compatibilidade retroativa preservada
         self.assertEqual(overview["municipio_ibge"], "4209102")
-        self.assertEqual(overview["totais_secretarias"]["total_ativas"], 25)
+        self.assertEqual(overview["totais_secretarias"]["total_ativas"], 24)
 
         # Novos blocos da Visão da Prefeita
         resumo = overview["resumo_executivo"]
         semaforo = overview["semaforo_pastas"]
         top5 = overview["top_5_cobrancas"]
 
-        self.assertEqual(resumo["total_pastas"], 25)
-        self.assertEqual(len(semaforo), 25)
+        self.assertEqual(resumo["total_pastas"], 24)
+        self.assertEqual(len(semaforo), 24)
         self.assertEqual(
             resumo["pastas_com_dados"] + resumo["pastas_sem_dados"],
-            25,
+            24,
         )
         self.assertGreater(resumo["pastas_sem_dados"], 0)
         self.assertEqual(
             sum(resumo["semaforo_contagem"].values()),
-            25,
+            24,
         )
         for pasta in semaforo:
             self.assertIn(pasta["semaforo_status"], SEMAFORO_STATUS_VALIDOS)

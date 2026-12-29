@@ -1319,7 +1319,7 @@ def overview_governanca_prefeita(
     ler_metas: bool = Depends(pode_ler_metas),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    """Retorna visão executiva consolidada da Prefeita com semáforo das 25 Pastas e Top 5 Cobranças."""
+    """Retorna visão executiva consolidada da Prefeita com semáforo das 24 Pastas e Top 5 Cobranças."""
     if pop_min > pop_max:
         raise HTTPException(
             status_code=422,
@@ -1860,7 +1860,7 @@ def obter_resumo_csc_planilhas(
         description="Filtro opcional de eixo temático para os 75 indicadores do CSC 2026.",
     ),
 ) -> dict[str, Any]:
-    """Retorna os resultados oficiais do Ranking Connected Smart Cities 2024 e 2026 e os 75 indicadores mapeados às 25 Pastas de Joinville."""
+    """Retorna os resultados oficiais do Ranking Connected Smart Cities 2024 e 2026 e os 75 indicadores mapeados às 24 Pastas de Joinville."""
     try:
         return montar_resumo_csc(uf=uf, regiao=regiao, eixo=eixo)
     except ValueError as exc:

@@ -340,7 +340,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
                   )}
                   {!item.ehPastaMunicipal && (
                     <p className="pl-7 text-[11px] text-slate-500">
-                      Fora da competência municipal ou sem dados suficientes
+                      {item.motivoSemPasta ?? 'Fora da competência municipal ou sem dados suficientes'}
                     </p>
                   )}
                 </div>

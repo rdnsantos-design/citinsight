@@ -272,8 +272,8 @@ CONTEXTO_JOINVILLE: dict[str, Any] = {
         "remf": None,
     },
     "fepese_joinville_360": {
-        "total_pastas": 25,
-        "pastas_fora_escopo_inicial": 16,
+        "total_pastas": 24,
+        "pastas_fora_escopo_inicial": 15,
         "perguntas_prontas": 22,
         "perguntas_backlog": 146,
         "total_perguntas": 168,
@@ -840,7 +840,7 @@ def _montar_contexto_e_fontes(
             "cidade_ibge": cidade_ibge,
             "eh_modelo_referencia_joinville": False,
             "aviso": (
-                "Os dados detalhados de 25 Pastas, painéis FEPESE, OKRs e Ouvidoria 2025 "
+                "Os dados detalhados de 24 Pastas, painéis FEPESE, OKRs e Ouvidoria 2025 "
                 "pertencem exclusivamente ao modelo-referência de Joinville/SC (IBGE 4209102). "
                 "Para outros municípios, qualquer dado não carregado oficialmente deve ser informado como indisponível (null)."
             ),
@@ -1112,7 +1112,7 @@ def _gerar_resposta_deterministica(
             extra_comp = "\n" + _formatar_resumo_comparativo_fallback(comparativo_contexto)
             _anexar_fontes_unicas(fontes_ext, ["Comparativo de Cidades (Radar 0–100)"])
         return (
-            f"O código IBGE {cidade_ibge} não possui diagnóstico completo de 25 Pastas, painéis FEPESE ou Ouvidoria 2025 carregados nesta base (dados indisponíveis: null). "
+            f"O código IBGE {cidade_ibge} não possui diagnóstico completo de 24 Pastas, painéis FEPESE ou Ouvidoria 2025 carregados nesta base (dados indisponíveis: null). "
             "Para acompanhar metas por Pasta, indicadores operacionais e manifestações da Ouvidoria, selecione o modelo-referência de Joinville/SC (IBGE 4209102)."
             + extra_comp,
             fontes_ext,
@@ -1258,7 +1258,7 @@ def _gerar_resposta_deterministica(
         _anexar_fontes_unicas(fontes, arquivos_knowledge)
         return (
             "Agente Orquestrador da Prefeita · Pontos de atenção intersetoriais:\n"
-            "• Painéis operacionais (FEPESE): 16 de 25 Pastas seguem fora do escopo inicial (22 perguntas prontas e 146 em fila); nas Pastas piloto, SAMA (30/31), SEINFRA (0 perguntas) e SITEC (0 perguntas) estão sem painel entregue.\n"
+            "• Painéis operacionais (FEPESE): 15 de 24 Pastas seguem fora do escopo inicial (22 perguntas prontas e 146 em fila); nas Pastas piloto, SAMA (30/31), SEINFRA (0 perguntas) e SITEC (0 perguntas) estão sem painel entregue.\n"
             "• Ouvidoria 2025: SEINFRA, SAMA e SES concentram 65,9% dos 75.577 processos (recortePorBairro: null).\n"
             "• Ranking pendente: o REM-F aguarda base oficial (null).",
             fontes,

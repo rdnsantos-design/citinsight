@@ -56,7 +56,7 @@ interface SituacaoPastasProps {
   onSelectPasta: (sigla: string) => void;
 }
 
-/** As 25 Pastas em uma lista: situação, motivo, metas e o que está pendente. */
+/** As 24 Pastas em uma lista: situação, motivo, metas e o que está pendente. */
 export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
   pastas,
   metas,

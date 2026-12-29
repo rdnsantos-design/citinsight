@@ -1,4 +1,4 @@
-"""Testes de idempotência do seed das 25 secretarias e schema de governança (PR 1)."""
+"""Testes de idempotência do seed das 24 secretarias e schema de governança (PR 1)."""
 
 from __future__ import annotations
 
@@ -48,15 +48,15 @@ SIGLAS_DIRETA_ESPERADAS = {
     "SESPORTE",
 }
 
-SIGLAS_INDIRETA_ESPERADAS = {"CAJ", "DETRANS", "HMSJ", "IPREVILLE"}
+SIGLAS_INDIRETA_ESPERADAS = {"CAJ", "DETRANS", "IPREVILLE"}
 SIGLAS_ESPERADAS = SIGLAS_DIRETA_ESPERADAS | SIGLAS_INDIRETA_ESPERADAS
 
 
 class TestGovernancaSecretariasSeed(unittest.TestCase):
-    """Valida cadastro, integridade referencial e idempotência do seed de 25 secretarias."""
+    """Valida cadastro, integridade referencial e idempotência do seed de 24 secretarias."""
 
-    def test_catalogo_possui_exatamente_25_secretarias(self) -> None:
-        self.assertEqual(len(SECRETARIAS_JOINVILLE_SEED), 25)
+    def test_catalogo_possui_exatamente_24_secretarias(self) -> None:
+        self.assertEqual(len(SECRETARIAS_JOINVILLE_SEED), 24)
         siglas = {item["sigla"] for item in SECRETARIAS_JOINVILLE_SEED}
         self.assertEqual(siglas, SIGLAS_ESPERADAS)
         self.assertIn("SITEC", siglas)
@@ -98,15 +98,15 @@ class TestGovernancaSecretariasSeed(unittest.TestCase):
             )
 
             primeira = seed_secretarias_sqlite(conn)
-            self.assertEqual(primeira, {"total": 25, "inseridas": 25, "existentes": 0})
+            self.assertEqual(primeira, {"total": 24, "inseridas": 24, "existentes": 0})
 
             segunda = seed_secretarias_sqlite(conn)
-            self.assertEqual(segunda, {"total": 25, "inseridas": 0, "existentes": 25})
+            self.assertEqual(segunda, {"total": 24, "inseridas": 0, "existentes": 24})
 
             cur = conn.cursor()
             cur.execute("SELECT sigla, tipo, ativa FROM secretarias")
             linhas = cur.fetchall()
-            self.assertEqual(len(linhas), 25)
+            self.assertEqual(len(linhas), 24)
             self.assertEqual({r[0] for r in linhas}, SIGLAS_ESPERADAS)
             self.assertTrue(all(r[2] == 1 for r in linhas))
 
@@ -150,6 +150,52 @@ class TestGovernancaSecretariasSeed(unittest.TestCase):
             conn.close()
 
     @unittest.skipUnless(HAS_SQLALCHEMY, "SQLAlchemy não instalado neste ambiente")
+    def test_pasta_retirada_e_desativada_no_banco_que_ja_existe(self) -> None:
+        """O banco publicado já tem o Hospital São José: ele sai das telas sem ser apagado."""
+        from datetime import datetime, timezone
+
+        from backend.services.governanca import montar_detalhe_secretaria, montar_lista_secretarias
+
+        engine = create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False})
+        Base.metadata.create_all(bind=engine)
+        db = sessionmaker(bind=engine)()
+        try:
+            db.add(
+                Secretaria(
+                    sigla="HMSJ",
+                    nome="Hospital Municipal São José",
+                    tipo="INDIRETA",
+                    ativa=True,
+                    created_at=datetime.now(timezone.utc),
+                )
+            )
+            db.commit()
+            seed_secretarias(db)
+            seed_secretarias(db)
+
+            linhas = [
+                {"id": s.id, "sigla": s.sigla, "nome": s.nome, "tipo": s.tipo, "ativa": s.ativa}
+                for s in db.query(Secretaria).all()
+            ]
+            self.assertEqual(len(linhas), 25)
+            gov = [
+                {
+                    "id": 1,
+                    "indicador_codigo": "mortalidade_infantil",
+                    "secretaria_responsavel_id": next(s["id"] for s in linhas if s["sigla"] == "SES"),
+                    "secretarias_corresponsaveis": ["HMSJ", "SAS"],
+                }
+            ]
+            lista = montar_lista_secretarias(linhas, gov)
+            self.assertEqual({s["sigla"] for s in lista}, SIGLAS_ESPERADAS)
+            self.assertIsNone(montar_detalhe_secretaria("HMSJ", linhas, gov))
+            ses = montar_detalhe_secretaria("SES", linhas, gov)
+            self.assertEqual(ses["indicadores"][0]["secretarias_corresponsaveis"], ["SAS"])
+        finally:
+            db.close()
+            engine.dispose()
+
+    @unittest.skipUnless(HAS_SQLALCHEMY, "SQLAlchemy não instalado neste ambiente")
     def test_seed_secretarias_idempotente_sqlalchemy_orm(self) -> None:
         engine = create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False})
         Base.metadata.create_all(bind=engine)
@@ -158,12 +204,12 @@ class TestGovernancaSecretariasSeed(unittest.TestCase):
         db = SessionTesting()
         try:
             primeira = seed_secretarias(db)
-            self.assertEqual(primeira, {"total": 25, "inseridas": 25, "existentes": 0})
+            self.assertEqual(primeira, {"total": 24, "inseridas": 24, "existentes": 0})
 
             segunda = seed_secretarias(db)
-            self.assertEqual(segunda, {"total": 25, "inseridas": 0, "existentes": 25})
+            self.assertEqual(segunda, {"total": 24, "inseridas": 0, "existentes": 24})
 
-            self.assertEqual(db.query(Secretaria).count(), 25)
+            self.assertEqual(db.query(Secretaria).count(), 24)
             sitec = db.query(Secretaria).filter(Secretaria.sigla == "SITEC").one()
             self.assertEqual(sitec.tipo, "DIRETA")
             self.assertTrue(sitec.ativa)

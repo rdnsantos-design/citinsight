@@ -72,8 +72,8 @@ class TestPlanilhasIndicesService(unittest.TestCase):
         self.assertEqual(len(historicos), 1)
         self.assertEqual(historicos[0]["codigo"], "trabalho_infantil")
 
-    def test_todas_as_pastas_pertencem_as_25_pastas_oficiais_joinville(self) -> None:
-        self.assertEqual(len(SIGLAS_PASTAS_OFICIAIS), 25)
+    def test_todas_as_pastas_pertencem_as_24_pastas_oficiais_joinville(self) -> None:
+        self.assertEqual(len(SIGLAS_PASTAS_OFICIAIS), 24)
 
         for item in CATALOGO_INDICADORES_IPS:
             self.assertIn(
