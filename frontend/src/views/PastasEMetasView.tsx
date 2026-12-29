@@ -30,8 +30,8 @@ interface PastasEMetasViewProps {
   /** Pasta escolhida na lista de metas. */
   filtroMetas: string;
   onFiltrarMetas: (sigla: string) => void;
-  /** Página da Pasta aberta no lugar da lista. Esta tela segue montada, com os filtros. */
-  paginaDaPasta: React.ReactNode;
+  /** Página da Pasta ou da meta, aberta no lugar da lista. Esta tela segue montada, com os filtros. */
+  paginaAberta: React.ReactNode;
   onSelectPasta: (sigla: string) => void;
   onAbrirMetas: (sigla?: string) => void;
 }
@@ -41,7 +41,7 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
   aba,
   filtroMetas,
   onFiltrarMetas,
-  paginaDaPasta,
+  paginaAberta,
   onSelectPasta,
   onAbrirMetas,
 }) => {
@@ -62,7 +62,7 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
     };
   }, []);
 
-  if (paginaDaPasta) return paginaDaPasta;
+  if (paginaAberta) return paginaAberta;
 
   const pastas = dados.semaforo_pastas ?? [];
 

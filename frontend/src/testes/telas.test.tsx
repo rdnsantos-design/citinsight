@@ -6,21 +6,26 @@ import * as cobrancas from '../components/cobrancas/PainelCobrancas';
 
 afterEach(() => vi.restoreAllMocks());
 
-const menu = () => within(screen.getByRole('navigation', { name: 'Navegação principal' }));
+const parte = (nome: string) => within(screen.getByRole('navigation', { name: nome }));
+const BASE = 'Base dos três módulos';
 
 test.each([
-  'Visão da Prefeita',
-  'Pastas e metas',
-  'Colegiado',
-  'Arrecadação',
-  'Cidadão',
-  'Índices',
-  'Comparar cidades',
-  'Ouvidoria',
-  'Status do banco',
-])('%s abre mesmo com o servidor fora do ar', async (nome) => {
+  ['Gestão', 'Gestão', 'Visão da Prefeita'],
+  ['Gestão', 'Gestão', 'Pastas e metas'],
+  ['Gestão', 'Gestão', 'Colegiado'],
+  ['Arrecadação', 'Arrecadação', 'Oportunidades'],
+  ['Arrecadação', 'Arrecadação', 'Fontes e qualidade'],
+  ['Cidadão', 'Cidadão', 'Serviços'],
+  ['Cidadão', 'Cidadão', 'Ouvidoria'],
+  ['Arrecadação', BASE, 'Índices'],
+  ['Gestão', BASE, 'Comparar cidades'],
+  ['Cidadão', BASE, 'Status do banco'],
+])('em %s, %s: %s abre mesmo com o servidor fora do ar', async (modulo, menu, nome) => {
   render(<App />);
-  fireEvent.click(menu().getByText(nome));
+  fireEvent.click(parte('Módulos').getByText(modulo));
+  fireEvent.click(parte(menu).getByText(nome));
+  expect(parte('Módulos').getByRole('link', { current: true }).textContent).toContain(modulo);
+  expect(parte(menu).getByRole('link', { current: 'page' }).textContent).toBe(nome);
   const principal = within(screen.getByRole('main'));
   expect((await principal.findAllByRole('heading')).length).toBeGreaterThan(0);
   expect(principal.queryByText(/Não foi possível mostrar/)).toBeNull();
@@ -33,7 +38,7 @@ test('erro nas cobranças não derruba a Visão da Prefeita', async () => {
   });
   render(<App />);
   expect(await screen.findByText('Não foi possível mostrar as cobranças')).toBeTruthy();
-  expect(menu().getByText('Arrecadação')).toBeTruthy();
+  expect(parte('Módulos').getByText('Arrecadação')).toBeTruthy();
   expect(screen.getByText(/Como estão as 24 Pastas/)).toBeTruthy();
 });
 
@@ -52,7 +57,7 @@ test('sem servidor, a situação das Pastas não aparece como falta de número',
   render(<App />);
   expect(await screen.findByText(/A situação das Pastas ainda não carregou/)).toBeTruthy();
   expect(screen.queryByText(/sem número atual/i)).toBeNull();
-  fireEvent.click(menu().getByText('Pastas e metas'));
+  fireEvent.click(parte('Gestão').getByText('Pastas e metas'));
   expect(await screen.findByRole('heading', { name: /ainda não carregou/ })).toBeTruthy();
   expect(screen.getByRole('button', { name: /^SED,/ })).toBeTruthy();
   expect(screen.queryByText(/sem número atual/i)).toBeNull();

@@ -1,16 +1,26 @@
 import { useSyncExternalStore } from 'react';
-import { montarEndereco, type Rota } from './rotas';
+import { moduloDaRota, type ModuloId } from './modulos';
+import { lerEndereco, montarEndereco, type Rota } from './rotas';
 
 /**
  * Liga o endereço do navegador às telas, com Voltar e Avançar.
  * Só usa o histórico do próprio navegador, sem biblioteca.
  */
 
+export interface TelaDeAntes {
+  modulo: ModuloId;
+  endereco: string;
+}
+
 interface EstadoHistorico {
   /** Identifica cada passo do histórico, para guardar a rolagem dele. */
   passo: number;
   /** Tela que continua montada por baixo da página de dados desatualizados. */
   fundo?: string;
+  /** Módulo aberto. As telas da base comum ficam no módulo de onde a pessoa veio. */
+  modulo?: ModuloId;
+  /** Tela de antes, quando este passo trocou de módulo. */
+  veioDe?: TelaDeAntes;
 }
 
 const TEMPO_RESTAURANDO_MS = 1_500;
@@ -22,6 +32,8 @@ const estadoAtual = () => window.history.state as EstadoHistorico | null;
 let passoAtual = estadoAtual()?.passo ?? 0;
 
 const enderecoAtual = () => window.location.pathname + window.location.search;
+const moduloAtual = (): ModuloId =>
+  moduloDaRota(lerEndereco(enderecoAtual())) ?? estadoAtual()?.modulo ?? 'gestao';
 const avisar = () => ouvintes.forEach((ouvinte) => ouvinte());
 
 /** Leva à rolagem guardada, e insiste enquanto a tela ainda cresce com os dados que chegam. */
@@ -78,16 +90,36 @@ export function navegar(rota: Rota, { substituir, manterRolagem }: OpcoesNavegar
       rolagens.set(passoAtual, window.scrollY);
       const fundo =
         rota.secao === 'desatualizados' ? (estadoAtual()?.fundo ?? enderecoAtual()) : undefined;
+      const antes = moduloAtual();
+      const modulo = moduloDaRota(rota) ?? antes;
+      const veioDe = modulo === antes ? undefined : { modulo: antes, endereco: enderecoAtual() };
       // Depois de recarregar a página, a contagem segue do passo em que ela estava.
       passoAtual += 1;
-      window.history.pushState({ passo: passoAtual, fundo } satisfies EstadoHistorico, '', destino);
+      window.history.pushState(
+        { passo: passoAtual, fundo, modulo, veioDe } satisfies EstadoHistorico,
+        '',
+        destino
+      );
     }
     avisar();
   }
   if (!manterRolagem) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-export function useEndereco(): { endereco: string; fundo: string | null } {
+interface Endereco {
+  endereco: string;
+  fundo: string | null;
+  modulo: ModuloId;
+  veioDe: TelaDeAntes | null;
+}
+
+export function useEndereco(): Endereco {
   const endereco = useSyncExternalStore(assinar, enderecoAtual);
-  return { endereco, fundo: estadoAtual()?.fundo ?? null };
+  const estado = estadoAtual();
+  return {
+    endereco,
+    fundo: estado?.fundo ?? null,
+    modulo: moduloAtual(),
+    veioDe: estado?.veioDe ?? null,
+  };
 }

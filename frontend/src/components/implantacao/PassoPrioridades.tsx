@@ -98,7 +98,7 @@ export const PassoPrioridades: React.FC<PassoProps> = ({
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_19rem] items-start">
       <aside
         aria-label="Sua lista"
-        className={`${CARTAO} p-5 space-y-4 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-20`}
+        className={`${CARTAO} p-5 space-y-4 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-38`}
       >
         <h2 className="text-base font-bold text-slate-900">Suas prioridades de {ciclo}</h2>
         {marcadas.length > 0 && (

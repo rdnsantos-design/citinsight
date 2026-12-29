@@ -1,53 +1,106 @@
-import React from 'react';
-import { Menu } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { useCidadeAtiva } from '../context/CidadeContext';
 import { LinkInterno } from '../navegacao/LinkInterno';
-import { ICONE_SECAO, type NavSection } from './Sidebar';
-
-const ATALHOS: Array<{ secao: NavSection; nome: string }> = [
-  { secao: 'prefeita', nome: 'Prefeita' },
-  { secao: 'pastas', nome: 'Pastas' },
-  { secao: 'arrecadacao', nome: 'Arrecadação' },
-];
+import { BASE_COMUM, MODULOS, type ModuloId } from '../navegacao/modulos';
+import { SeletorCidade } from './SeletorCidade';
+import { ItensMenu } from './Sidebar';
 
 const estilo = (ativo: boolean) =>
-  `flex flex-col items-center justify-center gap-1 min-h-14 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 ${
+  `flex flex-1 flex-col items-center justify-center gap-1 min-h-14 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 ${
     ativo ? 'font-semibold text-teal-700' : 'font-medium text-slate-600'
   }`;
 
-/** Menu do celular, no pé da tela. "Mais" abre o menu completo. */
-export const BarraCelular: React.FC<{
-  activeSection: NavSection | null;
-  onAbrirMenu: () => void;
-}> = ({ activeSection, onAbrirMenu }) => {
-  const emAtalho = ATALHOS.some((a) => a.secao === activeSection);
+/** O resto do menu do módulo, a base comum e a cidade. */
+const FolhaMais: React.FC<{ modulo: ModuloId; ativo: string | null; onFechar: () => void }> = ({
+  modulo,
+  ativo,
+  onFechar,
+}) => {
+  const { cidadeAtiva } = useCidadeAtiva();
+  const resto = MODULOS[modulo].menu.filter((item) => !item.atalho);
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onFechar();
+    };
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  }, [onFechar]);
   return (
-    <nav
-      aria-label="Atalhos"
-      className="lg:hidden print:hidden fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 bg-white border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"
-    >
-      {ATALHOS.map(({ secao, nome }) => {
-        const Icone = ICONE_SECAO[secao];
-        const ativo = activeSection === secao;
-        return (
+    <div className="lg:hidden print:hidden fixed inset-0 z-50 flex flex-col justify-end">
+      <div className="absolute inset-0 bg-slate-900/40" onClick={onFechar} aria-hidden="true" />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mais opções"
+        className="relative max-h-[85vh] space-y-4 overflow-y-auto rounded-t-2xl bg-white px-3 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+      >
+        <button
+          type="button"
+          autoFocus
+          onClick={onFechar}
+          aria-label="Fechar"
+          className="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+        {resto.length > 0 && (
+          <ItensMenu titulo={MODULOS[modulo].nome} itens={resto} ativo={ativo} onEscolher={onFechar} />
+        )}
+        <div className={resto.length > 0 ? 'border-t border-slate-200 pt-4' : undefined}>
+          <ItensMenu
+            titulo="Base dos três módulos"
+            itens={BASE_COMUM}
+            ativo={ativo}
+            onEscolher={onFechar}
+          />
+        </div>
+        <div className="border-t border-slate-200 px-3 pt-3">
+          <p className="text-sm text-slate-600">Prefeitura de {cidadeAtiva.nome}</p>
+          <SeletorCidade variant="folha" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Atalhos do módulo aberto, no pé da tela do celular. */
+export const BarraCelular: React.FC<{ modulo: ModuloId; ativo: string | null }> = ({
+  modulo,
+  ativo,
+}) => {
+  const [aberta, setAberta] = useState(false);
+  const atalhos = MODULOS[modulo].menu.filter((item) => item.atalho);
+  const emMais = ativo !== null && !atalhos.some((a) => a.id === ativo);
+  return (
+    <>
+      <nav
+        aria-label="Atalhos"
+        className="lg:hidden print:hidden fixed inset-x-0 bottom-0 z-30 flex bg-white border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"
+      >
+        {atalhos.map(({ id, atalho, icone: Icone, para }) => (
           <LinkInterno
-            key={secao}
-            para={{ secao }}
-            aria-current={ativo ? 'page' : undefined}
-            className={estilo(ativo)}
+            key={id}
+            para={para}
+            aria-current={ativo === id ? 'page' : undefined}
+            className={estilo(ativo === id)}
           >
             <Icone className="w-5 h-5" />
-            {nome}
+            {atalho}
           </LinkInterno>
-        );
-      })}
-      <button
-        type="button"
-        onClick={onAbrirMenu}
-        className={estilo(activeSection !== null && !emAtalho)}
-      >
-        <Menu className="w-5 h-5" aria-hidden="true" />
-        Mais
-      </button>
-    </nav>
+        ))}
+        <button
+          type="button"
+          aria-expanded={aberta}
+          aria-haspopup="dialog"
+          onClick={() => setAberta(true)}
+          className={estilo(emMais)}
+        >
+          <Menu className="w-5 h-5" aria-hidden="true" />
+          Mais
+        </button>
+      </nav>
+      {aberta && <FolhaMais modulo={modulo} ativo={ativo} onFechar={() => setAberta(false)} />}
+    </>
   );
 };

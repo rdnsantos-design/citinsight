@@ -36,6 +36,8 @@ const TELAS = [
   '/comparar/series',
   '/comparar/duas_torres',
   '/arrecadacao',
+  '/arrecadacao/casos/iss',
+  '/arrecadacao/casos/iptu',
   '/arrecadacao/resumo',
   '/arrecadacao/mensal',
   '/arrecadacao/evolucao',
@@ -98,6 +100,19 @@ test.describe('no celular', () => {
     const lista = await page.getByRole('dialog', { name: 'Selecionar Cidade Referência' }).boundingBox();
     expect(lista!.x).toBeGreaterThanOrEqual(0);
     expect(lista!.x + lista!.width).toBeLessThanOrEqual(360);
+  });
+
+  test('os três módulos cabem no alto, e a troca de cidade fica em Mais', async ({ page }) => {
+    await page.goto('/cidadao');
+    await esperarTela(page);
+    const alto = page.getByRole('banner').first();
+    await expect(alto.getByRole('link')).toHaveCount(3);
+    for (const link of await alto.getByRole('link').all()) await expect(link).toBeInViewport({ ratio: 0.99 });
+    await expect(alto.getByRole('button')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Mais' }).click();
+    await page.getByRole('button', { name: 'Trocar cidade' }).click();
+    await expect(page.getByRole('dialog', { name: 'Selecionar Cidade Referência' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   });
 
   test('a aba aberta aparece mesmo quando fica no fim da faixa', async ({ page }) => {

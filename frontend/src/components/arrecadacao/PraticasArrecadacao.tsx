@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   useArrecadacao,
   type FichaTecnologia,
   type FiltrosArrecadacao,
   type PraticasDeclaradas,
 } from '../../services/arrecadacaoApi';
-import { fimDoCicloPadrao } from '../../data/okrsLocalStore';
-import { useEstadoMetas } from '../metas/AcessoMetas';
-import { FormularioMeta } from '../metas/FormularioMeta';
-import { andamentoDaMeta, nomeDaInvestigacao, useMetaDoCaso } from './CasosEmGestao';
+import { LevarParaGestao } from '../modulos/LevarParaGestao';
+import { andamentoDaMeta, useMetaDoCaso } from './CasosEmGestao';
 import { RespostaDeclarada } from './RespostaDeclarada';
 import { CARTAO, RodapeFontes, SemResposta } from './comuns';
 
@@ -38,10 +36,7 @@ const Ficha: React.FC<{
   declarado: string | null;
   ano: number;
   andamento: string | null;
-  podeCriar: boolean;
-  onPreparar: () => void;
-  onAbrirMetas: () => void;
-}> = ({ ficha, declarado, ano, andamento, podeCriar, onPreparar, onAbrirMetas }) => {
+}> = ({ ficha, declarado, ano, andamento }) => {
   const linhas: [string, string | null][] = [
     [`Resposta sobre ${ano}`, declarado ?? 'Sem resposta publicada'],
     ['O que se sabe depois', ficha.depois_de_2024 ?? 'Nada encontrado em fonte pública'],
@@ -81,32 +76,14 @@ const Ficha: React.FC<{
         </p>
       )}
       <div className="mt-3">
-        {andamento ? (
-          <button
-            type="button"
-            onClick={onAbrirMetas}
-            className="text-sm font-semibold text-teal-800 underline"
-          >
-            Abrir em Pastas e metas
-          </button>
-        ) : podeCriar ? (
-          <>
-            <button
-              type="button"
-              onClick={onPreparar}
-              className="px-3.5 py-2 text-sm font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800"
-            >
-              Preparar meta de investigação
-            </button>
-            <p className="mt-1.5 text-xs text-slate-500">
-              Abre o formulário de Gestão. Você pode trocar a Pasta, e nada é gravado até confirmar.
-            </p>
-          </>
-        ) : (
-          <p className="text-xs text-slate-500">
-            Para criar a meta, libere a edição em Pastas e metas.
-          </p>
-        )}
+        <LevarParaGestao
+          modulo="arrecadacao"
+          caso={comoCaso(ficha)}
+          pastaSigla={ficha.pasta_sugerida}
+          pastaAConfirmar
+          proximoPasso={ficha.proximo_passo}
+          textos={ficha.meta}
+        />
       </div>
     </details>
   );
@@ -116,15 +93,12 @@ const Ficha: React.FC<{
 export const PraticasArrecadacao: React.FC<{
   filtros: FiltrosArrecadacao;
   dimensao: 'fiscal' | 'ti';
-  onAbrirMetas: (pastaSigla: string) => void;
-}> = ({ filtros, dimensao, onAbrirMetas }) => {
+}> = ({ filtros, dimensao }) => {
   const { dados, carregando } = useArrecadacao<PraticasDeclaradas>('praticas', {
     ...filtros,
     dimensao,
   });
-  const { podeEditar } = useEstadoMetas();
   const metaDoCaso = useMetaDoCaso();
-  const [preparando, setPreparando] = useState<FichaTecnologia | null>(null);
   if (!dados) return <SemResposta carregando={carregando} />;
 
   const nome = dados.cidade.nome;
@@ -188,9 +162,6 @@ export const PraticasArrecadacao: React.FC<{
                   ano={dados.ano}
                   declarado={resposta(f.perguntas[0])}
                   andamento={meta && andamentoDaMeta(meta)}
-                  podeCriar={podeEditar}
-                  onPreparar={() => setPreparando(f)}
-                  onAbrirMetas={() => onAbrirMetas(meta?.pastaSigla ?? f.pasta_sugerida)}
                 />
               );
             })}
@@ -216,21 +187,6 @@ export const PraticasArrecadacao: React.FC<{
       <RodapeFontes fontes={dados.fontes}>
         Santa Catarina publicou o arquivo de 2025 vazio: por isso a comparação para em {dados.ano}.
       </RodapeFontes>
-
-      {preparando && (
-        <FormularioMeta
-          pastaSigla={preparando.pasta_sugerida}
-          contexto={{
-            origem: 'MANUAL',
-            indicadorNome: nomeDaInvestigacao(comoCaso(preparando)),
-            semPropostaIa: true,
-            ...preparando.meta,
-            planoAcao: [{ acao: preparando.proximo_passo, fontes: [] }],
-            prazo: fimDoCicloPadrao(),
-          }}
-          onFechar={() => setPreparando(null)}
-        />
-      )}
     </div>
   );
 };
