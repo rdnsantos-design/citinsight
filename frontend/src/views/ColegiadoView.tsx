@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CodigoConsultor } from '../components/assistant/CodigoConsultor';
 import { okrParaIa } from '../components/assistant/okrParaIa';
+import { PautaDaPrefeita } from '../components/colegiado/PautaDaPrefeita';
 import { RespostaColegiado } from '../components/colegiado/RespostaColegiado';
 import { prazoVencido } from '../components/metas/CamposMeta';
 import { BOTAO, BOTAO_PRINCIPAL, CARTAO, LINK, TITULO } from '../components/prefeita/estilos';
@@ -14,6 +15,7 @@ import { PASTAS_JOINVILLE_CATALOGO, carregarOkrs } from '../data/okrsLocalStore'
 import { useLeituraPastas } from '../hooks/useLeituraPastas';
 import { ErroAssistente, guardarCodigoAssistente, perguntarAoColegiado } from '../services/api';
 import { ROTULO_SEMAFORO_CURTO } from '../utils/leituraPasta';
+import { assuntosDoColegiado } from '../utils/assuntosDoColegiado';
 import { prioridadesParaIa } from '../utils/prioridadesDaPrefeita';
 
 const PARA_COMECAR = [
@@ -31,7 +33,7 @@ function emLista(itens: string[]): string {
   return itens.length < 2 ? itens.join('') : `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`;
 }
 
-export const ColegiadoView: React.FC = () => {
+export const ColegiadoView: React.FC<{ onAbrirImplantacao: () => void }> = ({ onAbrirImplantacao }) => {
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const { dados, loading, baseDeApoio } = useLeituraPastas();
   const { implantacao, leitura: leituraPrioridades } = useImplantacao();
@@ -225,6 +227,15 @@ export const ColegiadoView: React.FC = () => {
           ) : (
             <>
               {campo('O que a reunião quer saber?', 'Escreva a pergunta como você falaria', true)}
+              {ehJoinville && (
+                <PautaDaPrefeita
+                  assuntos={assuntosDoColegiado(implantacao, acompanhamento)}
+                  implantacao={implantacao}
+                  bloqueado={bloqueado}
+                  onPerguntar={(pergunta) => void perguntar(pergunta)}
+                  onAbrirImplantacao={onAbrirImplantacao}
+                />
+              )}
               <section className={CARTAO}>
                 <h2 className={TITULO}>Para começar</h2>
                 <ul className="mt-3">
