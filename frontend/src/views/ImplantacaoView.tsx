@@ -23,7 +23,7 @@ import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/met
 import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
 import { FormularioMeta } from '../components/metas/FormularioMeta';
 import { PassoPrioridades } from '../components/implantacao/PassoPrioridades';
-import { numeroDoTema } from '../components/implantacao/TemaDaLista';
+import { numeroDoTema } from '../components/implantacao/dadosDoTema';
 import { CARTAO, PRINCIPAL, SECUNDARIO, type PassoProps } from '../components/implantacao/comum';
 import { propostaPedida } from '../data/propostasPedidas';
 
@@ -417,7 +417,7 @@ const PassoRegras: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, executa
 const TEXTOS = [
   {
     titulo: (ano: string) => `O que importa para Joinville em ${ano}?`,
-    apoio: 'Veja um assunto por vez e diga se concorda. A IA só opina quando você pedir.',
+    apoio: 'Veja onde a cidade está pior e escolha até cinco prioridades. A IA só opina quando você pedir.',
   },
   {
     titulo: () => 'Quanto queremos melhorar, e até quando?',

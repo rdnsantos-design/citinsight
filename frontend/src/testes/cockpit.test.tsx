@@ -6,7 +6,6 @@ import { Placar } from '../components/prefeita/Placar';
 import * as store from '../data/implantacaoStore';
 import * as okrs from '../data/okrsLocalStore';
 import type { Acompanhamento, CobrancaIA, Implantacao, LinhaResumo, PropostaOkr } from '../services/metasApi';
-import { assuntosPrincipais } from '../utils/assuntosDaPrefeita';
 
 const tema = (n: number, extra: object = {}) => ({
   id: `t${n}`,
@@ -58,9 +57,82 @@ const abrir = (d = dados(), irPara = vi.fn()) => {
   return irPara;
 };
 const clicar = (nome: string | RegExp) => fireEvent.click(screen.getByRole('button', { name: nome }));
-const titulo = () => within(screen.getByLabelText('Assunto em decisão')).getByRole('heading').textContent;
+const nomes = (parte: string) =>
+  within(screen.getByLabelText(parte))
+    .getAllByRole('heading', { level: 3 })
+    .map((h) => h.textContent?.replace(/ SES$/, ''));
 
-test('mostra o critério primeiro, nada vem marcado e a IA só opina quando a prefeita pede', async () => {
+/** Posição pior quanto maior o número do assunto. */
+const comPosicao = (n: number, posicao: number | null, extra: object = {}) =>
+  tema(n, { nota: { ...tema(n).nota, posicao, ...extra } });
+
+test('abre com os cinco piores e, abaixo, os outros do pior para o melhor', () => {
+  abrir(
+    dados({
+      candidatas: [
+        comPosicao(1, 10),
+        comPosicao(2, 30),
+        comPosicao(3, null),
+        comPosicao(4, 25),
+        comPosicao(5, 33, { municipal: false }),
+        comPosicao(6, 28),
+        comPosicao(7, 29),
+        comPosicao(8, 12),
+        comPosicao(9, 20, { importancia: 100 }),
+        comPosicao(10, 32, { classe: 'Interno', importancia: 33 }),
+      ],
+    })
+  );
+  expect(nomes('Onde Joinville está pior')).toEqual(
+    ['Assunto 2', 'Assunto 7', 'Assunto 6', 'Assunto 4', 'Assunto 9']
+  );
+  // Quem ficou fora do destaque segue na lista, no lugar dele e com o motivo.
+  expect(nomes('Todos os outros assuntos')).toEqual(
+    ['Assunto 5', 'Assunto 10', 'Assunto 8', 'Assunto 1', 'Assunto 3']
+  );
+  expect(screen.getByText('A Prefeitura não controla.')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'NOTA' } });
+  expect(nomes('Todos os outros assuntos')[0]).toBe('Assunto 1');
+  fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'IMPACTO' } });
+  expect(nomes('Todos os outros assuntos').at(-1)).toBe('Assunto 10');
+});
+
+test('a lista filtra por Pasta, impacto, situação e nome, e os filtros se somam', () => {
+  const piores = [1, 2, 3, 4, 5].map((n) => comPosicao(n, 33));
+  const caj = { pastaSigla: 'CAJ' };
+  abrir(
+    dados({
+      candidatas: [
+        ...piores,
+        { ...comPosicao(6, 10), nome: 'Mortes no trânsito' },
+        { ...comPosicao(7, 9), ...caj, nome: 'Água' },
+        { ...comPosicao(8, 8, { classe: 'Desempenho' }), ...caj, nome: 'Perdas' },
+        { ...comPosicao(9, 7, { municipal: false }), nome: 'Ensino médio' },
+      ],
+    })
+  );
+  const quais = () => nomes('Todos os outros assuntos').map((n) => n?.replace(/ CAJ$/, ''));
+  const escolher = (campo: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(campo), { target: { value } });
+  escolher('Pasta', 'CAJ');
+  expect(quais()).toEqual(['Água', 'Perdas']);
+  escolher('Impacto para o cidadão', 'Desempenho');
+  expect(quais()).toEqual(['Perdas']);
+  expect(screen.getByText(/^1 assunto de 4\./)).toBeTruthy();
+  clicar('Limpar filtros');
+  escolher('Situação', 'CONTROLA');
+  expect(quais()).toEqual(['Mortes no trânsito', 'Água', 'Perdas']);
+  escolher('Buscar pelo nome', 'TRANSITO');
+  expect(quais()).toEqual(['Mortes no trânsito']);
+});
+
+test('cada assunto mostra o impacto para o cidadão, e a falta de classe não vira nota', () => {
+  abrir(dados({ candidatas: [comPosicao(1, 30), comPosicao(2, 20, { classe: null })] }));
+  expect(screen.getByText('Impacto para o cidadão: alto')).toBeTruthy();
+  expect(screen.getByText(/ainda sem classificação/)).toBeTruthy();
+});
+
+test('nada vem marcado e a IA só opina quando a prefeita pede', async () => {
   const proposta = {
     resultados: [
       { descricao: 'Chegar lá', valor_inicial: 10, valor_alvo: 20, unidade: '%', base_do_alvo: 'Base.' },
@@ -68,77 +140,57 @@ test('mostra o critério primeiro, nada vem marcado e a IA só opina quando a pr
   } as unknown as PropostaOkr;
   const pedido = vi.spyOn(okrs, 'proporOkrComIA').mockResolvedValue(proposta);
   abrir();
-  expect(titulo()).toBe('Como os assuntos foram ordenados');
-  expect(screen.getByText('Escolha pelo menos uma prioridade')).toBeTruthy();
-  clicar('Concordo com o critério');
-  expect(titulo()).toBe('Assunto 1');
+  expect(screen.getByText('Escolha até 5. Nada vem marcado.')).toBeTruthy();
+  expect(screen.queryAllByRole('button', { pressed: true })).toHaveLength(0);
+  clicar('Ver mais: Assunto 1');
   expect(screen.queryByText(/A IA também escolheria/)).toBeNull();
   expect(pedido).not.toHaveBeenCalled();
   clicar('Ver a sugestão da IA');
   expect(screen.getByText(/A IA também escolheria/)).toBeTruthy();
   expect(await screen.findByText(/de 10% para 20%/)).toBeTruthy();
-  // No assunto seguinte, a opinião volta a ficar escondida.
-  clicar('Não agora');
-  expect(titulo()).toBe('Assunto 2');
-  expect(screen.queryByText(/A IA também escolheria/)).toBeNull();
   pedido.mockRestore();
 });
 
-test('grava as três respostas, e só cabem cinco prioridades', async () => {
+const continuar = () => fireEvent.click(screen.getAllByRole('button', { name: 'Continuar para as metas' })[0]);
+
+test('grava as três respostas e o critério, e só cabem cinco prioridades', async () => {
   const salvar = vi.spyOn(store, 'salvarImplantacao').mockResolvedValue();
   const irPara = abrir();
   clicar('Quero discutir o critério');
+  clicar('Ver mais: Assunto 1');
   clicar('Discutir no colegiado');
-  for (let i = 0; i < 5; i += 1) clicar('Concordo, é prioridade');
-  expect(titulo()).toBe('Assunto 7');
-  expect((screen.getByRole('button', { name: 'Concordo, é prioridade' }) as HTMLButtonElement).disabled).toBe(true);
-  clicar('Não agora');
-  expect(titulo()).toMatch(/já viu os 7 assuntos/);
-  clicar('Continuar para as metas');
+  for (const n of [2, 3, 4, 5, 6]) clicar(`É prioridade: Assunto ${n}`);
+  const setimo = screen.getByRole('button', { name: 'É prioridade: Assunto 7' }) as HTMLButtonElement;
+  expect(setimo.disabled).toBe(true);
+  clicar('Tirar Assunto 6');
+  expect(setimo.disabled).toBe(false);
+  continuar();
   await waitFor(() => expect(irPara).toHaveBeenCalledWith(1));
   const enviado = salvar.mock.calls[0][0];
-  expect(enviado.prioridades?.map((p) => p.id)).toEqual(['t2', 't3', 't4', 't5', 't6']);
-  expect(enviado.respostas).toEqual({ t1: 'COLEGIADO', t7: 'NAO' });
+  expect(enviado.prioridades?.map((p) => p.id)).toEqual(['t2', 't3', 't4', 't5']);
+  expect(enviado.respostas).toEqual({ t1: 'COLEGIADO' });
   expect(enviado.metodo).toBe('DISCUTIR');
   salvar.mockRestore();
 });
 
-test('quem sai no meio volta para o assunto seguinte, com as respostas guardadas', () => {
+test('quem sai no meio encontra as respostas guardadas', () => {
   const { unmount } = render(
     <PassoPrioridades dados={dados()} ocupado={false} podeEditar irPara={vi.fn()} executar={vi.fn()} />
   );
-  clicar('Concordo com o critério');
-  clicar('Concordo, é prioridade');
+  clicar('É prioridade: Assunto 1');
   unmount();
   abrir();
-  expect(titulo()).toBe('Assunto 2');
-  expect(screen.getByText('1 prioridade escolhida')).toBeTruthy();
+  expect(screen.getByText('1 de 5 escolhidas.')).toBeTruthy();
 });
 
 test('um servidor da versão anterior não recebe campos que não conhece', async () => {
   const salvar = vi.spyOn(store, 'salvarImplantacao').mockResolvedValue();
   abrir(dados({ respostas: undefined, metodo: undefined }));
-  clicar('Concordo com o critério');
-  clicar('Concordo, é prioridade');
-  clicar('Continuar para as metas');
+  clicar('É prioridade: Assunto 1');
+  continuar();
   await waitFor(() => expect(salvar).toHaveBeenCalled());
   expect(Object.keys(salvar.mock.calls[0][0])).toEqual(['prioridades']);
   salvar.mockRestore();
-});
-
-test('a fila deixa de fora o que não pede decisão e inclui o que tem aviso', () => {
-  const nota = tema(1).nota;
-  const lista = [
-    ...Array.from({ length: 14 }, (_, i) => tema(i + 1)),
-    tema(20, { avisos: { queda: { de: 1, para: 2 } } }),
-    tema(21, { nota: { ...nota, municipal: false } }),
-    tema(22, { congelado: true, avisos: { queda: { de: 1, para: 2 } } }),
-    tema(23, { nota: { ...nota, valor: null } }),
-  ] as unknown as Implantacao['candidatas'];
-  expect(assuntosPrincipais(lista).map((c) => c.id)).toEqual([
-    ...Array.from({ length: 12 }, (_, i) => `t${i + 1}`),
-    't20',
-  ]);
 });
 
 const linha = (extra: Partial<LinhaResumo>): LinhaResumo =>
