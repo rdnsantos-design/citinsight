@@ -7,21 +7,21 @@ import { buscarAoConectar } from '../utils/buscarAoConectar';
 
 /** Situação das 24 Pastas. Sem o servidor, devolve a base de apoio e avisa em `baseDeApoio`. */
 export function useLeituraPastas() {
-  const [dados, setDados] = useState<ApiGovernancaPrefeitaOverview>(() =>
-    buildPrefeitaOverviewLocalFallback()
-  );
+  const [doServidor, setDoServidor] = useState<ApiGovernancaPrefeitaOverview | null>(null);
+  // Separada da resposta do servidor: um aviso de metas atrasado não pode apagá-la.
+  const [apoio, setApoio] = useState(buildPrefeitaOverviewLocalFallback);
   const [loading, setLoading] = useState(false);
-  const [baseDeApoio, setBaseDeApoio] = useState(true);
+  const dados = doServidor ?? apoio;
+  const baseDeApoio = doServidor === null;
 
   const carregar = useCallback(async (): Promise<boolean> => {
     setLoading(true);
     try {
-      setDados(await carregarLeituraPastas());
-      setBaseDeApoio(false);
+      setDoServidor(await carregarLeituraPastas());
       return true;
     } catch {
-      setDados(buildPrefeitaOverviewLocalFallback());
-      setBaseDeApoio(true);
+      setApoio(buildPrefeitaOverviewLocalFallback());
+      setDoServidor(null);
       return false;
     } finally {
       setLoading(false);
@@ -32,7 +32,7 @@ export function useLeituraPastas() {
 
   useEffect(() => {
     if (!baseDeApoio) return;
-    const sincronizar = () => setDados(buildPrefeitaOverviewLocalFallback());
+    const sincronizar = () => setApoio(buildPrefeitaOverviewLocalFallback());
     window.addEventListener(OKRS_UPDATED_EVENT, sincronizar);
     window.addEventListener('storage', sincronizar);
     return () => {
