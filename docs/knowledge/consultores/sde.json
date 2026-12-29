@@ -1,7 +1,7 @@
 {
   "notas": [
     "Consultor da SDE (29/12/2026): 18 fichas em `biblioteca/sde/`, aguardando revisão humana, e três indicadores com meta possível. Só o tempo para abrir empresa entra no semáforo; emprego e curso técnico ficam fora de propósito, porque dependem mais da economia e de outras instituições.",
-    "O tempo para abrir empresa tem três números (23,8 horas no CLP, menos de 14 horas na Prefeitura e 1,5 dia no CSC de junho de 2026). Por isso `implantacao/2027/sde.json` deixa `medicao` como null nele e no emprego: com a forma de medir preenchida, o tema passaria a ser um dos cinco sugeridos à prefeita, no lugar da creche. Preencher só quando a Pasta explicar a conta, e com aprovação de Rodrigo.",
+    "O tempo para abrir empresa tem três números (23,8 horas no CLP, menos de 14 horas na Prefeitura e 1,5 dia no CSC de junho de 2026). Por isso `implantacao/2027/sde.json` deixa `medicao` como null nele e no emprego: com a forma de medir preenchida, o tema passaria a concorrer às cinco prioridades sugeridas à prefeita (nota 59,5; a quinta hoje é a de mortes no trânsito, com 63,1). Preencher só quando a Pasta explicar a conta, e com aprovação de Rodrigo.",
     "Sem fonte para a matriz de importância (IPA): a SDE não está em `CONSULTORES_POR_PASTA`. Os números das comparações são conferidos em `test_consultor_sde.py`.",
     "Na prova, a conferência automática aponta \"mudou de assunto\" quando a resposta cita o CLP. Na SDE o CLP é a fonte dos números, então esse aviso não é erro: ler a resposta."
   ],
