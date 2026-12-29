@@ -1,23 +1,6 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Download, FileText, Menu } from 'lucide-react';
 import { Sidebar, type NavSection } from './components/Sidebar';
-import { OverviewView } from './components/OverviewView';
-import { BenchmarkingView } from './components/BenchmarkingView';
-import { EficienciaGastoView } from './components/EficienciaGastoView';
-import { SeriesHistoricasView } from './components/SeriesHistoricasView';
-import { RelatorioFepeseView } from './components/RelatorioFepeseView';
-import { AuditoriaOnda1View } from './components/AuditoriaOnda1View';
-import { GovernancaView } from './views/GovernancaView';
-import { IndicesView } from './views/IndicesView';
-import { IndiceDetalheView } from './views/IndiceDetalheView';
-import { VisaoPrefeitaView } from './views/VisaoPrefeitaView';
-import { ImplantacaoView } from './views/ImplantacaoView';
-import { VisaoSecretarioView } from './views/VisaoSecretarioView';
-import { PastaDetailView } from './views/PastaDetailView';
-import { OkrsView } from './views/OkrsView';
-import { ArrecadacaoView } from './views/ArrecadacaoView';
-import { OuvidoriaView } from './views/OuvidoriaView';
-import { DadosDesatualizadosView } from './views/DadosDesatualizadosView';
 import { AbrirDesatualizadosContext } from './components/dados/DadoDesatualizado';
 import { getIndiceCatalogoParaCidade } from './data/indicesCatalogoHome';
 import { LinkInterno } from './navegacao/LinkInterno';
@@ -29,13 +12,68 @@ import {
   type AbaTecnico,
   type Rota,
 } from './navegacao/rotas';
+import { telaSobDemanda } from './navegacao/telaSobDemanda';
 import { AvisoServidor } from './components/AvisoServidor';
 import { Protecao } from './components/Protecao';
-import { EtlPanelView } from './components/EtlPanelView';
 import { sincronizarComCodigo, sincronizarMetas } from './data/okrsLocalStore';
 import { CODIGO_ACESSO_EVENT } from './services/api';
 import { SERVIDOR_CONECTADO_EVENT, useCitinsightData } from './hooks/useCitinsightData';
 import { CidadeProvider, useCidadeAtiva } from './context/CidadeContext';
+
+const OverviewView = telaSobDemanda(() =>
+  import('./components/OverviewView').then((m) => m.OverviewView)
+);
+const BenchmarkingView = telaSobDemanda(() =>
+  import('./components/BenchmarkingView').then((m) => m.BenchmarkingView)
+);
+const EficienciaGastoView = telaSobDemanda(() =>
+  import('./components/EficienciaGastoView').then((m) => m.EficienciaGastoView)
+);
+const SeriesHistoricasView = telaSobDemanda(() =>
+  import('./components/SeriesHistoricasView').then((m) => m.SeriesHistoricasView)
+);
+const RelatorioFepeseView = telaSobDemanda(() =>
+  import('./components/RelatorioFepeseView').then((m) => m.RelatorioFepeseView)
+);
+const AuditoriaOnda1View = telaSobDemanda(() =>
+  import('./components/AuditoriaOnda1View').then((m) => m.AuditoriaOnda1View)
+);
+const GovernancaView = telaSobDemanda(() =>
+  import('./views/GovernancaView').then((m) => m.GovernancaView)
+);
+const IndicesView = telaSobDemanda(() =>
+  import('./views/IndicesView').then((m) => m.IndicesView)
+);
+const IndiceDetalheView = telaSobDemanda(() =>
+  import('./views/IndiceDetalheView').then((m) => m.IndiceDetalheView)
+);
+const VisaoPrefeitaView = telaSobDemanda(() =>
+  import('./views/VisaoPrefeitaView').then((m) => m.VisaoPrefeitaView)
+);
+const ImplantacaoView = telaSobDemanda(() =>
+  import('./views/ImplantacaoView').then((m) => m.ImplantacaoView)
+);
+const VisaoSecretarioView = telaSobDemanda(() =>
+  import('./views/VisaoSecretarioView').then((m) => m.VisaoSecretarioView)
+);
+const PastaDetailView = telaSobDemanda(() =>
+  import('./views/PastaDetailView').then((m) => m.PastaDetailView)
+);
+const OkrsView = telaSobDemanda(() =>
+  import('./views/OkrsView').then((m) => m.OkrsView)
+);
+const ArrecadacaoView = telaSobDemanda(() =>
+  import('./views/ArrecadacaoView').then((m) => m.ArrecadacaoView)
+);
+const OuvidoriaView = telaSobDemanda(() =>
+  import('./views/OuvidoriaView').then((m) => m.OuvidoriaView)
+);
+const DadosDesatualizadosView = telaSobDemanda(() =>
+  import('./views/DadosDesatualizadosView').then((m) => m.DadosDesatualizadosView)
+);
+const EtlPanelView = telaSobDemanda(() =>
+  import('./components/EtlPanelView').then((m) => m.EtlPanelView)
+);
 
 const SECTION_LABELS: Record<NavSection, string> = {
   prefeita: 'Visão da Prefeita',
@@ -48,6 +86,12 @@ const SECTION_LABELS: Record<NavSection, string> = {
   arrecadacao: 'Arrecadação',
   tecnico: 'Configurações e Dados',
 };
+
+const Abrindo = () => (
+  <p role="status" className="text-sm text-slate-600">
+    Abrindo…
+  </p>
+);
 
 type RotaComPasta = Extract<Rota, { abaPasta?: unknown }>;
 
@@ -284,14 +328,19 @@ function AppShell() {
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-10 print:max-w-none print:px-0 print:py-0">
           {desatualizados && (
-            <DadosDesatualizadosView
-              foco={desatualizados.item ?? null}
-              onVoltar={voltarDosDesatualizados}
-            />
+            <Protecao parte="os dados desatualizados">
+              <Suspense fallback={<Abrindo />}>
+                <DadosDesatualizadosView
+                  foco={desatualizados.item ?? null}
+                  onVoltar={voltarDosDesatualizados}
+                />
+              </Suspense>
+            </Protecao>
           )}
           <AbrirDesatualizadosContext.Provider value={abrirDesatualizados}>
           <div hidden={desatualizados !== null}>
           <Protecao parte="esta tela" chave={enderecoDaTela}>
+          <Suspense fallback={<Abrindo />}>
           {/* Metas e Projetos mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
           {mode !== 'live' && secao !== 'okrs' && secao !== 'arrecadacao' && (
@@ -520,6 +569,7 @@ function AppShell() {
               )}
             </div>
           )}
+          </Suspense>
           </Protecao>
           </div>
           </AbrirDesatualizadosContext.Provider>

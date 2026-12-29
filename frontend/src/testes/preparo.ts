@@ -1,5 +1,8 @@
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
+
+// A primeira abertura de cada tela baixa o arquivo dela.
+configure({ asyncUtilTimeout: 10_000 });
 
 // O navegador simulado não tem medição de tamanho, que os gráficos usam.
 class ResizeObserverDeTeste {

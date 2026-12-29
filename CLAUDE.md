@@ -75,6 +75,7 @@ npm run test:telas   # precisa das dependências do backend e do Chrome
 - `backend/services/etl/`: coletores e parsers oficiais; `ingestao_lote.py` é o motor de carga em lote.
 - `backend/services/{governanca,governanca_seed,okrs,visao_prefeita,indices,planilhas_indices,matriz_impacto}.py`: governança, OKRs e índices.
 - `frontend/src/navegacao/`: endereço de cada tela. `rotas.ts` lê e monta os endereços, `navegador.ts` cuida do Voltar, do Avançar e da rolagem, e `LinkInterno.tsx` é o link entre telas. Tela ou aba nova entra em `rotas.ts` e em `e2e/telas.spec.ts`. Endereço já publicado não muda. A cidade escolhida ainda não fica no endereço: um link abre sempre em Joinville.
+- Cada tela é baixada só quando alguém abre (`navegacao/telaSobDemanda.ts`). Tela nova entra em `App.tsx` por `telaSobDemanda`, nunca por `import` direto. Dado grande que só uma tela usa não deve ser importado por `services/api.ts`, `context/` ou `App.tsx`, que entram na abertura do site.
 - `frontend/src/components/Protecao.tsx`: se uma parte da tela falhar, mostra um aviso no lugar dela e mantém o resto. Envolver com ela todo bloco novo que busca dados ou que não é essencial à tela.
 - `frontend/src/views/`: telas (`VisaoPrefeitaView`, `PastaDetailView`, `GovernancaView`, `IndicesView`...).
 - `frontend/src/components/assistant/LowPolyAssistant.tsx`: interface do assistente.

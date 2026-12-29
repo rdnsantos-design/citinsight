@@ -43,7 +43,7 @@ test('dados desatualizados abrem por cima e o Voltar da página retorna à mesma
   abrir('/indices/ips-2026');
   fireEvent.click((await screen.findAllByText('Ver quais'))[0]);
   expect(window.location.pathname).toBe('/dados-desatualizados');
-  fireEvent.click(screen.getAllByRole('button', { name: /Voltar/ })[0]);
+  fireEvent.click(await screen.findByRole('button', { name: 'Voltar para onde eu estava' }));
   await waitFor(() => expect(window.location.pathname).toBe('/indices/ips-2026'));
 });
 

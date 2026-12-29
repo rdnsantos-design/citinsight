@@ -22,6 +22,9 @@ from backend.services.planilhas_indices import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_PATH = REPO_ROOT / "frontend" / "src" / "data" / "planilhasIndicesSnapshot.json"
+# Edições anteriores do IPS: as telas só baixam este arquivo quando a API falha.
+HISTORICO_PATH = OUTPUT_PATH.with_name("planilhasIndicesHistorico.json")
+ANO_ATUAL_IPS = "2026"
 
 PARES_BENCHMARK_DETALHADOS = [
     "Florianópolis/SC",
@@ -92,15 +95,27 @@ def gerar_snapshot() -> dict[str, Any]:
     }
 
 
+def separar_historico(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Separa a edição atual do IPS, que toda tela usa, das anteriores."""
+    atual = {"anos_disponiveis": payload["ips"]["anos_disponiveis"]}
+    historico = {}
+    for bloco, por_ano in payload["ips"].items():
+        if bloco == "anos_disponiveis":
+            continue
+        atual[bloco] = {ANO_ATUAL_IPS: por_ano[ANO_ATUAL_IPS]}
+        historico[bloco] = {ano: dados for ano, dados in por_ano.items() if ano != ANO_ATUAL_IPS}
+    return {**payload, "ips": atual}, {"ips": historico}
+
+
 def main() -> None:
-    payload = gerar_snapshot()
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
-    size_kb = OUTPUT_PATH.stat().st_size / 1024
-    print(f"Snapshot gerado com sucesso: {OUTPUT_PATH} ({size_kb:.1f} KB)")
+    for caminho, conteudo in zip((OUTPUT_PATH, HISTORICO_PATH), separar_historico(gerar_snapshot())):
+        caminho.write_text(
+            json.dumps(conteudo, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        size_kb = caminho.stat().st_size / 1024
+        print(f"Snapshot gerado com sucesso: {caminho} ({size_kb:.1f} KB)")
 
 
 if __name__ == "__main__":
