@@ -167,6 +167,10 @@ class TestConferencia(unittest.TestCase):
 class TestEndereco(unittest.TestCase):
     def setUp(self) -> None:
         self.cliente = TestClient(app)
+        # Os casos vêm do banco, que num ambiente novo ainda não tem tabelas.
+        casos = mock.patch("backend.main.casos_para_ia", return_value=None)
+        self.casos = casos.start()
+        self.addCleanup(casos.stop)
 
     def pedir(self, **corpo: object):
         return self.cliente.post("/api/v1/assistant/colegiado", json={"pergunta": "O que levar?", **corpo})
@@ -178,6 +182,7 @@ class TestEndereco(unittest.TestCase):
             r = self.pedir(prioridades_da_tela=PRIORIDADES)
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["resposta"], "Não há dado.")
+        self.casos.assert_called_once()
 
     def test_outra_cidade_e_recusada(self) -> None:
         self.assertEqual(self.pedir(cidade_ibge="4106902").status_code, 422)
