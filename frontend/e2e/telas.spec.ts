@@ -23,6 +23,7 @@ const TELAS = [
   '/pastas/CGM',
   '/pastas/SEPROT',
   '/colegiado',
+  '/status-do-banco',
   '/metas',
   '/metas?pasta=SES',
   '/rankings',

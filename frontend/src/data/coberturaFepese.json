@@ -1,0 +1,590 @@
+{
+ "csc-csc_eco_capag": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEFAZ 52",
+   "SEFAZ 53",
+   "SEFAZ 54"
+  ]
+ },
+ "csc-csc_eco_crescimento_empregos": {
+  "situacao": "MAPEADO",
+  "perguntas": [
+   "SDE 1",
+   "SDE 6",
+   "SDE 7",
+   "SDE 8",
+   "SDE 10"
+  ]
+ },
+ "csc-csc_eco_crescimento_empresas": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SDE 32",
+   "SDE 33",
+   "SDE 34",
+   "SDE 35"
+  ]
+ },
+ "csc-csc_eco_despesas_capital": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEGOV 2",
+   "SEGOV 7",
+   "SEFAZ 33"
+  ]
+ },
+ "csc-csc_eco_perdas_desastres_pib": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 17",
+   "SEPROT 18",
+   "SEPROT 20"
+  ]
+ },
+ "csc-csc_eco_produto_per_capita": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SDE 63",
+   "SDE 62"
+  ]
+ },
+ "csc-csc_edu_ideb_anos_finais": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 2",
+   "SED 3",
+   "SED 5",
+   "SED 6",
+   "SED 7",
+   "SED 8",
+   "SED 28",
+   "SED 29",
+   "SED 30",
+   "SED 31",
+   "SED 41",
+   "SED 9",
+   "SED 10",
+   "SED 12",
+   "SED 13",
+   "SED 25",
+   "SED 26",
+   "SED 27",
+   "SED 17",
+   "SED 18",
+   "SED 74",
+   "SED 75",
+   "SED 20",
+   "SED 21"
+  ]
+ },
+ "csc-csc_edu_media_alunos_turma": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 52",
+   "SED 69"
+  ]
+ },
+ "csc-csc_edu_pop_feminina_matriculada": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 52",
+   "SED 53",
+   "SED 54"
+  ]
+ },
+ "csc-csc_edu_pop_idade_escolar_matriculada": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 52",
+   "SED 53",
+   "SED 54"
+  ]
+ },
+ "csc-csc_edu_relacao_aluno_professor": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 52",
+   "SED 72"
+  ]
+ },
+ "csc-csc_edu_vagas_creche_infantil": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SED 43",
+   "SED 44",
+   "SED 45",
+   "SED 46",
+   "SED 47",
+   "SED 48",
+   "SED 49",
+   "SED 56",
+   "SED 57",
+   "SED 58",
+   "SED 59",
+   "SED 60",
+   "SEGOV 30",
+   "SED 50"
+  ]
+ },
+ "csc-csc_gov_gestao_obras_publicas": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEGOV 1",
+   "SEGOV 6",
+   "SEGOV 11",
+   "SEGOV 10"
+  ]
+ },
+ "csc-csc_hab_despesas_aguas_pluviais": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEGOV 3"
+  ]
+ },
+ "csc-csc_hab_despesas_servicos_urbanos": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEGOV 2",
+   "SEGOV 5"
+  ]
+ },
+ "csc-csc_hab_propriedades_inundadas": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 17",
+   "SEGOV 3"
+  ]
+ },
+ "csc-csc_hab_sem_teto": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 6"
+  ]
+ },
+ "csc-csc_ino_economia_criativa": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SDE 90"
+  ]
+ },
+ "csc-csc_ino_forca_trabalho_tic": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SDE 86"
+  ]
+ },
+ "csc-csc_ino_startups": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SDE 84",
+   "SDE 89"
+  ]
+ },
+ "csc-csc_ino_tempo_abertura_empresas": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SDE 36",
+   "SDE 37"
+  ]
+ },
+ "csc-csc_mob_mortes_transito": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "DETRANS 23",
+   "DETRANS 19",
+   "DETRANS 18",
+   "DETRANS 21",
+   "DETRANS 22"
+  ]
+ },
+ "csc-csc_sau_area_agricola_urbana": {
+  "situacao": "MAPEADO",
+  "perguntas": [
+   "SDE 70",
+   "SDE 72"
+  ]
+ },
+ "csc-csc_sau_enfermagem_100k": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SES 18"
+  ]
+ },
+ "csc-csc_sau_imunizacao_total": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 30",
+   "SED 88"
+  ]
+ },
+ "csc-csc_sau_leitos_hospitalares": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEGOV 20",
+   "SEGOV 21",
+   "SES 20"
+  ]
+ },
+ "csc-csc_sau_medicos_100k": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SES 18"
+  ]
+ },
+ "csc-csc_sau_orcamento_agricultura_urbana": {
+  "situacao": "MAPEADO",
+  "perguntas": [
+   "SDE 70",
+   "SDE 71",
+   "SDE 72"
+  ]
+ },
+ "csc-csc_seg_feminicidios": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 3",
+   "SEPROT 7",
+   "SAS 1",
+   "SAS 3"
+  ]
+ },
+ "csc-csc_seg_homicidios": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 4"
+  ]
+ },
+ "csc-csc_soc_pop_afetada_ameacas_naturais": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 18",
+   "SEPROT 17",
+   "SEPROT 19",
+   "SEPROT 24"
+  ]
+ },
+ "csc-csc_soc_pop_risco_ameacas_naturais": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 21",
+   "SEPROT 22",
+   "SEPROT 25",
+   "SEPROT 27"
+  ]
+ },
+ "idgm-edu-creche-0-3": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SED 43",
+   "SED 44",
+   "SED 45",
+   "SED 46",
+   "SED 47",
+   "SED 48",
+   "SED 49",
+   "SED 56",
+   "SED 57",
+   "SED 58",
+   "SED 59",
+   "SED 60",
+   "SEGOV 30",
+   "SED 50"
+  ]
+ },
+ "idgm-edu-ideb-finais": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 2",
+   "SED 3",
+   "SED 5",
+   "SED 6",
+   "SED 7",
+   "SED 8",
+   "SED 28",
+   "SED 29",
+   "SED 30",
+   "SED 31",
+   "SED 41",
+   "SED 9",
+   "SED 10",
+   "SED 12",
+   "SED 13",
+   "SED 25",
+   "SED 26",
+   "SED 27",
+   "SED 17",
+   "SED 18",
+   "SED 74",
+   "SED 75",
+   "SED 20",
+   "SED 21"
+  ]
+ },
+ "idgm-edu-ideb-iniciais": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 2",
+   "SED 3",
+   "SED 5",
+   "SED 6",
+   "SED 7",
+   "SED 8",
+   "SED 28",
+   "SED 29",
+   "SED 30",
+   "SED 31",
+   "SED 41",
+   "SED 9",
+   "SED 10",
+   "SED 12",
+   "SED 13",
+   "SED 25",
+   "SED 26",
+   "SED 27",
+   "SED 17",
+   "SED 18",
+   "SED 74",
+   "SED 75",
+   "SED 20",
+   "SED 21"
+  ]
+ },
+ "idgm-edu-pre-escola-4-5": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SED 43",
+   "SED 44",
+   "SED 45",
+   "SED 46",
+   "SED 47",
+   "SED 48",
+   "SED 49",
+   "SED 56",
+   "SED 57",
+   "SED 58",
+   "SED 59",
+   "SED 60",
+   "SEGOV 30",
+   "SED 50"
+  ]
+ },
+ "idgm-sau-atencao-basica": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SES 17",
+   "SES 18",
+   "SES 12"
+  ]
+ },
+ "idgm-sau-mortalidade-dcnt": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 13",
+   "SES 14",
+   "SES 24"
+  ]
+ },
+ "idgm-seg-homicidios": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 4"
+  ]
+ },
+ "idgm-seg-mortes-transito": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "DETRANS 23",
+   "DETRANS 19",
+   "DETRANS 18",
+   "DETRANS 21",
+   "DETRANS 22"
+  ]
+ },
+ "iegm-i-Cidade": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 20",
+   "SEPROT 22",
+   "SEPROT 19",
+   "SEPROT 23",
+   "SEPROT 24"
+  ]
+ },
+ "iegm-i-Educ": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SED 43",
+   "SED 59",
+   "SED 68",
+   "SED 77"
+  ]
+ },
+ "iegm-i-Fiscal": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEFAZ 33",
+   "SEFAZ 34",
+   "SEFAZ 21",
+   "SEFAZ 57"
+  ]
+ },
+ "iegm-i-Saúde": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SES 19",
+   "SES 5",
+   "SES 8",
+   "SES 29",
+   "SES 30"
+  ]
+ },
+ "ips-abandono_ensino_fundamental": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 32",
+   "SED 33",
+   "SED 34",
+   "SED 35",
+   "SED 36",
+   "SED 37",
+   "SED 38",
+   "SED 39",
+   "SED 40",
+   "SED 42"
+  ]
+ },
+ "ips-assassinatos_jovens": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 4"
+  ]
+ },
+ "ips-assassinatos_mulheres": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 3",
+   "SEPROT 7",
+   "SAS 1",
+   "SAS 3"
+  ]
+ },
+ "ips-cobertura_vacinal_polio": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 30",
+   "SED 88"
+  ]
+ },
+ "ips-familias_situacao_rua": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 6"
+  ]
+ },
+ "ips-gravidez_adolescencia": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 15"
+  ]
+ },
+ "ips-homicidios": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 4"
+  ]
+ },
+ "ips-hospitalizacoes_csap": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 12",
+   "SES 13",
+   "SES 14",
+   "SES 24"
+  ]
+ },
+ "ips-ideb_ensino_fundamental": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SED 2",
+   "SED 3",
+   "SED 5",
+   "SED 6",
+   "SED 7",
+   "SED 8",
+   "SED 28",
+   "SED 29",
+   "SED 30",
+   "SED 31",
+   "SED 41",
+   "SED 9",
+   "SED 10",
+   "SED 12",
+   "SED 13",
+   "SED 25",
+   "SED 26",
+   "SED 27",
+   "SED 17",
+   "SED 18",
+   "SED 74",
+   "SED 75",
+   "SED 20",
+   "SED 21"
+  ]
+ },
+ "ips-mortalidade_15_50": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 4",
+   "DETRANS 23"
+  ]
+ },
+ "ips-mortalidade_csap": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 12",
+   "SES 13",
+   "SES 14"
+  ]
+ },
+ "ips-mortalidade_dcnt": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SES 13",
+   "SES 14",
+   "SES 24"
+  ]
+ },
+ "ips-mortes_acidente_transporte": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "DETRANS 23",
+   "DETRANS 19",
+   "DETRANS 18",
+   "DETRANS 21",
+   "DETRANS 22"
+  ]
+ },
+ "ips-pracas_parques_urbanos": {
+  "situacao": "DEFINIDO",
+  "perguntas": [
+   "SEGOV 9",
+   "SEGOV 13"
+  ]
+ },
+ "ips-violencia_mulheres": {
+  "situacao": "PRONTO",
+  "perguntas": [
+   "SEPROT 5",
+   "SEPROT 7",
+   "SES 34",
+   "SAS 1",
+   "SAS 2",
+   "SAS 3",
+   "SAS 4",
+   "SAS 5",
+   "SAS 6",
+   "SAS 7"
+  ]
+ }
+}
