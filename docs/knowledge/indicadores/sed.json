@@ -56,19 +56,40 @@
   },
   {
     "id": "sed-alfabetizacao",
-    "arvore": [],
+    "arvore": ["idgm-edu-ideb-iniciais"],
     "nome": "Crianças alfabetizadas ao fim do 2º ano",
     "sentido": "maior_melhor",
     "unidade": "%",
     "valor": 66,
     "ano": "2025",
-    "fonte": "Prefeitura de Joinville, Diagnóstico da Educação Pública (versão preliminar, 2026), p. 24, 25, 53 e 54",
-    "ficha": "SED-03",
-    "comparacao": null,
+    "fonte": "Inep, Indicador Criança Alfabetizada, resultados e metas dos municípios (rede municipal)",
+    "ficha": "SED-14",
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 8,
+      "total": 33,
+      "mediana": 59,
+      "p80": 66.6,
+      "melhores": [
+        { "cidade": "Teresina (PI)", "valor": 81 },
+        { "cidade": "Vila Velha (ES)", "valor": 80 },
+        { "cidade": "Londrina (PR)", "valor": 80 }
+      ]
+    },
     "referencias": [
-      { "texto": "Meta de Joinville para 2025", "valor": 70.4, "ficha": "SED-03" },
-      { "texto": "Plano Nacional de Educação: pelo menos 80% até o quinto ano do plano", "valor": 80, "ficha": "SED-12" }
+      { "texto": "Meta do Inep para Joinville em 2025, não alcançada", "valor": 70, "ficha": "SED-14" },
+      { "texto": "Meta do Inep para Joinville em 2026", "valor": 73, "ficha": "SED-14" },
+      { "texto": "Meta do Inep para Joinville em 2027", "valor": 75, "ficha": "SED-14" },
+      { "texto": "Meta do Inep para Joinville em 2030", "valor": 80, "ficha": "SED-14" },
+      { "texto": "Plano Nacional de Educação: pelo menos 80% até o quinto ano do plano", "valor": 80, "ficha": "SED-12" },
+      { "texto": "Sobral fez da alfabetização a primeira meta da rede", "valor": null, "ficha": "SED-07" },
+      { "texto": "Teresina usa reforço por nível de aprendizagem e avaliações frequentes", "valor": null, "ficha": "SED-08" },
+      { "texto": "No Ceará, um estudo compara escolas vizinhas e encontra aprendizagem maior onde há o programa de alfabetização", "valor": null, "ficha": "SED-09" }
     ],
-    "observacao": null
+    "observacao": "Eram 66% em 2023 e 69% em 2024. A participação na prova subiu de 72% para 91% em 2025, e parte da queda pode vir daí.",
+    "medida_mensal": {
+      "descricao": "Crianças do 2º ano que ainda não leem no nível esperado, na avaliação da própria rede",
+      "unidade": "crianças"
+    }
   }
 ]
