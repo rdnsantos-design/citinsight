@@ -110,4 +110,13 @@ export const PAINEIS_DADOS_RECENTES: Record<string, PainelDadosRecentes> = {
       'O Inep só publica a evasão por cidade até 2021/2022. O abandono é uma medida parecida e tem dado de 2025. Não substitui a evasão nem muda a nota do IPS.',
     dados: { ...DADOS_OFICIAIS_RECENTES, indicadores: doIndice('ips-2026') },
   },
+  igma: {
+    titulo: 'Indicadores do IGMA direto da fonte original',
+    descricao:
+      'O IGMA não diz o ano dos dados. Aqui estão os indicadores mais importantes que só ele trazia, buscados no órgão que os produz, com o ano e a comparação entre cidades do mesmo porte. As mortes no trânsito entram para comparar o que os acidentes não permitem. Não mudam a nota do IGMA.',
+    dados: {
+      ...DADOS_OFICIAIS_RECENTES,
+      indicadores: [...doIndice('igma'), ...doClp('Mortalidade nos transportes')],
+    },
+  },
 };

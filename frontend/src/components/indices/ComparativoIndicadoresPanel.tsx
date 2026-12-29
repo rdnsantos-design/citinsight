@@ -204,7 +204,9 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
               const { indicador } = linha;
               const expandido = aberto === indicador.nome;
               const correcao = indicador.correcoes[IBGE_JOINVILLE];
-              const lideres = linha.ranking.filter((r) => r.posicao === 1);
+              const lideres = indicador.naoComparavel
+                ? []
+                : linha.ranking.filter((r) => r.posicao === 1);
               const valor = (v: number | null) => formatarValorComparativo(v, indicador.unidade);
               const evolucao = descreverEvolucao(linha);
               return (
@@ -228,7 +230,9 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                         <SeloDesatualizado chave={`${dados.indice}:${indicador.nome}`} />
                       </div>
                       <p className="pl-5 text-[11px] text-slate-500">
-                        {indicador.semJuizo
+                        {indicador.naoComparavel
+                          ? 'Não compara cidades'
+                          : indicador.semJuizo
                           ? 'Posição do maior para o menor'
                           : indicador.polaridade === 'maior_melhor'
                             ? 'Quanto maior, melhor'
@@ -237,7 +241,8 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                         {indicador.ano}
                       </p>
                       <p className="pl-5 text-[11px] font-semibold text-slate-800 tabular-nums sm:hidden">
-                        Joinville {valor(linha.valorFoco)} · mediana {valor(linha.mediana)}
+                        Joinville {valor(linha.valorFoco)}
+                        {!indicador.naoComparavel && ` · mediana ${valor(linha.mediana)}`}
                         {linha.posicaoFoco !== null &&
                           ` · ${linha.posicaoFoco}º de ${linha.comDado}`}
                         {evolucao && ` · ${evolucao.texto} desde ${indicador.anterior?.ano}`}
@@ -272,7 +277,7 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                       )}
                     </td>
                     <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
-                      {valor(linha.mediana)}
+                      {indicador.naoComparavel ? '–' : valor(linha.mediana)}
                     </td>
                     {cidade && (
                       <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
@@ -280,7 +285,9 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                       </td>
                     )}
                     <td className="py-2.5 px-3 text-slate-700">
-                      {lideres.length === 1
+                      {indicador.naoComparavel
+                        ? '–'
+                        : lideres.length === 1
                         ? `${lideres[0].cidade.nome}/${lideres[0].cidade.uf}`
                         : `${lideres.length} cidades empatadas`}
                       {lideres.length > 0 && (
@@ -292,7 +299,9 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                     </td>
                     <td className="py-2.5 px-3 text-right whitespace-nowrap">
                       {linha.posicaoFoco === null ? (
-                        <span className="text-slate-500">sem dado</span>
+                        <span className="text-slate-500">
+                          {indicador.naoComparavel ? 'sem posição' : 'sem dado'}
+                        </span>
                       ) : (
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded font-bold border tabular-nums ${
@@ -329,7 +338,8 @@ export const ComparativoIndicadoresPanel: React.FC<ComparativoIndicadoresPanelPr
                               }`}
                             >
                               <span>
-                                {r.posicao}º {r.cidade.nome}/{r.cidade.uf}
+                                {!indicador.naoComparavel && `${r.posicao}º `}
+                                {r.cidade.nome}/{r.cidade.uf}
                               </span>
                               <span>{valor(r.valor)}</span>
                             </li>

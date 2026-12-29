@@ -14,4 +14,20 @@ Levantamento de 28/12/2026. Os valores das 39 cidades estão em `frontend/src/da
 
 Os dados do SINISA 2026 são de 2025. O esgoto de 2024 dessa base é igual ao do CLP 2026, o que confirma a mesma medida.
 
+## Indicadores que só o IGMA trazia (28/12/2026)
+
+Para refazer: `python3 -m backend.scripts.gerar_indicadores_igma_fonte --renaest arquivo.zip`.
+
+| Indicador | Ano | Fonte | Joinville | IGMA |
+| :--- | :--- | :--- | :--- | :--- |
+| Crianças alfabetizadas, rede municipal | 2025 | [Inep, resultados e metas dos municípios](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/avaliacao-da-alfabetizacao/resultados/2025) | 66% | 66% |
+| Câncer: tratamento em até 60 dias | 2025 | [Painel-Oncologia, DataSUS](http://tabnet.datasus.gov.br/cgi/dhdat.exe?PAINEL_ONCO/PAINEL_ONCOLOGIABR.def), atualizado em 15/12/2026 | 62,4% | 56,6% |
+| Moradores em ruas com árvores | 2022 | Censo 2022, IBGE, tabela 6591 | 55,3% | 55,32% |
+| Saúde bucal na atenção primária | set. 2026 | [Relatórios da APS, Ministério da Saúde](https://relatorioaps.saude.gov.br/) | 30,3% | 29,23% |
+| Acidentes registrados por 100 mil hab. | 2025 | [Renaest, Ministério dos Transportes](https://dados.transportes.gov.br/dataset/renaest), arquivo de 12/11/2026 | 3.109,5 | 3.109,51 |
+
+- **Câncer:** entram os casos da Lei 12.732/2012 com data de tratamento, pelo lugar de residência. Em Joinville, os casos sem data foram 38% em 2023, 57% em 2024 e 26% em 2025. Não reproduzimos o número do IGMA; ele acompanha melhor a conta que trata caso sem data como atraso, e por isso as medianas dele são bem menores.
+- **Saúde bucal:** `pcCoberturaSbAps`. O IGMA bate com maio de 2026, em outra coluna do mesmo relatório (`pcCoberturaSbSf`). Joinville passou de 8,2% em junho para 20,2% em julho de 2025, sem mudar o número de equipes de 40 horas: conferir o motivo com a SES. O Relatório de Gestão de 2025 da Prefeitura cita 35%.
+- **Acidentes:** sem posição (`naoComparavel`). Em 2025, Joinville registrou 383 acidentes por morte; Campos dos Goytacazes, 5. Ananindeua e Natal não têm registro e ficam nulas.
+
 **Continua sem dado:** mortes prematuras por doenças crônicas (IDGM), expectativa de vida depois de 2010, áreas verdes, praças e cultura. O MonitorAr de 2025 não tem estação de Joinville. O ministério informa famílias em situação de rua que recebem o Bolsa Família (23 em dezembro de 2026), que não é o total de pessoas nessa situação.
