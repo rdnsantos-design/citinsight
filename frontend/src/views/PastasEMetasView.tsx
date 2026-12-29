@@ -7,6 +7,7 @@ import { FormularioMeta } from '../components/metas/FormularioMeta';
 import { SituacaoPastas, type FiltroSituacao } from '../components/pastas/SituacaoPastas';
 import { BOTAO_PRINCIPAL } from '../components/prefeita/estilos';
 import { OKRS_UPDATED_EVENT, carregarOkrs, type OkrSalvoPasta } from '../data/okrsLocalStore';
+import { useAbaVisivel } from '../hooks/useAbaVisivel';
 import { useLeituraPastas } from '../hooks/useLeituraPastas';
 import { LinkInterno } from '../navegacao/LinkInterno';
 import type { AbaPastas } from '../navegacao/rotas';
@@ -49,6 +50,7 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
   const [metas, setMetas] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
   const [filtro, setFiltro] = useState<FiltroSituacao>('TODAS');
   const [criando, setCriando] = useState(false);
+  const abasRef = useAbaVisivel<HTMLElement>(aba);
 
   useEffect(() => {
     const sincronizar = () => setMetas(carregarOkrs());
@@ -87,6 +89,7 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
       <AvisoModeloReferenciaBanner />
 
       <nav
+        ref={abasRef}
         aria-label="Partes de Pastas e metas"
         className="flex gap-x-6 overflow-x-auto border-b border-slate-300"
       >

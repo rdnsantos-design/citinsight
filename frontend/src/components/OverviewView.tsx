@@ -26,6 +26,7 @@ import {
   resolverAnosPorIndicador,
 } from '../utils/benchmarkStats';
 import { ConfiancaBadge } from './ConfiancaBadge';
+import { useTelaEstreita } from '../hooks/useTelaEstreita';
 
 interface OverviewViewProps {
   municipios: MunicipioBenchmark[];
@@ -58,6 +59,101 @@ const TORRE2_CARD_KEYS: BenchmarkMetricKey[] = [
   'banda_larga_movel_smp_100hab',
   'tempo_abertura_empresas_horas',
 ];
+
+const LETRA_VALOR = { fill: '#64748B', fontSize: 11, fontFamily: 'IBM Plex Mono' };
+
+/** Barras em pé no computador e deitadas no celular, onde os nomes não caberiam lado a lado. */
+const BarrasDasCidades: React.FC<{
+  dados: Array<{ nome: string; nomeCompleto: string; isPrincipal: boolean; valor: number }>;
+  nomeDoValor: string;
+  formatar: (v: number) => string;
+  formatarEixo?: (v: number) => string;
+  margemEsquerda: number;
+}> = ({ dados, nomeDoValor, formatar, formatarEixo, margemEsquerda }) => {
+  const deitado = useTelaEstreita();
+  return (
+    <div className="h-64 mt-5" style={deitado ? { height: dados.length * 28 + 40 } : undefined}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          data={dados}
+          layout={deitado ? 'vertical' : 'horizontal'}
+          margin={
+            deitado
+              ? { top: 4, right: 12, left: 0, bottom: 4 }
+              : { top: 8, right: 12, left: margemEsquerda, bottom: 20 }
+          }
+        >
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="#E2E8F0"
+            vertical={deitado}
+            horizontal={!deitado}
+          />
+          {deitado ? (
+            <XAxis
+              type="number"
+              axisLine={false}
+              tickLine={false}
+              tick={LETRA_VALOR}
+              tickFormatter={formatarEixo}
+              tickCount={4}
+            />
+          ) : (
+            <XAxis
+              dataKey="nome"
+              axisLine={false}
+              tickLine={false}
+              interval={0}
+              angle={-25}
+              textAnchor="end"
+              height={48}
+              tick={{ fill: '#334155', fontSize: 10 }}
+            />
+          )}
+          {deitado ? (
+            <YAxis
+              type="category"
+              dataKey="nomeCompleto"
+              width={124}
+              interval={0}
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#334155', fontSize: 12 }}
+            />
+          ) : (
+            <YAxis
+              axisLine={false}
+              tickLine={false}
+              tick={LETRA_VALOR}
+              tickFormatter={formatarEixo}
+            />
+          )}
+          <Tooltip
+            cursor={{ fill: '#F8FAFC' }}
+            contentStyle={{
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              fontSize: '12px',
+              fontFamily: 'IBM Plex Mono',
+            }}
+            labelFormatter={(_, payload) => payload?.[0]?.payload?.nomeCompleto ?? ''}
+            formatter={(v: number) => [formatar(v), nomeDoValor]}
+          />
+          <Bar
+            dataKey="valor"
+            radius={deitado ? [0, 4, 4, 0] : [4, 4, 0, 0]}
+            barSize={deitado ? 14 : 22}
+          >
+            {dados.map((cidade) => (
+              <Cell key={cidade.nomeCompleto} fill={cidade.isPrincipal ? '#0F766E' : '#94A3B8'} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
 
 export const OverviewView: React.FC<OverviewViewProps> = ({
   municipios,
@@ -117,7 +213,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           nome: m.nome.length > 14 ? `${m.nome.slice(0, 12)}…` : m.nome,
           nomeCompleto: `${m.nome} (${m.uf})`,
           isPrincipal: m.is_principal,
-          receitaPerCapita: m.receita_per_capita as number,
+          valor: m.receita_per_capita as number,
         })),
     [faixaPadrao]
   );
@@ -131,7 +227,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           nome: m.nome.length > 14 ? `${m.nome.slice(0, 12)}…` : m.nome,
           nomeCompleto: `${m.nome} (${m.uf})`,
           isPrincipal: m.is_principal,
-          tiPct: m.pct_despesa_ti_126 as number,
+          valor: m.pct_despesa_ti_126 as number,
         })),
     [faixaPadrao]
   );
@@ -290,48 +386,12 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               Detalhar
             </button>
           </div>
-          <div className="h-64 mt-5">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartFiscal} margin={{ top: 8, right: 12, left: 0, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis
-                  dataKey="nome"
-                  axisLine={false}
-                  tickLine={false}
-                  interval={0}
-                  angle={-25}
-                  textAnchor="end"
-                  height={48}
-                  tick={{ fill: '#334155', fontSize: 10 }}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: '#64748B', fontSize: 11, fontFamily: 'IBM Plex Mono' }}
-                />
-                <Tooltip
-                  cursor={{ fill: '#F8FAFC' }}
-                  contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    fontFamily: 'IBM Plex Mono',
-                  }}
-                  labelFormatter={(_, payload) => payload?.[0]?.payload?.nomeCompleto ?? ''}
-                  formatter={(v: number) => [formatarMoeda(v), 'Receita per capita']}
-                />
-                <Bar dataKey="receitaPerCapita" radius={[4, 4, 0, 0]} barSize={22}>
-                  {chartFiscal.map((entry) => (
-                    <Cell
-                      key={entry.nomeCompleto}
-                      fill={entry.isPrincipal ? '#0F766E' : '#94A3B8'}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <BarrasDasCidades
+            dados={chartFiscal}
+            nomeDoValor="Receita per capita"
+            formatar={formatarMoeda}
+            margemEsquerda={0}
+          />
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-6">
@@ -358,49 +418,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               Detalhar
             </button>
           </div>
-          <div className="h-64 mt-5">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartTorre2} margin={{ top: 8, right: 12, left: -12, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis
-                  dataKey="nome"
-                  axisLine={false}
-                  tickLine={false}
-                  interval={0}
-                  angle={-25}
-                  textAnchor="end"
-                  height={48}
-                  tick={{ fill: '#334155', fontSize: 10 }}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: '#64748B', fontSize: 11, fontFamily: 'IBM Plex Mono' }}
-                  tickFormatter={(v: number) => `${v}%`}
-                />
-                <Tooltip
-                  cursor={{ fill: '#F8FAFC' }}
-                  contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    fontFamily: 'IBM Plex Mono',
-                  }}
-                  labelFormatter={(_, payload) => payload?.[0]?.payload?.nomeCompleto ?? ''}
-                  formatter={(v: number) => [`${v.toFixed(2)}%`, 'Subfunção 126 (TI)']}
-                />
-                <Bar dataKey="tiPct" radius={[4, 4, 0, 0]} barSize={22}>
-                  {chartTorre2.map((entry) => (
-                    <Cell
-                      key={entry.nomeCompleto}
-                      fill={entry.isPrincipal ? '#0F766E' : '#94A3B8'}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <BarrasDasCidades
+            dados={chartTorre2}
+            nomeDoValor="Subfunção 126 (TI)"
+            formatar={(v) => `${v.toFixed(2)}%`}
+            formatarEixo={(v) => `${v}%`}
+            margemEsquerda={-12}
+          />
         </div>
       </section>
     </div>

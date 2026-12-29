@@ -60,7 +60,7 @@ const Quadro: React.FC<{ dados: PrincipalETotal }> = ({ dados }) => (
         próprio imposto. As quatro linhas usam as mesmas cidades: {dados.medidas.total.n} de{' '}
         {dados.medidas.total.N}. A cidade do meio não considera {dados.cidade.nome}.
       </p>
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -96,7 +96,7 @@ const Quadro: React.FC<{ dados: PrincipalETotal }> = ({ dados }) => (
 
     <section className={CARTAO}>
       <h2 className="text-base font-semibold text-slate-900">Cidade a cidade</h2>
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">

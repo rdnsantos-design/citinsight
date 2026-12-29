@@ -270,13 +270,13 @@ const IndicadorRow: React.FC<IndicadorRowProps> = ({
               </span>
             )}
             {ind.escopoCompetencia === 'EXTERNA' && ind.orgaoExterno && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-slate-100 text-slate-800 whitespace-nowrap shrink-0">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-slate-100 text-slate-800 max-w-full">
                 <Landmark className="w-3 h-3 shrink-0" aria-hidden="true" />
                 Atribuição externa: {ind.orgaoExterno}
               </span>
             )}
             {ind.escopoCompetencia === 'COMPARTILHADA' && ind.orgaoExterno && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 whitespace-nowrap shrink-0">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium rounded border border-amber-200 bg-amber-50 text-amber-900 max-w-full">
                 <Share2 className="w-3 h-3 shrink-0" aria-hidden="true" />
                 Compartilhado: {ind.orgaoExterno}
               </span>
@@ -1755,7 +1755,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
                             >
                               {grupo.pastaChave}
                             </span>
-                            <span className="text-sm font-semibold text-slate-900 truncate">
+                            <span className="text-sm font-semibold text-slate-900 sm:truncate">
                               {grupo.pastaNome}
                             </span>
                             <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-200 bg-white text-slate-700 tabular-nums whitespace-nowrap shrink-0">

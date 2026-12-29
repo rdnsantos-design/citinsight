@@ -57,28 +57,30 @@ const DividaAtiva: React.FC<{ dados: ReceitaMensal }> = ({ dados }) => {
         ainda pode ser recuperado.
       </p>
       <div className="mt-4 space-y-6">
-        <div className="overflow-x-auto">
+        <div>
           <h3 className="text-sm font-semibold text-slate-900">Saldo e valor recebido</h3>
-          <table className="mt-2 w-full text-sm tabular-nums whitespace-nowrap">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
-                <th className="py-2 pr-3 text-left font-medium">Ano</th>
-                <th className={CABECALHO}>Saldo em 31/12</th>
-                <th className={CABECALHO}>Recebido no ano</th>
-                <th className="py-2 pl-3 font-medium">Recebido sobre o saldo inicial</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-right text-slate-700">
-              {divida.anos.map((a) => (
-                <tr key={a.ano}>
-                  <th className="py-2 pr-3 text-left font-semibold text-slate-900">{a.ano}</th>
-                  <td className="py-2 px-3">{milhoes(a.saldo)}</td>
-                  <td className="py-2 px-3">{milhoes(a.recebido)}</td>
-                  <td className="py-2 pl-3">{percentual(a.recebido_sobre_saldo_inicial_pct)}</td>
+          <div className="mt-2 overflow-x-auto coluna-fixa">
+            <table className="w-full text-sm tabular-nums whitespace-nowrap">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+                  <th className="py-2 pr-3 text-left font-medium">Ano</th>
+                  <th className={CABECALHO}>Saldo em 31/12</th>
+                  <th className={CABECALHO}>Recebido no ano</th>
+                  <th className="py-2 pl-3 font-medium">Recebido sobre o saldo inicial</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+                {divida.anos.map((a) => (
+                  <tr key={a.ano}>
+                    <th className="py-2 pr-3 text-left font-semibold text-slate-900">{a.ano}</th>
+                    <td className="py-2 px-3">{milhoes(a.saldo)}</td>
+                    <td className="py-2 px-3">{milhoes(a.recebido)}</td>
+                    <td className="py-2 pl-3">{percentual(a.recebido_sobre_saldo_inicial_pct)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {divida.anos
             .filter((a) => a.variacao_atipica)
             .map((a) => (
@@ -92,34 +94,36 @@ const DividaAtiva: React.FC<{ dados: ReceitaMensal }> = ({ dados }) => {
             grupo informaram as duas partes dele, de curto e de longo prazo, em {parte.ano}.
           </p>
         </div>
-        <div className="overflow-x-auto">
+        <div>
           <h3 className="text-sm font-semibold text-slate-900">
             Parte da receita de {parte.ano} que veio de dívida ativa
           </h3>
-          <table className="mt-2 w-full text-sm tabular-nums whitespace-nowrap">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
-                <th className="py-2 pr-3 text-left font-medium">Tributo</th>
-                <th className={CABECALHO}>{cidade.nome}</th>
-                <th className={CABECALHO}>Cidade do meio entre as outras</th>
-                <th className={CABECALHO}>Posição</th>
-                <th className="py-2 pl-3 font-medium">Com dado</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-right text-slate-700">
-              {parte.tributos.map((t) => (
-                <tr key={t.tributo}>
-                  <th className="py-2 pr-3 text-left font-semibold text-slate-900">{t.nome}</th>
-                  <td className="py-2 px-3 font-semibold text-slate-900">{percentual(t.valor)}</td>
-                  <td className="py-2 px-3">{percentual(t.mediana)}</td>
-                  <td className="py-2 px-3">{posicaoTexto(t)}</td>
-                  <td className="py-2 pl-3">
-                    {t.n} de {t.N}
-                  </td>
+          <div className="mt-2 overflow-x-auto coluna-fixa">
+            <table className="w-full text-sm tabular-nums whitespace-nowrap">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+                  <th className="py-2 pr-3 text-left font-medium">Tributo</th>
+                  <th className={CABECALHO}>{cidade.nome}</th>
+                  <th className={CABECALHO}>Cidade do meio entre as outras</th>
+                  <th className={CABECALHO}>Posição</th>
+                  <th className="py-2 pl-3 font-medium">Com dado</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+                {parte.tributos.map((t) => (
+                  <tr key={t.tributo}>
+                    <th className="py-2 pr-3 text-left font-semibold text-slate-900">{t.nome}</th>
+                    <td className="py-2 px-3 font-semibold text-slate-900">{percentual(t.valor)}</td>
+                    <td className="py-2 px-3">{percentual(t.mediana)}</td>
+                    <td className="py-2 px-3">{posicaoTexto(t)}</td>
+                    <td className="py-2 pl-3">
+                      {t.n} de {t.N}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="mt-2 text-xs text-slate-500">
             Uma parte alta pode ser boa cobrança de atrasados ou muita gente que não paga no prazo.
             O número sozinho não diz qual dos dois.
@@ -283,7 +287,7 @@ export const MensalArrecadacao: React.FC<Props> = ({ filtros, tributo, onMudarTr
             Valores em milhões de reais. {dados.grupo.descricao}. A posição 1 é a maior alta sobre{' '}
             {ultimo.ano - 1}, sem a inflação.
           </p>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 overflow-x-auto coluna-fixa">
             <table className="w-full text-sm tabular-nums whitespace-nowrap">
               <thead>
                 <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">

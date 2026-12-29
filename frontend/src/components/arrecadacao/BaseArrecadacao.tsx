@@ -46,7 +46,7 @@ export const BaseArrecadacaoSecao: React.FC<{ filtros: FiltrosArrecadacao }> = (
       <h3 className="mt-5 text-sm font-semibold text-slate-900">
         No ISS, dá para separar com dados públicos: {inicio} a {iss.ano_fim}
       </h3>
-      <div className="mt-2 overflow-x-auto">
+      <div className="mt-2 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -79,7 +79,7 @@ export const BaseArrecadacaoSecao: React.FC<{ filtros: FiltrosArrecadacao }> = (
       <h3 className="mt-6 text-sm font-semibold text-slate-900">
         Receita por habitante em cada tributo e taxa: {inicio} a {fim}
       </h3>
-      <div className="mt-2 overflow-x-auto">
+      <div className="mt-2 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">

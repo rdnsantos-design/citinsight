@@ -299,7 +299,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               População oficial (IBGE Tab. 6579) e Finanças Públicas (Siconfi DCA Anexos I-C, I-D e
               I-E, incluindo Subfunção 126 TI).
             </p>
-            <p className="font-mono text-slate-500">camada_silver_indicadores_onda1.csv</p>
+            <p className="font-mono text-slate-500 break-all">camada_silver_indicadores_onda1.csv</p>
           </div>
 
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
@@ -308,7 +308,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               Cobertura de esgoto e água potável (SNIS/SINISA) e notas IDEB dos Anos Iniciais e
               Finais da rede municipal (Inep/MEC).
             </p>
-            <p className="font-mono text-slate-500">camada_silver_torre1_snis_inep.csv</p>
+            <p className="font-mono text-slate-500 break-all">camada_silver_torre1_snis_inep.csv</p>
           </div>
 
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
@@ -317,7 +317,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               Atenção Básica e leitos/1.000 hab. (DataSUS) e índice de transparência municipal
               (TCE-SC, registrado como nulo fora de SC).
             </p>
-            <p className="font-mono text-slate-500">camada_silver_torre1_datasus_tcesc.csv</p>
+            <p className="font-mono text-slate-500 break-all">camada_silver_torre1_datasus_tcesc.csv</p>
           </div>
 
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5">
@@ -326,7 +326,7 @@ export const EtlPanelView: React.FC<EtlPanelViewProps> = ({
               Acessos de banda larga fixa (SCM) e móvel (SMP) por 100 hab. (Anatel) e tempo médio de
               abertura de empresas (RedeSIM).
             </p>
-            <p className="font-mono text-slate-500">
+            <p className="font-mono text-slate-500 break-all">
               camada_silver_torre2_conectividade_redesim.csv
             </p>
           </div>

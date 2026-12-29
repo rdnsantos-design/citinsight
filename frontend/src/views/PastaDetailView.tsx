@@ -27,6 +27,7 @@ import {
 } from '../data/okrsLocalStore';
 import type { ApiPrefeitaSemaforoPasta } from '../services/api';
 import { listarIndicadoresPropostaApi, type IndicadorParaProposta } from '../services/metasApi';
+import { useAbaVisivel } from '../hooks/useAbaVisivel';
 import { buscarAoConectar } from '../utils/buscarAoConectar';
 import {
   COR_SITUACAO_PASTA,
@@ -204,6 +205,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   };
 
   const abaAtiva = aba === 'comparar' ? 'arvore' : aba;
+  const abasRef = useAbaVisivel<HTMLDivElement>(abaAtiva);
   const abas: Array<{ id: AbaPasta | undefined; nome: string }> = [
     { id: undefined, nome: 'Resumo' },
     { id: 'metas', nome: 'Metas e projetos' },
@@ -250,6 +252,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
 
       <div
         id="abas-da-pasta"
+        ref={abasRef}
         role="tablist"
         aria-label={`Partes da página da ${siglaNorm}`}
         className="scroll-mt-20 flex gap-x-5 sm:gap-x-6 overflow-x-auto [scrollbar-width:none] border-b border-slate-300"

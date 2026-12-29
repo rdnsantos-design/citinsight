@@ -120,7 +120,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
     recusado: boolean;
   } | null>(null);
   const [okrs, setOkrs] = useState<OkrSalvoPasta[]>(() => carregarOkrs());
-  const fimConversaRef = useRef<HTMLDivElement | null>(null);
+  const conversaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sync = () => setOkrs(carregarOkrs());
@@ -141,9 +141,13 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
   }, [siglaPastaNorm]);
 
   useEffect(() => {
-    if (conversaExpandida && historicoConversa.length > 0 && fimConversaRef.current) {
-      fimConversaRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    const conversa = conversaRef.current;
+    if (!conversaExpandida || !conversa) return;
+    // Mostra a última resposta desde o começo, e não pelo fim.
+    const ultima = conversa.querySelector<HTMLElement>('[data-troca]:last-of-type');
+    if (!ultima) return;
+    conversa.scrollTop = ultima.offsetTop - 12;
+    conversa.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
   }, [historicoConversa.length, conversaExpandida]);
 
   useEffect(() => {
@@ -650,9 +654,12 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
           </div>
 
           {conversaExpandida && (
-            <div className="px-4 sm:px-5 py-4 space-y-4 max-h-96 overflow-y-auto">
+            <div
+              ref={conversaRef}
+              className="px-4 sm:px-5 py-4 space-y-4 relative max-h-[70vh] lg:max-h-96 overflow-y-auto"
+            >
               {historicoConversa.map((item) => (
-                <div key={item.id} className="space-y-2">
+                <div key={item.id} data-troca className="space-y-2">
                   {/* Pergunta do gestor */}
                   <div className="flex justify-end">
                     <div className="max-w-2xl rounded-xl rounded-tr-xs bg-teal-700 text-white px-3.5 py-2 text-xs leading-relaxed shadow-2xs">
@@ -718,7 +725,6 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
                   </div>
                 </div>
               ))}
-              <div ref={fimConversaRef} />
             </div>
           )}
         </div>

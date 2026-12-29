@@ -282,7 +282,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
           <h2 className="text-base font-semibold text-slate-900">
             {cidade.nome} nos {servicos.length} serviços da lista
           </h2>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 overflow-x-auto coluna-fixa">
             <table className="w-full text-sm tabular-nums">
               <thead>
                 <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -346,7 +346,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
               </button>
             ))}
           </div>
-          <div className="mt-3 max-h-96 overflow-auto">
+          <div className="mt-3 max-h-96 overflow-auto coluna-fixa">
             {daSituacao.length === 0 ? (
               <p className="text-sm text-slate-700">Nenhum serviço nesta situação.</p>
             ) : (

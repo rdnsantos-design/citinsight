@@ -73,6 +73,35 @@ for (const endereco of TELAS) {
   });
 }
 
+// Um celular pequeno: o que passa da largura da tela fica cortado ou obriga a arrastar a página.
+test.describe('no celular', () => {
+  test.skip(({ isMobile }) => !isMobile, 'só no celular');
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  for (const endereco of TELAS) {
+    test(`${endereco} cabe na largura do celular`, async ({ page }) => {
+      await page.goto(endereco);
+      await esperarTela(page);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    });
+  }
+
+  test('a lista de cidades abre inteira dentro da tela', async ({ page }) => {
+    await page.goto('/indices/igma');
+    await esperarTela(page);
+    await page.getByRole('button', { name: /Cidade Referência/ }).click();
+    const lista = await page.getByRole('dialog', { name: 'Selecionar Cidade Referência' }).boundingBox();
+    expect(lista!.x).toBeGreaterThanOrEqual(0);
+    expect(lista!.x + lista!.width).toBeLessThanOrEqual(360);
+  });
+
+  test('a aba aberta aparece mesmo quando fica no fim da faixa', async ({ page }) => {
+    await page.goto('/pastas/SES?aba=consultor');
+    await esperarTela(page);
+    await expect(page.getByRole('tab', { name: 'Estudo da IA' })).toBeInViewport({ ratio: 0.99 });
+  });
+});
+
 test('Voltar retorna à tela anterior no mesmo ponto da página', async ({ page }) => {
   await page.goto('/');
   await esperarTela(page);

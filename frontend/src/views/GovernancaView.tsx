@@ -459,7 +459,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 aria-label="Escolher qualquer Pasta municipal"
                 value={pastaConsultorAtiva}
                 onChange={(e) => setPastaConsultorAtiva(e.target.value)}
-                className="px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
+                className="max-w-full px-2.5 py-1.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-teal-600 focus:outline-none"
               >
                 {PASTAS_JOINVILLE_CATALOGO.map((pasta) => {
                   const calibrada = Boolean(CONSULTORES_POR_PASTA[pasta.sigla]);
@@ -802,7 +802,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               <div
                 role="group"
                 aria-label="Filtrar pilares do CLP 2026"
-                className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto"
               >
                 <button
                   type="button"
@@ -1281,7 +1281,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                     <div
                       role="group"
                       aria-label="Modo de exibição da lista de indicadores"
-                      className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                      className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
                     >
                       <button
                         type="button"

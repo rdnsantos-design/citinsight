@@ -335,7 +335,7 @@ const Matriz: React.FC<{
             />
           </div>
         </div>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto coluna-fixa">
           <table className="w-full text-sm tabular-nums">
             <thead>
               <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -419,7 +419,7 @@ const Ficha: React.FC<{
         {lado?.titulo ?? 'Sem cidades para comparar'}
       </h2>
       {lado && <p className="mt-1 text-sm text-slate-700 leading-relaxed">{lado.leitura}</p>}
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
             <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
@@ -487,7 +487,7 @@ const FaltaParaComparar: React.FC<{
           Nenhum valor aparece aqui: {dados.cidades_prontas} de {dados.N} cidades têm todos os dados
           de {dados.ano}. Uma conta com parte deles daria um número falso.
         </p>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto coluna-fixa">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs text-slate-500 text-left">
