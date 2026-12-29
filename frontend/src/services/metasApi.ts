@@ -267,6 +267,8 @@ export interface CandidataPrioridade {
   /** null: tema fora da lista de notas. */
   nota: NotaPrioridade | null;
   sugerida: boolean;
+  /** Por que o assunto entrou ou não na sugestão. Falta em um servidor mais antigo. */
+  motivoSugestao?: string;
   /** Dado desatualizado: não pode virar prioridade nova. */
   congelado: boolean;
   motivo: string | null;
@@ -330,12 +332,22 @@ export interface Implantacao {
   pesosNota: Record<'distancia' | 'importancia' | 'peso', number> | null;
   candidatas: CandidataPrioridade[];
   prioridades: PrioridadeImplantacao[];
+  /** O que a prefeita viu e não escolheu. Falta em um servidor mais antigo. */
+  respostas?: Record<string, RespostaAssunto>;
+  metodo?: RespostaMetodo | null;
   consultarAntes: CasoConsulta[];
   resumo: ResumoPrefeita;
 }
 
+export type RespostaAssunto = 'NAO' | 'COLEGIADO';
+/** O que a prefeita disse do método que ordena os assuntos. */
+export type RespostaMetodo = 'CONCORDA' | 'DISCUTIR';
+
 export type ImplantacaoParaSalvar = Pick<Implantacao, 'versao' | 'consultarAntes' | 'resumo'> & {
   prioridades: Array<Pick<PrioridadeImplantacao, 'id' | 'metaId' | 'medicao'>>;
+  /** Sem isto, o servidor mantém o que já tinha. */
+  respostas?: Record<string, RespostaAssunto>;
+  metodo?: RespostaMetodo | null;
 };
 
 export const lerImplantacaoApi = (ciclo: string) => chamar<Implantacao>(`/implantacao/${ciclo}`);
@@ -395,6 +407,8 @@ export interface LinhaResumo {
   prazo: string | null;
   andouPct: number | null;
   esperadoPct: number | null;
+  /** Medições do ano. Vazio quando a medição não é mensal; falta em resumos antigos. */
+  meses?: Array<{ mes: string; situacao: 'MEDIU' | 'ABAIXO' | 'FALTOU' }>;
 }
 
 type EnvioIA = 'PRIMEIRA' | 'SEGUNDA' | 'TERCEIRA' | 'COMPLEMENTO';

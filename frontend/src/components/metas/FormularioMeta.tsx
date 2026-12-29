@@ -49,6 +49,8 @@ export interface ContextoMeta {
   planoAcao?: AcaoPlano[];
   /** Prazo já preenchido, que a pessoa pode mudar. */
   prazo?: string;
+  /** Proposta da IA que a pessoa já leu em outra tela: o formulário abre com ela. */
+  proposta?: PropostaOkr;
 }
 
 export interface FormularioMetaProps {
@@ -118,6 +120,25 @@ function formularioVazio(pastaSigla: string, contexto?: ContextoMeta): EstadoFor
   };
 }
 
+function comProposta(form: EstadoFormulario, proposta: PropostaOkr): EstadoFormulario {
+  return {
+    ...form,
+    objetivo: proposta.objetivo,
+    krs: proposta.resultados.map((r, idx) => ({
+      ...krVazio(`kr-ia-${Date.now()}-${idx}`, r.descricao),
+      baselineTexto:
+        r.valor_inicial === null
+          ? 'Medir antes de começar'
+          : `${comUnidade(r.valor_inicial, r.unidade)} (${r.ponto_de_partida})`,
+      valorInicial: escreverNumeroPtBr(r.valor_inicial),
+      valorAlvo: escreverNumeroPtBr(r.valor_alvo),
+      unidadeAlvo: r.unidade,
+    })),
+    planoAcao: proposta.acoes,
+    proposta,
+  };
+}
+
 function formularioDaMeta(okr: OkrSalvoPasta): EstadoFormulario {
   return {
     ...formularioVazio(okr.pastaSigla),
@@ -160,7 +181,11 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
   // Guarda a versão aberta: se outra pessoa gravar no meio, o servidor avisa em vez de sobrepor.
   const [versaoLida] = useState(okr?.versao ?? null);
   const [form, setForm] = useState<EstadoFormulario>(() =>
-    okr ? formularioDaMeta(okr) : formularioVazio(pastaSigla, contexto)
+    okr
+      ? formularioDaMeta(okr)
+      : contexto?.proposta
+        ? comProposta(formularioVazio(pastaSigla, contexto), contexto.proposta)
+        : formularioVazio(pastaSigla, contexto)
   );
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -188,24 +213,8 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
     }));
   };
 
-  const preencherComProposta = (proposta: PropostaOkr) => {
-    setForm((prev) => ({
-      ...prev,
-      objetivo: proposta.objetivo,
-      krs: proposta.resultados.map((r, idx) => ({
-        ...krVazio(`kr-ia-${Date.now()}-${idx}`, r.descricao),
-        baselineTexto:
-          r.valor_inicial === null
-            ? 'Medir antes de começar'
-            : `${comUnidade(r.valor_inicial, r.unidade)} (${r.ponto_de_partida})`,
-        valorInicial: escreverNumeroPtBr(r.valor_inicial),
-        valorAlvo: escreverNumeroPtBr(r.valor_alvo),
-        unidadeAlvo: r.unidade,
-      })),
-      planoAcao: proposta.acoes,
-      proposta,
-    }));
-  };
+  const preencherComProposta = (proposta: PropostaOkr) =>
+    setForm((prev) => comProposta(prev, proposta));
 
   const montarCongress = (): CongressLink => {
     const projeto = form.congressProjetoId.trim() || null;

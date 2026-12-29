@@ -115,7 +115,16 @@ class _Rodada:
             "medicao": prioridade["medicao"],
             "detalhe": detalhe,
             "leitura": regras.ler_meta(situada, conteudo, self.inicio, self.hoje),
+            "situada": situada,
         }
+
+    def meses(self, lida: dict[str, Any]) -> list[dict[str, str]]:
+        """As medições do ano, mês a mês, para o placar da prefeita."""
+        detalhe = lida["detalhe"]
+        historico = [h.krs for h in sorted(detalhe.okr.historico, key=lambda h: h.id)] if detalhe else []
+        return regras.meses_medidos(
+            lida["situada"], detalhe.conteudo if detalhe else None, historico, self.inicio, self.hoje
+        )
 
 
 def _mudar(registro: CobrancaIA, acao: str | None, agora: datetime, **valores: Any) -> None:
@@ -454,7 +463,13 @@ def _gerar_resumo(rodada: _Rodada) -> bool:
     quadro = []
     for p in rodada.item.conteudo["prioridades"]:
         lida = rodada.ler(p)
-        quadro.append({**{k: lida[k] for k in ("id", "nome", "pastaSigla")}, **lida["leitura"]})
+        quadro.append(
+            {
+                **{k: lida[k] for k in ("id", "nome", "pastaSigla")},
+                **lida["leitura"],
+                "meses": rodada.meses(lida),
+            }
+        )
     db.add(
         ResumoPrefeita(
             cidade_ibge=cidade,

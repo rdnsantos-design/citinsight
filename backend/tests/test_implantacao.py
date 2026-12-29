@@ -203,6 +203,27 @@ class TestImplantacao(BaseMetasTeste):
         for velha in (versao, None):
             self.assertEqual(self._gravar(velha).status_code, 409)
 
+    def test_guarda_o_que_a_prefeita_disse_e_tela_antiga_nao_apaga(self) -> None:
+        candidatas = [i for i in listar_candidatas("2027") if i != "sed-fila-creche"]
+        recusado, discutir = candidatas[:2]
+        dita = self._gravar(
+            respostas={recusado: "NAO", discutir: "COLEGIADO", "sed-fila-creche": "NAO"},
+            metodo="DISCUTIR",
+        ).json()
+        # O que entrou nas prioridades não fica também como recusado.
+        self.assertEqual(dita["respostas"], {recusado: "NAO", discutir: "COLEGIADO"})
+        self.assertEqual(dita["metodo"], "DISCUTIR")
+        depois = self._gravar(versao=dita["versao"]).json()
+        self.assertEqual((depois["respostas"], depois["metodo"]), (dita["respostas"], "DISCUTIR"))
+        self.assertEqual(
+            self._gravar(versao=depois["versao"], respostas={"nao-existe": "NAO"}).status_code, 422
+        )
+
+    def test_toda_candidata_diz_por_que_entrou_ou_nao_na_sugestao(self) -> None:
+        for c in listar_candidatas("2027").values():
+            self.assertTrue(c["motivoSugestao"], c["id"])
+            self.assertEqual(c["sugerida"], c["motivoSugestao"].startswith("Está entre as cinco"))
+
     def test_recusa_desconhecida_repetida_e_sem_codigo(self) -> None:
         item = {"id": "sed-fila-creche"}
         for prioridades in ([{"id": "nao-existe"}], [item, item]):

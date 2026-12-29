@@ -158,7 +158,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         <AvisoModeloReferenciaBanner />
 
         <Protecao parte="a implantação do ano">
-          <Destaque onAbrirImplantacao={onAbrirImplantacao} onSelectPasta={onSelectPasta} />
+          <Destaque onAbrirImplantacao={onAbrirImplantacao} />
         </Protecao>
 
         <div
@@ -169,7 +169,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           }
         >
           <Protecao parte="as prioridades">
-            <Prioridades onAbrir={onAbrirImplantacao} />
+            <Prioridades onAbrir={onAbrirImplantacao} onSelectPasta={onSelectPasta} />
           </Protecao>
           {!acompanhada && avisos}
         </div>

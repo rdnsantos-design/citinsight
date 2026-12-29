@@ -309,6 +309,29 @@ class TestAcompanhamento(BaseMetasTeste):
         novo = self._ler()["resumo"]
         self.assertEqual((novo["data"], [f["acao"] for f in novo["feitos"]]), ("2027-02-08", ["SEGUNDA"]))
 
+    def _meses(self):
+        return {m["mes"]: m["situacao"] for m in self._ler()["resumo"]["quadro"][0]["meses"]}
+
+    def test_quadro_mostra_cada_mes_medido_abaixo_ou_sem_medicao(self) -> None:
+        self._ativar()
+        self._meta(valorAtual=4500, medidoEm="2027-01-20")
+        self._meta(valorAtual=4600, medidoEm="2027-03-20")
+        self._rodar("2027-04-05")
+        self.assertEqual(
+            self._meses(), {"2027-01": "MEDIU", "2027-02": "FALTOU", "2027-03": "ABAIXO"}
+        )
+
+    def test_mes_aberto_so_entra_depois_de_medido(self) -> None:
+        self._ativar()
+        self._meta(valorAtual=4500, medidoEm="2027-02-01")
+        self._rodar("2027-02-08")
+        self.assertEqual(self._meses(), {"2027-01": "FALTOU", "2027-02": "MEDIU"})
+
+    def test_meta_sem_medicao_mensal_nao_tem_mes_a_mes(self) -> None:
+        self._ativar(medicao="Uma vez por ano, com o dado oficial")
+        self._rodar("2027-04-05")
+        self.assertEqual(self._meses(), {})
+
     def test_cobranca_excluida_nao_volta(self) -> None:
         self._ativar()
         self._rodar("2027-02-01")
