@@ -57,7 +57,7 @@ class TestConsultores(unittest.TestCase):
     def test_sem_ia_nao_nega_a_biblioteca_que_existe(self) -> None:
         with patch.dict("os.environ", {"GEMINI_API_KEY": "", "LLM_API_KEY": ""}):
             com = responder_pergunta_assistente("4209102", "Como estamos?", "SAS")["resposta"]
-            sem = responder_pergunta_assistente("4209102", "Como estamos?", "PGM")["resposta"]
+            sem = responder_pergunta_assistente("4209102", "Como estamos?", "NOVA")["resposta"]
         self.assertRegex(com, r"tem \d+ fichas com fonte")
         self.assertIn("nem playbook documental", sem)
 

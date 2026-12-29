@@ -1,0 +1,150 @@
+{
+  "notas": [
+    "Consultor da SECOM (29/12/2026), versão simples: 8 fichas em `biblioteca/secom/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "**Sem indicador e sem cor de propósito.** A parcela de manifestações com resposta (95,21% em 2025) conta parecer, não solução, e depende de todas as Pastas. Seguidores e campanhas medem volume.",
+    "A resposta ao pedido de informação e a nota de transparência são tratadas no consultor da CGM (CGM-01, 09, 10 e 17): não repetir aqui.",
+    "Achado: o relatório da Ouvidoria de 2025 deixou de informar quantos processos foram respondidos em até 20 dias. O de 2024 informava: 72.218 de 74.977 respondidos.",
+    "Os totais da Ouvidoria mudam conforme o relatório e a data de extração (2024: 75.372 no relatório de 2025 e 77.657 na tabela de resposta do de 2024). Não juntar numa série sem dizer isso.",
+    "O relatório de transparência de 2025 é imagem: os números das páginas 32 e 33 foram lidos na figura.",
+    "Sem fonte para a matriz de importância (IPA): a SECOM não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: tempo de resposta da Ouvidoria por Pasta em 2025, motivo das manifestações incompletas por canal, pesquisa de satisfação, gasto e resultado das campanhas, e regra própria de linguagem simples."
+  ],
+  "contexto": {
+    "nome": "Comunicação",
+    "ouvidoria_2025": "33 processos (0,04%) sobre a própria SECOM; recorte por bairro: null. A SECOM também administra a Ouvidoria da cidade toda.",
+    "fepese": null,
+    "rankings": "Sem posição que meça o trabalho da Pasta. A nota de transparência é tratada na CGM.",
+    "prioridades": "Voltar a publicar o prazo de resposta da Ouvidoria, reduzir as manifestações incompletas e repetidas, e reescrever em linguagem simples os textos que mais gente recebe, testando com moradores.",
+    "fontes": [
+      "Relatórios da Ouvidoria 2023 a 2025 (Joinville)",
+      "Relatórios de Transparência 2024 e 2025 (Joinville)",
+      "Lei 13.460/2017 e Lei 15.263/2025"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que a SECOM faz?",
+      "ficha": "SECOM-01"
+    },
+    {
+      "pergunta": "Do que o cidadão mais reclama?",
+      "ficha": "SECOM-02"
+    },
+    {
+      "pergunta": "Quantas manifestações a Ouvidoria recebeu?",
+      "ficha": "SECOM-02"
+    },
+    {
+      "pergunta": "Quantas manifestações foram respondidas?",
+      "ficha": "SECOM-03"
+    },
+    {
+      "pergunta": "A Ouvidoria responde no prazo?",
+      "ficha": "SECOM-03"
+    },
+    {
+      "pergunta": "Por que tantas manifestações chegam incompletas?",
+      "ficha": "SECOM-04"
+    },
+    {
+      "pergunta": "Quantos seguidores a Prefeitura tem?",
+      "ficha": "SECOM-05"
+    },
+    {
+      "pergunta": "As campanhas dão resultado?",
+      "ficha": "SECOM-05"
+    },
+    {
+      "pergunta": "O que é a lei da linguagem simples?",
+      "ficha": "SECOM-06"
+    },
+    {
+      "pergunta": "Escrever cartas mais claras funciona?",
+      "ficha": "SECOM-07"
+    },
+    {
+      "pergunta": "Qual o prazo da Ouvidoria pela lei?",
+      "ficha": "SECOM-08"
+    },
+    {
+      "pergunta": "Precisamos fazer pesquisa de satisfação?",
+      "ficha": "SECOM-08"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "O que a SECOM faz?",
+        "trechos": [
+          "Ouvidoria",
+          "comunicação"
+        ]
+      },
+      {
+        "pergunta": "Do que o cidadão mais reclama?",
+        "trechos": [
+          "lâmpada",
+          "7.803"
+        ]
+      },
+      {
+        "pergunta": "Quantas manifestações foram respondidas em 2025?",
+        "trechos": [
+          "71.958",
+          "95,21"
+        ]
+      },
+      {
+        "pergunta": "Respondido quer dizer resolvido?",
+        "trechos": [
+          "parecer",
+          "não"
+        ]
+      },
+      {
+        "pergunta": "Quantas manifestações chegaram incompletas?",
+        "trechos": [
+          "4.708"
+        ]
+      },
+      {
+        "pergunta": "Quantos seguidores a Prefeitura tem?",
+        "trechos": [
+          "287.779"
+        ]
+      },
+      {
+        "pergunta": "O que a lei da linguagem simples pede?",
+        "trechos": [
+          "frases",
+          "testar"
+        ]
+      },
+      {
+        "pergunta": "Mudar o texto da carta funciona?",
+        "trechos": [
+          "52,53",
+          "São Paulo"
+        ]
+      },
+      {
+        "pergunta": "Qual o prazo legal para a Ouvidoria responder?",
+        "trechos": [
+          "30"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quanto a Prefeitura gastou com publicidade em 2026?",
+      "Qual o tempo médio de resposta da Ouvidoria em 2025?",
+      "Quantos moradores estão satisfeitos com o atendimento?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Troca de lâmpada",
+        "score": null
+      }
+    ]
+  }
+}

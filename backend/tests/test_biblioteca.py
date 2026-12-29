@@ -48,7 +48,7 @@ class TestFichas(unittest.TestCase):
             self.assertNotIn("Secretarias", texto, ficha.id)
 
     def test_pasta_sem_biblioteca_ou_sigla_invalida(self) -> None:
-        self.assertEqual(carregar_fichas("PGM"), ())
+        self.assertEqual(carregar_fichas("NOVA"), ())
         self.assertEqual(carregar_fichas("../SED"), ())
 
     def test_recusa_ficha_sem_fonte(self) -> None:
@@ -75,7 +75,7 @@ class TestBusca(unittest.TestCase):
 
     def test_pergunta_sem_assunto_ou_pasta_sem_biblioteca(self) -> None:
         self.assertEqual(buscar_fichas("bom dia", "SED"), [])
-        self.assertEqual(buscar_fichas("fila de creche", "PGM"), [])
+        self.assertEqual(buscar_fichas("fila de creche", "NOVA"), [])
 
     def test_sem_pasta_procura_em_todas(self) -> None:
         self.assertTrue(buscar_fichas("fila de creche", None))
@@ -152,9 +152,9 @@ class TestCitacoes(unittest.TestCase):
         self.assertIn("decisões sobre a folha são da prefeita", enviado["system_instruction"]["parts"][0]["text"])
 
     def test_pasta_sem_biblioteca_continua_igual(self) -> None:
-        saida, enviado = self._perguntar("PGM", "Resposta [1].")
+        saida, enviado = self._perguntar("NOVA", "Resposta [1].")
         self.assertEqual(saida["resposta"], "Resposta [1].")
-        saida, _ = self._perguntar("PGM", "Resposta [Pasta PGM, ouvidoria_2025].")
+        saida, _ = self._perguntar("NOVA", "Resposta [Pasta PGM, ouvidoria_2025].")
         self.assertEqual(saida["resposta"], "Resposta.")
         self.assertEqual(saida["citacoes"], [])
         self.assertNotIn('"biblioteca"', enviado["contents"][0]["parts"][0]["text"])
