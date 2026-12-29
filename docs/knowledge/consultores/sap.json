@@ -1,0 +1,242 @@
+{
+  "notas": [
+    "Consultor da SAP (29/12/2026): 20 fichas em `biblioteca/sap/`, aguardando revisão humana, e três indicadores com meta possível: dias do pregão (56 em 2025, 38 em 2024), pregões sem vencedor (8,5% em 2025) e nota em planejamento (i-Plan 0,40 em 2024).",
+    "**A Pasta segue sem cor de propósito.** Tempo e fracasso de pregão não têm a mesma conta em outras cidades, e o i-Plan tem nota em só 16 das 33. O custo administrativo do CLP tem comparação (4,87%, 2ª menor de 33) e deixaria a Pasta verde, mas gastar pouco não prova bom trabalho: fica só na ficha SAP-09. Mudar isso é decisão de Rodrigo.",
+    "Os números de licitação são contas nossas, em `backend/data/licitacoes_sap.json`; para refazer, `backend/scripts/gerar_licitacoes_sap.py`. O tempo usa a data de assinatura da homologação, e não a de publicação, porque a Prefeitura às vezes publica semanas depois (pela publicação, 62 dias em 2025 e 42 em 2024). A ficha SAP-04 usa a publicação.",
+    "A situação no site muda depois: refazer a conta antes de citar 2026 como ano fechado.",
+    "O portal nacional de contratações (pncp.gov.br) é bloqueado neste ambiente. Com ele, daria para comparar tempo, preço e itens fracassados com outras cidades.",
+    "Tecnologia: o site da Prefeitura a põe na SAP, e o CitInsight, na SITEC. Nenhuma meta de tecnologia foi posta aqui; quem responde é decisão de Rodrigo, ainda em aberto.",
+    "As cinco sugeridas de 2027 não mudam. Custo administrativo (17,9) e índice Firjan (25,6) têm nota, mas são de classe Interno; o i-Plan não tem nota.",
+    "Sem fonte para a matriz de importância (IPA): a SAP não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: dias entre o pedido da Pasta e o edital, motivo de cada pregão sem vencedor, compras diretas por Pasta, quanto do plano de compras de 2026 foi cumprido, contratos que vencem em 2027, lista de parcerias com etapa e prazo, lista de imóveis com uso, gasto com aluguel, lista de convênios e empréstimos, e os 256 indicadores do planejamento estratégico."
+  ],
+  "contexto": {
+    "nome": "Administração e Planejamento",
+    "ouvidoria_2025": "242 processos (0,32%); recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Sem posição que meça direto o trabalho da Pasta. IEGM 2024 em planejamento: {iegm:i-Plan}. Indireto: a função administração custou 4,87% da receita em 2025, 2º menor percentual entre 33 cidades do mesmo porte (CLP 2026), o que não prova bom desempenho.",
+    "prioridades": "Descobrir por que o pregão ficou mais demorado, de 38 dias em 2024 para 56 em 2025, registrar o motivo de cada pregão sem vencedor e dar um indicador a cada programa do plano de quatro anos.",
+    "fontes": [
+      "Lista de editais da Prefeitura de Joinville",
+      "Plano Anual de Contratações 2027 (Joinville)",
+      "IEGM 2024 (TCE-SC)",
+      "CLP 2026",
+      "Relatório de Resultados 2025 do planejamento estratégico (Joinville)",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que a SAP faz?",
+      "ficha": "SAP-01"
+    },
+    {
+      "pergunta": "Quem cuida das compras da Prefeitura?",
+      "ficha": "SAP-01"
+    },
+    {
+      "pergunta": "Quanto tempo demora uma licitação?",
+      "ficha": "SAP-02"
+    },
+    {
+      "pergunta": "As compras estão mais lentas?",
+      "ficha": "SAP-02"
+    },
+    {
+      "pergunta": "Quantas licitações dão errado?",
+      "ficha": "SAP-03"
+    },
+    {
+      "pergunta": "Por que o pregão atrasa?",
+      "ficha": "SAP-04"
+    },
+    {
+      "pergunta": "Quanto vamos comprar em 2027?",
+      "ficha": "SAP-05"
+    },
+    {
+      "pergunta": "Qual o prazo mínimo de um pregão na lei?",
+      "ficha": "SAP-06"
+    },
+    {
+      "pergunta": "Posso comprar direto se ninguém aparecer na licitação?",
+      "ficha": "SAP-07"
+    },
+    {
+      "pergunta": "Por que nossa nota de planejamento é baixa?",
+      "ficha": "SAP-08"
+    },
+    {
+      "pergunta": "Gastamos muito com a máquina pública?",
+      "ficha": "SAP-09"
+    },
+    {
+      "pergunta": "Cumprimos as metas do planejamento estratégico?",
+      "ficha": "SAP-10"
+    },
+    {
+      "pergunta": "Quais PPPs estão em andamento?",
+      "ficha": "SAP-11"
+    },
+    {
+      "pergunta": "Quantos terrenos a Prefeitura vendeu?",
+      "ficha": "SAP-12"
+    },
+    {
+      "pergunta": "O que aconteceu com o arquivo de papel?",
+      "ficha": "SAP-13"
+    },
+    {
+      "pergunta": "Que cidade planeja bem as compras?",
+      "ficha": "SAP-14"
+    },
+    {
+      "pergunta": "Como mostrar os imóveis públicos no mapa?",
+      "ficha": "SAP-15"
+    },
+    {
+      "pergunta": "Como reduzir as compras diretas?",
+      "ficha": "SAP-16"
+    },
+    {
+      "pergunta": "Pagamos caro por corrupção ou por má gestão?",
+      "ficha": "SAP-17"
+    },
+    {
+      "pergunta": "Vale a pena treinar os pregoeiros?",
+      "ficha": "SAP-18"
+    },
+    {
+      "pergunta": "Por que as empresas não participam do pregão?",
+      "ficha": "SAP-19"
+    },
+    {
+      "pergunta": "Temos dinheiro para terminar a Ponte Joinville?",
+      "ficha": "SAP-20"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quanto tempo leva um pregão?",
+        "trechos": [
+          "56"
+        ]
+      },
+      {
+        "pergunta": "Os pregões ficaram mais demorados?",
+        "trechos": [
+          "38",
+          "56"
+        ]
+      },
+      {
+        "pergunta": "Quantos pregões ficaram sem vencedor em 2025?",
+        "trechos": [
+          "22",
+          "8,5"
+        ]
+      },
+      {
+        "pergunta": "O que mais atrasa o pregão?",
+        "trechos": [
+          "recurso",
+          "suspens",
+          "contest"
+        ]
+      },
+      {
+        "pergunta": "Quanto a Prefeitura pretende comprar em 2027?",
+        "trechos": [
+          "1,01"
+        ]
+      },
+      {
+        "pergunta": "Qual o prazo mínimo entre o edital e as propostas?",
+        "trechos": [
+          "8 dias"
+        ]
+      },
+      {
+        "pergunta": "Posso comprar direto depois de uma licitação sem interessados?",
+        "trechos": [
+          "um ano",
+          "1 ano"
+        ]
+      },
+      {
+        "pergunta": "Qual é a nossa nota em planejamento?",
+        "trechos": [
+          "0,40",
+          "0,4"
+        ]
+      },
+      {
+        "pergunta": "Como subir a nota de planejamento?",
+        "trechos": [
+          "programa"
+        ]
+      },
+      {
+        "pergunta": "Gastamos muito com administração?",
+        "trechos": [
+          "4,87"
+        ]
+      },
+      {
+        "pergunta": "Quantos indicadores o planejamento estratégico acompanha?",
+        "trechos": [
+          "256"
+        ]
+      },
+      {
+        "pergunta": "Quem venceu a PPP da iluminação?",
+        "trechos": [
+          "QLuz"
+        ]
+      },
+      {
+        "pergunta": "Quanto rendeu o leilão de imóveis de 2025?",
+        "trechos": [
+          "1.126.530",
+          "1,12",
+          "1,13"
+        ]
+      },
+      {
+        "pergunta": "O que Fortaleza fez para planejar as compras?",
+        "trechos": [
+          "200"
+        ]
+      },
+      {
+        "pergunta": "O desperdício nas compras vem de corrupção?",
+        "trechos": [
+          "83"
+        ]
+      },
+      {
+        "pergunta": "Quanto já foi gasto na Ponte Joinville?",
+        "trechos": [
+          "251,7"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos imóveis a Prefeitura tem sem uso?",
+      "Quanto a Prefeitura gasta com aluguel?",
+      "Quantos dias a compra leva antes do edital?",
+      "Quantos contratos vencem em 2027?",
+      "Quanto economizamos nos pregões de 2025?"
+    ],
+    "da_imprensa": [
+      "Quanto já foi gasto na Ponte Joinville?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Custo da função administrativa",
+        "score": 17.9
+      }
+    ]
+  }
+}

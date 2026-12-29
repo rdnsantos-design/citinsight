@@ -1,0 +1,86 @@
+{
+  "fonte": "Prefeitura de Joinville, lista de editais de licitação",
+  "url": "https://www.joinville.sc.gov.br/editalpublico",
+  "consultado_em": "2026-12-29",
+  "anos": {
+    "2018": {
+      "pregoes": 367,
+      "homologados": 297,
+      "sem_vencedor": 62,
+      "sem_vencedor_pct": 17.3,
+      "tempo": null
+    },
+    "2019": {
+      "pregoes": 325,
+      "homologados": 277,
+      "sem_vencedor": 37,
+      "sem_vencedor_pct": 11.8,
+      "tempo": null
+    },
+    "2020": {
+      "pregoes": 334,
+      "homologados": 274,
+      "sem_vencedor": 41,
+      "sem_vencedor_pct": 13.0,
+      "tempo": null
+    },
+    "2021": {
+      "pregoes": 337,
+      "homologados": 282,
+      "sem_vencedor": 31,
+      "sem_vencedor_pct": 9.9,
+      "tempo": null
+    },
+    "2022": {
+      "pregoes": 541,
+      "homologados": 432,
+      "sem_vencedor": 70,
+      "sem_vencedor_pct": 13.9,
+      "tempo": null
+    },
+    "2023": {
+      "pregoes": 301,
+      "homologados": 233,
+      "sem_vencedor": 33,
+      "sem_vencedor_pct": 12.4,
+      "tempo": {
+        "medidos": 230,
+        "mediana_dias": 40.0,
+        "acima_de_90_dias": 34
+      }
+    },
+    "2024": {
+      "pregoes": 292,
+      "homologados": 224,
+      "sem_vencedor": 32,
+      "sem_vencedor_pct": 12.5,
+      "tempo": {
+        "medidos": 219,
+        "mediana_dias": 38,
+        "acima_de_90_dias": 28
+      }
+    },
+    "2025": {
+      "pregoes": 282,
+      "homologados": 238,
+      "sem_vencedor": 22,
+      "sem_vencedor_pct": 8.5,
+      "tempo": {
+        "medidos": 236,
+        "mediana_dias": 56.0,
+        "acima_de_90_dias": 70
+      }
+    },
+    "2026": {
+      "pregoes": 193,
+      "homologados": 113,
+      "sem_vencedor": 12,
+      "sem_vencedor_pct": 9.6,
+      "tempo": {
+        "medidos": 111,
+        "mediana_dias": 52,
+        "acima_de_90_dias": 21
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sap-tempo-pregao",
+    "pasta": "SAP",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Metade dos pregões de 2025 levou até 56 dias do edital à homologação. Em 2024, eram 38. Compra parada atrasa escola, posto e obra.",
+    "fonte": null,
+    "medicao": "Dias do edital à homologação, contados pela SAP todo mês, com a parte de cada etapa."
+  },
+  {
+    "id": "sap-pregoes-sem-vencedor",
+    "pasta": "SAP",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Os pregões sem vencedor caíram de 12,5% para 8,5% em um ano. É tema para manter.",
+    "fonte": null,
+    "medicao": "Pregões sem vencedor divididos pelos que terminaram, uma vez por ano, e, todo mês, o motivo de cada um."
+  },
+  {
+    "id": "sap-nota-planejamento",
+    "pasta": "SAP",
+    "assunto": "i-Plan — Planejamento",
+    "nome": "Nota em planejamento",
+    "motivo": "Joinville é a 6ª entre as 16 cidades do porte com nota, mas ficou com zero na parte que compara o prometido, o feito e o gasto.",
+    "fonte": null,
+    "medicao": "Nota do Tribunal de Contas, uma vez por ano, e, todo mês, os programas com indicador, meta e resultado."
+  }
+]
