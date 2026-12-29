@@ -20,6 +20,7 @@ from .biblioteca import (
     carregar_fichas,
     conferir_citacoes,
     fichas_para_contexto,
+    tirar_citacoes_sem_ficha,
 )
 from .clausula_cp01 import DIRETRIZ_IA, trata_de_arrecadacao
 from .clausulas_produto import DIRETRIZ_CIDADE, DIRETRIZ_CP03, DIRETRIZES_ARRECADACAO
@@ -1410,6 +1411,7 @@ def responder_pergunta_assistente(
             cobrancas_contexto=_limpar_lista(cobrancas_contexto, 12, 1500),
         )
         if texto_llm:
+            texto_llm = tirar_citacoes_sem_ficha(texto_llm)
             citacoes: list[dict[str, Any]] = []
             if fichas or diretriz:
                 texto_llm, citacoes = conferir_citacoes(texto_llm, fichas)
