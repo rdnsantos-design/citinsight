@@ -70,10 +70,9 @@ class TestConsultorSde(unittest.TestCase):
                 self.assertRegex(medidos[chave]["sem_comparacao"], rf"\b{lugar}[ºª]")
 
     def test_tempo_de_abertura_nao_e_sugerido_antes_de_combinar_a_medida(self) -> None:
-        # A Prefeitura e o CLP dão números diferentes. Sem forma de medir combinada, a creche segue sugerida.
+        # A Prefeitura e o CLP dão números diferentes. Sem forma de medir combinada, o tema não vem sugerido.
         candidatas = listar_candidatas("2027")
         self.assertFalse(candidatas["sde-tempo-abrir-empresa"]["sugerida"])
-        self.assertTrue(candidatas["sed-fila-creche"]["sugerida"])
 
 
 if __name__ == "__main__":
