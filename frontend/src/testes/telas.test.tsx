@@ -44,3 +44,13 @@ test('sem servidor, as edições anteriores do IPS continuam disponíveis', asyn
   expect(resumo2024.data.municipio_foco.ips_score).toBe(64.89);
   expect(ranking2025.data.ano).toBe(2025);
 });
+
+test('sem servidor, a situação das Pastas não aparece como falta de número', async () => {
+  render(<App />);
+  expect(await screen.findByText(/A situação das Pastas ainda não carregou/)).toBeTruthy();
+  expect(screen.queryByText(/sem número atual/i)).toBeNull();
+  fireEvent.click(menu().getByText('Pastas e metas'));
+  expect(await screen.findByRole('heading', { name: /ainda não carregou/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^SED,/ })).toBeTruthy();
+  expect(screen.queryByText(/sem número atual/i)).toBeNull();
+});

@@ -110,6 +110,7 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
         {aba === undefined && (
           <SituacaoPastas
             pastas={pastas}
+            carregada={!baseDeApoio}
             metas={conhecidas ? metas : null}
             filtro={filtro}
             onFiltrar={setFiltro}
