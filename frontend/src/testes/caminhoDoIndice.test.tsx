@@ -47,3 +47,11 @@ test('Status do banco filtra pela coleta e mostra só os indicadores que servem'
   expect(screen.getAllByText('Não, ainda sem acesso ao dado').length).toBeGreaterThan(0);
   expect(screen.queryByText('Não, depende de planilha')).toBeNull();
 });
+
+test('sem ação com fonte, a aba não mostra zero ação nem lista vazia', async () => {
+  abrir('/pastas/indicadores');
+  fireEvent.click(await screen.findByRole('tab', { name: 'Resumo da FEPESE e do CLP' }));
+  expect(await screen.findByText(/Panorama Real da FEPESE/)).toBeTruthy();
+  expect(screen.queryByText(/Ações que melhoram os índices/)).toBeNull();
+  expect(screen.queryByText('Ações mapeadas')).toBeNull();
+});
