@@ -33,7 +33,7 @@
    "posicao": 28,
    "totalCidades": 33,
    "medidaMostrada": "Esgotamento Sanitário Adequado",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA",
+   "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025",
    "indicadores": [
     "clp38",
     "ips-esgotamento_sanitario_adequado",
@@ -43,7 +43,7 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "SINISA: 46,4% da população com coleta por rede em 2025. IPS: 66,7% dos domicílios com esgotamento adequado. São medidas diferentes.",
+   "observacao": "SINISA: 46,4% da população com coleta por rede em 2025. IPS: 66,7% das famílias do Cadastro Único com esgotamento adequado. São medidas diferentes.",
    "medidas": [
     {
      "indice": "IPS 2026",
@@ -53,7 +53,7 @@
      "ano": "2026 (edição)",
      "posicao": 28,
      "totalCidades": 33,
-     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+     "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025"
     },
     {
      "indice": "CLP 2026",
@@ -157,14 +157,14 @@
    "posicao": 28,
    "totalCidades": 33,
    "medidaMostrada": "Domicílios com Pisos Adequados",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · IBGE",
+   "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025",
    "indicadores": [
     "ips-piso_adequado"
    ],
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "96,9% dos domicílios já têm piso adequado: resta um grupo pequeno. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%."
+   "observacao": "96,9% das famílias do Cadastro Único já têm piso adequado: resta um grupo pequeno. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%."
   },
   {
    "assunto": "Abastecimento de água",
@@ -207,7 +207,7 @@
      "ano": "2026 (edição)",
      "posicao": 13,
      "totalCidades": 33,
-     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+     "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025"
     },
     {
      "indice": "IPS 2026",
@@ -302,7 +302,7 @@
    "posicao": 25,
    "totalCidades": 33,
    "medidaMostrada": "Domicílios com Iluminação Elétrica Adequada",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · IBGE",
+   "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025",
    "indicadores": [
     "ips-iluminacao_eletrica_adequada"
    ],
@@ -1543,7 +1543,7 @@
    "posicao": 6,
    "totalCidades": 33,
    "medidaMostrada": "Domicílios com Coleta de Resíduos Adequada",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA",
+   "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025",
    "indicadores": [
     "clp40",
     "ips-coleta_residuos_adequada",
@@ -1563,7 +1563,7 @@
      "ano": "2026 (edição)",
      "posicao": 6,
      "totalCidades": 33,
-     "fonte": "IPS 2026 / IPS Brasil 2026 · SINISA"
+     "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025"
     },
     {
      "indice": "CLP 2026",
@@ -2829,7 +2829,7 @@
    "posicao": 1,
    "totalCidades": 33,
    "medidaMostrada": "Domicílios com Paredes Adequadas",
-   "fonte": "IPS 2026 / IPS Brasil 2026 · IBGE",
+   "fonte": "IPS Brasil 2026, com dados do Cadastro Único de dezembro de 2025",
    "indicadores": [
     "ips-paredes_adequadas"
    ],
