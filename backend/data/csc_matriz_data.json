@@ -3066,7 +3066,7 @@
         "macroArea": "Saneamento e Meio Ambiente",
         "fonteNormalizada": "SINISA",
         "fontesSecundarias": [
-          "IBGE",
+          "CadÚnico / MDS",
           "TCE-SC / IRB"
         ],
         "pastaPrincipal": "SAMA",
@@ -3206,7 +3206,7 @@
         "macroArea": "Saneamento e Meio Ambiente",
         "fonteNormalizada": "SINISA",
         "fontesSecundarias": [
-          "IBGE",
+          "CadÚnico / MDS",
           "TCE-SC / IRB"
         ],
         "pastaPrincipal": "CAJ",
@@ -3260,7 +3260,7 @@
         ],
         "qtdIndices": 3,
         "qtdIndicadoresBrutos": 5,
-        "alavancagemNota": "Uma única extração do SINISA abastece IPS (2 ind.), CSC (2 ind.) e sustenta i-Amb do IEGM."
+        "alavancagemNota": "O SINISA abastece CSC (2 ind.) e um dos dois do IPS e sustenta i-Amb do IEGM. O outro do IPS vem do Cadastro Único."
       },
       {
         "temaId": "areas_verdes_parques_urbanos",
@@ -3329,7 +3329,7 @@
         "macroArea": "Saneamento e Meio Ambiente",
         "fonteNormalizada": "SINISA",
         "fontesSecundarias": [
-          "IBGE",
+          "CadÚnico / MDS",
           "TCE-SC / IRB"
         ],
         "pastaPrincipal": "CAJ",
@@ -3631,7 +3631,7 @@
         "temaId": "infraestrutura_urbana_habitacao",
         "temaNome": "Despesas com Serviços Urbanos e Qualidade Habitacional",
         "macroArea": "Habitação e Urbanismo",
-        "fonteNormalizada": "IBGE",
+        "fonteNormalizada": "CadÚnico / MDS",
         "fontesSecundarias": [
           "Siconfi / Tesouro Nacional"
         ],
@@ -3679,7 +3679,7 @@
         ],
         "qtdIndices": 2,
         "qtdIndicadoresBrutos": 4,
-        "alavancagemNota": "Qualidade de domicílios (Censo IBGE no IPS) e ativos urbanos (Siconfi no CSC)."
+        "alavancagemNota": "Moradia das famílias do Cadastro Único (IPS) e ativos urbanos (Siconfi no CSC)."
       },
       {
         "temaId": "capital_humano_tic_pd",
@@ -5144,6 +5144,15 @@
         "totalBruto": 20
       },
       {
+        "fonte": "CadÚnico / MDS",
+        "totalTemas": 3,
+        "temasMultiIndice": 3,
+        "qtdIps": 5,
+        "qtdIegm": 0,
+        "qtdCsc": 4,
+        "totalBruto": 9
+      },
+      {
         "fonte": "Siconfi / Tesouro Nacional",
         "totalTemas": 3,
         "temasMultiIndice": 3,
@@ -5189,15 +5198,6 @@
         "totalBruto": 6
       },
       {
-        "fonte": "CadÚnico / MDS",
-        "totalTemas": 2,
-        "temasMultiIndice": 2,
-        "qtdIps": 2,
-        "qtdIegm": 0,
-        "qtdCsc": 3,
-        "totalBruto": 5
-      },
-      {
         "fonte": "RAIS / CAGED",
         "totalTemas": 3,
         "temasMultiIndice": 1,
@@ -5205,15 +5205,6 @@
         "qtdIegm": 0,
         "qtdCsc": 5,
         "totalBruto": 7
-      },
-      {
-        "fonte": "IBGE",
-        "totalTemas": 3,
-        "temasMultiIndice": 1,
-        "qtdIps": 4,
-        "qtdIegm": 0,
-        "qtdCsc": 2,
-        "totalBruto": 6
       },
       {
         "fonte": "MDR / Defesa Civil",
@@ -5276,6 +5267,15 @@
         "qtdIps": 0,
         "qtdIegm": 0,
         "qtdCsc": 2,
+        "totalBruto": 2
+      },
+      {
+        "fonte": "IBGE",
+        "totalTemas": 2,
+        "temasMultiIndice": 0,
+        "qtdIps": 1,
+        "qtdIegm": 0,
+        "qtdCsc": 1,
         "totalBruto": 2
       }
     ],
