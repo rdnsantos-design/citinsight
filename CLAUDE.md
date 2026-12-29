@@ -112,10 +112,11 @@ npm run test:telas   # precisa das dependências do backend e do Chrome
 - `frontend/src/components/FiltroGrupoCidades.tsx`: filtro de cidades (faixa de habitantes ou escolha livre), usado em Comparar Cidades e em Arrecadação.
 - `docs/knowledge/`: base documental. `FONTES_E_METODOLOGIAS.md` é normativo (4 prateleiras, template de 5 campos, tags de jurisdição).
 
-## 6. As 25 Pastas
+## 6. As 24 Pastas
 
 - **Administração Direta (21):** SITEC, SAP, SGP, SEGOV, SECOM, PGM, CGM, GAP, GVP, SES, SED, SEFAZ, SEINFRA, SAMA, SDE, SEPUR, SEPROT, SAS, SEHAB, SECULT, SESPORTE.
-- **Administração Indireta (4):** CAJ, DETRANS, HMSJ, IPREVILLE.
+- **Administração Indireta (3):** CAJ, DETRANS, IPREVILLE.
+- **Retirada (28/12/2026):** HMSJ, o Hospital São José, em estatização. O cadastro fica desativado no banco (`PASTAS_RETIRADAS`, em `governanca_seed.py`). Na Ouvidoria de 2025 ele segue como linha sem Pasta, para o total fechar.
 - **Atribuição:** 1 responsável principal (`secretaria_responsavel_id`) + 0..N corresponsáveis (`secretarias_corresponsaveis`).
 
 ## 7. Estado atual (concluído até a Fase 2.8)
@@ -131,7 +132,7 @@ npm run test:telas   # precisa das dependências do backend e do Chrome
   - **Siconfi sem IDEB:** `python3 -m backend.scripts.gerar_medicoes_oficiais`, sem argumentos, atualiza só as contas. O ano das telas é `ano_competencia_padrao` (backend) e `ANO_SICONFI` (frontend): mudar os dois juntos.
 - **Arrecadação, Sprints S1 e S2:** painel com contas oficiais de 157 cidades (o grupo padrão segue com 33), receita mês a mês, dívida ativa, economia e bloco na Visão da Prefeita. A aba Alíquotas compara o ISS por serviço em 22 das 33 cidades, pelo cadastro da NFS-e, e também com Santa Catarina e o Brasil. A aba Oportunidades traz sete casos, só com dados públicos, com seis perguntas de trabalho dentro do caso do ISS (rodada ISS05E, `docs/arrecadacao/09-iss05e.md`). Faltam a conferência lei a lei (S3), S4 e S5 (`docs/arrecadacao/04-plano-por-sprint.md`).
 - **Consultor da CAJ (29/12/2026):** 17 fichas (esgoto, perdas de água, abastecimento, tarifa e segurança da água), aguardando revisão humana. Dois indicadores novos em `indicadores/caj.json`, do SINISA 2025: perdas de água (30,87%, 13ª de 32) e atendimento de água (97,9%, para manter). Não comparar com as perdas do IPS, que usa outra conta. A importância (IPA) da CAJ segue sem fonte, por isso ela não está em `CONSULTORES_POR_PASTA`.
-- **Governança:** 25 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com a situação das Pastas e o despacho em PDF, no menu Exportar ou imprimir; Ouvidoria 2025 (75.577 processos).
+- **Governança:** 24 Pastas mapeadas; `PastaDetailView` com árvore de 3 níveis (Índice → Estratégico → Operacional FEPESE) e Cegueira Operacional; OKRs com vínculo Fase 1 ao Congress (`congress_id` / `congress_url`); `VisaoPrefeitaView` com a situação das Pastas e o despacho em PDF, no menu Exportar ou imprimir; Ouvidoria 2025 (75.577 processos).
 - **Índices ativos (6):** IPS Brasil 2026 (57 indicadores), CSC 2026 (75), CLP 2026 (65), IDGM 2024 (só o resumo oficial: 4 de 15 indicadores; falta importar a base completa), IGMA 2026 (98) e IEGM TCE-SC 2024 (7 dimensões, nota de Joinville 0,538, 41º de 295 em SC; para refazer, `backend/scripts/gerar_iegm_municipal.py`).
 - **IGMA 2026 (28/12/2026):** só Joinville, 98 indicadores em `backend/data/igma_2026.json`, lido pelo backend (`services/assistant.py`) e pelo frontend (`data/igma2026.ts`). Copiado da tela, sem coletor; a plataforma não informa o ano dos dados. Não entra em semáforo, metas nem prioridade. As outras cidades ficaram só na planilha do projeto. Uso e fontes em `docs/dados/igma.md`.
 - **Índice pendente (1):** REM-F (Folha, paywall; terá proxy auditável). **Em pausa:** ABNT NBR ISO 37120 / 37122.

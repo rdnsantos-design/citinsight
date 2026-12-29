@@ -33,6 +33,8 @@ export interface OuvidoriaVolumePasta {
   quantidade: number;
   percentual: number;
   ehPastaMunicipal: boolean;
+  /** Por que a linha não abre uma Pasta. Sem motivo, vale o texto padrão da tela. */
+  motivoSemPasta?: string;
 }
 
 export interface OuvidoriaItemRanking {
@@ -111,7 +113,14 @@ export const OUVIDORIA_2025_POR_PASTA: readonly OuvidoriaVolumePasta[] = [
   { sigla: 'DETRANS', rotulo: 'DETRANS', quantidade: 4280, percentual: 5.71, ehPastaMunicipal: true },
   { sigla: 'SED', rotulo: 'SED', quantidade: 3050, percentual: 4.04, ehPastaMunicipal: true },
   { sigla: 'SEFAZ', rotulo: 'SEFAZ', quantidade: 1558, percentual: 2.06, ehPastaMunicipal: true },
-  { sigla: 'HMSJ', rotulo: 'HMSJ', quantidade: 1450, percentual: 1.92, ehPastaMunicipal: true },
+  {
+    sigla: 'HOSPITAL_SAO_JOSE',
+    rotulo: 'Hospital São José',
+    quantidade: 1450,
+    percentual: 1.92,
+    ehPastaMunicipal: false,
+    motivoSemPasta: 'Deixou de ser Pasta no CitInsight; fica aqui para o total de 2025 fechar',
+  },
   { sigla: 'PGM', rotulo: 'PGM', quantidade: 1231, percentual: 1.63, ehPastaMunicipal: true },
   { sigla: 'SEPROT', rotulo: 'SEPROT', quantidade: 771, percentual: 1.02, ehPastaMunicipal: true },
   { sigla: 'CGM', rotulo: 'CGM', quantidade: 552, percentual: 0.73, ehPastaMunicipal: true },
@@ -158,7 +167,6 @@ export const OUVIDORIA_2025_TOP_DENUNCIAS: readonly OuvidoriaItemRanking[] = [
 export const OUVIDORIA_2025_TOP_ELOGIOS: readonly OuvidoriaElogioPasta[] = [
   { pastaSigla: 'SES', quantidade: 775, percentual: 58.18 },
   { pastaSigla: 'SED', quantidade: 132, percentual: 9.91 },
-  { pastaSigla: 'HMSJ', quantidade: 99, percentual: 7.43 },
   { pastaSigla: 'SEINFRA', quantidade: 93, percentual: 6.98 },
   { pastaSigla: 'SAMA', quantidade: 38, percentual: 2.85 },
   { pastaSigla: 'SEFAZ', quantidade: 31, percentual: 2.33 },

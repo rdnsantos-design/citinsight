@@ -1344,7 +1344,7 @@ const IDGM_AREAS_JOINVILLE: IndicadorIndiceDetalhe[] = [
     grupo: 'Áreas Temáticas DGM 2024',
     subgrupo: 'Destaque oficial Joinville',
     pastaPrincipal: 'SES',
-    pastasCorresponsaveis: ['HMSJ'],
+    pastasCorresponsaveis: [],
     escopoCompetencia: 'MUNICIPAL',
     orgaoExterno: null,
     fonte: 'Macroplan — DGM 2024 (snapshot oficial)',

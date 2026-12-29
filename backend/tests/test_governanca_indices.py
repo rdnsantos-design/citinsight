@@ -1,4 +1,4 @@
-"""Testes unitários do PR G — Atribuição dos 15 indicadores canônicos às 25 Pastas de Joinville."""
+"""Testes unitários do PR G — Atribuição dos 15 indicadores canônicos às 24 Pastas de Joinville."""
 
 from __future__ import annotations
 
@@ -176,7 +176,7 @@ def _ler_tabelas_sqlite(
 
 class TestGovernancaIndicadoresCanonicos(unittest.TestCase):
     def test_seed_15_vinculos_idempotente_e_integridade_25_pastas(self) -> None:
-        siglas_25_pastas = {s["sigla"] for s in SECRETARIAS_JOINVILLE_SEED}
+        siglas_pastas = {s["sigla"] for s in SECRETARIAS_JOINVILLE_SEED}
         codigos_15_canonicos = {c["indicador_codigo"] for c in CATALOGO_INDICADORES_CANONICOS}
 
         self.assertEqual(len(GOVERNANCA_INDICADORES_CANONICOS_SEED), 15)
@@ -185,11 +185,11 @@ class TestGovernancaIndicadoresCanonicos(unittest.TestCase):
             codigos_15_canonicos,
         )
 
-        # Todas as siglas (principal e corresponsáveis) existem nas 25 Pastas oficiais
+        # Todas as siglas (principal e corresponsáveis) existem nas 24 Pastas oficiais
         for item in GOVERNANCA_INDICADORES_CANONICOS_SEED:
-            self.assertIn(item["pasta_principal_sigla"], siglas_25_pastas)
+            self.assertIn(item["pasta_principal_sigla"], siglas_pastas)
             for corr in item["pastas_corresponsaveis"]:
-                self.assertIn(corr, siglas_25_pastas)
+                self.assertIn(corr, siglas_pastas)
                 self.assertNotEqual(corr, item["pasta_principal_sigla"])
 
         conn = _criar_banco_sqlite_completo()
@@ -236,14 +236,14 @@ class TestGovernancaIndicadoresCanonicos(unittest.TestCase):
             "coleta_seletiva": ("SAMA", ["SEINFRA"]),
             "ideb_iniciais": ("SED", ["SITEC"]),
             "cobertura_creche": ("SED", ["SEINFRA", "SAS"]),
-            "mortalidade_infantil": ("SES", ["HMSJ"]),
+            "mortalidade_infantil": ("SES", []),
             "investimento_pc": ("SEFAZ", ["SEGOV", "GAP"]),
             "servicos_online": ("SITEC", ["SEGOV", "SECOM"]),
             "protocolos_digitais": ("SITEC", ["SAP", "SEGOV"]),
             "datasets_abertos": ("SITEC", ["CGM", "SECOM"]),
             "led_telegestao": ("SEINFRA", ["SITEC", "SEPROT"]),
             "banda_larga_5g": ("SITEC", ["SDE", "SEPUR"]),
-            "prontuario_eletronico": ("SES", ["SITEC", "HMSJ"]),
+            "prontuario_eletronico": ("SES", ["SITEC"]),
             "cameras_lpr": ("SEPROT", ["DETRANS", "SITEC"]),
             "tempo_empresas": ("SDE", ["SITEC", "SEFAZ", "SEPUR"]),
         }

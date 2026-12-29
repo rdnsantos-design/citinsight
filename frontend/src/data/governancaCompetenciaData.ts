@@ -52,7 +52,6 @@ const SANEAMENTO_VINCULO_POR_ID: Readonly<Record<string, SaneamentoVinculoPasta>
     pastasCorresponsaveis: ['SEPROT'],
   },
 
-  // HMSJ (hospital de urgência/alta complexidade adulto): remover de vacinação e mortalidade <5 anos
   'csc-csc_sau_mortalidade_menores_5': {
     pastaPrincipal: 'SES',
     pastasCorresponsaveis: ['CAJ'],

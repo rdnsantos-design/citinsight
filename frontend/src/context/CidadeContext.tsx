@@ -9,7 +9,7 @@ import {
 } from '../data/cidadesCatalogo';
 
 export const AVISO_MODELO_REFERENCIA_JOINVILLE =
-  'Estrutura de 25 Pastas e painéis FEPESE exibidos no modelo-referência de Joinville (personalizável para cada prefeitura)';
+  'Estrutura de 24 Pastas e painéis FEPESE exibidos no modelo-referência de Joinville (personalizável para cada prefeitura)';
 
 interface CidadeContextValue {
   cidadeAtiva: CidadeReferencia;

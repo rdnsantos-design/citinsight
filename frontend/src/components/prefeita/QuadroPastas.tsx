@@ -10,7 +10,7 @@ import {
 } from '../../utils/leituraPasta';
 import { CARTAO, LINK, TITULO } from './estilos';
 
-/** As 25 Pastas em quatro grupos, com o motivo de cada uma. */
+/** As 24 Pastas em quatro grupos, com o motivo de cada uma. */
 export const QuadroPastas: React.FC<{
   pastas: ApiPrefeitaSemaforoPasta[];
   onSelectPasta?: (sigla: string) => void;

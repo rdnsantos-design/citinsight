@@ -1,4 +1,4 @@
-"""Seed idempotente das 25 secretarias e entidades de Joinville (IBGE 4209102)."""
+"""Seed idempotente das 24 secretarias e entidades de Joinville (IBGE 4209102)."""
 
 from __future__ import annotations
 
@@ -33,10 +33,9 @@ SECRETARIAS_JOINVILLE_SEED: tuple[dict[str, Any], ...] = (
     {"sigla": "SEHAB", "nome": "Pasta de Habitação", "tipo": "DIRETA", "ativa": True},
     {"sigla": "SECULT", "nome": "Pasta de Cultura e Turismo", "tipo": "DIRETA", "ativa": True},
     {"sigla": "SESPORTE", "nome": "Pasta de Esportes", "tipo": "DIRETA", "ativa": True},
-    # Administração Indireta (4 entidades)
+    # Administração Indireta (3 entidades)
     {"sigla": "CAJ", "nome": "Companhia Águas de Joinville", "tipo": "INDIRETA", "ativa": True},
     {"sigla": "DETRANS", "nome": "Departamento de Trânsito de Joinville", "tipo": "INDIRETA", "ativa": True},
-    {"sigla": "HMSJ", "nome": "Hospital Municipal São José", "tipo": "INDIRETA", "ativa": True},
     {
         "sigla": "IPREVILLE",
         "nome": "Instituto de Previdência Social dos Servidores Públicos do Município de Joinville",
@@ -45,9 +44,14 @@ SECRETARIAS_JOINVILLE_SEED: tuple[dict[str, Any], ...] = (
     },
 )
 
+# Pastas que saíram do sistema. O cadastro antigo fica no banco, desativado, e some das telas,
+# das contagens e das corresponsabilidades. Para trazer de volta, tirar daqui e pôr no catálogo acima.
+# HMSJ: Hospital Municipal São José, em estatização (Rodrigo, 28/12/2026).
+PASTAS_RETIRADAS: frozenset[str] = frozenset({"HMSJ"})
+
 
 def seed_secretarias(db: Session) -> dict[str, int]:
-    """Popula as 25 secretarias de Joinville via SQLAlchemy ORM de forma 100% idempotente.
+    """Popula as 24 secretarias de Joinville via SQLAlchemy ORM de forma 100% idempotente.
 
     Pode ser executado múltiplas vezes sem duplicar registros nem sobrescrever cadastros existentes.
     """
@@ -75,7 +79,13 @@ def seed_secretarias(db: Session) -> dict[str, int]:
         siglas_existentes.add(sigla)
         inseridas += 1
 
-    if inseridas > 0:
+    desativadas = (
+        db.query(Secretaria)
+        .filter(Secretaria.sigla.in_(PASTAS_RETIRADAS), Secretaria.ativa.is_(True))
+        .update({"ativa": False}, synchronize_session=False)
+    )
+
+    if inseridas > 0 or desativadas > 0:
         db.commit()
 
     total = db.query(Secretaria).count()
@@ -114,8 +124,9 @@ def seed_secretarias_sqlite(conn: sqlite3.Connection) -> dict[str, int]:
         siglas_existentes.add(sigla)
         inseridas += 1
 
-    if inseridas > 0:
-        conn.commit()
+    for sigla in PASTAS_RETIRADAS:
+        cur.execute("UPDATE secretarias SET ativa = 0 WHERE sigla = ? AND ativa = 1", (sigla,))
+    conn.commit()
 
     cur.execute("SELECT COUNT(*) FROM secretarias")
     total = int(cur.fetchone()[0])
@@ -126,7 +137,7 @@ def seed_secretarias_sqlite(conn: sqlite3.Connection) -> dict[str, int]:
     }
 
 
-# Mapeamento oficial dos 15 indicadores canônicos dos 7 índices às 25 Pastas de Joinville (IBGE 4209102).
+# Mapeamento oficial dos 15 indicadores canônicos dos 7 índices às 24 Pastas de Joinville (IBGE 4209102).
 # 1 Pasta responsável principal + 0..N Pastas corresponsáveis (sem inventar scores ou metas numéricas).
 GOVERNANCA_INDICADORES_CANONICOS_SEED: tuple[dict[str, Any], ...] = (
     # TORRE 1 — Serviços Urbanos & Bem-Estar (7)
@@ -163,7 +174,7 @@ GOVERNANCA_INDICADORES_CANONICOS_SEED: tuple[dict[str, Any], ...] = (
     {
         "indicador_codigo": "mortalidade_infantil",
         "pasta_principal_sigla": "SES",
-        "pastas_corresponsaveis": ["HMSJ"],
+        "pastas_corresponsaveis": [],
         "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 1 — Saúde).",
     },
     {
@@ -206,7 +217,7 @@ GOVERNANCA_INDICADORES_CANONICOS_SEED: tuple[dict[str, Any], ...] = (
     {
         "indicador_codigo": "prontuario_eletronico",
         "pasta_principal_sigla": "SES",
-        "pastas_corresponsaveis": ["SITEC", "HMSJ"],
+        "pastas_corresponsaveis": ["SITEC"],
         "observacao_metodologica": "Indicador canônico dos 7 índices (Torre 2 — Saúde Digital).",
     },
     {
