@@ -19,6 +19,7 @@ from .acesso import (
     codigos_exigidos,
     exigir_leitura_metas,
 )
+from .cidade_gestao import cidade_da_gestao
 from .database import get_db
 from .models import (
     IndicadorOperacionalPasta,
@@ -259,8 +260,18 @@ def exigir_dado_atual(*chaves: str | None) -> None:
         raise _conflito(aviso_congelado(item))
 
 
-def _buscar_detalhe(db: Session, chave: str) -> OkrDetalhe | None:
-    return db.query(OkrDetalhe).filter(OkrDetalhe.chave == chave).first()
+def _buscar_detalhe(db: Session, cidade: str, chave: str) -> OkrDetalhe | None:
+    return (
+        db.query(OkrDetalhe)
+        .join(OkrDetalhe.okr)
+        .filter(Okr.cidade_ibge == cidade, OkrDetalhe.chave == chave)
+        .first()
+    )
+
+
+def buscar_da_cidade(db: Session, modelo: type[Any], cidade: str, chave: str) -> Any | None:
+    """Registro pela chave, só se for desta cidade."""
+    return db.query(modelo).filter(modelo.chave == chave, modelo.cidade_ibge == cidade).first()
 
 
 def _avancar_versao(db: Session, detalhe: OkrDetalhe, versao: int | None) -> None:
@@ -294,18 +305,20 @@ def _registrar_evolucao(okr: Okr) -> None:
 
 
 @router.get("")
-def listar_metas(db: Session = Depends(get_db)) -> dict[str, Any]:
+def listar_metas(
+    db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, Any]:
     """Lista todas as metas e os indicadores operacionais escolhidos pelas Pastas."""
-    okrs = db.query(Okr).order_by(Okr.id.desc()).all()
+    okrs = db.query(Okr).filter(Okr.cidade_ibge == cidade).order_by(Okr.id.desc()).all()
     return {
         "edicao_disponivel": not codigos_exigidos() or bool(codigo_metas_configurado()),
         "edicao_livre": not codigos_exigidos(),
         "metas": [serializar_meta(okr) for okr in okrs],
         "operacionais": [
             _serializar_operacional(item)
-            for item in db.query(IndicadorOperacionalPasta).order_by(
-                IndicadorOperacionalPasta.criado_em.desc()
-            )
+            for item in db.query(IndicadorOperacionalPasta)
+            .filter(IndicadorOperacionalPasta.cidade_ibge == cidade)
+            .order_by(IndicadorOperacionalPasta.criado_em.desc())
         ],
     }
 
@@ -342,27 +355,34 @@ def salvar_operacional(
     dados: OperacionalIn,
     chave: str = Path(pattern=PADRAO_CHAVE),
     db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """Grava um indicador operacional. Repetir o envio atualiza o mesmo registro."""
     exigir_dado_atual(dados.indicadorEstrategicoId)
     pasta = _buscar_pasta(db, dados.pastaSigla)
-    item = db.get(IndicadorOperacionalPasta, chave)
+    item = buscar_da_cidade(db, IndicadorOperacionalPasta, cidade, chave)
     if item is None:
-        item = IndicadorOperacionalPasta(chave=chave)
+        item = IndicadorOperacionalPasta(chave=chave, cidade_ibge=cidade)
         db.add(item)
     item.pasta_sigla = pasta.sigla
     item.conteudo = {**dados.model_dump(mode="json"), "pastaSigla": pasta.sigla}
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise _conflito("Este indicador já está gravado.") from None
     db.refresh(item)
     return _serializar_operacional(item)
 
 
 @router.delete("/operacionais/{chave}", dependencies=[Depends(verificar_codigo_metas)])
 def excluir_operacional(
-    chave: str = Path(pattern=PADRAO_CHAVE), db: Session = Depends(get_db)
+    chave: str = Path(pattern=PADRAO_CHAVE),
+    db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, bool]:
     """Exclui um indicador operacional. Se outra pessoa já excluiu, também dá certo."""
-    item = db.get(IndicadorOperacionalPasta, chave)
+    item = buscar_da_cidade(db, IndicadorOperacionalPasta, cidade, chave)
     if item is not None:
         db.delete(item)
         db.commit()
@@ -371,10 +391,12 @@ def excluir_operacional(
 
 @router.get("/{chave}/historico")
 def listar_evolucao(
-    chave: str = Path(pattern=PADRAO_CHAVE), db: Session = Depends(get_db)
+    chave: str = Path(pattern=PADRAO_CHAVE),
+    db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> list[dict[str, Any]]:
     """Evolução da meta, da medição mais antiga para a mais recente."""
-    detalhe = _buscar_detalhe(db, chave)
+    detalhe = _buscar_detalhe(db, cidade, chave)
     if detalhe is None:
         raise HTTPException(status_code=404, detail="Esta meta foi excluída.")
     return [
@@ -388,10 +410,11 @@ def salvar_meta(
     dados: MetaIn,
     chave: str = Path(pattern=PADRAO_CHAVE),
     db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """Cria (sem `versao`) ou atualiza (com a `versao` lida) uma meta."""
     pasta = _buscar_pasta(db, dados.pastaSigla)
-    detalhe = _buscar_detalhe(db, chave)
+    detalhe = _buscar_detalhe(db, cidade, chave)
     exigir_dado_atual(
         dados.indicadorEstrategicoId,
         detalhe.conteudo.get("indicadorEstrategicoId") if detalhe else None,
@@ -399,7 +422,7 @@ def salvar_meta(
     if dados.versao is None:
         if detalhe is not None:
             raise _conflito("Esta meta já está gravada.")
-        okr = Okr()
+        okr = Okr(cidade_ibge=cidade)
         db.add(okr)
         detalhe = OkrDetalhe(chave=chave, versao=1)
         okr.detalhe = detalhe
@@ -438,9 +461,10 @@ def excluir_meta(
     chave: str = Path(pattern=PADRAO_CHAVE),
     versao: int = Query(ge=1),
     db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, bool]:
     """Exclui uma meta, desde que ninguém a tenha alterado depois da leitura."""
-    detalhe = _buscar_detalhe(db, chave)
+    detalhe = _buscar_detalhe(db, cidade, chave)
     if detalhe is None:
         raise HTTPException(status_code=404, detail="Esta meta já foi excluída.")
     _avancar_versao(db, detalhe, versao)

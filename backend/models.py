@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import (
     JSON,
@@ -26,6 +27,14 @@ from .database import Base
 def utc_now() -> datetime:
     """Retorna timestamp atual em UTC."""
     return datetime.now(timezone.utc)
+
+
+def coluna_cidade(**extra: Any) -> Mapped[str]:
+    """Prefeitura dona do registro, sempre informada pelo código.
+
+    O padrão no banco mantém a versão anterior do servidor funcionando, se for preciso voltar a ela.
+    """
+    return mapped_column(String(7), nullable=False, server_default="4209102", **extra)
 
 
 class Municipio(Base):
@@ -232,6 +241,7 @@ class Okr(Base):
     __tablename__ = "okrs"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    cidade_ibge: Mapped[str] = coluna_cidade()
     titulo: Mapped[str] = mapped_column(String(200), nullable=False)
     descricao: Mapped[str | None] = mapped_column(Text, nullable=True)
     secretaria_id: Mapped[int] = mapped_column(
@@ -370,6 +380,7 @@ class IndicadorOperacionalPasta(Base):
     __tablename__ = "indicadores_operacionais_pasta"
 
     chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    cidade_ibge: Mapped[str] = coluna_cidade()
     pasta_sigla: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
     criado_em: Mapped[datetime] = mapped_column(
@@ -383,6 +394,7 @@ class Cobranca(Base):
     __tablename__ = "cobrancas"
 
     chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    cidade_ibge: Mapped[str] = coluna_cidade()
     pasta_sigla: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     assunto: Mapped[str] = mapped_column(String(300), nullable=False)
     # Sem chave estrangeira: a cobrança continua legível se a meta for excluída.
@@ -441,6 +453,7 @@ class Implantacao(Base):
 
     __tablename__ = "implantacoes"
 
+    cidade_ibge: Mapped[str] = coluna_cidade(primary_key=True)
     ciclo: Mapped[str] = mapped_column(String(4), primary_key=True)
     versao: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
@@ -454,6 +467,7 @@ class CobrancaIA(Base):
 
     # A mesma chave de `cobrancas`, que só passa a existir quando a primeira mensagem é enviada.
     chave: Mapped[str] = mapped_column(String(80), primary_key=True)
+    cidade_ibge: Mapped[str] = coluna_cidade()
     ciclo: Mapped[str] = mapped_column(String(4), nullable=False, index=True)
     prioridade_id: Mapped[str] = mapped_column(String(80), nullable=False)
     conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)
@@ -464,6 +478,7 @@ class ResumoPrefeita(Base):
 
     __tablename__ = "resumos_prefeita"
 
+    cidade_ibge: Mapped[str] = coluna_cidade(primary_key=True)
     ciclo: Mapped[str] = mapped_column(String(4), primary_key=True)
     data: Mapped[str] = mapped_column(String(10), primary_key=True)
     conteudo: Mapped[dict] = mapped_column(JSON, nullable=False)

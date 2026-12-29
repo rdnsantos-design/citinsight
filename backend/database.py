@@ -68,8 +68,10 @@ def get_db() -> Generator[Session, None, None]:
 
 
 def init_db() -> None:
-    """Cria automaticamente todas as tabelas registradas no metadata."""
+    """Cria as tabelas que faltam e ajusta as que já existem."""
     # Importação local evita dependência circular durante o carregamento do módulo.
     from . import models  # noqa: F401
+    from .migracoes import aplicar_migracoes
 
     Base.metadata.create_all(bind=engine)
+    aplicar_migracoes(engine)

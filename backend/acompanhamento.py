@@ -18,15 +18,23 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .acesso import exigir_leitura_metas
+from .cidade_gestao import CIDADES_COM_GESTAO, cidade_da_gestao
 from .database import get_db
 from .implantacao import _situar, listar_candidatas
-from .metas import PADRAO_CHAVE, _Contrato, _iso, exigir_dado_atual, verificar_codigo_metas
+from .metas import (
+    PADRAO_CHAVE,
+    _buscar_detalhe,
+    _Contrato,
+    _iso,
+    buscar_da_cidade,
+    exigir_dado_atual,
+    verificar_codigo_metas,
+)
 from .models import (
     Cobranca,
     CobrancaIA,
     CobrancaMensagem,
     Implantacao,
-    OkrDetalhe,
     ResumoPrefeita,
 )
 from .services import regras_cobranca as regras
@@ -61,11 +69,11 @@ def _dia_local(momento: datetime) -> date:
     return momento.astimezone(FUSO_JOINVILLE).date()
 
 
-def _implantacao_ativa(db: Session, hoje: date) -> Implantacao | None:
+def _implantacao_ativa(db: Session, cidade: str, hoje: date) -> Implantacao | None:
     """A do ano corrente ou, na virada, a última ativada; sem ela, a do próximo ano."""
     ativas = (
         db.query(Implantacao)
-        .filter(Implantacao.ativada_em.isnot(None))
+        .filter(Implantacao.cidade_ibge == cidade, Implantacao.ativada_em.isnot(None))
         .order_by(Implantacao.ciclo.desc())
         .all()
     )
@@ -82,6 +90,7 @@ class _Rodada:
     def __init__(self, db: Session, item: Implantacao, agora: datetime) -> None:
         self.db = db
         self.item = item
+        self.cidade = item.cidade_ibge
         self.agora = agora
         self.hoje = agora.date()
         self.inicio = _inicio(item)
@@ -91,7 +100,7 @@ class _Rodada:
     def ler(self, prioridade: dict[str, Any]) -> dict[str, Any]:
         """Prioridade com a meta de hoje e a situação calculada."""
         detalhe = (
-            self.db.query(OkrDetalhe).filter(OkrDetalhe.chave == prioridade["metaId"]).first()
+            _buscar_detalhe(self.db, self.cidade, prioridade["metaId"])
             if prioridade["metaId"]
             else None
         )
@@ -126,6 +135,7 @@ def _enviar(
     if cobranca is None:
         cobranca = Cobranca(
             chave=registro.chave,
+            cidade_ibge=registro.cidade_ibge,
             pasta_sigla=c["pastaSigla"],
             assunto=c["assunto"],
             meta_chave=c["metaId"],
@@ -224,6 +234,7 @@ def _material_da_conferencia(
     outras = (
         db.query(CobrancaMensagem)
         .join(Cobranca, Cobranca.chave == CobrancaMensagem.cobranca_chave)
+        .filter(Cobranca.cidade_ibge == cobranca.cidade_ibge)
         .filter(Cobranca.meta_chave == cobranca.meta_chave, CobrancaMensagem.autor == "PASTA")
         .filter(CobrancaMensagem.id < ultima.id)
         .order_by(CobrancaMensagem.id)
@@ -369,6 +380,7 @@ def _abrir(rodada: _Rodada, prioridade: dict[str, Any], abertas: set[str]) -> Co
     texto = regras.pergunta(tipo, periodo, nome, prioridade["medicao"], prioridade["leitura"])
     registro = CobrancaIA(
         chave=chave,
+        cidade_ibge=rodada.cidade,
         ciclo=ciclo,
         prioridade_id=prioridade["id"],
         conteudo={
@@ -394,9 +406,12 @@ def _abrir(rodada: _Rodada, prioridade: dict[str, Any], abertas: set[str]) -> Co
     return registro
 
 
-def _registros(db: Session, ciclo: str) -> list[CobrancaIA]:
+def _registros(db: Session, item: Implantacao) -> list[CobrancaIA]:
     return (
-        db.query(CobrancaIA).filter(CobrancaIA.ciclo == ciclo).order_by(CobrancaIA.chave).all()
+        db.query(CobrancaIA)
+        .filter(CobrancaIA.cidade_ibge == item.cidade_ibge, CobrancaIA.ciclo == item.ciclo)
+        .order_by(CobrancaIA.chave)
+        .all()
     )
 
 
@@ -423,13 +438,13 @@ def _proximo_resumo(rodada: _Rodada) -> date:
 
 
 def _gerar_resumo(rodada: _Rodada) -> bool:
-    db, ciclo = rodada.db, rodada.item.ciclo
+    db, cidade, ciclo = rodada.db, rodada.cidade, rodada.item.ciclo
     dia = _data_do_resumo(rodada.item.conteudo["resumo"], rodada.agora)
-    if dia < rodada.inicio or db.get(ResumoPrefeita, (ciclo, dia.isoformat())):
+    if dia < rodada.inicio or db.get(ResumoPrefeita, (cidade, ciclo, dia.isoformat())):
         return False
-    anterior = _ultimo_resumo(db, ciclo)
+    anterior = _ultimo_resumo(db, rodada.item)
     desde = anterior.conteudo["geradoEm"] if anterior else ""
-    registros = _registros(db, ciclo)
+    registros = _registros(db, rodada.item)
     feitos = [
         {**f, "chave": r.chave, **{k: r.conteudo[k] for k in ("tipo", "pastaSigla", "nome")}}
         for r in registros
@@ -442,6 +457,7 @@ def _gerar_resumo(rodada: _Rodada) -> bool:
         quadro.append({**{k: lida[k] for k in ("id", "nome", "pastaSigla")}, **lida["leitura"]})
     db.add(
         ResumoPrefeita(
+            cidade_ibge=cidade,
             ciclo=ciclo,
             data=dia.isoformat(),
             conteudo={
@@ -459,10 +475,12 @@ def _gerar_resumo(rodada: _Rodada) -> bool:
     return True
 
 
-def _ultimo_resumo(db: Session, ciclo: str) -> ResumoPrefeita | None:
+def _ultimo_resumo(db: Session, item: Implantacao) -> ResumoPrefeita | None:
     return (
         db.query(ResumoPrefeita)
-        .filter(ResumoPrefeita.ciclo == ciclo)
+        .filter(
+            ResumoPrefeita.cidade_ibge == item.cidade_ibge, ResumoPrefeita.ciclo == item.ciclo
+        )
         .order_by(ResumoPrefeita.data.desc())
         .first()
     )
@@ -484,9 +502,9 @@ def _gravar(db: Session, passo: Callable[[], Any]) -> int:
     return 0
 
 
-def executar(db: Session, agora: datetime) -> int:
-    """Faz o que as regras pedem neste momento. Devolve quantos passos mudaram alguma coisa."""
-    item = _implantacao_ativa(db, agora.date())
+def executar(db: Session, cidade: str, agora: datetime) -> int:
+    """Faz o que as regras pedem agora em uma cidade. Devolve quantos passos mudaram alguma coisa."""
+    item = _implantacao_ativa(db, cidade, agora.date())
     if item is None or agora.date() < _inicio(item):
         return 0
     rodada = _Rodada(db, item, agora)
@@ -498,7 +516,7 @@ def executar(db: Session, agora: datetime) -> int:
             if lida["leitura"]["situacao"] == "CONGELADA":
                 return
             abertas = set()
-            for registro in _registros(db, item.ciclo):
+            for registro in _registros(db, item):
                 if registro.prioridade_id != p["id"]:
                     continue
                 _avancar(rodada, registro, lida)
@@ -515,9 +533,13 @@ def executar(db: Session, agora: datetime) -> int:
 
 @router.post("/rodar")
 def rodar(db: Session = Depends(get_db)) -> dict[str, int]:
-    """Sem código de acesso: não recebe dados, não mostra nada e repetir não muda o resultado."""
+    """Uma passada por cada cidade.
+
+    Sem código de acesso: não recebe dados, não mostra nada e repetir não muda o resultado.
+    """
     with _trava:
-        return {"mudancas": executar(db, _agora())}
+        agora = _agora()
+        return {"mudancas": sum(executar(db, c, agora) for c in sorted(CIDADES_COM_GESTAO))}
 
 
 def _serializar_registro(
@@ -537,14 +559,16 @@ def _serializar_registro(
 
 
 @router.get("", dependencies=LEITURA)
-def ler_acompanhamento(db: Session = Depends(get_db)) -> dict[str, Any] | None:
+def ler_acompanhamento(
+    db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, Any] | None:
     """Último resumo entregue e as cobranças da IA como estão agora. None antes de ativar."""
     agora = _agora()
-    item = _implantacao_ativa(db, agora.date())
+    item = _implantacao_ativa(db, cidade, agora.date())
     if item is None:
         return None
     rodada = _Rodada(db, item, agora)
-    resumo = _ultimo_resumo(db, item.ciclo)
+    resumo = _ultimo_resumo(db, item)
     return {
         "ciclo": item.ciclo,
         "ativadaEm": _iso(item.ativada_em),
@@ -553,7 +577,7 @@ def ler_acompanhamento(db: Session = Depends(get_db)) -> dict[str, Any] | None:
         "resumo": {"data": resumo.data, **resumo.conteudo} if resumo else None,
         "itens": [
             _serializar_registro(r, db.get(Cobranca, r.chave), rodada.hoje)
-            for r in _registros(db, item.ciclo)
+            for r in _registros(db, item)
         ],
     }
 
@@ -564,12 +588,15 @@ class DecisaoIn(_Contrato):
 
 @router.post("/{chave}/decisao", dependencies=EDICAO)
 def decidir(
-    dados: DecisaoIn, chave: str = Path(pattern=PADRAO_CHAVE), db: Session = Depends(get_db)
+    dados: DecisaoIn,
+    chave: str = Path(pattern=PADRAO_CHAVE),
+    db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """Decisão da prefeita sobre uma cobrança da IA. Aceitar a resposta é encerrar a cobrança."""
     agora = _agora()
     with _trava:
-        registro = db.get(CobrancaIA, chave)
+        registro = buscar_da_cidade(db, CobrancaIA, cidade, chave)
         if registro is None:
             raise HTTPException(status_code=404, detail="Esta cobrança não é da IA.")
         c = registro.conteudo

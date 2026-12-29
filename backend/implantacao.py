@@ -16,9 +16,10 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .acesso import exigir_leitura_metas
+from .cidade_gestao import cidade_da_gestao
 from .database import get_db
 from .metas import PADRAO_CHAVE, _Contrato, _iso, verificar_codigo_metas
-from .models import Implantacao, OkrDetalhe, utc_now
+from .models import Implantacao, Okr, OkrDetalhe, utc_now
 from .services.dados_desatualizados import aviso_congelado, dado_congelado
 from .services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
 
@@ -297,12 +298,15 @@ def _situar(prioridade: dict[str, Any], detalhe: OkrDetalhe | None) -> dict[str,
     }
 
 
-def _serializar(db: Session, ciclo: str, item: Implantacao | None) -> dict[str, Any]:
+def _serializar(db: Session, cidade: str, ciclo: str, item: Implantacao | None) -> dict[str, Any]:
     conteudo = item.conteudo if item else None
     prioridades = conteudo["prioridades"] if conteudo else []
     chaves = [p["metaId"] for p in prioridades if p["metaId"]]
     detalhes = {
-        d.chave: d for d in db.query(OkrDetalhe).filter(OkrDetalhe.chave.in_(chaves)).all()
+        d.chave: d
+        for d in db.query(OkrDetalhe)
+        .join(OkrDetalhe.okr)
+        .filter(Okr.cidade_ibge == cidade, OkrDetalhe.chave.in_(chaves))
     } if chaves else {}
     return {
         "ciclo": ciclo,
@@ -316,8 +320,8 @@ def _serializar(db: Session, ciclo: str, item: Implantacao | None) -> dict[str, 
     }
 
 
-def _buscar(db: Session, ciclo: str) -> Implantacao:
-    item = db.get(Implantacao, ciclo)
+def _buscar(db: Session, cidade: str, ciclo: str) -> Implantacao:
+    item = db.get(Implantacao, (cidade, ciclo))
     if item is None:
         raise HTTPException(status_code=404, detail="A implantação deste ano ainda não começou.")
     return item
@@ -327,7 +331,11 @@ def _gravar(db: Session, item: Implantacao, versao: int, **valores: Any) -> dict
     """Grava só se a versão ainda é a lida, para duas telas não se sobreporem."""
     resultado = db.execute(
         update(Implantacao)
-        .where(Implantacao.ciclo == item.ciclo, Implantacao.versao == versao)
+        .where(
+            Implantacao.cidade_ibge == item.cidade_ibge,
+            Implantacao.ciclo == item.ciclo,
+            Implantacao.versao == versao,
+        )
         .values(versao=versao + 1, **valores)
         .execution_options(synchronize_session=False)
     )
@@ -338,24 +346,29 @@ def _gravar(db: Session, item: Implantacao, versao: int, **valores: Any) -> dict
         )
     db.commit()
     db.refresh(item)
-    return _serializar(db, item.ciclo, item)
+    return _serializar(db, item.cidade_ibge, item.ciclo, item)
 
 
 @router.get("/{ciclo}")
-def ler_implantacao(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[str, Any]:
-    return _serializar(db, ciclo, db.get(Implantacao, ciclo))
+def ler_implantacao(
+    ciclo: str = Ciclo, db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, Any]:
+    return _serializar(db, cidade, ciclo, db.get(Implantacao, (cidade, ciclo)))
 
 
 @router.put("/{ciclo}", dependencies=EDICAO)
 def salvar_implantacao(
-    dados: ImplantacaoIn, ciclo: str = Ciclo, db: Session = Depends(get_db)
+    dados: ImplantacaoIn,
+    ciclo: str = Ciclo,
+    db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """Grava as escolhas da prefeita, sem perder o que as Pastas já responderam."""
     candidatas = listar_candidatas(ciclo)
     desconhecidas = [p.id for p in dados.prioridades if p.id not in candidatas]
     if desconhecidas:
         raise HTTPException(status_code=422, detail=f"Prioridade desconhecida: {desconhecidas[0]}.")
-    item = db.get(Implantacao, ciclo)
+    item = db.get(Implantacao, (cidade, ciclo))
     antes = {p["id"]: p for p in item.conteudo["prioridades"]} if item else {}
     novas = [c for p in dados.prioridades if p.id not in antes and (c := dado_congelado(p.id))]
     if novas:
@@ -372,8 +385,8 @@ def salvar_implantacao(
     if item is not None:
         return _gravar(db, item, dados.versao or 0, conteudo=conteudo)
     if dados.versao is not None:
-        _buscar(db, ciclo)
-    item = Implantacao(ciclo=ciclo, versao=1, conteudo=conteudo)
+        _buscar(db, cidade, ciclo)
+    item = Implantacao(cidade_ibge=cidade, ciclo=ciclo, versao=1, conteudo=conteudo)
     db.add(item)
     try:
         db.commit()
@@ -382,14 +395,16 @@ def salvar_implantacao(
         raise HTTPException(
             status_code=409, detail="A implantação mudou em outra tela. Confira a versão atual."
         ) from None
-    return _serializar(db, ciclo, item)
+    return _serializar(db, cidade, ciclo, item)
 
 
 @router.post("/{ciclo}/enviar", dependencies=EDICAO)
-def enviar_as_pastas(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[str, Any]:
+def enviar_as_pastas(
+    ciclo: str = Ciclo, db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, Any]:
     """Manda às Pastas as metas completas que elas ainda não receberam nesta versão."""
-    item = _buscar(db, ciclo)
-    situadas = {p["id"]: p for p in _serializar(db, ciclo, item)["prioridades"]}
+    item = _buscar(db, cidade, ciclo)
+    situadas = {p["id"]: p for p in _serializar(db, cidade, ciclo, item)["prioridades"]}
     prioridades = []
     for p in item.conteudo["prioridades"]:
         atual = situadas[p["id"]]
@@ -397,7 +412,7 @@ def enviar_as_pastas(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[
             p = {**p, "enviados": atual["termos"], "enviadaEm": _iso(utc_now()), "resposta": None}
         prioridades.append(p)
     if prioridades == item.conteudo["prioridades"]:
-        return _serializar(db, ciclo, item)
+        return _serializar(db, cidade, ciclo, item)
     return _gravar(db, item, item.versao, conteudo={**item.conteudo, "prioridades": prioridades})
 
 
@@ -407,10 +422,11 @@ def responder_prioridade(
     ciclo: str = Ciclo,
     chave: str = Path(pattern=PADRAO_CHAVE),
     db: Session = Depends(get_db),
+    cidade: str = Depends(cidade_da_gestao),
 ) -> dict[str, Any]:
     """A Pasta confirma a meta ou pede ajuste. Sem login, quem fala é definido pela tela usada."""
-    item = _buscar(db, ciclo)
-    situadas = {p["id"]: p for p in _serializar(db, ciclo, item)["prioridades"]}
+    item = _buscar(db, cidade, ciclo)
+    situadas = {p["id"]: p for p in _serializar(db, cidade, ciclo, item)["prioridades"]}
     atual = situadas.get(chave)
     if atual is None or atual["situacao"] not in ("AGUARDANDO_PASTA", "CONFIRMADA", "AJUSTE"):
         raise HTTPException(status_code=409, detail="Esta meta não está esperando a Pasta.")
@@ -427,12 +443,14 @@ def responder_prioridade(
 
 
 @router.post("/{ciclo}/ativar", dependencies=EDICAO)
-def ativar(ciclo: str = Ciclo, db: Session = Depends(get_db)) -> dict[str, Any]:
+def ativar(
+    ciclo: str = Ciclo, db: Session = Depends(get_db), cidade: str = Depends(cidade_da_gestao)
+) -> dict[str, Any]:
     """Começa o acompanhamento. Basta uma meta confirmada; as outras seguem pendentes, à vista."""
-    item = _buscar(db, ciclo)
+    item = _buscar(db, cidade, ciclo)
     if item.ativada_em:
-        return _serializar(db, ciclo, item)
-    if not any(p["situacao"] == "CONFIRMADA" for p in _serializar(db, ciclo, item)["prioridades"]):
+        return _serializar(db, cidade, ciclo, item)
+    if not any(p["situacao"] == "CONFIRMADA" for p in _serializar(db, cidade, ciclo, item)["prioridades"]):
         raise HTTPException(
             status_code=409, detail="Nenhuma Pasta confirmou a meta ainda. Falta pelo menos uma."
         )
