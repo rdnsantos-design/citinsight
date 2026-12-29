@@ -774,7 +774,7 @@ export const IndiceDetalheView: React.FC<IndiceDetalheViewProps> = ({
       {/* Cabeçalho fixo (sticky) de simulação e score oficial */}
       <section
         aria-label="Resumo do ranking e simulação de metas"
-        className={`sticky top-16 z-20 rounded-xl border bg-white/95 backdrop-blur-xs shadow-xs p-4 sm:p-5 transition-colors ${
+        className={`sticky top-30 lg:top-34 z-20 rounded-xl border bg-white/95 backdrop-blur-xs shadow-xs p-4 sm:p-5 transition-colors ${
           isWhatIfAtivo ? 'border-teal-300' : 'border-slate-200'
         }`}
       >

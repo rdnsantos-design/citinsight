@@ -12,6 +12,9 @@ import { AvisoServidor } from '../components/AvisoServidor';
 import { Protecao } from '../components/Protecao';
 import { PainelCobrancas } from '../components/cobrancas/PainelCobrancas';
 import { ArrecadacaoDaPrefeita } from '../components/arrecadacao/ArrecadacaoDaPrefeita';
+import { casosDaGestao, useMetaDoCaso } from '../components/arrecadacao/CasosEmGestao';
+import { OutrosModulos } from '../components/modulos/OutrosModulos';
+import { useArrecadacao, type Investigacoes } from '../services/arrecadacaoApi';
 import { MetasVencidas } from '../components/metas/CicloMeta';
 import { LowPolyAssistant } from '../components/assistant/LowPolyAssistant';
 import { Avisos } from '../components/prefeita/Avisos';
@@ -33,7 +36,7 @@ interface VisaoPrefeitaViewProps {
   onNavigateRelatorioFepese: () => void;
   onAbrirArrecadacao: () => void;
   onAbrirCaso: (casoId: string) => void;
-  onAbrirMetas: (pastaSigla: string) => void;
+  onAbrirMeta: (metaId: string) => void;
 }
 
 const MenuExportar: React.FC<{ itens: Array<{ rotulo: string; aoClicar: () => void }> }> = ({
@@ -106,19 +109,31 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   onNavigateRelatorioFepese,
   onAbrirArrecadacao,
   onAbrirCaso,
-  onAbrirMetas,
+  onAbrirMeta,
 }) => {
-  const { cidadeAtiva } = useCidadeAtiva();
+  const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const indices = useMemo(() => getIndicesCatalogoParaCidade(cidadeAtiva), [cidadeAtiva]);
   const acompanhamento = useAcompanhamento();
   const acompanhada = Boolean(acompanhamento?.resumo);
   const { implantacao } = useImplantacao();
+
+  const { dados: investigacoes } = useArrecadacao<Investigacoes>('investigacoes', {
+    codigo_base: cidadeAtiva.codigoIbge,
+  });
+  const metaDoCaso = useMetaDoCaso();
+  // Sem código do IBGE, o servidor responderia por Joinville.
+  const casos = cidadeAtiva.codigoIbge ? casosDaGestao(investigacoes, metaDoCaso) : [];
 
   const { dados, loading, baseDeApoio, carregar } = useLeituraPastas();
   const pastas = dados.semaforo_pastas ?? [];
   const avisos = (
     <Protecao parte="os avisos">
       <Avisos />
+    </Protecao>
+  );
+  const outrosModulos = (
+    <Protecao parte="o que vem dos outros módulos">
+      <OutrosModulos casos={casos} ehJoinville={ehJoinville} />
     </Protecao>
   );
   const hoje = new Date().toLocaleDateString('pt-BR', {
@@ -171,7 +186,12 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
           <Protecao parte="as prioridades">
             <Prioridades onAbrir={onAbrirImplantacao} onSelectPasta={onSelectPasta} />
           </Protecao>
-          {!acompanhada && avisos}
+          {!acompanhada && (
+            <div className="space-y-5">
+              {avisos}
+              {outrosModulos}
+            </div>
+          )}
         </div>
 
         <Protecao parte="o assistente">
@@ -182,6 +202,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         </Protecao>
 
         {acompanhada && avisos}
+        {acompanhada && outrosModulos}
 
         <Protecao parte="o quadro das Pastas">
           <QuadroPastas
@@ -209,7 +230,8 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
               codigoIbge={cidadeAtiva.codigoIbge}
               onAbrirArrecadacao={onAbrirArrecadacao}
               onAbrirCaso={onAbrirCaso}
-              onAbrirMetas={onAbrirMetas}
+              onAbrirMeta={onAbrirMeta}
+              casos={casos}
             />
           </Protecao>
         )}

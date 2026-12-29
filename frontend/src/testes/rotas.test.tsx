@@ -16,6 +16,7 @@ const ENDERECOS: [string, Rota][] = [
   ['/pastas/SES?aba=comparar', { secao: 'pastas', pasta: 'SES', abaPasta: 'comparar' }],
   ['/metas', { secao: 'pastas', aba: 'metas' }],
   ['/metas?pasta=SED', { secao: 'pastas', aba: 'metas', filtro: 'SED' }],
+  ['/metas?meta=abc-1', { secao: 'pastas', aba: 'metas', meta: 'abc-1' }],
   ['/colegiado', { secao: 'colegiado' }],
   ['/status-do-banco', { secao: 'banco' }],
   ['/rankings', { secao: 'indices' }],
@@ -24,6 +25,8 @@ const ENDERECOS: [string, Rota][] = [
   ['/arrecadacao', { secao: 'arrecadacao' }],
   ['/arrecadacao/mensal', { secao: 'arrecadacao', aba: 'mensal' }],
   ['/arrecadacao/casos/iss', { secao: 'arrecadacao', caso: 'iss' }],
+  ['/cidadao', { secao: 'cidadao' }],
+  ['/cidadao/servicos/creche', { secao: 'cidadao', servico: 'creche' }],
   ['/configuracoes/etl', { secao: 'tecnico', aba: 'etl' }],
   ['/dados-desatualizados?item=area-risco', { secao: 'desatualizados', item: 'area-risco' }],
 ];
@@ -44,6 +47,7 @@ test('os endereços da antiga Visão do Secretário seguem abrindo', () => {
 
 test.each([
   '/nao-existe',
+  '/cidadao/servicos/outro',
   '/pastas/XYZ',
   '/indices/outro',
   '/rankings/outra',

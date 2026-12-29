@@ -17,7 +17,7 @@ import { Etiqueta, moeda, percentual } from './comuns';
 export const PASTA_ARRECADACAO = 'SEFAZ';
 
 /** Liga o caso à meta: fica gravado como o indicador de origem dela. */
-type OrigemDaMeta = Pick<CasoArrecadacao, 'titulo' | 'situacao'>;
+export type OrigemDaMeta = Pick<CasoArrecadacao, 'titulo' | 'situacao'>;
 
 export const nomeDaInvestigacao = (caso: OrigemDaMeta) => `Investigação: ${caso.titulo}`;
 

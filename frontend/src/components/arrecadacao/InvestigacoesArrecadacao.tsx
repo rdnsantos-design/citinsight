@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { enviarPerguntaAssistente } from '../../services/api';
 import {
   useArrecadacao,
@@ -13,14 +13,14 @@ import {
   type SimplesNacional,
   type SituacaoCaso,
 } from '../../services/arrecadacaoApi';
-import { fimDoCicloPadrao, type OkrSalvoPasta } from '../../data/okrsLocalStore';
+import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
 import { okrParaIa } from '../assistant/okrParaIa';
-import { useEstadoMetas } from '../metas/AcessoMetas';
-import { FormularioMeta } from '../metas/FormularioMeta';
-import { andamentoDaMeta } from '../metas/andamentoDaMeta';
+import { LinkInterno } from '../../navegacao/LinkInterno';
+import { CaminhoDoCaso } from '../modulos/CaminhoDoCaso';
+import { LevarParaGestao } from '../modulos/LevarParaGestao';
 import {
   PASTA_ARRECADACAO,
-  nomeDaMeta,
+  numeroPrincipal,
   useMetaDoCaso,
   valorDoNumero,
 } from './CasosEmGestao';
@@ -95,9 +95,9 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
 
 const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ dados, cidade }) => (
   <div>
-    <h4 className="text-sm font-semibold text-slate-900">
+    <h3 className="text-sm font-semibold text-slate-900">
       {dados.servicos.length} serviços na lista a rever
-    </h4>
+    </h3>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
       Entram os serviços com alíquota pelo menos {dados.distancia_minima.toLocaleString('pt-BR')}{' '}
       pontos abaixo da cidade do meio do país, abaixo também do estado e das cidades do mesmo porte, e sem
@@ -169,7 +169,7 @@ const Certeza: React.FC<{
   ];
   return (
     <div>
-      <h4 className="text-sm font-semibold text-slate-900">Até onde dá para afirmar</h4>
+      <h3 className="text-sm font-semibold text-slate-900">Até onde dá para afirmar</h3>
       <dl className="mt-2 space-y-2 text-sm leading-relaxed">
         {linhas.map(
           ([nome, texto]) =>
@@ -191,7 +191,7 @@ const TabelaSimples: React.FC<{ dados: SimplesNacional; codigoIbge: string }> = 
   codigoIbge,
 }) => (
   <div>
-    <h4 className="text-sm font-semibold text-slate-900">Empresas do Simples Nacional</h4>
+    <h3 className="text-sm font-semibold text-slate-900">Empresas do Simples Nacional</h3>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
       No Simples, uma tabela do país define quanto a empresa paga, e não a lei da cidade. Por isso,
       é a comparação mais próxima de regra igual que há hoje.
@@ -288,7 +288,7 @@ const PerguntaAIa: React.FC<{
 
   return (
     <div>
-      <h4 className="text-sm font-semibold text-slate-900">Pergunte à IA sobre este caso</h4>
+      <h3 className="text-sm font-semibold text-slate-900">Pergunte à IA sobre este caso</h3>
       <div aria-live="polite" className="space-y-3">
         {trocas.map((t, i) => (
           <div key={i} className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
@@ -352,7 +352,7 @@ const CidadesEmEstudo: React.FC<{
   dados: NonNullable<Investigacoes['cidades_em_estudo']>;
 }> = ({ dados }) => (
   <div>
-    <h4 className="text-sm font-semibold text-slate-900">Cidades em estudo para o ISS</h4>
+    <h3 className="text-sm font-semibold text-slate-900">Cidades em estudo para o ISS</h3>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">{dados.aviso}</p>
     <div className="mt-2 overflow-x-auto coluna-fixa">
       <table className="w-full text-sm tabular-nums">
@@ -386,7 +386,7 @@ const CidadesEmEstudo: React.FC<{
 /** Práticas com documento: o tipo e o limite vêm junto, porque plano e norma não provam resultado. */
 const PraticasComDocumento: React.FC<{ praticas: PraticaDocumentada[] }> = ({ praticas }) => (
   <div>
-    <h4 className="text-sm font-semibold text-slate-900">O que há em documento</h4>
+    <h3 className="text-sm font-semibold text-slate-900">O que há em documento</h3>
     <ul className="mt-2 space-y-3">
       {praticas.map((p) => (
         <li key={p.id} className="text-sm text-slate-700 leading-relaxed">
@@ -413,296 +413,227 @@ const LeiturasDoCaso: React.FC<{ filtros: FiltrosArrecadacao }> = ({ filtros }) 
   return dados && <LeiturasDoIss dados={dados} />;
 };
 
+/** Página de um caso: o que se vê, o que fazer agora e a passagem para Gestão; depois, o estudo. */
 const Caso: React.FC<{
   caso: CasoArrecadacao;
-  cidade: Investigacoes['cidade'];
-  aRever: AliquotasARever | null;
-  simples: SimplesNacional | null;
-  aberto: boolean;
-  onAlternar: () => void;
-  meta: OkrSalvoPasta | null;
-  onAbrirMetas: () => void;
-  podeCriar: boolean;
-  achadosOcultos: boolean;
-  onPrepararMeta: () => void;
+  dados: Investigacoes;
   filtros: FiltrosArrecadacao;
-  estudo: Investigacoes['cidades_em_estudo'];
-  anoDasRespostas: number;
-  nomes: Record<string, string>;
-  /** Nome do caso de que este é uma linha de investigação. */
-  dentroDe: string | null;
-  /** As linhas de investigação deste caso. */
-  children?: React.ReactNode;
-}> = ({
-  caso,
-  cidade,
-  aRever,
-  simples,
-  aberto,
-  onAlternar,
-  meta,
-  onAbrirMetas,
-  podeCriar,
-  achadosOcultos,
-  onPrepararMeta,
-  filtros,
-  estudo,
-  anoDasRespostas,
-  nomes,
-  dentroDe,
-  children,
-}) => {
+}> = ({ caso, dados, filtros }) => {
+  const { cidade, cidades_em_estudo: estudo, aliquotas_a_rever: aRever } = dados;
+  const simples = dados.simples_nacional ?? null;
+  const meta = useMetaDoCaso()(caso);
+  const pai = dados.casos.find((c) => c.id === caso.parte_de);
+  const linhas = agruparCasos(dados.casos).find((g) => g.caso.id === caso.id)?.linhas ?? [];
   const confirmada = caso.situacao === 'causa_confirmada';
   const concluido = confirmada || caso.situacao === 'descartado';
-  const metaDaEtapa = meta?.indicadorOrigem === nomeDaMeta(caso);
   return (
-    <section id={`caso-${caso.id}`} className={`${CARTAO} scroll-mt-20`}>
-      <button
-        type="button"
-        aria-expanded={aberto}
-        onClick={onAlternar}
-        className="w-full flex items-start justify-between gap-4 text-left"
-      >
-        <span className="space-y-1.5">
-          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <Etiqueta situacao={caso.situacao} />
-            {caso.cp01 && (
-              <span className="text-xs text-slate-600">{FINALIDADES[caso.cp01.finalidade]}</span>
-            )}
-            {caso.codigo && <span className="text-xs text-slate-500">{caso.codigo}</span>}
-          </span>
-          <span className="block text-base font-semibold text-slate-900">{caso.titulo}</span>
-          <span className="block text-sm text-slate-700">{caso.pergunta}</span>
-          {dentroDe && (
-            <span className="block text-xs text-slate-500">
-              Faz parte de "{dentroDe}". Os resultados não se somam.
-            </span>
-          )}
-        </span>
-        <ChevronDown
-          className={`w-5 h-5 mt-1 shrink-0 text-slate-500 transition-transform ${aberto ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
-      </button>
+    <article className="space-y-4">
+      <header>
+        <VoltarParaCasos />
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">{caso.titulo}</h1>
+        <p className="mt-1 text-base text-slate-700">{caso.pergunta}</p>
+        <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600">
+          <Etiqueta situacao={caso.situacao} />
+          {caso.cp01 && FINALIDADES[caso.cp01.finalidade]}
+          {caso.codigo && <span>{caso.codigo}</span>}
+        </p>
+        {pai && (
+          <p className="mt-2 text-sm text-slate-600">
+            Faz parte de{' '}
+            <LinkInterno
+              para={{ secao: 'arrecadacao', caso: pai.id }}
+              className="font-medium text-teal-800 underline"
+            >
+              {pai.titulo}
+            </LinkInterno>
+            . Os resultados não se somam.
+          </p>
+        )}
+      </header>
 
-      {aberto && (
-        <div className="mt-5 space-y-6 border-t border-slate-200 pt-5">
-          <AchadosDoCaso caso={caso} ocultos={achadosOcultos} />
-          {caso.sinal && (
-            <div>
-              <h4 className="text-sm font-semibold text-slate-900">O que já se sabe</h4>
-              <p className="mt-1 text-sm text-slate-700 leading-relaxed">{caso.sinal}</p>
-            </div>
-          )}
-          {!dentroDe && <Numeros caso={caso} cidade={cidade.nome} />}
-          {children && (
-            <div>
-              <h4 className="text-sm font-semibold text-slate-900">
-                Perguntas sobre o trabalho da Prefeitura
-              </h4>
-              <p className="mt-1 text-xs text-slate-600">
-                São hipóteses do que pode explicar o caso. Cada uma pode ser confirmada ou descartada
-                sozinha.
-              </p>
-              <div className="mt-3 space-y-3">{children}</div>
-            </div>
-          )}
-          {caso.id === 'iss' && <LeiturasDoCaso filtros={filtros} />}
-          {caso.id === 'iss' && estudo && <CidadesEmEstudo dados={estudo} />}
-          {caso.praticas_declaradas?.map((p) => (
-            <RespostaDeclarada
-              key={p.codigo}
-              pergunta={p}
-              cidade={cidade.nome}
-              ano={anoDasRespostas}
-              nomes={nomes}
+      {/* Caso encerrado sem meta não segue para Gestão. */}
+      {(caso.situacao !== 'descartado' || meta) && (
+        <CaminhoDoCaso modulo="arrecadacao" etapa={1} />
+      )}
+
+      <section className={`${CARTAO} space-y-4`}>
+        <p className="text-base text-slate-900">{numeroPrincipal(caso)}.</p>
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">Próximo passo</h2>
+          <p className="mt-1 text-sm text-slate-700">{caso.proximo_passo}</p>
+        </div>
+        {caso.meta && (
+          <div className="border-t border-slate-200 pt-4">
+            <LevarParaGestao
+              modulo="arrecadacao"
+              caso={caso}
+              pastaSigla={PASTA_ARRECADACAO}
+              proximoPasso={caso.proximo_passo}
+              textos={caso.meta}
             />
-          ))}
-          {Boolean(caso.praticas_documentadas?.length) && (
-            <PraticasComDocumento praticas={caso.praticas_documentadas ?? []} />
-          )}
-          {caso.id === 'aliquotas' && aRever && <TabelaARever dados={aRever} cidade={cidade.nome} />}
-          {caso.id === 'iss' && simples && (
-            <TabelaSimples dados={simples} codigoIbge={cidade.codigo_ibge} />
-          )}
-
-          <div>
-            <h4 className="text-sm font-semibold text-slate-900">
-              {concluido && caso.achados?.length
-                ? 'O que se supunha antes do achado da equipe'
-                : 'O que pode explicar'}
-            </h4>
-            <ul className="mt-2 space-y-2.5">
-              {caso.explicacoes.map((e) => (
-                <li key={e.texto} className="text-sm text-slate-700 leading-relaxed">
-                  <strong className="font-medium text-slate-900">
-                    {e.apoio === 'tem_indicio' ? 'Há indício: ' : 'Ainda sem dado: '}
-                  </strong>
-                  {e.texto}{' '}
-                  {e.finalidade === 'P2' && (
-                    <span className="text-xs text-slate-500">
-                      Trata da regra do imposto: estudo complementar.{' '}
-                    </span>
-                  )}
-                  {e.url && (
-                    <a
-                      href={e.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-teal-800 underline"
-                    >
-                      {e.fonte}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
           </div>
+        )}
+      </section>
 
-          {caso.cp01 && (
-            <Certeza
-              cp01={caso.cp01}
-              confirmada={confirmada}
-              refuta={caso.refuta}
-              medida={caso.medida}
-            />
-          )}
-
-          {caso.falta.length > 0 && (
-            <div>
-              <h4 className="text-sm font-semibold text-slate-900">O que falta saber</h4>
-              <ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-700">
-                {caso.falta.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div>
-            <h4 className="text-sm font-semibold text-slate-900">Próximo passo</h4>
-            <p className="mt-1 text-sm text-slate-700">{caso.proximo_passo}</p>
-          </div>
-
-          {caso.caminhos.length > 0 && caso.situacao !== 'descartado' && (
-            <div>
-              <h4 className="text-sm font-semibold text-slate-900">
-                Caminhos possíveis{!confirmada && ', se a causa se confirmar'}
-              </h4>
-              <ul className="mt-2 space-y-2.5">
-                {caso.caminhos.map((c) => (
-                  <li key={c.texto} className="text-sm text-slate-700 leading-relaxed">
-                    <strong className="font-medium text-slate-900">{CAMINHOS[c.tipo]}:</strong>{' '}
-                    {c.texto}{' '}
-                    {c.url ? (
-                      <a
-                        href={c.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs text-teal-800 underline"
-                      >
-                        {c.fonte}
-                      </a>
-                    ) : (
-                      <span className="text-xs text-slate-500">
-                        Sugestão, sem resultado publicado de outra cidade.
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {caso.cuidado && (
-            <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-              {caso.cuidado}
-            </p>
-          )}
-
-          <PerguntaAIa caso={caso} codigoIbge={cidade.codigo_ibge} meta={meta} />
-
-          {caso.meta && (
-            <div className="border-t border-slate-200 pt-4">
-              {meta && (
-                <div className="mb-4 space-y-1 text-sm text-slate-700 last:mb-0">
-                  <p>
-                    {metaDaEtapa ? 'Este caso já é' : 'A investigação deste caso foi'} uma meta da
-                    Pasta {meta.pastaSigla}: <strong>{meta.objetivo}</strong>
-                  </p>
-                  <p className="text-xs text-slate-600">{andamentoDaMeta(meta)}.</p>
-                  <button
-                    type="button"
-                    onClick={onAbrirMetas}
-                    className="font-semibold text-teal-800 underline"
-                  >
-                    Abrir em Pastas e metas
-                  </button>
-                </div>
-              )}
-              {caso.situacao === 'descartado' ? (
-                <p className="text-xs text-slate-500">
-                  Caso descartado: não há o que investigar em uma meta nova.
-                </p>
-              ) : metaDaEtapa ? null : podeCriar ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={onPrepararMeta}
-                    className="px-3.5 py-2 text-sm font-semibold rounded-lg bg-teal-700 text-white hover:bg-teal-800"
-                  >
-                    {confirmada ? 'Preparar meta de melhoria' : 'Preparar meta de investigação'}
-                  </button>
-                  <p className="mt-1.5 text-xs text-slate-500">
-                    Abre o formulário de Gestão com o próximo passo como ação.{' '}
-                    {confirmada && 'O objetivo e os resultados são vocês que escrevem. '}
-                    Nada é gravado até você confirmar.
-                  </p>
-                </>
-              ) : (
-                <p className="text-xs text-slate-500">
-                  Para criar a meta deste caso, libere a edição em Pastas e metas.
-                </p>
-              )}
-            </div>
-          )}
+      <section className={`${CARTAO} space-y-6`} aria-label="O estudo">
+      <AchadosDoCaso caso={caso} ocultos={Boolean(dados.achados_ocultos)} />
+      {!pai && <Numeros caso={caso} cidade={cidade.nome} />}
+      {linhas.length > 0 && (
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900">
+            Perguntas sobre o trabalho da Prefeitura
+          </h3>
+          <p className="mt-1 text-xs text-slate-600">
+            São hipóteses do que pode explicar o caso. Cada uma pode ser confirmada ou descartada
+            sozinha.
+          </p>
+          <ul className="mt-2 divide-y divide-slate-100">
+            {linhas.map((linha) => (
+              <li key={linha.id} className="space-y-1 py-3">
+                <LinkInterno
+                  para={{ secao: 'arrecadacao', caso: linha.id }}
+                  className="font-medium text-teal-800 underline"
+                >
+                  {linha.titulo}
+                </LinkInterno>{' '}
+                <Etiqueta situacao={linha.situacao} />
+                <p className="text-sm text-slate-700">{linha.pergunta}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
-    </section>
+      {caso.id === 'iss' && <LeiturasDoCaso filtros={filtros} />}
+      {caso.id === 'iss' && estudo && <CidadesEmEstudo dados={estudo} />}
+      {caso.praticas_declaradas?.map((p) => (
+        <RespostaDeclarada
+          key={p.codigo}
+          pergunta={p}
+          cidade={cidade.nome}
+          ano={dados.ano_das_respostas ?? 2024}
+          nomes={dados.nomes ?? {}}
+        />
+      ))}
+      {Boolean(caso.praticas_documentadas?.length) && (
+        <PraticasComDocumento praticas={caso.praticas_documentadas ?? []} />
+      )}
+      {caso.id === 'aliquotas' && aRever && <TabelaARever dados={aRever} cidade={cidade.nome} />}
+      {caso.id === 'iss' && simples && (
+        <TabelaSimples dados={simples} codigoIbge={cidade.codigo_ibge} />
+      )}
+
+      <div>
+        <h3 className="text-sm font-semibold text-slate-900">
+          {concluido && caso.achados?.length
+            ? 'O que se supunha antes do achado da equipe'
+            : 'O que pode explicar'}
+        </h3>
+        <ul className="mt-2 space-y-2.5">
+          {caso.explicacoes.map((e) => (
+            <li key={e.texto} className="text-sm text-slate-700 leading-relaxed">
+              <strong className="font-medium text-slate-900">
+                {e.apoio === 'tem_indicio' ? 'Há indício: ' : 'Ainda sem dado: '}
+              </strong>
+              {e.texto}{' '}
+              {e.finalidade === 'P2' && (
+                <span className="text-xs text-slate-500">
+                  Trata da regra do imposto: estudo complementar.{' '}
+                </span>
+              )}
+              {e.url && (
+                <a
+                  href={e.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-teal-800 underline"
+                >
+                  {e.fonte}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {caso.cp01 && (
+        <Certeza
+          cp01={caso.cp01}
+          confirmada={confirmada}
+          refuta={caso.refuta}
+          medida={caso.medida}
+        />
+      )}
+
+      {caso.falta.length > 0 && (
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900">O que falta saber</h3>
+          <ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-700">
+            {caso.falta.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {caso.caminhos.length > 0 && caso.situacao !== 'descartado' && (
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900">
+            Caminhos possíveis{!confirmada && ', se a causa se confirmar'}
+          </h3>
+          <ul className="mt-2 space-y-2.5">
+            {caso.caminhos.map((c) => (
+              <li key={c.texto} className="text-sm text-slate-700 leading-relaxed">
+                <strong className="font-medium text-slate-900">{CAMINHOS[c.tipo]}:</strong>{' '}
+                {c.texto}{' '}
+                {c.url ? (
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs text-teal-800 underline"
+                  >
+                    {c.fonte}
+                  </a>
+                ) : (
+                  <span className="text-xs text-slate-500">
+                    Sugestão, sem resultado publicado de outra cidade.
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {caso.cuidado && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {caso.cuidado}
+        </p>
+      )}
+
+      <PerguntaAIa caso={caso} codigoIbge={cidade.codigo_ibge} meta={meta} />
+      </section>
+    </article>
   );
 };
 
+const VoltarParaCasos: React.FC = () => (
+  <LinkInterno
+    para={{ secao: 'arrecadacao', aba: 'oportunidades' }}
+    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline"
+  >
+    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+    Oportunidades
+  </LinkInterno>
+);
+
 export const InvestigacoesArrecadacao: React.FC<{
   filtros: FiltrosArrecadacao;
-  /** Caso que já abre, quando a pessoa vem de uma tela de Gestão. */
-  casoInicial: string | null;
-  onAbrirMetas: (pastaSigla: string) => void;
-}> = ({ filtros, casoInicial, onAbrirMetas }) => {
+  /** Caso aberto na própria página. Sem ele, é a lista. */
+  casoId: string | null;
+}> = ({ filtros, casoId }) => {
   const { dados, carregando } = useArrecadacao<Investigacoes>('investigacoes', filtros);
-  const { podeEditar } = useEstadoMetas();
   const metaDoCaso = useMetaDoCaso();
-  const [preparando, setPreparando] = useState<CasoArrecadacao | null>(null);
-  const [abertos, setAbertos] = useState<string[]>(() => (casoInicial ? [casoInicial] : []));
-
-  const [destino, setDestino] = useState(casoInicial);
-
-  // Uma linha de investigação só existe na tela com o caso dela aberto.
-  const abrir = (id: string) => {
-    const grupo = agruparCasos(dados?.casos ?? []).find((g) => g.linhas.some((l) => l.id === id));
-    setAbertos((antes) => [...new Set([...antes, id, ...(grupo ? [grupo.caso.id] : [])])]);
-    setDestino(id);
-  };
-
-  // Os dados e o caso aberto chegam à tela depois do clique.
-  const carregou = dados !== null;
-  useEffect(() => {
-    if (!carregou || !destino) return;
-    if (!document.getElementById(`caso-${destino}`)) abrir(destino);
-    else {
-      document.getElementById(`caso-${destino}`)?.scrollIntoView({ block: 'start' });
-      setDestino(null);
-    }
-  }, [carregou, destino, abertos]);
 
   if (!dados) return <SemResposta carregando={carregando} />;
   const { cidade, casos } = dados;
@@ -715,86 +646,54 @@ export const InvestigacoesArrecadacao: React.FC<{
     );
   }
 
-  const propsDoCaso = (caso: CasoArrecadacao) => ({
-    caso,
-    cidade,
-    filtros,
-    aRever: dados.aliquotas_a_rever,
-    simples: dados.simples_nacional ?? null,
-    estudo: dados.cidades_em_estudo,
-    anoDasRespostas: dados.ano_das_respostas ?? 2024,
-    nomes: dados.nomes ?? {},
-    dentroDe: casos.find((c) => c.id === caso.parte_de)?.titulo ?? null,
-    aberto: abertos.includes(caso.id),
-    onAlternar: () =>
-      setAbertos((antes) =>
-        antes.includes(caso.id) ? antes.filter((id) => id !== caso.id) : [...antes, caso.id]
-      ),
-    meta: metaDoCaso(caso),
-    onAbrirMetas: () => onAbrirMetas(metaDoCaso(caso)?.pastaSigla ?? PASTA_ARRECADACAO),
-    podeCriar: podeEditar,
-    achadosOcultos: Boolean(dados.achados_ocultos),
-    onPrepararMeta: () => setPreparando(caso),
-  });
+  const caso = casos.find((c) => c.id === casoId);
+  if (casoId && !caso) {
+    return (
+      <div>
+        <VoltarParaCasos />
+        <p className={`${CARTAO} text-sm text-slate-700`}>Este caso não existe ou saiu da lista.</p>
+      </div>
+    );
+  }
 
   return (
     <div className={`space-y-4 transition-opacity ${carregando ? 'opacity-50' : ''}`}>
-      <section className={CARTAO}>
-        <h2 className="text-base font-semibold text-slate-900">Onde {cidade.nome} pode melhorar</h2>
-        <p className="mt-1 text-sm text-slate-700">
-          Cada caso junta o que os dados públicos mostram, o que pode explicar e o que falta saber. O
-          foco é processo, gestão, treinamento e ferramenta; mudar a regra do imposto é estudo complementar.
-          A diferença para a cidade do meio não é dinheiro garantido.
-        </p>
-        <MatrizOportunidades dados={dados} metaDoCaso={metaDoCaso} onAbrir={abrir} />
-        <details className="mt-4 text-xs text-slate-600">
-          <summary className="cursor-pointer">O que quer dizer cada situação</summary>
-          <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-            {(Object.keys(SITUACOES) as SituacaoCaso[]).map((id) => {
-              const total = casos.filter((c) => c.situacao === id).length;
-              return (
-                <div key={id} className="text-xs text-slate-600">
-                  <dt className="flex items-center gap-2">
-                    <Etiqueta situacao={id} />
-                    <span>{total === 1 ? '1 caso' : `${total} casos`}</span>
-                  </dt>
-                  <dd className="mt-1">{SITUACOES[id].explica}</dd>
-                </div>
-              );
-            })}
-          </dl>
-        </details>
-      </section>
-
-      {agruparCasos(casos).map(({ caso, linhas }) => (
-        <Caso key={caso.id} {...propsDoCaso(caso)}>
-          {linhas.length > 0 &&
-            linhas.map((linha) => <Caso key={linha.id} {...propsDoCaso(linha)} />)}
-        </Caso>
-      ))}
+      {caso ? (
+        <Caso key={caso.id} caso={caso} dados={dados} filtros={filtros} />
+      ) : (
+        <section className={CARTAO}>
+            <h2 className="text-base font-semibold text-slate-900">Onde {cidade.nome} pode melhorar</h2>
+            <p className="mt-1 text-sm text-slate-700">
+              Cada caso junta o que os dados públicos mostram, o que pode explicar e o que falta saber. O
+              foco é processo, gestão, treinamento e ferramenta; mudar a regra do imposto é estudo complementar.
+              A diferença para a cidade do meio não é dinheiro garantido.
+            </p>
+            <MatrizOportunidades dados={dados} metaDoCaso={metaDoCaso} />
+            <details className="mt-4 text-xs text-slate-600">
+              <summary className="cursor-pointer">O que quer dizer cada situação</summary>
+              <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                {(Object.keys(SITUACOES) as SituacaoCaso[]).map((id) => {
+                  const total = casos.filter((c) => c.situacao === id).length;
+                  return (
+                    <div key={id} className="text-xs text-slate-600">
+                      <dt className="flex items-center gap-2">
+                        <Etiqueta situacao={id} />
+                        <span>{total === 1 ? '1 caso' : `${total} casos`}</span>
+                      </dt>
+                      <dd className="mt-1">{SITUACOES[id].explica}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </details>
+          </section>
+      )}
 
       <RodapeFontes fontes={dados.fontes}>
         Textos escritos em {dataBr(dados.escrito_em)} para a comparação com cidades de 500 mil a 1 milhão
         de habitantes. Se você mudar as cidades, os números mudam, e os textos não.
         {dados.diretriz && ` Casos conferidos pela diretriz ${dados.diretriz} do módulo.`}
       </RodapeFontes>
-
-      {preparando?.meta && (
-        <FormularioMeta
-          pastaSigla={PASTA_ARRECADACAO}
-          contexto={{
-            origem: 'MANUAL',
-            indicadorNome: nomeDaMeta(preparando),
-            semPropostaIa: true,
-            // Os textos do arquivo são de investigação: com a causa confirmada, não servem mais.
-            ...(preparando.situacao === 'causa_confirmada' ? {} : preparando.meta),
-            planoAcao: [{ acao: preparando.proximo_passo, fontes: [] }],
-            // Sem prazo, a meta nunca apareceria como vencida para a prefeita.
-            prazo: fimDoCicloPadrao(),
-          }}
-          onFechar={() => setPreparando(null)}
-        />
-      )}
     </div>
   );
 };

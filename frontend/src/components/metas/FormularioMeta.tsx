@@ -3,6 +3,7 @@ import { Plus, RotateCcw, X } from 'lucide-react';
 import type { OkrStatusApi } from '../../services/api';
 import type { PropostaOkr } from '../../services/metasApi';
 import type { CongressLink } from '../../types/pastaConsultor';
+import { MODULOS, type ModuloId } from '../../navegacao/modulos';
 import type { StatusCoberturaOperacional } from '../../data/lacunasOperacionaisData';
 import {
   PASTAS_JOINVILLE_CATALOGO,
@@ -62,6 +63,8 @@ export interface FormularioMetaProps {
   pastaFixa?: boolean;
   onFechar: () => void;
   onSalvo?: (metaId: string) => void;
+  /** Módulo do caso que vira meta: o formulário diz que ela vai para Gestão. */
+  vindoDe?: ModuloId;
 }
 
 interface KrFormulario {
@@ -178,6 +181,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
   pastaFixa = false,
   onFechar,
   onSalvo,
+  vindoDe,
 }) => {
   const { podeEditar } = useEstadoMetas();
   // Guarda a versão aberta: se outra pessoa gravar no meio, o servidor avisa em vez de sobrepor.
@@ -318,12 +322,23 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
         className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
       >
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-          <h2
-            id="modal-okr-crud-titulo"
-            className="text-sm font-bold text-slate-900"
-          >
-            {okr ? 'Editar meta da Pasta' : 'Nova meta da Pasta'}
-          </h2>
+          <div>
+            {vindoDe && (
+              <p className="text-sm text-slate-600">
+                {MODULOS[vindoDe].nome} <span aria-hidden="true">→</span>
+                <span className="sr-only">para</span>{' '}
+                <strong className="text-teal-700">{MODULOS.gestao.nome}</strong>
+              </p>
+            )}
+            <h2
+              id="modal-okr-crud-titulo"
+              className={`font-bold text-slate-900 ${vindoDe ? 'text-lg' : 'text-sm'}`}
+            >
+              {okr
+                ? 'Editar meta da Pasta'
+                : `Nova meta da Pasta${vindoDe ? ` ${form.pastaSigla}` : ''}`}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onFechar}
@@ -620,7 +635,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             disabled={!form.objetivo.trim() || salvando}
             className="px-4 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
           >
-            {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : 'Criar meta'}
+            {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : vindoDe ? 'Criar e ir para Gestão' : 'Criar meta'}
           </button>
         </div>
       </form>

@@ -20,7 +20,8 @@ import { ResumoArrecadacao } from '../components/arrecadacao/ResumoArrecadacao';
 import { PosicaoEstrategica } from '../components/arrecadacao/PosicaoEstrategica';
 import { PrincipalArrecadacao } from '../components/arrecadacao/PrincipalArrecadacao';
 import { PRIMEIRO_ANO_TAXAS, TaxasArrecadacao } from '../components/arrecadacao/TaxasArrecadacao';
-import { CARTAO, CIDADE_COM_CASOS, SemResposta, Selecao } from '../components/arrecadacao/comuns';
+import { CARTAO, SemResposta, Selecao } from '../components/arrecadacao/comuns';
+import { MODULOS, abaDaArrecadacao } from '../navegacao/modulos';
 import type { AbaArrecadacao } from '../navegacao/rotas';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import {
@@ -33,16 +34,6 @@ import {
 
 type Aba = AbaArrecadacao;
 
-const ABAS: { id: Aba; label: string }[] = [
-  { id: 'oportunidades', label: 'Oportunidades' },
-  { id: 'resumo', label: 'Resumo' },
-  { id: 'mensal', label: 'Mês a mês' },
-  { id: 'evolucao', label: 'Evolução' },
-  { id: 'comparar', label: 'Comparar' },
-  { id: 'economia', label: 'Economia' },
-  { id: 'aliquotas', label: 'Alíquotas' },
-  { id: 'fontes', label: 'Fontes e qualidade' },
-];
 type Oportunidade = 'casos' | 'fiscal' | 'ti';
 
 const OPORTUNIDADES: { id: Oportunidade; nome: string }[] = [
@@ -75,25 +66,17 @@ function classeBotao(ativo: boolean): string {
 export interface ArrecadacaoViewProps {
   /** Sem aba, abre a primeira que serve à cidade. */
   aba?: Aba;
-  /** Caso que já abre em Oportunidades. */
-  casoInicial: string | null;
-  onMudarAba: (aba: Aba) => void;
+  /** Caso aberto na própria página. */
+  caso?: string;
   onAbrirCaso: (caso: string) => void;
-  onAbrirMetas: (pastaSigla: string) => void;
 }
 
-const Painel: React.FC<
-  Omit<ArrecadacaoViewProps, 'aba' | 'onMudarAba'> & {
-    cidades: CidadeFiltro[];
-    aba: Aba;
-  }
-> = ({
-  cidades,
-  aba,
-  onAbrirCaso,
-  casoInicial,
-  onAbrirMetas,
-}) => {
+const Painel: React.FC<{
+  cidades: CidadeFiltro[];
+  aba: Aba;
+  casoId: string | null;
+  onAbrirCaso: (caso: string) => void;
+}> = ({ cidades, aba, casoId, onAbrirCaso }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   const inicial =
     cidades.find((c) => c.codigo_ibge === cidadeAtiva.codigoIbge) ??
@@ -127,7 +110,7 @@ const Painel: React.FC<
     <Selecao rotulo="Valor" valor={base} opcoes={VALORES} onMudar={setBase} />
   );
 
-  return (
+  const escolhaDasCidades = (
     <>
       <section className={`${CARTAO} print:hidden`}>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -184,6 +167,13 @@ const Painel: React.FC<
           />
         </div>
       )}
+    </>
+  );
+
+  return (
+    <>
+      {/* No caso, o que importa vem antes: as cidades da comparação ficam no fim. */}
+      {!casoId && escolhaDasCidades}
 
       {aba === 'resumo' && (
         <section className={`${CARTAO} grid grid-cols-1 sm:grid-cols-2 gap-4 print:hidden`}>
@@ -240,10 +230,7 @@ const Painel: React.FC<
           {aba === 'comparar' && comparacao === 'posicao' && (
             <PosicaoEstrategica
               filtros={filtros}
-              onAbrirCaso={(caso) => {
-                setOportunidade('casos');
-                onAbrirCaso(caso);
-              }}
+              onAbrirCaso={onAbrirCaso}
             />
           )}
           {aba === 'comparar' && comparacao === 'principal' && (
@@ -268,7 +255,7 @@ const Painel: React.FC<
           )}
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
           {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
-          {aba === 'oportunidades' && (
+          {aba === 'oportunidades' && !casoId && (
             <div
               className="print:hidden flex flex-wrap gap-1.5"
               role="group"
@@ -287,40 +274,37 @@ const Painel: React.FC<
               ))}
             </div>
           )}
-          {aba === 'oportunidades' && oportunidade !== 'casos' && (
+          {aba === 'oportunidades' && !casoId && oportunidade !== 'casos' && (
             <PraticasArrecadacao
               key={oportunidade}
               filtros={filtros}
               dimensao={oportunidade}
-              onAbrirMetas={onAbrirMetas}
             />
           )}
-          {aba === 'oportunidades' && oportunidade === 'casos' && (
+          {aba === 'oportunidades' && (casoId || oportunidade === 'casos') && (
             <InvestigacoesArrecadacao
               filtros={filtros}
-              casoInicial={casoInicial}
-              onAbrirMetas={onAbrirMetas}
+              casoId={casoId}
             />
           )}
           {aba === 'fontes' && <QualidadeArrecadacao filtros={filtros} />}
         </>
       )}
+
+      {casoId && escolhaDasCidades}
     </>
   );
 };
 
 export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({
   aba: abaEscolhida,
-  casoInicial,
-  onMudarAba,
+  caso,
   onAbrirCaso,
-  onAbrirMetas,
 }) => {
-  const { cidadeAtiva } = useCidadeAtiva();
+  const { ehJoinville } = useCidadeAtiva();
   const consulta = useArrecadacao<CidadeArrecadacao[]>('cidades');
-  const aba =
-    abaEscolhida ??
-    (casoInicial || cidadeAtiva.codigoIbge === CIDADE_COM_CASOS ? 'oportunidades' : 'resumo');
+  const aba = abaDaArrecadacao({ aba: abaEscolhida, caso }, ehJoinville);
+  const { nome, menu } = MODULOS.arrecadacao;
   const cidades = useMemo<CidadeFiltro[]>(
     () =>
       (consulta.dados ?? []).map((c) => ({
@@ -336,40 +320,25 @@ export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-          Arrecadação
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Onde a cidade pode arrecadar melhor com processo, gestão, treinamento e ferramenta, e como
-          ela fica ao lado de outras cidades nas contas oficiais.
-        </p>
-      </div>
-
-      <div className="print:hidden flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
-        {ABAS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-pressed={aba === item.id}
-            onClick={() => onMudarAba(item.id)}
-            className={classeBotao(aba === item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      {/* O caso tem título próprio. */}
+      {!caso && (
+        <header>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            {aba === 'oportunidades' ? nome : menu.find((item) => item.id === aba)?.nome}
+          </h1>
+          {aba === 'oportunidades' && (
+            <p className="mt-1 text-sm text-slate-600">
+              Onde a cidade pode arrecadar melhor com processo, gestão, treinamento e ferramenta, e
+              como ela fica ao lado de outras cidades nas contas oficiais.
+            </p>
+          )}
+        </header>
+      )}
 
       {cidades.length === 0 ? (
         <SemResposta carregando={consulta.carregando} />
       ) : (
-        <Painel
-          cidades={cidades}
-          aba={aba}
-          casoInicial={casoInicial}
-          onAbrirMetas={onAbrirMetas}
-          onAbrirCaso={onAbrirCaso}
-        />
+        <Painel cidades={cidades} aba={aba} casoId={caso ?? null} onAbrirCaso={onAbrirCaso} />
       )}
     </div>
   );

@@ -2,17 +2,18 @@ import React from 'react';
 import {
   useArrecadacao,
   type ArrecadacaoPrefeita,
-  type Investigacoes,
+  type CasoArrecadacao,
 } from '../../services/arrecadacaoApi';
 import { CARTAO, LINK, TITULO } from '../prefeita/estilos';
-import { ListaCasos, PASTA_ARRECADACAO, casosDaGestao, useMetaDoCaso } from './CasosEmGestao';
+import { ListaCasos } from './CasosEmGestao';
 import { MESES, milhoes, moeda, periodoAte } from './comuns';
 
 interface Props {
   codigoIbge: string;
   onAbrirArrecadacao: () => void;
   onAbrirCaso: (casoId: string) => void;
-  onAbrirMetas: (pastaSigla: string) => void;
+  onAbrirMeta: (metaId: string) => void;
+  casos: CasoArrecadacao[];
 }
 
 const Fato: React.FC<{ destaque: string; children: React.ReactNode }> = ({ destaque, children }) => (
@@ -30,12 +31,12 @@ export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
   codigoIbge,
   onAbrirArrecadacao,
   onAbrirCaso,
-  onAbrirMetas,
+  onAbrirMeta,
+  casos,
 }) => {
-  const filtros = { codigo_base: codigoIbge };
-  const { dados } = useArrecadacao<ArrecadacaoPrefeita>('prefeita', filtros);
-  const { dados: investigacoes } = useArrecadacao<Investigacoes>('investigacoes', filtros);
-  const metaDoCaso = useMetaDoCaso();
+  const { dados } = useArrecadacao<ArrecadacaoPrefeita>('prefeita', {
+    codigo_base: codigoIbge,
+  });
   // Cidade sem dados de receita ou servidor fora do ar: a Visão da Prefeita segue sem o bloco.
   if (!dados) return null;
 
@@ -44,7 +45,6 @@ export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
   const [menor] = dados.diferencas
     .filter((d) => d.diferenca_total < 0 && d.mediana > 0)
     .sort((a, b) => a.por_habitante / a.mediana - b.por_habitante / b.mediana);
-  const casos = casosDaGestao(investigacoes, metaDoCaso);
   const variacao = comparacao?.variacao_real;
 
   return (
@@ -97,7 +97,7 @@ export const ArrecadacaoDaPrefeita: React.FC<Props> = ({
               casos={casos}
               papel="PREFEITA"
               onAbrirCaso={onAbrirCaso}
-              onAbrirMeta={() => onAbrirMetas(PASTA_ARRECADACAO)}
+              onAbrirMeta={onAbrirMeta}
             />
           </div>
         </details>

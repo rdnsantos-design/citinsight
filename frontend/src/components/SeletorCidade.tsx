@@ -16,8 +16,8 @@ import {
 import { CidadeReferencia, normalizarTextoBusca } from '../data/cidadesCatalogo';
 
 interface SeletorCidadeProps {
-  /** `menu` é o link "Trocar cidade" do menu; `compact`, o botão da página do índice. */
-  variant: 'menu' | 'compact';
+  /** `barra` e `folha` são o link "Trocar cidade", no alto e em "Mais"; `compact`, o botão do índice. */
+  variant: 'barra' | 'folha' | 'compact';
   className?: string;
 }
 
@@ -86,14 +86,21 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
   };
 
   return (
-    <div ref={containerRef} className={`relative inline-flex items-center gap-2 print:hidden ${className}`}>
-      {variant === 'menu' ? (
+    <div
+      ref={containerRef}
+      className={`relative items-center gap-2 print:hidden ${variant === 'folha' ? 'flex flex-wrap' : 'inline-flex'} ${className}`}
+    >
+      {variant !== 'compact' ? (
         <button
           type="button"
           onClick={() => setAberto((v) => !v)}
           aria-expanded={aberto}
           aria-haspopup="listbox"
-          className="min-h-11 text-sm font-semibold text-teal-700 hover:text-teal-900 hover:underline focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+          className={`min-h-11 text-sm font-semibold whitespace-nowrap hover:underline focus-visible:outline-2 rounded ${
+            variant === 'barra'
+              ? 'text-white focus-visible:outline-white'
+              : 'text-teal-700 hover:text-teal-900 focus-visible:outline-teal-700'
+          }`}
         >
           Trocar cidade
         </button>
@@ -141,8 +148,14 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
         <div
           role="dialog"
           aria-label="Selecionar Cidade Referência"
-          className={`absolute top-full z-50 rounded-xl border border-slate-200 bg-white shadow-xl ${
-            variant === 'menu' ? 'left-0 w-[min(80vw,420px)]' : 'left-0 sm:left-auto sm:right-0 mt-2 w-[calc(100vw-2rem)] sm:w-[420px]'
+          className={`rounded-xl border border-slate-200 bg-white ${
+            {
+              // Dentro da folha, a lista abre no lugar: por cima, ficaria cortada.
+              folha: 'w-full',
+              barra: 'absolute top-full right-0 z-50 w-[420px] shadow-xl',
+              compact:
+                'absolute top-full z-50 left-0 sm:left-auto sm:right-0 mt-2 w-[calc(100vw-2rem)] sm:w-[420px] shadow-xl',
+            }[variant]
           }`}
         >
           {/* Busca */}

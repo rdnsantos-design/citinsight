@@ -1,4 +1,3 @@
-import type { NavSection } from '../components/Sidebar';
 import type { IndiceHomeId } from '../data/indicesCatalogoHome';
 import type { AbaIndices } from '../views/IndicesView';
 import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
@@ -44,6 +43,10 @@ const INDICES: readonly IndiceHomeId[] = [
   'remf',
 ];
 
+/** Serviços com estudo; o conteúdo fica em `data/servicosCidadao.ts`. */
+export const SERVICOS_CIDADAO = ['posto-de-saude', 'creche', 'iluminacao'] as const;
+export type ServicoCidadao = (typeof SERVICOS_CIDADAO)[number];
+
 interface PastaNaRota {
   pasta?: string;
   /** Aba da página da Pasta. */
@@ -53,15 +56,18 @@ interface PastaNaRota {
 export type Rota =
   | ({ secao: 'prefeita'; indice?: IndiceHomeId; implantacao?: boolean } & PastaNaRota)
   | ({ secao: 'ouvidoria' } & PastaNaRota)
-  // `filtro` é a Pasta escolhida na lista de metas; `pasta` é a página da Pasta.
-  | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string } & PastaNaRota)
+  // `filtro` é a Pasta escolhida na lista de metas; `pasta` é a página da Pasta; `meta`, a da meta.
+  | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string; meta?: string } & PastaNaRota)
   | { secao: 'colegiado' }
   | { secao: 'banco' }
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
+  | { secao: 'cidadao'; servico?: ServicoCidadao }
   | { secao: 'tecnico'; aba?: AbaTecnico }
   | { secao: 'desatualizados'; item?: string };
+
+export type NavSection = Exclude<Rota['secao'], 'desatualizados'>;
 
 /** Início do endereço de cada parte do menu. */
 const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
@@ -72,6 +78,7 @@ const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
   benchmarking: '/comparar',
   banco: '/status-do-banco',
   arrecadacao: '/arrecadacao',
+  cidadao: '/cidadao',
   tecnico: '/configuracoes',
 };
 
@@ -144,6 +151,8 @@ export function lerEndereco(endereco: string): Rota | null {
         : comPasta({ secao: 'pastas' as const }, segundo);
     case 'metas': {
       if (partes.length !== 1) return null;
+      const meta = url.searchParams.get('meta');
+      if (meta) return { secao: 'pastas', aba: 'metas', meta };
       const filtro = siglaValida(url.searchParams.get('pasta'));
       return { secao: 'pastas', aba: 'metas', ...(filtro && { filtro }) };
     }
@@ -162,6 +171,13 @@ export function lerEndereco(endereco: string): Rota | null {
         return terceiro && partes.length === 3 ? { secao: 'arrecadacao', caso: terceiro } : null;
       }
       return comAba({ secao: 'arrecadacao' as const }, ABAS_ARRECADACAO);
+    case 'cidadao': {
+      if (partes.length === 1) return { secao: 'cidadao' };
+      const servico = umDe(SERVICOS_CIDADAO, terceiro);
+      return segundo === 'servicos' && servico && partes.length === 3
+        ? { secao: 'cidadao', servico }
+        : null;
+    }
     case 'dados-desatualizados': {
       const item = url.searchParams.get('item');
       return partes.length === 1 ? { secao: 'desatualizados', ...(item && { item }) } : null;
@@ -191,11 +207,14 @@ export function montarEndereco(rota: Rota): string {
         : BASE.ouvidoria;
     case 'pastas':
       if (rota.pasta) return comBusca(`${BASE.pastas}/${rota.pasta}`, 'aba', rota.abaPasta);
+      if (rota.meta) return comBusca('/metas', 'meta', rota.meta);
       if (rota.aba === 'metas') return comBusca('/metas', 'pasta', rota.filtro);
       return rota.aba ? `${BASE.pastas}/${rota.aba}` : BASE.pastas;
     case 'arrecadacao':
       if (rota.caso) return `${BASE.arrecadacao}/casos/${encodeURIComponent(rota.caso)}`;
       return rota.aba ? `${BASE.arrecadacao}/${rota.aba}` : BASE.arrecadacao;
+    case 'cidadao':
+      return rota.servico ? `${BASE.cidadao}/servicos/${rota.servico}` : BASE.cidadao;
     case 'colegiado':
     case 'banco':
       return BASE[rota.secao];

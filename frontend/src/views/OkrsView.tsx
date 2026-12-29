@@ -33,6 +33,7 @@ import {
 } from '../components/metas/AcessoMetas';
 import { ResponsavelPrazo } from '../components/metas/CamposMeta';
 import { FormularioMeta, type FormularioMetaProps } from '../components/metas/FormularioMeta';
+import { LinkInterno } from '../navegacao/LinkInterno';
 import { dadoCongelado } from '../data/dadosDesatualizados';
 import { ResultadosMeta } from '../components/metas/ResultadosMeta';
 
@@ -614,7 +615,12 @@ export const OkrsView: React.FC<OkrsViewProps> = ({
                       </div>
 
                       <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                        {okr.objetivo}
+                        <LinkInterno
+                          para={{ secao: 'pastas', aba: 'metas', meta: okr.id }}
+                          className="hover:text-teal-800 hover:underline"
+                        >
+                          {okr.objetivo}
+                        </LinkInterno>
                       </h3>
 
                       <ResponsavelPrazo okr={okr} />
