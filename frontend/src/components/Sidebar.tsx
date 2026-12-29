@@ -11,6 +11,7 @@ import {
   Target,
   X,
 } from 'lucide-react';
+import { LinkInterno } from '../navegacao/LinkInterno';
 import { POPULACAO_JOINVILLE } from '../data/citinsightData';
 
 export type NavSection =
@@ -25,8 +26,8 @@ export type NavSection =
   | 'tecnico';
 
 interface SidebarProps {
-  activeSection: NavSection;
-  onSelectSection: (section: NavSection) => void;
+  /** null quando nenhuma parte do menu está aberta. */
+  activeSection: NavSection | null;
   mobileOpen: boolean;
   onCloseMobile: () => void;
   totalMunicipios: number;
@@ -67,7 +68,6 @@ const NAV_GROUPS: NavGroup[] = [
 
 export const Sidebar: React.FC<SidebarProps> = ({
   activeSection,
-  onSelectSection,
   mobileOpen,
   onCloseMobile,
   totalMunicipios,
@@ -109,13 +109,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 const Icon = item.icon;
                 const isActive = activeSection === item.id;
                 return (
-                  <button
+                  <LinkInterno
                     key={item.id}
-                    type="button"
-                    onClick={() => {
-                      onSelectSection(item.id);
-                      onCloseMobile();
-                    }}
+                    para={{ secao: item.id }}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={onCloseMobile}
                     className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
                       isActive
                         ? 'bg-teal-50 text-teal-900'
@@ -126,7 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`}
                     />
                     <span className="truncate">{item.label}</span>
-                  </button>
+                  </LinkInterno>
                 );
               })}
             </div>
@@ -136,12 +134,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Rodapé discreto: Configurações e Dados + transparência de fontes */}
       <div className="border-t border-slate-200 px-3 pt-2.5 pb-4 space-y-3">
-        <button
-          type="button"
-          onClick={() => {
-            onSelectSection('tecnico');
-            onCloseMobile();
-          }}
+        <LinkInterno
+          para={{ secao: 'tecnico' }}
+          aria-current={isTecnicoActive ? 'page' : undefined}
+          onClick={onCloseMobile}
           className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-teal-700 ${
             isTecnicoActive
               ? 'bg-slate-100 text-slate-900'
@@ -152,7 +148,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`w-3.5 h-3.5 shrink-0 ${isTecnicoActive ? 'text-teal-700' : 'text-slate-400'}`}
           />
           <span className="truncate">Configurações e Dados</span>
-        </button>
+        </LinkInterno>
 
         <div className="px-3 text-[11px] text-slate-500 space-y-0.5">
           <p className="font-medium text-slate-600">Apenas Dados Públicos/Abertos</p>

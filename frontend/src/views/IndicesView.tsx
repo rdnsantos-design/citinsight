@@ -23,7 +23,8 @@ import { getIndiceLabel } from '../utils/indiceLabels';
 export type AbaIndices = 'ips' | 'csc' | 'iegm' | 'matriz' | 'importar';
 
 interface IndicesViewProps {
-  initialTab?: AbaIndices;
+  aba?: AbaIndices;
+  onMudarAba: (aba: AbaIndices) => void;
 }
 
 const ESCOPO_LABEL: Record<IndiceEscopoApi, string> = {
@@ -55,8 +56,10 @@ function estiloSeloIndice(escopo: IndiceEscopoApi, ativo: boolean): string {
   return 'bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-400';
 }
 
-export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) => {
-  const [abaAtiva, setAbaAtiva] = useState<AbaIndices>(initialTab);
+export const IndicesView: React.FC<IndicesViewProps> = ({
+  aba: abaAtiva = 'ips',
+  onMudarAba,
+}) => {
   const [subAbaMatriz, setSubAbaMatriz] = useState<'unificada' | 'catalogo'>('unificada');
   const [data, setData] = useState<ApiIndicesCatalogoResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -81,10 +84,6 @@ export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) 
       setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    setAbaAtiva(initialTab);
-  }, [initialTab]);
 
   useEffect(() => {
     if (abaAtiva === 'matriz' && subAbaMatriz === 'catalogo' && !data && !error) {
@@ -225,7 +224,7 @@ export const IndicesView: React.FC<IndicesViewProps> = ({ initialTab = 'ips' }) 
                 type="button"
                 role="tab"
                 aria-selected={ativa}
-                onClick={() => setAbaAtiva(aba.id)}
+                onClick={() => onMudarAba(aba.id)}
                 className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
                   ativa
                     ? 'bg-white text-slate-900 shadow-xs'

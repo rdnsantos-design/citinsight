@@ -58,9 +58,11 @@ npm install
 npm run lint
 npm test
 npm run build
+npm run test:telas   # precisa das dependências do backend e do Chrome
 ```
 
 - `npm run lint` é a checagem de tipos (`tsc --noEmit`); não há ESLint.
+- `npm run test:telas` abre cada endereço num Chrome de verdade (computador e celular), com a API local e um banco SQLite novo, e confere que não há erro (`frontend/e2e/`). `PYTHON` indica outro Python; `PLAYWRIGHT_CHANNEL` indica outro navegador.
 - `npm test` abre as telas principais num navegador simulado, sem servidor (`frontend/src/testes/`). O `vitest` fica na versão 3: com a 4 ou a 5, o `npm install` falha neste repositório.
 - O CI (`.github/workflows/ci.yml`) roda em push e PR para `main`, com Python 3.11 e Node 22.
 - `httpx2` está em `backend/requirements.txt` porque o `TestClient` do Starlette atual o exige; sem ele, 6 arquivos de teste não carregam.
@@ -72,6 +74,7 @@ npm run build
 - `backend/services/assistant.py`: assistente IA (`POST /api/v1/assistant/chat`).
 - `backend/services/etl/`: coletores e parsers oficiais; `ingestao_lote.py` é o motor de carga em lote.
 - `backend/services/{governanca,governanca_seed,okrs,visao_prefeita,indices,planilhas_indices,matriz_impacto}.py`: governança, OKRs e índices.
+- `frontend/src/navegacao/`: endereço de cada tela. `rotas.ts` lê e monta os endereços, `navegador.ts` cuida do Voltar, do Avançar e da rolagem, e `LinkInterno.tsx` é o link entre telas. Tela ou aba nova entra em `rotas.ts` e em `e2e/telas.spec.ts`. Endereço já publicado não muda. A cidade escolhida ainda não fica no endereço: um link abre sempre em Joinville.
 - `frontend/src/components/Protecao.tsx`: se uma parte da tela falhar, mostra um aviso no lugar dela e mantém o resto. Envolver com ela todo bloco novo que busca dados ou que não é essencial à tela.
 - `frontend/src/views/`: telas (`VisaoPrefeitaView`, `PastaDetailView`, `GovernancaView`, `IndicesView`...).
 - `frontend/src/components/assistant/LowPolyAssistant.tsx`: interface do assistente.

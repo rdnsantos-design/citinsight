@@ -10,6 +10,7 @@ class ResizeObserverDeTeste {
 
 beforeEach(() => {
   window.localStorage.clear();
+  window.history.replaceState(null, '', '/');
   window.scrollTo = () => undefined;
   vi.stubGlobal('ResizeObserver', ResizeObserverDeTeste);
   // Os testes nunca chamam o servidor de verdade: aqui ele está sempre fora do ar.
