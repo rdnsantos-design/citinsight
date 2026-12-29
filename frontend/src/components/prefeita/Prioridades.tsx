@@ -116,6 +116,7 @@ export const Prioridades: React.FC<{
       <Placar
         acompanhamento={acompanhamento}
         resumo={acompanhamento.resumo}
+        implantacao={implantacao}
         onAbrir={onAbrir}
         onSelectPasta={onSelectPasta}
       />
