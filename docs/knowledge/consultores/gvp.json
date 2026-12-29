@@ -1,0 +1,87 @@
+{
+  "notas": [
+    "Consultor do GVP (29/12/2026), versão simples: 4 fichas em `biblioteca/gvp/`, aguardando revisão humana, e nenhum indicador nem modelo de meta.",
+    "**Sem indicador, sem cor e sem modelo de meta de propósito.** O gabinete não presta serviço ao cidadão, e nenhum número público mede o trabalho dele.",
+    "A página do gabinete, de 10/08/2026, não traz pessoa responsável, e a vice assumiu como prefeita em 02/04/2026. Não achamos ato sobre a situação do gabinete: não afirmar que está vago.",
+    "A cópia da Lei Orgânica é antiga: a linha de substituição precisa ser confirmada pela PGM.",
+    "O gabinete não tem linha própria na Ouvidoria de 2025: fica null, não zero.",
+    "Sem fonte para a matriz de importância (IPA): o GVP não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à SEGOV: situação atual do gabinete, equipe, destino da agenda e dos atendimentos, e quem responde na ausência da prefeita."
+  ],
+  "contexto": {
+    "nome": "Gabinete do Vice-Prefeito",
+    "ouvidoria_2025": null,
+    "fepese": null,
+    "rankings": "Sem posição: nenhum índice mede o trabalho do gabinete.",
+    "prioridades": "Confirmar a situação do gabinete e quem responde na ausência da prefeita e, quando houver titular, dar a ele um ou dois assuntos com resultado e prazo.",
+    "fontes": [
+      "Página do Gabinete do Vice-Prefeito (Joinville)",
+      "Lei Orgânica de Joinville",
+      "Notícias da Prefeitura 2021 e 2023",
+      "Prefeitura do Recife"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que faz o gabinete do vice?",
+      "ficha": "GVP-01"
+    },
+    {
+      "pergunta": "Quem é o vice-prefeito hoje?",
+      "ficha": "GVP-01"
+    },
+    {
+      "pergunta": "Quem assume se a prefeita viajar?",
+      "ficha": "GVP-02"
+    },
+    {
+      "pergunta": "O que a vice foi fazer em Brasília?",
+      "ficha": "GVP-03"
+    },
+    {
+      "pergunta": "Como outras cidades usam o gabinete do vice?",
+      "ficha": "GVP-04"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "O que faz o gabinete do vice?",
+        "trechos": [
+          "representação"
+        ]
+      },
+      {
+        "pergunta": "Quem substitui a prefeita se não houver vice?",
+        "trechos": [
+          "presidente da Câmara"
+        ]
+      },
+      {
+        "pergunta": "O que a vice levou a Brasília em 2023?",
+        "trechos": [
+          "moradia",
+          "habita",
+          "regulariza"
+        ]
+      },
+      {
+        "pergunta": "Como o Recife usa o gabinete do vice?",
+        "trechos": [
+          "projetos"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quem é o vice-prefeito hoje?",
+      "Quanto custa o gabinete do vice?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Missões especiais do gabinete",
+        "score": null
+      }
+    ]
+  }
+}

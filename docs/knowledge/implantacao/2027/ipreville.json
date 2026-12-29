@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ipreville-suficiencia-financeira",
+    "pasta": "IPREVILLE",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Em 2025 entraram cerca de R$ 163 para cada R$ 100 pagos. O número melhorou, mas ficou abaixo do novo corte do Ministério, e a nota geral foi de A para B.",
+    "fonte": null,
+    "medicao": "Receita previdenciária dividida pela despesa com benefícios, acumuladas no ano, pelo relatório fiscal que a Prefeitura já envia ao governo federal."
+  },
+  {
+    "id": "ipreville-acumulacao-de-recursos",
+    "pasta": "IPREVILLE",
+    "assunto": null,
+    "nome": null,
+    "motivo": "Em 2025 o dinheiro aplicado cresceu 1,19 vez o valor pago em benefícios. Para nota A, precisava passar de 1,34 vez.",
+    "fonte": null,
+    "medicao": "Aumento do dinheiro aplicado desde dezembro do ano anterior, dividido pelos benefícios pagos no período, pelos demonstrativos que o IPREVILLE já envia ao Ministério."
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "notas": [
+    "Consultor do IPREVILLE (29/12/2026), versão simples: 10 fichas em `biblioteca/ipreville/`, aguardando revisão humana, e dois indicadores com meta possível: suficiência financeira (R$ 162,60 a cada R$ 100 pagos) e acumulação de recursos (R$ 119,30), que o Ministério escreve como índice (1,6259 e 1,1932).",
+    "**Achado: a nota do Ministério (ISP) caiu de A para B na edição de 17/12/2026.** Os números melhoraram; o que mudou foi o grupo de comparação, com corte mais alto. Não apresentar como nota A.",
+    "**Sem cor de propósito.** O Ministério usa cortes diferentes conforme a proporção de servidores na ativa, então a posição entre cidades não diz a nota. As posições (1ª em cobertura, 2ª em suficiência, 3ª em acumulação) ficam só na ficha 03.",
+    "A cobertura (75,84%) não vira meta: já é a maior do grupo e só muda em muitos anos.",
+    "O superávit de R$ 364 milhões e a cobertura de 75,84% são contas diferentes. O superávit conta os pagamentos futuros já combinados. Não dizer que sobra dinheiro.",
+    "Edição do ISP: ao sair a de 2027, trocar valores, cortes e a ficha 02. Planilha e relatório no site do Ministério da Previdência.",
+    "Processos previdenciários do IPS são do INSS e da Justiça Federal: competência externa.",
+    "Não consultado: ipreville.sc.gov.br, bloqueado no ambiente (relatório atuarial, política de investimentos e atas).",
+    "Sem fonte para a matriz de importância (IPA): o IPREVILLE não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: motivo do salto de servidores na ativa (9.849 para 13.763), relatório atuarial de 2026, resultado do censo, prazo para conceder aposentadoria e rendimento da carteira diante da meta."
+  ],
+  "contexto": {
+    "nome": "Previdência dos Servidores",
+    "ouvidoria_2025": "17 processos (0,02%); recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Nota B no Índice de Situação Previdenciária 2026 (era A em 2025), porque a régua ficou mais exigente, não porque as contas pioraram. Dinheiro guardado diante dos compromissos: 1ª entre 32 cidades do mesmo porte com dado.",
+    "prioridades": "Voltar à nota A melhorando o que entra ou o que é guardado no ano, sem arriscar nos investimentos; manter as 24 ações do Pró-Gestão nível IV; e publicar o resultado do censo de 2026.",
+    "fontes": [
+      "Índice de Situação Previdenciária 2025 e 2026 (Ministério da Previdência)",
+      "Notícias da Prefeitura 2021 a 2026",
+      "Manual do Pró-Gestão 2026",
+      "IPS Brasil 2026",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que o IPREVILLE faz?",
+      "ficha": "IPREVILLE-01"
+    },
+    {
+      "pergunta": "Quantos aposentados temos?",
+      "ficha": "IPREVILLE-01"
+    },
+    {
+      "pergunta": "Por que a nota caiu de A para B?",
+      "ficha": "IPREVILLE-02"
+    },
+    {
+      "pergunta": "Como o IPREVILLE está em relação a outras cidades?",
+      "ficha": "IPREVILLE-03"
+    },
+    {
+      "pergunta": "Entra mais dinheiro do que sai?",
+      "ficha": "IPREVILLE-04"
+    },
+    {
+      "pergunta": "Falta dinheiro para pagar as aposentadorias no futuro?",
+      "ficha": "IPREVILLE-05"
+    },
+    {
+      "pergunta": "O IPREVILLE tem déficit ou superávit?",
+      "ficha": "IPREVILLE-05"
+    },
+    {
+      "pergunta": "O que é o Pró-Gestão?",
+      "ficha": "IPREVILLE-06"
+    },
+    {
+      "pergunta": "Com que idade o servidor pode se aposentar?",
+      "ficha": "IPREVILLE-07"
+    },
+    {
+      "pergunta": "O censo dos aposentados já terminou?",
+      "ficha": "IPREVILLE-08"
+    },
+    {
+      "pergunta": "Como preparar o servidor para a aposentadoria?",
+      "ficha": "IPREVILLE-09"
+    },
+    {
+      "pergunta": "Os processos do INSS demoram?",
+      "ficha": "IPREVILLE-10"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Qual a nota do IPREVILLE no Ministério hoje?",
+        "trechos": [
+          "nota B",
+          "B"
+        ]
+      },
+      {
+        "pergunta": "Por que a nota caiu?",
+        "trechos": [
+          "régua",
+          "corte",
+          "grupo",
+          "exig"
+        ]
+      },
+      {
+        "pergunta": "Quantos aposentados e pensionistas o IPREVILLE tem?",
+        "trechos": [
+          "4.642"
+        ]
+      },
+      {
+        "pergunta": "Como estamos comparados com cidades do mesmo porte?",
+        "trechos": [
+          "75,84",
+          "1ª"
+        ]
+      },
+      {
+        "pergunta": "Entra mais dinheiro do que sai?",
+        "trechos": [
+          "163",
+          "1,63"
+        ]
+      },
+      {
+        "pergunta": "O IPREVILLE tem superávit?",
+        "trechos": [
+          "364"
+        ]
+      },
+      {
+        "pergunta": "Quanto vale a certificação Pró-Gestão?",
+        "trechos": [
+          "três anos",
+          "3 anos"
+        ]
+      },
+      {
+        "pergunta": "Com que idade uma servidora pode se aposentar?",
+        "trechos": [
+          "62"
+        ]
+      },
+      {
+        "pergunta": "O tempo dos processos do INSS é culpa do IPREVILLE?",
+        "trechos": [
+          "Justiça Federal",
+          "não"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantas pessoas responderam ao censo de 2026?",
+      "Quanto tempo o IPREVILLE leva para conceder uma aposentadoria?",
+      "Quanto renderam os investimentos em 2026?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Receita diante da despesa do ano (suficiência financeira)",
+        "score": null
+      }
+    ]
+  }
+}

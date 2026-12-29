@@ -30,7 +30,7 @@ const perguntar = async (sigla: string, passo?: { titulo: string; texto: string 
 
 test.each([
   ['SEFAZ', /a biblioteca desta Pasta tem \d+ fichas com fonte/],
-  ['PGM', /ainda não possui calibração dedicada/],
+  ['NOVA', /ainda não possui calibração dedicada/],
 ])('sem servidor, o resumo da %s diz a verdade sobre a biblioteca', async (sigla, texto) => {
   await perguntar(sigla);
   expect(await screen.findByText(texto)).toBeTruthy();

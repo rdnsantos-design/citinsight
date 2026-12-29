@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ipreville-suficiencia-financeira",
+    "arvore": [],
+    "nome": "Receita diante da despesa do ano (suficiência financeira)",
+    "sentido": "maior_melhor",
+    "unidade": "reais a cada 100 pagos",
+    "valor": 162.6,
+    "ano": "2025",
+    "fonte": "Ministério da Previdência Social, Índice de Situação Previdenciária 2026, publicado em 17 de dezembro de 2026, com as contas de 2025",
+    "ficha": "IPREVILLE-04",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição que valha como nota: o Ministério usa cortes diferentes conforme a proporção de servidores na ativa em cada cidade. As posições estão na biblioteca da Pasta.",
+    "referencias": [
+      {
+        "texto": "Corte para nota A no grupo de Joinville, na edição de 2026 (arredondado): é preciso passar dele",
+        "valor": 169.6,
+        "ficha": "IPREVILLE-02"
+      },
+      {
+        "texto": "Edição anterior, de Joinville",
+        "valor": 149.6,
+        "ficha": "IPREVILLE-04"
+      },
+      {
+        "texto": "Cidade do meio, entre as outras do mesmo porte",
+        "valor": 98.2,
+        "ficha": "IPREVILLE-03"
+      }
+    ],
+    "observacao": "Para cada R$ 100 pagos, entraram cerca de R$ 163. A nota caiu porque o corte subiu, não porque o número piorou. Depende também de contratação de servidores e do repasse da Prefeitura: combinar a meta com a SGP e a SEFAZ. O corte é refeito a cada edição.",
+    "medida_mensal": {
+      "descricao": "Receita previdenciária acumulada no ano dividida pela despesa com benefícios, em reais a cada 100 pagos",
+      "unidade": "reais a cada 100 pagos"
+    }
+  },
+  {
+    "id": "ipreville-acumulacao-de-recursos",
+    "arvore": [],
+    "nome": "Dinheiro guardado no ano diante dos benefícios pagos (acumulação de recursos)",
+    "sentido": "maior_melhor",
+    "unidade": "reais a cada 100 pagos",
+    "valor": 119.3,
+    "ano": "2025",
+    "fonte": "Ministério da Previdência Social, Índice de Situação Previdenciária 2026, publicado em 17 de dezembro de 2026, com as contas de 2025",
+    "ficha": "IPREVILLE-04",
+    "comparacao": null,
+    "sem_comparacao": "Sem posição que valha como nota: o Ministério usa cortes diferentes conforme a proporção de servidores na ativa em cada cidade. As posições estão na biblioteca da Pasta.",
+    "referencias": [
+      {
+        "texto": "Corte para nota A no grupo de Joinville, na edição de 2026 (arredondado): é preciso passar dele",
+        "valor": 134.0,
+        "ficha": "IPREVILLE-02"
+      },
+      {
+        "texto": "Edição anterior, de Joinville",
+        "valor": 60.6,
+        "ficha": "IPREVILLE-04"
+      },
+      {
+        "texto": "Cidade do meio, entre as outras do mesmo porte",
+        "valor": 32.6,
+        "ficha": "IPREVILLE-03"
+      }
+    ],
+    "observacao": "O dinheiro aplicado cresceu 1,19 vez o valor pago em benefícios. O rendimento depende do mercado: nunca propor mais risco para alcançar a meta. O corte é refeito a cada edição.",
+    "medida_mensal": {
+      "descricao": "Aumento do dinheiro aplicado no ano dividido pelos benefícios pagos no ano, em reais a cada 100 pagos",
+      "unidade": "reais a cada 100 pagos"
+    }
+  }
+]

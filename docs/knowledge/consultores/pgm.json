@@ -1,0 +1,153 @@
+{
+  "notas": [
+    "Consultor da PGM (29/12/2026), versão simples: 10 fichas em `biblioteca/pgm/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "**Sem indicador e sem cor de propósito.** Atendimentos do Procon, acordos e processos medem volume. Os três números dos índices ligados à PGM são do Judiciário (competência externa) e não entram na conta da Pasta.",
+    "A dívida ativa e os descontos são da SEFAZ (SEFAZ-01, 02 e 11). A PGM cobra na Justiça. O caso de Arrecadação não foi tocado.",
+    "Os relatórios de 2024 e 2025 citam o Fundeb (VAAR) ganho na Justiça, cerca de R$ 5 e R$ 10,5 milhões. Pode ser o mesmo processo: não somar.",
+    "Precatórios: valor de Joinville não encontrado (vazio também no IGMA). A ficha só traz a regra da Emenda 136/2025, lida no artigo do TCE de São Paulo; o texto da emenda não abriu.",
+    "Lidas numa cópia guardada, porque o site é bloqueado no ambiente: as notícias do TJSC e de São José dos Campos e o artigo do TCE-SP.",
+    "Sem fonte para a matriz de importância (IPA): a PGM não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: parcela de reclamações do Procon com solução, processos por assunto e parcela ganha, prazo médio do parecer por Pasta, valor dos precatórios e atraso, e acordos pagos até o fim."
+  ],
+  "contexto": {
+    "nome": "Procuradoria-Geral",
+    "ouvidoria_2025": "1.231 processos (1,63%), com o Procon; recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Sem posição que meça o trabalho da Pasta. Os números de Justiça dos índices são do Tribunal, não da PGM.",
+    "prioridades": "Medir quantas reclamações do Procon terminam com solução, separar os processos por assunto para agir na causa, publicar pareceres referenciais novos e saber quanto o Município deve em precatórios.",
+    "fontes": [
+      "Relatórios de Transparência 2023 a 2025 (Joinville)",
+      "Tribunal de Justiça de Santa Catarina 2026",
+      "Página da PGM (Joinville)",
+      "IPS Brasil 2026",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que a PGM faz?",
+      "ficha": "PGM-01"
+    },
+    {
+      "pergunta": "Quantas pessoas o Procon atende?",
+      "ficha": "PGM-02"
+    },
+    {
+      "pergunta": "Quanto o Procon aplicou em multas?",
+      "ficha": "PGM-02"
+    },
+    {
+      "pergunta": "Quantos processos temos na Justiça?",
+      "ficha": "PGM-03"
+    },
+    {
+      "pergunta": "Quanto fizemos em acordos de dívida?",
+      "ficha": "PGM-04"
+    },
+    {
+      "pergunta": "Ganhamos dinheiro do Fundeb na Justiça?",
+      "ficha": "PGM-05"
+    },
+    {
+      "pergunta": "Como reduzir a demora dos pareceres?",
+      "ficha": "PGM-06"
+    },
+    {
+      "pergunta": "Como evitar que o conflito vire processo?",
+      "ficha": "PGM-07"
+    },
+    {
+      "pergunta": "Que cidade mede as reclamações resolvidas do Procon?",
+      "ficha": "PGM-08"
+    },
+    {
+      "pergunta": "O que mudou no pagamento de precatórios?",
+      "ficha": "PGM-09"
+    },
+    {
+      "pergunta": "A Justiça é lenta em Joinville?",
+      "ficha": "PGM-10"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "O que a PGM faz?",
+        "trechos": [
+          "Justiça",
+          "defende"
+        ]
+      },
+      {
+        "pergunta": "Quantos atendimentos o Procon fez em 2025?",
+        "trechos": [
+          "42.577"
+        ]
+      },
+      {
+        "pergunta": "Quantos processos judiciais a PGM acompanha?",
+        "trechos": [
+          "150 mil"
+        ]
+      },
+      {
+        "pergunta": "Quanto rendeu o mutirão de acordos de outubro de 2026?",
+        "trechos": [
+          "2.009.933",
+          "2 milhões"
+        ]
+      },
+      {
+        "pergunta": "Quanto do Fundeb foi garantido na Justiça?",
+        "trechos": [
+          "10,5"
+        ]
+      },
+      {
+        "pergunta": "Como ganhar tempo nos pareceres?",
+        "trechos": [
+          "referencia"
+        ]
+      },
+      {
+        "pergunta": "Que cidade evita processos com mediação?",
+        "trechos": [
+          "Porto Alegre"
+        ]
+      },
+      {
+        "pergunta": "Que cidade informa quantos casos o Procon resolve?",
+        "trechos": [
+          "São José dos Campos"
+        ]
+      },
+      {
+        "pergunta": "O que mudou nos precatórios?",
+        "trechos": [
+          "136",
+          "IPCA"
+        ]
+      },
+      {
+        "pergunta": "A PGM responde pela lentidão da Justiça?",
+        "trechos": [
+          "Tribunal",
+          "não"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quanto Joinville deve em precatórios?",
+      "Quantas reclamações do Procon de Joinville foram resolvidas?",
+      "Quantos processos o Município ganhou em 2026?",
+      "Quanto tempo demora um parecer da PGM?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Resposta a Processos Familiares",
+        "score": 36.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "notas": [
+    "Consultor do GAP (29/12/2026), versão simples: 6 fichas em `biblioteca/gap/`, aguardando revisão humana, e nenhum indicador nem modelo de meta.",
+    "**Sem indicador, sem cor e sem modelo de meta de propósito.** O gabinete não presta serviço ao cidadão, e nenhum número público mede o trabalho dele.",
+    "Acompanhamento de metas, colegiado e Câmara ficam na SEGOV (SEGOV-13 a 16 e SEGOV-19): não repetir aqui.",
+    "A cópia da Lei Orgânica é antiga: conferir com a PGM o prazo de 15 dias. O relatório de 100 dias é imagem, com 100 itens.",
+    "Sem fonte para a matriz de importância (IPA): o GAP não está em `CONSULTORES_POR_PASTA`.",
+    "A pedir à Pasta: audiências de 2026 com assunto e encaminhamento, decisões do colegiado com responsável e prazo, e se existe regra para publicar a agenda da prefeita."
+  ],
+  "contexto": {
+    "nome": "Gabinete da Prefeita",
+    "ouvidoria_2025": "16 processos (0,02%); recorte por bairro: null.",
+    "fepese": null,
+    "rankings": "Sem posição: nenhum índice mede o trabalho do gabinete.",
+    "prioridades": "Registrar o encaminhamento de cada audiência, reservar tempo fixo na agenda para as prioridades do ano e publicar a agenda da prefeita.",
+    "fontes": [
+      "Página do Gabinete (Joinville)",
+      "Relatório 100 Dias de Gestão 2026",
+      "Relatórios de Transparência 2023 a 2025 (Joinville)",
+      "Lei Orgânica de Joinville",
+      "Harvard 2025"
+    ]
+  },
+  "busca": [
+    {
+      "pergunta": "O que faz o gabinete da prefeita?",
+      "ficha": "GAP-01"
+    },
+    {
+      "pergunta": "O que foi entregue nos 100 dias?",
+      "ficha": "GAP-02"
+    },
+    {
+      "pergunta": "Quantas pessoas a prefeita recebeu?",
+      "ficha": "GAP-03"
+    },
+    {
+      "pergunta": "Como organizar melhor a agenda da prefeita?",
+      "ficha": "GAP-04"
+    },
+    {
+      "pergunta": "Que cidade publica a agenda do prefeito?",
+      "ficha": "GAP-05"
+    },
+    {
+      "pergunta": "Quantos dias a prefeita pode viajar?",
+      "ficha": "GAP-06"
+    }
+  ],
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "O que faz o gabinete?",
+        "trechos": [
+          "protocol",
+          "representa"
+        ]
+      },
+      {
+        "pergunta": "Quando a prefeita assumiu?",
+        "trechos": [
+          "2 de abril"
+        ]
+      },
+      {
+        "pergunta": "Quantas pessoas foram recebidas em 2025?",
+        "trechos": [
+          "3,6 mil"
+        ]
+      },
+      {
+        "pergunta": "Como proteger tempo para as prioridades?",
+        "trechos": [
+          "horas",
+          "semana"
+        ]
+      },
+      {
+        "pergunta": "Que cidade publica a agenda do prefeito?",
+        "trechos": [
+          "Belo Horizonte"
+        ]
+      },
+      {
+        "pergunta": "A prefeita precisa de licença para viajar?",
+        "trechos": [
+          "15"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantos moradores a prefeita recebeu em 2026?",
+      "Quantos pedidos feitos em audiência foram resolvidos?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Audiências com encaminhamento",
+        "score": null
+      }
+    ]
+  }
+}
