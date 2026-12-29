@@ -37,6 +37,8 @@ export interface IndicadorComparativo {
   semEvolucao: string | null;
   /** Gasto, por exemplo: a posição vai do maior ao menor, sem dizer o que é melhor. */
   semJuizo?: boolean;
+  /** O registro muda entre cidades: mostra os valores, sem posição, mediana nem melhor do grupo. */
+  naoComparavel?: boolean;
 }
 
 export interface ComparativoIndice {
@@ -101,17 +103,24 @@ export function montarLinhas(
 
     const ranking = doGrupo
       .map((item) => ({ ...item, posicao: posicaoDe(item.valor) }))
-      .sort((a, b) => a.posicao - b.posicao || a.cidade.nome.localeCompare(b.cidade.nome));
+      .sort(
+        (a, b) =>
+          (indicador.naoComparavel ? 0 : a.posicao - b.posicao) ||
+          a.cidade.nome.localeCompare(b.cidade.nome)
+      );
 
     const valorFoco = indiceFoco >= 0 ? indicador.valores[indiceFoco] : null;
     return {
       indicador,
       valorFoco,
       valorAnteriorFoco: indiceFoco >= 0 ? (indicador.anterior?.valores[indiceFoco] ?? null) : null,
-      posicaoFoco: valorFoco === null ? null : posicaoDe(valorFoco),
+      posicaoFoco:
+        valorFoco === null || indicador.naoComparavel ? null : posicaoDe(valorFoco),
       comDado: doGrupo.length,
       totalGrupo,
-      mediana: calcularMediana(doGrupo.map((item) => item.valor)),
+      mediana: indicador.naoComparavel
+        ? null
+        : calcularMediana(doGrupo.map((item) => item.valor)),
       ranking,
     };
   });
