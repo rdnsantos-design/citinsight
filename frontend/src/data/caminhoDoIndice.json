@@ -1,0 +1,5136 @@
+{
+ "lidoEm": "2026-12-29",
+ "ciclo": "2027",
+ "perguntas": {
+  "DETRANS 18": {
+   "texto": "Quais as quantidades de equipamentos e serviços de engenharia de tráfego são implantados?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "DETRANS 19": {
+   "texto": "Quantas as infrações de trânsito geradas no ano e quais as principais?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de trânsito",
+   "coleta": "SEM_ACESSO"
+  },
+  "DETRANS 21": {
+   "texto": "Quantas pessoas impactadas pelas ações da EPTRAN?",
+   "situacao": "DEFINIDO",
+   "origem": "Planilha da escola de trânsito",
+   "coleta": "PLANILHA"
+  },
+  "DETRANS 22": {
+   "texto": "Quantas ações/atividades desenvolvidas pela EPTRAN?",
+   "situacao": "DEFINIDO",
+   "origem": "Planilha da escola de trânsito",
+   "coleta": "PLANILHA"
+  },
+  "DETRANS 23": {
+   "texto": "Quantas sinistros de trânsito com vítimas (atendidos pelo CBVJ) ocorreram no município?",
+   "situacao": "PRONTO",
+   "origem": "Planilha dos Bombeiros Voluntários",
+   "coleta": "PLANILHA"
+  },
+  "SAS 1": {
+   "texto": "Qual o número de mulheres vítima de violência atendidas na rede integrada (SAS,SES,SEPROT)?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SAS 2": {
+   "texto": "Qual a incidencia de mulheres vítimas de violência atendidas na rede integrada por bairro?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SAS 3": {
+   "texto": "Qual a proporção de casos de violência atendidos na assistência social que chegam a registrar Boletim de Ocorrência?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SAS 4": {
+   "texto": "Qual a incidencia de mulheres vítimas de violência de acordo com o tipo da violência, a idade, raça/cor e escolaridade?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SAS 5": {
+   "texto": "Quantas mulheres vítimas de violência por tipo de Violência (física, psicológica, sexual, patrimonial, moral)?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SAS 6": {
+   "texto": "Quais são os meios e armas utilizados para desferir as agressões contra as mulheres? (Ignorado; Agressão com objeto; Estrangulamento; Outras Formas de Agressão)",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SAS 7": {
+   "texto": "Quais são os Autores de agressão de acordo com o vínculo com a vítima? (Ignorado; Parceiro(a); Ex Parceiro; Familiar; Desconhecido)",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema da assistência social",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 1": {
+   "texto": "O CEPAT está conectando trabalhadores às vagas disponíveis?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha do CEPAT",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 6": {
+   "texto": "A intermediação do CEPAT está gerando contratação efetiva?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha do CEPAT",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 7": {
+   "texto": "Há equilíbrio entre vagas captadas e trabalhadores encaminhados?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha do CEPAT",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 8": {
+   "texto": "O CEPAT está captando oportunidades suficientes para a população?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha do CEPAT",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 10": {
+   "texto": "Das vagas que as empresas de Joinville abrem e cadastram no CEPAT, quantas nós estamos conseguindo preencher efetivamente com trabalhadores locais?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha do CEPAT",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 18": {
+   "texto": "Quais produtos representam as maiores participações percentuais no valor total exportado por Joinville?",
+   "situacao": "PRONTO",
+   "origem": "Comex Stat, comércio exterior",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 24": {
+   "texto": "Qual é o índice de concentração da pauta exportadora de Joinville?",
+   "situacao": "PRONTO",
+   "origem": "Comex Stat, comércio exterior",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 25": {
+   "texto": "Quantos produtos diferentes foram exportados por Joinville no período?",
+   "situacao": "PRONTO",
+   "origem": "Comex Stat, comércio exterior",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 28": {
+   "texto": "Qual foi o volume total de crédito concedido a ME/EPP no período?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SDE 29": {
+   "texto": "Qual foi o volume total de crédito concedido a empreendedores de menor porte no período?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SDE 32": {
+   "texto": "Quantas empresas ativas existem em Joinville no período analisado?",
+   "situacao": "PRONTO",
+   "origem": "Receita Federal, cadastro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 33": {
+   "texto": "Quantas empresas foram abertas no município no período analisado?",
+   "situacao": "PRONTO",
+   "origem": "Redesim, registro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 34": {
+   "texto": "Quantas empresas foram baixadas no município no período analisado?",
+   "situacao": "PRONTO",
+   "origem": "Redesim, registro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 35": {
+   "texto": "Qual é o saldo líquido de empresas no período, considerando empresas abertas menos empresas baixadas?",
+   "situacao": "PRONTO",
+   "origem": "Redesim, registro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 36": {
+   "texto": "Qual é o tempo médio, em horas ou dias, para abertura de empresas no período?",
+   "situacao": "PRONTO",
+   "origem": "Redesim, registro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 37": {
+   "texto": "Qual é o tempo médio de análise da viabilidade locacional no período?",
+   "situacao": "PRONTO",
+   "origem": "Redesim, registro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 44": {
+   "texto": "Quantos MEIs ativos existem em Joinville no período analisado?",
+   "situacao": "PRONTO",
+   "origem": "Receita Federal, cadastro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 47": {
+   "texto": "Quantos MEIs foram formalizados no município no período analisado?",
+   "situacao": "PRONTO",
+   "origem": "Receita Federal, cadastro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 62": {
+   "texto": "Qual é o valor do PIB municipal de Joinville a preços correntes?",
+   "situacao": "PRONTO",
+   "origem": "IBGE, PIB dos municípios",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 63": {
+   "texto": "Qual é o PIB per capita de Joinville?",
+   "situacao": "PRONTO",
+   "origem": "IBGE, PIB dos municípios",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 66": {
+   "texto": "Qual foi a taxa real de crescimento do PIB de Joinville?",
+   "situacao": "PRONTO",
+   "origem": "IBGE, PIB dos municípios",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 70": {
+   "texto": "Quantas hortas comunitárias estão ativas no período?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha de hortas comunitárias",
+   "coleta": "PLANILHA"
+  },
+  "SDE 71": {
+   "texto": "Qual o número total de hortelãos ativos no período?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha de hortelãos",
+   "coleta": "PLANILHA"
+  },
+  "SDE 72": {
+   "texto": "Quais terrenos públicos municipais urbanos estão disponíveis e aptos para receber hortas comunitárias em áreas prioritárias?",
+   "situacao": "MAPEADO",
+   "origem": "Mapa digital da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 78": {
+   "texto": "Quantos projetos de inovação estão em desenvolvimento em parceria com universidades ou centros de pesquisa?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SDE 84": {
+   "texto": "Qual o numero de startups na cidade.",
+   "situacao": "DEFINIDO",
+   "origem": "Associações de startups",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 86": {
+   "texto": "Qual o numero de Trabalhadores em tecnologia que residem no municipio?",
+   "situacao": "PRONTO",
+   "origem": "RAIS, do Ministério do Trabalho",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SDE 89": {
+   "texto": "Qual o numero de Startups relativas à população.",
+   "situacao": "DEFINIDO",
+   "origem": "Associações de startups",
+   "coleta": "SEM_ACESSO"
+  },
+  "SDE 90": {
+   "texto": "Quantas empresas no setor da economia criativa existem no municipio por cnaes especifico",
+   "situacao": "PRONTO",
+   "origem": "Receita Federal, cadastro de empresas",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 2": {
+   "texto": "Qual o percentual de alunos do 5º ano com nível de aprendizagem adequado em Língua Portuguesa?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 3": {
+   "texto": "Qual o percentual de alunos do 9º ano com nível de aprendizagem adequado em Língua Portuguesa?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 5": {
+   "texto": "Qual o percentual de alunos do 5º ano com nível de aprendizagem adequado em Matemática?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 6": {
+   "texto": "Qual o percentual de alunos do 9º ano com nível de aprendizagem adequado em Matemática?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 7": {
+   "texto": "Qual o percentual de alunos da rede no nível Abaixo do Básico em Língua Portuguesa?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 8": {
+   "texto": "Qual o percentual de alunos da rede no nível Abaixo do Básico em Matemática?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 9": {
+   "texto": "Qual o percentual de alunos da rede no nível Avançado em Língua Portuguesa?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 10": {
+   "texto": "Qual o percentual de alunos da rede no nível Avançado em Matemática?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 12": {
+   "texto": "Qual o percentual de alunos da rede que atingiu o nível esperado ou superior na avaliação selecionada?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 13": {
+   "texto": "Qual o percentual de alunos da rede está no nível Abaixo do Básico na avaliação selecionada?",
+   "situacao": "PRONTO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 17": {
+   "texto": "Qual a diferença no percentual de aprendizagem adequada em LP e MAT entre unidades de maior e menor vulnerabilidade nos Anos Iniciais (5º ano)?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 18": {
+   "texto": "Qual a diferença no percentual de aprendizagem adequada em LP e MAT entre unidades de maior e menor vulnerabilidade nos Anos Finais (9º ano)?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 20": {
+   "texto": "Qual a diferença no percentual de aprendizagem adequada entre alunos brancos e PPIs nos Anos Iniciais (5º ano)?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 21": {
+   "texto": "Qual a diferença no percentual de aprendizagem adequada entre alunos brancos e PPIs nos Anos Finais (9º ano)?",
+   "situacao": "MAPEADO",
+   "origem": "Planilha das avaliações de aprendizagem",
+   "coleta": "PLANILHA"
+  },
+  "SED 25": {
+   "texto": "Qual o percentual de estudantes que se encontram no nível Abaixo do Básico em pelo menos duas das últimas três avaliações?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 26": {
+   "texto": "Como evolui o percentual de alunos adequados em LP ao longo das avaliações do ano (Diagnóstica, Formativa, Somativa)?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 27": {
+   "texto": "Como evolui o percentual de alunos adequados em MAT ao longo das avaliações do ano?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 28": {
+   "texto": "Qual a taxa de aprovação dos alunos dos Anos Iniciais do Ensino Fundamental na rede municipal?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 29": {
+   "texto": "Qual a taxa de aprovação dos alunos dos Anos Finais do Ensino Fundamental na rede municipal?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 30": {
+   "texto": "Qual o percentual de alunos dos Anos Iniciais em situação de distorção idade-série?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 31": {
+   "texto": "Qual o percentual de alunos dos Anos Finais em situação de distorção idade-série?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 32": {
+   "texto": "Qual o índice de abandono escolar na rede municipal no período?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 33": {
+   "texto": "Qual a taxa de abandono escolar nos Anos Iniciais do Ensino Fundamental?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 34": {
+   "texto": "Qual a taxa de abandono escolar nos Anos Finais do Ensino Fundamental?",
+   "situacao": "PRONTO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 35": {
+   "texto": "Quantos alunos da Educação Infantil apresentam frequência acumulada inferior a 75%?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 36": {
+   "texto": "Quantos alunos dos Anos Iniciais apresentam frequência acumulada inferior a 75%?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 37": {
+   "texto": "Quantos alunos dos Anos Finais apresentam frequência acumulada inferior a 75%?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 38": {
+   "texto": "Qual o percentual de frequência acumulada da rede até o dia de hoje?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 39": {
+   "texto": "Qual o percentual de frequência anual da rede municipal?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 40": {
+   "texto": "Qual o percentual de alunos em risco de abandono (frequência entre 75% e 85%)?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 41": {
+   "texto": "Quantos alunos estão em risco de reprovação por nota (média final abaixo de 5)?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 42": {
+   "texto": "Qual o percentual de alunos beneficiários do Bolsa Família com frequência acumulada abaixo de 75%?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SED 43": {
+   "texto": "Quantas crianças estão aguardando na fila de espera por vagas em creche na rede municipal?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 44": {
+   "texto": "Qual o percentual de crianças de 0 a 3 anos atendidas pela rede municipal de educação infantil?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 45": {
+   "texto": "Como a fila de espera por vagas evoluiu ao longo dos meses?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 46": {
+   "texto": "Quais bairros concentram o maior número de candidatos na fila de espera?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 47": {
+   "texto": "Quantas vagas parciais foram criadas na Educação Infantil no período em relação ao ano anterior?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 48": {
+   "texto": "Quantas vagas integrais foram criadas na Educação Infantil no período em relação ao ano anterior?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 49": {
+   "texto": "Qual o percentual de vagas de Educação Infantil ofertadas por CEIs privados conveniados?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 50": {
+   "texto": "Quantas crianças de 0 a 5 anos em situação de vulnerabilidade social (CadÚnico) não estão matriculadas na rede de Educação Infantil?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SED 51": {
+   "texto": "Qual o percentual de alunos da rede municipal matriculados em período integral?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 52": {
+   "texto": "Qual o total de alunos matriculados na rede municipal atualmente?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 53": {
+   "texto": "Como evoluiu o total anual de matrículas na rede municipal?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 54": {
+   "texto": "Como as matrículas da rede municipal se distribuem por etapa de ensino?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 56": {
+   "texto": "Como a demanda total (matrículas + fila) se compara à capacidade atual e projetada da rede?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 57": {
+   "texto": "Quais bairros concentram maior demanda reprimida por vagas escolares e não possuem obras de expansão previstas?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 58": {
+   "texto": "Qual a capacidade total instalada na rede municipal de ensino?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 59": {
+   "texto": "Qual a taxa de ocupação média das unidades escolares da rede?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 60": {
+   "texto": "Quantas vagas remanescentes (saldo) existem na rede municipal?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 63": {
+   "texto": "Quantas vagas integrais foram criadas no Ensino Fundamental no período em relação ao ano anterior?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 68": {
+   "texto": "Quantas unidades escolares estão com adequação e regularização junto ao Corpo de Bombeiros concluída?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 69": {
+   "texto": "Qual o total de turmas existentes na rede municipal?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 72": {
+   "texto": "Qual o total de docentes nas escolas municipais ativas?",
+   "situacao": "PRONTO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 74": {
+   "texto": "Qual o percentual de alunos com desempenho insuficiente (média abaixo de 5) em Língua Portuguesa e Matemática?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 75": {
+   "texto": "Qual o percentual de estudantes retidos por nota ou aprovados por decisão de Conselho de Classe?",
+   "situacao": "DEFINIDO",
+   "origem": "Inep, rendimento e distorção idade-série",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SED 77": {
+   "texto": "Qual o percentual de professores que concluíram o ciclo formativo completo?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SED 88": {
+   "texto": "Qual a taxa de cobertura vacinal dos alunos da rede municipal conforme o calendário do PNI?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SED 91": {
+   "texto": "Quantos alunos em situação de alta vulnerabilidade (CadÚnico) estão matriculados em tempo integral?",
+   "situacao": "MAPEADO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SEFAZ 21": {
+   "texto": "Qual tem sido a efetividade das nossas ações de cobrança na recuperação dos créditos protestados?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 22": {
+   "texto": "Qual é o índice de inadimplência do IPTU?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 33": {
+   "texto": "Qual o nível de execução orçamentária para os recursos próprios (por secretaria e consolidado; nos marcadores \"Dívida\", \"Custeio\" e \"Folha\") em relação ao planejado/concedido?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 34": {
+   "texto": "Qual o índice de Liquidação das despesas Totais?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 38": {
+   "texto": "Qual o montante de recursos próprios arrecadados em relação aos valores estimados nos diferentes cenários (pessimista, moderado, otimista)?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 40": {
+   "texto": "Qual o crescimento da receita de fontes Próprias no ano corrente?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 43": {
+   "texto": "Qual o crescimento do ISSQN no ano corrente?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 44": {
+   "texto": "Qual o crescimento do IPTU no ano corrente?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 47": {
+   "texto": "Qual o crescimento do ITBI no ano corrente?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 51": {
+   "texto": "Qual o percentual da amortização da dívida de ,investimentos/dívida total",
+   "situacao": "DEFINIDO",
+   "origem": "Siconfi, do Tesouro Nacional",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 52": {
+   "texto": "Qual o percentual de endividamento (60% < (DCL/RCL) ≤ 120%)",
+   "situacao": "DEFINIDO",
+   "origem": "Siconfi, do Tesouro Nacional",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 53": {
+   "texto": "Qual o percentual de poupança corrente (85% < Poupança Corrente < 95%)",
+   "situacao": "DEFINIDO",
+   "origem": "Siconfi, do Tesouro Nacional",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 54": {
+   "texto": "Qual o percentual de liquidez (0% < (RPP / Caixa) < 5%)",
+   "situacao": "DEFINIDO",
+   "origem": "Siconfi, do Tesouro Nacional",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEFAZ 57": {
+   "texto": "Qual é o índice de Pessoal?",
+   "situacao": "DEFINIDO",
+   "origem": "Siconfi, do Tesouro Nacional",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 1": {
+   "texto": "Como está o andamento das obras?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 2": {
+   "texto": "Como está o investimento em obras?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 3": {
+   "texto": "Quantos pontos de alagamento identificados já foram vistoriados e possuem diagnóstico?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SEGOV 5": {
+   "texto": "Qual o percentual executado da cota orçamentária pelas Unidades Regionais?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema financeiro da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 6": {
+   "texto": "Como está o andamento das obras de determinada secretaria?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 7": {
+   "texto": "Como está o investimento em obras de determinada secretaria?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 9": {
+   "texto": "Quantas obras de determinada categoria? Ex: Praças, escolas, etc.",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 10": {
+   "texto": "Como estão as obras em determinado período?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 11": {
+   "texto": "Quais são as obras em determinada situação? Ex: obras atrasadas",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 13": {
+   "texto": "Como estão as obras de determinada categoria?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de obras da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEGOV 20": {
+   "texto": "Qual a taxa de ocupação hospitalar mensal?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema do Hospital São José",
+   "coleta": "SEM_ACESSO"
+  },
+  "SEGOV 21": {
+   "texto": "Qual o tempo médio de permanência dos leitos no mês?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema do Hospital São José",
+   "coleta": "SEM_ACESSO"
+  },
+  "SEGOV 30": {
+   "texto": "Quantas crianças estão aguardando na fila de espera por vagas em creche na rede municipal?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema escolar da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEPROT 3": {
+   "texto": "Quantos feminicídios ocorreram?",
+   "situacao": "PRONTO",
+   "origem": "Sinesp, do Ministério da Justiça, e planilha de segurança da SEPROT",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 4": {
+   "texto": "Quantos homicídios ocorreram?",
+   "situacao": "PRONTO",
+   "origem": "Sinesp, do Ministério da Justiça, e planilha de segurança da SEPROT",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 5": {
+   "texto": "Quantos estupros ocorreram?",
+   "situacao": "PRONTO",
+   "origem": "Sinesp, do Ministério da Justiça, e planilha de segurança da SEPROT",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 7": {
+   "texto": "Quantos estupros de violência domésticas ocorreram?",
+   "situacao": "PRONTO",
+   "origem": "Sinesp, do Ministério da Justiça, e planilha de segurança da SEPROT",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 17": {
+   "texto": "Quantas ocorrências de desastres naturais (enchentes, deslizamentos, vendavais) foram registradas no município no período?",
+   "situacao": "PRONTO",
+   "origem": "S2ID, sistema federal de desastres",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEPROT 18": {
+   "texto": "Quantas pessoas foram desalojadas ou desabrigadas em decorrência de eventos de risco no período?",
+   "situacao": "PRONTO",
+   "origem": "S2ID, sistema federal de desastres",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEPROT 19": {
+   "texto": "Quantos alertas e avisos de risco foram emitidos para a população no período?",
+   "situacao": "DEFINIDO",
+   "origem": "Planilha de alertas da Defesa Civil",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 20": {
+   "texto": "Quantas Declarações de Situação de Emergência ou Estado de Calamidade Pública foram decretadas no município no período?",
+   "situacao": "PRONTO",
+   "origem": "S2ID, sistema federal de desastres",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEPROT 21": {
+   "texto": "Quantas famílias residem em áreas de alto risco mapeadas pela Defesa Civil?",
+   "situacao": "PRONTO",
+   "origem": "Planilha de áreas de risco da Defesa Civil",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 22": {
+   "texto": "Quantas edificações em área de risco existem em Joinville?",
+   "situacao": "PRONTO",
+   "origem": "Planilha de áreas de risco da Defesa Civil",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 23": {
+   "texto": "Quantas ações de capacitação e simulados de Defesa Civil foram realizados com a comunidade no período?",
+   "situacao": "DEFINIDO",
+   "origem": "Planilha de ações da Defesa Civil",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 24": {
+   "texto": "Quantas estações de monitoramento hidrometeorológico estão em funcionamento no período?",
+   "situacao": "DEFINIDO",
+   "origem": "Planilha de alertas da Defesa Civil",
+   "coleta": "PLANILHA"
+  },
+  "SEPROT 25": {
+   "texto": "Quantos processos de gestão de risco foram abertos no SEI no mês?",
+   "situacao": "PRONTO",
+   "origem": "Processos no SEI",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SEPROT 27": {
+   "texto": "Quantos relatórios, pareceres técnicos e recomendações de gestão de risco foram gerados no mês?",
+   "situacao": "PRONTO",
+   "origem": "Processos no SEI",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 5": {
+   "texto": "Os medicamentos essenciais da rede de saúde estão disponíveis em quantidade suficiente para atender à demanda da população?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SES 6": {
+   "texto": "Estamos conseguindo retirar pessoas da situação de rua por meio dos instrumentos de saúde?",
+   "situacao": "DEFINIDO",
+   "origem": "Planilha da Unidade de Saúde Mental",
+   "coleta": "PLANILHA"
+  },
+  "SES 8": {
+   "texto": "As UPAs estão atendendo no tempo adequado?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de saúde da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 9": {
+   "texto": "O SAMU está chegando rápido ao cidadão?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SES 12": {
+   "texto": "Qual é a capacidade da nossa Atenção Primária de resolver os problemas de saúde da população sem necessidade de encaminhamento para especialistas ou UPAs?",
+   "situacao": "DEFINIDO",
+   "origem": "Siaps, sistema federal da atenção primária",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 13": {
+   "texto": "O nosso acompanhamento de doenças crônicas (como diabetes e hipertensão) na APS está sendo eficiente o suficiente para evitar que os cidadãos piorem e precisem ser internados em hospitais?",
+   "situacao": "DEFINIDO",
+   "origem": "Siaps, sistema federal da atenção primária",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 14": {
+   "texto": "A nossa rede está conseguindo monitorar ativamente e manter sob controle clínico a população idosa e hipertensa, evitando complicações graves como AVC ou Infarto?",
+   "situacao": "DEFINIDO",
+   "origem": "Siaps, sistema federal da atenção primária",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 15": {
+   "texto": "Qual é a cobertura do programa de implantes de contracepção de longo prazo (Implanon) entre as mulheres em idade fértil prioritárias/vulneráveis do nosso município?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SES 17": {
+   "texto": "Qual a estrutura da Rede Municipal de Saúde?",
+   "situacao": "PRONTO",
+   "origem": "CNES, cadastro nacional de saúde",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 18": {
+   "texto": "Qual a força de trabalho na Rede de Saúde?",
+   "situacao": "PRONTO",
+   "origem": "CNES, cadastro nacional de saúde",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 19": {
+   "texto": "Qual a situação os instrumentos de gestão?",
+   "situacao": "PRONTO",
+   "origem": "DigiSUS, do Ministério da Saúde",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 20": {
+   "texto": "Qual o tempo de permanência aguardando encaminhamento hospitalar de um paciente nas nossas unidades de pronto atendimento?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SES 24": {
+   "texto": "Quantos pacientes dos grupos de risco faltaram em suas agendas programadas nas Unidades Básicas de Saúde da Família?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de saúde da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 29": {
+   "texto": "Qual o tempo de espera das filas de exames e consultas especializadas que são atendidas integralmente pelo município?",
+   "situacao": "DEFINIDO",
+   "origem": null,
+   "coleta": "ORIGEM_A_DEFINIR"
+  },
+  "SES 30": {
+   "texto": "Qual a cobertura vacinal das Crianças menores de um ano em Joinville?",
+   "situacao": "DEFINIDO",
+   "origem": "Painel de vacinação do Ministério da Saúde",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SES 34": {
+   "texto": "Quantas mulheres Joinvillense foram notificadas como vítimas de violência?",
+   "situacao": "DEFINIDO",
+   "origem": "Sinan, notificações de saúde",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SGP 1": {
+   "texto": "Estamos cumprindo os limites legais de gastos e endividamento impostos pela Lei de Responsabilidade Fiscal?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de pessoal da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SGP 2": {
+   "texto": "Qual é o percentual de incremento financeiro autônomo e compulsório da folha de pagamento, decorrente exclusivamente da evolução dos planos de cargos, carreiras e vencimentos e direitos adquiridos?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de pessoal da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SGP 6": {
+   "texto": "O nível de qualificação formal dos servidores atende ao padrão de excelência exigido",
+   "situacao": "PRONTO",
+   "origem": "Sistema de pessoal da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SGP 9": {
+   "texto": "Qual é o custo remuneratório médio por servidor e como ele impacta a despesa de pessoal?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de pessoal da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  },
+  "SGP 18": {
+   "texto": "Em que ritmo o custo com servidores está aumentando e qual o impacto disso no orçamento?",
+   "situacao": "DEFINIDO",
+   "origem": "Sistema de pessoal da Prefeitura",
+   "coleta": "A_CONFIRMAR"
+  }
+ },
+ "assuntos": [
+  {
+   "id": "caj-coleta-esgoto",
+   "assunto": "Coleta de esgoto",
+   "pasta": "CAJ",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "População atendida por coleta de esgoto",
+    "valor": 46.44,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 25,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "População com coleta de esgoto por rede, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os imóveis ligados à rede.",
+   "sugestao": "Imóveis ligados à rede de esgoto no mês",
+   "indicadorId": "caj-coleta-esgoto"
+  },
+  {
+   "id": "seprot-populacao-alto-risco",
+   "assunto": "% da população exposta a alto risco de ameaças naturais",
+   "pasta": "SEPROT",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": true,
+   "medida": {
+    "nome": "População em área de alto risco de desastre natural",
+    "valor": 15.71,
+    "unidade": "%",
+    "ano": "2022",
+    "posicao": 18,
+    "total": 19
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SEPROT 21",
+    "SEPROT 22"
+   ],
+   "perguntas": [
+    "SEPROT 21",
+    "SEPROT 22",
+    "SEPROT 25",
+    "SEPROT 27"
+   ],
+   "medicao": "Edificações em risco alto ou muito alto, pelo mapeamento municipal, sempre com o mesmo método. O percentual da população só muda quando sai novo levantamento federal.",
+   "sugestao": null,
+   "indicadorId": "seprot-populacao-alto-risco"
+  },
+  {
+   "id": "sas-situacao-de-rua",
+   "assunto": "População em situação de rua",
+   "pasta": "SAS",
+   "indices": [
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Famílias em situação de rua no Cadastro Único",
+    "valor": 207.08,
+    "unidade": "a cada 10 mil famílias do Cadastro Único",
+    "ano": "2025",
+    "posicao": 31,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SES 6"
+   ],
+   "medicao": "Famílias em situação de rua no Cadastro Único, uma vez por mês, junto com as pessoas que saíram da rua para uma moradia e continuaram nela.",
+   "sugestao": null,
+   "indicadorId": "sas-situacao-de-rua"
+  },
+  {
+   "id": "sehab-piso-adequado",
+   "assunto": "Domicílios com Pisos Adequados",
+   "pasta": "SEHAB",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Famílias de baixa renda com piso adequado em casa",
+    "valor": 96.92,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 28,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Percentual do IPS, uma vez por ano, só com as famílias do Cadastro Único, e, todo mês, as casas com o piso refeito e vistoriado.",
+   "sugestao": null,
+   "indicadorId": "sehab-piso-adequado"
+  },
+  {
+   "id": "caj-atendimento-agua",
+   "assunto": "Abastecimento de água",
+   "pasta": "CAJ",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "População atendida pela rede de água",
+    "valor": 97.9,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 20,
+    "total": 32
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "População atendida pela rede de água, pelo SINISA, uma vez por ano.",
+   "sugestao": null,
+   "indicadorId": "caj-atendimento-agua"
+  },
+  {
+   "id": "cgm-transparencia",
+   "assunto": "Transparência municipal",
+   "pasta": "CGM",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Transparência do portal da Prefeitura",
+    "valor": 100,
+    "unidade": "%",
+    "ano": "2026",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Nota da Prefeitura no Programa Nacional de Transparência Pública, uma vez por ano, e, todo mês, o número de informações atrasadas no portal.",
+   "sugestao": null,
+   "indicadorId": "cgm-transparencia"
+  },
+  {
+   "id": "seinfra-energia-com-medidor",
+   "assunto": "Domicílios com Iluminação Elétrica Adequada",
+   "pasta": "SEINFRA",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Moradias do Cadastro Único com energia elétrica e medidor próprio",
+    "valor": 76.14,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 25,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Moradias do Cadastro Único com energia e medidor próprio, uma vez por mês, pelo próprio cadastro.",
+   "sugestao": "Moradias do Cadastro Único com energia e medidor próprio, todo mês",
+   "indicadorId": "seinfra-energia-com-medidor"
+  },
+  {
+   "id": "ses-mortalidade-suicidio",
+   "assunto": "Suicídios",
+   "pasta": "SES",
+   "indices": [
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade por suicídio",
+    "valor": 7.85,
+    "unidade": "a cada 100 mil habitantes",
+    "ano": "2024",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Taxa anual do DataSUS e, uma vez por mês, pessoas contatadas pela rede de saúde depois do atendimento de urgência.",
+   "sugestao": "Pessoas contatadas pela rede depois do atendimento de urgência, todo mês",
+   "indicadorId": "ses-mortalidade-suicidio"
+  },
+  {
+   "id": "nota-ses-obesidade",
+   "assunto": "Obesidade",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Obesidade",
+    "valor": 34.27,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 32,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Adultos com peso e altura registrados na atenção primária e parte deles com obesidade, por mês",
+   "indicadorId": null
+  },
+  {
+   "id": "sde-tempo-abrir-empresa",
+   "assunto": "Tempo para abrir empresa",
+   "pasta": "SDE",
+   "indices": [
+    "CLP",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Tempo para abrir empresa",
+    "valor": 23.8,
+    "unidade": "horas",
+    "ano": "2025",
+    "posicao": 22,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SDE 36"
+   ],
+   "perguntas": [
+    "SDE 36",
+    "SDE 37"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": "sde-tempo-abrir-empresa"
+  },
+  {
+   "id": "nota-sepur-pracas-e-parques-em-areas-urbanas",
+   "assunto": "Praças e Parques em Áreas Urbanas",
+   "pasta": "SEPUR",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": true,
+   "medida": {
+    "nome": "Praças e Parques em Áreas Urbanas",
+    "valor": 1.02,
+    "unidade": "m²/hab.",
+    "ano": "edição 2026",
+    "posicao": 30,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEGOV 9",
+    "SEGOV 13"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sde-emprego-formal",
+   "assunto": "Crescimento do emprego formal",
+   "pasta": "SDE",
+   "indices": [
+    "CLP",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Crescimento do número de empregos formais",
+    "valor": 1.14,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "MAPEADO",
+   "mede": [],
+   "perguntas": [
+    "SDE 1",
+    "SDE 6",
+    "SDE 7",
+    "SDE 8",
+    "SDE 10"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": "sde-emprego-formal"
+  },
+  {
+   "id": "detrans-mortes-transito",
+   "assunto": "Mortes no trânsito",
+   "pasta": "DETRANS",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortes no trânsito por 100 mil habitantes",
+    "valor": 11.44,
+    "unidade": "mortes por 100 mil habitantes",
+    "ano": "2025",
+    "posicao": 14,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "DETRANS 23",
+    "DETRANS 19",
+    "DETRANS 18",
+    "DETRANS 21",
+    "DETRANS 22"
+   ],
+   "medicao": "Taxa anual do DataSUS, que só fica final no fim do ano seguinte, e, uma vez por mês, as mortes na cidade pela contagem do DETRANS, sempre com a mesma regra.",
+   "sugestao": null,
+   "indicadorId": "detrans-mortes-transito"
+  },
+  {
+   "id": "ses-cobertura-vacinal",
+   "assunto": "Cobertura vacinal",
+   "pasta": "SES",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Cobertura vacinal média das crianças",
+    "valor": 88.3,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [
+    "SES 30"
+   ],
+   "perguntas": [
+    "SES 30",
+    "SED 88"
+   ],
+   "medicao": "Cobertura média das vacinas infantis, uma vez por mês, pelo registro da Pasta SES, sempre com a mesma lista de vacinas.",
+   "sugestao": null,
+   "indicadorId": "ses-cobertura-vacinal"
+  },
+  {
+   "id": "nota-sde-crescimento-da-renda-media-do-trabalho-formal",
+   "assunto": "Crescimento da renda média do trabalho formal",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Crescimento da renda média do trabalho formal",
+    "valor": 3.91,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-cobertura-de-internet-movel-4g-5g",
+   "assunto": "Cobertura de Internet Móvel (4G/5G)",
+   "pasta": "SITEC",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Cobertura de Internet Móvel (4G/5G)",
+    "valor": 99.34,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 25,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-homicidios",
+   "assunto": "Homicídios",
+   "pasta": "SEPROT",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Homicídios",
+    "valor": 10.57,
+    "unidade": "por 100 mil hab.",
+    "ano": "edição 2026",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SEPROT 4"
+   ],
+   "perguntas": [
+    "SEPROT 4"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sitec-area-sem-sinal",
+   "assunto": "% de área da cidade sob zona branca / ponto morto",
+   "pasta": "SITEC",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de área da cidade sob zona branca / ponto morto",
+    "valor": 26.07,
+    "unidade": "%",
+    "ano": "Mar/2026",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Licenças de antena pedidas, emitidas e tempo de análise, por mês",
+   "indicadorId": "sitec-area-sem-sinal"
+  },
+  {
+   "id": "nota-sed-alunos-em-tempo-integral-ensino-fundamental",
+   "assunto": "Alunos em tempo integral - Ensino fundamental",
+   "pasta": "SED",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Alunos em tempo integral - Ensino fundamental",
+    "valor": 3.76,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SED 51"
+   ],
+   "perguntas": [
+    "SED 51",
+    "SED 63",
+    "SED 91"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-caj-tratamento-de-esgoto",
+   "assunto": "Tratamento de esgoto",
+   "pasta": "CAJ",
+   "indices": [
+    "CLP",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Cobertura do tratamento de esgoto",
+    "valor": 41.14,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 24,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Esgoto tratado sobre a água consumida",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-feminicidios-e-assassinatos-de-mulheres",
+   "assunto": "Feminicídios e assassinatos de mulheres",
+   "pasta": "SEPROT",
+   "indices": [
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Feminicídios por 100 mil habitantes",
+    "valor": 0.9,
+    "unidade": "feminicídios/100 mil hab.",
+    "ano": "2025",
+    "posicao": 12,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SEPROT 3"
+   ],
+   "perguntas": [
+    "SEPROT 3",
+    "SEPROT 7",
+    "SAS 1",
+    "SAS 3"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-assassinatos-de-jovens",
+   "assunto": "Assassinatos de jovens",
+   "pasta": "SEPROT",
+   "indices": [
+    "CLP",
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Assassinatos de Jovens",
+    "valor": 23.3,
+    "unidade": "por 100 mil",
+    "ano": "edição 2026",
+    "posicao": 10,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SEPROT 4"
+   ],
+   "perguntas": [
+    "SEPROT 4"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-desmatamento",
+   "assunto": "Desmatamento",
+   "pasta": "SAMA",
+   "indices": [
+    "CLP",
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Supressão da Vegetação Primária e Secundária",
+    "valor": 45.57,
+    "unidade": "ha",
+    "ano": "edição 2026",
+    "posicao": 14,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-leitos-hospitalares-por-100-mil-habitantes",
+   "assunto": "Leitos hospitalares por 100 mil habitantes",
+   "pasta": "SES",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Leitos hospitalares por 100 mil habitantes",
+    "valor": 221.05,
+    "unidade": "leitos/100 mil hab.",
+    "ano": "Jun/2026",
+    "posicao": 23,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEGOV 20",
+    "SEGOV 21",
+    "SES 20"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-equipe-de-enfermagem-e-obstetricia-por-100-mil-hab",
+   "assunto": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
+   "pasta": "SES",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
+    "valor": 193.82,
+    "unidade": "profissionais/100 mil hab.",
+    "ano": "Jun/2026",
+    "posicao": 23,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SES 18"
+   ],
+   "perguntas": [
+    "SES 18"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-taxa-bruta-de-matricula-ensino-superior",
+   "assunto": "Taxa bruta de matrícula - Ensino superior",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa bruta de matrícula - Ensino superior",
+    "valor": 61.27,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 20,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-focos-de-calor",
+   "assunto": "Focos de Calor",
+   "pasta": "SAMA",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Focos de Calor",
+    "valor": 12.74,
+    "unidade": "focos/km²",
+    "ano": "edição 2026",
+    "posicao": 21,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sed-fila-creche",
+   "assunto": "Vagas em creche e pré-escola",
+   "pasta": "SED",
+   "indices": [
+    "CLP",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa de atendimento - Educação infantil",
+    "valor": 58.85,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 11,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [
+    "SED 43",
+    "SED 44"
+   ],
+   "perguntas": [
+    "SED 43",
+    "SED 44",
+    "SED 45",
+    "SED 46",
+    "SED 47",
+    "SED 48",
+    "SED 49",
+    "SED 56",
+    "SED 57",
+    "SED 58",
+    "SED 59",
+    "SED 60",
+    "SEGOV 30",
+    "SED 50"
+   ],
+   "medicao": "Contagem da Pasta SED, uma vez por mês, sempre pelo mesmo critério.",
+   "sugestao": null,
+   "indicadorId": "sed-fila-creche"
+  },
+  {
+   "id": "nota-ses-da-populacao-em-domicilios-em-risco-de-inseguranca-alimentar",
+   "assunto": "% da população em domicílios em risco de insegurança alimentar",
+   "pasta": "SES",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% da população em domicílios em risco de insegurança alimentar",
+    "valor": 3.9,
+    "unidade": "%",
+    "ano": "Jun/2026",
+    "posicao": 13,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Famílias triadas para insegurança alimentar e famílias atendidas, por mês",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-mortalidade-materna",
+   "assunto": "Mortalidade materna",
+   "pasta": "SES",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade materna",
+    "valor": 13.75,
+    "unidade": "por 100 mil",
+    "ano": "2024",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-secult-acesso-a-cultura-lazer-e-esporte",
+   "assunto": "Acesso à Cultura, Lazer e Esporte",
+   "pasta": "SECULT",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": true,
+   "medida": {
+    "nome": "Acesso à Cultura, Lazer e Esporte",
+    "valor": 9,
+    "unidade": "escore",
+    "ano": "edição 2026",
+    "posicao": 21,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Equipamentos abertos e público atendido, por mês",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-acessos-de-telefonia-movel-4g",
+   "assunto": "Acessos de telefonia móvel - 4G",
+   "pasta": "SITEC",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Acessos de telefonia móvel - 4G",
+    "valor": 56.13,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 22,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-mortalidade-por-doencas-cronicas",
+   "assunto": "Mortalidade por doenças crônicas",
+   "pasta": "SES",
+   "indices": [
+    "IPS",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade por Doenças Crônicas Não Transmissíveis",
+    "valor": 387.49,
+    "unidade": "por 100 mil hab.",
+    "ano": "edição 2026",
+    "posicao": 13,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SES 13",
+    "SES 14",
+    "SES 24"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-despesa-com-pessoal",
+   "assunto": "Despesa com pessoal",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Despesa com pessoal",
+    "valor": 49.72,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 25,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [
+    "SEFAZ 57",
+    "SGP 1"
+   ],
+   "perguntas": [
+    "SEFAZ 57",
+    "SGP 1",
+    "SGP 2",
+    "SGP 9",
+    "SGP 18"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-medicos-por-100-mil-habitantes",
+   "assunto": "Médicos por 100 mil habitantes",
+   "pasta": "SES",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Médicos por 100 mil habitantes",
+    "valor": 337.38,
+    "unidade": "médicos/100 mil hab.",
+    "ano": "Jun/2026",
+    "posicao": 21,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SES 18"
+   ],
+   "perguntas": [
+    "SES 18"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-matricula-na-idade-escolar",
+   "assunto": "Matrícula na idade escolar",
+   "pasta": "SED",
+   "indices": [
+    "CLP",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa líquida de matrícula - Ensino fundamental",
+    "valor": 100.26,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 7,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SED 52",
+    "SED 53",
+    "SED 54"
+   ],
+   "perguntas": [
+    "SED 52",
+    "SED 53",
+    "SED 54"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-coleta-de-lixo-domiciliar",
+   "assunto": "Coleta de lixo domiciliar",
+   "pasta": "SAMA",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Domicílios com Coleta de Resíduos Adequada",
+    "valor": 97.29,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 6,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-acessos-de-telefonia-movel",
+   "assunto": "Acessos de telefonia móvel",
+   "pasta": "SITEC",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Acessos de telefonia móvel",
+    "valor": 118.99,
+    "unidade": "por 100 hab.",
+    "ano": "2025",
+    "posicao": 11,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "ses-mortalidade-ate-5-anos",
+   "assunto": "Mortalidade de crianças até 5 anos",
+   "pasta": "SES",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade de crianças até 5 anos",
+    "valor": 9.9,
+    "unidade": "por mil nascidos vivos",
+    "ano": "2024",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": "ses-mortalidade-ate-5-anos"
+  },
+  {
+   "id": "nota-sitec-da-forca-de-trabalho-em-educacao-pesquisa-e-desenvolvimento",
+   "assunto": "% da força de trabalho em educação, pesquisa e desenvolvimento",
+   "pasta": "SITEC",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% da força de trabalho em educação, pesquisa e desenvolvimento",
+    "valor": 3.28,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 30,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-acesso-a-programas-de-direitos-humanos",
+   "assunto": "Acesso a Programas de Direitos Humanos",
+   "pasta": "SAS",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Acesso a Programas de Direitos Humanos",
+    "valor": 10,
+    "unidade": "escore",
+    "ano": "edição 2026",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Programas em funcionamento e pessoas atendidas, por mês",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-mortalidade-ajustada-por-condicoes-sensiveis-a-atencao-primaria",
+   "assunto": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
+    "valor": 117.25,
+    "unidade": "por 100 mil hab.",
+    "ano": "edição 2026",
+    "posicao": 10,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SES 12",
+    "SES 13",
+    "SES 14"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-perdas-historicas-por-desastres-como-do-produto-da-cidade",
+   "assunto": "Perdas históricas por desastres como % do produto da cidade",
+   "pasta": "SEPROT",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Perdas históricas por desastres como % do produto da cidade",
+    "valor": 0.12,
+    "unidade": "%",
+    "ano": "2019–2023",
+    "posicao": 29,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SEPROT 17",
+    "SEPROT 18",
+    "SEPROT 20"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-de-domicilios-cobertos-por-sinal-5g",
+   "assunto": "% de domicílios cobertos por sinal 5G",
+   "pasta": "SITEC",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de domicílios cobertos por sinal 5G",
+    "valor": 93.78,
+    "unidade": "%",
+    "ano": "Mar/2026",
+    "posicao": 29,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-indice-de-vulnerabilidade-climatica-dos-municipios-ivcm",
+   "assunto": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
+   "pasta": "SAMA",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
+    "valor": 12.85,
+    "unidade": "escore",
+    "ano": "edição 2026",
+    "posicao": 28,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-acessos-de-banda-larga-fibra-otica",
+   "assunto": "Acessos de banda larga - Fibra ótica",
+   "pasta": "SITEC",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Acessos de banda larga - Fibra ótica",
+    "valor": 75.94,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 15,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-detrans-numero-de-automoveis-privados-per-capita",
+   "assunto": "Número de automóveis privados per capita",
+   "pasta": "DETRANS",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Número de automóveis privados per capita",
+    "valor": 0.79,
+    "unidade": "automóveis/hab.",
+    "ano": "2026",
+    "posicao": 28,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-hospitalizacoes-por-condicoes-sensiveis-a-atencao-primaria",
+   "assunto": "Hospitalizações por Condições Sensíveis à Atenção Primária",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Hospitalizações por Condições Sensíveis à Atenção Primária",
+    "valor": 898.41,
+    "unidade": "por 100 mil hab.",
+    "ano": "edição 2026",
+    "posicao": 28,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SES 12",
+    "SES 13",
+    "SES 14",
+    "SES 24"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-desnutricao-infantil",
+   "assunto": "Desnutrição infantil",
+   "pasta": "SES",
+   "indices": [
+    "CLP",
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Subnutrição",
+    "valor": 3.19,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 5,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-acessos-de-banda-larga-fixa",
+   "assunto": "Acessos de banda larga fixa",
+   "pasta": "SITEC",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Acessos de banda larga",
+    "valor": 36.01,
+    "unidade": "por 100 hab.",
+    "ano": "2025",
+    "posicao": 11,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-renda-do-trabalho-formal",
+   "assunto": "Renda do trabalho formal",
+   "pasta": "SDE",
+   "indices": [
+    "CLP",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Renda média dos trabalhadores formais",
+    "valor": 3361.01,
+    "unidade": "R$",
+    "ano": "2025",
+    "posicao": 17,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-areas-recuperadas",
+   "assunto": "Áreas recuperadas",
+   "pasta": "SAMA",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Áreas recuperadas",
+    "valor": -0.11,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 17,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-caj-de-separacao-entre-esgoto-e-drenagem-pluvial",
+   "assunto": "% de separação entre esgoto e drenagem pluvial",
+   "pasta": "CAJ",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de separação entre esgoto e drenagem pluvial",
+    "valor": 37.5,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 25,
+    "total": 32
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Ruas com rede de chuva separada da rede de esgoto",
+   "indicadorId": null
+  },
+  {
+   "id": "ses-atencao-primaria",
+   "assunto": "Cobertura da atenção primária",
+   "pasta": "SES",
+   "indices": [
+    "CLP",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Cobertura potencial da atenção primária",
+    "valor": 95.0,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 4,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SES 17",
+    "SES 18",
+    "SES 12"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": "ses-atencao-primaria"
+  },
+  {
+   "id": "ses-pre-natal",
+   "assunto": "Pré-natal com 7 ou mais consultas",
+   "pasta": "SES",
+   "indices": [
+    "CLP",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Gestantes com sete ou mais consultas de pré-natal",
+    "valor": 85.1,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Gestantes com consultas em dia, por mês e por unidade",
+   "indicadorId": "ses-pre-natal"
+  },
+  {
+   "id": "nota-detrans-morbidade-hospitalar-por-acidentes-nos-transportes",
+   "assunto": "Morbidade hospitalar por acidentes nos transportes",
+   "pasta": "DETRANS",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Morbidade hospitalar por acidentes nos transportes",
+    "valor": 4.39,
+    "unidade": "por 10 mil hab.",
+    "ano": "2025",
+    "posicao": 4,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "DETRANS 23"
+   ],
+   "perguntas": [
+    "DETRANS 23",
+    "DETRANS 19",
+    "DETRANS 18",
+    "DETRANS 21",
+    "DETRANS 22"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-areas-verdes-urbanas",
+   "assunto": "Áreas verdes urbanas",
+   "pasta": "SAMA",
+   "indices": [
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": true,
+   "medida": {
+    "nome": "Áreas Verdes Urbanas",
+    "valor": 1.67,
+    "unidade": "m²/hab.",
+    "ano": "edição 2026",
+    "posicao": 19,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Área verde urbana criada ou recuperada",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-alunos-em-tempo-integral-educacao-infantil",
+   "assunto": "Alunos em tempo integral - Educação infantil",
+   "pasta": "SED",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Alunos em tempo integral - Educação infantil",
+    "valor": 33.7,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 17,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SED 51"
+   ],
+   "perguntas": [
+    "SED 51",
+    "SED 48"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-relacao-estudante-professor-no-ensino-primario",
+   "assunto": "Relação estudante/professor no ensino primário",
+   "pasta": "SED",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Relação estudante/professor no ensino primário",
+    "valor": 19.4,
+    "unidade": "estudantes/prof.",
+    "ano": "2025",
+    "posicao": 25,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SED 52",
+    "SED 72"
+   ],
+   "perguntas": [
+    "SED 52",
+    "SED 72"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-escolas-com-acesso-a-internet-banda-larga",
+   "assunto": "Escolas com acesso à internet banda larga",
+   "pasta": "SED",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Escolas com acesso à internet banda larga",
+    "valor": 77.68,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 25,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Escolas municipais com internet na velocidade adequada, por mês",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-acessos-de-banda-larga-alta-velocidade",
+   "assunto": "Acessos de banda larga - Alta velocidade",
+   "pasta": "SITEC",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Acessos de banda larga - Alta velocidade",
+    "valor": 98.02,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 5,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-recursos-para-pesquisa-e-desenvolvimento-cientifico",
+   "assunto": "Recursos para pesquisa e desenvolvimento científico",
+   "pasta": "SITEC",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Recursos para pesquisa e desenvolvimento científico",
+    "valor": 5.44,
+    "unidade": "R$ por hab.",
+    "ano": "2025",
+    "posicao": 22,
+    "total": 33
+   },
+   "situacao": "MAPEADO",
+   "mede": [],
+   "perguntas": [
+    "SDE 78"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "caj-perdas-agua",
+   "assunto": "Perdas de água",
+   "pasta": "CAJ",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Água perdida na distribuição",
+    "valor": 30.87,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 13,
+    "total": 32
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Água perdida na distribuição, pelo SINISA, uma vez por ano. Durante o ano, a Pasta CAJ informa todo mês os litros perdidos por ligação por dia.",
+   "sugestao": "Litros perdidos por ligação por dia, todo mês",
+   "indicadorId": "caj-perdas-agua"
+  },
+  {
+   "id": "nota-sefaz-alocacao-de-fundos-de-reserva-para-desastres-orcamento",
+   "assunto": "Alocação de fundos de reserva para desastres (% orçamento)",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Alocação de fundos de reserva para desastres (% orçamento)",
+    "valor": 0.09,
+    "unidade": "%",
+    "ano": "2026",
+    "posicao": 23,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": "Valor reservado e valor usado para desastres, por mês",
+   "indicadorId": null
+  },
+  {
+   "id": "nota-caj-consumo-domestico-de-agua-per-capita-l-hab-dia",
+   "assunto": "Consumo doméstico de água per capita (L/hab.dia)",
+   "pasta": "CAJ",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Consumo doméstico de água per capita (L/hab.dia)",
+    "valor": 154.18,
+    "unidade": "L/hab.dia",
+    "ano": "2024",
+    "posicao": 23,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-mortalidade-entre-15-e-50-anos",
+   "assunto": "Mortalidade entre 15 e 50 anos",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade entre 15 e 50 anos",
+    "valor": 139.86,
+    "unidade": "por 100 mil hab.",
+    "ano": "edição 2026",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SEPROT 4",
+    "DETRANS 23"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-trabalhadores-com-ensino-superior",
+   "assunto": "Trabalhadores com ensino superior",
+   "pasta": "SDE",
+   "indices": [
+    "CLP",
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Qualificação dos trabalhadores em emprego formal",
+    "valor": 22.64,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 23,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sehab-parede-adequada",
+   "assunto": "Domicílios com Paredes Adequadas",
+   "pasta": "SEHAB",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Famílias de baixa renda com paredes adequadas em casa",
+    "valor": 94.05,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Percentual do IPS, uma vez por ano, só com as famílias do Cadastro Único, e, todo mês, as casas com paredes refeitas e vistoriadas.",
+   "sugestao": null,
+   "indicadorId": "sehab-parede-adequada"
+  },
+  {
+   "id": "nota-sed-ideb-do-ensino-fundamental",
+   "assunto": "Ideb do ensino fundamental",
+   "pasta": "SED",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC",
+    "IDGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "IDEB - Ensino fundamental anos iniciais",
+    "valor": 6.9,
+    "unidade": "nota de 0 a 10",
+    "ano": "2023",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SED 2",
+    "SED 3",
+    "SED 5",
+    "SED 6",
+    "SED 7",
+    "SED 8",
+    "SED 28",
+    "SED 29",
+    "SED 30",
+    "SED 31",
+    "SED 41",
+    "SED 9",
+    "SED 10",
+    "SED 12",
+    "SED 13",
+    "SED 25",
+    "SED 26",
+    "SED 27",
+    "SED 17",
+    "SED 18",
+    "SED 74",
+    "SED 75",
+    "SED 20",
+    "SED 21"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-de-edificios-publicos-acessiveis-pcd-escolas",
+   "assunto": "% de edifícios públicos acessíveis PcD (escolas)",
+   "pasta": "SED",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de edifícios públicos acessíveis PcD (escolas)",
+    "valor": 63.36,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 3,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-existencia-de-acoes-para-direitos-de-minorias",
+   "assunto": "Existência de Ações para Direitos de Minorias",
+   "pasta": "SAS",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Existência de Ações para Direitos de Minorias",
+    "valor": 11,
+    "unidade": "escore",
+    "ano": "edição 2026",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-abandono-no-ensino-fundamental",
+   "assunto": "Abandono no Ensino Fundamental",
+   "pasta": "SED",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Abandono no Ensino Fundamental",
+    "valor": 0.22,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SED 32",
+    "SED 33",
+    "SED 34"
+   ],
+   "perguntas": [
+    "SED 32",
+    "SED 33",
+    "SED 34",
+    "SED 35",
+    "SED 36",
+    "SED 37",
+    "SED 38",
+    "SED 39",
+    "SED 40",
+    "SED 42"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-mortalidade-por-causas-evitaveis",
+   "assunto": "Mortalidade por causas evitáveis",
+   "pasta": "SES",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortalidade por causas evitáveis",
+    "valor": 103.09,
+    "unidade": "por 100 mil",
+    "ano": "2024",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SES 8",
+    "SES 9",
+    "SES 13",
+    "SES 14"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-populacao-vulneravel",
+   "assunto": "População vulnerável",
+   "pasta": "SAS",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "População vulnerável",
+    "valor": 16.56,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-emissoes-de-gases-de-efeito-estufa",
+   "assunto": "Emissões de gases de efeito estufa",
+   "pasta": "SAMA",
+   "indices": [
+    "CLP",
+    "IPS",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Emissão de gases de efeito estufa (t CO₂e per capita)",
+    "valor": 1.65,
+    "unidade": "t CO₂e/hab.",
+    "ano": "2024",
+    "posicao": 15,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-de-energia-eletrica-de-sistemas-descentralizados-solar-gd",
+   "assunto": "% de energia elétrica de sistemas descentralizados (solar/GD)",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de energia elétrica de sistemas descentralizados (solar/GD)",
+    "valor": 2.24,
+    "unidade": "%",
+    "ano": "Jun/2026",
+    "posicao": 20,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-qualidade-da-informacao-contabil-e-fiscal",
+   "assunto": "Qualidade da informação contábil e fiscal",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Qualidade da informação contábil e fiscal",
+    "valor": 97.92,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 8,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-mortes-por-causas-indeterminadas",
+   "assunto": "Mortes por causas indeterminadas",
+   "pasta": "SEPROT",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mortes por causas indeterminadas",
+    "valor": 35.9,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 20,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-anual-da-populacao-diretamente-afetada-por-ameacas-naturais",
+   "assunto": "% anual da população diretamente afetada por ameaças naturais",
+   "pasta": "SEPROT",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% anual da população diretamente afetada por ameaças naturais",
+    "valor": 0.0,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SEPROT 18"
+   ],
+   "perguntas": [
+    "SEPROT 18",
+    "SEPROT 17",
+    "SEPROT 19",
+    "SEPROT 24"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sde-curso-tecnico",
+   "assunto": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
+    "valor": 12.19,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 10,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Matrículas em curso técnico, pelo Inep, uma vez por ano. Durante o ano, a Pasta SDE informa todo mês os moradores encaminhados pelo Cepat e matriculados.",
+   "sugestao": null,
+   "indicadorId": "sde-curso-tecnico"
+  },
+  {
+   "id": "nota-seinfra-consumo-final-total-de-energia-per-capita-gj-ano",
+   "assunto": "Consumo final total de energia per capita (GJ/ano)",
+   "pasta": "SEINFRA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Consumo final total de energia per capita (GJ/ano)",
+    "valor": 32.6,
+    "unidade": "GJ por ano",
+    "ano": "2024",
+    "posicao": 19,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-credito-per-capita",
+   "assunto": "Crédito per capita",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Crédito per capita",
+    "valor": 17932.74,
+    "unidade": "R$ por hab.",
+    "ano": "2025",
+    "posicao": 16,
+    "total": 33
+   },
+   "situacao": "MAPEADO",
+   "mede": [],
+   "perguntas": [
+    "SDE 28",
+    "SDE 29"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-dependencia-fiscal",
+   "assunto": "Dependência fiscal",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Dependência fiscal",
+    "valor": 51.7,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEFAZ 21",
+    "SEFAZ 22",
+    "SEFAZ 38",
+    "SEFAZ 40",
+    "SEFAZ 43",
+    "SEFAZ 44",
+    "SEFAZ 47"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-investimento-publico",
+   "assunto": "Investimento público",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CLP",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa de investimento",
+    "valor": 10.71,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 8,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEGOV 2",
+    "SEGOV 7",
+    "SEFAZ 33"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-gravidez-na-adolescencia-19-anos",
+   "assunto": "Gravidez na Adolescência (<19 anos)",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Gravidez na Adolescência (<19 anos)",
+    "valor": 6.98,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 5,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SES 15"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-crescimento-do-numero-de-empresas-formais-exceto-mei",
+   "assunto": "Crescimento do número de empresas formais (exceto MEI)",
+   "pasta": "SDE",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Crescimento do número de empresas formais (exceto MEI)",
+    "valor": 0.85,
+    "unidade": "%",
+    "ano": "Jun/2026",
+    "posicao": 17,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SDE 32",
+    "SDE 33",
+    "SDE 34",
+    "SDE 35"
+   ],
+   "perguntas": [
+    "SDE 32",
+    "SDE 33",
+    "SDE 34",
+    "SDE 35"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-media-de-alunos-por-turma-9o-ano-publico",
+   "assunto": "Média de alunos por turma (9º ano público)",
+   "pasta": "SED",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Média de alunos por turma (9º ano público)",
+    "valor": 29.6,
+    "unidade": "alunos/turma",
+    "ano": "2025",
+    "posicao": 17,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SED 52",
+    "SED 69"
+   ],
+   "perguntas": [
+    "SED 52",
+    "SED 69"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-consumo-de-ultraprocessados",
+   "assunto": "Consumo de Ultraprocessados",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Consumo de Ultraprocessados",
+    "valor": 81.28,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 18,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seinfra-despesas-com-ativos-de-servicos-urbanos-orcamento",
+   "assunto": "Despesas com ativos de serviços urbanos (% orçamento)",
+   "pasta": "SEINFRA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Despesas com ativos de serviços urbanos (% orçamento)",
+    "valor": 10.58,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 16,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEGOV 2",
+    "SEGOV 5"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-detrans-de-veiculos-registrados-de-baixa-emissao",
+   "assunto": "% de veículos registrados de baixa emissão",
+   "pasta": "DETRANS",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de veículos registrados de baixa emissão",
+    "valor": 0.93,
+    "unidade": "%",
+    "ano": "Jun/2026",
+    "posicao": 16,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sama-residuos-recuperados",
+   "assunto": "% de resíduos sólidos urbanos reciclados",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de resíduos sólidos urbanos reciclados",
+    "valor": 5.37,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 5,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Percentual recuperado sobre o total coletado, uma vez por mês. O volume da coleta seletiva é outra conta e não substitui este número.",
+   "sugestao": "Percentual recuperado sobre o total coletado, todo mês",
+   "indicadorId": "sama-residuos-recuperados"
+  },
+  {
+   "id": "nota-sde-formalidade-no-mercado-de-trabalho",
+   "assunto": "Formalidade no mercado de trabalho",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Formalidade no mercado de trabalho",
+    "valor": 47.68,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 6,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SDE 44",
+    "SDE 47"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-total-da-area-agricola-urbana-m2-100-mil-hab",
+   "assunto": "Total da área agrícola urbana (m²/100 mil hab.)",
+   "pasta": "SDE",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Total da área agrícola urbana (m²/100 mil hab.)",
+    "valor": 467.13,
+    "unidade": "ha por 100 mil hab.",
+    "ano": "2025",
+    "posicao": 14,
+    "total": 33
+   },
+   "situacao": "MAPEADO",
+   "mede": [],
+   "perguntas": [
+    "SDE 70",
+    "SDE 72"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-qualidade-de-internet-movel",
+   "assunto": "Qualidade de Internet Móvel",
+   "pasta": "SITEC",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Qualidade de Internet Móvel",
+    "valor": 98.15,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 3,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-despesas-anuais-com-servicos-sociais-e-comunitarios-orcamento",
+   "assunto": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
+   "pasta": "SAS",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
+    "valor": 2.22,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 13,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-obesidade-na-infancia",
+   "assunto": "Obesidade na infância",
+   "pasta": "SES",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Obesidade na infância",
+    "valor": 3.54,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 6,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sgp-qualificacao-servidor",
+   "assunto": "Qualificação do servidor",
+   "pasta": "SGP",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Qualificação do servidor",
+    "valor": 63.78,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 20,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SGP 6"
+   ],
+   "perguntas": [
+    "SGP 6"
+   ],
+   "medicao": "Percentual do CLP, uma vez por ano, e, todo mês, os servidores que concluíram o ensino superior.",
+   "sugestao": null,
+   "indicadorId": "sgp-qualificacao-servidor"
+  },
+  {
+   "id": "nota-sama-da-quantidade-total-de-residuos-plasticos-reciclados",
+   "assunto": "% da quantidade total de resíduos plásticos reciclados",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% da quantidade total de resíduos plásticos reciclados",
+    "valor": 5.24,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 3,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-cobertura-de-floresta-natural",
+   "assunto": "Cobertura de floresta natural",
+   "pasta": "SAMA",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Cobertura de floresta natural",
+    "valor": 62.35,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-expectativa-de-vida",
+   "assunto": "Expectativa de Vida",
+   "pasta": "SES",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": true,
+   "medida": {
+    "nome": "Expectativa de Vida",
+    "valor": 78.34,
+    "unidade": "anos",
+    "ano": "edição 2026",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-endividamento",
+   "assunto": "Endividamento",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Endividamento",
+    "valor": 2.69,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 10,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [
+    "SEFAZ 52"
+   ],
+   "perguntas": [
+    "SEFAZ 52",
+    "SEFAZ 51"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-pib-per-capita",
+   "assunto": "PIB per capita",
+   "pasta": "SDE",
+   "indices": [
+    "CLP",
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Produto da cidade per capita (PIB per capita)",
+    "valor": 16183.14,
+    "unidade": "US$ por hab.",
+    "ano": "2023",
+    "posicao": 8,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SDE 63"
+   ],
+   "perguntas": [
+    "SDE 63",
+    "SDE 62"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seinfra-desempenho-na-gestao-de-obras-publicas-ogu-fgts",
+   "assunto": "Desempenho na gestão de obras públicas (OGU/FGTS)",
+   "pasta": "SEINFRA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Desempenho na gestão de obras públicas (OGU/FGTS)",
+    "valor": 3.0,
+    "unidade": "Pontuação -4 a +6",
+    "ano": "Jun/2026",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEGOV 1",
+    "SEGOV 6",
+    "SEGOV 11",
+    "SEGOV 10"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sap-ifdm-indice-firjan-de-desenvolvimento-municipal",
+   "assunto": "IFDM — Índice Firjan de Desenvolvimento Municipal",
+   "pasta": "SAP",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "IFDM — Índice Firjan de Desenvolvimento Municipal",
+    "valor": 0.81,
+    "unidade": "Índice 0–1",
+    "ano": "2023",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-do-orcamento-municipal-em-acoes-tecnologias-assistivas-pcd",
+   "assunto": "% do orçamento municipal em ações/tecnologias assistivas PcD",
+   "pasta": "SAS",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% do orçamento municipal em ações/tecnologias assistivas PcD",
+    "valor": 6.056393e-05,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-do-orcamento-anual-em-iniciativas-de-agricultura-urbana",
+   "assunto": "% do orçamento anual em iniciativas de agricultura urbana",
+   "pasta": "SDE",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% do orçamento anual em iniciativas de agricultura urbana",
+    "valor": 0.06,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 9,
+    "total": 33
+   },
+   "situacao": "MAPEADO",
+   "mede": [],
+   "perguntas": [
+    "SDE 70",
+    "SDE 71",
+    "SDE 72"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-empregos-no-setor-criativo",
+   "assunto": "Empregos no setor criativo",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Empregos no setor criativo",
+    "valor": 3.4,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 6,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SDE 90"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-indice-de-vulnerabilidade-das-familias-do-cadunico-ivcad",
+   "assunto": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
+   "pasta": "SAS",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
+    "valor": 0.27,
+    "unidade": "índice (0–1)",
+    "ano": "edição 2026",
+    "posicao": 6,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-capag-capacidade-de-pagamento",
+   "assunto": "CAPAG — Capacidade de Pagamento",
+   "pasta": "SEFAZ",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "CAPAG — Capacidade de Pagamento",
+    "valor": 80.0,
+    "unidade": "nota de 0 a 100",
+    "ano": "2025",
+    "posicao": 8,
+    "total": 31
+   },
+   "situacao": "DEFINIDO",
+   "mede": [
+    "SEFAZ 52",
+    "SEFAZ 53",
+    "SEFAZ 54"
+   ],
+   "perguntas": [
+    "SEFAZ 52",
+    "SEFAZ 53",
+    "SEFAZ 54"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-despesas-com-infraestruturas-verde-e-azul-orcamento",
+   "assunto": "Despesas com infraestruturas verde e azul (% orçamento)",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Despesas com infraestruturas verde e azul (% orçamento)",
+    "valor": 1.49,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 8,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sas-atualizacao-cadastral-cadastro-unico",
+   "assunto": "Atualização Cadastral — Cadastro Único",
+   "pasta": "SAS",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Atualização Cadastral — Cadastro Único",
+    "valor": 87.79,
+    "unidade": "%",
+    "ano": "Set/2026",
+    "posicao": 8,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sap-custo-da-funcao-administrativa",
+   "assunto": "Custo da função administrativa",
+   "pasta": "SAP",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Custo da função administrativa",
+    "valor": 4.87,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-crescimento-das-empresas-de-economia-criativa",
+   "assunto": "Crescimento das empresas de economia criativa",
+   "pasta": "SDE",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Crescimento das empresas de economia criativa",
+    "valor": 4.52,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 7,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SDE 90"
+   ],
+   "perguntas": [
+    "SDE 90"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-complexidade-economica",
+   "assunto": "Complexidade econômica",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Complexidade econômica",
+    "valor": 3.04,
+    "unidade": "índice",
+    "ano": "2024",
+    "posicao": 3,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SDE 18",
+    "SDE 24",
+    "SDE 25"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-crescimento-do-pib-per-capita",
+   "assunto": "Crescimento do PIB per capita",
+   "pasta": "SDE",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Crescimento do PIB per capita",
+    "valor": 9.46,
+    "unidade": "%",
+    "ano": "2023",
+    "posicao": 16,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SDE 66"
+   ],
+   "perguntas": [
+    "SDE 66",
+    "SDE 63"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sepur-areas-permeaveis-e-drenantes-da-area-territorial",
+   "assunto": "Áreas permeáveis e drenantes (% da área territorial)",
+   "pasta": "SEPUR",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Áreas permeáveis e drenantes (% da área territorial)",
+    "valor": 65.84,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 4,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-coleta-de-residuos-solidos-municipais-per-capita-t-hab",
+   "assunto": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
+    "valor": 0.28,
+    "unidade": "t/hab.",
+    "ano": "2024",
+    "posicao": 3,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-da-populacao-com-prontuario-eletronico-unificado-on-line",
+   "assunto": "% da população com prontuário eletrônico unificado on-line",
+   "pasta": "SES",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% da população com prontuário eletrônico unificado on-line",
+    "valor": 98.72,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 3,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-despesas-anuais-com-planejamento-e-gerenciamento-de-emergencias-orca",
+   "assunto": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
+   "pasta": "SEPROT",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
+    "valor": 0.9,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-de-areas-designadas-para-protecao-natural",
+   "assunto": "% de áreas designadas para proteção natural",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% de áreas designadas para proteção natural",
+    "valor": 62.7,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 2,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sde-concentracao-de-empregos-nos-3-maiores-setores",
+   "assunto": "Concentração de empregos nos 3 maiores setores",
+   "pasta": "SDE",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Concentração de empregos nos 3 maiores setores",
+    "valor": 22.76,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-dispositivos-digitais-de-aprendizagem-por-1-000-estudantes",
+   "assunto": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
+   "pasta": "SED",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
+    "valor": 208.43,
+    "unidade": "dispositivos/1.000",
+    "ano": "2025",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-da-forca-de-trabalho-empregada-no-setor-de-tic",
+   "assunto": "% da força de trabalho empregada no setor de TIC",
+   "pasta": "SITEC",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% da força de trabalho empregada no setor de TIC",
+    "valor": 7.87,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SDE 86"
+   ],
+   "perguntas": [
+    "SDE 86"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-destinacao-do-lixo",
+   "assunto": "Destinação do lixo",
+   "pasta": "SAMA",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Destinação do lixo",
+    "valor": 0.0,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-evasao-no-ensino-medio",
+   "assunto": "Evasão no Ensino Médio",
+   "pasta": "SED",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": true,
+   "medida": {
+    "nome": "Evasão no Ensino Médio",
+    "valor": 9.22,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 28,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-abandono-no-ensino-medio",
+   "assunto": "Abandono no Ensino Médio",
+   "pasta": "SED",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Abandono no Ensino Médio",
+    "valor": 4.46,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-alunos-em-tempo-integral-ensino-medio",
+   "assunto": "Alunos em tempo integral - Ensino médio",
+   "pasta": "SED",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Alunos em tempo integral - Ensino médio",
+    "valor": 5.16,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 32,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-reprovacao-escolar-no-ensino-medio",
+   "assunto": "Reprovação Escolar no Ensino Médio",
+   "pasta": "SED",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Reprovação Escolar no Ensino Médio",
+    "valor": 9.82,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 29,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-pgm-indice-de-atendimento-a-demanda-de-justica",
+   "assunto": "Índice de Atendimento à Demanda de Justiça",
+   "pasta": "PGM",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Índice de Atendimento à Demanda de Justiça",
+    "valor": 490.73,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 26,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-taxa-liquida-de-matricula-ensino-medio",
+   "assunto": "Taxa líquida de matrícula - Ensino médio",
+   "pasta": "SED",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa líquida de matrícula - Ensino médio",
+    "valor": 83.34,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 10,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-ideb-ensino-medio",
+   "assunto": "IDEB - Ensino médio",
+   "pasta": "SED",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "IDEB - Ensino médio",
+    "valor": 4.1,
+    "unidade": "nota de 0 a 10",
+    "ano": "2023",
+    "posicao": 14,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-pgm-resposta-a-processos-familiares",
+   "assunto": "Resposta a Processos Familiares",
+   "pasta": "PGM",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Resposta a Processos Familiares",
+    "valor": 48.5,
+    "unidade": "dias",
+    "ano": "edição 2026",
+    "posicao": 8,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-nota-no-enem",
+   "assunto": "Nota no Enem",
+   "pasta": "SED",
+   "indices": [
+    "CLP",
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "ENEM",
+    "valor": 572.58,
+    "unidade": "pontos",
+    "ano": "2024",
+    "posicao": 7,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-pgm-taxa-de-congestionamento-liquida-de-processos",
+   "assunto": "Taxa de Congestionamento Líquida de Processos",
+   "pasta": "PGM",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Taxa de Congestionamento Líquida de Processos",
+    "valor": 98.82,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 15,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-segov-mulheres-eleitas",
+   "assunto": "Mulheres eleitas",
+   "pasta": "SEGOV",
+   "indices": [
+    "IPS",
+    "CSC"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Paridade de Gênero na Câmara Municipal",
+    "valor": 0.42,
+    "unidade": "índice (0–1)",
+    "ano": "edição 2026",
+    "posicao": 5,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-segov-participacao-dos-eleitores-nas-ultimas-eleicoes-municipais",
+   "assunto": "Participação dos eleitores nas últimas eleições municipais",
+   "pasta": "SEGOV",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Participação dos eleitores nas últimas eleições municipais",
+    "valor": 75.3,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": 14,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-cobertura-de-saude-suplementar",
+   "assunto": "Cobertura de saúde suplementar",
+   "pasta": "SES",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Cobertura de saúde suplementar",
+    "valor": 39.76,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 14,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-distorcao-idade-serie-no-ensino-medio",
+   "assunto": "Distorção Idade-Série no Ensino Médio",
+   "pasta": "SED",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Distorção Idade-Série no Ensino Médio",
+    "valor": 20,
+    "unidade": "%",
+    "ano": "edição 2026",
+    "posicao": 12,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ipreville-resposta-a-processos-previdenciarios",
+   "assunto": "Resposta a Processos Previdenciários",
+   "pasta": "IPREVILLE",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Resposta a Processos Previdenciários",
+    "valor": 273.01,
+    "unidade": "dias",
+    "ano": "edição 2026",
+    "posicao": 1,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-segov-custo-da-funcao-legislativa",
+   "assunto": "Custo da função legislativa",
+   "pasta": "SEGOV",
+   "indices": [
+    "CLP"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Custo da função legislativa",
+    "valor": 1.47,
+    "unidade": "%",
+    "ano": "2025",
+    "posicao": 7,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-estacoes-remotas-de-qualidade-do-ar-em-tempo-real-por-km2",
+   "assunto": "Estações remotas de qualidade do ar em tempo real por km²",
+   "pasta": "SAMA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Estações remotas de qualidade do ar em tempo real por km²",
+    "valor": null,
+    "unidade": "estações/km²",
+    "ano": "Set/2026",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sama-i-amb-meio-ambiente",
+   "assunto": "i-Amb — Meio Ambiente",
+   "pasta": "SAMA",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-Amb — Meio Ambiente",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sap-nota-planejamento",
+   "assunto": "i-Plan — Planejamento",
+   "pasta": "SAP",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-Plan — Planejamento",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Nota do Tribunal de Contas, uma vez por ano, e, todo mês, os programas com indicador, meta e resultado.",
+   "sugestao": null,
+   "indicadorId": "sap-nota-planejamento"
+  },
+  {
+   "id": "nota-sde-mulheres-empregadas-com-ensino-superior",
+   "assunto": "Mulheres Empregadas com Ensino Superior",
+   "pasta": "SDE",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Mulheres Empregadas com Ensino Superior",
+    "valor": 112.25,
+    "unidade": "por 1.000 hab.",
+    "ano": "edição 2026",
+    "posicao": 16,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sed-i-educ-educacao",
+   "assunto": "i-Educ — Educação",
+   "pasta": "SED",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-Educ — Educação",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SED 43",
+    "SED 59",
+    "SED 68",
+    "SED 77"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sefaz-i-fiscal-gestao-fiscal",
+   "assunto": "i-Fiscal — Gestão Fiscal",
+   "pasta": "SEFAZ",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-Fiscal — Gestão Fiscal",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEFAZ 33",
+    "SEFAZ 34",
+    "SEFAZ 21",
+    "SEFAZ 57"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-segov-paridade-de-negros-na-camara-municipal",
+   "assunto": "Paridade de Negros na Câmara Municipal",
+   "pasta": "SEGOV",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": false,
+   "congelado": false,
+   "medida": {
+    "nome": "Paridade de Negros na Câmara Municipal",
+    "valor": 0.67,
+    "unidade": "índice (0–1)",
+    "ano": "edição 2026",
+    "posicao": 17,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seinfra-despesas-com-infraestrutura-de-aguas-pluviais-orcamento",
+   "assunto": "Despesas com infraestrutura de águas pluviais (% orçamento)",
+   "pasta": "SEINFRA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Despesas com infraestrutura de águas pluviais (% orçamento)",
+    "valor": null,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "DEFINIDO",
+   "mede": [],
+   "perguntas": [
+    "SEGOV 3"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seinfra-estacoes-de-carregamento-ve-por-veiculo-eletrico-registrado",
+   "assunto": "Estações de carregamento VE por veículo elétrico registrado",
+   "pasta": "SEINFRA",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Estações de carregamento VE por veículo elétrico registrado",
+    "valor": null,
+    "unidade": "estações/veículo",
+    "ano": "2026",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-anual-de-propriedades-residenciais-inundadas",
+   "assunto": "% anual de propriedades residenciais inundadas",
+   "pasta": "SEPROT",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "% anual de propriedades residenciais inundadas",
+    "valor": 0.23,
+    "unidade": "%",
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SEPROT 17",
+    "SEGOV 3"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-violencia-contra-indigenas",
+   "assunto": "Violência contra Indígenas",
+   "pasta": "SEPROT",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Violência contra Indígenas",
+    "valor": 51.84,
+    "unidade": "por 100 mil",
+    "ano": "edição 2026",
+    "posicao": 22,
+    "total": 32
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-violencia-contra-mulheres",
+   "assunto": "Violência contra Mulheres",
+   "pasta": "SEPROT",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Violência contra Mulheres",
+    "valor": 429.53,
+    "unidade": "por 100 mil",
+    "ano": "edição 2026",
+    "posicao": 24,
+    "total": 33
+   },
+   "situacao": "PRONTO",
+   "mede": [
+    "SES 34",
+    "SAS 1"
+   ],
+   "perguntas": [
+    "SEPROT 5",
+    "SEPROT 7",
+    "SES 34",
+    "SAS 1",
+    "SAS 2",
+    "SAS 3",
+    "SAS 4",
+    "SAS 5",
+    "SAS 6",
+    "SAS 7"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-violencia-contra-negros",
+   "assunto": "Violência contra Negros",
+   "pasta": "SEPROT",
+   "indices": [
+    "IPS"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Violência contra Negros",
+    "valor": 254.58,
+    "unidade": "por 100 mil",
+    "ano": "edição 2026",
+    "posicao": 23,
+    "total": 33
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-seprot-i-cidade-protecao-dos-cidadaos-defesa-civil",
+   "assunto": "i-Cidade — Proteção dos Cidadãos (Defesa Civil)",
+   "pasta": "SEPROT",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-Cidade — Proteção dos Cidadãos (Defesa Civil)",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SEPROT 20",
+    "SEPROT 22",
+    "SEPROT 19",
+    "SEPROT 23",
+    "SEPROT 24"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-ses-i-saude-saude",
+   "assunto": "i-Saúde — Saúde",
+   "pasta": "SES",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-Saúde — Saúde",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "PRONTO",
+   "mede": [],
+   "perguntas": [
+    "SES 19",
+    "SES 5",
+    "SES 8",
+    "SES 29",
+    "SES 30"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "nota-sitec-numero-de-startups-mapeadas-na-cidade",
+   "assunto": "Número de startups mapeadas na cidade",
+   "pasta": "SITEC",
+   "indices": [
+    "CSC"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "Número de startups mapeadas na cidade",
+    "valor": null,
+    "unidade": "startups",
+    "ano": "2026",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "DEFINIDO",
+   "mede": [
+    "SDE 84",
+    "SDE 89"
+   ],
+   "perguntas": [
+    "SDE 84",
+    "SDE 89"
+   ],
+   "medicao": null,
+   "sugestao": null,
+   "indicadorId": null
+  },
+  {
+   "id": "sitec-governanca-ti",
+   "assunto": "i-GovTI — Governança em Tecnologia da Informação",
+   "pasta": "SITEC",
+   "indices": [
+    "IEGM"
+   ],
+   "municipal": true,
+   "congelado": false,
+   "medida": {
+    "nome": "i-GovTI — Governança em Tecnologia da Informação",
+    "valor": null,
+    "unidade": null,
+    "ano": "2024",
+    "posicao": null,
+    "total": null
+   },
+   "situacao": "SEM_OPERACIONAL",
+   "mede": [],
+   "perguntas": [],
+   "medicao": "Nota do i-GovTI, uma vez por ano, com atraso de um ano. Durante o ano, a Pasta SITEC informa todo mês os itens aprovados e em uso.",
+   "sugestao": "Itens aprovados e em uso, todo mês",
+   "indicadorId": "sitec-governanca-ti"
+  }
+ ]
+}
