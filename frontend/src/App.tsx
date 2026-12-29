@@ -381,7 +381,11 @@ function AppShell() {
               />
             ))}
 
-          {rota?.secao === 'colegiado' && <ColegiadoView />}
+          {rota?.secao === 'colegiado' && (
+            <ColegiadoView
+              onAbrirImplantacao={() => navegar({ secao: 'prefeita', implantacao: true })}
+            />
+          )}
 
           {rota?.secao === 'ouvidoria' &&
             (rota.pasta ? (

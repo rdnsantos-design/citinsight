@@ -1,5 +1,6 @@
 import { comUnidade } from '../components/metas/CamposMeta';
 import { SITUACAO, tituloDecisao } from '../components/acompanhamento/textos';
+import { assuntosDoColegiado, type AssuntoDoColegiado } from './assuntosDoColegiado';
 import { ROTULO_SITUACAO, anoImplantacao } from '../data/implantacaoStore';
 import type { Acompanhamento, CandidataPrioridade, Implantacao } from '../services/metasApi';
 
@@ -40,6 +41,35 @@ export interface PrioridadesDaTela {
   itens: string[];
 }
 
+/** O lugar entre as cidades do mesmo porte e o número, em uma linha. */
+export function fatosDoTema(tema: CandidataPrioridade): string {
+  const { posicao, total } = posicaoDoTema(tema);
+  const lugar = posicao !== null && total !== null ? `${posicao}ª de ${total} cidades do mesmo porte.` : null;
+  return [lugar, fraseDoTema(tema)].filter(Boolean).join(' ') || 'Ainda não há número de Joinville.';
+}
+
+// O servidor corta o texto longo: os fatos vão só nos primeiros assuntos.
+const COM_FATOS = 5;
+
+/** O que ela separou para a reunião. Vazio quando não há nada: a IA não deve supor. */
+function paraOColegiado(implantacao: Implantacao | null, acompanhamento: Acompanhamento | null): string {
+  const assuntos = assuntosDoColegiado(implantacao, acompanhamento);
+  const nome = (a: AssuntoDoColegiado) => `${a.nome} (Pasta ${a.pastaSigla})`;
+  const escolhas = assuntos.flatMap((a) => (a.tema ? [{ a, tema: a.tema }] : []));
+  const cobrancas = assuntos.filter((a) => !a.tema);
+  return [
+    escolhas.length &&
+      ` Não são prioridades escolhidas, mas a prefeita quer discutir no colegiado: ${escolhas
+        .map(({ a, tema }, i) => (i < COM_FATOS ? `${nome(a)}: ${fatosDoTema(tema)}` : `${nome(a)}.`))
+        .join(' ')}`,
+    cobrancas.length && ` Cobranças que a prefeita levou ao colegiado: ${cobrancas.map(nome).join('; ')}.`,
+    implantacao?.metodo === 'DISCUTIR' &&
+      ' Assunto à parte, sem ligação com as Pastas: a prefeita quer discutir o critério que ordena os assuntos.',
+  ]
+    .filter(Boolean)
+    .join('');
+}
+
 /** A lista que a Visão da Prefeita mostra, em texto, para a IA dizer o mesmo. null: ainda não carregou. */
 export function prioridadesParaIa(
   implantacao: Implantacao | null,
@@ -51,9 +81,11 @@ export function prioridadesParaIa(
       .map((i) => `${i.nome} (Pasta ${i.pastaSigla}): ${tituloDecisao(i, false)}`);
     return {
       titulo: `Prioridades de ${acompanhamento.ciclo} escolhidas pela prefeita`,
-      situacao: decisoes.length
-        ? `Esperam decisão da prefeita, e vêm primeiro: ${decisoes.join('; ')}.`
-        : 'Nenhuma decisão espera pela prefeita.',
+      situacao: `${
+        decisoes.length
+          ? `Esperam decisão da prefeita, e vêm primeiro: ${decisoes.join('; ')}.`
+          : 'Nenhuma decisão espera pela prefeita.'
+      }${paraOColegiado(implantacao, acompanhamento)}`,
       itens: acompanhamento.resumo.quadro.map((linha) => {
         const valor = (v: number | null) => (v === null ? 'sem dado' : comUnidade(v, linha.unidade));
         return `${linha.nome} (Pasta ${linha.pastaSigla}): ${SITUACAO[linha.situacao].rotulo}. Medido: ${
@@ -68,9 +100,11 @@ export function prioridadesParaIa(
   if (prioridades.length > 0) {
     return {
       titulo: `Prioridades de ${anoImplantacao()} escolhidas pela prefeita`,
-      situacao: implantacao.ativadaEm
-        ? 'As prioridades já estão valendo.'
-        : 'Falta concluir as metas e as regras de cobrança.',
+      situacao: `${
+        implantacao.ativadaEm
+          ? 'As prioridades já estão valendo.'
+          : 'Falta concluir as metas e as regras de cobrança.'
+      }${paraOColegiado(implantacao, null)}`,
       itens: prioridades.map((p) => {
         const tema = candidatas.find((c) => c.id === p.id);
         return `${tema?.nome ?? p.id}${tema ? ` (Pasta ${tema.pastaSigla})` : ''}: ${ROTULO_SITUACAO[p.situacao]}.`;
