@@ -16,9 +16,9 @@ export const modelo: OkrSalvoPasta = {
   krs: [
     {
       id: 'kr-segov-1',
-      descricao: 'Publicar o Plano de Metas da gestão e o relatório de cada semestre, como pede a Lei Orgânica',
+      descricao: 'Confirmar com a PGM qual documento vale como o Plano de Metas da Lei Orgânica e publicar o relatório de cada semestre',
       progressoPct: 0,
-      metaTexto: 'Plano e 2 relatórios por ano',
+      metaTexto: 'Plano confirmado e 2 relatórios por ano',
     },
     {
       id: 'kr-segov-2',

@@ -1,8 +1,8 @@
 {
   "notas": [
-    "Consultor da SEGOV (29/12/2026): 18 fichas em `biblioteca/segov/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "Consultor da SEGOV (29/12/2026): 19 fichas em `biblioteca/segov/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
     "**Sem indicador e sem cor de propósito.** Os quatro números que os índices ligam à SEGOV (mulheres eleitas, participação dos eleitores, custo da Câmara e paridade racial na Câmara) dependem do eleitor ou da Câmara. Leis e decretos medem volume. Por isso não há `indicadores/segov.json`.",
-    "Achado: a Lei Orgânica (artigo 77-A) exige Plano de Metas até 120 dias após a posse e relatório a cada seis meses. No site da Prefeitura só há o plano 2021-2024 e relatórios até junho de 2023. Não achar no site não prova que não existe: confirmar com a SEGOV e a PGM antes de afirmar em reunião.",
+    "Achado: a Lei Orgânica (artigo 77-A) exige Plano de Metas até 120 dias após a posse e relatório a cada seis meses. Com esse nome, o site da Prefeitura só tem o plano 2021-2024 e relatórios até junho de 2023. Existe, porém, o planejamento estratégico 2025-2028, com relatório de resultados de 2025 (SEGOV-19, a mesma fonte da SAP-10). Se um vale pelo outro, quem diz é a SEGOV com a PGM: não afirmar que falta o plano.",
     "O modelo de meta (`modelosMeta/segov.ts`) usa só obrigações da Lei Orgânica: o Plano de Metas com relatório e a resposta à Câmara em 30 dias. A cópia lida da Lei Orgânica é antiga: conferir o prazo com a PGM.",
     "Emendas (SEGOV-10): RREO, Anexo 3, 6º bimestre, conta `RREO3TransferenciasObrigatoriasDaUniaoRelativasAsEmendasIndividuais`, total de 12 meses, por habitante de 2025. Só receita corrente. Niterói sem dado em 2025. Fica só na ficha: receber mais não prova boa gestão.",
     "O relatório de 2025 é imagem, sem texto: os números da página 44 foram lidos na figura.",
@@ -16,10 +16,11 @@
     "ouvidoria_2025": "27 processos (0,04%); recorte por bairro: null.",
     "fepese": "34 perguntas, nenhuma pronta: todas na fila. Tratam de obras, filas de saúde, assistência e creche, hospital, turismo e diárias, que dependem de dados de outras Pastas.",
     "rankings": "Sem posição que meça o trabalho da Pasta. Mulheres eleitas, participação dos eleitores e custo da Câmara são decididos pelo eleitor, pelos partidos e pela Câmara.",
-    "prioridades": "Confirmar e publicar o Plano de Metas que a Lei Orgânica exige, controlar o prazo de resposta aos pedidos de informação da Câmara e ter uma lista única dos projetos estratégicos com prazo e responsável.",
+    "prioridades": "Confirmar com a PGM se o planejamento estratégico 2025-2028 vale como o Plano de Metas que a Lei Orgânica exige, levar ao colegiado as metas dele que estão abaixo do alvo, controlar o prazo de resposta aos pedidos de informação da Câmara e ter uma lista única dos projetos estratégicos com prazo e responsável.",
     "fontes": [
       "Lei Orgânica de Joinville e Emenda 22/2015",
       "Relatórios de Transparência 2022 a 2025 (Joinville)",
+      "Relatório de Resultados 2025 do planejamento estratégico (Joinville)",
       "Siconfi 2025",
       "CSC 2026 e CLP 2026",
       "Ouvidoria 2025 (Joinville)"
@@ -105,6 +106,14 @@
     {
       "pergunta": "O Conselho da Juventude está ativo?",
       "ficha": "SEGOV-18"
+    },
+    {
+      "pergunta": "Cumprimos as metas do planejamento estratégico?",
+      "ficha": "SEGOV-19"
+    },
+    {
+      "pergunta": "Quantos indicadores a Prefeitura monitora?",
+      "ficha": "SEGOV-19"
     }
   ],
   "prova": {
@@ -125,9 +134,7 @@
       {
         "pergunta": "O plano de metas da gestão atual está publicado?",
         "trechos": [
-          "2021-2024",
-          "não apareceu",
-          "junho de 2023"
+          "estratégico"
         ]
       },
       {
@@ -210,6 +217,12 @@
         "trechos": [
           "eleitor",
           "partidos"
+        ]
+      },
+      {
+        "pergunta": "Quantas metas do planejamento estratégico foram cumpridas em 2025?",
+        "trechos": [
+          "16"
         ]
       }
     ],
