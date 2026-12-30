@@ -27,7 +27,7 @@ Três arquivos e uma pasta por ano, lidos por `backend/implantacao.py`. A prefei
 
 **`2027-quedas.json`**: os assuntos em que Joinville piorou e perdeu 3 ou mais lugares entre as cidades do porte. Gerado por `backend/scripts/gerar_quedas_prioridade.py`; não editar à mão. Vira aviso na lista, assim como a meta pública não cumprida (`meta` em `docs/knowledge/indicadores/`). **Aviso não muda a nota nem as sugeridas**, por decisão de Rodrigo em 28/12/2026. Assunto sem ano anterior comparável fica sem aviso, o que não quer dizer que melhorou.
 
-Vêm marcadas na primeira abertura as cinco maiores notas, uma por Pasta, só entre assuntos que a Prefeitura controla e que o cidadão percebe (classe diferente de "Interno"). Ficam fora as que têm `quaseAtendido` (tema para manter) e as medidas há mais de cinco anos. A escolha é sempre da prefeita.
+A sugestão, que só aparece quando a prefeita pede, traz as cinco maiores notas que já têm número e forma de medir, uma por Pasta, só entre assuntos que a Prefeitura controla e que o cidadão percebe (classe diferente de "Interno"). Ficam fora as que têm `quaseAtendido` (tema para manter) e as medidas há mais de cinco anos. A escolha é sempre da prefeita.
 
 Os demais indicadores medidos das Pastas entram na lista sozinhos, sem nota.
 

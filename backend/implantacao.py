@@ -148,6 +148,12 @@ def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
     }
 
 
+FALTA_MEDIR = (
+    "A biblioteca da Pasta ainda não tem o número deste assunto.",
+    "Falta combinar com a Pasta como medir.",
+)
+
+
 def _impedimento(c: dict[str, Any]) -> str | None:
     """Por que o assunto não pode ser sugerido, seja qual for a nota."""
     nota = c["nota"]
@@ -164,9 +170,9 @@ def _impedimento(c: dict[str, Any]) -> str | None:
         return "Quase todos já são atendidos: é um assunto para manter."
     # Sem indicador e forma de medir, a meta não anda.
     if not c["indicador"]:
-        return "A biblioteca da Pasta ainda não tem o número deste assunto."
+        return FALTA_MEDIR[0]
     if not c["medicao"]:
-        return "Falta combinar com a Pasta como medir."
+        return FALTA_MEDIR[1]
     return None
 
 
@@ -176,10 +182,14 @@ def _sugerir(candidatas: list[dict[str, Any]]) -> dict[str, tuple[bool, str]]:
     Diz também o porquê de cada assunto, que a tela mostra quando a prefeita pede a sugestão.
     """
     escolhidas: set[str] = set()
+    # Assunto de nota maior que a regra pulou só por falta de número ou de forma de medir.
+    sem_medida: dict[str, str] = {}
     sugestoes = {}
     for c in candidatas:
         motivo = _impedimento(c)
         sugerida = False
+        if motivo in FALTA_MEDIR:
+            sem_medida.setdefault(c["pastaSigla"], c["nome"])
         if motivo is None and c["pastaSigla"] in escolhidas:
             motivo = f"A Pasta {c['pastaSigla']} já tem um assunto com nota maior, e a regra é um por Pasta."
         elif motivo is None and len(escolhidas) == TOTAL_SUGERIDAS:
@@ -187,7 +197,9 @@ def _sugerir(candidatas: list[dict[str, Any]]) -> dict[str, tuple[bool, str]]:
         elif motivo is None:
             sugerida = True
             escolhidas.add(c["pastaSigla"])
-            motivo = "Está entre as cinco maiores notas, uma por Pasta, do que a Prefeitura controla."
+            motivo = "Está entre as maiores notas do que a Prefeitura controla e já tem como medir, uma por Pasta."
+            if pulado := sem_medida.get(c["pastaSigla"]):
+                motivo += f" Na {c['pastaSigla']}, “{pulado}” tem nota maior, mas ainda falta como medir."
         sugestoes[c["id"]] = (sugerida, motivo)
     return sugestoes
 
