@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
+import { CircleHelp } from 'lucide-react';
 import type { ApiPrefeitaSemaforoPasta, SemaforoPastaStatus } from '../../services/api';
 import {
   REGRA_SEMAFORO,
   ROTULO_SITUACAO_PASTA,
   SITUACAO_NAO_CARREGADA,
   SITUACOES_PASTA,
-  explicarSemNumero,
   motivoCurto,
   rotuloSituacao,
 } from '../../utils/leituraPasta';
@@ -46,12 +46,12 @@ const CartaoPasta: React.FC<{ pasta: ApiPrefeitaSemaforoPasta; aoAbrir: () => vo
     <button
       type="button"
       onClick={aoAbrir}
-      className={`flex h-full w-full flex-col rounded-xl border border-t-4 border-slate-200 bg-white p-3 text-left hover:border-slate-400 ${faixa} ${FOCO}`}
+      className={`flex h-full w-full flex-col rounded-xl border-t-4 bg-white p-3 text-left shadow-sm hover:shadow-md ${faixa} ${FOCO}`}
     >
       <strong className="text-sm font-bold text-marinho">{pasta.sigla}</strong>
       <span className={`text-xs font-semibold ${texto}`}>{ROTULO_SITUACAO_PASTA[pasta.semaforo_status]}</span>
-      <span className="mt-1.5 text-xs leading-snug text-slate-700">{motivoCurto(pasta)}</span>
-      {anos && <span className="mt-auto pt-1.5 text-xs text-slate-600">{anos}</span>}
+      <span className="mt-1 text-[11px] leading-snug text-slate-600">{motivoCurto(pasta)}</span>
+      {anos && <span className="mt-auto pt-1 text-[11px] text-slate-600">{anos}</span>}
     </button>
   );
 };
@@ -63,11 +63,14 @@ const CartaoSemDado: React.FC<{ pasta: ApiPrefeitaSemaforoPasta; aoAbrir: () => 
   <button
     type="button"
     onClick={aoAbrir}
-    className={`flex h-full w-full flex-col rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 p-2 text-left hover:border-slate-400 sm:p-3 ${FOCO}`}
+    className={`flex h-full w-full flex-col rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 p-3 text-left hover:border-slate-400 ${FOCO}`}
   >
     <strong className="text-sm font-bold text-marinho">{pasta.sigla}</strong>
-    <span className="text-xs font-semibold text-slate-600">Sem dado</span>
-    <span className="mt-1.5 text-xs leading-snug text-slate-600 max-sm:hidden">{porQueSemNumero(pasta)}</span>
+    <span className="flex items-center gap-1 text-xs font-semibold text-slate-600">
+      <CircleHelp className="h-3.5 w-3.5" aria-hidden="true" />
+      Sem dado
+    </span>
+    <span className="mt-1 text-[11px] leading-snug text-slate-600">{porQueSemNumero(pasta)}</span>
   </button>
 );
 
@@ -81,69 +84,60 @@ export const QuadroPastas: React.FC<{
 }> = ({ pastas, carregada, onSelectPasta, onAbrirPastas }) => {
   const [explicar, setExplicar] = useState(false);
   const doGrupo = (situacao: SemaforoPastaStatus) => pastas.filter((p) => p.semaforo_status === situacao);
-  const semDado = doGrupo('SEM_DADOS');
   return (
-    <section className="space-y-3">
-      <TituloDaParte titulo={`Como estão as ${pastas.length} Pastas`}>
-        <button
-          type="button"
-          aria-expanded={explicar}
-          onClick={() => setExplicar((v) => !v)}
-          className={LINK}
-        >
-          O que é o alvo
-        </button>
-        <button type="button" onClick={onAbrirPastas} className={LINK}>
-          Abrir Pastas e metas
-        </button>
+    <section className="space-y-4">
+      <TituloDaParte
+        titulo={`Situação das ${pastas.length} Pastas`}
+        subtitulo={
+          <span className="flex flex-wrap gap-x-4">
+            <button
+              type="button"
+              aria-expanded={explicar}
+              onClick={() => setExplicar((v) => !v)}
+              className={LINK}
+            >
+              O que é o alvo
+            </button>
+            <button type="button" onClick={onAbrirPastas} className={LINK}>
+              Abrir Pastas e metas
+            </button>
+          </span>
+        }
+      >
+        {carregada && (
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-marinho">
+            {SITUACOES_PASTA.map((situacao) => {
+              const total = doGrupo(situacao).length;
+              return (
+                <li key={situacao} className="flex items-center gap-1">
+                  <span className={`h-3 w-3 rounded-full ${COR[situacao].ponto}`} aria-hidden="true" />
+                  {rotuloSituacao(situacao, total)} ({total})
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </TituloDaParte>
       {explicar && (
         <p className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-slate-700 leading-relaxed">
           {REGRA_SEMAFORO}
         </p>
       )}
-      {!carregada && (
+      {carregada ? (
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          {SITUACOES_PASTA.flatMap(doGrupo).map((pasta) => {
+            const Cartao = pasta.semaforo_status === 'SEM_DADOS' ? CartaoSemDado : CartaoPasta;
+            return (
+              <li key={pasta.sigla}>
+                <Cartao pasta={pasta} aoAbrir={() => onSelectPasta?.(pasta.sigla)} />
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
         <p className="text-sm text-slate-700">
           {SITUACAO_NAO_CARREGADA}. Ela aparece aqui quando o servidor responder.
         </p>
-      )}
-      {carregada && (
-        <>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700">
-            {SITUACOES_PASTA.map((situacao) => {
-              const total = doGrupo(situacao).length;
-              return (
-                <li key={situacao} className="flex items-center gap-1.5">
-                  <span className={`h-3 w-3 rounded-full ${COR[situacao].ponto}`} aria-hidden="true" />
-                  <strong className="font-semibold text-marinho tabular-nums">{total}</strong>
-                  {rotuloSituacao(situacao, total).toLowerCase()}
-                </li>
-              );
-            })}
-          </ul>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-            {SITUACOES_PASTA.filter((s) => s !== 'SEM_DADOS')
-              .flatMap(doGrupo)
-              .map((pasta) => (
-                <li key={pasta.sigla}>
-                  <CartaoPasta pasta={pasta} aoAbrir={() => onSelectPasta?.(pasta.sigla)} />
-                </li>
-              ))}
-          </ul>
-          {semDado.length > 0 && (
-            <ul className="grid grid-cols-3 gap-2 sm:gap-3 xl:grid-cols-6">
-              {semDado.map((pasta) => (
-                <li key={pasta.sigla}>
-                  <CartaoSemDado pasta={pasta} aoAbrir={() => onSelectPasta?.(pasta.sigla)} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {/* No celular o motivo não cabe em cada cartão. */}
-          {semDado.length > 0 && (
-            <p className="text-sm text-slate-600 sm:hidden">{explicarSemNumero(semDado)}</p>
-          )}
-        </>
       )}
     </section>
   );

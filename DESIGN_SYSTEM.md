@@ -1,13 +1,13 @@
 # Design system do CitInsight
 
-Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. A primeira tela trocada é a **Visão da Prefeita** (seção 10); as outras ainda seguem o visual anterior.
+Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. Telas já trocadas: **Visão da Prefeita** (seção 10) e **Escolha das prioridades** (seção 11). As outras ainda seguem o visual anterior.
 
 ## 1. De onde veio cada coisa
 
-- O item **CitInsight Design System** no UX Pilot está vazio: nenhum componente, nenhuma cor e nenhuma regra guardados. O código das telas também não é liberado pela integração.
-- Por isso, tudo aqui foi medido nas imagens das quatro telas aprovadas: Visão da Prefeita, Escolha das Prioridades, Metas e Acompanhamento (1440 px de largura, só computador).
-- **Medido:** as cores, lidas ponto a ponto na imagem. **Aproximado:** tamanho de letra, espaço e canto, com erro de 1 ou 2 px. **Proposta:** o que nenhuma das quatro imagens mostra, sempre marcado assim.
-- Valores, comparações e situações das Pastas nas quatro telas são ilustrativos, como o próprio protótipo avisa. Nenhum deles entra no sistema.
+- Rodrigo exportou o HTML das quatro telas aprovadas em 30/12/2026: Visão da Prefeita, Escolha das Prioridades, Metas e Acompanhamento. **As medidas abaixo são as do código**, não mais as medidas na imagem.
+- O HTML é protótipo: as escolhas ficam só no navegador, a IA é simulada, e valores, comparações e situações das Pastas são ilustrativos. Serve de referência visual; nenhum dado nem regra dele entra no sistema.
+- No desenho as cores se chamam `ink`, `brand` e `mist`; aqui são `marinho`, `petroleo` e `fundo`.
+- **Proposta:** o que o desenho não mostra, sempre marcado assim.
 
 ## 2. Cores
 
@@ -45,29 +45,32 @@ Regras:
 
 ## 3. Letras
 
-Uma família só, **Public Sans**, em títulos e textos (identificada pela forma das letras). Os títulos do sistema hoje usam Plus Jakarta Sans. Números com `tabular-nums`.
+Uma família só, **Public Sans**, pesos 400 a 800. Números com `tabular-nums`.
 
-| Uso | Tamanho aproximado | Peso |
+| Uso | Classe | Tamanho |
 | :--- | :--- | :--- |
-| Frase da abertura | 36 px | 700 a 800 |
-| Título da página | 30 px | 700 |
-| Número em destaque | 24 px | 700 |
-| Título de seção | 20 px | 600 a 700 |
-| Nome do assunto no cartão | 16 px | 600 |
-| Número comum | 16 a 20 px | 600 a 700 |
-| Texto de apoio e botão | 14 a 16 px | 400 e 600 |
-| Rótulo do número, etiqueta e nota | 11 a 12 px | 400 a 600 |
+| Frase da abertura | `text-2xl sm:text-4xl font-extrabold leading-tight` | 24 e 36 px |
+| Título da página | `text-3xl font-extrabold` | 30 px |
+| Número de Joinville na abertura | `text-2xl font-extrabold` | 24 px |
+| Título de seção | `text-xl font-bold` | 20 px |
+| Marca no alto | `text-lg font-extrabold` | 18 px |
+| Número de Joinville na escolha | `text-lg font-extrabold` | 18 px |
+| Número das outras cidades | `text-lg font-bold` na abertura, `text-base font-bold` na escolha | 18 e 16 px |
+| Nome do assunto, título de cartão | `text-base font-bold` | 16 px |
+| Texto de apoio, botão comum | `text-sm`, botão `font-semibold` | 14 px |
+| Rótulo do número | `text-xs` na abertura, `text-[11px]` na escolha | 12 e 11 px |
+| Etiqueta | `text-[11px] font-semibold` | 11 px |
 
 No celular, nenhuma letra fica abaixo de 12 px (regra já ativa em `index.css`).
 
 ## 4. Espaços e cantos
 
-- Escala de 4 px: 4, 8, 12, 16, 20, 24, 32 e 36.
-- Conteúdo com no máximo 1216 px, centralizado. Hoje o sistema usa 1280 px (`max-w-7xl`), com o menu lateral ao lado.
-- Entre cartões da mesma lista: 12 px. Entre seções: 32 a 36 px. Dentro do cartão: 16 a 20 px; no painel principal, 28 px; na abertura, 36 px.
-- Cantos: 16 px na abertura e nos painéis; 12 px em cartões e botões grandes; 8 px em botões comuns; 6 px em "Sem dado"; 4 a 6 px em "Prioridade"; redondo nas etiquetas.
-- Altura de botão: 48 a 52 px no principal; 36 a 38 px no comum. No celular, mínimo de 36 px (regra já ativa).
-- Cartões sem sombra forte: borda fina ou só o branco sobre o cinza.
+- Conteúdo: `max-w-7xl` (1280 px), margem lateral de 16 px no celular e 32 px no resto, 32 px entre seções.
+- Título de seção: 16 px acima do conteúdo. Cartões da mesma lista: 12 px. Colunas da página: 24 px.
+- Dentro: abertura `p-6 sm:p-9`; painel lateral `p-5`; linha da abertura `p-4 sm:p-5`; cartão da escolha `p-4`; cartão da Pasta `p-3`; painel das metas `p-5 sm:p-7`.
+- Cantos: 16 px (`rounded-2xl`) na abertura, nas listas, nos painéis e na janela; 12 px (`rounded-xl`) em cartões e botões grandes; 8 px (`rounded-lg`) em botões comuns, abas e campos; 6 px em "Sem dado"; redondo nas etiquetas.
+- Colunas: linha da abertura `2rem 1fr 8rem 10rem 11rem`; cartão da escolha `1.5rem 1fr 7rem 8rem`; escolha com painel de `22rem` à direita; metas com lista de `22rem` à esquerda; Pastas em 2, 3 e 6 colunas.
+- No sistema há o menu lateral de 256 px: as cinco colunas da abertura e as seis de Pastas só entram a partir de 1280 px de tela.
 
 ## 5. Cartões
 
@@ -88,25 +91,25 @@ Selecionado em lista de navegação (tela Metas): borda de 2 px em petróleo. O 
 
 | Etiqueta | Aparência | Quando usar |
 | :--- | :--- | :--- |
-| **Prioridade** | Fundo `#fbbf24` (`amber-400`), texto `#451a03` (`amber-950`), 12 px negrito, canto de 4 a 6 px, estrela opcional | Assunto escolhido pela prefeita |
+| **Prioridade** | Fundo `#fbbf24` (`amber-400`), texto `#451a03` (`amber-950`), 12 px, canto de 6 px com estrela na abertura e de 4 px na escolha | Assunto escolhido pela prefeita |
 | **Sem dado** | Fundo `slate-100`, borda tracejada `#94a3b8` (`slate-400`), texto `slate-600`; motivo abaixo em 12 px | Número que não existe. Componente `SemDado` |
-| **Rascunho** | *Proposta:* fundo branco, borda tracejada petróleo, texto petróleo | Meta escrita pela IA ou por alguém, ainda não salva |
+| **Rascunho** | Texto curto: fundo `violet-100`, texto `violet-800`, 12 px negrito, canto de 4 px. Meta escrita pela IA: fundo `violet-600`, texto branco, 14 px. Componente `SeloRascunho` | Texto da IA que ninguém aprovou |
 | **meta aprovada** | Fundo `#f0fdfa` (`teal-50`), texto `#0b6e6e`, ícone de confirmação, redonda | Meta que a Pasta confirmou |
 | **dados públicos** | Fundo `#f1f5f9`, texto `#475569`, 11 a 12 px, redonda | Número de fonte oficial aberta |
-| **a confirmar pela Pasta** | Igual a "dados públicos"; ícone de relógio opcional | O que a Pasta ainda não conferiu |
-| **hipótese** | Igual a "dados públicos"; ícone de frasco opcional | Efeito esperado, sem pesquisa que o confirme |
+| **a confirmar pela Pasta** | Igual a "dados públicos"; ícone de relógio na abertura | O que a Pasta ainda não conferiu |
+| **hipótese** | Igual a "dados públicos"; ícone de frasco na abertura | Efeito esperado, sem pesquisa que o confirme |
 
-- "Rascunho" não aparece em nenhuma das quatro imagens: a tela de Metas só o mostra depois de pedir à IA, e a integração entrega só o estado inicial. A aparência acima é proposta, a confirmar.
-- Na Visão da Prefeita, as três etiquetas de origem têm fundo `#f8fafc`, borda `#e2e8f0` e ícone; nas outras telas, só o fundo `#f1f5f9`. Proposta: usar a segunda forma em todas, por ser a mais frequente.
+- Violeta é só da IA e de simulação. A faixa "SIMULAÇÃO" do Acompanhamento é `violet-50` com borda tracejada `violet-500`.
+- Na Visão da Prefeita, as etiquetas de origem têm fundo `slate-50`, borda `slate-200` e ícone (`borda` em `EtiquetaOrigem`); nas outras telas, só o fundo `slate-100`.
 - "Prioridade" começa com maiúscula por ser estado escolhido por alguém; as de origem ficam em minúsculas, como no desenho.
 
 ## 7. Botões
 
 | Tipo | Aparência |
 | :--- | :--- |
-| Principal | Fundo petróleo, texto branco. Um por tela |
+| Principal | Fundo petróleo, texto branco negrito, `rounded-xl py-3`. Desligado: `slate-300`. Um por tela |
 | Escrever à mão | Fundo marinho, texto branco, ou contorno marinho de 2 px |
-| Pedir à IA | Contorno petróleo de 2 px com ícone; preenchido só quando é a ação principal da tela |
+| Pedir à IA | Contorno petróleo de 2 px, `rounded-xl py-2.5`, negrito |
 | Comum | Fundo branco, borda `slate-300`, texto marinho |
 | Desmarcar prioridade | Fundo do cartão, borda `amber-500`, texto `amber-900` |
 
@@ -114,11 +117,11 @@ Selecionado em lista de navegação (tela Metas): borda de 2 px em petróleo. O 
 
 ### Modo apresentação
 
-- `components/apresentacao/ModoApresentacao.tsx`: `BotaoApresentacao`, a chave no alto (no celular, em "Mais"), e `FaixaApresentacao`, a faixa âmbar que aparece quando está ligado. O UX Pilot só mostra a chave desligada; a faixa e o estado ligado são *proposta*.
+- `components/apresentacao/ModoApresentacao.tsx`: `BotaoApresentacao`, a chave no alto (no celular, em "Mais"), e `FaixaApresentacao`, a faixa âmbar que aparece quando está ligado. Ligado, a chave fica `amber-500` e a faixa, `amber-300`. O botão "Sair" na faixa é *proposta*.
 - Ligado, todo controle que salva, aprova ou envia fica apagado, com cadeado, e não responde a clique nem a teclado. Navegar, filtrar, abrir formulário, marcar prioridade na tela e perguntar à IA seguem funcionando.
 - Fica guardado no navegador: vale ao recarregar e nas outras abas.
 - Segunda proteção: `services/metasApi.ts` e `services/api.ts` recusam a gravação antes de ela sair do navegador. Isso inclui a rotina de acompanhamento, que roda sozinha ao abrir as telas. A proteção é deste navegador, não do servidor: outra pessoa, em outro computador, continua podendo gravar.
-- As páginas ainda não marcam os seus botões, então `acoesDeGravacao.ts` os reconhece pelo nome. **Ao trocar uma página, pôr `data-grava` em cada controle que grava**; quando todas tiverem, a lista de nomes sai.
+- As páginas ainda não marcam os seus botões, então `acoesDeGravacao.ts` os reconhece pelo nome. **Ao trocar uma página, pôr `data-grava` em cada controle que grava**; quando todas tiverem, a lista de nomes sai. Botão com nome de gravação que só abre uma revisão leva `data-so-abre`.
 
 ### Sem dado
 
@@ -147,14 +150,25 @@ A decidir antes de trocar cada página:
 4. **Área de risco.** Aparece entre os cinco assuntos e com meta aprovada, mas o dado é de 2022 e está congelado: não pode virar prioridade nem meta.
 5. **Os cinco assuntos.** Os do sistema são calculados e diferem dos do desenho.
 6. **"Atrás das pares"** deve ser "Atrás das cidades parecidas", como no resto da tela.
-7. **Celular.** O UX Pilot só tem as telas de computador.
+7. **Celular.** O HTML se adapta ao celular, mas sem o menu do sistema.
+8. **Critério e colegiado.** O desenho da escolha não traz o acordo sobre o critério, "Não agora" nem "Discutir no colegiado". Os três foram mantidos.
+9. **Depois de salvar.** No desenho, os cinco assuntos continuam na abertura, com a marca "Prioridade". No sistema, a abertura passa a mostrar só os escolhidos.
+10. **Tratamento.** O desenho usa "a senhora"; o sistema usa "você".
 
 ## 10. Visão da Prefeita: como o desenho foi aplicado
 
 - `visual-novo`, em `index.css`, troca as cores e a letra só dentro da tela. `App.tsx` põe a classe nas telas já trocadas. Os blocos usados também em outras telas não precisam de versão própria.
 - A barra dos três módulos é uma só para o sistema: ficou branca, com o módulo aberto em marinho, em todas as telas.
-- Do desenho: abertura marinho com o lugar no CLP, os cinco assuntos em linhas com os números lado a lado e um cartão por Pasta.
-- Mantido do sistema: três módulos, menu lateral, dados, "cidade do meio", régua das cidades, impacto para o cidadão, sugestão da IA só a pedido e todos os outros blocos.
-- **Fora, por mudar regra:** "Marcar prioridade" em cada linha. A escolha segue em "Começar", onde estão as condições para um assunto virar prioridade.
+- Do desenho: abertura, cinco assuntos em linhas com os números lado a lado e um cartão por Pasta, com as medidas exatas.
+- Mantido do sistema: três módulos, menu lateral, dados, "cidade do meio", régua das cidades, impacto para o cidadão, sugestão da IA só a pedido, a situação "Pede atenção", o motivo em cada Pasta e todos os outros blocos.
+- **Fora, por mudar regra:** "Marcar prioridade" em cada linha e a contagem de marcados. No lugar do botão está a régua.
 - **Fora, por falta de base:** a etiqueta "a confirmar pela Pasta" em cada linha.
-- *Proposta* para celular: cada assunto empilha nome, números e régua; Pastas com dado em duas colunas, e sem dado em três, com o motivo numa frase só.
+
+## 11. Escolha das prioridades: como o desenho foi aplicado
+
+- Endereço: `/implantacao`, primeiro dos três passos. Os outros dois ganharam só as cores, a letra e o título novos.
+- Do desenho: cartão com caixa de marcar e os números lado a lado, os cinco assuntos sempre visíveis, "Suas prioridades" fixo à direita, "Quer uma segunda opinião?" e a revisão antes de salvar.
+- **A gravação só acontece em "Confirmar e continuar".** Antes, "Continuar para as metas" gravava direto.
+- "Quer uma segunda opinião?" mostra a lista que o servidor já calcula, sem espera simulada. A opinião sobre um assunto só fica em *Ver mais*.
+- Mantido do sistema: acordo sobre o critério, impacto para o cidadão com o motivo, posição e régua, seis ordens, todos os filtros (três deles em *Mais filtros*), "Não agora", "Discutir no colegiado", dado congelado que não pode ser marcado e o limite de cinco.
+- *Proposta* para celular: a lista escolhida vem antes dos assuntos, com o botão de salvar também no fim; a opinião da IA fica por último.

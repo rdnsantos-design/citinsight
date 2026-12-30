@@ -51,11 +51,11 @@ test('a abertura mostra o lugar no ranking e o passo do ano; cidade sem posiçã
   comImplantacao({});
   const abrir = vi.fn();
   const { rerender } = render(<Destaque onAbrirImplantacao={abrir} posicao={{ posicao: 19, total: 423 }} />);
-  expect(screen.getByRole('heading').textContent).toMatch(/^19ª de 423 em competitividade\.Escolha as prioridades/);
-  fireEvent.click(screen.getByRole('button', { name: 'Começar' }));
+  expect(screen.getByRole('heading').textContent).toMatch(/^19ª de 423 em competitividade\.Veja onde ainda dá para melhorar/);
+  fireEvent.click(screen.getByRole('button', { name: 'Ver todos e escolher' }));
   expect(abrir).toHaveBeenCalledOnce();
   rerender(<Destaque onAbrirImplantacao={abrir} posicao={null} />);
-  expect(screen.getByRole('heading').textContent).toMatch(/^Escolha as prioridades/);
+  expect(screen.getByRole('heading').textContent).toMatch(/^Veja onde/);
   expect(screen.queryByText(/CLP/)).toBeNull();
 });
 

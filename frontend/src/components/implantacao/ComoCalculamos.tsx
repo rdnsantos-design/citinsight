@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Implantacao, RespostaMetodo } from '../../services/metasApi';
 import { IMPACTO } from '../../utils/impactoNoCidadao';
-import { CARTAO, PRINCIPAL, SECUNDARIO } from './comum';
+import { PRINCIPAL, SECUNDARIO } from './comum';
 
 /** De onde vêm o impacto e a nota, para a prefeita concordar ou pedir para discutir. */
 export const ComoCalculamos: React.FC<{
@@ -9,11 +9,11 @@ export const ComoCalculamos: React.FC<{
   resposta: RespostaMetodo | null;
   onResponder: (resposta: RespostaMetodo) => void;
 }> = ({ pesos, resposta, onResponder }) => (
-  <details className={CARTAO}>
-    <summary className="px-5 py-4 text-sm font-semibold text-teal-800 cursor-pointer">
+  <details className="open:rounded-2xl open:border open:border-slate-200 open:bg-white open:p-5">
+    <summary className="w-fit cursor-pointer rounded text-sm font-semibold text-petroleo focus-visible:outline-2 focus-visible:outline-petroleo">
       De onde vêm o impacto para o cidadão e a nota
     </summary>
-    <div className="px-5 pb-5 space-y-4 text-sm text-slate-700 leading-relaxed">
+    <div className="mt-4 space-y-4 text-sm text-slate-700 leading-relaxed">
       <div>
         <h3 className="text-base font-bold text-slate-900">Impacto para o cidadão</h3>
         <p className="mt-1">

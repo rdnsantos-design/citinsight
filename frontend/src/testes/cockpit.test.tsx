@@ -120,7 +120,7 @@ test('a lista filtra por Pasta, impacto, situação e nome, e os filtros se soma
   const quais = () => nomes('Todos os outros assuntos').map((n) => n?.replace(/ CAJ$/, ''));
   const escolher = (campo: string, value: string) =>
     fireEvent.change(screen.getByLabelText(campo), { target: { value } });
-  escolher('Pasta', 'CAJ');
+  escolher('Outros assuntos da Pasta', 'CAJ');
   expect(quais()).toEqual(['Água', 'Perdas']);
   escolher('Impacto para o cidadão', 'Desempenho');
   expect(quais()).toEqual(['Perdas']);
@@ -146,18 +146,34 @@ test('nada vem marcado e a IA só opina quando a prefeita pede', async () => {
   } as unknown as PropostaOkr;
   const pedido = vi.spyOn(okrs, 'proporOkrComIA').mockResolvedValue(proposta);
   abrir();
-  expect(screen.getByText('Escolha até 5. Nada vem marcado.')).toBeTruthy();
-  expect(screen.queryAllByRole('button', { pressed: true })).toHaveLength(0);
+  expect(screen.getByText(/Nada vem marcado/)).toBeTruthy();
+  expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0);
   clicar('Ver mais: Assunto 1');
   expect(screen.queryByText(/A IA também escolheria/)).toBeNull();
   expect(pedido).not.toHaveBeenCalled();
-  clicar('Ver a sugestão da IA');
+  clicar('Ver o que a IA diz deste assunto');
   expect(screen.getByText(/A IA também escolheria/)).toBeTruthy();
   expect(await screen.findByText(/de 10% para 20%/)).toBeTruthy();
   pedido.mockRestore();
 });
 
-const continuar = () => fireEvent.click(screen.getAllByRole('button', { name: 'Continuar para as metas' })[0]);
+test('a segunda opinião lista o que a IA escolheria e não marca nada', () => {
+  abrir();
+  expect(screen.queryByText('Rascunho')).toBeNull();
+  clicar('Ver a sugestão da IA');
+  const opiniao = within(screen.getByRole('region', { name: 'Segunda opinião' }));
+  expect(opiniao.getByText('Rascunho')).toBeTruthy();
+  expect(opiniao.getAllByRole('listitem')).toHaveLength(5);
+  expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0);
+});
+
+const marcar = (n: number) => fireEvent.click(screen.getByRole('checkbox', { name: `É prioridade: Assunto ${n}` }));
+const revisar = () =>
+  fireEvent.click(screen.getAllByRole('button', { name: 'Salvar prioridades e continuar' })[0]);
+const continuar = () => {
+  revisar();
+  clicar('Confirmar e continuar');
+};
 
 test('grava as três respostas e o critério, e só cabem cinco prioridades', async () => {
   const salvar = vi.spyOn(store, 'salvarImplantacao').mockResolvedValue();
@@ -165,8 +181,8 @@ test('grava as três respostas e o critério, e só cabem cinco prioridades', as
   clicar('Quero discutir o critério');
   clicar('Ver mais: Assunto 1');
   clicar('Discutir no colegiado');
-  for (const n of [2, 3, 4, 5, 6]) clicar(`É prioridade: Assunto ${n}`);
-  const setimo = screen.getByRole('button', { name: 'É prioridade: Assunto 7' }) as HTMLButtonElement;
+  for (const n of [2, 3, 4, 5, 6]) marcar(n);
+  const setimo = screen.getByRole('checkbox', { name: 'É prioridade: Assunto 7' }) as HTMLInputElement;
   expect(setimo.disabled).toBe(true);
   clicar('Tirar Assunto 6');
   expect(setimo.disabled).toBe(false);
@@ -179,20 +195,52 @@ test('grava as três respostas e o critério, e só cabem cinco prioridades', as
   salvar.mockRestore();
 });
 
+test('só grava depois da revisão, e voltar não perde a escolha', () => {
+  const salvar = vi.spyOn(store, 'salvarImplantacao').mockResolvedValue();
+  abrir();
+  marcar(1);
+  revisar();
+  const revisao = within(screen.getByRole('dialog', { name: 'Revise antes de salvar' }));
+  expect(revisao.getByRole('listitem').textContent).toContain('Assunto 1');
+  expect(document.activeElement?.textContent).toBe('Voltar e editar');
+  fireEvent.keyDown(document.activeElement as Element, { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByText('1 de 5')).toBeTruthy();
+  expect(salvar).not.toHaveBeenCalled();
+  salvar.mockRestore();
+});
+
+test('assunto com o dado congelado não pode ser marcado', () => {
+  abrir(dados({ candidatas: [tema(1), tema(2, { congelado: true })] }));
+  expect((screen.getByRole('checkbox', { name: 'É prioridade: Assunto 2' }) as HTMLInputElement).disabled).toBe(true);
+});
+
+test('com as prioridades salvas, a tela avisa e leva às metas sem gravar de novo', () => {
+  const salvar = vi.spyOn(store, 'salvarImplantacao').mockResolvedValue();
+  const irPara = abrir(dados({ versao: 1, prioridades: [{ id: 't1', metaId: null, medicao: null, resposta: null }] }));
+  expect(screen.getByText('Prioridades salvas.')).toBeTruthy();
+  clicar('Ir para as metas');
+  expect(irPara).toHaveBeenCalledWith(1);
+  marcar(2);
+  expect(screen.queryByText('Prioridades salvas.')).toBeNull();
+  expect(salvar).not.toHaveBeenCalled();
+  salvar.mockRestore();
+});
+
 test('quem sai no meio encontra as respostas guardadas', () => {
   const { unmount } = render(
     <PassoPrioridades dados={dados()} ocupado={false} podeEditar irPara={vi.fn()} executar={vi.fn()} />
   );
-  clicar('É prioridade: Assunto 1');
+  marcar(1);
   unmount();
   abrir();
-  expect(screen.getByText('1 de 5 escolhidas.')).toBeTruthy();
+  expect(screen.getByText('1 de 5')).toBeTruthy();
 });
 
 test('um servidor da versão anterior não recebe campos que não conhece', async () => {
   const salvar = vi.spyOn(store, 'salvarImplantacao').mockResolvedValue();
   abrir(dados({ respostas: undefined, metodo: undefined }));
-  clicar('É prioridade: Assunto 1');
+  marcar(1);
   continuar();
   await waitFor(() => expect(salvar).toHaveBeenCalled());
   expect(Object.keys(salvar.mock.calls[0][0])).toEqual(['prioridades']);

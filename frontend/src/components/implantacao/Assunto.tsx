@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { Check, Minus, Users } from 'lucide-react';
 import type { CandidataPrioridade, RespostaAssunto } from '../../services/metasApi';
 import { foraDoDestaque } from '../../utils/assuntosDaPrefeita';
-import { fraseDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
+import { numerosDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
 import { AcoesCongeladas, SeloDesatualizado } from '../dados/DadoDesatualizado';
-import { SimboloDoTema } from '../prefeita/SimboloDoTema';
-import { SIGLA } from '../prefeita/estilos';
+import { EtiquetaOrigem } from '../dados/EtiquetaOrigem';
+import { NumeroRotulado } from '../dados/NumeroRotulado';
+import { ReguaCidades } from '../prefeita/ReguaCidades';
 import { ImpactoNoCidadao } from './ImpactoNoCidadao';
 import { SugestaoDaIa } from './SugestaoDaIa';
-import { PRINCIPAL, SECUNDARIO } from './comum';
+import { SECUNDARIO } from './comum';
 import { DetalheAvisos, formatarNota } from './dadosDoTema';
 
 export type Resposta = 'SIM' | RespostaAssunto;
@@ -20,49 +21,18 @@ export const RESPOSTA: Record<Resposta, { rotulo: string; Icone: typeof Check; c
 };
 
 /** "Não agora" ou "Para o colegiado". A prioridade já aparece no botão. */
-export const Marca: React.FC<{ resposta?: Resposta }> = ({ resposta }) => {
+const Marca: React.FC<{ resposta?: Resposta }> = ({ resposta }) => {
   if (!resposta || resposta === 'SIM') return null;
   const { rotulo, Icone, cor } = RESPOSTA[resposta];
   return (
-    <p className={`flex items-center gap-1.5 text-sm font-semibold ${cor}`}>
+    <p className={`flex items-center gap-1.5 font-semibold ${cor}`}>
       <Icone className="w-4 h-4" aria-hidden="true" />
       {rotulo}
     </p>
   );
 };
 
-export const Botoes: React.FC<{
-  tema: CandidataPrioridade;
-  escolhido: boolean;
-  cheio: boolean;
-  aberto: boolean;
-  onResponder: (resposta: Resposta | null) => void;
-  onAbrir: () => void;
-}> = ({ tema, escolhido, cheio, aberto, onResponder, onAbrir }) => (
-  <>
-    <button
-      type="button"
-      aria-pressed={escolhido}
-      aria-label={`É prioridade: ${tema.nome}`}
-      disabled={!escolhido && (cheio || tema.congelado)}
-      onClick={() => onResponder(escolhido ? null : 'SIM')}
-      className={`${escolhido ? PRINCIPAL : SECUNDARIO} flex-1 gap-1.5`}
-    >
-      {escolhido && <Check className="w-4 h-4" aria-hidden="true" />}É prioridade
-    </button>
-    <button
-      type="button"
-      aria-expanded={aberto}
-      aria-label={`${aberto ? 'Fechar' : 'Ver mais'}: ${tema.nome}`}
-      onClick={onAbrir}
-      className="flex-1 min-h-11 px-3 text-sm font-semibold text-teal-800 hover:underline rounded-lg"
-    >
-      {aberto ? 'Fechar' : 'Ver mais'}
-    </button>
-  </>
-);
-
-export const Detalhes: React.FC<{
+const Detalhes: React.FC<{
   tema: CandidataPrioridade;
   ciclo: string;
   resposta?: Resposta;
@@ -70,9 +40,19 @@ export const Detalhes: React.FC<{
 }> = ({ tema, ciclo, resposta, onResponder }) => {
   const { nota } = tema;
   const parte = (v: number | null) => (v === null ? 'sem dado' : `${Math.round(v)} de 100`);
+  const { posicao, total } = posicaoDoTema(tema);
   const marcar = (r: RespostaAssunto) => onResponder(resposta === r ? null : r);
   return (
     <div className="border-t border-slate-200 pt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
+      {posicao !== null && total !== null && (
+        <div className="max-w-sm">
+          <p>
+            <strong className="text-slate-900">{posicao}ª</strong> de {total} cidades do mesmo porte, da melhor
+            para a pior. Laranja é Joinville; verde, a cidade do meio.
+          </p>
+          <ReguaCidades posicao={posicao} total={total} />
+        </div>
+      )}
       <DetalheAvisos tema={tema} />
       {nota && (
         <p>
@@ -113,7 +93,7 @@ export const Detalhes: React.FC<{
   );
 };
 
-/** Um assunto: onde Joinville está, o impacto para o cidadão e a decisão. */
+/** Um assunto: os números lado a lado e a escolha. Clicar em qualquer parte dos números marca. */
 export const Assunto: React.FC<{
   tema: CandidataPrioridade;
   ciclo: string;
@@ -124,58 +104,93 @@ export const Assunto: React.FC<{
 }> = ({ tema, ciclo, resposta, cheio, onResponder }) => {
   const [aberto, setAberto] = useState(false);
   const { posicao, total } = posicaoDoTema(tema);
-  const frase = fraseDoTema(tema);
+  const comPosicao = posicao !== null && total !== null;
+  const numeros = numerosDoTema(tema);
   const escolhido = resposta === 'SIM';
+  const travado = !escolhido && (cheio || tema.congelado);
   const ressalva = tema.congelado ? null : foraDoDestaque(tema);
   return (
-    <li className={`px-5 py-5 space-y-4 ${escolhido ? 'bg-teal-50/60' : ''}`}>
-      <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-        <div className="flex-1 min-w-0 flex items-start gap-3.5">
-          <span className="shrink-0 grid place-items-center w-10 h-10 rounded-xl bg-teal-50 text-teal-800">
-            <SimboloDoTema nome={tema.nome} pastaSigla={tema.pastaSigla} />
-          </span>
-          <div className="flex-1 min-w-0 space-y-1.5">
-            <h3 className="text-base font-semibold leading-snug text-slate-900">
-              {tema.nome} <span className={SIGLA}>{tema.pastaSigla}</span>
-            </h3>
-            {posicao !== null && total !== null ? (
-              <p className="text-sm text-slate-700">
-                <strong
-                  className={`text-lg font-bold tabular-nums ${
-                    posicao > total / 2 ? 'text-orange-700' : 'text-teal-800'
-                  }`}
-                >
-                  {posicao}ª
-                </strong> de{' '}
-                {total} cidades do mesmo porte
-              </p>
-            ) : (
-              <p className="text-sm text-slate-600">Sem comparação com outras cidades</p>
+    <li
+      className={`@container rounded-xl border-2 p-4 ${
+        escolhido ? 'border-amber-500 bg-amber-50' : 'border-transparent bg-white'
+      }`}
+    >
+      <label
+        className={`grid grid-cols-[1.5rem_1fr_1fr] items-center gap-3 @xl:grid-cols-[1.5rem_1fr_7rem_8rem] ${
+          travado ? 'opacity-60' : 'cursor-pointer'
+        }`}
+      >
+        <input
+          type="checkbox"
+          checked={escolhido}
+          disabled={travado}
+          aria-label={`É prioridade: ${tema.nome}`}
+          onChange={() => onResponder(escolhido ? null : 'SIM')}
+          className="h-5 w-5 accent-amber-600"
+        />
+        <div className="col-span-2 min-w-0 @xl:col-span-1">
+          <div className="flex flex-wrap items-center gap-x-2">
+            <h3 className="text-base font-bold text-marinho">{tema.nome}</h3>
+            {escolhido && (
+              <span className="rounded bg-amber-400 px-2 py-0.5 text-xs font-semibold text-amber-950">
+                Prioridade
+              </span>
             )}
-            <p className="text-sm text-slate-700 leading-relaxed">
-              {frase ?? 'Ainda não há número de Joinville.'}
-            </p>
-            <ImpactoNoCidadao nota={tema.nota} />
-            {ressalva && <p className="text-sm font-semibold text-amber-900">{ressalva}.</p>}
-            <span className="flex flex-wrap gap-1.5">
-              <SeloDesatualizado chave={tema.id} />
-              <AcoesCongeladas chave={tema.id} />
-            </span>
-            <Marca resposta={resposta} />
           </div>
+          <p className="mb-1 text-xs text-slate-600">
+            Pasta {tema.pastaSigla} ·{' '}
+            {comPosicao ? `${posicao}ª de ${total} cidades` : 'Sem comparação com outras cidades'}
+          </p>
+          <span className="flex flex-wrap gap-1">
+            {numeros && <EtiquetaOrigem origem="publicos" />}
+            {tema.nota?.classe && <EtiquetaOrigem origem="hipotese" />}
+          </span>
         </div>
-        <div className="flex sm:flex-col gap-2 shrink-0 sm:w-40">
-          <Botoes
-            tema={tema}
-            escolhido={escolhido}
-            cheio={cheio}
-            aberto={aberto}
-            onResponder={onResponder}
-            onAbrir={() => setAberto((v) => !v)}
+        <div className="col-start-2 @xl:col-start-3">
+          <NumeroRotulado
+            pequeno
+            rotulo={numeros ? `Joinville · ${numeros.ano ?? 'ano não informado'}` : 'Joinville'}
+            valor={numeros?.valor ?? null}
+            unidade={numeros?.unidade ?? null}
+            motivo="Ainda não há número de Joinville"
+            className="text-lg font-extrabold text-marinho"
           />
         </div>
+        <NumeroRotulado
+          pequeno
+          rotulo={numeros?.meio != null ? `Cidade do meio · ${numeros.ano ?? 'ano não informado'}` : 'Cidade do meio'}
+          valor={numeros?.meio ?? null}
+          unidade={numeros?.unidade === '%' ? '%' : null}
+          motivo={comPosicao ? 'Só há a posição' : 'Sem cidades para comparar'}
+          className="text-base font-bold text-marinho"
+        />
+      </label>
+      <div className="mt-2 flex flex-col items-start justify-between gap-x-4 pl-9 @md:flex-row @md:items-end">
+        <div className="min-w-0 space-y-1 text-xs leading-relaxed text-slate-600">
+          {numeros?.medida && <p>{numeros.medida}</p>}
+          <ImpactoNoCidadao nota={tema.nota} />
+          {ressalva && <p className="font-semibold text-amber-900">{ressalva}.</p>}
+          <span className="flex flex-wrap gap-1.5 empty:hidden">
+            <SeloDesatualizado chave={tema.id} />
+            <AcoesCongeladas chave={tema.id} />
+          </span>
+          <Marca resposta={resposta} />
+        </div>
+        <button
+          type="button"
+          aria-expanded={aberto}
+          aria-label={`${aberto ? 'Fechar' : 'Ver mais'}: ${tema.nome}`}
+          onClick={() => setAberto((v) => !v)}
+          className="shrink-0 rounded text-sm font-bold text-petroleo hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroleo"
+        >
+          {aberto ? 'Fechar' : 'Ver mais'}
+        </button>
       </div>
-      {aberto && <Detalhes tema={tema} ciclo={ciclo} resposta={resposta} onResponder={onResponder} />}
+      {aberto && (
+        <div className="mt-4">
+          <Detalhes tema={tema} ciclo={ciclo} resposta={resposta} onResponder={onResponder} />
+        </div>
+      )}
     </li>
   );
 };

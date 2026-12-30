@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { CircleCheck, X } from 'lucide-react';
 import { salvarImplantacao } from '../../data/implantacaoStore';
 import { carregarOkrs } from '../../data/okrsLocalStore';
 import {
@@ -8,14 +8,14 @@ import {
   lerRascunho,
   type Rascunho,
 } from '../../data/rascunhoPrioridades';
-import type { CandidataPrioridade, Implantacao } from '../../services/metasApi';
+import type { Implantacao } from '../../services/metasApi';
 import { TOTAL_PRIORIDADES, cincoPiores } from '../../utils/assuntosDaPrefeita';
-import { SimboloDoTema } from '../prefeita/SimboloDoTema';
 import { RESPOSTA, type Resposta } from './Assunto';
-import { CincoPiores } from './CincoPiores';
 import { ComoCalculamos } from './ComoCalculamos';
 import { ListaDeAssuntos } from './ListaDeAssuntos';
-import { CARTAO, PRINCIPAL, type PassoProps } from './comum';
+import { LinhaEscolhida, RevisarPrioridades } from './RevisarPrioridades';
+import { SegundaOpiniao } from './SegundaOpiniao';
+import { CARTAO, SALVAR, type PassoProps } from './comum';
 
 const doServidor = (dados: Implantacao): Rascunho => ({
   respostas: {
@@ -37,6 +37,7 @@ export const PassoPrioridades: React.FC<PassoProps> = ({
   const [{ respostas, metodo }, setRascunho] = useState<Rascunho>(
     () => lerRascunho(ciclo, versao) ?? doServidor(dados)
   );
+  const [revisando, setRevisando] = useState(false);
   const mudar = (novo: Rascunho) => {
     setRascunho(novo);
     guardarRascunho(ciclo, versao, novo);
@@ -48,24 +49,26 @@ export const PassoPrioridades: React.FC<PassoProps> = ({
 
   const piores = cincoPiores(candidatas);
   const outros = candidatas.filter((c) => !piores.includes(c));
-  const marcadas = candidatas.filter((c) => respostas[c.id] === 'SIM').map((c) => c.id);
+  const marcadas = candidatas.filter((c) => respostas[c.id] === 'SIM');
   const cheio = marcadas.length >= TOTAL_PRIORIDADES;
-  const retiradas = dados.prioridades.filter((p) => p.resposta && !marcadas.includes(p.id));
+  const retiradas = dados.prioridades.filter((p) => p.resposta && !marcadas.some((c) => c.id === p.id));
   const doTipo = (tipo: Resposta) => candidatas.filter((c) => respostas[c.id] === tipo);
+
+  const semMudanca = dados.prioridades.length > 0 && lerRascunho(ciclo, versao) === null;
 
   const continuar = async () => {
     const gravou = await executar(() =>
       salvarImplantacao({
-        prioridades: marcadas.map((id) => {
+        prioridades: marcadas.map((escolhido) => {
+          const { id } = escolhido;
           const antes = dados.prioridades.find((p) => p.id === id);
           if (antes) return { id, metaId: antes.metaId, medicao: antes.medicao };
-          const escolhido = candidatas.find((c) => c.id === id);
           // Aproveita a meta que a Pasta já tem para este indicador.
           const meta = carregarOkrs().find(
             (o) =>
-              o.versao && o.indicadorEstrategicoId === id && o.pastaSigla === escolhido?.pastaSigla
+              o.versao && o.indicadorEstrategicoId === id && o.pastaSigla === escolhido.pastaSigla
           );
-          return { id, metaId: meta?.id ?? null, medicao: escolhido?.medicao ?? null };
+          return { id, metaId: meta?.id ?? null, medicao: escolhido.medicao };
         }),
         // Um servidor ainda na versão anterior não conhece estes campos e recusaria a gravação.
         ...(dados.respostas && {
@@ -76,99 +79,132 @@ export const PassoPrioridades: React.FC<PassoProps> = ({
         }),
       })
     );
+    setRevisando(false);
     if (!gravou) return;
     apagarRascunho(ciclo);
     irPara(1);
   };
 
-  const botaoContinuar = (
+  const avisoRetiradas = retiradas.length > 0 && (
+    <p role="status" className="mb-3 text-sm text-amber-900">
+      Ao salvar, a resposta da Pasta sobre o que você tirou é apagada. A meta continua em Pastas e metas.
+    </p>
+  );
+  const botaoSalvar = (
     <button
       type="button"
+      data-so-abre=""
       disabled={marcadas.length === 0 || ocupado || !podeEditar}
-      onClick={() => void continuar()}
-      className={`${PRINCIPAL} w-full`}
+      onClick={() => setRevisando(true)}
+      className={`${SALVAR} w-full`}
     >
-      {ocupado ? 'Salvando…' : 'Continuar para as metas'}
+      Salvar prioridades e continuar
     </button>
   );
 
   return (
-    <>
-      <CincoPiores temas={piores} ciclo={ciclo} respostas={respostas} cheio={cheio} onResponder={responder} />
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_19rem] items-start">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
       <aside
         aria-label="Sua lista"
-        className={`${CARTAO} p-5 space-y-4 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-38`}
+        className="max-lg:contents lg:sticky lg:space-y-4 lg:top-40 lg:col-start-2 lg:row-start-1"
       >
-        <h2 className="text-base font-bold text-slate-900">Suas prioridades de {ciclo}</h2>
-        {marcadas.length > 0 && (
-          <ol className="space-y-2">
-            {marcadas.map((id) => {
-              const c = candidatas.find((x) => x.id === id) as CandidataPrioridade;
-              return (
-                <li
-                  key={id}
-                  className="flex items-center gap-3 rounded-lg bg-teal-50 pl-3 text-sm font-semibold text-teal-950"
-                >
-                  <SimboloDoTema nome={c.nome} pastaSigla={c.pastaSigla} className="w-5 h-5 shrink-0" />
-                  <span className="flex-1 min-w-0 py-2 leading-snug">{c.nome}</span>
+        <div className={`${CARTAO} p-5`}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-bold text-marinho">Suas prioridades</h2>
+            <span aria-live="polite" className="shrink-0 text-sm font-bold text-petroleo">
+              {marcadas.length} de {TOTAL_PRIORIDADES}
+            </span>
+          </div>
+          {marcadas.length > 0 ? (
+            <ol className="mt-3 space-y-2 text-sm">
+              {marcadas.map((c, i) => (
+                <LinhaEscolhida key={c.id} tema={c} ordem={i + 1}>
                   <button
                     type="button"
                     aria-label={`Tirar ${c.nome}`}
-                    onClick={() => responder(id, null)}
-                    className="shrink-0 grid place-items-center w-11 h-11 rounded-lg hover:bg-teal-100"
+                    onClick={() => responder(c.id, null)}
+                    className="-m-2 grid h-9 w-9 shrink-0 place-items-center rounded-lg text-amber-900 hover:bg-amber-100"
                   >
-                    <X className="w-4 h-4" aria-hidden="true" />
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </button>
-                </li>
-              );
-            })}
-          </ol>
-        )}
-        <p aria-live="polite" className="text-sm text-slate-700">
-          {marcadas.length === 0
-            ? `Escolha até ${TOTAL_PRIORIDADES}. Nada vem marcado.`
-            : cheio
-              ? 'Lista cheia. Para incluir outro assunto, tire um.'
-              : `${marcadas.length} de ${TOTAL_PRIORIDADES} escolhidas.`}
-        </p>
-        {(['COLEGIADO', 'NAO'] as const).map(
-          (tipo) =>
-            doTipo(tipo).length > 0 && (
-              <p key={tipo} className="text-sm text-slate-700 leading-relaxed">
-                <strong className="text-slate-900">{RESPOSTA[tipo].rotulo}:</strong>{' '}
-                {doTipo(tipo)
-                  .map((c) => c.nome)
-                  .join('; ')}
-                .
-              </p>
-            )
-        )}
-        {retiradas.length > 0 && (
-          <p role="status" className="text-sm text-amber-900">
-            Ao continuar, a resposta da Pasta sobre o que você tirou é apagada. A meta continua em
-            Pastas e metas.
+                </LinhaEscolhida>
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-3 text-sm text-slate-600">Marque ao menos um assunto. Nada vem marcado.</p>
+          )}
+          {cheio && (
+            <p role="status" className="mt-3 text-sm text-slate-600">
+              Lista cheia. Para incluir outro assunto, tire um.
+            </p>
+          )}
+          {(['COLEGIADO', 'NAO'] as const).map(
+            (tipo) =>
+              doTipo(tipo).length > 0 && (
+                <p key={tipo} className="mt-3 text-sm leading-relaxed text-slate-600">
+                  <strong className="text-marinho">{RESPOSTA[tipo].rotulo}:</strong>{' '}
+                  {doTipo(tipo)
+                    .map((c) => c.nome)
+                    .join('; ')}
+                  .
+                </p>
+              )
+          )}
+          <div className="mt-4">
+            {avisoRetiradas}
+            {botaoSalvar}
+          </div>
+          <p className="mt-2 text-center text-xs text-slate-600">
+            Você revisa antes de salvar e pode mudar depois.
           </p>
-        )}
-        {botaoContinuar}
+        </div>
+        {/* No celular, a opinião da IA fica depois dos fatos. */}
+        <div className="max-lg:order-last">
+          <SegundaOpiniao candidatas={candidatas} />
+        </div>
       </aside>
 
-      <div className="space-y-5 min-w-0 lg:col-start-1 lg:row-start-1">
+      <div className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
+        {semMudanca && (
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm">
+            <CircleCheck className="h-5 w-5 shrink-0 text-petroleo" aria-hidden="true" />
+            <p className="min-w-0 flex-1">
+              <b>Prioridades salvas.</b> Próximo passo: definir as metas. Você pode mudar as prioridades quando
+              quiser.
+            </p>
+            <button
+              type="button"
+              onClick={() => irPara(1)}
+              className="rounded font-bold text-petroleo hover:underline focus-visible:outline-2 focus-visible:outline-petroleo"
+            >
+              Ir para as metas
+            </button>
+          </div>
+        )}
         <ComoCalculamos
           pesos={pesosNota}
           resposta={metodo}
           onResponder={(r) => mudar({ respostas, metodo: r })}
         />
         <ListaDeAssuntos
-          temas={outros}
+          piores={piores}
+          outros={outros}
           ciclo={ciclo}
           respostas={respostas}
           cheio={cheio}
           onResponder={responder}
         />
-        <div className="lg:hidden">{botaoContinuar}</div>
+        <div className="lg:hidden">{botaoSalvar}</div>
       </div>
-      </div>
-    </>
+      {revisando && (
+        <RevisarPrioridades
+          temas={marcadas}
+          ocupado={ocupado}
+          aviso={avisoRetiradas}
+          onVoltar={() => setRevisando(false)}
+          onConfirmar={() => void continuar()}
+        />
+      )}
+    </div>
   );
 };

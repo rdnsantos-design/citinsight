@@ -4,7 +4,8 @@ import { mensagemDeErro } from '../../data/okrsLocalStore';
 import { pedirProposta, propostaPedida } from '../../data/propostasPedidas';
 import type { CandidataPrioridade } from '../../services/metasApi';
 import { comUnidade } from '../metas/CamposMeta';
-import { BOTAO_IA } from './comum';
+import { SeloRascunho } from '../dados/SeloRascunho';
+import { PEDIR_A_IA } from './comum';
 
 /** A opinião da IA sobre um assunto. Só aparece quando a prefeita pede. */
 export const SugestaoDaIa: React.FC<{ tema: CandidataPrioridade; ciclo: string }> = ({ tema, ciclo }) => {
@@ -33,9 +34,9 @@ export const SugestaoDaIa: React.FC<{ tema: CandidataPrioridade; ciclo: string }
           setAberta(true);
           if (tema.indicador && !proposta) void pedirMeta();
         }}
-        className={BOTAO_IA}
+        className={`${PEDIR_A_IA} sm:w-auto`}
       >
-        Ver a sugestão da IA
+        Ver o que a IA diz deste assunto
       </button>
     );
   }
@@ -46,6 +47,7 @@ export const SugestaoDaIa: React.FC<{ tema: CandidataPrioridade; ciclo: string }
       aria-label="Sugestão da IA"
       className="max-w-3xl rounded-xl bg-violet-50 p-4 sm:p-5 space-y-2 text-sm sm:text-base leading-relaxed text-violet-950"
     >
+      <SeloRascunho />
       <p className="font-semibold">
         {tema.sugerida
           ? 'A IA também escolheria este assunto.'
