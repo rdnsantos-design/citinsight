@@ -49,6 +49,7 @@ const TELAS = [
   '/cidadao',
   '/cidadao/indicadores',
   '/cidadao/catalogo',
+  '/cidadao/percepcao',
   '/cidadao/servicos/posto-de-saude',
   '/cidadao/servicos/creche',
   '/cidadao/servicos/iluminacao',

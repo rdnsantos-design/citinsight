@@ -1,0 +1,263 @@
+{
+ "ano": 2024,
+ "bairros": [
+  {
+   "bairro": "Adhemar Garcia",
+   "locais": 2,
+   "votos": 5979,
+   "validos": 7348
+  },
+  {
+   "bairro": "América",
+   "locais": 2,
+   "votos": 4192,
+   "validos": 5580
+  },
+  {
+   "bairro": "Anita Garibaldi",
+   "locais": 3,
+   "votos": 10350,
+   "validos": 13521
+  },
+  {
+   "bairro": "Atiradores",
+   "locais": 1,
+   "votos": 476,
+   "validos": 608
+  },
+  {
+   "bairro": "Aventureiro",
+   "locais": 5,
+   "votos": 18331,
+   "validos": 22090
+  },
+  {
+   "bairro": "Boa Vista",
+   "locais": 4,
+   "votos": 7695,
+   "validos": 9759
+  },
+  {
+   "bairro": "Boehmerwald",
+   "locais": 2,
+   "votos": 6037,
+   "validos": 7671
+  },
+  {
+   "bairro": "Bom Retiro",
+   "locais": 1,
+   "votos": 3649,
+   "validos": 4727
+  },
+  {
+   "bairro": "Bucarein",
+   "locais": 1,
+   "votos": 1720,
+   "validos": 2345
+  },
+  {
+   "bairro": "Centro",
+   "locais": 2,
+   "votos": 4200,
+   "validos": 5588
+  },
+  {
+   "bairro": "Comasa",
+   "locais": 2,
+   "votos": 6538,
+   "validos": 8240
+  },
+  {
+   "bairro": "Costa e Silva",
+   "locais": 4,
+   "votos": 10244,
+   "validos": 13272
+  },
+  {
+   "bairro": "Distrito Industrial",
+   "locais": 1,
+   "votos": 2153,
+   "validos": 2767
+  },
+  {
+   "bairro": "Dona Francisca",
+   "locais": 1,
+   "votos": 435,
+   "validos": 591
+  },
+  {
+   "bairro": "Espinheiros",
+   "locais": 2,
+   "votos": 3728,
+   "validos": 4587
+  },
+  {
+   "bairro": "Floresta",
+   "locais": 4,
+   "votos": 9955,
+   "validos": 12672
+  },
+  {
+   "bairro": "Fátima",
+   "locais": 3,
+   "votos": 8534,
+   "validos": 10712
+  },
+  {
+   "bairro": "Glória",
+   "locais": 2,
+   "votos": 8360,
+   "validos": 10796
+  },
+  {
+   "bairro": "Guanabara",
+   "locais": 2,
+   "votos": 4887,
+   "validos": 6486
+  },
+  {
+   "bairro": "Iririú",
+   "locais": 5,
+   "votos": 13633,
+   "validos": 17524
+  },
+  {
+   "bairro": "Itaum",
+   "locais": 3,
+   "votos": 5037,
+   "validos": 6753
+  },
+  {
+   "bairro": "Itinga",
+   "locais": 2,
+   "votos": 2907,
+   "validos": 3687
+  },
+  {
+   "bairro": "Jardim Iririú",
+   "locais": 3,
+   "votos": 9445,
+   "validos": 11715
+  },
+  {
+   "bairro": "Jardim Paraíso",
+   "locais": 4,
+   "votos": 7825,
+   "validos": 9402
+  },
+  {
+   "bairro": "Jardim Sofia",
+   "locais": 2,
+   "votos": 2595,
+   "validos": 3180
+  },
+  {
+   "bairro": "João Costa",
+   "locais": 3,
+   "votos": 7831,
+   "validos": 10002
+  },
+  {
+   "bairro": "Morro do Amaral",
+   "locais": 1,
+   "votos": 383,
+   "validos": 497
+  },
+  {
+   "bairro": "Morro do Meio",
+   "locais": 2,
+   "votos": 4491,
+   "validos": 5442
+  },
+  {
+   "bairro": "Nova Brasília",
+   "locais": 1,
+   "votos": 4887,
+   "validos": 6177
+  },
+  {
+   "bairro": "Paranaguamirim",
+   "locais": 4,
+   "votos": 11827,
+   "validos": 14688
+  },
+  {
+   "bairro": "Parque Guarani",
+   "locais": 1,
+   "votos": 3520,
+   "validos": 4653
+  },
+  {
+   "bairro": "Petrópolis",
+   "locais": 3,
+   "votos": 8677,
+   "validos": 11205
+  },
+  {
+   "bairro": "Pirabeiraba",
+   "locais": 5,
+   "votos": 5184,
+   "validos": 6917
+  },
+  {
+   "bairro": "Profipo",
+   "locais": 1,
+   "votos": 2348,
+   "validos": 2928
+  },
+  {
+   "bairro": "Quiriri",
+   "locais": 1,
+   "votos": 512,
+   "validos": 655
+  },
+  {
+   "bairro": "Rio Bonito",
+   "locais": 2,
+   "votos": 3103,
+   "validos": 3848
+  },
+  {
+   "bairro": "Saguaçu",
+   "locais": 4,
+   "votos": 9596,
+   "validos": 12564
+  },
+  {
+   "bairro": "Santa Catarina",
+   "locais": 1,
+   "votos": 1913,
+   "validos": 2412
+  },
+  {
+   "bairro": "Santo Antônio",
+   "locais": 1,
+   "votos": 3082,
+   "validos": 3951
+  },
+  {
+   "bairro": "São Marcos",
+   "locais": 1,
+   "votos": 2068,
+   "validos": 2759
+  },
+  {
+   "bairro": "Ulysses Guimarães",
+   "locais": 1,
+   "votos": 1950,
+   "validos": 2417
+  },
+  {
+   "bairro": "Vila Cubatão",
+   "locais": 1,
+   "votos": 1432,
+   "validos": 1604
+  },
+  {
+   "bairro": "Vila Nova",
+   "locais": 9,
+   "votos": 12612,
+   "validos": 16157
+  }
+ ]
+}

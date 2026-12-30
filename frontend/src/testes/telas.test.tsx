@@ -16,6 +16,7 @@ test.each([
   ['Arrecadação', 'Arrecadação', 'Oportunidades'],
   ['Arrecadação', 'Arrecadação', 'Fontes e qualidade'],
   ['Cidadão', 'Cidadão', 'Serviços'],
+  ['Cidadão', 'Cidadão', 'Percepção da população'],
   ['Cidadão', 'Cidadão', 'Ouvidoria'],
   ['Arrecadação', 'Consultar', 'Índices'],
   ['Gestão', 'Consultar', 'Comparar cidades'],

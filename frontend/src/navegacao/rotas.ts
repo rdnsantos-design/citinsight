@@ -48,7 +48,7 @@ export const SERVICOS_CIDADAO = ['posto-de-saude', 'creche', 'iluminacao'] as co
 export type ServicoCidadao = (typeof SERVICOS_CIDADAO)[number];
 
 /** Sem aba, é a lista de estudos. */
-const ABAS_CIDADAO = ['indicadores', 'catalogo'] as const;
+const ABAS_CIDADAO = ['indicadores', 'catalogo', 'percepcao'] as const;
 export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
 
 interface PastaNaRota {
