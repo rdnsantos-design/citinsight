@@ -3,6 +3,7 @@ import { useCidadeAtiva } from '../context/CidadeContext';
 import { LinkInterno } from '../navegacao/LinkInterno';
 import { IDS_MODULOS, MODULOS, type ModuloId } from '../navegacao/modulos';
 import { SeletorCidade } from './SeletorCidade';
+import { BotaoApresentacao } from './apresentacao/ModoApresentacao';
 
 /** Troca entre os três módulos, sempre à vista no alto. No celular, a cidade fica em "Mais". */
 export const BarraModulos: React.FC<{ modulo: ModuloId }> = ({ modulo }) => {
@@ -45,7 +46,8 @@ export const BarraModulos: React.FC<{ modulo: ModuloId }> = ({ modulo }) => {
           );
         })}
       </nav>
-      <div className="hidden self-center lg:block">
+      <div className="hidden shrink-0 items-center gap-4 self-center lg:flex">
+        <BotaoApresentacao variant="barra" />
         <SeletorCidade variant="barra" />
       </div>
     </header>

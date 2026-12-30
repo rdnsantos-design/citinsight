@@ -1,6 +1,7 @@
 import type { AcaoPlano, IndicadorOperacionalDerivado, OkrSalvoPasta } from '../data/okrsLocalStore';
 import { cabecalhoCodigoAcesso, getConfiguredApiBase } from './api';
 import type { ConclusaoAchado } from './arrecadacaoApi';
+import { AVISO_APRESENTACAO, modoApresentacaoAtivo } from '../utils/modoApresentacao';
 
 // O servidor pode levar cerca de um minuto para acordar depois de um período sem uso.
 const TEMPO_LIMITE_MS = 75_000;
@@ -19,7 +20,13 @@ export class ErroMetas extends Error {
   }
 }
 
+/** Pedido que não é consulta e, mesmo assim, não grava nada: a IA só escreve um rascunho. */
+const SEM_GRAVACAO = ['/proposta'];
+
 async function chamar<T>(caminho: string, init: RequestInit = {}, codigo?: string): Promise<T> {
+  if (init.method && !SEM_GRAVACAO.includes(caminho) && modoApresentacaoAtivo()) {
+    throw new ErroMetas(AVISO_APRESENTACAO, 423);
+  }
   const controle = new AbortController();
   const relogio = window.setTimeout(() => controle.abort(), TEMPO_LIMITE_MS);
   try {

@@ -1,4 +1,5 @@
 import planilhasIndicesSnapshot from '../data/planilhasIndicesSnapshot.json';
+import { AVISO_APRESENTACAO, modoApresentacaoAtivo } from '../utils/modoApresentacao';
 
 export interface ApiMunicipio {
   codigo_ibge: string;
@@ -101,6 +102,7 @@ export async function dispararEtlApi(
   fontes: EtlFonte[],
   options?: { token?: string; escopoIbgeSiconfi?: EtlEscopoIbge }
 ): Promise<ApiExecucaoEtl> {
+  if (modoApresentacaoAtivo()) throw new Error(AVISO_APRESENTACAO);
   const headers: Record<string, string> = {};
   if (options?.token?.trim()) {
     headers['X-ETL-Token'] = options.token.trim();
