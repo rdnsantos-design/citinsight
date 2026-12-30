@@ -47,6 +47,12 @@ const INDICES: readonly IndiceHomeId[] = [
 export const SERVICOS_CIDADAO = ['posto-de-saude', 'creche', 'iluminacao'] as const;
 export type ServicoCidadao = (typeof SERVICOS_CIDADAO)[number];
 
+/** Os outros serviços abrem pelo endereço da própria Carta, que tem sempre mais de uma palavra. */
+const FICHA_DA_CARTA = /^[a-z0-9]+(-[a-z0-9]+)+$/;
+
+export const GRUPOS_OBSERVADOS = ['todos', 'nucleo', 'aprofundados', 'selecionados'] as const;
+export type GrupoNaRota = (typeof GRUPOS_OBSERVADOS)[number];
+
 /** Sem aba, é a lista de estudos. */
 const ABAS_CIDADAO = ['indicadores', 'catalogo', 'percepcao'] as const;
 export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
@@ -68,7 +74,8 @@ export type Rota =
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
-  | { secao: 'cidadao'; servico?: ServicoCidadao; aba?: AbaCidadao }
+  // `ficha` é um serviço da Carta sem estudo; `grupo` filtra o catálogo.
+  | { secao: 'cidadao'; servico?: ServicoCidadao; ficha?: string; aba?: AbaCidadao; grupo?: GrupoNaRota }
   | { secao: 'tecnico'; aba?: AbaTecnico }
   | { secao: 'desatualizados'; item?: string };
 
@@ -182,9 +189,16 @@ export function lerEndereco(endereco: string): Rota | null {
       }
       return comAba({ secao: 'arrecadacao' as const }, ABAS_ARRECADACAO);
     case 'cidadao': {
-      if (segundo !== 'servicos') return comAba({ secao: 'cidadao' as const }, ABAS_CIDADAO);
+      if (segundo !== 'servicos') {
+        const grupo = umDe(GRUPOS_OBSERVADOS, url.searchParams.get('grupo'));
+        return segundo === 'catalogo' && partes.length === 2 && grupo
+          ? { secao: 'cidadao', aba: 'catalogo', grupo }
+          : comAba({ secao: 'cidadao' as const }, ABAS_CIDADAO);
+      }
+      if (!terceiro || partes.length !== 3) return null;
       const servico = umDe(SERVICOS_CIDADAO, terceiro);
-      return servico && partes.length === 3 ? { secao: 'cidadao', servico } : null;
+      if (servico) return { secao: 'cidadao', servico };
+      return FICHA_DA_CARTA.test(terceiro) ? { secao: 'cidadao', ficha: terceiro } : null;
     }
     case 'dados-desatualizados': {
       const item = url.searchParams.get('item');
@@ -223,7 +237,8 @@ export function montarEndereco(rota: Rota): string {
       if (rota.caso) return `${BASE.arrecadacao}/casos/${encodeURIComponent(rota.caso)}`;
       return rota.aba ? `${BASE.arrecadacao}/${rota.aba}` : BASE.arrecadacao;
     case 'cidadao':
-      if (rota.servico) return `${BASE.cidadao}/servicos/${rota.servico}`;
+      if (rota.servico ?? rota.ficha) return `${BASE.cidadao}/servicos/${rota.servico ?? rota.ficha}`;
+      if (rota.aba === 'catalogo') return comBusca(`${BASE.cidadao}/catalogo`, 'grupo', rota.grupo);
       return rota.aba ? `${BASE.cidadao}/${rota.aba}` : BASE.cidadao;
     case 'colegiado':
     case 'banco':

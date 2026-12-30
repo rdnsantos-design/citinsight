@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { ExternalLink, Search } from 'lucide-react';
 import { SinalSituacao } from '../components/caminho/SinalSituacao';
+import { Comparacoes, Perguntas, Prazo } from '../components/cidadao/ligacoes';
+import { PainelObservados } from '../components/cidadao/PainelObservados';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { BOTAO, CARTAO, LINK, SIGLA, TITULO } from '../components/prefeita/estilos';
 import { formatarDia } from '../data/cobrancasStore';
-import type { AssuntoDoIndice } from '../data/caminhoDoIndice';
 import {
   CARTA_LIDA_EM,
   FICHAS,
   LIGACOES,
   NOME_PRAZO,
-  PERGUNTAS_LIGADAS,
   RESUMO_POR_TEMA,
   contarPrazo,
   enderecoDaFicha,
@@ -19,8 +19,15 @@ import {
   type Ligacao,
   type SituacaoPrazo,
 } from '../data/cartaServicos';
+import {
+  GRUPO_DA_ROTA,
+  NOME_LEITURA,
+  OBSERVADOS,
+  observadoPorId,
+  type Leitura,
+} from '../data/servicosObservados';
 import { LinkInterno } from '../navegacao/LinkInterno';
-import type { AbaCidadao } from '../navegacao/rotas';
+import type { AbaCidadao, GrupoNaRota } from '../navegacao/rotas';
 
 const POR_VEZ = 20;
 const CAMPO =
@@ -41,45 +48,6 @@ const Celula: React.FC<{ nome: string; children: React.ReactNode }> = ({ nome, c
     <span className="mb-0.5 block text-xs text-slate-600 lg:sr-only">{nome}</span>
     {children}
   </div>
-);
-
-const Prazo: React.FC<{ ficha: Ficha }> = ({ ficha }) =>
-  ficha.situacaoPrazo === 'NAO_INFORMA' ? (
-    <span className="font-semibold text-orange-800">{NOME_PRAZO.NAO_INFORMA}</span>
-  ) : (
-    <>{ficha.prazo}</>
-  );
-
-const Perguntas: React.FC<{ codigos: string[] }> = ({ codigos }) => (
-  <ul className="space-y-2.5">
-    {codigos.map((codigo) => (
-      <li key={codigo}>
-        <SinalSituacao situacao={PERGUNTAS_LIGADAS[codigo].situacao} />
-        <p className="pl-8">
-          {PERGUNTAS_LIGADAS[codigo].texto}{' '}
-          <span className="whitespace-nowrap text-xs text-slate-600">({codigo})</span>
-        </p>
-      </li>
-    ))}
-  </ul>
-);
-
-const Comparacoes: React.FC<{ assuntos: AssuntoDoIndice[] }> = ({ assuntos }) => (
-  <ul className="space-y-2">
-    {assuntos.map(({ id, assunto, medida, indices }) => (
-      <li key={id}>
-        {medida.posicao !== null && (
-          <strong className="block text-slate-900">
-            {medida.posicao}º de {medida.total} cidades
-          </strong>
-        )}
-        {assunto}
-        <span className="block text-xs text-slate-600">
-          {indices.join(', ')}, {medida.ano}
-        </span>
-      </li>
-    ))}
-  </ul>
 );
 
 const LinhaLigada: React.FC<{ ligacao: Ligacao }> = ({ ligacao }) => {
@@ -261,6 +229,8 @@ const Indicadores: React.FC = () => {
       )}
     </section>
 
+    <PainelObservados />
+
     <div className="max-w-3xl space-y-1.5 text-sm text-slate-600">
       <p>
         <strong className="text-slate-900">O que ainda precisa ser confirmado.</strong> As ligações
@@ -286,6 +256,7 @@ const TEXTO_DE_BUSCA = new Map(FICHAS.map((f) => [f.id, semAcento(`${f.nome} ${f
 
 const ItemCatalogo: React.FC<{ ficha: Ficha }> = ({ ficha }) => {
   const ligacao = ligacaoDe(ficha.id);
+  const observado = observadoPorId(ficha.id);
   return (
     <li className="space-y-1.5 border-t border-slate-200 px-5 py-4">
       <h3 className="text-base font-semibold text-slate-900">
@@ -296,7 +267,18 @@ const ItemCatalogo: React.FC<{ ficha: Ficha }> = ({ ficha }) => {
         <span className="text-slate-600">Quanto tempo leva: </span>
         <Prazo ficha={ficha} />
       </p>
-      {ligacao && (
+      {observado && (
+        <p className="flex flex-wrap items-center gap-x-3 text-sm text-slate-800">
+          <span>Em observação. {NOME_LEITURA[observado.leitura]}.</span>
+          <LinkInterno
+            para={{ secao: 'cidadao', ficha: ficha.id }}
+            className={`${LINK} inline-flex min-h-11 items-center lg:min-h-8`}
+          >
+            Ver o que se sabe<span className="sr-only">: {ficha.nome}</span>
+          </LinkInterno>
+        </p>
+      )}
+      {ligacao && !observado && (
         <details className="text-sm text-slate-800">
           <summary className={`${LINK} min-h-11 cursor-pointer content-center lg:min-h-8`}>
             Ver o que mede este serviço
@@ -360,11 +342,28 @@ const Filtro: React.FC<{
   </label>
 );
 
-const Catalogo: React.FC = () => {
+const contar = (grupo: GrupoNaRota) => OBSERVADOS.filter((o) => noGrupo(o.id, grupo)).length;
+function noGrupo(id: string, grupo: string): boolean {
+  const observado = observadoPorId(id);
+  if (!observado) return false;
+  return grupo === 'todos' || observado.grupo === GRUPO_DA_ROTA[grupo as keyof typeof GRUPO_DA_ROTA];
+}
+const OBSERVACAO: [GrupoNaRota, string][] = [
+  ['todos', `Os ${contar('todos')} em observação`],
+  ['nucleo', `Núcleo (${contar('nucleo')})`],
+  ['aprofundados', `Aprofundados (${contar('aprofundados')})`],
+  ['selecionados', `Selecionados (${contar('selecionados')})`],
+];
+/** Páginas que a Carta tem, mas fora do formato de ficha: não entram no catálogo. */
+const FORA_DO_CATALOGO = OBSERVADOS.filter((o) => o.nome);
+
+const Catalogo: React.FC<{ grupoInicial?: GrupoNaRota }> = ({ grupoInicial = '' }) => {
   const [busca, setBusca] = useState('');
   const [tema, setTema] = useState('');
   const [pasta, setPasta] = useState('');
   const [prazo, setPrazo] = useState('');
+  const [grupo, setGrupo] = useState<string>(grupoInicial);
+  const [leitura, setLeitura] = useState('');
   const [mostrar, setMostrar] = useState(POR_VEZ);
 
   const mudar = (guardar: (valor: string) => void) => (valor: string) => {
@@ -377,8 +376,16 @@ const Catalogo: React.FC = () => {
       (!tema || f.temas.includes(tema)) &&
       (!pasta || f.pastas.includes(pasta)) &&
       (!prazo || f.situacaoPrazo === prazo) &&
+      (!grupo || noGrupo(f.id, grupo)) &&
+      (!leitura || observadoPorId(f.id)?.leitura === leitura) &&
       palavras.every((p) => TEXTO_DE_BUSCA.get(f.id)?.includes(p))
   );
+  const semFicha =
+    busca || tema || pasta || prazo
+      ? []
+      : FORA_DO_CATALOGO.filter(
+          (o) => grupo && noGrupo(o.id, grupo) && (!leitura || o.leitura === leitura)
+        );
 
   return (
     <div className="space-y-6">
@@ -404,7 +411,7 @@ const Catalogo: React.FC = () => {
               />
             </span>
           </label>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Filtro nome="Tema" todos="Todos os temas" valor={tema} opcoes={TEMAS.map((t) => [t, t])} onMudar={mudar(setTema)} />
             <Filtro nome="Pasta" todos="Todas as Pastas" valor={pasta} opcoes={PASTAS.map((p) => [p, p])} onMudar={mudar(setPasta)} />
             <Filtro
@@ -414,6 +421,14 @@ const Catalogo: React.FC = () => {
               opcoes={Object.entries(NOME_PRAZO) as [SituacaoPrazo, string][]}
               onMudar={mudar(setPrazo)}
             />
+            <Filtro nome="Observação" todos="Todo o catálogo" valor={grupo} opcoes={OBSERVACAO} onMudar={mudar(setGrupo)} />
+            <Filtro
+              nome="O que dá para ler"
+              todos="Tudo"
+              valor={leitura}
+              opcoes={Object.entries(NOME_LEITURA) as [Leitura, string][]}
+              onMudar={mudar(setLeitura)}
+            />
           </div>
           <p aria-live="polite" className="text-sm text-slate-700">
             {lista.length === 0
@@ -422,6 +437,14 @@ const Catalogo: React.FC = () => {
                   contarPrazo('NAO_INFORMA', lista) === 1 ? 'informa' : 'informam'
                 } quanto tempo leva.`}
           </p>
+          {semFicha.map((o) => (
+            <p key={o.id} className="text-sm text-slate-700">
+              Mais um, fora do catálogo porque a página da Carta não tem ficha:{' '}
+              <LinkInterno para={{ secao: 'cidadao', ficha: o.id }} className={LINK}>
+                {o.nome}
+              </LinkInterno>
+            </p>
+          ))}
         </div>
         <ul>
           {lista.slice(0, mostrar).map((f) => (
@@ -445,6 +468,9 @@ const Catalogo: React.FC = () => {
 };
 
 /** Carta de Serviços: o catálogo com busca e o que já se mede em cada serviço. */
-export const CidadaoCartaView: React.FC<{ aba: Exclude<AbaCidadao, 'percepcao'> }> = ({ aba }) => (
-  <SoJoinville>{aba === 'catalogo' ? <Catalogo /> : <Indicadores />}</SoJoinville>
+export const CidadaoCartaView: React.FC<{
+  aba: Exclude<AbaCidadao, 'percepcao'>;
+  grupo?: GrupoNaRota;
+}> = ({ aba, grupo }) => (
+  <SoJoinville>{aba === 'catalogo' ? <Catalogo grupoInicial={grupo} /> : <Indicadores />}</SoJoinville>
 );

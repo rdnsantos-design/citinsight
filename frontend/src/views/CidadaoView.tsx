@@ -29,6 +29,7 @@ import {
   type MedidaLocal,
   type Servico,
 } from '../data/servicosCidadao';
+import { OBSERVADOS, contarObservados } from '../data/servicosObservados';
 import { LinkInterno } from '../navegacao/LinkInterno';
 import type { ServicoCidadao } from '../navegacao/rotas';
 
@@ -80,6 +81,15 @@ const Destaque: React.FC<{ servico: Servico }> = ({ servico }) => {
   );
 };
 
+/** Os três primeiros da pesquisa que não são estudo nosso. */
+const EM_DESTAQUE = [
+  { id: 'obter-atendimento-de-emergencia-em-saude', nome: 'Atendimento de urgência em saúde' },
+  { id: 'acionar-servico-especializado-em-abordagem-social-seas', nome: 'Abordagem a pessoas em situação de rua' },
+  { id: 'registrar-manifestacao-a-ouvidoria', nome: 'Manifestação à Ouvidoria' },
+];
+
+const soEscolhidos = contarObservados((o) => o.grupo === 'SELECIONADO');
+
 const Lista: React.FC = () => (
   <div className="space-y-6">
     <header>
@@ -117,6 +127,35 @@ const Lista: React.FC = () => (
         </li>
       ))}
     </ul>
+
+    <section className={`${CARTAO} space-y-3`} aria-labelledby="em-observacao">
+      <div>
+        <h2 id="em-observacao" className={TITULO}>
+          Mais serviços em observação
+        </h2>
+        <p className="mt-0.5 max-w-3xl text-sm text-slate-700">
+          Em {OBSERVADOS.length - soEscolhidos} serviços já separamos o que os números públicos mostram,
+          o que não mostram e o que falta. Outros {soEscolhidos} foram escolhidos e ainda não têm
+          número. Não são estudos prontos.
+        </p>
+      </div>
+      <ul className="divide-y divide-slate-200">
+        {EM_DESTAQUE.map(({ id, nome }) => (
+          <li key={id}>
+            <LinkInterno
+              para={{ secao: 'cidadao', ficha: id }}
+              className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-semibold text-teal-800 hover:underline"
+            >
+              {nome}
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </LinkInterno>
+          </li>
+        ))}
+      </ul>
+      <LinkInterno para={{ secao: 'cidadao', aba: 'catalogo', grupo: 'todos' }} className={BOTAO}>
+        Ver os {OBSERVADOS.length}
+      </LinkInterno>
+    </section>
 
     <section className={`${CARTAO} text-sm text-slate-700 leading-relaxed`}>
       <h2 className="text-base font-bold text-slate-900">Como ler</h2>
