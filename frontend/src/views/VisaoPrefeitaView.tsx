@@ -28,6 +28,7 @@ import { BOTAO } from '../components/prefeita/estilos';
 interface VisaoPrefeitaViewProps {
   servidorConectado: boolean;
   onAbrirImplantacao: () => void;
+  onAbrirAcompanhamento: () => void;
   onAbrirPastas: () => void;
   onSelectIndice?: (indiceId: IndiceHomeId) => void;
   onSelectPasta?: (pastaSigla: string) => void;
@@ -101,6 +102,7 @@ const MenuExportar: React.FC<{ itens: Array<{ rotulo: string; aoClicar: () => vo
 export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   servidorConectado,
   onAbrirImplantacao,
+  onAbrirAcompanhamento,
   onAbrirPastas,
   onSelectIndice,
   onSelectPasta,
@@ -164,12 +166,13 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         <Protecao parte="a implantação do ano">
           <Destaque
             onAbrirImplantacao={onAbrirImplantacao}
+            onAbrirAcompanhamento={onAbrirAcompanhamento}
             posicao={indices.find((i) => i.id === 'clp-2026')?.posicaoGeral ?? null}
           />
         </Protecao>
 
         <Protecao parte="as prioridades">
-          <Prioridades onAbrir={onAbrirImplantacao} onSelectPasta={onSelectPasta} />
+          <Prioridades onAbrir={onAbrirImplantacao} />
         </Protecao>
 
         <Protecao parte="o quadro das Pastas">

@@ -3,9 +3,9 @@ import { decidirCobranca } from '../../data/acompanhamentoStore';
 import { formatarDia } from '../../data/cobrancasStore';
 import { mensagemDeErro } from '../../data/okrsLocalStore';
 import type { Acompanhamento } from '../../services/metasApi';
-import { FEITO } from '../acompanhamento/textos';
+import { FEITO } from './textos';
 import { ErroAoSalvarMeta, useEstadoMetas } from '../metas/AcessoMetas';
-import { LINK } from './estilos';
+import { LINK } from '../prefeita/estilos';
 
 export const OQueAIaFez: React.FC<{ acompanhamento: Acompanhamento }> = ({ acompanhamento }) => {
   const { podeEditar } = useEstadoMetas();
@@ -15,7 +15,7 @@ export const OQueAIaFez: React.FC<{ acompanhamento: Acompanhamento }> = ({ acomp
   return (
     <>
       {colegiado.length > 0 && (
-        <div className="border-t border-slate-200 pt-4">
+        <div>
           <h3 className="text-sm font-semibold text-slate-900">Para o colegiado</h3>
           <ul className="mt-1 space-y-1.5 text-sm text-slate-800">
             {colegiado.map((i) => (
@@ -43,7 +43,7 @@ export const OQueAIaFez: React.FC<{ acompanhamento: Acompanhamento }> = ({ acomp
           <ErroAoSalvarMeta mensagem={erro} />
         </div>
       )}
-      <details className="border-t border-slate-200 pt-4">
+      <details>
         <summary className="text-sm font-semibold text-teal-700 cursor-pointer">
           O que a IA fez desde o resumo anterior
         </summary>

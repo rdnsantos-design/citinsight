@@ -54,6 +54,9 @@ const VisaoPrefeitaView = telaSobDemanda(() =>
 const ImplantacaoView = telaSobDemanda(() =>
   import('./views/ImplantacaoView').then((m) => m.ImplantacaoView)
 );
+const AcompanhamentoView = telaSobDemanda(() =>
+  import('./views/AcompanhamentoView').then((m) => m.AcompanhamentoView)
+);
 const PastaDetailView = telaSobDemanda(() =>
   import('./views/PastaDetailView').then((m) => m.PastaDetailView)
 );
@@ -113,7 +116,7 @@ function montarTrilha(
     const { nome, menu } = MODULOS[rota.secao];
     return [{ nome }, { nome: menu.find((item) => item.id === itemAtivo)?.nome ?? nome }];
   }
-  if (rota.secao === 'prefeita' && rota.implantacao) {
+  if (rota.secao === 'prefeita' && (rota.implantacao || rota.acompanhamento)) {
     return [{ nome: MODULOS.gestao.menu.find((item) => item.id === itemAtivo)?.nome ?? '' }];
   }
   const indice = rota.secao === 'prefeita' ? rota.indice : undefined;
@@ -155,7 +158,7 @@ function AppShell() {
   const semBarraNoTopo =
     !desatualizados &&
     rota !== null &&
-    (montarEndereco(rota) === '/' ||
+    (['/', '/acompanhamento'].includes(montarEndereco(rota)) ||
       rota.secao === 'colegiado' ||
       rota.secao === 'banco' ||
       rota.secao === 'arrecadacao' ||
@@ -163,7 +166,7 @@ function AppShell() {
       (rota.secao === 'pastas' && !rota.pasta));
 
   // As telas trocadas para o desenho novo entram aqui, uma de cada vez.
-  const visualNovo = rota !== null && ['/', '/implantacao'].includes(montarEndereco(rota));
+  const visualNovo = rota !== null && ['/', '/implantacao', '/acompanhamento'].includes(montarEndereco(rota));
 
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
   useEffect(() => {
@@ -393,8 +396,14 @@ function AppShell() {
               />
             ) : rota.implantacao ? (
               <ImplantacaoView onVoltar={() => navegar({ secao: 'prefeita' })} />
+            ) : rota.acompanhamento ? (
+              <AcompanhamentoView
+                onAbrirImplantacao={() => navegar({ secao: 'prefeita', implantacao: true })}
+                onSelectPasta={(pasta) => navegar({ secao: 'prefeita', pasta })}
+              />
             ) : (
               <VisaoPrefeitaView
+                onAbrirAcompanhamento={() => navegar({ secao: 'prefeita', acompanhamento: true })}
                 onAbrirImplantacao={() => navegar({ secao: 'prefeita', implantacao: true })}
                 servidorConectado={mode === 'live'}
                 onSelectIndice={(indice) => navegar({ secao: 'prefeita', indice })}
