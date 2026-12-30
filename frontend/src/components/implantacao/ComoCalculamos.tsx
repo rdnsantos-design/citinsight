@@ -3,7 +3,7 @@ import type { Implantacao, RespostaMetodo } from '../../services/metasApi';
 import { IMPACTO } from '../../utils/impactoNoCidadao';
 import { PRINCIPAL, SECUNDARIO } from './comum';
 
-/** De onde vêm o impacto e a nota, para a prefeita concordar ou pedir para discutir. */
+/** De onde vêm os três critérios e a nota, para a prefeita concordar ou pedir para discutir. */
 export const ComoCalculamos: React.FC<{
   pesos: Implantacao['pesosNota'];
   resposta: RespostaMetodo | null;
@@ -11,9 +11,16 @@ export const ComoCalculamos: React.FC<{
 }> = ({ pesos, resposta, onResponder }) => (
   <details className="open:rounded-2xl open:border open:border-slate-200 open:bg-white open:p-5">
     <summary className="w-fit cursor-pointer rounded text-sm font-semibold text-petroleo focus-visible:outline-2 focus-visible:outline-petroleo">
-      De onde vêm o impacto para o cidadão e a nota
+      De onde vêm os três critérios e a nota
     </summary>
     <div className="mt-4 space-y-4 text-sm text-slate-700 leading-relaxed">
+      <div>
+        <h3 className="text-base font-bold text-slate-900">Atraso</h3>
+        <p className="mt-1">
+          A parte das outras cidades de 500 mil a 1 milhão de habitantes que está melhor do que Joinville. Com
+          mais de uma medida do mesmo assunto, vale a média, e por isso o nível pode diferir da posição mostrada.
+        </p>
+      </div>
       <div>
         <h3 className="text-base font-bold text-slate-900">Impacto para o cidadão</h3>
         <p className="mt-1">
@@ -36,14 +43,34 @@ export const ComoCalculamos: React.FC<{
           quando houver essa pesquisa.
         </p>
       </div>
+      <div>
+        <h3 className="text-base font-bold text-slate-900">Autonomia da Prefeitura</h3>
+        <p className="mt-1">Quanto Joinville resolve sem depender do Estado, da União ou de empresas:</p>
+        <ul className="mt-2 space-y-1">
+          <li>
+            <strong className="text-slate-900">Alta:</strong> a Prefeitura decide, executa e paga a maior parte.
+          </li>
+          <li>
+            <strong className="text-slate-900">Média:</strong> ela faz uma parte e divide o resultado com outros.
+          </li>
+          <li>
+            <strong className="text-slate-900">Baixa:</strong> o resultado depende principalmente de outros.
+          </li>
+        </ul>
+        <p className="mt-2">
+          É leitura do CitInsight, com base na Constituição e nas leis de cada área, a confirmar com as Pastas.
+          A lei usada aparece em “Ver mais”, em cada assunto.
+        </p>
+      </div>
       {pesos && (
         <div className="space-y-3">
           <div>
             <h3 className="text-base font-bold text-slate-900">Nota de prioridade, de 0 a 100</h3>
             <p className="mt-1">
-              Junta três partes: {pesos.distancia}% distância das outras cidades, {pesos.importancia}% impacto
-              para o cidadão e {pesos.peso}% peso do assunto nos índices (CLP, IPS e Connected Smart Cities). A
-              nota não decide a ordem desta tela: ela é uma das formas de ordenar a lista.
+              Junta os três: {pesos.distancia}% atraso, {pesos.importancia}% impacto para o cidadão e{' '}
+              {pesos.autonomia}% autonomia da Prefeitura. A tela abre nessa ordem, e você pode trocar. O peso do
+              assunto nos índices (CLP, IPS e Connected Smart Cities) não entra na nota: serve para ordenar e
+              filtrar.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

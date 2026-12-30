@@ -9,7 +9,7 @@ import {
   type Rascunho,
 } from '../../data/rascunhoPrioridades';
 import type { Implantacao } from '../../services/metasApi';
-import { TOTAL_PRIORIDADES, cincoPiores } from '../../utils/assuntosDaPrefeita';
+import { TOTAL_PRIORIDADES } from '../../utils/assuntosDaPrefeita';
 import { RESPOSTA, type Resposta } from './Assunto';
 import { ComoCalculamos } from './ComoCalculamos';
 import { ListaDeAssuntos } from './ListaDeAssuntos';
@@ -25,7 +25,7 @@ const doServidor = (dados: Implantacao): Rascunho => ({
   metodo: dados.metodo ?? null,
 });
 
-/** Os cinco piores em destaque e, abaixo, todos os outros. Nada vem marcado, e a IA só opina se ela pedir. */
+/** Cinco assuntos em destaque e, abaixo, todos os outros. Nada vem marcado, e a IA só opina se ela pedir. */
 export const PassoPrioridades: React.FC<PassoProps> = ({
   dados,
   ocupado,
@@ -47,8 +47,6 @@ export const PassoPrioridades: React.FC<PassoProps> = ({
     mudar({ respostas: resposta ? { ...resto, [id]: resposta } : resto, metodo });
   };
 
-  const piores = cincoPiores(candidatas);
-  const outros = candidatas.filter((c) => !piores.includes(c));
   const marcadas = candidatas.filter((c) => respostas[c.id] === 'SIM');
   const cheio = marcadas.length >= TOTAL_PRIORIDADES;
   const retiradas = dados.prioridades.filter((p) => p.resposta && !marcadas.some((c) => c.id === p.id));
@@ -187,8 +185,7 @@ export const PassoPrioridades: React.FC<PassoProps> = ({
           onResponder={(r) => mudar({ respostas, metodo: r })}
         />
         <ListaDeAssuntos
-          piores={piores}
-          outros={outros}
+          candidatas={candidatas}
           ciclo={ciclo}
           respostas={respostas}
           cheio={cheio}

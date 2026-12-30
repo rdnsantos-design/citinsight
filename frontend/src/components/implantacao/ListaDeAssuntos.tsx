@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
 import type { CandidataPrioridade } from '../../services/metasApi';
-import { ORDENS, foraDoDestaque, ordenar, tituloDosPiores, type Ordem } from '../../utils/assuntosDaPrefeita';
+import {
+  ORDENS,
+  cincoMaioresNotas,
+  cincoPiores,
+  foraDoDestaque,
+  ordenar,
+  tituloDosPiores,
+  type Ordem,
+} from '../../utils/assuntosDaPrefeita';
+import { FAIXAS_DE_PESO, NIVEIS, faixaDePeso, nivelDoAtraso } from '../../utils/criteriosDoTema';
 import { IMPACTO } from '../../utils/impactoNoCidadao';
 import { Assunto, type Resposta } from './Assunto';
 import { SECUNDARIO } from './comum';
@@ -44,28 +53,34 @@ const Escolha: React.FC<{
 );
 const CAMPO = 'min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal';
 
-const SEM_FILTRO = { nome: '', pasta: '', impacto: '', situacao: '' };
+const SEM_FILTRO = { nome: '', pasta: '', atraso: '', impacto: '', autonomia: '', peso: '', situacao: '' };
 
-/** Os cinco piores, sempre à vista, e abaixo todos os outros, com ordem e filtros. */
+/** Cinco assuntos em destaque e, abaixo, os outros. Com filtro, uma lista só, com tudo o que combina. */
 export const ListaDeAssuntos: React.FC<{
-  piores: CandidataPrioridade[];
-  outros: CandidataPrioridade[];
+  candidatas: CandidataPrioridade[];
   ciclo: string;
   respostas: Record<string, Resposta>;
   cheio: boolean;
   onResponder: (id: string, resposta: Resposta | null) => void;
-}> = ({ piores, outros, ciclo, respostas, cheio, onResponder }) => {
-  const [ordem, setOrdem] = useState<Ordem>('POSICAO');
+}> = ({ candidatas, ciclo, respostas, cheio, onResponder }) => {
+  const [ordem, setOrdem] = useState<Ordem>('NOTA');
   const [filtros, setFiltros] = useState(SEM_FILTRO);
   const [limite, setLimite] = useState(POR_VEZ);
-  const { nome, pasta, impacto, situacao } = filtros;
-  const pastas = [...new Set(outros.map((c) => c.pastaSigla))].sort();
+  const { nome, pasta, atraso, impacto, autonomia, peso, situacao } = filtros;
+  const comFiltro = Object.values(filtros).some(Boolean);
+  const pelosPiores = ordem === 'POSICAO';
+  const destaque = pelosPiores ? cincoPiores(candidatas) : cincoMaioresNotas(candidatas);
+  const outros = comFiltro ? candidatas : candidatas.filter((c) => !destaque.includes(c));
+  const pastas = [...new Set(candidatas.map((c) => c.pastaSigla))].sort();
   const naSituacao = SITUACOES.find(([id]) => id === situacao)?.[2];
   const filtrados = ordenar(
     outros.filter(
       (c) =>
         (!pasta || c.pastaSigla === pasta) &&
+        (!atraso || nivelDoAtraso(c) === atraso) &&
         (!impacto || c.nota?.classe === impacto) &&
+        (!autonomia || c.autonomia?.nivel === autonomia) &&
+        (!peso || faixaDePeso(c) === peso) &&
         (!naSituacao || naSituacao(c)) &&
         simples(c.nome).includes(simples(nome.trim()))
     ),
@@ -75,7 +90,6 @@ export const ListaDeAssuntos: React.FC<{
     setFiltros((antes) => ({ ...antes, ...mudanca }));
     setLimite(POR_VEZ);
   };
-  const comFiltro = Object.values(filtros).some(Boolean);
   const lista = (temas: CandidataPrioridade[]) => (
     <ul className="space-y-3">
       {temas.map((c) => (
@@ -93,7 +107,7 @@ export const ListaDeAssuntos: React.FC<{
   return (
     <>
       <div className="space-y-3 text-sm font-semibold text-marinho">
-        <div className="grid grid-cols-2 items-end gap-3 sm:max-w-lg">
+        <div className="sm:max-w-xs">
           <Escolha
             rotulo="Ordenar por"
             valor={ordem}
@@ -103,19 +117,24 @@ export const ListaDeAssuntos: React.FC<{
               setLimite(POR_VEZ);
             }}
           />
-          <Escolha
-            rotulo="Outros assuntos da Pasta"
-            valor={pasta}
-            todos="Todas"
-            opcoes={pastas.map((sigla) => [sigla, sigla] as const)}
-            onMudar={(v) => filtrar({ pasta: v })}
-          />
         </div>
-        <details>
-          <summary className="w-fit cursor-pointer rounded py-1 text-petroleo focus-visible:outline-2 focus-visible:outline-petroleo">
-            Mais filtros para os outros assuntos
-          </summary>
-          <div className="mt-2 grid gap-3 sm:grid-cols-3">
+        <fieldset className="rounded-xl border border-slate-200 bg-white p-4">
+          <legend className="px-1">Filtrar</legend>
+          <div className="grid grid-cols-2 items-end gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <Escolha
+              rotulo="Pasta"
+              valor={pasta}
+              todos="Todas"
+              opcoes={pastas.map((sigla) => [sigla, sigla] as const)}
+              onMudar={(v) => filtrar({ pasta: v })}
+            />
+            <Escolha
+              rotulo="Atraso"
+              valor={atraso}
+              todos="Todos"
+              opcoes={NIVEIS.map((n) => [n, n] as const)}
+              onMudar={(v) => filtrar({ atraso: v })}
+            />
             <Escolha
               rotulo="Impacto para o cidadão"
               valor={impacto}
@@ -124,13 +143,27 @@ export const ListaDeAssuntos: React.FC<{
               onMudar={(v) => filtrar({ impacto: v })}
             />
             <Escolha
+              rotulo="Autonomia da Prefeitura"
+              valor={autonomia}
+              todos="Todas"
+              opcoes={(['Alta', 'Média', 'Baixa'] as const).map((n) => [n, n] as const)}
+              onMudar={(v) => filtrar({ autonomia: v })}
+            />
+            <Escolha
+              rotulo="Peso nos índices"
+              valor={peso}
+              todos="Todos"
+              opcoes={FAIXAS_DE_PESO}
+              onMudar={(v) => filtrar({ peso: v })}
+            />
+            <Escolha
               rotulo="Situação"
               valor={situacao}
               todos="Todas"
               opcoes={SITUACOES.map(([id, texto]) => [id, texto] as const)}
               onMudar={(v) => filtrar({ situacao: v })}
             />
-            <label className="flex flex-col gap-1">
+            <label className="col-span-2 flex flex-col gap-1">
               Buscar pelo nome
               <input
                 type="search"
@@ -141,22 +174,33 @@ export const ListaDeAssuntos: React.FC<{
               />
             </label>
           </div>
-        </details>
+        </fieldset>
       </div>
 
-      {piores.length > 0 && (
-        <section aria-label="Onde Joinville está pior" className="space-y-3">
-          <h2 className="text-base font-bold text-marinho">
-            {tituloDosPiores(piores.length)} · sempre visíveis
-          </h2>
-          {lista(ordenar(piores, ordem))}
+      {!comFiltro && destaque.length > 0 && (
+        <section aria-label="Assuntos em destaque" className="space-y-3">
+          <div>
+            <h2 className="text-base font-bold text-marinho">
+              {pelosPiores ? tituloDosPiores(destaque.length) : 'Onde agir primeiro'}
+            </h2>
+            <p className="text-sm text-slate-600">
+              {pelosPiores
+                ? 'Só pela posição entre as cidades do mesmo porte.'
+                : 'As maiores notas: Joinville está atrás, o cidadão sente e a Prefeitura consegue agir.'}
+            </p>
+          </div>
+          {lista(ordenar(destaque, ordem))}
         </section>
       )}
 
       {outros.length > 0 && (
-        <section aria-label="Todos os outros assuntos" className="space-y-3">
+        <section
+          aria-label={comFiltro ? 'Assuntos encontrados' : 'Todos os outros assuntos'}
+          className="space-y-3">
           <div>
-            <h2 className="text-base font-bold text-marinho">Outros assuntos</h2>
+            <h2 className="text-base font-bold text-marinho">
+              {comFiltro ? 'Assuntos encontrados' : 'Outros assuntos'}
+            </h2>
             <p role="status" className="text-sm text-slate-600">
               {filtrados.length === 0
                 ? 'Nenhum assunto com esses filtros.'

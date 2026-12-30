@@ -20,8 +20,12 @@ const tema = (n: number, extra: object = {}) => ({
   fonte: 'Teste',
   indicador: { nome: 'Número', valor: 10, unidade: '%', ano: '2025', comparacao: null },
   nota: {
-    valor: 90 - n, distancia: 80, importancia: 100, peso: 40, classe: 'Básico', municipal: true,
+    valor: 90 - n, distancia: 80, importancia: 100, autonomia: 100, peso: 40, classe: 'Básico', municipal: true,
     posicao: 25, totalCidades: 33, quaseAtendido: false, antiga: false, medido: 10, unidade: '%',
+  },
+  autonomia: {
+    nivel: 'Alta', motivo: 'A Prefeitura decide.', dependeDe: null, confianca: 'Alta',
+    base: { texto: 'Lei de teste', url: 'https://exemplo.test/lei' },
   },
   avisos: null,
   ...extra,
@@ -32,7 +36,7 @@ const dados = (extra: object = {}) =>
     ciclo: '2027',
     versao: null,
     ativadaEm: null,
-    pesosNota: { distancia: 40, importancia: 35, peso: 25 },
+    pesosNota: { distancia: 40, importancia: 35, autonomia: 25 },
     candidatas: [1, 2, 3, 4, 5, 6, 7].map((n) => tema(n)),
     prioridades: [],
     respostas: {},
@@ -67,7 +71,7 @@ const nomes = (parte: string) =>
 const comPosicao = (n: number, posicao: number | null, extra: object = {}) =>
   tema(n, { nota: { ...tema(n).nota, posicao, ...extra } });
 
-test('abre com os cinco piores e, abaixo, os outros do pior para o melhor', () => {
+test('do pior para o melhor, traz os cinco piores e, abaixo, os outros', () => {
   abrir(
     dados({
       candidatas: [
@@ -84,7 +88,8 @@ test('abre com os cinco piores e, abaixo, os outros do pior para o melhor', () =
       ],
     })
   );
-  expect(nomes('Onde Joinville está pior')).toEqual(
+  fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'POSICAO' } });
+  expect(nomes('Assuntos em destaque')).toEqual(
     ['Assunto 2', 'Assunto 7', 'Assunto 6', 'Assunto 4', 'Assunto 9']
   );
   // Quem ficou fora do destaque segue na lista, no lugar dele e com o motivo.
@@ -94,48 +99,95 @@ test('abre com os cinco piores e, abaixo, os outros do pior para o melhor', () =
   expect(screen.getByText('A Prefeitura não controla.')).toBeTruthy();
   // Do melhor para o pior, quem não tem comparação continua no fim.
   fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'MELHOR' } });
-  expect(nomes('Todos os outros assuntos')).toEqual(
-    ['Assunto 1', 'Assunto 8', 'Assunto 10', 'Assunto 5', 'Assunto 3']
-  );
-  fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'NOTA' } });
-  expect(nomes('Todos os outros assuntos')[0]).toBe('Assunto 1');
-  fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: 'IMPACTO' } });
-  expect(nomes('Todos os outros assuntos').at(-1)).toBe('Assunto 10');
+  fireEvent.change(screen.getByLabelText('Buscar pelo nome'), { target: { value: 'assunto' } });
+  expect(nomes('Assuntos encontrados')[0]).toBe('Assunto 1');
+  expect(nomes('Assuntos encontrados').at(-1)).toBe('Assunto 3');
 });
 
-test('a lista filtra por Pasta, impacto, situação e nome, e os filtros se somam', () => {
-  const piores = [1, 2, 3, 4, 5].map((n) => comPosicao(n, 33));
-  const caj = { pastaSigla: 'CAJ' };
+test('abre pelos três critérios juntos: posição ruim não basta para ir ao destaque', () => {
+  const comNota = (n: number, valor: number | null, extra: object = {}) => comPosicao(n, 20, { valor, ...extra });
   abrir(
     dados({
       candidatas: [
-        ...piores,
-        { ...comPosicao(6, 10), nome: 'Mortes no trânsito' },
-        { ...comPosicao(7, 9), ...caj, nome: 'Água' },
-        { ...comPosicao(8, 8, { classe: 'Desempenho' }), ...caj, nome: 'Perdas' },
+        comNota(1, 50), comNota(2, 90), comNota(3, 80), comNota(4, 70), comNota(5, 60),
+        comNota(6, 40, { posicao: 33 }), comNota(7, null, { posicao: 32 }), comNota(8, 99, { municipal: false }),
+      ],
+    })
+  );
+  expect(nomes('Assuntos em destaque')).toEqual([2, 3, 4, 5, 1].map((n) => `Assunto ${n}`));
+  expect(nomes('Todos os outros assuntos')).toEqual([8, 6, 7].map((n) => `Assunto ${n}`));
+  for (const [ordem, primeiro] of [['AUTONOMIA', 'Assunto 8'], ['PESO', 'Assunto 8']]) {
+    fireEvent.change(screen.getByLabelText('Ordenar por'), { target: { value: ordem } });
+    expect(nomes('Todos os outros assuntos')[0]).toBe(primeiro);
+  }
+});
+
+test('a lista filtra por Pasta, impacto, situação e nome, e os filtros se somam', () => {
+  const caj = { pastaSigla: 'CAJ' };
+  const media = { autonomia: { ...tema(1).autonomia, nivel: 'Média', dependeDe: 'o Estado' } };
+  abrir(
+    dados({
+      candidatas: [
+        { ...comPosicao(6, 10), nome: 'Mortes no trânsito', ...media },
+        { ...comPosicao(7, 9, { distancia: 20, peso: 10 }), ...caj, nome: 'Água' },
+        { ...comPosicao(8, 8, { classe: 'Desempenho', peso: null }), ...caj, nome: 'Perdas' },
         { ...comPosicao(9, 7, { municipal: false }), nome: 'Ensino médio' },
       ],
     })
   );
-  const quais = () => nomes('Todos os outros assuntos').map((n) => n?.replace(/ CAJ$/, ''));
+  const quais = () => nomes('Assuntos encontrados');
   const escolher = (campo: string, value: string) =>
     fireEvent.change(screen.getByLabelText(campo), { target: { value } });
-  escolher('Outros assuntos da Pasta', 'CAJ');
+  escolher('Pasta', 'CAJ');
+  // Com filtro, a lista é uma só: o destaque sai da frente.
+  expect(screen.queryByLabelText('Assuntos em destaque')).toBeNull();
   expect(quais()).toEqual(['Água', 'Perdas']);
   escolher('Impacto para o cidadão', 'Desempenho');
   expect(quais()).toEqual(['Perdas']);
   expect(screen.getByText(/^1 assunto de 4\./)).toBeTruthy();
+  const sozinho = (campo: string, valor: string) => {
+    clicar('Limpar filtros');
+    escolher(campo, valor);
+    return quais();
+  };
+  expect(sozinho('Situação', 'CONTROLA')).toEqual(['Mortes no trânsito', 'Água', 'Perdas']);
+  expect(sozinho('Atraso', 'Baixo')).toEqual(['Água']);
+  expect(sozinho('Autonomia da Prefeitura', 'Média')).toEqual(['Mortes no trânsito']);
+  expect(sozinho('Peso nos índices', 'BAIXO')).toEqual(['Água']);
+  expect(sozinho('Peso nos índices', 'FORA')).toEqual(['Perdas']);
+  expect(sozinho('Buscar pelo nome', 'TRANSITO')).toEqual(['Mortes no trânsito']);
   clicar('Limpar filtros');
-  escolher('Situação', 'CONTROLA');
-  expect(quais()).toEqual(['Mortes no trânsito', 'Água', 'Perdas']);
-  escolher('Buscar pelo nome', 'TRANSITO');
-  expect(quais()).toEqual(['Mortes no trânsito']);
+  expect(screen.getByLabelText('Assuntos em destaque')).toBeTruthy();
+});
+
+test('os três critérios aparecem em cada assunto, com o que sugerem fazer', () => {
+  abrir(
+    dados({
+      candidatas: [
+        tema(1),
+        tema(2, {
+          autonomia: { ...tema(2).autonomia, nivel: 'Média', motivo: 'Divide.', dependeDe: 'o Estado' },
+        }),
+        tema(3, { autonomia: null }),
+      ],
+    })
+  );
+  const [um, dois, tres] = screen.getAllByLabelText('Os três critérios').map((ul) => ul.parentElement as HTMLElement);
+  expect(um.textContent).toContain('Atraso: alto');
+  expect(um.textContent).toContain('Autonomia da Prefeitura: alta');
+  expect(um.textContent).toContain('Nota 89,0 de 100. Bom candidato a prioridade');
+  expect(dois.textContent).toContain('Pede meta em conjunto com o Estado');
+  expect(tres.textContent).toContain('Autonomia da Prefeitura: sem dado');
+  expect(tres.textContent).not.toContain('Bom candidato');
+  clicar('Ver mais: Assunto 1');
+  expect(screen.getByRole('link', { name: 'Lei de teste' })).toBeTruthy();
+  expect(screen.getByText(/Peso nos índices, fora da nota: 40 de 100/)).toBeTruthy();
 });
 
 test('cada assunto mostra o impacto para o cidadão, e a falta de classe não vira nota', () => {
   abrir(dados({ candidatas: [comPosicao(1, 30), comPosicao(2, 20, { classe: null })] }));
   expect(screen.getByText('Impacto para o cidadão: alto')).toBeTruthy();
-  expect(screen.getByText(/ainda sem classificação/)).toBeTruthy();
+  expect(screen.getByText(/Impacto para o cidadão: sem dado/)).toBeTruthy();
 });
 
 test('nada vem marcado e a IA só opina quando a prefeita pede', async () => {

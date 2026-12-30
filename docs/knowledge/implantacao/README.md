@@ -1,14 +1,22 @@
 # Prioridades propostas para a implantação
 
-Dois arquivos e uma pasta por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
+Três arquivos e uma pasta por ano, lidos por `backend/implantacao.py`. A prefeita escolhe a partir desta lista.
 
 **`2027-notas.json`**: a nota de prioridade de cada assunto, vinda do inventário de indicadores. Não editar à mão. Desde 29/12/2026 usa o CLP 2026 e o esgoto de 2025 (SINISA); para refazer com dado novo, `python3 -m backend.scripts.atualizar_notas_prioridade`.
 
 - `pesos` e `pontosClasse`: a regra usada. Os pontos por classe são provisórios, sem pesquisa com cidadãos.
+- Desde 30/12/2026, a nota junta distância das outras cidades (40%), impacto para o cidadão (35%) e autonomia da Prefeitura (25%). O peso nos índices saiu da nota: na tela, serve para informar, ordenar e filtrar.
 - `parcial` e `falta`: a nota foi feita sem um dos dados. A tela mostra "nota parcial" e diz o que falta.
 - `medidas`: de onde sai a distância, nos assuntos que usam o CLP ou o SINISA. A distância é a média delas.
 - `null` é dado que não existe. Nunca trocar por 0.
-- `peso` zero é diferente de `null`: o assunto não está em CLP, IPS nem CSC, os três índices da conta. É o caso da alfabetização, incluída em 29/12/2026 pela mesma regra.
+- `peso` zero ou `null` não muda a nota. Zero é diferente de `null`: o assunto não está em CLP, IPS nem CSC, os três índices da conta. É o caso da alfabetização, incluída em 29/12/2026 pela mesma regra.
+
+**`2027-autonomia.json`**: quanto a Prefeitura resolve sem depender de outros. Editado à mão; depois de mudar, rodar `python3 -m backend.scripts.atualizar_notas_prioridade`.
+
+- `nivel`: Alta (decide, executa e paga a maior parte), Média (faz uma parte e divide o resultado) ou Baixa (depende principalmente de outros). Valem 100, 67 e 33 pontos.
+- Repasse regular, como o do SUS e o do Fundeb, não rebaixa o nível: conta quem decide e quem executa.
+- `motivo`, `dependeDe` e `base`: a explicação, com quem o resultado é dividido e a lei ou o dado que sustenta a leitura.
+- É hipótese nossa, a confirmar com as Pastas. Assunto de competência externa é sempre Baixa.
 
 **`2027/<pasta>.json`**: o que a nota não diz sobre alguns temas, um arquivo por Pasta.
 

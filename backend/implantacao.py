@@ -26,7 +26,7 @@ from .services.indicadores_pasta import INDICADORES_DIR, listar_indicadores
 PROPOSTAS_DIR = INDICADORES_DIR.parent / "implantacao"
 TOTAL_SUGERIDAS = 5
 CAMPOS_NOTA = (
-    "parcial", "falta", "distancia", "importancia", "peso", "classe", "justificativaClasse",
+    "parcial", "falta", "distancia", "importancia", "autonomia", "peso", "classe", "justificativaClasse",
     "posicao", "totalCidades", "medidaMostrada", "municipal",
     "quaseAtendido", "confiancaClasse", "competencia",
 )
@@ -92,6 +92,18 @@ def _ler_notas(ciclo: str) -> dict[str, Any]:
     return _ler(PROPOSTAS_DIR / f"{ciclo}-notas.json", {})
 
 
+def _ler_autonomia(ciclo: str) -> dict[tuple[str, str], dict[str, Any]]:
+    """Quanto a Prefeitura resolve sem depender de outros, com o motivo e a lei."""
+    dados = _ler(PROPOSTAS_DIR / f"{ciclo}-autonomia.json", {"bases": {}, "assuntos": []})
+    return {
+        (a["pasta"], a["assunto"]): {
+            **{campo: a[campo] for campo in ("nivel", "motivo", "dependeDe", "confianca")},
+            "base": dados["bases"][a["base"]],
+        }
+        for a in dados["assuntos"]
+    }
+
+
 def _avisos(indicador: dict[str, Any] | None, queda: dict[str, Any] | None) -> dict[str, Any]:
     """O que a nota não enxerga: piora recente e meta pública não cumprida. Não muda a nota."""
     meta = (indicador or {}).get("meta")
@@ -131,9 +143,7 @@ def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
         "medido": valor,
         "unidade": unidade,
         "ano": f"edição {ano.group()}" if edicao else a.get("ano"),
-        # O que falta já aparece na lista de faltas.
-        "observacao": (a.get("observacao") or "").replace("Peso no IPS incompleto.", "").strip()
-        or None,
+        "observacao": a.get("observacao") or None,
         "antiga": bool(ano) and int(ciclo) - int(ano.group()) > ANOS_DE_VALIDADE,
     }
 
@@ -193,6 +203,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
     complementos = ler_complementos(ciclo)
     por_assunto = {(c["pasta"], c["assunto"]): c for c in complementos if c.get("assunto")}
     assuntos = _ler_notas(ciclo).get("assuntos", [])
+    autonomias = _ler_autonomia(ciclo)
     quedas = {(q["pasta"], q["assunto"]): q for q in _ler(PROPOSTAS_DIR / f"{ciclo}-quedas.json", [])}
     candidatas = []
     for a in assuntos:
@@ -221,6 +232,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
                 "medicao": extra.get("medicao"),
                 "indicador": indicador,
                 "nota": nota,
+                "autonomia": autonomias.get((a["pasta"], a["assunto"])),
                 "avisos": _avisos(indicador, quedas.get((a["pasta"], a["assunto"]))),
             }
         )
@@ -247,6 +259,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
                 "medicao": extra.get("medicao"),
                 "indicador": item,
                 "nota": None,
+                "autonomia": None,
                 "avisos": _avisos(item, None),
             }
         )

@@ -109,7 +109,7 @@ class TestImplantacao(BaseMetasTeste):
         queda = alfabetizacao["avisos"]["queda"]
         self.assertEqual((queda["de"], queda["para"], queda["lugar"]), (69, 66, 8))
         self.assertEqual(alfabetizacao["avisos"]["metaNaoCumprida"]["valor"], 70)
-        self.assertEqual((alfabetizacao["nota"]["valor"], alfabetizacao["sugerida"]), (43.8, False))
+        self.assertEqual((alfabetizacao["nota"]["valor"], alfabetizacao["sugerida"]), (68.8, False))
         self.assertIsNone(todas["ses-pre-natal"]["avisos"]["metaNaoCumprida"])
         menor = {"valor": 8.5, "sentido": "menor_melhor", "meta": {"texto": "Meta", "valor": 8}}
         self.assertIsNotNone(_avisos(menor, None)["metaNaoCumprida"])
@@ -122,8 +122,29 @@ class TestImplantacao(BaseMetasTeste):
         self.assertEqual(len([m for m in medidas if m["indice"] == "CLP 2026"]), 65)
         self.assertFalse([m for m in medidas if m["indice"] == "CLP 2025"])
         esgoto = next(a for a in gravadas["assuntos"] if a["assunto"] == "Coleta de esgoto")
-        self.assertEqual((esgoto["nota"], esgoto["distancia"]), (81.1, 78.1))
+        self.assertEqual((esgoto["nota"], esgoto["distancia"]), (91.2, 78.1))
         self.assertEqual({m["valor"] for m in esgoto["medidas"]}, {46.44, 66.7})
+
+    def test_autonomia_entra_na_nota_e_todo_assunto_diz_o_motivo_e_a_base(self) -> None:
+        self.assertEqual(_ler_notas("2027")["pesos"], {"distancia": 40, "importancia": 35, "autonomia": 25})
+        pontos = {"Alta": 100, "Média": 67, "Baixa": 33}
+        for c in listar_candidatas("2027").values():
+            if c["nota"] is None:
+                self.assertIsNone(c["autonomia"])
+                continue
+            autonomia = c["autonomia"]
+            self.assertEqual(c["nota"]["autonomia"], pontos[autonomia["nivel"]])
+            self.assertTrue(autonomia["motivo"] and autonomia["base"]["texto"], c["id"])
+            # Quem divide o resultado aparece pelo nome; na autonomia alta, não há de quem depender.
+            self.assertEqual(autonomia["dependeDe"] is None, autonomia["nivel"] == "Alta", c["id"])
+            if not c["nota"]["municipal"]:
+                self.assertEqual(autonomia["nivel"], "Baixa", c["id"])
+
+    def test_falta_do_peso_nos_indices_nao_deixa_a_nota_incompleta(self) -> None:
+        notas = [c["nota"] for c in listar_candidatas("2027").values() if c["nota"]]
+        sem_peso = [n for n in notas if n["peso"] is None and n["distancia"] is not None]
+        self.assertTrue(sem_peso)
+        self.assertTrue(all(n["valor"] is not None and not n["falta"] for n in sem_peso))
 
     def test_nota_que_falta_vem_nula_e_diz_o_que_falta(self) -> None:
         notas = [c["nota"] for c in listar_candidatas("2027").values() if c["nota"]]

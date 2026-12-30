@@ -14,7 +14,7 @@ const implantacao = {
   prioridades: [{ id: 'b', situacao: 'CONFIRMADA' }],
   respostas: { a: 'COLEGIADO', c: 'NAO' },
   metodo: 'DISCUTIR',
-  pesosNota: { distancia: 40, importancia: 35, peso: 25 },
+  pesosNota: { distancia: 40, importancia: 35, autonomia: 25 },
 } as unknown as Implantacao;
 const acompanhamento = {
   itens: [

@@ -7,8 +7,8 @@ import { AcoesCongeladas, SeloDesatualizado } from '../dados/DadoDesatualizado';
 import { EtiquetaOrigem } from '../dados/EtiquetaOrigem';
 import { NumeroRotulado } from '../dados/NumeroRotulado';
 import { ReguaCidades } from '../prefeita/ReguaCidades';
-import { ImpactoNoCidadao } from './ImpactoNoCidadao';
 import { SugestaoDaIa } from './SugestaoDaIa';
+import { TresCriterios } from './TresCriterios';
 import { SECUNDARIO } from './comum';
 import { DetalheAvisos, formatarNota } from './dadosDoTema';
 
@@ -38,7 +38,7 @@ const Detalhes: React.FC<{
   resposta?: Resposta;
   onResponder: (resposta: Resposta | null) => void;
 }> = ({ tema, ciclo, resposta, onResponder }) => {
-  const { nota } = tema;
+  const { nota, autonomia } = tema;
   const parte = (v: number | null) => (v === null ? 'sem dado' : `${Math.round(v)} de 100`);
   const { posicao, total } = posicaoDoTema(tema);
   const marcar = (r: RespostaAssunto) => onResponder(resposta === r ? null : r);
@@ -60,15 +60,31 @@ const Detalhes: React.FC<{
             Nota de prioridade: {nota.valor === null ? 'falta dado' : formatarNota(nota.valor)}.
           </strong>{' '}
           Distância das outras cidades, {parte(nota.distancia)}. Impacto para o cidadão,{' '}
-          {parte(nota.importancia)}. Peso nos índices, {parte(nota.peso)}.
+          {parte(nota.importancia)}. Autonomia da Prefeitura, {parte(nota.autonomia ?? null)}.
           {!!nota.falta?.length && ` Falta: ${nota.falta.join('; ')}.`}
+        </p>
+      )}
+      {nota && <p>Peso nos índices, fora da nota: {parte(nota.peso)}.</p>}
+      {autonomia && (
+        <p>
+          Base da autonomia:{' '}
+          {autonomia.base.url ? (
+            <a
+              href={autonomia.base.url}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-petroleo underline"
+            >
+              {autonomia.base.texto}
+            </a>
+          ) : (
+            autonomia.base.texto
+          )}
+          . É leitura nossa, a confirmar com a Pasta.
         </p>
       )}
       {tema.motivo && <p>{tema.motivo}</p>}
       {nota?.observacao && <p>{nota.observacao}</p>}
-      {nota?.municipal && nota.competencia === 'Compartilhada' && (
-        <p>O resultado depende também de outros órgãos.</p>
-      )}
       <p className="text-slate-600">Fonte: {tema.fonte}</p>
       <div className="flex flex-wrap gap-3">
         <button
@@ -165,10 +181,12 @@ export const Assunto: React.FC<{
           className="text-base font-bold text-marinho"
         />
       </label>
+      <div className="mt-3 pl-9">
+        <TresCriterios tema={tema} />
+      </div>
       <div className="mt-2 flex flex-col items-start justify-between gap-x-4 pl-9 @md:flex-row @md:items-end">
         <div className="min-w-0 space-y-1 text-xs leading-relaxed text-slate-600">
           {numeros?.medida && <p>{numeros.medida}</p>}
-          <ImpactoNoCidadao nota={tema.nota} />
           {ressalva && <p className="font-semibold text-amber-900">{ressalva}.</p>}
           <span className="flex flex-wrap gap-1.5 empty:hidden">
             <SeloDesatualizado chave={tema.id} />
