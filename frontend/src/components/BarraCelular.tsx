@@ -5,6 +5,7 @@ import { LinkInterno } from '../navegacao/LinkInterno';
 import { BASE_COMUM, MODULOS, type ModuloId } from '../navegacao/modulos';
 import { SeletorCidade } from './SeletorCidade';
 import { ItensMenu } from './Sidebar';
+import { BotaoApresentacao } from './apresentacao/ModoApresentacao';
 
 const estilo = (ativo: boolean) =>
   `flex flex-1 flex-col items-center justify-center gap-1 min-h-14 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 ${
@@ -58,6 +59,7 @@ const FolhaMais: React.FC<{ modulo: ModuloId; ativo: string | null; onFechar: ()
         <div className="border-t border-slate-200 px-3 pt-3">
           <p className="text-sm text-slate-600">Prefeitura de {cidadeAtiva.nome}</p>
           <SeletorCidade variant="folha" />
+          <BotaoApresentacao variant="folha" />
         </div>
       </div>
     </div>

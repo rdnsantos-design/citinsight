@@ -16,6 +16,7 @@ import {
   type Rota,
 } from './navegacao/rotas';
 import { telaSobDemanda } from './navegacao/telaSobDemanda';
+import { FaixaApresentacao } from './components/apresentacao/ModoApresentacao';
 import { AvisoServidor } from './components/AvisoServidor';
 import { Protecao } from './components/Protecao';
 import { sincronizarComCodigo, sincronizarMetas } from './data/okrsLocalStore';
@@ -268,6 +269,7 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] print:bg-white text-slate-900">
       <BarraModulos modulo={modulo} />
+      <FaixaApresentacao />
       <div className="flex flex-1">
       <Sidebar modulo={modulo} ativo={itemAtivo} />
 
