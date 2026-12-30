@@ -167,10 +167,11 @@ A decidir antes de trocar cada página:
 ## 11. Escolha das prioridades: como o desenho foi aplicado
 
 - Endereço: `/implantacao`, primeiro dos três passos. O terceiro ganhou só as cores, a letra e o título novos.
-- Do desenho: cartão com caixa de marcar e os números lado a lado, os cinco assuntos sempre visíveis, "Suas prioridades" fixo à direita, "Quer uma segunda opinião?" e a revisão antes de salvar.
+- Do desenho: cartão com caixa de marcar e os números lado a lado, cinco assuntos em destaque (saem da frente quando há filtro), "Suas prioridades" fixo à direita, "Quer uma segunda opinião?" e a revisão antes de salvar.
+- Desde 30/12/2026, a pedido de Rodrigo, a tela abre pela combinação de atraso, impacto e autonomia, com os três à vista em cada assunto, e os filtros voltaram a ficar abertos.
 - **A gravação só acontece em "Confirmar e continuar".** Antes, "Continuar para as metas" gravava direto.
 - "Quer uma segunda opinião?" mostra a lista que o servidor já calcula, sem espera simulada. A opinião sobre um assunto só fica em *Ver mais*.
-- Mantido do sistema: acordo sobre o critério, impacto para o cidadão com o motivo, posição e régua, seis ordens, todos os filtros (três deles em *Mais filtros*), "Não agora", "Discutir no colegiado", dado congelado que não pode ser marcado e o limite de cinco.
+- Mantido do sistema: acordo sobre o critério, impacto para o cidadão com o motivo, posição e régua, sete ordens, todos os filtros, "Não agora", "Discutir no colegiado", dado congelado que não pode ser marcado e o limite de cinco.
 - *Proposta* para celular: a lista escolhida vem antes dos assuntos, com o botão de salvar também no fim; a opinião da IA fica por último.
 
 ## 12. Definição de Metas: como o desenho foi aplicado

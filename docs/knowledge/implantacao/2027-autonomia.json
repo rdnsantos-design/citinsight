@@ -1,0 +1,1534 @@
+{
+ "observacao": "Leitura do CitInsight, feita com leis públicas em 30/12/2026. Hipótese, a confirmar com cada Pasta e com a PGM.",
+ "niveis": {
+  "Alta": "A Prefeitura decide, executa e paga a maior parte",
+  "Média": "A Prefeitura faz uma parte e divide o resultado com outros",
+  "Baixa": "O resultado depende principalmente de outros"
+ },
+ "bases": {
+  "SANEAMENTO": {
+   "texto": "Lei 11.445/2007, art. 8º, I: o Município é o titular do saneamento de interesse local",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11445.htm"
+  },
+  "SAUDE": {
+   "texto": "Lei 8.080/1990, arts. 17 e 18: o Município gere e executa os serviços; o Estado apoia e cuida da alta complexidade",
+   "url": "https://planalto.gov.br/ccivil_03/leis/l8080.htm"
+  },
+  "EDUCACAO": {
+   "texto": "Constituição, art. 211, § 2º. Em 2025, a rede municipal tinha 54.349 das 65.157 matrículas públicas do ensino fundamental em Joinville",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-211/"
+  },
+  "MEDIO": {
+   "texto": "Constituição, art. 211, § 3º, e Lei 9.394/1996, art. 10, VI: o ensino médio é prioridade do Estado",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-211/"
+  },
+  "SUPERIOR": {
+   "texto": "Lei 9.394/1996, arts. 9º a 11: o Município só atua fora do ensino infantil e fundamental depois de atender os dois",
+   "url": "https://planalto.gov.br/ccivil_03/leis/l9394compilado.htm"
+  },
+  "SEGURANCA": {
+   "texto": "Constituição, art. 144: as polícias respondem ao governador; a guarda municipal protege bens e serviços",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-144/"
+  },
+  "TRANSITO": {
+   "texto": "Lei 9.503/1997, arts. 21, 22 e 24: o Município cuida das ruas; Estado e União, das rodovias",
+   "url": "https://planalto.gov.br/ccivil_03/leis/l9503compilado.htm"
+  },
+  "ASSISTENCIA": {
+   "texto": "Lei 8.742/1993, arts. 12, 13 e 15: o Município executa os serviços; União e Estado dividem o custo",
+   "url": "https://planalto.gov.br/ccivil_03/leis/l8742compilado.htm"
+  },
+  "RUA": {
+   "texto": "Decreto 7.053/2009, arts. 2º, 7º e 8º: política dividida entre União, Estados e Municípios, com moradia e transferência de recursos",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d7053.htm"
+  },
+  "DEFESA_CIVIL": {
+   "texto": "Lei 12.608/2012, arts. 6º a 8º: o Município mapeia e fiscaliza o risco; União e Estado apoiam",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12608.htm"
+  },
+  "TELECOM": {
+   "texto": "Lei 13.116/2015, arts. 4º, 7º e 8º: só a União regula as redes; o Município licencia a instalação das antenas",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13116.htm"
+  },
+  "ENERGIA": {
+   "texto": "Constituição, art. 21, XII, b: os serviços de energia elétrica são da União, por concessão",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-21/"
+  },
+  "EMPRESA": {
+   "texto": "Lei 11.598/2007, arts. 4º a 6º: o Município responde pela consulta do local e pelo alvará; o registro passa por outros órgãos",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11598.htm"
+  },
+  "ECONOMIA": {
+   "texto": "Constituição, art. 22, I, VII e VIII: trabalho, crédito e comércio exterior são da União",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-22/"
+  },
+  "AMBIENTE": {
+   "texto": "Constituição, art. 23, VI e VII: proteger o ambiente e as florestas cabe a União, Estados e Municípios",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-23/"
+  },
+  "RESIDUOS": {
+   "texto": "Lei 12.305/2010, art. 10: a gestão dos resíduos do território cabe ao Município",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm"
+  },
+  "URBANO": {
+   "texto": "Constituição, art. 30, VIII: o Município planeja e controla o uso do solo",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-30/"
+  },
+  "MORADIA": {
+   "texto": "Constituição, art. 23, IX: melhorar a moradia cabe a União, Estados e Municípios",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-23/"
+  },
+  "CULTURA": {
+   "texto": "Constituição, art. 23, V: dar acesso à cultura cabe a União, Estados e Municípios",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-23/"
+  },
+  "CONTAS": {
+   "texto": "Constituição, art. 30, III: o Município arrecada os seus tributos e aplica a sua receita",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-30/"
+  },
+  "PROPRIA": {
+   "texto": "Constituição, art. 30, I: o Município decide os assuntos de interesse local",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-30/"
+  },
+  "JUSTICA": {
+   "texto": "Os processos correm no Poder Judiciário, que não responde à Prefeitura",
+   "url": null
+  },
+  "ELEICAO": {
+   "texto": "Constituição, art. 22, I: a lei eleitoral é da União. A Câmara é outro Poder",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-22/"
+  },
+  "PLANOS": {
+   "texto": "Os planos de saúde são privados e regulados pela União",
+   "url": null
+  },
+  "FROTA": {
+   "texto": "Constituição, art. 22, XI: trânsito e transporte são legislados pela União",
+   "url": "https://juridico.ai/leis/constituicao-federal/art-22/"
+  }
+ },
+ "assuntos": [
+  {
+   "pasta": "CAJ",
+   "assunto": "Coleta de esgoto",
+   "nivel": "Alta",
+   "motivo": "A companhia é municipal e investe com a tarifa e com financiamento.",
+   "dependeDe": null,
+   "base": "SANEAMENTO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "% da população exposta a alto risco de ameaças naturais",
+   "nivel": "Média",
+   "motivo": "A Prefeitura mapeia e fiscaliza; obras grandes costumam pedir verba de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "DEFESA_CIVIL",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "População em situação de rua",
+   "nivel": "Média",
+   "motivo": "A Prefeitura aborda e acolhe; moradia, renda e parte da verba vêm de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "RUA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEHAB",
+   "assunto": "Domicílios com Pisos Adequados",
+   "nivel": "Média",
+   "motivo": "A Prefeitura pode reformar casas; os programas maiores são da União e do Estado.",
+   "dependeDe": "o Estado e a União",
+   "base": "MORADIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "CAJ",
+   "assunto": "Abastecimento de água",
+   "nivel": "Alta",
+   "motivo": "A companhia é municipal e investe com a tarifa.",
+   "dependeDe": null,
+   "base": "SANEAMENTO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "CGM",
+   "assunto": "Transparência municipal",
+   "nivel": "Alta",
+   "motivo": "Publicar os dados depende só da Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEINFRA",
+   "assunto": "Domicílios com Iluminação Elétrica Adequada",
+   "nivel": "Baixa",
+   "motivo": "A ligação e o medidor são da Celesc; a Prefeitura ajuda na regularização da área.",
+   "dependeDe": "a Celesc e a Aneel",
+   "base": "ENERGIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Suicídios",
+   "nivel": "Média",
+   "motivo": "Os CAPS e as unidades básicas são municipais; parte dos leitos e da urgência é do Estado.",
+   "dependeDe": "o Estado",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Obesidade",
+   "nivel": "Média",
+   "motivo": "Unidade básica, merenda e espaço para exercício são municipais; preço e regra dos alimentos, não.",
+   "dependeDe": "a União",
+   "base": "SAUDE",
+   "confianca": "Baixa"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Tempo para abrir empresa",
+   "nivel": "Média",
+   "motivo": "O alvará e a consulta do local são da Prefeitura; o registro é da Junta Comercial.",
+   "dependeDe": "a Junta Comercial e a Receita Federal",
+   "base": "EMPRESA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPUR",
+   "assunto": "Praças e Parques em Áreas Urbanas",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura planeja, constrói e cuida das praças.",
+   "dependeDe": null,
+   "base": "URBANO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Crescimento do emprego formal",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "DETRANS",
+   "assunto": "Mortes no trânsito",
+   "nivel": "Média",
+   "motivo": "A Prefeitura cuida das ruas; a conta inclui mortes em rodovias.",
+   "dependeDe": "o Estado e a União",
+   "base": "TRANSITO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Cobertura vacinal",
+   "nivel": "Alta",
+   "motivo": "As salas de vacina e a busca de quem falta são municipais; a vacina vem da União.",
+   "dependeDe": null,
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Crescimento da renda média do trabalho formal",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Cobertura de Internet Móvel (4G/5G)",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Homicídios",
+   "nivel": "Baixa",
+   "motivo": "A investigação e o policiamento são do Estado; a Prefeitura atua na prevenção.",
+   "dependeDe": "as polícias do Estado",
+   "base": "SEGURANCA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "% de área da cidade sob zona branca / ponto morto",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Alunos em tempo integral - Ensino fundamental",
+   "nivel": "Alta",
+   "motivo": "A maior parte das matrículas públicas é da rede municipal; parte é do Estado.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "CAJ",
+   "assunto": "Tratamento de esgoto",
+   "nivel": "Alta",
+   "motivo": "A companhia é municipal e investe com a tarifa e com financiamento.",
+   "dependeDe": null,
+   "base": "SANEAMENTO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Feminicídios e assassinatos de mulheres",
+   "nivel": "Baixa",
+   "motivo": "A investigação e o policiamento são do Estado; a Prefeitura atua na prevenção.",
+   "dependeDe": "as polícias do Estado",
+   "base": "SEGURANCA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Assassinatos de jovens",
+   "nivel": "Baixa",
+   "motivo": "A investigação e o policiamento são do Estado; a Prefeitura atua na prevenção.",
+   "dependeDe": "as polícias do Estado",
+   "base": "SEGURANCA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Desmatamento",
+   "nivel": "Média",
+   "motivo": "A Prefeitura licencia o impacto local e fiscaliza junto com o Estado e a União.",
+   "dependeDe": "o Estado e a União",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Leitos hospitalares por 100 mil habitantes",
+   "nivel": "Baixa",
+   "motivo": "A maior parte dos hospitais públicos é do Estado, e há a rede privada.",
+   "dependeDe": "o Estado e a rede privada",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
+   "nivel": "Média",
+   "motivo": "A Prefeitura contrata para a sua rede; a conta soma hospitais do Estado e a rede privada.",
+   "dependeDe": "o Estado e a rede privada",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Taxa bruta de matrícula - Ensino superior",
+   "nivel": "Baixa",
+   "motivo": "As vagas são de universidades públicas e privadas.",
+   "dependeDe": "as universidades e a União",
+   "base": "SUPERIOR",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Focos de Calor",
+   "nivel": "Média",
+   "motivo": "A Prefeitura fiscaliza e orienta; o combate é dos bombeiros.",
+   "dependeDe": "o Estado",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Vagas em creche e pré-escola",
+   "nivel": "Alta",
+   "motivo": "Abrir vaga, na rede própria ou em conveniadas, é decisão da Prefeitura.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "% da população em domicílios em risco de insegurança alimentar",
+   "nivel": "Média",
+   "motivo": "A Prefeitura identifica e atende a família; a renda e o benefício vêm da União.",
+   "dependeDe": "a União",
+   "base": "ASSISTENCIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Mortalidade materna",
+   "nivel": "Média",
+   "motivo": "O pré-natal é municipal; o parto de alto risco depende também do Estado.",
+   "dependeDe": "o Estado",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SECULT",
+   "assunto": "Acesso à Cultura, Lazer e Esporte",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura mantém os espaços e a programação; o Estado e a União complementam.",
+   "dependeDe": null,
+   "base": "CULTURA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Acessos de telefonia móvel - 4G",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Mortalidade por doenças crônicas",
+   "nivel": "Média",
+   "motivo": "A prevenção é municipal; o tratamento de maior complexidade é dividido com o Estado.",
+   "dependeDe": "o Estado",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "Despesa com pessoal",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Médicos por 100 mil habitantes",
+   "nivel": "Média",
+   "motivo": "A Prefeitura contrata para a sua rede; a conta soma hospitais do Estado e a rede privada.",
+   "dependeDe": "o Estado e a rede privada",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Matrícula na idade escolar",
+   "nivel": "Alta",
+   "motivo": "A maior parte das matrículas públicas é da rede municipal.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Coleta de lixo domiciliar",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura contrata e fiscaliza a coleta.",
+   "dependeDe": null,
+   "base": "RESIDUOS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Acessos de telefonia móvel",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Mortalidade de crianças até 5 anos",
+   "nivel": "Média",
+   "motivo": "Pré-natal, vacina e unidade básica são municipais; a UTI neonatal depende também do Estado.",
+   "dependeDe": "o Estado",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "% da força de trabalho em educação, pesquisa e desenvolvimento",
+   "nivel": "Baixa",
+   "motivo": "Depende de universidades e empresas; a Prefeitura só incentiva.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "Acesso a Programas de Direitos Humanos",
+   "nivel": "Alta",
+   "motivo": "Criar e manter os programas é decisão da Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
+   "nivel": "Alta",
+   "motivo": "São mortes que a unidade básica, que é municipal, pode evitar.",
+   "dependeDe": null,
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Perdas históricas por desastres como % do produto da cidade",
+   "nivel": "Média",
+   "motivo": "A Prefeitura previne; obras grandes costumam pedir verba de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "DEFESA_CIVIL",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "% de domicílios cobertos por sinal 5G",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
+   "nivel": "Média",
+   "motivo": "A Prefeitura adapta a cidade; obras grandes costumam pedir verba de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "DEFESA_CIVIL",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Acessos de banda larga - Fibra ótica",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "DETRANS",
+   "assunto": "Número de automóveis privados per capita",
+   "nivel": "Baixa",
+   "motivo": "Comprar carro é decisão das famílias; a Prefeitura influi pelo transporte coletivo.",
+   "dependeDe": "as famílias",
+   "base": "FROTA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Hospitalizações por Condições Sensíveis à Atenção Primária",
+   "nivel": "Alta",
+   "motivo": "São internações que a unidade básica, que é municipal, pode evitar.",
+   "dependeDe": null,
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Desnutrição infantil",
+   "nivel": "Média",
+   "motivo": "A unidade básica e a merenda são municipais; a renda da família depende também da União.",
+   "dependeDe": "a União",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Acessos de banda larga fixa",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Renda do trabalho formal",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Áreas recuperadas",
+   "nivel": "Média",
+   "motivo": "A Prefeitura recupera áreas suas; outras dependem de donos e de órgãos de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "CAJ",
+   "assunto": "% de separação entre esgoto e drenagem pluvial",
+   "nivel": "Alta",
+   "motivo": "A rede de esgoto e a drenagem são municipais.",
+   "dependeDe": null,
+   "base": "SANEAMENTO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Cobertura da atenção primária",
+   "nivel": "Alta",
+   "motivo": "As equipes e as unidades básicas são municipais, com repasse da União.",
+   "dependeDe": null,
+   "base": "SAUDE",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Pré-natal com 7 ou mais consultas",
+   "nivel": "Alta",
+   "motivo": "As consultas são feitas nas unidades básicas, que são municipais.",
+   "dependeDe": null,
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "DETRANS",
+   "assunto": "Morbidade hospitalar por acidentes nos transportes",
+   "nivel": "Média",
+   "motivo": "A Prefeitura cuida das ruas; as rodovias são do Estado e da União.",
+   "dependeDe": "o Estado e a União",
+   "base": "TRANSITO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Áreas verdes urbanas",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura cria e protege áreas verdes no plano da cidade.",
+   "dependeDe": null,
+   "base": "URBANO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Alunos em tempo integral - Educação infantil",
+   "nivel": "Alta",
+   "motivo": "A creche e a pré-escola são municipais.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Relação estudante/professor no ensino primário",
+   "nivel": "Alta",
+   "motivo": "A maior parte das matrículas públicas é da rede municipal.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Escolas com acesso à internet banda larga",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura contrata a internet das suas escolas; as do Estado ficam fora.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Acessos de banda larga - Alta velocidade",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Recursos para pesquisa e desenvolvimento científico",
+   "nivel": "Baixa",
+   "motivo": "A verba vem principalmente da União, do Estado e das empresas.",
+   "dependeDe": "a União, o Estado e as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Crianças alfabetizadas ao fim do 2º ano",
+   "nivel": "Alta",
+   "motivo": "Os anos iniciais públicos são quase todos da rede municipal.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "CAJ",
+   "assunto": "Perdas de água",
+   "nivel": "Alta",
+   "motivo": "A companhia municipal controla a rede e os reparos.",
+   "dependeDe": null,
+   "base": "SANEAMENTO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "Alocação de fundos de reserva para desastres (% orçamento)",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "CAJ",
+   "assunto": "Consumo doméstico de água per capita (L/hab.dia)",
+   "nivel": "Média",
+   "motivo": "A companhia orienta e define a tarifa; o consumo é decisão das famílias.",
+   "dependeDe": "as famílias",
+   "base": "SANEAMENTO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Mortalidade entre 15 e 50 anos",
+   "nivel": "Média",
+   "motivo": "Soma doença, violência e trânsito, que a Prefeitura só resolve em parte.",
+   "dependeDe": "o Estado",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Trabalhadores com ensino superior",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEHAB",
+   "assunto": "Domicílios com Paredes Adequadas",
+   "nivel": "Média",
+   "motivo": "A Prefeitura pode reformar casas; os programas maiores são da União e do Estado.",
+   "dependeDe": "o Estado e a União",
+   "base": "MORADIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Ideb do ensino fundamental",
+   "nivel": "Alta",
+   "motivo": "A maior parte das matrículas públicas é da rede municipal.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "% de edifícios públicos acessíveis PcD (escolas)",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura adapta as suas escolas; as do Estado ficam fora.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "Existência de Ações para Direitos de Minorias",
+   "nivel": "Alta",
+   "motivo": "Criar e manter as ações é decisão da Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Abandono no Ensino Fundamental",
+   "nivel": "Alta",
+   "motivo": "A maior parte das matrículas públicas é da rede municipal.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Mortalidade por causas evitáveis",
+   "nivel": "Média",
+   "motivo": "A prevenção é municipal; hospital e urgência são divididos com o Estado.",
+   "dependeDe": "o Estado",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "População vulnerável",
+   "nivel": "Média",
+   "motivo": "A Prefeitura cadastra e acompanha; a renda e o benefício dependem da União e da economia.",
+   "dependeDe": "a União",
+   "base": "ASSISTENCIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Emissões de gases de efeito estufa",
+   "nivel": "Baixa",
+   "motivo": "A maior parte vem de indústria, energia e transporte.",
+   "dependeDe": "as empresas e a União",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "% de energia elétrica de sistemas descentralizados (solar/GD)",
+   "nivel": "Baixa",
+   "motivo": "Quem instala são famílias e empresas, pelas regras da Aneel.",
+   "dependeDe": "as famílias, a Celesc e a Aneel",
+   "base": "ENERGIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "Qualidade da informação contábil e fiscal",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Mortes por causas indeterminadas",
+   "nivel": "Baixa",
+   "motivo": "A causa é apurada pela perícia e pela polícia, que são do Estado.",
+   "dependeDe": "o Estado",
+   "base": "SEGURANCA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "% anual da população diretamente afetada por ameaças naturais",
+   "nivel": "Média",
+   "motivo": "A Prefeitura previne e responde; obras grandes costumam pedir verba de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "DEFESA_CIVIL",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
+   "nivel": "Baixa",
+   "motivo": "As vagas são do Estado, da União e do Sistema S; a Prefeitura pode fazer parcerias.",
+   "dependeDe": "o Estado, a União e o Sistema S",
+   "base": "MEDIO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEINFRA",
+   "assunto": "Consumo final total de energia per capita (GJ/ano)",
+   "nivel": "Baixa",
+   "motivo": "O consumo é das famílias e das empresas.",
+   "dependeDe": "as famílias e as empresas",
+   "base": "ENERGIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Crédito per capita",
+   "nivel": "Baixa",
+   "motivo": "O crédito é dos bancos, com regra da União.",
+   "dependeDe": "os bancos e a União",
+   "base": "ECONOMIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "Dependência fiscal",
+   "nivel": "Média",
+   "motivo": "A Prefeitura cobra os seus tributos; os repasses são definidos fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "CONTAS",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "Investimento público",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Gravidez na Adolescência (<19 anos)",
+   "nivel": "Alta",
+   "motivo": "A orientação e o acesso a métodos são da unidade básica e da escola municipal.",
+   "dependeDe": null,
+   "base": "SAUDE",
+   "confianca": "Baixa"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Crescimento do número de empresas formais (exceto MEI)",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Média de alunos por turma (9º ano público)",
+   "nivel": "Média",
+   "motivo": "A conta soma turmas da rede municipal e da estadual.",
+   "dependeDe": "o Estado",
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Consumo de Ultraprocessados",
+   "nivel": "Baixa",
+   "motivo": "Depende de preço, rótulo e propaganda, que são regras da União; a Prefeitura age na merenda.",
+   "dependeDe": "a União e as famílias",
+   "base": "SAUDE",
+   "confianca": "Baixa"
+  },
+  {
+   "pasta": "SEINFRA",
+   "assunto": "Despesas com ativos de serviços urbanos (% orçamento)",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "DETRANS",
+   "assunto": "% de veículos registrados de baixa emissão",
+   "nivel": "Baixa",
+   "motivo": "Comprar o veículo é decisão de famílias e empresas.",
+   "dependeDe": "as famílias e as empresas",
+   "base": "FROTA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "% de resíduos sólidos urbanos reciclados",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura contrata a coleta seletiva e a triagem.",
+   "dependeDe": null,
+   "base": "RESIDUOS",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Formalidade no mercado de trabalho",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Total da área agrícola urbana (m²/100 mil hab.)",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura define o uso do solo e pode apoiar hortas.",
+   "dependeDe": null,
+   "base": "URBANO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Qualidade de Internet Móvel",
+   "nivel": "Baixa",
+   "motivo": "As operadoras investem e a Anatel fiscaliza; a Prefeitura só licencia as antenas.",
+   "dependeDe": "as operadoras e a Anatel",
+   "base": "TELECOM",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Obesidade na infância",
+   "nivel": "Média",
+   "motivo": "Unidade básica e merenda são municipais; preço e regra dos alimentos, não.",
+   "dependeDe": "a União",
+   "base": "SAUDE",
+   "confianca": "Baixa"
+  },
+  {
+   "pasta": "SGP",
+   "assunto": "Qualificação do servidor",
+   "nivel": "Alta",
+   "motivo": "A carreira e a formação do servidor são da Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "% da quantidade total de resíduos plásticos reciclados",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura contrata a coleta seletiva e a triagem.",
+   "dependeDe": null,
+   "base": "RESIDUOS",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Cobertura de floresta natural",
+   "nivel": "Média",
+   "motivo": "A Prefeitura protege junto com o Estado e a União; parte é terra particular.",
+   "dependeDe": "o Estado e a União",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Expectativa de Vida",
+   "nivel": "Média",
+   "motivo": "Soma saúde, renda e segurança, que a Prefeitura só resolve em parte.",
+   "dependeDe": "o Estado e a União",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "Endividamento",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "PIB per capita",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEINFRA",
+   "assunto": "Desempenho na gestão de obras públicas (OGU/FGTS)",
+   "nivel": "Média",
+   "motivo": "A Prefeitura executa as obras; o dinheiro é da União.",
+   "dependeDe": "a União",
+   "base": "CONTAS",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAP",
+   "assunto": "IFDM — Índice Firjan de Desenvolvimento Municipal",
+   "nivel": "Média",
+   "motivo": "Soma educação e saúde municipais com emprego, que depende da economia.",
+   "dependeDe": "as empresas",
+   "base": "PROPRIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "% do orçamento municipal em ações/tecnologias assistivas PcD",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "% do orçamento anual em iniciativas de agricultura urbana",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Empregos no setor criativo",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
+   "nivel": "Média",
+   "motivo": "A Prefeitura cadastra e acompanha; a renda e o benefício dependem da União.",
+   "dependeDe": "a União",
+   "base": "ASSISTENCIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "CAPAG — Capacidade de Pagamento",
+   "nivel": "Alta",
+   "motivo": "Depende das contas da Prefeitura; a União só dá a nota.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Despesas com infraestruturas verde e azul (% orçamento)",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAS",
+   "assunto": "Atualização Cadastral — Cadastro Único",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura faz e atualiza o cadastro; o sistema é da União.",
+   "dependeDe": null,
+   "base": "ASSISTENCIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAP",
+   "assunto": "Custo da função administrativa",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Crescimento das empresas de economia criativa",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Complexidade econômica",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Crescimento do PIB per capita",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEPUR",
+   "assunto": "Áreas permeáveis e drenantes (% da área territorial)",
+   "nivel": "Alta",
+   "motivo": "A regra de uso do solo é da Prefeitura.",
+   "dependeDe": null,
+   "base": "URBANO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
+   "nivel": "Média",
+   "motivo": "A Prefeitura coleta e educa; quanto lixo se gera é decisão de famílias e empresas.",
+   "dependeDe": "as famílias e as empresas",
+   "base": "RESIDUOS",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "% da população com prontuário eletrônico unificado on-line",
+   "nivel": "Média",
+   "motivo": "A Prefeitura informatiza a sua rede; unificar depende do Estado e da União.",
+   "dependeDe": "o Estado e a União",
+   "base": "SAUDE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "% de áreas designadas para proteção natural",
+   "nivel": "Média",
+   "motivo": "A Prefeitura cria áreas protegidas; parte é do Estado e da União.",
+   "dependeDe": "o Estado e a União",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Concentração de empregos nos 3 maiores setores",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura compra para a sua rede.",
+   "dependeDe": null,
+   "base": "EDUCACAO",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "% da força de trabalho empregada no setor de TIC",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Destinação do lixo",
+   "nivel": "Alta",
+   "motivo": "A Prefeitura contrata o aterro e a destinação.",
+   "dependeDe": null,
+   "base": "RESIDUOS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Evasão no Ensino Médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Abandono no Ensino Médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Alunos em tempo integral - Ensino médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Reprovação Escolar no Ensino Médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "PGM",
+   "assunto": "Índice de Atendimento à Demanda de Justiça",
+   "nivel": "Baixa",
+   "motivo": "Quem julga os processos é a Justiça.",
+   "dependeDe": "a Justiça",
+   "base": "JUSTICA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Taxa líquida de matrícula - Ensino médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "IDEB - Ensino médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "PGM",
+   "assunto": "Resposta a Processos Familiares",
+   "nivel": "Baixa",
+   "motivo": "Quem julga os processos é a Justiça.",
+   "dependeDe": "a Justiça",
+   "base": "JUSTICA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Nota no Enem",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "PGM",
+   "assunto": "Taxa de Congestionamento Líquida de Processos",
+   "nivel": "Baixa",
+   "motivo": "Quem julga os processos é a Justiça.",
+   "dependeDe": "a Justiça",
+   "base": "JUSTICA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEGOV",
+   "assunto": "Mulheres eleitas",
+   "nivel": "Baixa",
+   "motivo": "Quem decide são os partidos e os eleitores.",
+   "dependeDe": "os partidos e os eleitores",
+   "base": "ELEICAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEGOV",
+   "assunto": "Participação dos eleitores nas últimas eleições municipais",
+   "nivel": "Baixa",
+   "motivo": "A eleição é da Justiça Eleitoral.",
+   "dependeDe": "a Justiça Eleitoral",
+   "base": "ELEICAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "Cobertura de saúde suplementar",
+   "nivel": "Baixa",
+   "motivo": "Depende de planos privados.",
+   "dependeDe": "os planos de saúde",
+   "base": "PLANOS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "Distorção Idade-Série no Ensino Médio",
+   "nivel": "Baixa",
+   "motivo": "O ensino médio é da rede estadual.",
+   "dependeDe": "o Estado",
+   "base": "MEDIO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "IPREVILLE",
+   "assunto": "Resposta a Processos Previdenciários",
+   "nivel": "Baixa",
+   "motivo": "Quem julga os processos é a Justiça.",
+   "dependeDe": "a Justiça",
+   "base": "JUSTICA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEGOV",
+   "assunto": "Custo da função legislativa",
+   "nivel": "Baixa",
+   "motivo": "A Câmara define o próprio gasto.",
+   "dependeDe": "a Câmara de Vereadores",
+   "base": "ELEICAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "Estações remotas de qualidade do ar em tempo real por km²",
+   "nivel": "Média",
+   "motivo": "A Prefeitura pode instalar; a rede oficial é dividida com o Estado.",
+   "dependeDe": "o Estado",
+   "base": "AMBIENTE",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SAMA",
+   "assunto": "i-Amb — Meio Ambiente",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SAP",
+   "assunto": "i-Plan — Planejamento",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SDE",
+   "assunto": "Mulheres Empregadas com Ensino Superior",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SED",
+   "assunto": "i-Educ — Educação",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEFAZ",
+   "assunto": "i-Fiscal — Gestão Fiscal",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEGOV",
+   "assunto": "Paridade de Negros na Câmara Municipal",
+   "nivel": "Baixa",
+   "motivo": "Quem decide são os partidos e os eleitores.",
+   "dependeDe": "os partidos e os eleitores",
+   "base": "ELEICAO",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEINFRA",
+   "assunto": "Despesas com infraestrutura de águas pluviais (% orçamento)",
+   "nivel": "Alta",
+   "motivo": "É decisão do orçamento da Prefeitura.",
+   "dependeDe": null,
+   "base": "CONTAS",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEINFRA",
+   "assunto": "Estações de carregamento VE por veículo elétrico registrado",
+   "nivel": "Baixa",
+   "motivo": "Quem instala são empresas, com ligação da Celesc.",
+   "dependeDe": "as empresas e a Celesc",
+   "base": "ENERGIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "% anual de propriedades residenciais inundadas",
+   "nivel": "Média",
+   "motivo": "A drenagem é municipal; obras grandes costumam pedir verba de fora.",
+   "dependeDe": "o Estado e a União",
+   "base": "DEFESA_CIVIL",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Violência contra Indígenas",
+   "nivel": "Baixa",
+   "motivo": "A investigação e o policiamento são do Estado; a Prefeitura atua na prevenção.",
+   "dependeDe": "as polícias do Estado",
+   "base": "SEGURANCA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Violência contra Mulheres",
+   "nivel": "Baixa",
+   "motivo": "A investigação e o policiamento são do Estado; a Prefeitura atua na prevenção.",
+   "dependeDe": "as polícias do Estado",
+   "base": "SEGURANCA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "Violência contra Negros",
+   "nivel": "Baixa",
+   "motivo": "A investigação e o policiamento são do Estado; a Prefeitura atua na prevenção.",
+   "dependeDe": "as polícias do Estado",
+   "base": "SEGURANCA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SEPROT",
+   "assunto": "i-Cidade — Proteção dos Cidadãos (Defesa Civil)",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SES",
+   "assunto": "i-Saúde — Saúde",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "Número de startups mapeadas na cidade",
+   "nivel": "Baixa",
+   "motivo": "A Prefeitura ajuda com ambiente de negócios e formação, mas quem decide é o mercado.",
+   "dependeDe": "as empresas",
+   "base": "ECONOMIA",
+   "confianca": "Média"
+  },
+  {
+   "pasta": "SITEC",
+   "assunto": "i-GovTI — Governança em Tecnologia da Informação",
+   "nivel": "Alta",
+   "motivo": "A nota mede a gestão da própria Prefeitura.",
+   "dependeDe": null,
+   "base": "PROPRIA",
+   "confianca": "Alta"
+  }
+ ]
+}

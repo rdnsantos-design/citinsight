@@ -245,6 +245,9 @@ export interface NotaPrioridade {
   falta: string[] | null;
   distancia: number | null;
   importancia: number | null;
+  /** Pontos do nível de autonomia. Falta em um servidor mais antigo. */
+  autonomia?: number | null;
+  /** Peso nos índices: fora da nota, só para informar, ordenar e filtrar. */
   peso: number | null;
   classe: 'Básico' | 'Desempenho' | 'Encantamento' | 'Interno' | null;
   justificativaClasse: string | null;
@@ -267,12 +270,24 @@ export interface NotaPrioridade {
   municipal: boolean;
 }
 
+/** Quanto a Prefeitura resolve sem depender de outros. Hipótese nossa, com a base pública. */
+export interface AutonomiaDoTema {
+  nivel: 'Alta' | 'Média' | 'Baixa';
+  motivo: string;
+  /** Com quem o resultado é dividido. null na autonomia alta. */
+  dependeDe: string | null;
+  confianca: 'Alta' | 'Média' | 'Baixa';
+  base: { texto: string; url: string | null };
+}
+
 export interface CandidataPrioridade {
   id: string;
   pastaSigla: string;
   nome: string;
   /** null: tema fora da lista de notas. */
   nota: NotaPrioridade | null;
+  /** Falta em um servidor mais antigo. */
+  autonomia?: AutonomiaDoTema | null;
   sugerida: boolean;
   /** Por que o assunto entrou ou não na sugestão. Falta em um servidor mais antigo. */
   motivoSugestao?: string;
@@ -336,7 +351,7 @@ export interface Implantacao {
   versao: number | null; // null: ainda não começou
   ativadaEm: string | null;
   /** Peso de cada parte da nota, em %. null quando o ano não tem notas. */
-  pesosNota: Record<'distancia' | 'importancia' | 'peso', number> | null;
+  pesosNota: Record<'distancia' | 'importancia' | 'autonomia', number> | null;
   candidatas: CandidataPrioridade[];
   prioridades: PrioridadeImplantacao[];
   /** O que a prefeita viu e não escolheu. Falta em um servidor mais antigo. */

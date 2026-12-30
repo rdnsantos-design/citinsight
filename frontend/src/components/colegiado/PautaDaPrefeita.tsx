@@ -64,7 +64,7 @@ export const PautaDaPrefeita: React.FC<{
             {pesos && (
               <p className="mt-0.5 text-sm text-slate-600 leading-relaxed">
                 Hoje a nota soma {pesos.distancia}% de distância das outras cidades, {pesos.importancia}% de
-                importância para o cidadão e {pesos.peso}% de peso nos índices.
+                impacto para o cidadão e {pesos.autonomia}% de autonomia da Prefeitura.
               </p>
             )}
           </li>

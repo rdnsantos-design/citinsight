@@ -207,12 +207,17 @@ export function prioridadesParaIa(
             .map((c) => `${c.nome} (Pasta ${c.pastaSigla})`)
             .join('; ')}.`
         : ''
-    } A lista abaixo vem de outra conta, que junta a distância das outras cidades, a importância para o cidadão e o peso nos índices.`,
+    } A lista abaixo vem de outra conta, que junta a distância das outras cidades, o impacto para o cidadão e a autonomia da Prefeitura para resolver.`,
     itens: sugeridas.map((tema) => {
       const { posicao, total } = posicaoDoTema(tema);
       const lugar =
         posicao !== null && total !== null ? `${posicao}º de ${total} cidades do mesmo porte.` : 'Sem posição.';
-      return [`${tema.nome} (Pasta ${tema.pastaSigla}):`, fraseDoTema(tema), lugar].filter(Boolean).join(' ');
+      const autonomia = tema.autonomia
+        ? `Autonomia da Prefeitura ${tema.autonomia.nivel.toLowerCase()}: ${tema.autonomia.motivo}`
+        : null;
+      return [`${tema.nome} (Pasta ${tema.pastaSigla}):`, fraseDoTema(tema), lugar, autonomia]
+        .filter(Boolean)
+        .join(' ');
     }),
   };
 }

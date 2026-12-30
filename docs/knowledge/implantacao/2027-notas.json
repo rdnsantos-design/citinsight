@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-29",
+ "atualizadoEm": "2026-12-30",
  "pesos": {
   "distancia": 40,
   "importancia": 35,
-  "peso": 25
+  "autonomia": 25
  },
  "pontosPorClasse": {
   "Básico": 100,
@@ -11,12 +11,17 @@
   "Encantamento": 33,
   "Interno": 33
  },
- "observacao": "Pesos, pontos e classes são provisórios, sugeridos pelo Claude. posicaoGeral exclui assuntos de competência externa. quaseAtendido: a cobertura já passa de 95%; tratar como manter. Quando há várias medidas, valor e posicao são os da medida em que Joinville está pior; distancia é a média.",
+ "pontosPorAutonomia": {
+  "Alta": 100,
+  "Média": 67,
+  "Baixa": 33
+ },
+ "observacao": "Pesos, pontos, classes e níveis de autonomia são provisórios, sugeridos pelo Claude. peso é o do assunto nos índices: fica fora da nota desde 30/12/2026, só como informação. posicaoGeral exclui assuntos de competência externa. quaseAtendido: a cobertura já passa de 95%; tratar como manter. Quando há várias medidas, valor e posicao são os da medida em que Joinville está pior; distancia é a média.",
  "assuntos": [
   {
    "assunto": "Coleta de esgoto",
    "pasta": "CAJ",
-   "nota": 81.1,
+   "nota": 91.2,
    "posicaoGeral": 1,
    "quaseAtendido": false,
    "parcial": false,
@@ -75,12 +80,13 @@
      "totalCidades": 33,
      "fonte": "SINISA 2026 (Ministério das Cidades)"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "% da população exposta a alto risco de ameaças naturais",
    "pasta": "SEPROT",
-   "nota": 76.8,
+   "nota": 89.5,
    "posicaoGeral": 2,
    "quaseAtendido": false,
    "parcial": false,
@@ -104,24 +110,23 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência. Só 19 das 33 cidades têm dado."
+   "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência. Só 19 das 33 cidades têm dado.",
+   "autonomia": 67
   },
   {
    "assunto": "População em situação de rua",
    "pasta": "SAS",
-   "nota": 76.5,
+   "nota": 89.3,
    "posicaoGeral": 3,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 93.8,
    "importancia": 100,
    "peso": 16.1,
    "classe": "Básico",
    "confiancaClasse": "Média",
    "justificativaClasse": "Moradia e proteção são condição mínima.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 207.08,
    "unidade": "a cada 10 mil famílias do Cadastro Único",
    "ano": "2025",
@@ -135,12 +140,13 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Usa só o Cadastro Único de 2025. A medida do CSC, de 2021, saiu da conta em 28/12/2026."
+   "observacao": "Usa só o Cadastro Único de 2025. A medida do CSC, de 2021, saiu da conta em 28/12/2026.",
+   "autonomia": 67
   },
   {
    "assunto": "Domicílios com Pisos Adequados",
    "pasta": "SEHAB",
-   "nota": 75.7,
+   "nota": 85.5,
    "posicaoGeral": 4,
    "quaseAtendido": true,
    "parcial": false,
@@ -164,13 +170,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "96,9% das famílias do Cadastro Único já têm piso adequado: resta um grupo pequeno. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%."
+   "observacao": "96,9% das famílias do Cadastro Único já têm piso adequado: resta um grupo pequeno. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%.",
+   "autonomia": 67
   },
   {
    "assunto": "Abastecimento de água",
    "pasta": "CAJ",
    "nota": 74.7,
-   "posicaoGeral": 5,
+   "posicaoGeral": 9,
    "quaseAtendido": true,
    "parcial": false,
    "distancia": 36.7,
@@ -239,13 +246,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / SINISA (Indicador IGR0001)"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Transparência municipal",
    "pasta": "CGM",
-   "nota": 45.2,
-   "posicaoGeral": 56,
+   "nota": 62.5,
+   "posicaoGeral": 42,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -280,13 +288,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Radar Nacional da Transparência Pública"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Domicílios com Iluminação Elétrica Adequada",
    "pasta": "SEINFRA",
-   "nota": 70.1,
-   "posicaoGeral": 6,
+   "nota": 73.2,
+   "posicaoGeral": 12,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -309,24 +318,23 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / ANEEL",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Suicídios",
    "pasta": "SES",
-   "nota": 68.3,
-   "posicaoGeral": 7,
+   "nota": 78.0,
+   "posicaoGeral": 8,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 65.6,
    "importancia": 100,
    "peso": 28.1,
    "classe": "Básico",
    "confiancaClasse": "Média",
    "justificativaClasse": "Atendimento em saúde mental é direito e protege a vida.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 7.85,
    "unidade": "por 100 mil hab.",
    "ano": "2026 (edição)",
@@ -341,24 +349,23 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 67
   },
   {
    "assunto": "Obesidade",
    "pasta": "SES",
-   "nota": 66.1,
-   "posicaoGeral": 8,
+   "nota": 79.0,
+   "posicaoGeral": 7,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 96.9,
    "importancia": 67,
    "peso": 15.5,
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Depende de hábito e serviço; pouca gente associa à Prefeitura.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 34.27,
    "unidade": "%",
    "ano": "2026 (edição)",
@@ -372,13 +379,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 67
   },
   {
    "assunto": "Tempo para abrir empresa",
    "pasta": "SDE",
-   "nota": 59.5,
-   "posicaoGeral": 13,
+   "nota": 67.1,
+   "posicaoGeral": 26,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 67.2,
@@ -424,13 +432,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Mapa de Empresas"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Praças e Parques em Áreas Urbanas",
    "pasta": "SEPUR",
-   "nota": 64.9,
-   "posicaoGeral": 9,
+   "nota": 84.7,
+   "posicaoGeral": 5,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 90.6,
@@ -453,13 +462,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Crescimento do emprego formal",
    "pasta": "SDE",
-   "nota": 54.5,
-   "posicaoGeral": 24,
+   "nota": 51.1,
+   "posicaoGeral": 74,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 48.4,
@@ -505,13 +515,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / CAGED"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Mortes no trânsito",
    "pasta": "DETRANS",
-   "nota": 63.1,
-   "posicaoGeral": 10,
+   "nota": 67.2,
+   "posicaoGeral": 25,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 38.5,
@@ -569,13 +580,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / DataSUS (SIM)"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Cobertura vacinal",
    "pasta": "SES",
-   "nota": 55.8,
-   "posicaoGeral": 19,
+   "nota": 65.8,
+   "posicaoGeral": 33,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 14.6,
@@ -632,13 +644,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Ministério da Saúde (SI-PNI)"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Crescimento da renda média do trabalho formal",
    "pasta": "SDE",
-   "nota": 59.8,
-   "posicaoGeral": 12,
+   "nota": 63.0,
+   "posicaoGeral": 40,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 78.1,
@@ -673,13 +686,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Cobertura de Internet Móvel (4G/5G)",
    "pasta": "SITEC",
-   "nota": 60.7,
-   "posicaoGeral": 11,
+   "nota": 61.7,
+   "posicaoGeral": 46,
    "quaseAtendido": true,
    "parcial": false,
    "distancia": 75.0,
@@ -702,13 +716,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
-   "observacao": "99,3% já têm cobertura. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%."
+   "observacao": "99,3% já têm cobertura. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%.",
+   "autonomia": 33
   },
   {
    "assunto": "Homicídios",
    "pasta": "SEPROT",
-   "nota": 58.2,
-   "posicaoGeral": 16,
+   "nota": 49.9,
+   "posicaoGeral": 77,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 16.7,
@@ -766,13 +781,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / IPEA / Atlas da Violência"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "% de área da cidade sob zona branca / ponto morto",
    "pasta": "SITEC",
-   "nota": 58.7,
-   "posicaoGeral": 14,
+   "nota": 62.9,
+   "posicaoGeral": 41,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 78.1,
@@ -795,13 +811,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Alunos em tempo integral - Ensino fundamental",
    "pasta": "SED",
-   "nota": 58.5,
-   "posicaoGeral": 15,
+   "nota": 79.7,
+   "posicaoGeral": 6,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 78.1,
@@ -836,13 +853,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Tratamento de esgoto",
    "pasta": "CAJ",
-   "nota": 56.0,
-   "posicaoGeral": 18,
+   "nota": 74.4,
+   "posicaoGeral": 10,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 35.9,
@@ -889,13 +907,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / SINISA"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Feminicídios e assassinatos de mulheres",
    "pasta": "SEPROT",
-   "nota": 56.2,
-   "posicaoGeral": 17,
+   "nota": 53.9,
+   "posicaoGeral": 61,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 26.6,
@@ -919,13 +938,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC / PMSC / Polícia Civil)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Assassinatos de jovens",
    "pasta": "SEPROT",
-   "nota": 53.3,
-   "posicaoGeral": 29,
+   "nota": 51.4,
+   "posicaoGeral": 73,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 20.3,
@@ -971,13 +991,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Datasus"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Desmatamento",
    "pasta": "SAMA",
-   "nota": 38.4,
-   "posicaoGeral": 77,
+   "nota": 45.6,
+   "posicaoGeral": 89,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 13.5,
@@ -1034,13 +1055,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / MapBiomas"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Leitos hospitalares por 100 mil habitantes",
    "pasta": "SES",
-   "nota": 55.0,
-   "posicaoGeral": 20,
+   "nota": 59.2,
+   "posicaoGeral": 50,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -1063,13 +1085,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "SUS Estadual (SES-SC) / Rede Privada",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
    "pasta": "SES",
-   "nota": 55.0,
-   "posicaoGeral": 20,
+   "nota": 67.7,
+   "posicaoGeral": 23,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -1092,13 +1115,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "SUS Estadual (SES-SC) / Rede Privada",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Taxa bruta de matrícula - Ensino superior",
    "pasta": "SDE",
-   "nota": 54.9,
-   "posicaoGeral": 22,
+   "nota": 55.5,
+   "posicaoGeral": 55,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 59.4,
@@ -1133,13 +1157,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Focos de Calor",
    "pasta": "SAMA",
-   "nota": 54.1,
-   "posicaoGeral": 25,
+   "nota": 65.2,
+   "posicaoGeral": 34,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 62.5,
@@ -1162,13 +1187,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Corpo de Bombeiros Militar (CBMSC) / INPE",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Vagas em creche e pré-escola",
    "pasta": "SED",
-   "nota": 54.1,
-   "posicaoGeral": 25,
+   "nota": 72.5,
+   "posicaoGeral": 13,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 31.2,
@@ -1216,12 +1242,13 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Censo Escolar INEP"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "% da população em domicílios em risco de insegurança alimentar",
    "pasta": "SES",
-   "nota": 54.0,
+   "nota": 66.8,
    "posicaoGeral": 27,
    "quaseAtendido": false,
    "parcial": false,
@@ -1245,13 +1272,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Mortalidade materna",
    "pasta": "SES",
-   "nota": 40.1,
-   "posicaoGeral": 71,
+   "nota": 51.8,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -1286,13 +1314,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Datasus"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Acesso à Cultura, Lazer e Esporte",
    "pasta": "SECULT",
-   "nota": 53.7,
-   "posicaoGeral": 28,
+   "nota": 73.5,
+   "posicaoGeral": 11,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 62.5,
@@ -1315,13 +1344,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Acessos de telefonia móvel - 4G",
    "pasta": "SITEC",
-   "nota": 54.8,
-   "posicaoGeral": 23,
+   "nota": 58.0,
+   "posicaoGeral": 51,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 65.6,
@@ -1356,24 +1386,23 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / ANATEL"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Mortalidade por doenças crônicas",
    "pasta": "SES",
-   "nota": 53.3,
-   "posicaoGeral": 29,
+   "nota": 66.8,
+   "posicaoGeral": 27,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 37.5,
    "importancia": 100,
    "peso": 13.1,
    "classe": "Básico",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Mortes precoces, mas o efeito do serviço é lento.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 387.49,
    "unidade": "por 100 mil hab.",
    "ano": "2026 (edição)",
@@ -1388,13 +1417,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 67
   },
   {
    "assunto": "Despesa com pessoal",
    "pasta": "SEFAZ",
-   "nota": 49.2,
-   "posicaoGeral": 44,
+   "nota": 66.5,
+   "posicaoGeral": 29,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -1429,13 +1459,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Siconfi"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Médicos por 100 mil habitantes",
    "pasta": "SES",
-   "nota": 52.5,
-   "posicaoGeral": 31,
+   "nota": 65.2,
+   "posicaoGeral": 34,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 62.5,
@@ -1458,13 +1489,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "SUS Estadual (SES-SC) / Rede Privada",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Matrícula na idade escolar",
    "pasta": "SED",
-   "nota": 51.9,
-   "posicaoGeral": 34,
+   "nota": 66.2,
+   "posicaoGeral": 32,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 15.6,
@@ -1521,13 +1553,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Censo Escolar INEP"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Coleta de lixo domiciliar",
    "pasta": "SAMA",
-   "nota": 52.1,
-   "posicaoGeral": 33,
+   "nota": 62.1,
+   "posicaoGeral": 44,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 5.2,
@@ -1585,13 +1618,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / SINISA (Indicador IRS0001)"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Acessos de telefonia móvel",
    "pasta": "SITEC",
-   "nota": 51.2,
-   "posicaoGeral": 37,
+   "nota": 43.8,
+   "posicaoGeral": 94,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 30.2,
@@ -1648,13 +1682,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Anatel"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Mortalidade de crianças até 5 anos",
    "pasta": "SES",
-   "nota": 52.3,
-   "posicaoGeral": 32,
+   "nota": 54.2,
+   "posicaoGeral": 60,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -1712,13 +1747,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / DataSUS (SIM / SINASC)"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "% da força de trabalho em educação, pesquisa e desenvolvimento",
    "pasta": "SITEC",
-   "nota": 51.8,
-   "posicaoGeral": 35,
+   "nota": 56.0,
+   "posicaoGeral": 52,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 90.6,
@@ -1741,24 +1777,23 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "MEC / Instituições de Ensino Superior e Setor Privado",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Acesso a Programas de Direitos Humanos",
    "pasta": "SAS",
-   "nota": 51.3,
-   "posicaoGeral": 36,
+   "nota": 70.0,
+   "posicaoGeral": 19,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 25.0,
    "importancia": 100,
    "peso": 25.1,
    "classe": "Básico",
    "confiancaClasse": "Média",
    "justificativaClasse": "Proteção de direitos.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 10,
    "unidade": "escore",
    "ano": "2026 (edição)",
@@ -1772,13 +1807,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 100
   },
   {
    "assunto": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
    "pasta": "SES",
-   "nota": 51.1,
-   "posicaoGeral": 38,
+   "nota": 71.2,
+   "posicaoGeral": 15,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 28.1,
@@ -1801,12 +1837,13 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Perdas históricas por desastres como % do produto da cidade",
    "pasta": "SEPROT",
-   "nota": 50.6,
+   "nota": 63.3,
    "posicaoGeral": 39,
    "quaseAtendido": false,
    "parcial": false,
@@ -1830,13 +1867,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "% de domicílios cobertos por sinal 5G",
    "pasta": "SITEC",
-   "nota": 50.6,
-   "posicaoGeral": 39,
+   "nota": 54.8,
+   "posicaoGeral": 59,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 87.5,
@@ -1859,13 +1897,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
    "pasta": "SAMA",
-   "nota": 50.2,
-   "posicaoGeral": 41,
+   "nota": 62.1,
+   "posicaoGeral": 44,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 84.4,
@@ -1888,13 +1927,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Acessos de banda larga - Fibra ótica",
    "pasta": "SITEC",
-   "nota": 46.1,
-   "posicaoGeral": 52,
+   "nota": 49.2,
+   "posicaoGeral": 78,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 43.8,
@@ -1929,13 +1969,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / ANATEL"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Número de automóveis privados per capita",
    "pasta": "DETRANS",
-   "nota": 49.3,
-   "posicaoGeral": 43,
+   "nota": 53.6,
+   "posicaoGeral": 62,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 84.4,
@@ -1958,13 +1999,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Detran-SC / Senatran",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Hospitalizações por Condições Sensíveis à Atenção Primária",
    "pasta": "SES",
-   "nota": 48.0,
-   "posicaoGeral": 45,
+   "nota": 70.3,
+   "posicaoGeral": 17,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 84.4,
@@ -1987,13 +2029,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Desnutrição infantil",
    "pasta": "SES",
-   "nota": 46.7,
-   "posicaoGeral": 49,
+   "nota": 55.5,
+   "posicaoGeral": 55,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 9.4,
@@ -2039,13 +2082,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / SISVAN"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Acessos de banda larga fixa",
    "pasta": "SITEC",
-   "nota": 47.9,
-   "posicaoGeral": 46,
+   "nota": 41.3,
+   "posicaoGeral": 101,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 24.0,
@@ -2102,13 +2146,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Anatel"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Renda do trabalho formal",
    "pasta": "SDE",
-   "nota": 49.5,
-   "posicaoGeral": 42,
+   "nota": 48.6,
+   "posicaoGeral": 79,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 42.2,
@@ -2154,13 +2199,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Áreas recuperadas",
    "pasta": "SAMA",
-   "nota": 34.1,
-   "posicaoGeral": 89,
+   "nota": 48.3,
+   "posicaoGeral": 81,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 50.0,
@@ -2195,13 +2241,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / MapBiomas"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "% de separação entre esgoto e drenagem pluvial",
    "pasta": "CAJ",
-   "nota": 46.5,
-   "posicaoGeral": 50,
+   "nota": 67.5,
+   "posicaoGeral": 24,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 77.4,
@@ -2224,13 +2271,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Cobertura da atenção primária",
    "pasta": "SES",
-   "nota": 43.9,
-   "posicaoGeral": 57,
+   "nota": 63.8,
+   "posicaoGeral": 37,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 9.4,
@@ -2266,13 +2314,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / e-Gestor Atenção Primária à Saúde"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Pré-natal com 7 ou mais consultas",
    "pasta": "SES",
-   "nota": 47.5,
-   "posicaoGeral": 47,
+   "nota": 70.0,
+   "posicaoGeral": 19,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 25.0,
@@ -2308,13 +2357,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Datasus"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Morbidade hospitalar por acidentes nos transportes",
    "pasta": "DETRANS",
-   "nota": 41.3,
-   "posicaoGeral": 67,
+   "nota": 55.5,
+   "posicaoGeral": 55,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 9.4,
@@ -2349,13 +2399,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Datasus"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Áreas verdes urbanas",
    "pasta": "SAMA",
-   "nota": 46.2,
-   "posicaoGeral": 51,
+   "nota": 63.5,
+   "posicaoGeral": 38,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 37.5,
@@ -2379,13 +2430,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Alunos em tempo integral - Educação infantil",
    "pasta": "SED",
-   "nota": 47.3,
-   "posicaoGeral": 48,
+   "nota": 68.5,
+   "posicaoGeral": 22,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 50.0,
@@ -2420,13 +2472,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Relação estudante/professor no ensino primário",
    "pasta": "SED",
-   "nota": 45.6,
-   "posicaoGeral": 53,
+   "nota": 66.5,
+   "posicaoGeral": 29,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -2449,13 +2502,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Escolas com acesso à internet banda larga",
    "pasta": "SED",
-   "nota": 45.6,
-   "posicaoGeral": 53,
+   "nota": 66.5,
+   "posicaoGeral": 29,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 75.0,
@@ -2478,13 +2532,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Acessos de banda larga - Alta velocidade",
    "pasta": "SITEC",
-   "nota": 33.6,
-   "posicaoGeral": 90,
+   "nota": 36.7,
+   "posicaoGeral": 115,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 12.5,
@@ -2519,13 +2574,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / ANATEL"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Recursos para pesquisa e desenvolvimento científico",
    "pasta": "SITEC",
-   "nota": 45.5,
-   "posicaoGeral": 55,
+   "nota": 46.0,
+   "posicaoGeral": 87,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 65.6,
@@ -2560,13 +2616,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / CNPQ"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Crianças alfabetizadas ao fim do 2º ano",
    "pasta": "SED",
-   "nota": 43.8,
-   "posicaoGeral": 58,
+   "nota": 68.8,
+   "posicaoGeral": 21,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -2589,13 +2646,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CLP, IPS e CSC não medem este assunto, então o peso nos índices é zero. O IGMA mede, mas não entra nesta conta."
+   "observacao": "CLP, IPS e CSC não medem este assunto, então o peso nos índices é zero. O IGMA mede, mas não entra nesta conta.",
+   "autonomia": 100
   },
   {
    "assunto": "Perdas de água",
    "pasta": "CAJ",
-   "nota": 41.2,
-   "posicaoGeral": 69,
+   "nota": 56.0,
+   "posicaoGeral": 52,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 48.7,
@@ -2664,13 +2722,14 @@
      "totalCidades": 32,
      "fonte": "CSC 2026 / SINISA"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Alocação de fundos de reserva para desastres (% orçamento)",
    "pasta": "SEFAZ",
-   "nota": 43.1,
-   "posicaoGeral": 59,
+   "nota": 64.1,
+   "posicaoGeral": 36,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -2693,13 +2752,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Consumo doméstico de água per capita (L/hab.dia)",
    "pasta": "CAJ",
-   "nota": 43.1,
-   "posicaoGeral": 59,
+   "nota": 55.8,
+   "posicaoGeral": 54,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -2722,24 +2782,23 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Mortalidade entre 15 e 50 anos",
    "pasta": "SES",
-   "nota": 42.5,
-   "posicaoGeral": 62,
+   "nota": 53.0,
+   "posicaoGeral": 65,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 3.1,
    "importancia": 100,
    "peso": 25.1,
    "classe": "Básico",
    "confiancaClasse": "Média",
    "justificativaClasse": "Segurança de vida e saúde.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 139.86,
    "unidade": "por 100 mil hab.",
    "ano": "2026 (edição)",
@@ -2753,24 +2812,23 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 67
   },
   {
    "assunto": "Trabalhadores com ensino superior",
    "pasta": "SDE",
-   "nota": 43.0,
-   "posicaoGeral": 61,
+   "nota": 43.5,
+   "posicaoGeral": 96,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 59.4,
    "importancia": 33,
    "peso": 30.7,
    "classe": "Interno",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Retrato da mão de obra.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 22.64,
    "unidade": "%",
    "ano": "2024",
@@ -2807,13 +2865,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Domicílios com Paredes Adequadas",
    "pasta": "SEHAB",
-   "nota": 42.1,
-   "posicaoGeral": 64,
+   "nota": 51.8,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2836,13 +2895,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Ideb do ensino fundamental",
    "pasta": "SED",
-   "nota": 42.0,
-   "posicaoGeral": 65,
+   "nota": 48.5,
+   "posicaoGeral": 80,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -2912,13 +2972,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Censo Escolar INEP / Saeb"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "% de edifícios públicos acessíveis PcD (escolas)",
    "pasta": "SED",
-   "nota": 41.5,
-   "posicaoGeral": 66,
+   "nota": 62.5,
+   "posicaoGeral": 42,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -2941,24 +3002,23 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Existência de Ações para Direitos de Minorias",
    "pasta": "SAS",
-   "nota": 41.3,
-   "posicaoGeral": 67,
+   "nota": 60.0,
+   "posicaoGeral": 49,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 0.0,
    "importancia": 100,
    "peso": 25.1,
    "classe": "Básico",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Proteção de direitos, mas o indicador só diz se a ação existe.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 11,
    "unidade": "escore",
    "ano": "2026 (edição)",
@@ -2972,13 +3032,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 100
   },
   {
    "assunto": "Abandono no Ensino Fundamental",
    "pasta": "SED",
-   "nota": 40.3,
-   "posicaoGeral": 70,
+   "nota": 61.2,
+   "posicaoGeral": 47,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 3.1,
@@ -3001,13 +3062,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Mortalidade por causas evitáveis",
    "pasta": "SES",
-   "nota": 40.1,
-   "posicaoGeral": 71,
+   "nota": 51.8,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -3042,13 +3104,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Datasus"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "População vulnerável",
    "pasta": "SAS",
-   "nota": 40.1,
-   "posicaoGeral": 71,
+   "nota": 51.8,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -3083,13 +3146,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Ministério da Cidadania"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Emissões de gases de efeito estufa",
    "pasta": "SAMA",
-   "nota": 39.6,
-   "posicaoGeral": 74,
+   "nota": 32.3,
+   "posicaoGeral": 120,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 31.2,
@@ -3146,13 +3210,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / SEEG Municípios"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "% de energia elétrica de sistemas descentralizados (solar/GD)",
    "pasta": "SAMA",
-   "nota": 39.3,
-   "posicaoGeral": 75,
+   "nota": 43.6,
+   "posicaoGeral": 95,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 59.4,
@@ -3175,13 +3240,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / ANEEL e Setor Privado",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Qualidade da informação contábil e fiscal",
    "pasta": "SEFAZ",
-   "nota": 25.4,
-   "posicaoGeral": 109,
+   "nota": 45.3,
+   "posicaoGeral": 90,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -3216,13 +3282,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Tesouro Nacional"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Mortes por causas indeterminadas",
    "pasta": "SEPROT",
-   "nota": 37.9,
-   "posicaoGeral": 80,
+   "nota": 43.5,
+   "posicaoGeral": 96,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 59.4,
@@ -3257,13 +3324,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Datasus"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "% anual da população diretamente afetada por ameaças naturais",
    "pasta": "SEPROT",
-   "nota": 39.0,
-   "posicaoGeral": 76,
+   "nota": 51.8,
+   "posicaoGeral": 67,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -3286,13 +3354,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
    "pasta": "SDE",
-   "nota": 42.4,
-   "posicaoGeral": 63,
+   "nota": 43.0,
+   "posicaoGeral": 98,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 28.1,
@@ -3327,13 +3396,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Consumo final total de energia per capita (GJ/ano)",
    "pasta": "SEINFRA",
-   "nota": 38.1,
-   "posicaoGeral": 78,
+   "nota": 42.3,
+   "posicaoGeral": 99,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 56.2,
@@ -3356,13 +3426,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / ANEEL e Setor Privado",
-   "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência."
+   "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência.",
+   "autonomia": 33
   },
   {
    "assunto": "Crédito per capita",
    "pasta": "SDE",
-   "nota": 38.0,
-   "posicaoGeral": 79,
+   "nota": 38.5,
+   "posicaoGeral": 107,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -3397,13 +3468,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Banco Central"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Dependência fiscal",
    "pasta": "SEFAZ",
-   "nota": 29.2,
-   "posicaoGeral": 103,
+   "nota": 38.3,
+   "posicaoGeral": 109,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 25.0,
@@ -3438,13 +3510,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Siconfi"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Investimento público",
    "pasta": "SEFAZ",
-   "nota": 31.4,
-   "posicaoGeral": 96,
+   "nota": 44.7,
+   "posicaoGeral": 93,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 20.3,
@@ -3490,13 +3563,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / Siconfi"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Gravidez na Adolescência (<19 anos)",
    "pasta": "SES",
-   "nota": 35.9,
-   "posicaoGeral": 82,
+   "nota": 53.5,
+   "posicaoGeral": 63,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 12.5,
@@ -3519,13 +3593,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Crescimento do número de empresas formais (exceto MEI)",
    "pasta": "SDE",
-   "nota": 35.6,
-   "posicaoGeral": 83,
+   "nota": 39.8,
+   "posicaoGeral": 105,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 50.0,
@@ -3548,13 +3623,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Receita Federal / JUCESC / Setor Privado",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Média de alunos por turma (9º ano público)",
    "pasta": "SED",
-   "nota": 35.6,
-   "posicaoGeral": 83,
+   "nota": 48.3,
+   "posicaoGeral": 81,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 50.0,
@@ -3577,24 +3653,23 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Consumo de Ultraprocessados",
    "pasta": "SES",
-   "nota": 35.2,
-   "posicaoGeral": 85,
+   "nota": 41.0,
+   "posicaoGeral": 102,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 53.1,
    "importancia": 33,
    "peso": 9.7,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "Hábito das pessoas, não serviço.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 81.28,
    "unidade": "%",
    "ano": "2026 (edição)",
@@ -3608,13 +3683,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Despesas com ativos de serviços urbanos (% orçamento)",
    "pasta": "SEINFRA",
-   "nota": 34.3,
-   "posicaoGeral": 87,
+   "nota": 55.3,
+   "posicaoGeral": 58,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -3637,13 +3713,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "% de veículos registrados de baixa emissão",
    "pasta": "DETRANS",
-   "nota": 34.3,
-   "posicaoGeral": 87,
+   "nota": 38.6,
+   "posicaoGeral": 106,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -3666,13 +3743,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Detran-SC / Senatran",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "% de resíduos sólidos urbanos reciclados",
    "pasta": "SAMA",
-   "nota": 32.5,
-   "posicaoGeral": 92,
+   "nota": 53.5,
+   "posicaoGeral": 63,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 12.5,
@@ -3695,13 +3773,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Formalidade no mercado de trabalho",
    "pasta": "SDE",
-   "nota": 34.8,
-   "posicaoGeral": 86,
+   "nota": 38.0,
+   "posicaoGeral": 112,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 15.6,
@@ -3736,13 +3815,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Total da área agrícola urbana (m²/100 mil hab.)",
    "pasta": "SDE",
-   "nota": 31.8,
-   "posicaoGeral": 93,
+   "nota": 52.8,
+   "posicaoGeral": 66,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 40.6,
@@ -3765,13 +3845,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Qualidade de Internet Móvel",
    "pasta": "SITEC",
-   "nota": 31.6,
-   "posicaoGeral": 94,
+   "nota": 34.2,
+   "posicaoGeral": 119,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -3794,13 +3875,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
    "pasta": "SAS",
-   "nota": 30.6,
-   "posicaoGeral": 97,
+   "nota": 51.5,
+   "posicaoGeral": 72,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 37.5,
@@ -3823,13 +3905,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Obesidade na infância",
    "pasta": "SES",
-   "nota": 31.6,
-   "posicaoGeral": 94,
+   "nota": 46.5,
+   "posicaoGeral": 84,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 15.6,
@@ -3864,13 +3947,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / SISVAN"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Qualificação do servidor",
    "pasta": "SGP",
-   "nota": 37.9,
-   "posicaoGeral": 80,
+   "nota": 60.3,
+   "posicaoGeral": 48,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 59.4,
@@ -3905,13 +3989,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "% da quantidade total de resíduos plásticos reciclados",
    "pasta": "SAMA",
-   "nota": 30.0,
-   "posicaoGeral": 99,
+   "nota": 50.9,
+   "posicaoGeral": 75,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -3934,12 +4019,13 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CSC: Estimativa do CSC com a média nacional de geração de plástico; por isso pode passar de 100%."
+   "observacao": "CSC: Estimativa do CSC com a média nacional de geração de plástico; por isso pode passar de 100%.",
+   "autonomia": 100
   },
   {
    "assunto": "Cobertura de floresta natural",
    "pasta": "SAMA",
-   "nota": 29.8,
+   "nota": 41.5,
    "posicaoGeral": 100,
    "quaseAtendido": false,
    "parcial": false,
@@ -3975,24 +4061,23 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / MapBiomas"
     }
-   ]
+   ],
+   "autonomia": 67
   },
   {
    "assunto": "Expectativa de Vida",
    "pasta": "SES",
-   "nota": 29.7,
-   "posicaoGeral": 101,
+   "nota": 40.2,
+   "posicaoGeral": 104,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 0.0,
    "importancia": 67,
    "peso": 25.1,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Melhora aos poucos.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 78.34,
    "unidade": "anos",
    "ano": "2026 (edição)",
@@ -4006,13 +4091,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 67
   },
   {
    "assunto": "Endividamento",
    "pasta": "SEFAZ",
-   "nota": 30.5,
-   "posicaoGeral": 98,
+   "nota": 47.8,
+   "posicaoGeral": 83,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 28.1,
@@ -4047,13 +4133,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Siconfi"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "PIB per capita",
    "pasta": "SDE",
-   "nota": 29.4,
-   "posicaoGeral": 102,
+   "nota": 28.6,
+   "posicaoGeral": 124,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -4099,13 +4186,14 @@
      "totalCidades": 33,
      "fonte": "CSC 2026 / IBGE"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Desempenho na gestão de obras públicas (OGU/FGTS)",
    "pasta": "SEINFRA",
-   "nota": 25.6,
-   "posicaoGeral": 104,
+   "nota": 38.3,
+   "posicaoGeral": 109,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 25.0,
@@ -4128,13 +4216,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "IFDM — Índice Firjan de Desenvolvimento Municipal",
    "pasta": "SAP",
-   "nota": 25.6,
-   "posicaoGeral": 104,
+   "nota": 38.3,
+   "posicaoGeral": 109,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 25.0,
@@ -4157,13 +4246,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "% do orçamento municipal em ações/tecnologias assistivas PcD",
    "pasta": "SAS",
-   "nota": 25.6,
-   "posicaoGeral": 104,
+   "nota": 46.5,
+   "posicaoGeral": 84,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 25.0,
@@ -4186,13 +4276,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "% do orçamento anual em iniciativas de agricultura urbana",
    "pasta": "SDE",
-   "nota": 25.6,
-   "posicaoGeral": 104,
+   "nota": 46.5,
+   "posicaoGeral": 84,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 25.0,
@@ -4215,13 +4306,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Empregos no setor criativo",
    "pasta": "SDE",
-   "nota": 25.5,
-   "posicaoGeral": 108,
+   "nota": 26.1,
+   "posicaoGeral": 126,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 15.6,
@@ -4256,13 +4348,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
    "pasta": "SAS",
-   "nota": 25.0,
-   "posicaoGeral": 110,
+   "nota": 34.5,
+   "posicaoGeral": 118,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 15.6,
@@ -4285,13 +4378,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo Federal (MDS — Cadastro Único)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "CAPAG — Capacidade de Pagamento",
    "pasta": "SEFAZ",
-   "nota": 24.9,
-   "posicaoGeral": 111,
+   "nota": 45.9,
+   "posicaoGeral": 88,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 23.3,
@@ -4314,13 +4408,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "CSC: Conversão do CSC: A+ = 100, A = 90, B+ = 80, B = 70, C = 40 e D = 10. Sem nota = sem dado."
+   "observacao": "CSC: Conversão do CSC: A+ = 100, A = 90, B+ = 80, B = 70, C = 40 e D = 10. Sem nota = sem dado.",
+   "autonomia": 100
   },
   {
    "assunto": "Despesas com infraestruturas verde e azul (% orçamento)",
    "pasta": "SAMA",
-   "nota": 24.3,
-   "posicaoGeral": 112,
+   "nota": 45.3,
+   "posicaoGeral": 90,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -4343,13 +4438,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Atualização Cadastral — Cadastro Único",
    "pasta": "SAS",
-   "nota": 24.3,
-   "posicaoGeral": 112,
+   "nota": 45.3,
+   "posicaoGeral": 90,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 21.9,
@@ -4372,13 +4468,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo Federal (MDS — Cadastro Único)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Custo da função administrativa",
    "pasta": "SAP",
-   "nota": 17.9,
-   "posicaoGeral": 119,
+   "nota": 37.8,
+   "posicaoGeral": 113,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 3.1,
@@ -4413,13 +4510,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Siconfi"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Crescimento das empresas de economia criativa",
    "pasta": "SDE",
-   "nota": 23.1,
-   "posicaoGeral": 114,
+   "nota": 27.3,
+   "posicaoGeral": 125,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 18.8,
@@ -4442,13 +4540,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor Privado / Ecossistema Criativo",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Complexidade econômica",
    "pasta": "SDE",
-   "nota": 21.7,
-   "posicaoGeral": 115,
+   "nota": 22.3,
+   "posicaoGeral": 127,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -4483,13 +4582,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / RAIS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Crescimento do PIB per capita",
    "pasta": "SDE",
-   "nota": 32.9,
-   "posicaoGeral": 91,
+   "nota": 38.5,
+   "posicaoGeral": 107,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -4524,13 +4624,14 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / IBGE"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Áreas permeáveis e drenantes (% da área territorial)",
    "pasta": "SEPUR",
-   "nota": 19.3,
-   "posicaoGeral": 116,
+   "nota": 40.3,
+   "posicaoGeral": 103,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 9.4,
@@ -4553,13 +4654,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
    "pasta": "SAMA",
-   "nota": 18.1,
-   "posicaoGeral": 117,
+   "nota": 30.8,
+   "posicaoGeral": 121,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -4582,13 +4684,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "% da população com prontuário eletrônico unificado on-line",
    "pasta": "SES",
-   "nota": 18.1,
-   "posicaoGeral": 117,
+   "nota": 30.8,
+   "posicaoGeral": 121,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 6.2,
@@ -4611,13 +4714,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
    "pasta": "SEPROT",
-   "nota": 16.8,
-   "posicaoGeral": 120,
+   "nota": 37.8,
+   "posicaoGeral": 113,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 3.1,
@@ -4640,13 +4744,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "% de áreas designadas para proteção natural",
    "pasta": "SAMA",
-   "nota": 16.8,
-   "posicaoGeral": 120,
+   "nota": 29.5,
+   "posicaoGeral": 123,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 3.1,
@@ -4669,13 +4774,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 67
   },
   {
    "assunto": "Concentração de empregos nos 3 maiores setores",
    "pasta": "SDE",
-   "nota": 15.6,
-   "posicaoGeral": 122,
+   "nota": 19.8,
+   "posicaoGeral": 128,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -4698,13 +4804,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor Privado / Ministério do Trabalho (RAIS/CAGED)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
    "pasta": "SED",
-   "nota": 15.6,
-   "posicaoGeral": 122,
+   "nota": 36.5,
+   "posicaoGeral": 116,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -4727,13 +4834,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": null
+   "observacao": null,
+   "autonomia": 100
   },
   {
    "assunto": "% da força de trabalho empregada no setor de TIC",
    "pasta": "SITEC",
-   "nota": 15.6,
-   "posicaoGeral": 122,
+   "nota": 19.8,
+   "posicaoGeral": 128,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -4756,13 +4864,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor Privado / Ministério do Trabalho (RAIS)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Destinação do lixo",
    "pasta": "SAMA",
-   "nota": 14.1,
-   "posicaoGeral": 125,
+   "nota": 36.5,
+   "posicaoGeral": 116,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 0.0,
@@ -4797,12 +4906,13 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / SINISA"
     }
-   ]
+   ],
+   "autonomia": 100
   },
   {
    "assunto": "Evasão no Ensino Médio",
    "pasta": "SED",
-   "nota": 72.9,
+   "nota": 77.0,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -4826,12 +4936,13 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Abandono no Ensino Médio",
    "pasta": "SED",
-   "nota": 70.7,
+   "nota": 74.5,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -4855,12 +4966,13 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Alunos em tempo integral - Ensino médio",
    "pasta": "SED",
-   "nota": 66.0,
+   "nota": 70.5,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -4896,12 +5008,13 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Reprovação Escolar no Ensino Médio",
    "pasta": "SED",
-   "nota": 61.5,
+   "nota": 66.7,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -4925,24 +5038,23 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Índice de Atendimento à Demanda de Justiça",
    "pasta": "PGM",
-   "nota": 55.8,
+   "nota": 62.9,
    "posicaoGeral": null,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 78.1,
    "importancia": 67,
    "peso": 4.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto mais rápida a resposta, melhor para quem espera.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 490.73,
    "unidade": "%",
    "ano": "2026 (edição)",
@@ -4956,12 +5068,13 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Poder Judiciário (TJSC / CNJ)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Taxa líquida de matrícula - Ensino médio",
    "pasta": "SED",
-   "nota": 48.8,
+   "nota": 54.5,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -4997,12 +5110,13 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "IDEB - Ensino médio",
    "pasta": "SED",
-   "nota": 42.2,
+   "nota": 48.0,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -5038,24 +5152,23 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Resposta a Processos Familiares",
    "pasta": "PGM",
-   "nota": 36.3,
+   "nota": 40.5,
    "posicaoGeral": null,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 21.9,
    "importancia": 67,
    "peso": 16.3,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto mais rápida a resposta, melhor para quem espera.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 48.5,
    "unidade": "dias",
    "ano": "2026 (edição)",
@@ -5069,24 +5182,23 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Poder Judiciário (TJSC / CNJ)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Nota no Enem",
    "pasta": "SED",
-   "nota": 33.5,
+   "nota": 39.2,
    "posicaoGeral": null,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 18.8,
    "importancia": 67,
    "peso": 10.2,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "A família percebe o resultado do filho.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 572.5793,
    "unidade": "pontos",
    "ano": "2024",
@@ -5123,24 +5235,23 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / INEP"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Taxa de Congestionamento Líquida de Processos",
    "pasta": "PGM",
-   "nota": 32.3,
+   "nota": 37.3,
    "posicaoGeral": null,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 43.8,
    "importancia": 33,
    "peso": 13.0,
    "classe": "Interno",
    "confiancaClasse": "Média",
    "justificativaClasse": "Número de gestão da Justiça.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 98.82,
    "unidade": "%",
    "ano": "2026 (edição)",
@@ -5154,24 +5265,23 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Poder Judiciário (TJSC / CNJ)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Mulheres eleitas",
    "pasta": "SEGOV",
-   "nota": 31.8,
+   "nota": 36.1,
    "posicaoGeral": null,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 10.9,
    "importancia": 67,
    "peso": 16.1,
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Representação percebida aos poucos.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 0.42,
    "unidade": "índice (0–1)",
    "ano": "2026 (edição)",
@@ -5186,12 +5296,13 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Poder Legislativo (Câmara Municipal) / Justiça Eleitoral (TRE-SC)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Participação dos eleitores nas últimas eleições municipais",
    "pasta": "SEGOV",
-   "nota": 31.8,
+   "nota": 36.0,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -5215,12 +5326,13 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Justiça Eleitoral (TRE-SC / TSE)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Cobertura de saúde suplementar",
    "pasta": "SES",
-   "nota": 30.4,
+   "nota": 36.0,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -5256,12 +5368,13 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / ANS"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Distorção Idade-Série no Ensino Médio",
    "pasta": "SED",
-   "nota": 30.4,
+   "nota": 33.6,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -5285,24 +5398,23 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
-   "observacao": null
+   "observacao": null,
+   "autonomia": 33
   },
   {
    "assunto": "Resposta a Processos Previdenciários",
    "pasta": "IPREVILLE",
-   "nota": 27.6,
+   "nota": 31.7,
    "posicaoGeral": null,
    "quaseAtendido": false,
-   "parcial": true,
+   "parcial": false,
    "distancia": 0.0,
    "importancia": 67,
    "peso": 16.5,
    "classe": "Desempenho",
    "confiancaClasse": "Média",
    "justificativaClasse": "Quanto mais rápida a resposta, melhor para quem espera.",
-   "falta": [
-    "peso no IPS 2026"
-   ],
+   "falta": [],
    "valor": 273.01,
    "unidade": "dias",
    "ano": "2026 (edição)",
@@ -5316,12 +5428,13 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Justiça Federal / INSS (CNJ)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Custo da função legislativa",
    "pasta": "SEGOV",
-   "nota": 21.6,
+   "nota": 27.3,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -5357,7 +5470,8 @@
      "totalCidades": 33,
      "fonte": "CLP 2026 / Siconfi"
     }
-   ]
+   ],
+   "autonomia": 33
   },
   {
    "assunto": "Estações remotas de qualidade do ar em tempo real por km²",
@@ -5388,7 +5502,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Joinville não tem dado neste indicador."
+   "observacao": "Joinville não tem dado neste indicador.",
+   "autonomia": 67
   },
   {
    "assunto": "i-Amb — Meio Ambiente",
@@ -5404,8 +5519,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5420,7 +5534,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   },
   {
    "assunto": "i-Plan — Planejamento",
@@ -5436,8 +5551,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5452,13 +5566,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   },
   {
    "assunto": "Mulheres Empregadas com Ensino Superior",
    "pasta": "SDE",
-   "nota": null,
-   "posicaoGeral": null,
+   "nota": 50.5,
+   "posicaoGeral": 76,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 46.9,
@@ -5467,9 +5582,7 @@
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Mais oportunidade melhora a vida aos poucos.",
-   "falta": [
-    "peso nos índices"
-   ],
+   "falta": [],
    "valor": 112.25,
    "unidade": "por 1.000 hab.",
    "ano": "2026 (edição)",
@@ -5483,7 +5596,8 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "MEC / Instituições de Ensino Superior e Setor Privado",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "i-Educ — Educação",
@@ -5499,8 +5613,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5515,7 +5628,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   },
   {
    "assunto": "i-Fiscal — Gestão Fiscal",
@@ -5531,8 +5645,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5547,12 +5660,13 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   },
   {
    "assunto": "Paridade de Negros na Câmara Municipal",
    "pasta": "SEGOV",
-   "nota": null,
+   "nota": 51.7,
    "posicaoGeral": null,
    "quaseAtendido": false,
    "parcial": false,
@@ -5562,9 +5676,7 @@
    "classe": "Desempenho",
    "confiancaClasse": "Baixa",
    "justificativaClasse": "Representação percebida aos poucos.",
-   "falta": [
-    "peso nos índices"
-   ],
+   "falta": [],
    "valor": 0.67,
    "unidade": "índice (0–1)",
    "ano": "2026 (edição)",
@@ -5578,7 +5690,8 @@
    "municipal": false,
    "competencia": "Externa",
    "orgaoExterno": "Poder Legislativo (Câmara Municipal) / Justiça Eleitoral (TRE-SC)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Despesas com infraestrutura de águas pluviais (% orçamento)",
@@ -5609,7 +5722,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "A unidade publicada pelo CSC não corresponde aos valores, então ficou fora da comparação."
+   "observacao": "A unidade publicada pelo CSC não corresponde aos valores, então ficou fora da comparação.",
+   "autonomia": 100
   },
   {
    "assunto": "Estações de carregamento VE por veículo elétrico registrado",
@@ -5640,7 +5754,8 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / Iniciativa Privada",
-   "observacao": "Vem de base privada e ficou fora da comparação."
+   "observacao": "Vem de base privada e ficou fora da comparação.",
+   "autonomia": 33
   },
   {
    "assunto": "% anual de propriedades residenciais inundadas",
@@ -5671,13 +5786,14 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Só 16 das 33 cidades têm dado, menos da metade, e por isso ficou sem nota. Joinville é a última entre as 16. CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência."
+   "observacao": "Só 16 das 33 cidades têm dado, menos da metade, e por isso ficou sem nota. Joinville é a última entre as 16. CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência.",
+   "autonomia": 67
   },
   {
    "assunto": "Violência contra Indígenas",
    "pasta": "SEPROT",
-   "nota": null,
-   "posicaoGeral": null,
+   "nota": 70.3,
+   "posicaoGeral": 17,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 67.7,
@@ -5686,9 +5802,7 @@
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Segurança de vida.",
-   "falta": [
-    "peso nos índices"
-   ],
+   "falta": [],
    "valor": 51.84,
    "unidade": "por 100 mil",
    "ano": "2026 (edição)",
@@ -5702,13 +5816,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC) / FUNAI",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Violência contra Mulheres",
    "pasta": "SEPROT",
-   "nota": null,
-   "posicaoGeral": null,
+   "nota": 72.0,
+   "posicaoGeral": 14,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 71.9,
@@ -5717,9 +5832,7 @@
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Segurança de vida.",
-   "falta": [
-    "peso nos índices"
-   ],
+   "falta": [],
    "valor": 429.53,
    "unidade": "por 100 mil",
    "ano": "2026 (edição)",
@@ -5733,13 +5846,14 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC / Polícia Civil)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "Violência contra Negros",
    "pasta": "SEPROT",
-   "nota": null,
-   "posicaoGeral": null,
+   "nota": 70.8,
+   "posicaoGeral": 16,
    "quaseAtendido": false,
    "parcial": false,
    "distancia": 68.8,
@@ -5748,9 +5862,7 @@
    "classe": "Básico",
    "confiancaClasse": "Alta",
    "justificativaClasse": "Segurança de vida.",
-   "falta": [
-    "peso nos índices"
-   ],
+   "falta": [],
    "valor": 254.58,
    "unidade": "por 100 mil",
    "ano": "2026 (edição)",
@@ -5764,7 +5876,8 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC / Polícia Civil)",
-   "observacao": "Peso no IPS incompleto."
+   "observacao": "Peso no IPS incompleto.",
+   "autonomia": 33
   },
   {
    "assunto": "i-Cidade — Proteção dos Cidadãos (Defesa Civil)",
@@ -5780,8 +5893,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5796,7 +5908,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   },
   {
    "assunto": "i-Saúde — Saúde",
@@ -5812,8 +5925,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5828,7 +5940,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   },
   {
    "assunto": "Número de startups mapeadas na cidade",
@@ -5859,7 +5972,8 @@
    "municipal": true,
    "competencia": "Compartilhada",
    "orgaoExterno": "Ecossistema de Inovação / Setor Privado",
-   "observacao": "Vem de base privada e ficou fora da comparação."
+   "observacao": "Vem de base privada e ficou fora da comparação.",
+   "autonomia": 33
   },
   {
    "assunto": "i-GovTI — Governança em Tecnologia da Informação",
@@ -5875,8 +5989,7 @@
    "confiancaClasse": "Alta",
    "justificativaClasse": "Nota de gestão.",
    "falta": [
-    "comparação com as outras cidades",
-    "peso nos índices"
+    "comparação com as outras cidades"
    ],
    "valor": null,
    "unidade": null,
@@ -5891,7 +6004,8 @@
    "municipal": true,
    "competencia": "Municipal",
    "orgaoExterno": null,
-   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema."
+   "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
+   "autonomia": 100
   }
  ]
 }

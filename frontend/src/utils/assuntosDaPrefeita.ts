@@ -5,13 +5,14 @@ import { posicaoDoTema } from './prioridadesDaPrefeita';
 export const TOTAL_PRIORIDADES = 5;
 const TOTAL_EM_DESTAQUE = 5;
 
-export type Ordem = 'POSICAO' | 'MELHOR' | 'IMPACTO' | 'NOTA' | 'PESO' | 'PASTA';
+export type Ordem = 'NOTA' | 'POSICAO' | 'MELHOR' | 'IMPACTO' | 'AUTONOMIA' | 'PESO' | 'PASTA';
 
 export const ORDENS: ReadonlyArray<[Ordem, string]> = [
+  ['NOTA', 'Os três critérios juntos'],
   ['POSICAO', 'Do pior para o melhor'],
   ['MELHOR', 'Do melhor para o pior'],
   ['IMPACTO', 'Maior impacto para o cidadão'],
-  ['NOTA', 'Maior nota de prioridade'],
+  ['AUTONOMIA', 'Maior autonomia da Prefeitura'],
   ['PESO', 'Maior peso nos índices'],
   ['PASTA', 'Pasta, de A a Z'],
 ];
@@ -34,20 +35,24 @@ const porMelhor = (a: CandidataPrioridade, b: CandidataPrioridade): number =>
   (piorLugar(a) ?? 2) - (piorLugar(b) ?? 2);
 const porImpacto = decrescente((c) => c.nota?.importancia);
 const porNota = decrescente((c) => c.nota?.valor);
+const porAutonomia = decrescente((c) => c.nota?.autonomia);
 const porPeso = decrescente((c) => c.nota?.peso);
 
-/** Empate se decide pelo impacto para o cidadão e, depois, pela nota. */
 export function ordenar(temas: CandidataPrioridade[], ordem: Ordem): CandidataPrioridade[] {
   const primeiro = {
     POSICAO: porPosicao,
     MELHOR: porMelhor,
     IMPACTO: porImpacto,
     NOTA: porNota,
+    AUTONOMIA: porAutonomia,
     PESO: porPeso,
     PASTA: (a: CandidataPrioridade, b: CandidataPrioridade) => a.pastaSigla.localeCompare(b.pastaSigla),
   }[ordem];
-  return [...temas].sort(
-    (a, b) => primeiro(a, b) || porPosicao(a, b) || porImpacto(a, b) || porNota(a, b)
+  // Na fila das cidades, o empate se decide pelo impacto. Nas outras ordens, primeiro pela nota.
+  const empate =
+    ordem === 'POSICAO' || ordem === 'MELHOR' ? [porPosicao, porImpacto, porNota] : [porNota, porPosicao, porImpacto];
+  return [...temas].sort((a, b) =>
+    [primeiro, ...empate].reduce((lado, comparar) => lado || comparar(a, b), 0)
   );
 }
 
@@ -69,4 +74,11 @@ export const cincoPiores = (candidatas: CandidataPrioridade[]): CandidataPriorid
   ordenar(
     candidatas.filter((c) => piorLugar(c) !== null && foraDoDestaque(c) === null),
     'POSICAO'
+  ).slice(0, TOTAL_EM_DESTAQUE);
+
+/** Os cinco assuntos com a maior nota, que junta atraso, impacto para o cidadão e autonomia da Prefeitura. */
+export const cincoMaioresNotas = (candidatas: CandidataPrioridade[]): CandidataPrioridade[] =>
+  ordenar(
+    candidatas.filter((c) => c.nota?.valor != null && foraDoDestaque(c) === null),
+    'NOTA'
   ).slice(0, TOTAL_EM_DESTAQUE);
