@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Sparkles, Star } from 'lucide-react';
 import { useAcompanhamento } from '../../data/acompanhamentoStore';
 import {
   COR_SITUACAO,
@@ -8,61 +9,96 @@ import {
 } from '../../data/implantacaoStore';
 import type { CandidataPrioridade } from '../../services/metasApi';
 import { cincoPiores } from '../../utils/assuntosDaPrefeita';
-import { fraseDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
-import { BOTAO_IA } from '../implantacao/comum';
+import { numerosDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
+import { EtiquetaOrigem } from '../dados/EtiquetaOrigem';
+import { SemDado } from '../dados/SemDado';
 import { ImpactoNoCidadao } from '../implantacao/ImpactoNoCidadao';
+import { comUnidade } from '../metas/CamposMeta';
 import { Placar } from './Placar';
 import { ReguaCidades } from './ReguaCidades';
-import { SimboloDoTema } from './SimboloDoTema';
+import { TituloDaParte } from './TituloDaParte';
 import { CARTAO, LINK, SIGLA, TITULO } from './estilos';
 
+const PEDIR_A_IA =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-petroleo px-4 text-sm font-semibold text-petroleo hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroleo max-sm:w-full';
 const SELO = 'inline-block px-2.5 py-1 text-xs font-semibold rounded-md border text-center';
+const LISTA = 'divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white';
 
-const Cabecalho: React.FC<{ titulo: string; subtitulo?: string; acao: string; aoClicar: () => void }> = ({
-  titulo,
-  subtitulo,
-  acao,
-  aoClicar,
-}) => (
-  <div>
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 className={TITULO}>{titulo}</h2>
-      <button type="button" onClick={aoClicar} className={LINK}>
-        {acao}
-      </button>
-    </div>
-    {subtitulo && <p className="mt-0.5 text-sm text-slate-600">{subtitulo}</p>}
+/** Unidade longa vai embaixo do número, para o número caber na coluna. */
+const Numero: React.FC<{
+  rotulo: string;
+  valor: number | null;
+  unidade: string | null;
+  motivo?: string;
+  className: string;
+}> = ({ rotulo, valor, unidade, motivo, className }) => (
+  <div className="min-w-0">
+    <p className="text-xs text-slate-600">{rotulo}</p>
+    {valor === null ? (
+      <SemDado motivo={motivo} className="mt-1" />
+    ) : (
+      <>
+        <p className={`tabular-nums ${className}`}>{comUnidade(valor, unidade === '%' ? '%' : null)}</p>
+        {unidade && unidade !== '%' && <p className="text-xs leading-snug text-slate-600">{unidade}</p>}
+      </>
+    )}
   </div>
 );
 
-const Ponto: React.FC<{ tema: CandidataPrioridade; comSugestao: boolean }> = ({ tema, comSugestao }) => {
+const Ponto: React.FC<{
+  tema: CandidataPrioridade;
+  /** Lugar entre os cinco piores. null: veio da sugestão da IA. */
+  ordem: number | null;
+  comSugestao: boolean;
+}> = ({ tema, ordem, comSugestao }) => {
   const { posicao, total } = posicaoDoTema(tema);
-  const frase = fraseDoTema(tema);
+  const numeros = numerosDoTema(tema);
+  const atras = posicao !== null && total !== null && posicao > Math.ceil(total / 2);
+  const ano = numeros?.ano ?? 'ano não informado';
   return (
-    <li className="py-4 grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3.5 gap-y-2">
-      <span className="grid place-items-center w-11 h-11 rounded-xl bg-teal-50 text-teal-800">
-        <SimboloDoTema nome={tema.nome} pastaSigla={tema.pastaSigla} />
+    <li className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 gap-y-4 p-4 sm:p-5 xl:grid-cols-[1.5rem_minmax(0,1fr)_8.5rem_8.5rem_11rem] xl:items-center xl:gap-x-6">
+      <span className="text-2xl leading-7 font-bold text-slate-400 tabular-nums xl:self-center" aria-hidden="true">
+        {ordem ?? <Sparkles className="h-6 w-6 text-petroleo" />}
       </span>
-      <div className="min-w-0">
-        <p className="text-base font-semibold text-slate-900 leading-snug">
+      <div className="min-w-0 space-y-1.5">
+        <p className="text-base font-semibold text-marinho leading-snug">
           {tema.nome} <span className={SIGLA}>{tema.pastaSigla}</span>
         </p>
-        {frase && <p className="mt-0.5 mb-1 text-sm text-slate-600 leading-relaxed">{frase}</p>}
+        {numeros?.medida && <p className="text-sm leading-relaxed text-slate-600">{numeros.medida}</p>}
         <ImpactoNoCidadao nota={tema.nota} />
+        <p className="flex flex-wrap gap-1.5">
+          {numeros && <EtiquetaOrigem origem="publicos" />}
+          {tema.nota?.classe && <EtiquetaOrigem origem="hipotese" />}
+        </p>
         {comSugestao && (
-          <p className="mt-1 text-sm font-semibold text-violet-900">
+          <p className="text-sm font-semibold text-petroleo">
             {tema.sugerida ? 'A IA sugere como prioridade' : 'A IA não sugere agora'}
           </p>
         )}
       </div>
-      {posicao !== null && total !== null && (
-        <div className="col-start-2 grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-3">
-          <ReguaCidades posicao={posicao} total={total} />
-          <p className="text-sm text-slate-600 tabular-nums">
-            <strong className="text-lg font-bold text-slate-900">{posicao}ª</strong> de {total}
-          </p>
-        </div>
-      )}
+      <div className="col-start-2 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 sm:grid-cols-[1fr_1fr_1.4fr] xl:contents">
+        <Numero
+          rotulo={numeros ? `Joinville · ${ano}` : 'Joinville'}
+          valor={numeros?.valor ?? null}
+          unidade={numeros?.unidade ?? null}
+          className={`text-2xl font-bold ${atras ? 'text-rose-700' : 'text-marinho'}`}
+        />
+        <Numero
+          rotulo={numeros?.meio != null ? `Cidade do meio · ${ano}` : 'Cidade do meio'}
+          valor={numeros?.meio ?? null}
+          unidade={numeros?.unidade === '%' ? '%' : null}
+          motivo={posicao !== null ? 'Só há a posição' : undefined}
+          className="text-xl leading-8 font-semibold text-marinho"
+        />
+        {posicao !== null && total !== null && (
+          <div className="col-span-2 sm:col-span-1">
+            <p className="text-sm text-slate-600 tabular-nums">
+              <strong className="text-lg font-bold text-marinho">{posicao}ª</strong> de {total} cidades
+            </p>
+            <ReguaCidades posicao={posicao} total={total} />
+          </div>
+        )}
+      </div>
     </li>
   );
 };
@@ -76,25 +112,33 @@ const PontosPrincipais: React.FC<{ candidatas: CandidataPrioridade[]; onAbrir: (
   const principais = cincoPiores(candidatas);
   const outras = candidatas.filter((c) => c.sugerida && !principais.includes(c));
   return (
-    <section className={`${CARTAO} space-y-3`}>
-      <Cabecalho
+    <section className="space-y-3">
+      <TituloDaParte
         titulo="Os cinco piores"
         subtitulo="Onde Joinville está mais atrás das cidades do mesmo porte, no que a Prefeitura controla"
-        acao="Ver todos e escolher"
-        aoClicar={onAbrir}
-      />
-      <ul className="divide-y divide-slate-200 border-t border-slate-200">
-        {[...principais, ...(comSugestao ? outras : [])].map((tema) => (
-          <Ponto key={tema.id} tema={tema} comSugestao={comSugestao} />
+      >
+        <button type="button" onClick={onAbrir} className={LINK}>
+          Ver todos e escolher
+        </button>
+      </TituloDaParte>
+      <ul className={LISTA}>
+        {principais.map((tema, i) => (
+          <Ponto key={tema.id} tema={tema} ordem={i + 1} comSugestao={comSugestao} />
         ))}
+        {comSugestao && outras.map((tema) => <Ponto key={tema.id} tema={tema} ordem={null} comSugestao />)}
       </ul>
-      <div className="border-t border-slate-200 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className="max-w-2xl text-xs leading-relaxed text-slate-600">
+          Na régua, laranja é Joinville e verde é a cidade do meio. “Hipótese” é o impacto para o cidadão,
+          ainda sem pesquisa que o confirme.
+        </p>
         <button
           type="button"
           aria-pressed={comSugestao}
           onClick={() => setComSugestao((v) => !v)}
-          className={BOTAO_IA}
+          className={PEDIR_A_IA}
         >
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
           {comSugestao ? 'Esconder a sugestão da IA' : 'Ver a sugestão da IA'}
         </button>
       </div>
@@ -139,15 +183,23 @@ export const Prioridades: React.FC<{
   const { prioridades, candidatas } = implantacao;
   if (prioridades.length > 0) {
     return (
-      <section className={`${CARTAO} space-y-3`}>
-        <Cabecalho titulo={`Suas prioridades de ${ano}`} acao="Rever as escolhas" aoClicar={onAbrir} />
-        <ul className="divide-y divide-slate-200 border-t border-slate-200">
+      <section className="space-y-3">
+        <TituloDaParte titulo={`Suas prioridades de ${ano}`}>
+          <button type="button" onClick={onAbrir} className={LINK}>
+            Rever as escolhas
+          </button>
+        </TituloDaParte>
+        <ul className={LISTA}>
           {prioridades.map((p) => {
             const tema = candidatas.find((c) => c.id === p.id);
             return (
-              <li key={p.id} className="py-3.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-base font-semibold text-slate-900">
+              <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-amber-500 bg-amber-50 px-4 py-4 sm:px-5">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold text-marinho">
                   {tema?.nome ?? p.id} <span className={SIGLA}>{tema?.pastaSigla}</span>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
+                    <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                    Prioridade
+                  </span>
                 </span>
                 <span className={`${SELO} ${COR_SITUACAO[p.situacao]}`}>{ROTULO_SITUACAO[p.situacao]}</span>
               </li>

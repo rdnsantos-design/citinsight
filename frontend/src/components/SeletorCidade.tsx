@@ -98,7 +98,7 @@ export const SeletorCidade: React.FC<SeletorCidadeProps> = ({
           aria-haspopup="listbox"
           className={`min-h-11 text-sm font-semibold whitespace-nowrap hover:underline focus-visible:outline-2 rounded ${
             variant === 'barra'
-              ? 'text-white focus-visible:outline-white'
+              ? 'text-marinho focus-visible:outline-petroleo'
               : 'text-teal-700 hover:text-teal-900 focus-visible:outline-teal-700'
           }`}
         >

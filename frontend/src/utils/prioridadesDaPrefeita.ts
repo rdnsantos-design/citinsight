@@ -31,6 +31,35 @@ export function fraseDoTema({ indicador, nota }: CandidataPrioridade): string | 
   return `${comUnidade(nota.medido, nota.unidade)}${nota.ano ? `, ${/^edição/i.test(nota.ano) ? 'na' : 'em'} ${nota.ano}` : ''}.`;
 }
 
+export interface NumerosDoTema {
+  valor: number;
+  unidade: string | null;
+  ano: string | null;
+  /** Número da cidade do meio, do mesmo ano. null: só há a posição. */
+  meio: number | null;
+  /** O que o número mede, quando o nome do assunto não basta. */
+  medida: string | null;
+}
+
+/** O mesmo que `fraseDoTema`, em partes, para a tela que mostra os números lado a lado. */
+export function numerosDoTema({ indicador, nota }: CandidataPrioridade): NumerosDoTema | null {
+  if (indicador) {
+    const { valor, unidade, ano, nome, comparacao } = indicador;
+    const outraMedida = !comparacao && nota?.posicao != null ? nota.medidaMostrada : null;
+    return {
+      valor,
+      unidade,
+      ano,
+      meio: comparacao?.mediana ?? null,
+      medida: comparacao
+        ? null
+        : `${nome}.${outraMedida ? ` A posição é de outra medida: ${outraMedida.toLowerCase()}.` : ''}`,
+    };
+  }
+  if (nota?.medido == null) return null;
+  return { valor: nota.medido, unidade: nota.unidade, ano: nota.ano, meio: null, medida: null };
+}
+
 export function posicaoDoTema({ indicador, nota }: CandidataPrioridade): {
   posicao: number | null;
   total: number | null;

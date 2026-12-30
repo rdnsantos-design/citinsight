@@ -9,12 +9,12 @@ import { BotaoApresentacao } from './apresentacao/ModoApresentacao';
 export const BarraModulos: React.FC<{ modulo: ModuloId }> = ({ modulo }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   return (
-    <header className="print:hidden sticky top-0 z-40 flex h-14 items-end bg-[#0b4f4a] px-2 lg:h-18 lg:pl-0 lg:pr-8">
-      <div className="hidden w-64 shrink-0 self-center px-6 text-white lg:block">
-        <p className="font-display text-xl font-bold leading-tight">CitInsight</p>
-        <p className="truncate text-sm text-teal-100">Prefeitura de {cidadeAtiva.nome}</p>
+    <header className="print:hidden sticky top-0 z-40 flex h-14 items-center border-b border-slate-200 bg-white px-2 lg:h-18 lg:pl-0 lg:pr-8">
+      <div className="hidden w-64 shrink-0 px-6 lg:block">
+        <p className="font-sans text-xl font-bold leading-tight text-marinho">CitInsight</p>
+        <p className="truncate text-sm text-slate-600">Prefeitura de {cidadeAtiva.nome}</p>
       </div>
-      <nav aria-label="Módulos" className="flex min-w-0 flex-1 lg:gap-1.5">
+      <nav aria-label="Módulos" className="flex min-w-0 flex-1 gap-1 lg:gap-2">
         {IDS_MODULOS.map((id) => {
           const { nome, frase, icone: Icone, inicio } = MODULOS[id];
           const aberto = id === modulo;
@@ -23,21 +23,21 @@ export const BarraModulos: React.FC<{ modulo: ModuloId }> = ({ modulo }) => {
               key={id}
               para={inicio}
               aria-current={aberto ? 'true' : undefined}
-              className={`flex h-12 items-center justify-center gap-1.5 rounded-t-xl px-2.5 max-lg:flex-auto lg:h-15.5 lg:gap-3 lg:px-5.5 focus-visible:outline-2 focus-visible:-outline-offset-4 ${
+              className={`flex h-11 items-center justify-center gap-1.5 rounded-lg px-2.5 max-lg:flex-auto lg:h-14 lg:gap-3 lg:px-4 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-petroleo ${
                 aberto
-                  ? 'bg-[#F8FAFC] text-slate-900 focus-visible:outline-teal-700'
-                  : 'text-white hover:bg-white/10 focus-visible:outline-white'
+                  ? 'bg-marinho text-white'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-marinho'
               }`}
             >
               <Icone className="h-4.5 w-4.5 shrink-0 lg:h-6 lg:w-6" aria-hidden="true" />
               <span className="flex flex-col">
                 <span
-                  className={`font-display text-sm lg:text-lg lg:leading-snug ${aberto ? 'font-bold' : 'font-semibold'}`}
+                  className={`font-sans text-sm lg:text-lg lg:leading-snug ${aberto ? 'font-bold' : 'font-semibold'}`}
                 >
                   {nome}
                 </span>
                 <span
-                  className={`hidden text-xs xl:block ${aberto ? 'text-slate-600' : 'text-teal-100'}`}
+                  className={`hidden text-xs xl:block ${aberto ? 'text-slate-200' : 'text-slate-600'}`}
                 >
                   {frase}
                 </span>
@@ -46,7 +46,7 @@ export const BarraModulos: React.FC<{ modulo: ModuloId }> = ({ modulo }) => {
           );
         })}
       </nav>
-      <div className="hidden shrink-0 items-center gap-4 self-center lg:flex">
+      <div className="hidden shrink-0 items-center gap-4 lg:flex">
         <BotaoApresentacao variant="barra" />
         <SeletorCidade variant="barra" />
       </div>

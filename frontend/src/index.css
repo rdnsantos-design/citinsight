@@ -4,6 +4,21 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-marinho: #0f2a43;
+  --color-petroleo: #0b6e6e;
+  --color-fundo: #f4f6f8;
+}
+
+/* Telas já trocadas para o desenho do DESIGN_SYSTEM.md. Os blocos usados também em outras telas
+   mudam de cor e de letra só aqui dentro. Com todas trocadas, estes valores passam para o @theme. */
+.visual-novo {
+  --font-display: var(--font-sans);
+  --color-slate-900: #0f2a43;
+  --color-teal-600: #0b6e6e;
+  --color-teal-700: #0b6e6e;
+  --color-teal-800: #095a5a;
+  --color-teal-900: #084a4a;
+  color: #0f2a43;
 }
 
 @layer base {

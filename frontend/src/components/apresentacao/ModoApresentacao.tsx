@@ -17,7 +17,7 @@ export const BotaoApresentacao: React.FC<{ variant: 'barra' | 'folha' }> = ({ va
       onClick={() => mudarModoApresentacao(!ativo)}
       className={`flex min-h-11 items-center gap-3 text-sm font-semibold focus-visible:outline-2 ${
         naBarra
-          ? 'rounded-full border border-white/30 pl-4 pr-2 text-white hover:bg-white/10 focus-visible:outline-white'
+          ? 'rounded-full border border-slate-300 pl-4 pr-2 text-marinho hover:bg-slate-50 focus-visible:outline-petroleo'
           : 'w-full justify-between rounded text-slate-900 focus-visible:outline-teal-700'
       }`}
     >
@@ -26,7 +26,7 @@ export const BotaoApresentacao: React.FC<{ variant: 'barra' | 'folha' }> = ({ va
       <span
         aria-hidden="true"
         className={`flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-          ativo ? 'bg-amber-400' : naBarra ? 'bg-white/30' : 'bg-slate-300'
+          ativo ? 'bg-amber-400' : 'bg-slate-300'
         }`}
       >
         <span
