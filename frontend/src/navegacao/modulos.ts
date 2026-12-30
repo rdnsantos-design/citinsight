@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import {
+  BookOpenText,
   BriefcaseBusiness,
   Building2,
   CalendarDays,
@@ -9,6 +10,7 @@ import {
   HeartHandshake,
   House,
   Landmark,
+  ListChecks,
   MessageSquareText,
   Percent,
   ReceiptText,
@@ -18,7 +20,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import type { AbaArrecadacao, NavSection, Rota } from './rotas';
+import type { AbaArrecadacao, AbaCidadao, NavSection, Rota } from './rotas';
 
 /**
  * Os três módulos do sistema e o menu de cada um. A troca de módulo fica no alto da tela, e o menu mostra
@@ -59,6 +61,14 @@ const daSecao = (
   atalho?: string
 ): ItemMenu => ({ id: secao, nome, icone, atalho, para: { secao } });
 
+const doCidadao = (aba: AbaCidadao, nome: string, icone: Icone, atalho?: string): ItemMenu => ({
+  id: `cidadao-${aba}`,
+  nome,
+  icone,
+  atalho,
+  para: { secao: 'cidadao', aba },
+});
+
 export const MODULOS: Record<ModuloId, Modulo> = {
   gestao: {
     nome: 'Gestão',
@@ -94,6 +104,8 @@ export const MODULOS: Record<ModuloId, Modulo> = {
     inicio: { secao: 'cidadao' },
     menu: [
       daSecao('cidadao', 'Serviços', HeartHandshake, 'Serviços'),
+      doCidadao('indicadores', 'O que tem indicador', ListChecks),
+      doCidadao('catalogo', 'Catálogo de serviços', BookOpenText, 'Catálogo'),
       daSecao('ouvidoria', 'Ouvidoria', MessageSquareText, 'Ouvidoria'),
     ],
   },
@@ -139,6 +151,7 @@ export const abaDaArrecadacao = (
 export function itemDaRota(rota: Rota | null, ehJoinville: boolean): string | null {
   if (!rota || rota.secao === 'desatualizados') return null;
   if (rota.secao === 'arrecadacao') return abaDaArrecadacao(rota, ehJoinville);
+  if (rota.secao === 'cidadao' && rota.aba) return `cidadao-${rota.aba}`;
   if (rota.secao === 'ouvidoria' && rota.pasta) return 'pastas';
   return rota.secao;
 }
