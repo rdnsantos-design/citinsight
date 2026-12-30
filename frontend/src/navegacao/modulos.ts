@@ -175,7 +175,7 @@ export const abaDaArrecadacao = (
 export function itemDaRota(rota: Rota | null, ehJoinville: boolean): string | null {
   if (!rota || rota.secao === 'desatualizados') return null;
   if (rota.secao === 'arrecadacao') return abaDaArrecadacao(rota, ehJoinville);
-  if (rota.secao === 'cidadao' && rota.aba) return `cidadao-${rota.aba}`;
+  if (rota.secao === 'cidadao' && (rota.aba || rota.ficha)) return `cidadao-${rota.aba ?? 'catalogo'}`;
   if (rota.secao === 'ouvidoria' && rota.pasta) return 'pastas';
   if (rota.secao === 'prefeita' && rota.implantacao) return 'prioridades';
   if (rota.secao === 'prefeita' && rota.acompanhamento) return 'acompanhamento';

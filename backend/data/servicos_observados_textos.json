@@ -1,0 +1,1346 @@
+{
+ "servicos": {
+  "jlle_84225": {
+   "mostra": "As duas UPAs e o PA Norte registraram 2.141.717 procedimentos em 2025. Um mesmo atendimento gera vários registros.",
+   "naoMostra": "Quantas pessoas foram atendidas, quanto esperaram e se o atendimento foi bom."
+  },
+  "jlle_96825": {
+   "mostra": "A rede de saúde mental registrou 116.690 procedimentos em 2025, somando todos os CAPS.",
+   "naoMostra": "Quanto disso foi do CAPS infantojuvenil, se há fila e se o cuidado teve continuidade."
+  },
+  "jlle_96978": {
+   "mostra": "O serviço de reabilitação registrou 7.719 procedimentos em 2025. A tabela de onde vem esse número não fecha com o próprio total.",
+   "naoMostra": "Quantos desses registros foram avaliações e quanto tempo a pessoa esperou."
+  },
+  "jlle_87575": {
+   "mostra": "A Policlínica Boa Vista registrou 119.082 procedimentos em 2025, de todos os tipos.",
+   "naoMostra": "Quantos foram consultas com especialista e quanto a pessoa esperou por elas."
+  },
+  "jlle_83864": {
+   "mostra": "Em 2025 foram publicadas 220.186 faltas em 1.108.319 agendamentos. A taxa publicada, 19,18%, não sai dessa conta, que daria 19,87%.",
+   "naoMostra": "Qual das duas taxas está certa, quanto se espera por consulta e quanto se economizaria com menos faltas."
+  },
+  "jlle_102600": {
+   "mostra": "O relatório de saúde publica 97 para os itens básicos oferecidos com regularidade, sem dizer se é porcentagem.",
+   "naoMostra": "Que 97% das pessoas ou das receitas foram atendidas por completo."
+  },
+  "jlle_96224": {
+   "mostra": "A rede de saúde mental registrou 116.690 procedimentos em 2025, somando todos os CAPS.",
+   "naoMostra": "Quanto disso foi do CAPS de álcool e drogas e se o tratamento funcionou."
+  },
+  "jlle_96529": {
+   "mostra": "A rede de saúde mental registrou 116.690 procedimentos em 2025, somando todos os CAPS.",
+   "naoMostra": "O que é deste serviço, se houve menos crises e como está cada unidade."
+  },
+  "jlle_84172": {
+   "mostra": "Em 2025, a cobertura publicada para pólio e pentavalente em menores de um ano foi de 84%.",
+   "naoMostra": "A cobertura das outras vacinas e o motivo de não chegar mais alto."
+  },
+  "jlle_89732": {
+   "mostra": "Faltou-se a 29,21% dos agendamentos no Laboratório Municipal e a 25,38% nos postos de coleta em 2025.",
+   "naoMostra": "Quantas pessoas são, quanto esperaram pela coleta e quantas amostras serviram para o exame."
+  },
+  "jlle_84242": {
+   "mostra": "Em 2025, 27,90% das mulheres de 25 a 64 anos tinham feito o preventivo nos três anos anteriores.",
+   "naoMostra": "Quanto demora o laudo e se os casos alterados tiveram seguimento."
+  },
+  "jlle_84247": {
+   "mostra": "O relatório de saúde publica uma razão de 0,52 mamografia de rastreamento por mulher de 50 a 69 anos em 2025.",
+   "naoMostra": "Que 52% das mulheres fizeram o exame. A razão conta exames, e não pessoas."
+  },
+  "jlle_93276": {
+   "mostra": "Existe um protocolo público de atendimento. Nenhum número do serviço foi encontrado, e aqui só caberia número somado, sem caso individual.",
+   "naoMostra": "Quantas pessoas foram atendidas, em quanto tempo e se o protocolo é cumprido."
+  },
+  "jlle_89052": {
+   "mostra": "A Carta descreve uma consulta de informação. Nenhum número foi encontrado.",
+   "naoMostra": "Se o ônibus escolar passa na hora e quantas viagens são feitas."
+  },
+  "jlle_4967": {
+   "mostra": "Havia 649 matrículas municipais de EJA no ensino fundamental em maio de 2025, segundo o Censo Escolar.",
+   "naoMostra": "Quantos pedidos novos entraram, quantos ficaram sem vaga e quem continuou estudando."
+  },
+  "jlle_70550": {
+   "mostra": "Havia 7.679 matrículas em creche municipal em maio de 2025. A fila publicada, de 6.072 crianças, não fecha com a soma das regiões, que dá 7.072.",
+   "naoMostra": "O tamanho exato da falta de vagas, a espera média e o custo por criança."
+  },
+  "jlle_103145": {
+   "mostra": "Havia 12.320 matrículas municipais de pré-escola em maio de 2025, contando quem já estava na rede.",
+   "naoMostra": "Quantas crianças vieram de fora da rede, quantos pedidos foram recusados e quanto se esperou."
+  },
+  "jlle_104936": {
+   "mostra": "Havia 54.349 matrículas municipais no ensino fundamental em maio de 2025, contando quem já estava na rede.",
+   "naoMostra": "Quantos alunos vieram de fora da rede e quanto demorou a matrícula."
+  },
+  "jlle_162515": {
+   "mostra": "De janeiro a junho de 2025 foram 4.546 abordagens e 1.189 pessoas contadas.",
+   "naoMostra": "Se a mesma pessoa foi contada em mais de um mês, quantos chamados foram atendidos e quantas pessoas saíram da rua."
+  },
+  "jlle_109957": {
+   "mostra": "A Carta descreve uma consulta à rede de atendimento. Nenhum número foi encontrado.",
+   "naoMostra": "A qualidade do atendimento às mulheres. Endereço sigiloso e caso individual não entram aqui."
+  },
+  "jlle_124298": {
+   "mostra": "Uma ata de 2024 cita relatórios arquivados. Nenhum número de 2025 foi encontrado.",
+   "naoMostra": "Quantas violações foram confirmadas e em quanto tempo a criança foi protegida."
+  },
+  "jlle_89398": {
+   "mostra": "Em junho de 2025 havia 43.714 famílias e 111.791 pessoas no Cadastro Único. O total de atendimentos publicado, 6.053, não fecha com a soma dos postos, 5.963.",
+   "naoMostra": "Quantas famílias são novas e quanto tempo se leva para fazer o cadastro."
+  },
+  "jlle_74200": {
+   "mostra": "Um evento de agosto de 2025 fez 367 cadastros e atualizações, somados.",
+   "naoMostra": "Quantas famílias são novas, quantas estão na fila e quantas receberam moradia."
+  },
+  "jlle_149070": {
+   "mostra": "Foram 12.639 concessões em 2024. Ainda não há número de 2025.",
+   "naoMostra": "Quantas famílias são, quanto tempo levou a análise e quem ficou sem o auxílio."
+  },
+  "jlle_201122": {
+   "mostra": "A Ouvidoria recebeu 519 reclamações de falha na coleta de lixo orgânico em 2025.",
+   "naoMostra": "Quantas pessoas consultaram o calendário e se todas as rotas foram cumpridas."
+  },
+  "jlle_89048": {
+   "mostra": "A Carta descreve uma consulta de linhas e horários. Nenhum número foi encontrado.",
+   "naoMostra": "Se o ônibus cumpre o horário e o que o passageiro acha."
+  },
+  "jlle_89617": {
+   "mostra": "A Ouvidoria recebeu 852 pedidos de corte ou poda de árvore em 2025.",
+   "naoMostra": "Quantas podas foram feitas e quanto tempo levaram."
+  },
+  "jlle_89594": {
+   "mostra": "A Ouvidoria recebeu 2.413 reclamações sobre bocas de lobo em 2025.",
+   "naoMostra": "Quantos reparos foram feitos e se os alagamentos diminuíram."
+  },
+  "jlle_89591": {
+   "mostra": "Até 22 de junho de 2026, 15.577 de 16.263 pedidos foram atendidos em até 48 horas, segundo notícia da Prefeitura. O contrato define dez índices, e nenhum resultado deles foi encontrado.",
+   "naoMostra": "A nota do contrato, se ele é cumprido e quanto se economizou de energia. Não achar a publicação não prova descumprimento."
+  },
+  "jlle_89555": {
+   "mostra": "A Prefeitura divulga rede de esgoto implantada em 54,8%. É só contexto, porque não mede a manutenção.",
+   "naoMostra": "Quanto demora o conserto e quantos pedidos foram resolvidos."
+  },
+  "jlle_89585": {
+   "mostra": "A Ouvidoria recebeu 653 reclamações sobre placas de trânsito em 2025.",
+   "naoMostra": "Quantos consertos foram feitos. Pintura e semáforo ficam fora desse número."
+  },
+  "jlle_89603": {
+   "mostra": "A Ouvidoria recebeu 1.768 reclamações sobre ruas sem asfalto em 2025.",
+   "naoMostra": "Quantas ruas foram mantidas, em que extensão e com que qualidade."
+  },
+  "jlle_89608": {
+   "mostra": "A Ouvidoria recebeu 2.991 reclamações sobre o asfalto em 2025.",
+   "naoMostra": "Quantos reparos foram feitos, quanto custaram e quanto duraram."
+  },
+  "jlle_63262": {
+   "mostra": "A Carta promete a credencial em até 48 horas. É promessa, e não resultado.",
+   "naoMostra": "Se o prazo é cumprido e quantas credenciais saíram."
+  },
+  "jlle_67952": {
+   "mostra": "A lista de 15 de setembro de 2025 trazia 912 vagas, e 166 delas eram exclusivas para pessoas com deficiência.",
+   "naoMostra": "Quantas vagas foram preenchidas, quantas pessoas foram contratadas e a oferta do ano."
+  },
+  "jlle_66145": {
+   "mostra": "A Ouvidoria recebeu 460 denúncias sobre alvará de funcionamento em 2025.",
+   "naoMostra": "Quantos pedidos de alvará existem e quanto demora a decisão."
+  },
+  "jlle_56518": {
+   "mostra": "A Carta e a legislação citada parecem dizer coisas diferentes sobre quando o MEI precisa de alvará. Falta conferir.",
+   "naoMostra": "Que todo MEI precisa pedir alvará, ou que a dúvida já está resolvida."
+  },
+  "jlle_101713": {
+   "mostra": "A Ouvidoria recebeu 1.115 denúncias de obra sem alvará em 2025.",
+   "naoMostra": "Quantos projetos foram pedidos, quantas vezes voltaram para correção e quanto demorou a aprovação."
+  },
+  "jlle_68176": {
+   "mostra": "O atendimento municipal fez 3.624 atendimentos de seguro-desemprego em 2024. No fim de dezembro de 2025, 1.312 de 1.449 pedidos foram feitos pela internet.",
+   "naoMostra": "O total de 2025 no posto municipal. O pedido pela internet não passa pela Prefeitura."
+  },
+  "jlle_76708": {
+   "mostra": "A Ouvidoria recebeu 274 reclamações sobre impostos em 2025, somando IPTU, certidão, isenção e parcelamento.",
+   "naoMostra": "Quantas foram sobre o IPTU e se é fácil pagar."
+  },
+  "jlle_89023": {
+   "mostra": "A Ouvidoria recebeu 274 reclamações sobre impostos em 2025, somando IPTU, certidão, isenção e parcelamento.",
+   "naoMostra": "Quantas certidões saíram, quantas foram negadas e em quanto tempo."
+  },
+  "jlle_63812": {
+   "mostra": "A Ouvidoria recebeu 274 reclamações sobre impostos em 2025, somando IPTU, certidão, isenção e parcelamento.",
+   "naoMostra": "Quantos pedidos de isenção entraram, quantos foram aceitos e em quanto tempo."
+  },
+  "jlle_96251": {
+   "mostra": "A Ouvidoria recebeu 274 reclamações sobre impostos em 2025, somando IPTU, certidão, isenção e parcelamento.",
+   "naoMostra": "Quantos acordos foram feitos e quantas parcelas foram pagas."
+  },
+  "jlle_138438": {
+   "mostra": "A base nacional de desastres registra três ocorrências de Joinville em 2025.",
+   "naoMostra": "Quantos moradores pediram registro de dano. O número conta eventos, e não pedidos."
+  },
+  "jlle_83050": {
+   "mostra": "A Ouvidoria recebeu 231 pedidos de vistoria de zoonoses e 981 de dengue em 2025.",
+   "naoMostra": "Quantas vistorias foram feitas e quantos focos foram confirmados."
+  },
+  "jlle_15418": {
+   "mostra": "A Ouvidoria recebeu 1.425 denúncias de barulho em 2025.",
+   "naoMostra": "Quantas foram fiscalizadas e quantas viraram infração."
+  },
+  "jlle_2437": {
+   "mostra": "Entraram 75.577 manifestações em 2025. Até 20 de janeiro de 2026, 71.958 tinham resposta e 3.619 estavam abertas.",
+   "naoMostra": "Se o problema foi resolvido e se a pessoa ficou satisfeita. O total inclui o Hospital São José e o Ipreville."
+  },
+  "jlle_83947": {
+   "mostra": "Foram 100.694 atendimentos odontológicos em 2025.",
+   "naoMostra": "Quantas pessoas são, quantos tratamentos terminaram e quanto se esperou."
+  },
+  "jlle_96828": {
+   "mostra": "O relatório de saúde publica 194 para os atendimentos a pessoas com deficiência intelectual e autismo em 2025.",
+   "naoMostra": "O total de pacientes, de terapias ou o tamanho da fila. Falta confirmar o que o número conta."
+  },
+  "jlle_86697": {
+   "mostra": "O alvará sanitário de empresas novas levou 4 dias em média em 2025.",
+   "naoMostra": "O tempo dos outros alvarás, e quanto esperam os pedidos mais demorados."
+  },
+  "jlle_127692": {
+   "mostra": "Foram 296 concessões em 2024. Ainda não há número de 2025.",
+   "naoMostra": "Quantos pedidos entraram e em quanto tempo o auxílio chegou."
+  },
+  "jlle_183325": {
+   "mostra": "Foram 1.373 concessões em 2024. Ainda não há número de 2025.",
+   "naoMostra": "Quantas famílias são e quantas pediram sem receber."
+  },
+  "jlle_100801": {
+   "mostra": "Os doze relatórios mensais de 2025 somam 14.163 castrações. O balanço do ano diz 14.191, ou seja, 28 a mais.",
+   "naoMostra": "O motivo da diferença, o tamanho da fila e o custo."
+  },
+  "jlle_102259": {
+   "mostra": "Foram 373 adoções em feiras em 2025.",
+   "naoMostra": "As adoções fora das feiras e quantos animais voltaram."
+  },
+  "jlle_3220": {
+   "mostra": "O centro de bem-estar animal atendeu 2.078 animais em emergência em 2025, vindos de vários caminhos.",
+   "naoMostra": "Quantos pedidos de socorro foram feitos e quanto demorou a chegada."
+  },
+  "jlle_117089": {
+   "mostra": "O balanço de 2025 divulga 1.696 alunos.",
+   "naoMostra": "Quantas pessoas diferentes são, quem frequenta de verdade e o efeito na saúde."
+  },
+  "jlle_83223": {
+   "mostra": "O balanço de 2025 divulga 4.039 alunos.",
+   "naoMostra": "Quantas crianças diferentes são e quem frequenta de verdade."
+  },
+  "jlle_165247": {
+   "mostra": "O balanço de 2025 divulga 893 participantes em 13 modalidades.",
+   "naoMostra": "Se a mesma pessoa foi contada em mais de uma modalidade."
+  },
+  "jlle_2468": {
+   "mostra": "Foram 2.775 pedidos de informação em 2025: 2.323 aceitos, 10 negados e 442 em outras situações.",
+   "naoMostra": "Se a resposta saiu no prazo e se ela serviu a quem pediu."
+  },
+  "jlle_88713": {
+   "mostra": "Foram publicadas 12 pesquisas mensais em 2025. A de dezembro comparou 41 produtos em 9 lojas.",
+   "naoMostra": "Quantas pessoas usaram a pesquisa e quanto economizaram."
+  },
+  "jlle_145415": {
+   "mostra": "O Observatório da Cultura anuncia dados de formação. Nenhum número deste serviço foi confirmado.",
+   "naoMostra": "Quantos alunos há, quem conclui o curso e quem ficou sem vaga."
+  },
+  "jlle_72138": {
+   "mostra": "O Observatório da Cultura traz dados de museus. Nenhum número deste museu foi confirmado.",
+   "naoMostra": "Quantas pessoas visitaram o museu."
+  },
+  "jlle_100852": {
+   "mostra": "Existe consulta pública de licenças. Nenhum total de 2025 foi confirmado.",
+   "naoMostra": "Quantos pedidos entraram e quanto demorou a decisão."
+  }
+ },
+ "selecionados": {
+  "jlle_84149": {
+   "porque": "É a outra porta do posto de saúde, além da consulta médica, e acompanha gestantes e doentes crônicos.",
+   "cuidado": "Consulta, procedimento e pessoa são contas diferentes."
+  },
+  "jlle_93377": {
+   "porque": "Reúne o cuidado de mulheres e crianças, a nutrição e a psicologia no posto.",
+   "cuidado": "Separar por profissão. Não é a Policlínica nem o CAPS."
+  },
+  "jlle_85279": {
+   "porque": "Mostra se o cuidado continua depois da consulta.",
+   "cuidado": "Curativo não é pessoa nem consulta."
+  },
+  "jlle_89761": {
+   "porque": "Fecha o caminho do exame, que começa na coleta já observada.",
+   "cuidado": "Resultado entregue não prova que houve retorno ao médico."
+  },
+  "jlle_86028": {
+   "porque": "Mostra se quem espera consegue saber em que lugar está.",
+   "cuidado": "Consultar a fila não é ser atendido."
+  },
+  "jlle_83985": {
+   "porque": "É prevenção rápida, com efeito na gravidez e em doenças transmissíveis.",
+   "cuidado": "Nunca trazer resultado de pessoa."
+  },
+  "jlle_73490": {
+   "porque": "Acompanha a passagem da creche para a pré-escola de quem já está na rede.",
+   "cuidado": "Não repetir quem vem de fora da rede."
+  },
+  "jlle_88351": {
+   "porque": "Mostra se quem já está na escola continua nela.",
+   "cuidado": "Rematrícula não prova presença nem aprendizagem."
+  },
+  "jlle_75854": {
+   "porque": "Mostra se a família que muda de endereço mantém a vaga.",
+   "cuidado": "Pedido, vaga oferecida e transferência feita são etapas diferentes."
+  },
+  "jlle_77560": {
+   "porque": "É o contato da família com a escola ao longo do ano.",
+   "cuidado": "Acesso ao boletim não é aprendizagem. Nunca trazer notas de crianças."
+  },
+  "jlle_82924": {
+   "porque": "Traz a leitura e as bibliotecas, que não estavam no núcleo.",
+   "cuidado": "Cadastro não é empréstimo nem visita."
+  },
+  "jlle_155684": {
+   "porque": "Sem a língua, a pessoa migrante não consegue usar os outros serviços.",
+   "cuidado": "A página em espanhol é o mesmo serviço."
+  },
+  "jlle_67457": {
+   "porque": "Orienta o descarte certo e reúne duas páginas antigas.",
+   "cuidado": "É informação. Não mede a coleta."
+  },
+  "jlle_67499": {
+   "porque": "Retira móveis e aparelhos velhos, que acabam na rua quando o serviço falha.",
+   "cuidado": "Pedido, agendamento e retirada são etapas diferentes."
+  },
+  "jlle_66011": {
+   "porque": "Uma ponte interditada isola a comunidade.",
+   "cuidado": "Reclamação não é obra concluída."
+  },
+  "jlle_153903": {
+   "porque": "É o caminho para o morador asfaltar a própria rua, diferente da manutenção.",
+   "cuidado": "Adesão não é rua asfaltada."
+  },
+  "jlle_135134": {
+   "porque": "Mostra se a pessoa migrante encontra ajuda.",
+   "cuidado": "Consultar a rede não prova atendimento."
+  },
+  "jlle_207568": {
+   "porque": "Prepara para o trabalho, antes da busca de vaga.",
+   "cuidado": "Encaminhamento não é emprego. A página é de 2026."
+  },
+  "jlle_74205": {
+   "porque": "Quem não atualiza o cadastro pode ficar fora dos programas de moradia.",
+   "cuidado": "Atualizar não é cadastro novo nem moradia entregue."
+  },
+  "jlle_76895": {
+   "porque": "É como o morador corrige um IPTU errado.",
+   "cuidado": "Pedido e decisão são contas diferentes."
+  },
+  "jlle_82096": {
+   "porque": "Afeta quem compra ou vende um imóvel.",
+   "cuidado": "Junta quatro pedidos diferentes, que devem ser separados."
+  },
+  "jlle_89982": {
+   "porque": "Devolve o que foi pago a mais.",
+   "cuidado": "Pedido, reconhecimento e devolução são etapas diferentes."
+  },
+  "jlle_63258": {
+   "porque": "Completa a credencial de pessoa com deficiência, já no núcleo.",
+   "cuidado": "Credencial não garante vaga livre."
+  },
+  "jlle_62696": {
+   "porque": "É o direito de defesa de quem recebeu multa.",
+   "cuidado": "Bom atendimento não é aceitar a defesa."
+  },
+  "jlle_129856": {
+   "porque": "Atende quem sofreu acidente sem vítimas.",
+   "cuidado": "Só acidentes do município, sem relato individual."
+  },
+  "jlle_90671": {
+   "porque": "Quem presta serviço usa com frequência, e uma falha trava o faturamento.",
+   "cuidado": "Nota emitida não é empresa."
+  },
+  "jlle_89299": {
+   "porque": "Fecha o caminho da obra, que começa no alvará.",
+   "cuidado": "Não contar cada etapa como uma entrega."
+  },
+  "jlle_130806": {
+   "porque": "É a porta de entrada digital de vários serviços.",
+   "cuidado": "Entrar no aplicativo não é ter o pedido resolvido."
+  },
+  "jlle_81035": {
+   "porque": "É onde o pedido digital nasce e anda.",
+   "cuidado": "Não contar o mesmo pedido no portal e no serviço."
+  },
+  "jlle_3105": {
+   "porque": "Mostra a resposta à denúncia, diferente do socorro e da castração.",
+   "cuidado": "Denúncia não é infração provada. Proteger quem denuncia."
+  },
+  "jlle_70022": {
+   "porque": "É lazer gratuito para famílias e visitantes.",
+   "cuidado": "Visita não é visitante, que pode voltar."
+  }
+ },
+ "indicadores": {
+  "CI_CRE_01": {
+   "titulo": "Matrículas em creche municipal",
+   "unidade": "matrículas",
+   "tipo": "REDE",
+   "mede": "quantidade",
+   "cuidado": "Retrato de um dia. Não é o número de vagas."
+  },
+  "CI_CRE_02": {
+   "titulo": "Matrículas em creches privadas conveniadas",
+   "unidade": "matrículas",
+   "tipo": "REDE",
+   "mede": "quantidade",
+   "cuidado": "Nem toda matrícula dessas creches é paga pela Prefeitura."
+  },
+  "CI_CRE_03": {
+   "titulo": "Matrículas municipais em tempo integral",
+   "unidade": "%",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Descreve a oferta. Não é nota de qualidade."
+  },
+  "CI_CRE_04": {
+   "titulo": "Crianças na fila da creche",
+   "unidade": "crianças",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "O total publicado não fecha com a soma das regiões."
+  },
+  "CI_CRE_FIN": {
+   "titulo": "Despesa das ações de creche",
+   "unidade": "R$",
+   "tipo": "DESPESA",
+   "mede": null,
+   "cuidado": "Não é o custo completo nem permite calcular custo por criança."
+  },
+  "CI_APS_FIN": {
+   "titulo": "Despesa das ações da atenção básica",
+   "unidade": "R$",
+   "tipo": "DESPESA",
+   "mede": null,
+   "cuidado": "Não é o custo completo nem permite calcular custo por consulta."
+  },
+  "CI_LUZ_FIN": {
+   "titulo": "Despesa das ações de iluminação",
+   "unidade": "R$",
+   "tipo": "DESPESA",
+   "mede": null,
+   "cuidado": "Não é o custo completo nem permite calcular custo por lâmpada."
+  },
+  "CI_APS_01": {
+   "titulo": "Faltas em consultas agendadas",
+   "unidade": "faltas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "A mesma pessoa pode ter faltado mais de uma vez."
+  },
+  "CI_APS_02": {
+   "titulo": "Agendamentos",
+   "unidade": "agendamentos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Conta agendamentos, e não pessoas."
+  },
+  "CI_APS_03": {
+   "titulo": "Taxa de faltas publicada",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Não sai da divisão das faltas pelos agendamentos publicados."
+  },
+  "CI_APS_04": {
+   "titulo": "Taxa de faltas pela nossa conta",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": null,
+   "cuidado": "Conta de conferência. Não é a taxa corrigida."
+  },
+  "CI_APS_11": {
+   "titulo": "Cobertura das equipes de Saúde da Família",
+   "unidade": "%",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "É cobertura possível. Não garante consulta no tempo certo."
+  },
+  "CI_LUZ_01": {
+   "titulo": "Pedidos de reparo atendidos em até 48 horas",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "tempo",
+   "cuidado": "Vem de notícia, de um recorte de pedidos. Não é o índice do contrato."
+  },
+  "CI47PUB_UPA_TOTAL": {
+   "titulo": "Procedimentos nas UPAs Sul e Leste e no PA Norte",
+   "unidade": "registros",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Um atendimento gera vários registros. Não são pacientes."
+  },
+  "CI47PUB_PSICOSSOCIAL": {
+   "titulo": "Procedimentos da rede de saúde mental",
+   "unidade": "registros",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Soma de todos os CAPS. Aparece em três serviços e não pode ser somado de novo. Em novembro a origem do dado mudou."
+  },
+  "CI47PUB_SER": {
+   "titulo": "Procedimentos do serviço de reabilitação",
+   "unidade": "registros",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Inclui outras atividades além das avaliações."
+  },
+  "CI47PUB_POLICLINICA": {
+   "titulo": "Procedimentos da Policlínica Boa Vista",
+   "unidade": "registros",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Não separa as consultas com especialista."
+  },
+  "CI47PUB_ELENCO_MEDICAMENTOS": {
+   "titulo": "Itens básicos oferecidos com regularidade",
+   "unidade": "na escala do relatório",
+   "tipo": "PARTE",
+   "mede": null,
+   "cuidado": "A fonte não diz se é porcentagem. Conta itens da lista, e não receitas."
+  },
+  "CI47PUB_VACINACAO": {
+   "titulo": "Cobertura de pólio e pentavalente em menores de um ano",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "resultado",
+   "cuidado": "Vale só para essas vacinas e essa idade."
+  },
+  "CI47PUB_CITOPATO": {
+   "titulo": "Mulheres de 25 a 64 anos com preventivo em dia",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "resultado",
+   "cuidado": "Conta exames feitos nos últimos três anos, e não só em 2025."
+  },
+  "CI47PUB_MAMOGRAFIA": {
+   "titulo": "Mamografias de rastreamento por mulher de 50 a 69 anos",
+   "unidade": "razão",
+   "tipo": "PARTE",
+   "mede": "resultado",
+   "cuidado": "É uma razão. Outra apresentação da Prefeitura mostra o mesmo número com sinal de porcentagem."
+  },
+  "CI47PUB_EJA": {
+   "titulo": "Matrículas municipais de EJA, ensino fundamental",
+   "unidade": "matrículas",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Retrato de um dia. Não são pedidos novos."
+  },
+  "CI47PUB_PRE_ESCOLA": {
+   "titulo": "Matrículas municipais de pré-escola",
+   "unidade": "matrículas",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Não separa quem veio de fora da rede."
+  },
+  "CI47PUB_FUNDAMENTAL": {
+   "titulo": "Matrículas municipais no ensino fundamental",
+   "unidade": "matrículas",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Não separa quem veio de fora da rede."
+  },
+  "CI47PUB_SEAS_ABORDAGENS": {
+   "titulo": "Abordagens feitas",
+   "unidade": "abordagens",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Só o primeiro semestre. A mesma pessoa pode ter sido abordada várias vezes."
+  },
+  "CI47PUB_SEAS_PESSOAS": {
+   "titulo": "Pessoas abordadas",
+   "unidade": "pessoas contadas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "A fonte não diz se quem aparece em dois meses conta uma vez só."
+  },
+  "CI47PUB_CAD_FAMILIAS": {
+   "titulo": "Famílias no Cadastro Único",
+   "unidade": "famílias",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "Total de cadastrados em junho. Não são cadastros novos."
+  },
+  "CI47PUB_CAD_PESSOAS": {
+   "titulo": "Pessoas no Cadastro Único",
+   "unidade": "pessoas",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "Total de cadastrados em junho. Não são atendimentos."
+  },
+  "CI47PUB_CAD_ATENDIMENTOS": {
+   "titulo": "Atendimentos nos postos do Cadastro Único",
+   "unidade": "atendimentos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "O primeiro posto conta de janeiro a junho; os outros dois, de março a junho."
+  },
+  "CI47PUB_COLETA_SINAL": {
+   "titulo": "Reclamações de falha na coleta orgânica",
+   "unidade": "reclamações",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Fala da coleta, e não da consulta de horários."
+  },
+  "CI47PUB_DRENAGEM_SINAL": {
+   "titulo": "Reclamações sobre boca de lobo",
+   "unidade": "reclamações",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "É uma parte da drenagem. Reclamação não é reparo feito."
+  },
+  "CI47PUB_SINALIZACAO_SINAL": {
+   "titulo": "Reclamações sobre placas de trânsito",
+   "unidade": "reclamações",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Não inclui pintura nem semáforo."
+  },
+  "CI47PUB_NAOPAV_SINAL": {
+   "titulo": "Reclamações sobre ruas sem asfalto",
+   "unidade": "reclamações",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Reclamação não é obra feita."
+  },
+  "CI47PUB_ASFALTO_SINAL": {
+   "titulo": "Reclamações sobre manutenção do asfalto",
+   "unidade": "reclamações",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Reclamação não é reparo feito."
+  },
+  "CI47PUB_ALVARA_PJ_SINAL": {
+   "titulo": "Denúncias sobre alvará de funcionamento",
+   "unidade": "denúncias",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Denúncia não é pedido de alvará."
+  },
+  "CI47PUB_ALVARA_OBRA_SINAL": {
+   "titulo": "Denúncias de obra sem alvará",
+   "unidade": "denúncias",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Denúncia não é pedido de aprovação de projeto."
+  },
+  "CI47PUB_ZOONOSE_SINAL": {
+   "titulo": "Pedidos de vistoria de zoonoses",
+   "unidade": "pedidos",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Pedido não é vistoria feita. Não somar com os de dengue."
+  },
+  "CI47PUB_DENGUE_SINAL": {
+   "titulo": "Pedidos de vistoria de dengue",
+   "unidade": "pedidos",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Pedido não é vistoria feita. Não somar com os de zoonoses."
+  },
+  "CI47PUB_RUIDO_SINAL": {
+   "titulo": "Denúncias de barulho",
+   "unidade": "denúncias",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Várias denúncias podem falar do mesmo lugar."
+  },
+  "CI47PUB_TRIBUTACAO_SINAL": {
+   "titulo": "Reclamações sobre impostos",
+   "unidade": "reclamações",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "O mesmo número aparece em quatro serviços. Não pode ser dividido nem somado de novo."
+  },
+  "CI47PUB_ESGOTO_CONTEXTO": {
+   "titulo": "Rede coletora de esgoto implantada",
+   "unidade": "%",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "A fonte não mostra a conta. Não mede manutenção."
+  },
+  "CI47PUB_VAGAS_TOTAL": {
+   "titulo": "Vagas na lista publicada",
+   "unidade": "vagas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Retrato de um dia. Já existe lista mais nova, ainda não somada."
+  },
+  "CI47PUB_VAGAS_PCD": {
+   "titulo": "Vagas exclusivas para pessoas com deficiência",
+   "unidade": "vagas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Já estão dentro das 912."
+  },
+  "CI47PUB_OUV_RECEBIDOS": {
+   "titulo": "Manifestações recebidas",
+   "unidade": "manifestações",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Inclui o Hospital São José e o Ipreville."
+  },
+  "CI47PUB_OUV_RESPONDIDOS": {
+   "titulo": "Manifestações respondidas",
+   "unidade": "manifestações",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Situação em 20 de janeiro de 2026. Respondida não quer dizer resolvida."
+  },
+  "CI47PUB_OUV_ABERTOS": {
+   "titulo": "Manifestações ainda abertas",
+   "unidade": "manifestações",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Situação em 20 de janeiro de 2026. Aberta não quer dizer atrasada."
+  },
+  "CI47PUB_OUV_RESPOSTA_PCT": {
+   "titulo": "Parte respondida",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Respondida não quer dizer resolvida nem respondida no prazo."
+  },
+  "CI47PUB_LAB_POSTOS": {
+   "titulo": "Postos de coleta",
+   "unidade": "postos",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "A fonte não diz o dia da contagem."
+  },
+  "CI47PUB_LAB_LMS_AGEND": {
+   "titulo": "Agendamentos no Laboratório Municipal",
+   "unidade": "agendamentos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Conta agendamentos, e não pessoas nem exames."
+  },
+  "CI47PUB_LAB_LMS_FALTAS": {
+   "titulo": "Faltas no Laboratório Municipal",
+   "unidade": "faltas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Não somar com as faltas dos postos nem das consultas."
+  },
+  "CI47PUB_LAB_LMS_TAXA": {
+   "titulo": "Taxa de faltas no Laboratório Municipal",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Vale só para o laboratório."
+  },
+  "CI47PUB_LAB_POSTOS_AGEND": {
+   "titulo": "Agendamentos nos postos de coleta",
+   "unidade": "agendamentos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Conta agendamentos, e não pessoas nem exames."
+  },
+  "CI47PUB_LAB_POSTOS_FALTAS": {
+   "titulo": "Faltas nos postos de coleta",
+   "unidade": "faltas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Não somar com as faltas do laboratório nem das consultas."
+  },
+  "CI47PUB_LAB_POSTOS_TAXA": {
+   "titulo": "Taxa de faltas nos postos de coleta",
+   "unidade": "%",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Vale só para os postos de coleta."
+  },
+  "CI47PUB_HAB_EVENTO_CAD_ATUAL": {
+   "titulo": "Cadastros e atualizações no Salão do Imóvel",
+   "unidade": "operações",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Evento de três dias. Não separa famílias novas."
+  },
+  "CI47PUB_AUX_ALIMENTACAO_2024": {
+   "titulo": "Concessões de auxílio-alimentação",
+   "unidade": "concessões",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "É de 2024. Uma família pode receber mais de uma vez."
+  },
+  "CI47PUB_ARBORIZACAO_SINAL": {
+   "titulo": "Pedidos de corte ou poda de árvore",
+   "unidade": "pedidos",
+   "tipo": "SINAL",
+   "mede": null,
+   "cuidado": "Pedido não é poda feita."
+  },
+  "CI47PUB_CEPAT_SD_ATEND_2024": {
+   "titulo": "Atendimentos de seguro-desemprego no posto municipal",
+   "unidade": "atendimentos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "É de 2024. Soma dos doze meses."
+  },
+  "CI47PUB_SD_MTE_REQUERENTES_Q2": {
+   "titulo": "Pedidos de seguro-desemprego de moradores",
+   "unidade": "pedidos",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "Só a segunda quinzena de dezembro. Inclui quem pediu sem passar pela Prefeitura."
+  },
+  "CI47PUB_SD_MTE_WEB_Q2": {
+   "titulo": "Pedidos feitos pela internet",
+   "unidade": "pedidos",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "Só a segunda quinzena de dezembro."
+  },
+  "CI47PUB_SD_MTE_WEB_PCT_Q2": {
+   "titulo": "Parte dos pedidos feita pela internet",
+   "unidade": "%",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "Só a segunda quinzena de dezembro."
+  },
+  "CI47PUB_ATLAS_REGISTROS_2025": {
+   "titulo": "Desastres registrados na base nacional",
+   "unidade": "registros",
+   "tipo": "CONTEXTO",
+   "mede": null,
+   "cuidado": "Conta eventos, e não pedidos de moradores."
+  },
+  "C2_jlle_83947_PUB": {
+   "titulo": "Atendimentos odontológicos",
+   "unidade": "atendimentos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Uma pessoa pode ter vários atendimentos."
+  },
+  "C2_jlle_96828_PUB": {
+   "titulo": "Atendimentos a pessoas com deficiência intelectual e autismo",
+   "unidade": "na escala do relatório",
+   "tipo": "PARTE",
+   "mede": null,
+   "cuidado": "A meta do ano era 1.961. Falta confirmar o que o número conta."
+  },
+  "C2_jlle_86697_PUB": {
+   "titulo": "Tempo médio do alvará sanitário de empresas novas",
+   "unidade": "dias",
+   "tipo": "PARTE",
+   "mede": "tempo",
+   "cuidado": "É média, e só de empresas novas. Falta saber se são dias úteis."
+  },
+  "C2_jlle_127692_PUB": {
+   "titulo": "Concessões de auxílio-funeral",
+   "unidade": "concessões",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "É de 2024."
+  },
+  "C2_jlle_183325_PUB": {
+   "titulo": "Concessões de auxílio-natalidade",
+   "unidade": "concessões",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "É de 2024. Não conta nascimentos."
+  },
+  "C2_jlle_100801_PUB": {
+   "titulo": "Castrações no balanço do ano",
+   "unidade": "castrações",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Não fecha com a soma dos relatórios mensais."
+  },
+  "C2_jlle_102259_PUB": {
+   "titulo": "Animais adotados em feiras",
+   "unidade": "adoções",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Só as 26 feiras presenciais."
+  },
+  "C2_jlle_3220_PUB": {
+   "titulo": "Animais atendidos em emergência",
+   "unidade": "animais",
+   "tipo": "REDE",
+   "mede": null,
+   "cuidado": "Inclui animais que chegaram por outros caminhos."
+  },
+  "C2_jlle_117089_PUB": {
+   "titulo": "Alunos do Movimenta Joinville, atividade física",
+   "unidade": "alunos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "A fonte não diz se cada pessoa conta uma vez só."
+  },
+  "C2_jlle_83223_PUB": {
+   "titulo": "Alunos do Movimenta Joinville, iniciação esportiva",
+   "unidade": "alunos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "A fonte não diz se cada criança conta uma vez só."
+  },
+  "C2_jlle_165247_PUB": {
+   "titulo": "Participantes dos Jogos da Terceira Idade",
+   "unidade": "participantes",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "A mesma pessoa pode estar em mais de uma modalidade."
+  },
+  "C2_jlle_2468_PUB": {
+   "titulo": "Pedidos de informação recebidos",
+   "unidade": "pedidos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Não somar com as manifestações da Ouvidoria."
+  },
+  "C2_jlle_88713_PUB": {
+   "titulo": "Produtos na pesquisa de dezembro",
+   "unidade": "produtos",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Mede a pesquisa publicada, e não quem a usou."
+  }
+ },
+ "observacoes": {
+  "R12_jlle_100801_CAST_SOMA_MENSAL": {
+   "titulo": "Castrações somando os doze relatórios mensais",
+   "unidade": "castrações",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "São 28 a menos que no balanço do ano. O motivo não foi encontrado."
+  },
+  "R12_jlle_2468_LAI_DEFERIDO": {
+   "titulo": "Pedidos aceitos",
+   "unidade": "pedidos",
+   "tipo": "PARTE",
+   "mede": "resultado",
+   "cuidado": "Aceito não quer dizer respondido no prazo."
+  },
+  "R12_jlle_2468_LAI_OUTROS": {
+   "titulo": "Pedidos em outras situações",
+   "unidade": "pedidos",
+   "tipo": "PARTE",
+   "mede": "resultado",
+   "cuidado": "Junta situações diferentes."
+  },
+  "R12_jlle_2468_LAI_INDEFERIDO": {
+   "titulo": "Pedidos negados",
+   "unidade": "pedidos",
+   "tipo": "PARTE",
+   "mede": "resultado",
+   "cuidado": "A fonte não resume os motivos."
+  },
+  "R12_jlle_88713_PROCON_MESES_INDEXADOS": {
+   "titulo": "Pesquisas mensais publicadas",
+   "unidade": "pesquisas",
+   "tipo": "PARTE",
+   "mede": "quantidade",
+   "cuidado": "Mostra a publicação, e não o uso."
+  }
+ },
+ "quando": {
+  "CI_CRE_04": "2025, sem o dia da contagem",
+  "CI_LUZ_01": "até 22 de junho de 2026",
+  "CI47PUB_CAD_FAMILIAS": "junho de 2025",
+  "CI47PUB_CAD_PESSOAS": "junho de 2025",
+  "CI47PUB_VAGAS_TOTAL": "15 de setembro de 2025",
+  "CI47PUB_VAGAS_PCD": "15 de setembro de 2025",
+  "CI47PUB_HAB_EVENTO_CAD_ATUAL": "22 a 24 de agosto de 2025",
+  "CI47PUB_CITOPATO": "2025, exames dos três anos anteriores",
+  "CI47PUB_LAB_POSTOS": "2025, sem o dia da contagem",
+  "C2_jlle_88713_PUB": "dezembro de 2025",
+  "CI47PUB_SD_MTE_REQUERENTES_Q2": "segunda quinzena de dezembro de 2025",
+  "CI47PUB_SD_MTE_WEB_Q2": "segunda quinzena de dezembro de 2025",
+  "CI47PUB_SD_MTE_WEB_PCT_Q2": "segunda quinzena de dezembro de 2025",
+  "R12_jlle_88713_PROCON_MESES_INDEXADOS": "2025"
+ },
+ "pagina": {
+  "CI47PUB_COLETA_SINAL": "6",
+  "CI47PUB_DRENAGEM_SINAL": "6",
+  "CI47PUB_SINALIZACAO_SINAL": "6",
+  "CI47PUB_NAOPAV_SINAL": "6",
+  "CI47PUB_DENGUE_SINAL": "6",
+  "CI47PUB_ASFALTO_SINAL": "5",
+  "CI47PUB_TRIBUTACAO_SINAL": "5",
+  "CI47PUB_ZOONOSE_SINAL": "7",
+  "CI47PUB_RUIDO_SINAL": "7",
+  "CI47PUB_ALVARA_OBRA_SINAL": "7",
+  "CI47PUB_ALVARA_PJ_SINAL": "8",
+  "CI47PUB_ARBORIZACAO_SINAL": "8",
+  "CI47PUB_OUV_RECEBIDOS": "13",
+  "C2_jlle_2468_PUB": "5"
+ },
+ "naoConferidas": [
+  "CI_CRE_FIN",
+  "CI_APS_FIN",
+  "CI_LUZ_FIN",
+  "CI47PUB_SD_MTE_REQUERENTES_Q2",
+  "CI47PUB_SD_MTE_WEB_Q2",
+  "CI47PUB_SD_MTE_WEB_PCT_Q2",
+  "CI47PUB_ATLAS_REGISTROS_2025",
+  "R12_jlle_88713_PROCON_MESES_INDEXADOS"
+ ],
+ "fontes": {
+  "INEP2025": "Censo Escolar 2025, Inep",
+  "EDU_PRELIMINAR": "Diagnóstico da Educação Pública de Joinville, 2026",
+  "CMS_ANUAL2025": "Apresentação anual da Saúde ao Conselho Municipal, 2025",
+  "RAG2025": "Relatório de Gestão em Saúde 2025",
+  "RDQA2025": "Prestação de contas da Saúde, fim de 2025",
+  "PORTAL2025": "Portal da Transparência de Joinville, 2025",
+  "NOTICIA_LUZ2026": "Notícia da Prefeitura, 23 de junho de 2026",
+  "OUV2025": "Relatório da Ouvidoria 2025",
+  "PMAS2026": "Plano Municipal de Assistência Social 2026",
+  "CEPAT20250915": "Lista de vagas de emprego, 15 de setembro de 2025",
+  "TRANSPARENCIA2025": "Relatório de Transparência e Prestação de Contas 2025",
+  "cidade_social2025": "Joinville Cidade em Dados 2025, Desenvolvimento Social",
+  "CIDADE_SOCIAL2025": "Joinville Cidade em Dados 2025, Desenvolvimento Social",
+  "cidade_economia2025": "Joinville Cidade em Dados 2025, Desenvolvimento Econômico",
+  "habitacao_evento2025": "Notícia da Prefeitura sobre o Salão do Imóvel 2025",
+  "ATLAS2025_R07": "Atlas Digital de Desastres no Brasil",
+  "MTE_PAINEL_202512Q2": "Painel do seguro-desemprego, Ministério do Trabalho",
+  "LAI2025": "Relatório anual de pedidos de informação 2025",
+  "PROCON2025": "Pesquisa de preços do Procon, dezembro de 2025",
+  "PROCON_INDICE": "Página das pesquisas de preços do Procon, 2025",
+  "CAST2025_CONCILIACAO": "Doze relatórios mensais de castrações, 2025, somados por nós"
+ },
+ "enderecoDaFonte": {
+  "PORTAL2025": "https://transparencia.joinville.sc.gov.br/",
+  "CAST2025_CONCILIACAO": null
+ },
+ "medidas": {
+  "jlle_84225": {
+   "quantidade": "Pessoas atendidas na urgência",
+   "tempo": "Da chegada ao primeiro atendimento médico, conforme a gravidade",
+   "resultado": "Para onde a pessoa foi depois do atendimento"
+  },
+  "jlle_96825": {
+   "quantidade": "Primeiros atendimentos no CAPS infantojuvenil",
+   "tempo": "Do pedido ao primeiro atendimento",
+   "resultado": "Pedidos que viraram atendimento"
+  },
+  "jlle_96978": {
+   "quantidade": "Avaliações concluídas",
+   "tempo": "Do pedido à avaliação",
+   "resultado": "Avaliações que geraram encaminhamento"
+  },
+  "jlle_87575": {
+   "quantidade": "Consultas com especialista feitas",
+   "tempo": "Do pedido à consulta",
+   "resultado": "Consultas marcadas que aconteceram"
+  },
+  "jlle_83864": {
+   "quantidade": "Consultas marcadas e feitas",
+   "tempo": "Do pedido à consulta",
+   "resultado": "Pessoas que continuam acompanhadas"
+  },
+  "jlle_102600": {
+   "quantidade": "Receitas atendidas",
+   "tempo": "Do pedido à entrega do remédio",
+   "resultado": "Receitas atendidas por completo"
+  },
+  "jlle_96224": {
+   "quantidade": "Primeiros atendimentos no CAPS de álcool e drogas",
+   "tempo": "Do pedido ao primeiro atendimento",
+   "resultado": "Pedidos que viraram atendimento"
+  },
+  "jlle_96529": {
+   "quantidade": "Primeiros atendimentos no CAPS",
+   "tempo": "Do pedido ao primeiro atendimento",
+   "resultado": "Pedidos que viraram atendimento"
+  },
+  "jlle_84172": {
+   "quantidade": "Doses aplicadas, por vacina",
+   "tempo": "Do pedido à aplicação",
+   "resultado": "Pessoas com a vacinação em dia"
+  },
+  "jlle_89732": {
+   "quantidade": "Coletas feitas",
+   "tempo": "Do pedido à coleta",
+   "resultado": "Amostras que serviram para o exame"
+  },
+  "jlle_84242": {
+   "quantidade": "Exames preventivos feitos",
+   "tempo": "Do exame ao resultado",
+   "resultado": "Mulheres com o exame em dia e resultado entregue"
+  },
+  "jlle_84247": {
+   "quantidade": "Mamografias feitas",
+   "tempo": "Do pedido ao exame",
+   "resultado": "Mulheres com o exame em dia e laudo entregue"
+  },
+  "jlle_93276": {
+   "quantidade": "Atendimentos, só em número somado",
+   "tempo": "Da chegada ao primeiro atendimento",
+   "resultado": "Atendimentos com encaminhamento"
+  },
+  "jlle_89052": {
+   "quantidade": "Consultas ao itinerário",
+   "tempo": "Da busca até encontrar a informação",
+   "resultado": "Itinerários certos e atualizados"
+  },
+  "jlle_4967": {
+   "quantidade": "Matrículas novas",
+   "tempo": "Do pedido à matrícula",
+   "resultado": "Pedidos que viraram matrícula"
+  },
+  "jlle_70550": {
+   "quantidade": "Crianças que precisam de vaga e vagas oferecidas",
+   "tempo": "Do pedido à matrícula",
+   "resultado": "Ofertas de vaga aceitas"
+  },
+  "jlle_103145": {
+   "quantidade": "Matrículas de crianças de fora da rede",
+   "tempo": "Do pedido à matrícula",
+   "resultado": "Pedidos que viraram matrícula"
+  },
+  "jlle_104936": {
+   "quantidade": "Matrículas de alunos de fora da rede",
+   "tempo": "Do pedido à matrícula",
+   "resultado": "Pedidos que viraram matrícula"
+  },
+  "jlle_162515": {
+   "quantidade": "Abordagens feitas e pessoas atendidas",
+   "tempo": "Do chamado à abordagem",
+   "resultado": "Chamados atendidos e encaminhamentos feitos"
+  },
+  "jlle_109957": {
+   "quantidade": "Consultas à rede de atendimento",
+   "tempo": "Da busca até encontrar a informação",
+   "resultado": "Endereços e telefones certos"
+  },
+  "jlle_124298": {
+   "quantidade": "Comunicações recebidas",
+   "tempo": "Do aviso ao encaminhamento de proteção",
+   "resultado": "Encaminhamentos confirmados por quem recebeu"
+  },
+  "jlle_89398": {
+   "quantidade": "Cadastros novos e atualizados",
+   "tempo": "Do pedido ao cadastro",
+   "resultado": "Cadastros concluídos"
+  },
+  "jlle_74200": {
+   "quantidade": "Cadastros novos",
+   "tempo": "Do pedido à análise",
+   "resultado": "Cadastros analisados"
+  },
+  "jlle_149070": {
+   "quantidade": "Auxílios entregues",
+   "tempo": "Do pedido à entrega",
+   "resultado": "Auxílios concedidos que foram entregues"
+  },
+  "jlle_201122": {
+   "quantidade": "Consultas ao calendário de coleta",
+   "tempo": "Da busca até encontrar a informação",
+   "resultado": "Endereços com calendário certo"
+  },
+  "jlle_89048": {
+   "quantidade": "Consultas a linhas e horários",
+   "tempo": "Da busca até encontrar a informação",
+   "resultado": "Linhas com horário certo"
+  },
+  "jlle_89617": {
+   "quantidade": "Podas e cortes feitos",
+   "tempo": "Do pedido ao serviço feito",
+   "resultado": "Pedidos resolvidos"
+  },
+  "jlle_89594": {
+   "quantidade": "Reparos de drenagem feitos",
+   "tempo": "Do pedido ao serviço feito",
+   "resultado": "Pedidos resolvidos"
+  },
+  "jlle_89591": {
+   "quantidade": "Reparos feitos",
+   "tempo": "Do pedido à luz de volta",
+   "resultado": "Lâmpadas que falham de novo depois do conserto"
+  },
+  "jlle_89555": {
+   "quantidade": "Consertos na rede de esgoto",
+   "tempo": "Do pedido ao conserto",
+   "resultado": "Pedidos resolvidos"
+  },
+  "jlle_89585": {
+   "quantidade": "Consertos e trocas de sinalização",
+   "tempo": "Do pedido ao serviço feito",
+   "resultado": "Pedidos resolvidos"
+  },
+  "jlle_89603": {
+   "quantidade": "Ruas mantidas",
+   "tempo": "Do pedido ao serviço feito",
+   "resultado": "Pedidos resolvidos"
+  },
+  "jlle_89608": {
+   "quantidade": "Reparos no asfalto",
+   "tempo": "Do pedido ao reparo",
+   "resultado": "Pedidos resolvidos e reparos que duraram"
+  },
+  "jlle_63262": {
+   "quantidade": "Credenciais emitidas",
+   "tempo": "Do pedido completo à credencial",
+   "resultado": "Pedidos com decisão"
+  },
+  "jlle_67952": {
+   "quantidade": "Vagas oferecidas e pessoas encaminhadas",
+   "tempo": "Do pedido ao primeiro encaminhamento",
+   "resultado": "Pessoas contratadas"
+  },
+  "jlle_66145": {
+   "quantidade": "Pedidos de alvará",
+   "tempo": "Do pedido completo à decisão",
+   "resultado": "Pedidos com decisão"
+  },
+  "jlle_56518": {
+   "quantidade": "Pedidos de alvará ou dispensa",
+   "tempo": "Do pedido à resposta",
+   "resultado": "Pedidos com resposta"
+  },
+  "jlle_101713": {
+   "quantidade": "Projetos e alvarás decididos",
+   "tempo": "Do pedido completo à decisão, em cada etapa",
+   "resultado": "Projetos aprovados sem voltar para correção"
+  },
+  "jlle_68176": {
+   "quantidade": "Pedidos feitos no posto municipal",
+   "tempo": "Do pedido ao envio",
+   "resultado": "Pedidos enviados sem pendência"
+  },
+  "jlle_76708": {
+   "quantidade": "Guias pagas",
+   "tempo": "Do pagamento à baixa no sistema",
+   "resultado": "Pagamentos reconhecidos"
+  },
+  "jlle_89023": {
+   "quantidade": "Certidões emitidas",
+   "tempo": "Do pedido à certidão",
+   "resultado": "Pedidos com certidão ou motivo da recusa"
+  },
+  "jlle_63812": {
+   "quantidade": "Pedidos decididos",
+   "tempo": "Do pedido completo à decisão",
+   "resultado": "Pedidos com decisão"
+  },
+  "jlle_96251": {
+   "quantidade": "Acordos feitos",
+   "tempo": "Do pedido ao acordo",
+   "resultado": "Acordos em dia"
+  },
+  "jlle_138438": {
+   "quantidade": "Moradores que registraram danos",
+   "tempo": "Do registro à triagem",
+   "resultado": "Registros encaminhados"
+  },
+  "jlle_83050": {
+   "quantidade": "Vistorias feitas",
+   "tempo": "Da denúncia à vistoria",
+   "resultado": "Focos eliminados"
+  },
+  "jlle_15418": {
+   "quantidade": "Fiscalizações feitas",
+   "tempo": "Da denúncia à fiscalização",
+   "resultado": "Denúncias com resposta"
+  },
+  "jlle_2437": {
+   "quantidade": "Manifestações recebidas e respondidas",
+   "tempo": "Do registro à resposta",
+   "resultado": "Problemas resolvidos"
+  },
+  "jlle_83947": {
+   "quantidade": "Atendimentos odontológicos",
+   "tempo": "Do pedido à primeira consulta",
+   "resultado": "Tratamentos concluídos"
+  },
+  "jlle_96828": {
+   "quantidade": "Pessoas que começaram o atendimento",
+   "tempo": "Do encaminhamento à primeira avaliação",
+   "resultado": "Pessoas com plano de cuidado iniciado"
+  },
+  "jlle_86697": {
+   "quantidade": "Pedidos de alvará sanitário",
+   "tempo": "Do pedido completo à decisão",
+   "resultado": "Pedidos com decisão"
+  },
+  "jlle_127692": {
+   "quantidade": "Auxílios concedidos",
+   "tempo": "Do pedido à entrega",
+   "resultado": "Auxílios concedidos que foram entregues"
+  },
+  "jlle_183325": {
+   "quantidade": "Auxílios concedidos",
+   "tempo": "Do pedido à entrega",
+   "resultado": "Auxílios concedidos que foram entregues"
+  },
+  "jlle_100801": {
+   "quantidade": "Castrações feitas",
+   "tempo": "Do pedido à castração",
+   "resultado": "Pedidos que terminaram em castração"
+  },
+  "jlle_102259": {
+   "quantidade": "Adoções feitas",
+   "tempo": "Do animal disponível à adoção",
+   "resultado": "Adoções sem devolução"
+  },
+  "jlle_3220": {
+   "quantidade": "Pedidos de socorro",
+   "tempo": "Do chamado ao primeiro socorro",
+   "resultado": "Chamados com socorro feito"
+  },
+  "jlle_117089": {
+   "quantidade": "Pessoas que participam",
+   "tempo": "Da inscrição à primeira aula",
+   "resultado": "Presença nas aulas"
+  },
+  "jlle_83223": {
+   "quantidade": "Crianças e jovens que participam",
+   "tempo": "Da inscrição à primeira aula",
+   "resultado": "Presença nas aulas"
+  },
+  "jlle_165247": {
+   "quantidade": "Pessoas que participam",
+   "tempo": "Da inscrição à confirmação",
+   "resultado": "Inscritos que participaram"
+  },
+  "jlle_2468": {
+   "quantidade": "Pedidos recebidos",
+   "tempo": "Do pedido à resposta",
+   "resultado": "Pedidos atendidos"
+  },
+  "jlle_88713": {
+   "quantidade": "Pesquisas publicadas",
+   "tempo": "Da pesquisa nas lojas à publicação",
+   "resultado": "Pessoas que usaram a pesquisa"
+  },
+  "jlle_145415": {
+   "quantidade": "Matrículas nos cursos",
+   "tempo": "Da inscrição à matrícula",
+   "resultado": "Alunos que concluem o curso"
+  },
+  "jlle_72138": {
+   "quantidade": "Visitas ao museu",
+   "tempo": "Horas abertas, comparadas com as previstas",
+   "resultado": "Participação em ações educativas"
+  },
+  "jlle_100852": {
+   "quantidade": "Pedidos de licença",
+   "tempo": "Do pedido completo à decisão",
+   "resultado": "Pedidos com decisão"
+  }
+ },
+ "series": {
+  "C2_jlle_100801_PUB": {
+   "prefixo": "R12_jlle_100801_CAST_",
+   "titulo": "Castrações mês a mês em 2025",
+   "unidade": "castrações",
+   "fonte": "Doze relatórios mensais de castrações, 2025"
+  },
+  "C2_jlle_2468_PUB": {
+   "prefixo": "R12_jlle_2468_LAI_",
+   "titulo": "Pedidos de informação mês a mês em 2025",
+   "unidade": "pedidos",
+   "fonte": "Relatório anual de pedidos de informação 2025"
+  }
+ }
+}
