@@ -82,6 +82,19 @@ export const metaAindaNaoVale = (
     ? (implantacao?.prioridades.find((p) => p.id === linha.id) ?? null)
     : null;
 
+/** O que espera a prefeita: as cobranças que chegaram a ela e as metas que a Pasta pediu para ajustar. */
+export function decisoesDaPrefeita(acompanhamento: Acompanhamento | null, implantacao: Implantacao | null) {
+  const cobrancas = acompanhamento?.itens.filter((i) => i.fase === 'PREFEITA') ?? [];
+  const nomes = acompanhamento?.resumo?.quadro ?? [];
+  const ajustes = (implantacao?.prioridades ?? []).flatMap((p) => {
+    const tema = nomes.find((l) => l.id === p.id) ?? implantacao?.candidatas.find((c) => c.id === p.id);
+    return p.situacao === 'AJUSTE' && tema
+      ? [{ id: p.id, nome: tema.nome, pastaSigla: tema.pastaSigla, texto: p.resposta?.texto ?? null }]
+      : [];
+  });
+  return { cobrancas, ajustes };
+}
+
 /** A Pasta mediu outro resultado da meta, e não o que tem o alvo. */
 export const mediuOutroResultado = (linha: LinhaResumo): boolean =>
   linha.medido === null && Boolean(linha.meses?.some((m) => m.situacao !== 'FALTOU'));
@@ -129,27 +142,33 @@ function paraOColegiado(implantacao: Implantacao | null, acompanhamento: Acompan
     .join('');
 }
 
+/** Depois da escolha, a abertura segue com os cinco piores: a IA não deve chamá-los de prioridade. */
+function tambemOsPiores(candidatas: CandidataPrioridade[]): string {
+  const piores = cincoPiores(candidatas);
+  if (piores.length === 0) return '';
+  return ` A tela mostra também os cinco piores, só pela posição entre as cidades do mesmo porte, e nem todos são prioridade: ${piores
+    .map((c) => `${c.nome} (Pasta ${c.pastaSigla})`)
+    .join('; ')}.`;
+}
+
 /** A lista que a Visão da Prefeita mostra, em texto, para a IA dizer o mesmo. null: ainda não carregou. */
 export function prioridadesParaIa(
   implantacao: Implantacao | null,
   acompanhamento: Acompanhamento | null
 ): PrioridadesDaTela | null {
   if (acompanhamento?.resumo) {
-    const decisoes = acompanhamento.itens
-      .filter((i) => i.fase === 'PREFEITA')
-      .map((i) => `${i.nome} (Pasta ${i.pastaSigla}): ${tituloDecisao(i, false)}`);
-    for (const linha of acompanhamento.resumo.quadro) {
-      if (metaAindaNaoVale(linha, implantacao)?.situacao === 'AJUSTE') {
-        decisoes.push(`${linha.nome} (Pasta ${linha.pastaSigla}): a Pasta pediu ajuste na meta`);
-      }
-    }
+    const { cobrancas, ajustes } = decisoesDaPrefeita(acompanhamento, implantacao);
+    const decisoes = [
+      ...ajustes.map((a) => `${a.nome} (Pasta ${a.pastaSigla}): a Pasta pediu ajuste na meta`),
+      ...cobrancas.map((i) => `${i.nome} (Pasta ${i.pastaSigla}): ${tituloDecisao(i, false)}`),
+    ];
     return {
       titulo: `Prioridades de ${acompanhamento.ciclo} escolhidas pela prefeita`,
-      situacao: `As prioridades já foram escolhidas e o acompanhamento está ativo. ${
+      situacao: `As prioridades já foram escolhidas e o acompanhamento está ativo. As decisões e as medições ficam na tela Acompanhamento. ${
         decisoes.length
           ? `Esperam decisão da prefeita, e vêm primeiro: ${decisoes.join('; ')}.`
           : 'Nenhuma decisão espera pela prefeita agora.'
-      }${paraOColegiado(implantacao, acompanhamento)}`,
+      }${implantacao ? tambemOsPiores(implantacao.candidatas) : ''}${paraOColegiado(implantacao, acompanhamento)}`,
       itens: acompanhamento.resumo.quadro.map((linha) => {
         const valor = (v: number | null) => (v === null ? 'sem dado' : comUnidade(v, linha.unidade));
         const numeros =
@@ -171,13 +190,7 @@ export function prioridadesParaIa(
         implantacao.ativadaEm
           ? 'As prioridades já estão valendo.'
           : 'Falta concluir as metas e as regras de cobrança.'
-      }${
-        piores.length
-          ? ` A tela mostra também os cinco piores, só pela posição entre as cidades do mesmo porte, e nem todos são prioridade: ${piores
-              .map((c) => `${c.nome} (Pasta ${c.pastaSigla})`)
-              .join('; ')}.`
-          : ''
-      }${paraOColegiado(implantacao, null)}`,
+      }${tambemOsPiores(candidatas)}${paraOColegiado(implantacao, null)}`,
       itens: prioridades.map((p) => {
         const tema = candidatas.find((c) => c.id === p.id);
         return `${tema?.nome ?? p.id}${tema ? ` (Pasta ${tema.pastaSigla})` : ''}: ${ROTULO_SITUACAO[p.situacao]}.`;

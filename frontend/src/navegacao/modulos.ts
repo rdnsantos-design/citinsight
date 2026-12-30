@@ -5,6 +5,7 @@ import {
   Building2,
   CalendarDays,
   ChartNoAxesColumn,
+  ClipboardCheck,
   Database,
   FileCheck,
   Flag,
@@ -84,6 +85,12 @@ export const MODULOS: Record<ModuloId, Modulo> = {
         atalho: 'Prioridades',
         icone: Flag,
         para: { secao: 'prefeita', implantacao: true },
+      },
+      {
+        id: 'acompanhamento',
+        nome: 'Acompanhamento',
+        icone: ClipboardCheck,
+        para: { secao: 'prefeita', acompanhamento: true },
       },
       daSecao('pastas', 'Pastas e metas', Building2, 'Pastas'),
       daSecao('colegiado', 'Colegiado', Users, 'Colegiado'),
@@ -167,5 +174,6 @@ export function itemDaRota(rota: Rota | null, ehJoinville: boolean): string | nu
   if (rota.secao === 'cidadao' && rota.aba) return `cidadao-${rota.aba}`;
   if (rota.secao === 'ouvidoria' && rota.pasta) return 'pastas';
   if (rota.secao === 'prefeita' && rota.implantacao) return 'prioridades';
+  if (rota.secao === 'prefeita' && rota.acompanhamento) return 'acompanhamento';
   return rota.secao;
 }

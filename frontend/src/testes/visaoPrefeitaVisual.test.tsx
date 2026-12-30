@@ -78,11 +78,11 @@ test('escolha fora dos cinco piores aparece em lista própria', () => {
 test('a abertura mostra o lugar no ranking e o passo do ano; cidade sem posição não ganha uma', () => {
   comImplantacao({});
   const abrir = vi.fn();
-  const { rerender } = render(<Destaque onAbrirImplantacao={abrir} posicao={{ posicao: 19, total: 423 }} />);
+  const { rerender } = render(<Destaque onAbrirAcompanhamento={vi.fn()} onAbrirImplantacao={abrir} posicao={{ posicao: 19, total: 423 }} />);
   expect(screen.getByRole('heading').textContent).toMatch(/^19ª de 423 em competitividade\.Veja onde ainda dá para melhorar/);
   fireEvent.click(screen.getByRole('button', { name: 'Ver todos e escolher' }));
   expect(abrir).toHaveBeenCalledOnce();
-  rerender(<Destaque onAbrirImplantacao={abrir} posicao={null} />);
+  rerender(<Destaque onAbrirAcompanhamento={vi.fn()} onAbrirImplantacao={abrir} posicao={null} />);
   expect(screen.getByRole('heading').textContent).toMatch(/^Veja onde/);
   expect(screen.queryByText(/CLP/)).toBeNull();
 });

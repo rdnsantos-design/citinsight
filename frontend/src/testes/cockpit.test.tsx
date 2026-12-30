@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { expect, test, vi } from 'vitest';
 import { CartaoDecisao } from '../components/acompanhamento/CartaoDecisao';
 import { PassoPrioridades } from '../components/implantacao/PassoPrioridades';
-import { Placar } from '../components/prefeita/Placar';
+import { PainelAcompanhamento } from '../components/acompanhamento/PainelAcompanhamento';
 import * as store from '../data/implantacaoStore';
 import * as okrs from '../data/okrsLocalStore';
 import { prioridadesParaIa } from '../utils/prioridadesDaPrefeita';
@@ -265,10 +265,10 @@ const placar = (
   const acompanhamento = {
     ciclo: '2027', quando: 'SEGUNDA', proximoResumo: '2027-04-12', resumo, itens,
   } as unknown as Acompanhamento;
-  render(<Placar acompanhamento={acompanhamento} resumo={resumo} implantacao={implantacao} onAbrir={onAbrir} />);
+  render(<PainelAcompanhamento acompanhamento={acompanhamento} implantacao={implantacao} onAbrirMetas={onAbrir} />);
 };
 
-test('o placar põe a decisão no assunto dela, no alto, e não inventa ritmo sem medição', () => {
+test('o acompanhamento põe a decisão no alto e não inventa ritmo sem medição', () => {
   placar(
     [
       linha({}),
@@ -288,13 +288,13 @@ test('o placar põe a decisão no assunto dela, no alto, e não inventa ritmo se
       },
     ]
   );
-  const linhas = screen.getAllByRole('listitem');
-  expect(linhas[0].textContent).toContain('Trânsito');
-  expect(within(linhas[0]).getByRole('button', { name: 'Decidir sobre Trânsito' })).toBeTruthy();
-  expect(within(linhas[0]).getByText('0,4')).toBeTruthy();
-  expect(within(linhas[0]).getByLabelText('Mês a mês. jan: sem medição')).toBeTruthy();
-  expect(linhas[2].textContent).toContain('Sem dado');
-  expect(within(linhas[2]).getByLabelText('Caminho até o alvo: sem dado')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Decidir sobre Trânsito' })).toBeTruthy();
+  expect(screen.getByText('Trânsito: a Pasta respondeu')).toBeTruthy();
+  const [, esgoto, transito] = screen.getAllByRole('listitem');
+  expect(within(transito).getByText('0,4')).toBeTruthy();
+  expect(within(transito).getByLabelText('Mês a mês. jan: sem medição')).toBeTruthy();
+  expect(esgoto.textContent).toContain('Sem dado');
+  expect(within(esgoto).getByLabelText('Caminho até o alvo: sem dado')).toBeTruthy();
 });
 
 test('o pedido de ajuste da Pasta conta como decisão e leva à meta, sem dizer que falta o dado', () => {
@@ -315,11 +315,12 @@ test('o pedido de ajuste da Pasta conta como decisão e leva à meta, sem dizer 
   });
   const quadro = [linha({ id: 'z', nome: 'Outro' }), linha({ ...semNumero, situacao: 'SEM_CONFIRMACAO' })];
   placar(quadro, [], implantacao, onAbrir);
-  expect(screen.getByText('decisão espera por você').parentElement?.textContent).toContain('1');
-  const primeira = screen.getAllByRole('listitem')[0];
-  expect(primeira.textContent).toContain('A Pasta pediu ajuste na meta: “O prazo é curto.”');
-  expect(primeira.textContent).toContain('Proposta: de 66% para 75%');
-  expect(primeira.textContent).not.toContain('sem dado');
+  expect(screen.getByText('Creche: a Pasta pediu ajuste na meta')).toBeTruthy();
+  expect(screen.getByText(/O prazo é curto\./)).toBeTruthy();
+  const creche = screen.getAllByRole('listitem')[1];
+  expect(creche.textContent).toContain('Ponto de partida66%');
+  expect(creche.textContent).toContain('Alvo proposto75%');
+  expect(creche.textContent).not.toContain('confirmada pela Pasta');
   clicar('Rever a meta de Creche');
   expect(onAbrir).toHaveBeenCalled();
 

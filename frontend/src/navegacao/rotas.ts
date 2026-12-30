@@ -58,7 +58,7 @@ interface PastaNaRota {
 }
 
 export type Rota =
-  | ({ secao: 'prefeita'; indice?: IndiceHomeId; implantacao?: boolean } & PastaNaRota)
+  | ({ secao: 'prefeita'; indice?: IndiceHomeId; implantacao?: boolean; acompanhamento?: boolean } & PastaNaRota)
   | ({ secao: 'ouvidoria' } & PastaNaRota)
   // `filtro` é a Pasta escolhida na lista de metas; `pasta` é a página da Pasta; `meta`, a da meta.
   | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string; meta?: string } & PastaNaRota)
@@ -125,6 +125,8 @@ export function lerEndereco(endereco: string): Rota | null {
       return { secao: 'prefeita' };
     case 'implantacao':
       return partes.length === 1 ? { secao: 'prefeita', implantacao: true } : null;
+    case 'acompanhamento':
+      return partes.length === 1 ? { secao: 'prefeita', acompanhamento: true } : null;
     case 'prefeita':
       return segundo === 'pastas' && partes.length === 3
         ? comPasta({ secao: 'prefeita' as const }, terceiro)
@@ -201,6 +203,7 @@ export function montarEndereco(rota: Rota): string {
         return comBusca(`${antes}/pastas/${rota.pasta}`, 'aba', rota.abaPasta);
       }
       if (rota.indice) return `/indices/${rota.indice}`;
+      if (rota.acompanhamento) return '/acompanhamento';
       return rota.implantacao ? '/implantacao' : '/';
     }
     case 'ouvidoria':

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Sparkles, Star } from 'lucide-react';
-import { useAcompanhamento } from '../../data/acompanhamentoStore';
 import {
   COR_SITUACAO,
   ROTULO_SITUACAO,
@@ -13,7 +12,6 @@ import { numerosDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita'
 import { EtiquetaOrigem } from '../dados/EtiquetaOrigem';
 import { NumeroRotulado } from '../dados/NumeroRotulado';
 import { ImpactoNoCidadao } from '../implantacao/ImpactoNoCidadao';
-import { Placar } from './Placar';
 import { ReguaCidades } from './ReguaCidades';
 import { TituloDaParte } from './TituloDaParte';
 import { CARTAO, LINK, TITULO } from './estilos';
@@ -179,26 +177,10 @@ const PontosPrincipais: React.FC<{
   );
 };
 
-/** Uma lista só: os cinco piores, com o que foi escolhido, ou, com o acompanhamento, o placar. */
-export const Prioridades: React.FC<{
-  onAbrir: () => void;
-  onSelectPasta?: (sigla: string) => void;
-}> = ({ onAbrir, onSelectPasta }) => {
+/** Os cinco piores, com a marca no que foi escolhido. A medição de cada meta fica em Acompanhamento. */
+export const Prioridades: React.FC<{ onAbrir: () => void }> = ({ onAbrir }) => {
   const { implantacao, leitura } = useImplantacao();
-  const acompanhamento = useAcompanhamento();
   const ano = anoImplantacao();
-
-  if (acompanhamento?.resumo) {
-    return (
-      <Placar
-        acompanhamento={acompanhamento}
-        resumo={acompanhamento.resumo}
-        implantacao={implantacao}
-        onAbrir={onAbrir}
-        onSelectPasta={onSelectPasta}
-      />
-    );
-  }
 
   if (!implantacao) {
     return (

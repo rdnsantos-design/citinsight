@@ -1,6 +1,6 @@
 # Design system do CitInsight
 
-Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. Telas já trocadas: **Visão da Prefeita** (seção 10), **Escolha das prioridades** (seção 11) e **Definição de Metas** (seção 12). O Acompanhamento ainda segue o visual anterior.
+Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. Telas já trocadas: **Visão da Prefeita** (seção 10), **Escolha das prioridades** (seção 11) e **Definição de Metas** (seção 12) e **Acompanhamento** (seção 13): as quatro do desenho.
 
 ## 1. De onde veio cada coisa
 
@@ -152,7 +152,7 @@ A decidir antes de trocar cada página:
 6. **"Atrás das pares"** deve ser "Atrás das cidades parecidas", como no resto da tela.
 7. **Celular.** O HTML se adapta ao celular, mas sem o menu do sistema.
 8. **Critério e colegiado.** O desenho da escolha não traz o acordo sobre o critério, "Não agora" nem "Discutir no colegiado". Os três foram mantidos.
-9. **Depois de salvar.** Resolvido em 30/12/2026, por decisão de Rodrigo: como no desenho, os cinco assuntos continuam na abertura, com a marca "Prioridade". Escolha fora dos cinco fica em "Outras prioridades escolhidas". Com o primeiro resumo do acompanhamento, o placar toma o lugar da lista.
+9. **Depois de salvar.** Resolvido em 30/12/2026, por decisão de Rodrigo: como no desenho, os cinco assuntos continuam na abertura, com a marca "Prioridade". Escolha fora dos cinco fica em "Outras prioridades escolhidas". A medição de cada meta fica na tela Acompanhamento (seção 13).
 10. **Tratamento.** O desenho usa "a senhora"; o sistema usa "você".
 
 ## 10. Visão da Prefeita: como o desenho foi aplicado
@@ -180,3 +180,11 @@ A decidir antes de trocar cada página:
 - **O rascunho não grava nada.** "Revisar e criar a meta" abre o formulário único de meta, já preenchido; "Escrever a meta" abre o mesmo formulário em branco. O desenho grava direto da tela.
 - Mantido do sistema: situação de cada meta, pedido de ajuste da Pasta, o que mudou depois do envio, "Como será medido", envio de todas as metas prontas de uma vez, dado congelado.
 - **Diferente do desenho:** o prazo já vem no fim do ano do ciclo, e não em 2028; a espera não mostra barra de avanço, porque o sistema não sabe quanto falta.
+
+## 13. Acompanhamento: como o desenho foi aplicado
+
+- Endereço: `/acompanhamento`, no menu de Gestão (`views/AcompanhamentoView.tsx` e `components/acompanhamento/PainelAcompanhamento.tsx`). O placar que ficava na Visão da Prefeita veio para cá; a abertura mostra quantas decisões esperam e leva à tela.
+- Do desenho: as duas abas, a faixa de simulação, o aviso de que nada sai por e-mail, "Precisa da sua decisão" no alto e um cartão por meta, com partida, alvo, última medição, situação e "Pedir medição".
+- **Ver exemplo simulado** usa `data/acompanhamentoSimulado.ts`: alvos, medições e respostas inventados, sempre sob a faixa de simulação. Os botões ficam desligados e nada disso vai para a IA ou para outra tela.
+- Mantido do sistema, embaixo de cada meta: caminho até o alvo, mês a mês e ritmo. No fim, o que a IA fez e o que foi para o colegiado.
+- **Diferente do desenho:** "confirmada pela Pasta" no lugar de "meta aprovada", porque quem confirma é a Pasta; "Pedir medição" abre a cobrança já escrita, para rever antes de enviar, e fica desligado se já há pedido aberto; sem as quatro caixas de contagem do placar anterior, que repetiam os cartões.

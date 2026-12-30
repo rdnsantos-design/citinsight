@@ -4,6 +4,7 @@ import { lerEndereco, montarEndereco, type Rota } from '../navegacao/rotas';
 const ENDERECOS: [string, Rota][] = [
   ['/', { secao: 'prefeita' }],
   ['/implantacao', { secao: 'prefeita', implantacao: true }],
+  ['/acompanhamento', { secao: 'prefeita', acompanhamento: true }],
   ['/indices/clp-2026', { secao: 'prefeita', indice: 'clp-2026' }],
   ['/indices/clp-2026/pastas/SED', { secao: 'prefeita', indice: 'clp-2026', pasta: 'SED' }],
   ['/prefeita/pastas/SES?aba=metas', { secao: 'prefeita', pasta: 'SES', abaPasta: 'metas' }],

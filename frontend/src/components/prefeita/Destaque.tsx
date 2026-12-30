@@ -4,6 +4,7 @@ import { useAcompanhamento } from '../../data/acompanhamentoStore';
 import { formatarDia } from '../../data/cobrancasStore';
 import { anoImplantacao, useImplantacao } from '../../data/implantacaoStore';
 import type { PosicaoIndice } from '../../data/indicesCatalogoHome';
+import { decisoesDaPrefeita } from '../../utils/prioridadesDaPrefeita';
 import { EtiquetaOrigem } from '../dados/EtiquetaOrigem';
 
 const Bloco: React.FC<{
@@ -48,15 +49,32 @@ const Bloco: React.FC<{
 /** O que falta para o ano começar a valer: escolher as prioridades ou terminar a implantação. */
 export const Destaque: React.FC<{
   onAbrirImplantacao: () => void;
+  onAbrirAcompanhamento: () => void;
   /** Lugar da cidade no ranking do CLP. null: cidade fora do ranking. */
   posicao: PosicaoIndice | null;
-}> = ({ onAbrirImplantacao, posicao }) => {
+}> = ({ onAbrirImplantacao, onAbrirAcompanhamento, posicao }) => {
   const { implantacao, leitura } = useImplantacao();
   const acompanhamento = useAcompanhamento();
   const ano = anoImplantacao();
 
-  // Com o primeiro resumo, as decisões passam para o placar.
-  if (acompanhamento?.resumo) return null;
+  if (acompanhamento?.resumo) {
+    const { cobrancas, ajustes } = decisoesDaPrefeita(acompanhamento, implantacao);
+    const total = cobrancas.length + ajustes.length;
+    return (
+      <Bloco
+        posicao={posicao}
+        titulo={
+          total === 0
+            ? 'Nenhuma decisão espera por você'
+            : total === 1
+              ? '1 decisão espera por você'
+              : `${total} decisões esperam por você`
+        }
+        texto={`Resumo de ${formatarDia(acompanhamento.resumo.data)}. O próximo chega em ${formatarDia(acompanhamento.proximoResumo)}, às 8h.`}
+        acao={{ rotulo: total > 0 ? 'Decidir' : 'Ver o acompanhamento', aoClicar: onAbrirAcompanhamento }}
+      />
+    );
+  }
   if (leitura !== 'atualizada' || !implantacao) return null;
   if (implantacao.ativadaEm) {
     return (
@@ -68,7 +86,7 @@ export const Destaque: React.FC<{
             ? `A IA já acompanha as metas confirmadas. O primeiro resumo chega em ${formatarDia(acompanhamento.proximoResumo)}, às 8h.`
             : 'As prioridades e as regras de cobrança já foram definidas.'
         }
-        acao={{ rotulo: 'Rever', aoClicar: onAbrirImplantacao }}
+        acao={{ rotulo: 'Ver o acompanhamento', aoClicar: onAbrirAcompanhamento }}
       />
     );
   }

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 const TELAS = [
   '/',
   '/implantacao',
+  '/acompanhamento',
   '/indices/ips-2026',
   '/indices/csc-2026',
   '/indices/iegm-2024',
