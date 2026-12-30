@@ -243,7 +243,14 @@ class TestImplantacao(BaseMetasTeste):
     def test_toda_candidata_diz_por_que_entrou_ou_nao_na_sugestao(self) -> None:
         for c in listar_candidatas("2027").values():
             self.assertTrue(c["motivoSugestao"], c["id"])
-            self.assertEqual(c["sugerida"], c["motivoSugestao"].startswith("Está entre as cinco"))
+            self.assertEqual(c["sugerida"], c["motivoSugestao"].startswith("Está entre as maiores"))
+
+    def test_sugestao_conta_o_assunto_de_nota_maior_que_ficou_de_fora(self) -> None:
+        candidatas = listar_candidatas("2027")
+        creche = candidatas["sed-fila-creche"]
+        integral = next(c for c in candidatas.values() if "tempo integral - Ensino fund" in c["nome"])
+        self.assertGreater(integral["nota"]["valor"], creche["nota"]["valor"])
+        self.assertIn(integral["nome"], creche["motivoSugestao"])
 
     def test_recusa_desconhecida_repetida_e_sem_codigo(self) -> None:
         item = {"id": "sed-fila-creche"}
