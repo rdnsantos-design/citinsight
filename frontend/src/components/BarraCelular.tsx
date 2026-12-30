@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { LinkInterno } from '../navegacao/LinkInterno';
-import { BASE_COMUM, MODULOS, type ModuloId } from '../navegacao/modulos';
+import { CONSULTAR, MODULOS, SOBRE_OS_DADOS, type ModuloId } from '../navegacao/modulos';
 import { SeletorCidade } from './SeletorCidade';
 import { ItensMenu } from './Sidebar';
 import { BotaoApresentacao } from './apresentacao/ModoApresentacao';
@@ -12,7 +12,7 @@ const estilo = (ativo: boolean) =>
     ativo ? 'font-semibold text-teal-700' : 'font-medium text-slate-600'
   }`;
 
-/** O resto do menu do módulo, a base comum e a cidade. */
+/** O resto do menu do módulo, o que serve aos três módulos e a cidade. */
 const FolhaMais: React.FC<{ modulo: ModuloId; ativo: string | null; onFechar: () => void }> = ({
   modulo,
   ativo,
@@ -49,10 +49,14 @@ const FolhaMais: React.FC<{ modulo: ModuloId; ativo: string | null; onFechar: ()
           <ItensMenu titulo={MODULOS[modulo].nome} itens={resto} ativo={ativo} onEscolher={onFechar} />
         )}
         <div className={resto.length > 0 ? 'border-t border-slate-200 pt-4' : undefined}>
+          <ItensMenu titulo="Consultar" itens={CONSULTAR} ativo={ativo} onEscolher={onFechar} />
+        </div>
+        <div className="border-t border-slate-200 pt-4">
           <ItensMenu
-            titulo="Base dos três módulos"
-            itens={BASE_COMUM}
+            titulo="Sobre os dados"
+            itens={SOBRE_OS_DADOS}
             ativo={ativo}
+            discreto
             onEscolher={onFechar}
           />
         </div>

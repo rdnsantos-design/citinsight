@@ -7,19 +7,19 @@ import * as cobrancas from '../components/cobrancas/PainelCobrancas';
 afterEach(() => vi.restoreAllMocks());
 
 const parte = (nome: string) => within(screen.getByRole('navigation', { name: nome }));
-const BASE = 'Base dos três módulos';
 
 test.each([
   ['Gestão', 'Gestão', 'Visão da Prefeita'],
+  ['Gestão', 'Gestão', 'Prioridades do ano'],
   ['Gestão', 'Gestão', 'Pastas e metas'],
   ['Gestão', 'Gestão', 'Colegiado'],
   ['Arrecadação', 'Arrecadação', 'Oportunidades'],
   ['Arrecadação', 'Arrecadação', 'Fontes e qualidade'],
   ['Cidadão', 'Cidadão', 'Serviços'],
   ['Cidadão', 'Cidadão', 'Ouvidoria'],
-  ['Arrecadação', BASE, 'Índices'],
-  ['Gestão', BASE, 'Comparar cidades'],
-  ['Cidadão', BASE, 'Status do banco'],
+  ['Arrecadação', 'Consultar', 'Índices'],
+  ['Gestão', 'Consultar', 'Comparar cidades'],
+  ['Cidadão', 'Sobre os dados', 'Status do banco'],
 ])('em %s, %s: %s abre mesmo com o servidor fora do ar', async (modulo, menu, nome) => {
   render(<App />);
   fireEvent.click(parte('Módulos').getByText(modulo));

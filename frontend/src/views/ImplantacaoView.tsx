@@ -291,6 +291,7 @@ export const ImplantacaoView: React.FC<{ onVoltar: () => void }> = ({ onVoltar }
     return (
       <div className="space-y-4">
         {voltar}
+        <h1 className="text-3xl font-extrabold text-marinho">Prioridades do ano</h1>
         <p role="status" className="text-sm text-slate-700">
           {leitura === 'indisponivel'
             ? 'Não foi possível ler a implantação. '

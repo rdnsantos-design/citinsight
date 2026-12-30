@@ -7,6 +7,7 @@ import {
   ChartNoAxesColumn,
   Database,
   FileCheck,
+  Flag,
   HeartHandshake,
   House,
   Landmark,
@@ -77,6 +78,13 @@ export const MODULOS: Record<ModuloId, Modulo> = {
     inicio: { secao: 'prefeita' },
     menu: [
       daSecao('prefeita', 'Visão da Prefeita', House, 'Prefeita'),
+      {
+        id: 'prioridades',
+        nome: 'Prioridades do ano',
+        atalho: 'Prioridades',
+        icone: Flag,
+        para: { secao: 'prefeita', implantacao: true },
+      },
       daSecao('pastas', 'Pastas e metas', Building2, 'Pastas'),
       daSecao('colegiado', 'Colegiado', Users, 'Colegiado'),
     ],
@@ -113,15 +121,20 @@ export const MODULOS: Record<ModuloId, Modulo> = {
 export const IDS_MODULOS = Object.keys(MODULOS) as ModuloId[];
 
 /** Servem aos três módulos: abrir uma delas não tira a pessoa do módulo em que está. */
-export const BASE_COMUM: ItemMenu[] = [
+export const CONSULTAR: ItemMenu[] = [
   daSecao('indices', 'Índices', ChartNoAxesColumn),
   daSecao('benchmarking', 'Comparar cidades', Scale),
+];
+/** De quem cuida do sistema: também nos três módulos, no pé do menu. */
+export const SOBRE_OS_DADOS: ItemMenu[] = [
   daSecao('banco', 'Status do banco', Database),
   daSecao('tecnico', 'Dados e ajustes', SlidersHorizontal),
 ];
 
 export const nomeDaSecao = (secao: NavSection): string =>
-  [...Object.values(MODULOS).flatMap((m) => m.menu), ...BASE_COMUM].find((i) => i.id === secao)?.nome ??
+  [...Object.values(MODULOS).flatMap((m) => m.menu), ...CONSULTAR, ...SOBRE_OS_DADOS].find(
+    (i) => i.id === secao
+  )?.nome ??
   MODULOS.arrecadacao.nome;
 
 /** Módulo da tela, ou null quando ela serve aos três. */
@@ -153,5 +166,6 @@ export function itemDaRota(rota: Rota | null, ehJoinville: boolean): string | nu
   if (rota.secao === 'arrecadacao') return abaDaArrecadacao(rota, ehJoinville);
   if (rota.secao === 'cidadao' && rota.aba) return `cidadao-${rota.aba}`;
   if (rota.secao === 'ouvidoria' && rota.pasta) return 'pastas';
+  if (rota.secao === 'prefeita' && rota.implantacao) return 'prioridades';
   return rota.secao;
 }
