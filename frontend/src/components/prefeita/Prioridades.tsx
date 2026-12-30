@@ -7,8 +7,8 @@ import {
   anoImplantacao,
   useImplantacao,
 } from '../../data/implantacaoStore';
-import type { CandidataPrioridade } from '../../services/metasApi';
-import { cincoPiores, tituloDosPiores } from '../../utils/assuntosDaPrefeita';
+import type { CandidataPrioridade, PrioridadeImplantacao } from '../../services/metasApi';
+import { TOTAL_PRIORIDADES, cincoPiores, tituloDosPiores } from '../../utils/assuntosDaPrefeita';
 import { numerosDoTema, posicaoDoTema } from '../../utils/prioridadesDaPrefeita';
 import { EtiquetaOrigem } from '../dados/EtiquetaOrigem';
 import { NumeroRotulado } from '../dados/NumeroRotulado';
@@ -16,30 +16,49 @@ import { ImpactoNoCidadao } from '../implantacao/ImpactoNoCidadao';
 import { Placar } from './Placar';
 import { ReguaCidades } from './ReguaCidades';
 import { TituloDaParte } from './TituloDaParte';
-import { CARTAO, LINK, SIGLA, TITULO } from './estilos';
+import { CARTAO, LINK, TITULO } from './estilos';
 
 const PEDIR_A_IA =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-petroleo px-4 text-sm font-semibold text-petroleo hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroleo max-sm:w-full';
-const SELO = 'inline-block px-2.5 py-1 text-xs font-semibold rounded-md border text-center';
+const SELO = 'inline-block px-2.5 py-1 text-xs font-semibold rounded-md border';
 const LISTA = 'divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white';
 
 const Ponto: React.FC<{
   tema: CandidataPrioridade;
-  /** Lugar entre os cinco piores. null: veio da sugestão da IA. */
+  /** Lugar entre os cinco piores. null: veio da sugestão da IA ou da escolha da prefeita. */
   ordem: number | null;
-  comSugestao: boolean;
-}> = ({ tema, ordem, comSugestao }) => {
+  comSugestao?: boolean;
+  /** Em que pé está a meta, quando o assunto já é prioridade. */
+  situacao?: PrioridadeImplantacao['situacao'];
+}> = ({ tema, ordem, comSugestao = false, situacao }) => {
   const { posicao, total } = posicaoDoTema(tema);
   const numeros = numerosDoTema(tema);
   const atras = posicao !== null && total !== null && posicao > Math.ceil(total / 2);
   const ano = numeros?.ano ?? 'ano não informado';
   return (
-    <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-l-4 border-l-transparent p-4 sm:p-5 xl:grid-cols-[2rem_minmax(0,1fr)_8rem_10rem_11rem] xl:items-center">
+    <li
+      className={`grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-l-4 p-4 sm:p-5 xl:grid-cols-[2rem_minmax(0,1fr)_8rem_10rem_11rem] xl:items-center ${
+        situacao ? 'border-l-amber-500 bg-amber-50' : 'border-l-transparent'
+      }`}
+    >
       <span className="text-2xl leading-7 font-extrabold text-slate-300 tabular-nums" aria-hidden="true">
-        {ordem ?? <Sparkles className="h-6 w-6 text-petroleo" />}
+        {ordem ??
+          (situacao ? (
+            <Star className="h-6 w-6 fill-current text-amber-500" />
+          ) : (
+            <Sparkles className="h-6 w-6 text-petroleo" />
+          ))}
       </span>
       <div className="min-w-0">
-        <h3 className="text-base font-bold text-marinho">{tema.nome}</h3>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h3 className="text-base font-bold text-marinho">{tema.nome}</h3>
+          {situacao && (
+            <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
+              <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+              Prioridade
+            </span>
+          )}
+        </div>
         <div className="mb-2 space-y-0.5 text-xs leading-relaxed text-slate-600">
           <ImpactoNoCidadao nota={tema.nota} antes={`${tema.pastaSigla} · `} />
           {numeros?.medida && <p>{numeros.medida}</p>}
@@ -48,6 +67,9 @@ const Ponto: React.FC<{
           {numeros && <EtiquetaOrigem origem="publicos" borda />}
           {tema.nota?.classe && <EtiquetaOrigem origem="hipotese" borda />}
         </p>
+        {situacao && (
+          <p className={`${SELO} mt-2 ${COR_SITUACAO[situacao]}`}>Meta: {ROTULO_SITUACAO[situacao].toLowerCase()}</p>
+        )}
         {comSugestao && (
           <p className="mt-2 text-sm font-semibold text-petroleo">
             {tema.sugerida ? 'A IA sugere como prioridade' : 'A IA não sugere agora'}
@@ -81,43 +103,83 @@ const Ponto: React.FC<{
   );
 };
 
-/** Antes da escolha: os fatos primeiro. A sugestão da IA só aparece quando a prefeita pede. */
-const PontosPrincipais: React.FC<{ candidatas: CandidataPrioridade[] }> = ({ candidatas }) => {
-  const [comSugestao, setComSugestao] = useState(false);
+/**
+ * Os cinco piores, antes e depois da escolha: a prefeita segue vendo o problema ao lado do que escolheu.
+ * A sugestão da IA só aparece antes da escolha, e quando ela pede.
+ */
+const PontosPrincipais: React.FC<{
+  candidatas: CandidataPrioridade[];
+  prioridades: PrioridadeImplantacao[];
+  onAbrir: () => void;
+}> = ({ candidatas, prioridades, onAbrir }) => {
+  const [pediuSugestao, setPediuSugestao] = useState(false);
+  const escolheu = prioridades.length > 0;
+  const comSugestao = pediuSugestao && !escolheu;
   const principais = cincoPiores(candidatas);
+  const situacaoDe = (id: string) => prioridades.find((p) => p.id === id)?.situacao;
+  const foraDosCinco = candidatas.filter((c) => situacaoDe(c.id) && !principais.includes(c));
   const outras = candidatas.filter((c) => c.sugerida && !principais.includes(c));
   return (
     <section className="space-y-4">
       <TituloDaParte
         titulo={tituloDosPiores(principais.length)}
         subtitulo="Comparação com cidades do mesmo porte, no que a Prefeitura controla."
-      />
+      >
+        {escolheu && (
+          <>
+            <p className="text-sm font-semibold text-marinho">
+              {prioridades.length} de {TOTAL_PRIORIDADES} prioridades escolhidas
+            </p>
+            <button type="button" onClick={onAbrir} className={LINK}>
+              Rever as escolhas
+            </button>
+          </>
+        )}
+      </TituloDaParte>
       <ul className={LISTA}>
         {principais.map((tema, i) => (
-          <Ponto key={tema.id} tema={tema} ordem={i + 1} comSugestao={comSugestao} />
+          <Ponto
+            key={tema.id}
+            tema={tema}
+            ordem={i + 1}
+            comSugestao={comSugestao}
+            situacao={situacaoDe(tema.id)}
+          />
         ))}
         {comSugestao && outras.map((tema) => <Ponto key={tema.id} tema={tema} ordem={null} comSugestao />)}
       </ul>
+      {foraDosCinco.length > 0 && (
+        <>
+          <h3 className="text-base font-bold text-marinho">Outras prioridades escolhidas</h3>
+          <ul className={LISTA}>
+            {foraDosCinco.map((tema) => (
+              <Ponto key={tema.id} tema={tema} ordem={null} situacao={situacaoDe(tema.id)} />
+            ))}
+          </ul>
+        </>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p className="max-w-2xl text-xs leading-relaxed text-slate-600">
           Na régua, laranja é Joinville e verde é a cidade do meio. “Hipótese” é o impacto para o cidadão,
           ainda sem pesquisa que o confirme.
         </p>
-        <button
-          type="button"
-          aria-pressed={comSugestao}
-          onClick={() => setComSugestao((v) => !v)}
-          className={PEDIR_A_IA}
-        >
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
-          {comSugestao ? 'Esconder a sugestão da IA' : 'Ver a sugestão da IA'}
-        </button>
+        {!escolheu && (
+          <button
+            type="button"
+            aria-pressed={comSugestao}
+            onClick={() => setPediuSugestao((v) => !v)}
+            className={PEDIR_A_IA}
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            {comSugestao ? 'Esconder a sugestão da IA' : 'Ver a sugestão da IA'}
+          </button>
+        )}
       </div>
     </section>
   );
 };
 
-/** Uma lista só: os pontos principais, as escolhidas ou, com o acompanhamento, o placar delas. */
+/** Uma lista só: os cinco piores, com o que foi escolhido, ou, com o acompanhamento, o placar. */
 export const Prioridades: React.FC<{
   onAbrir: () => void;
   onSelectPasta?: (sigla: string) => void;
@@ -151,35 +213,11 @@ export const Prioridades: React.FC<{
     );
   }
 
-  const { prioridades, candidatas } = implantacao;
-  if (prioridades.length > 0) {
-    return (
-      <section className="space-y-4">
-        <TituloDaParte titulo={`Suas prioridades de ${ano}`}>
-          <button type="button" onClick={onAbrir} className={LINK}>
-            Rever as escolhas
-          </button>
-        </TituloDaParte>
-        <ul className={LISTA}>
-          {prioridades.map((p) => {
-            const tema = candidatas.find((c) => c.id === p.id);
-            return (
-              <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-amber-500 bg-amber-50 px-4 py-4 sm:px-5">
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-bold text-marinho">
-                  {tema?.nome ?? p.id} <span className={SIGLA}>{tema?.pastaSigla}</span>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
-                    <Star className="h-3 w-3 fill-current" aria-hidden="true" />
-                    Prioridade
-                  </span>
-                </span>
-                <span className={`${SELO} ${COR_SITUACAO[p.situacao]}`}>{ROTULO_SITUACAO[p.situacao]}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    );
-  }
-
-  return <PontosPrincipais candidatas={candidatas} />;
+  return (
+    <PontosPrincipais
+      candidatas={implantacao.candidatas}
+      prioridades={implantacao.prioridades}
+      onAbrir={onAbrir}
+    />
+  );
 };

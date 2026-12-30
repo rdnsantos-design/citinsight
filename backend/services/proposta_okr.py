@@ -286,7 +286,7 @@ def propor_okr(pasta_sigla: str, indicador_id: str, ciclo: str) -> dict[str, Any
     texto = _chamar_ia(material, ciclo, pasta_sigla)
     if texto is None:
         raise PropostaIndisponivel(
-            "A IA não respondeu agora. Tente mais tarde ou escreva o OKR à mão."
+            "A IA não respondeu agora. Tente mais tarde ou escreva a meta à mão."
         )
     try:
         resposta = _RespostaIA.model_validate_json(texto)
