@@ -1,6 +1,6 @@
 # Design system do CitInsight
 
-Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. Telas já trocadas: **Visão da Prefeita** (seção 10) e **Escolha das prioridades** (seção 11). As outras ainda seguem o visual anterior.
+Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. Telas já trocadas: **Visão da Prefeita** (seção 10), **Escolha das prioridades** (seção 11) e **Definição de Metas** (seção 12). O Acompanhamento ainda segue o visual anterior.
 
 ## 1. De onde veio cada coisa
 
@@ -152,7 +152,7 @@ A decidir antes de trocar cada página:
 6. **"Atrás das pares"** deve ser "Atrás das cidades parecidas", como no resto da tela.
 7. **Celular.** O HTML se adapta ao celular, mas sem o menu do sistema.
 8. **Critério e colegiado.** O desenho da escolha não traz o acordo sobre o critério, "Não agora" nem "Discutir no colegiado". Os três foram mantidos.
-9. **Depois de salvar.** No desenho, os cinco assuntos continuam na abertura, com a marca "Prioridade". No sistema, a abertura passa a mostrar só os escolhidos.
+9. **Depois de salvar.** Resolvido em 30/12/2026, por decisão de Rodrigo: como no desenho, os cinco assuntos continuam na abertura, com a marca "Prioridade". Escolha fora dos cinco fica em "Outras prioridades escolhidas". Com o primeiro resumo do acompanhamento, o placar toma o lugar da lista.
 10. **Tratamento.** O desenho usa "a senhora"; o sistema usa "você".
 
 ## 10. Visão da Prefeita: como o desenho foi aplicado
@@ -166,9 +166,17 @@ A decidir antes de trocar cada página:
 
 ## 11. Escolha das prioridades: como o desenho foi aplicado
 
-- Endereço: `/implantacao`, primeiro dos três passos. Os outros dois ganharam só as cores, a letra e o título novos.
+- Endereço: `/implantacao`, primeiro dos três passos. O terceiro ganhou só as cores, a letra e o título novos.
 - Do desenho: cartão com caixa de marcar e os números lado a lado, os cinco assuntos sempre visíveis, "Suas prioridades" fixo à direita, "Quer uma segunda opinião?" e a revisão antes de salvar.
 - **A gravação só acontece em "Confirmar e continuar".** Antes, "Continuar para as metas" gravava direto.
 - "Quer uma segunda opinião?" mostra a lista que o servidor já calcula, sem espera simulada. A opinião sobre um assunto só fica em *Ver mais*.
 - Mantido do sistema: acordo sobre o critério, impacto para o cidadão com o motivo, posição e régua, seis ordens, todos os filtros (três deles em *Mais filtros*), "Não agora", "Discutir no colegiado", dado congelado que não pode ser marcado e o limite de cinco.
 - *Proposta* para celular: a lista escolhida vem antes dos assuntos, com o botão de salvar também no fim; a opinião da IA fica por último.
+
+## 12. Definição de Metas: como o desenho foi aplicado
+
+- Endereço: `/implantacao`, segundo passo (`components/implantacao/PassoMetas.tsx`). Só aparecem as prioridades escolhidas.
+- Do desenho: lista à esquerda (`22rem`, borda petróleo de 2 px no aberto), painel à direita com hoje, cidade do meio e prazo em três caixas (`bg-fundo rounded-xl p-4`), rascunho da IA com a etiqueta violeta, espera e falha da IA.
+- **O rascunho não grava nada.** "Revisar e criar a meta" abre o formulário único de meta, já preenchido; "Escrever a meta" abre o mesmo formulário em branco. O desenho grava direto da tela.
+- Mantido do sistema: situação de cada meta, pedido de ajuste da Pasta, o que mudou depois do envio, "Como será medido", envio de todas as metas prontas de uma vez, dado congelado.
+- **Diferente do desenho:** o prazo já vem no fim do ano do ciclo, e não em 2028; a espera não mostra barra de avanço, porque o sistema não sabe quanto falta.

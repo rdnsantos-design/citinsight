@@ -163,6 +163,7 @@ export function prioridadesParaIa(
   if (!implantacao) return null;
 
   const { prioridades, candidatas } = implantacao;
+  const piores = cincoPiores(candidatas);
   if (prioridades.length > 0) {
     return {
       titulo: `Prioridades de ${anoImplantacao()} escolhidas pela prefeita`,
@@ -170,6 +171,12 @@ export function prioridadesParaIa(
         implantacao.ativadaEm
           ? 'As prioridades já estão valendo.'
           : 'Falta concluir as metas e as regras de cobrança.'
+      }${
+        piores.length
+          ? ` A tela mostra também os cinco piores, só pela posição entre as cidades do mesmo porte, e nem todos são prioridade: ${piores
+              .map((c) => `${c.nome} (Pasta ${c.pastaSigla})`)
+              .join('; ')}.`
+          : ''
       }${paraOColegiado(implantacao, null)}`,
       itens: prioridades.map((p) => {
         const tema = candidatas.find((c) => c.id === p.id);
@@ -179,7 +186,6 @@ export function prioridadesParaIa(
   }
   const sugeridas = candidatas.filter((c) => c.sugerida);
   if (sugeridas.length === 0) return null;
-  const piores = cincoPiores(candidatas);
   return {
     titulo: `Prioridades sugeridas para ${anoImplantacao()}`,
     situacao: `São sugestões do sistema. A prefeita ainda não escolheu as prioridades de ${anoImplantacao()}: escolher é o primeiro passo dela.${

@@ -47,6 +47,34 @@ test('cada assunto traz o número com o ano, e a cidade do meio sem número diz 
   expect(within(boa).getByText('34,3%').className).not.toContain('rose');
 });
 
+test('depois da escolha, os cinco piores continuam, com a marca no que é prioridade', () => {
+  comImplantacao({
+    candidatas: [tema('Obesidade', 32), comMeio, tema('Creche', 5)],
+    prioridades: [{ id: 'Obesidade', situacao: 'INCOMPLETA' }, { id: 'Creche', situacao: 'CONFIRMADA' }],
+  });
+  const abrir = vi.fn();
+  render(<Prioridades onAbrir={abrir} />);
+  const linhas = screen.getAllByRole('listitem');
+  expect(linhas.map((l) => l.textContent?.includes('Prioridade'))).toEqual([true, false, true]);
+  expect(linhas[0].textContent).toContain('Meta: incompleta');
+  expect(screen.getByText('2 de 5 prioridades escolhidas')).toBeTruthy();
+  // Feita a escolha, a IA não sugere outra.
+  expect(screen.queryByRole('button', { name: 'Ver a sugestão da IA' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Rever as escolhas' }));
+  expect(abrir).toHaveBeenCalledOnce();
+});
+
+test('escolha fora dos cinco piores aparece em lista própria', () => {
+  comImplantacao({
+    candidatas: [30, 29, 28, 27, 26, 3].map((n) => tema(`P${n}`, n)),
+    prioridades: [{ id: 'P3', situacao: 'PRONTA' }],
+  });
+  render(<Prioridades onAbrir={vi.fn()} />);
+  expect(screen.getByText('Outras prioridades escolhidas')).toBeTruthy();
+  expect(screen.getAllByRole('listitem')).toHaveLength(6);
+  expect(screen.getAllByRole('listitem')[5].textContent).toContain('P3Prioridade');
+});
+
 test('a abertura mostra o lugar no ranking e o passo do ano; cidade sem posição não ganha uma', () => {
   comImplantacao({});
   const abrir = vi.fn();
