@@ -21,6 +21,7 @@ import {
   SlidersHorizontal,
   TrendingUp,
   Users,
+  Vote,
 } from 'lucide-react';
 import type { AbaArrecadacao, AbaCidadao, NavSection, Rota } from './rotas';
 
@@ -121,6 +122,7 @@ export const MODULOS: Record<ModuloId, Modulo> = {
       daSecao('cidadao', 'Serviços', HeartHandshake, 'Serviços'),
       doCidadao('indicadores', 'O que tem indicador', ListChecks),
       doCidadao('catalogo', 'Catálogo de serviços', BookOpenText, 'Catálogo'),
+      doCidadao('percepcao', 'Percepção da população', Vote, 'Percepção'),
       daSecao('ouvidoria', 'Ouvidoria', MessageSquareText, 'Ouvidoria'),
     ],
   },

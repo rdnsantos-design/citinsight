@@ -79,6 +79,9 @@ const CidadaoCartaView = telaSobDemanda(() =>
 const CidadaoView = telaSobDemanda(() =>
   import('./views/CidadaoView').then((m) => m.CidadaoView)
 );
+const PercepcaoView = telaSobDemanda(() =>
+  import('./views/PercepcaoView').then((m) => m.PercepcaoView)
+);
 const OuvidoriaView = telaSobDemanda(() =>
   import('./views/OuvidoriaView').then((m) => m.OuvidoriaView)
 );
@@ -472,7 +475,9 @@ function AppShell() {
           )}
 
           {rota?.secao === 'cidadao' &&
-            (rota.aba ? (
+            (rota.aba === 'percepcao' ? (
+              <PercepcaoView />
+            ) : rota.aba ? (
               <CidadaoCartaView aba={rota.aba} />
             ) : (
               <CidadaoView servicoId={rota.servico} />

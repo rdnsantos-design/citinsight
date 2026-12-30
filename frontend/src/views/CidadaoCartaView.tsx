@@ -445,6 +445,6 @@ const Catalogo: React.FC = () => {
 };
 
 /** Carta de Serviços: o catálogo com busca e o que já se mede em cada serviço. */
-export const CidadaoCartaView: React.FC<{ aba: AbaCidadao }> = ({ aba }) => (
+export const CidadaoCartaView: React.FC<{ aba: Exclude<AbaCidadao, 'percepcao'> }> = ({ aba }) => (
   <SoJoinville>{aba === 'catalogo' ? <Catalogo /> : <Indicadores />}</SoJoinville>
 );
