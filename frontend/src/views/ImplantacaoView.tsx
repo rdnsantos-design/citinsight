@@ -1,31 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import {
-  COR_SITUACAO,
-  ROTULO_SITUACAO,
   avancarImplantacao,
-  mudarPrioridade,
   salvarImplantacao,
   sincronizarImplantacao,
   useImplantacao,
 } from '../data/implantacaoStore';
-import { carregarOkrs, mensagemDeErro } from '../data/okrsLocalStore';
+import { mensagemDeErro } from '../data/okrsLocalStore';
 import { formatarDia } from '../data/cobrancasStore';
 import type {
-  CandidataPrioridade,
   CasoConsulta,
-  PrioridadeImplantacao,
   ResumoPrefeita,
 } from '../services/metasApi';
-import { TermosMetaResumo } from '../components/implantacao/TermosMetaResumo';
-import { CLASSE_CAMPO } from '../components/cobrancas/FormularioCobranca';
 import { AcessoMetas, ErroAoSalvarMeta, useEstadoMetas } from '../components/metas/AcessoMetas';
-import { AcoesCongeladas, SeloDesatualizado } from '../components/dados/DadoDesatualizado';
-import { FormularioMeta } from '../components/metas/FormularioMeta';
+import { PassoMetas } from '../components/implantacao/PassoMetas';
 import { PassoPrioridades } from '../components/implantacao/PassoPrioridades';
-import { numeroDoTema } from '../components/implantacao/dadosDoTema';
 import { CARTAO, PRINCIPAL, SECUNDARIO, type PassoProps } from '../components/implantacao/comum';
-import { propostaPedida } from '../data/propostasPedidas';
 
 const PASSOS = ['O que importa', 'Metas', 'Regras de cobrança'] as const;
 
@@ -84,180 +74,6 @@ const QUANDO_AGE: ReadonlyArray<[string, string, string]> = [
     'Se o complemento também não resolver',
   ],
 ];
-
-const CartaoMeta: React.FC<
-  Pick<PassoProps, 'ocupado' | 'podeEditar' | 'executar'> & {
-    prioridade: PrioridadeImplantacao;
-    tema: CandidataPrioridade;
-    ciclo: string;
-  }
-> = ({ prioridade, tema, ciclo, ocupado, podeEditar, executar }) => {
-  const [aberto, setAberto] = useState(false);
-  const [medicao, setMedicao] = useState(prioridade.medicao ?? '');
-  const { indicador } = tema;
-  const numero = numeroDoTema(tema);
-  const { termos, termosEnviados, situacao, resposta } = prioridade;
-  const meta = carregarOkrs().find((o) => o.id === prioridade.metaId);
-
-  const guardarMedicao = () => {
-    const nova = medicao.trim() || null;
-    if (nova !== prioridade.medicao) {
-      void executar(() => mudarPrioridade(prioridade.id, { medicao: nova }));
-    }
-  };
-
-  return (
-    <article className={`${CARTAO} p-5 grid gap-6 md:grid-cols-2`}>
-      <div className="space-y-4 min-w-0">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="font-mono text-xs font-bold text-teal-800">{tema.pastaSigla}</span>
-          <h2 className="text-base font-semibold text-slate-900">{tema.nome}</h2>
-          <span
-            className={`px-2 py-0.5 text-xs font-semibold rounded border ${COR_SITUACAO[situacao]}`}
-          >
-            {ROTULO_SITUACAO[situacao]}
-          </span>
-        </div>
-        {numero && (
-          <p className="text-sm text-slate-700">
-            Hoje: <strong>{numero.valor}</strong> ({numero.ano})
-          </p>
-        )}
-        {termos ? (
-          <TermosMetaResumo termos={termos} />
-        ) : (
-          <p className="text-sm text-slate-700">
-            {indicador
-              ? 'Ainda sem meta. A IA pode propor o alvo a partir do número de hoje, e você ajusta.'
-              : 'Ainda sem meta. A biblioteca desta Pasta ainda não tem este tema, então a meta é escrita à mão.'}
-          </p>
-        )}
-        {prioridade.falta.length > 0 && termos && (
-          <p className="text-sm font-semibold text-amber-900">Falta: {prioridade.falta.join(', ')}.</p>
-        )}
-        {situacao === 'MUDOU' && termosEnviados && (
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-            <p className="mb-2 text-sm font-semibold text-amber-900">
-              O que a Pasta recebeu{prioridade.enviadaEm ? ` em ${formatarDia(prioridade.enviadaEm)}` : ''}:
-            </p>
-            <TermosMetaResumo termos={termosEnviados} mostrarMedicao />
-          </div>
-        )}
-        {situacao === 'AJUSTE' && resposta?.texto && (
-          <p className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900">
-            A Pasta escreveu: <strong>{resposta.texto}</strong>
-          </p>
-        )}
-        {tema.congelado && (
-          <span className="flex flex-wrap gap-1.5">
-            <SeloDesatualizado chave={tema.id} />
-            <AcoesCongeladas chave={tema.id} />
-          </span>
-        )}
-        {podeEditar && !tema.congelado && (
-          <button type="button" onClick={() => setAberto(true)} className={SECUNDARIO}>
-            {meta ? 'Ajustar a meta' : indicador ? 'Criar a meta com a IA' : 'Escrever a meta'}
-          </button>
-        )}
-      </div>
-      <label className="block space-y-1.5 min-w-0">
-        <span className="text-sm font-semibold text-slate-900">Como será medido</span>
-        <textarea
-          rows={5}
-          maxLength={1000}
-          value={medicao}
-          disabled={!podeEditar || ocupado}
-          onChange={(e) => setMedicao(e.target.value)}
-          onBlur={guardarMedicao}
-          placeholder="Quem mede, de quanto em quanto tempo e por qual critério"
-          className={`${CLASSE_CAMPO} !text-sm`}
-        />
-        <span className="block text-xs text-slate-500">
-          Uma única forma de medir, para o número não mudar de critério no meio do ano.
-        </span>
-      </label>
-      {aberto && (
-        <FormularioMeta
-          pastaSigla={tema.pastaSigla}
-          pastaFixa
-          okr={meta}
-          contexto={
-            meta
-              ? undefined
-              : {
-                  origem: 'CONSULTOR_PASTA',
-                  indicadorId: tema.id,
-                  indicadorNome: indicador?.nome ?? tema.nome,
-                  indicadorPropostaId: indicador ? tema.id : null,
-                  // A prioridade é do ano inteiro, e a IA calcula o alvo para este período.
-                  ciclo,
-                  // Sem prazo, a meta não pode ser enviada à Pasta.
-                  prazo: `${ciclo}-12-31`,
-                  proposta: propostaPedida(tema.id, ciclo),
-                }
-          }
-          onFechar={() => setAberto(false)}
-          onSalvo={(metaId) => {
-            if (meta) void sincronizarImplantacao();
-            else void executar(() => mudarPrioridade(prioridade.id, { metaId }));
-          }}
-        />
-      )}
-    </article>
-  );
-};
-
-const PassoMetas: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, executar, irPara }) => {
-  const aEnviar = dados.prioridades.filter((p) => ['PRONTA', 'MUDOU'].includes(p.situacao)).length;
-  return (
-    <>
-      <div className="space-y-4">
-        {dados.prioridades.map((p) => {
-          const tema = dados.candidatas.find((c) => c.id === p.id);
-          return tema ? (
-            <CartaoMeta
-              key={p.id}
-              prioridade={p}
-              tema={tema}
-              ciclo={dados.ciclo}
-              ocupado={ocupado}
-              podeEditar={podeEditar}
-              executar={executar}
-            />
-          ) : null;
-        })}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
-        <button type="button" onClick={() => irPara(0)} className={SECUNDARIO}>
-          Voltar
-        </button>
-        <div className="flex flex-wrap gap-3">
-          {aEnviar > 0 && (
-            <button
-              type="button"
-              disabled={ocupado || !podeEditar}
-              onClick={() => void executar(() => avancarImplantacao('enviar'))}
-              className={PRINCIPAL}
-            >
-              {ocupado
-                ? 'Enviando…'
-                : aEnviar === 1
-                  ? 'Enviar 1 meta à Pasta'
-                  : `Enviar ${aEnviar} metas às Pastas`}
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => irPara(2)}
-            className={aEnviar > 0 ? SECUNDARIO : PRINCIPAL}
-          >
-            Continuar para as regras
-          </button>
-        </div>
-      </div>
-    </>
-  );
-};
 
 const PassoRegras: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, executar, irPara }) => {
   const [casos, setCasos] = useState<CasoConsulta[]>(dados.consultarAntes);
@@ -422,9 +238,9 @@ const TEXTOS = [
   },
   {
     parte: 'Metas',
-    titulo: 'Quanto queremos melhorar, e até quando?',
+    titulo: 'Definição de Metas',
     apoio:
-      'Cada prioridade tem um alvo, um prazo e uma única forma de medir. A Pasta confirma antes de a meta valer.',
+      'Uma meta diz de onde partimos, aonde queremos chegar e até quando. A Pasta confirma antes de ela valer.',
   },
   {
     parte: 'Regras de cobrança',

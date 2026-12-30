@@ -1,8 +1,9 @@
 import React from 'react';
-import { Database, FlaskConical } from 'lucide-react';
+import { Clock, Database, FlaskConical } from 'lucide-react';
 
 const ORIGEM = {
   publicos: ['dados públicos', Database],
+  confirmar: ['a confirmar pela Pasta', Clock],
   hipotese: ['hipótese', FlaskConical],
 } as const;
 
