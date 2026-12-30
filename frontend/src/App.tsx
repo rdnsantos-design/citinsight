@@ -113,6 +113,9 @@ function montarTrilha(
     const { nome, menu } = MODULOS[rota.secao];
     return [{ nome }, { nome: menu.find((item) => item.id === itemAtivo)?.nome ?? nome }];
   }
+  if (rota.secao === 'prefeita' && rota.implantacao) {
+    return [{ nome: MODULOS.gestao.menu.find((item) => item.id === itemAtivo)?.nome ?? '' }];
+  }
   const indice = rota.secao === 'prefeita' ? rota.indice : undefined;
   const pasta = 'pasta' in rota ? rota.pasta : undefined;
   const trilha: PassoTrilha[] = [

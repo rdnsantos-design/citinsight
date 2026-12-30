@@ -22,7 +22,7 @@ test('o botão Voltar retorna à tela anterior', async () => {
   abrir('/');
   fireEvent.click(parte('Módulos').getByText('Arrecadação'));
   expect(window.location.pathname).toBe('/arrecadacao');
-  fireEvent.click(parte('Base dos três módulos').getByText('Índices'));
+  fireEvent.click(parte('Consultar').getByText('Índices'));
   expect(window.location.pathname).toBe('/rankings');
 
   act(() => window.history.back());
@@ -34,7 +34,7 @@ test('o botão Voltar retorna à tela anterior', async () => {
 test('as telas da base comum ficam no módulo de onde a pessoa veio, também no Voltar', async () => {
   abrir('/cidadao');
   expect(moduloAberto()).toContain('Cidadão');
-  fireEvent.click(parte('Base dos três módulos').getByText('Índices'));
+  fireEvent.click(parte('Consultar').getByText('Índices'));
   expect(moduloAberto()).toContain('Cidadão');
   fireEvent.click(parte('Módulos').getByText('Gestão'));
   expect(moduloAberto()).toContain('Gestão');
@@ -44,6 +44,17 @@ test('as telas da base comum ficam no módulo de onde a pessoa veio, também no 
 
   // Pelo endereço, sem módulo de origem, abre em Gestão.
   abrir('/rankings');
+  expect(moduloAberto()).toContain('Gestão');
+});
+
+test('o menu de Gestão leva às prioridades do ano e marca onde a pessoa está', async () => {
+  abrir('/');
+  const menu = () => parte('Gestão').getByRole('link', { current: 'page' }).textContent;
+  expect(menu()).toBe('Visão da Prefeita');
+  fireEvent.click(parte('Gestão').getByText('Prioridades do ano'));
+  expect(window.location.pathname).toBe('/implantacao');
+  expect(menu()).toBe('Prioridades do ano');
+  expect(document.title).toContain('Prioridades do ano');
   expect(moduloAberto()).toContain('Gestão');
 });
 
