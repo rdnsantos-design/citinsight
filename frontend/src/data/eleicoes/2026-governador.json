@@ -1,0 +1,15 @@
+{"ano":2026,
+"turno":1,
+"bairros":["Adhemar Garcia","América","Anita Garibaldi","Atiradores","Aventureiro","Boa Vista","Boehmerwald","Bom Retiro","Bucarein","Centro","Comasa","Costa e Silva","Distrito Industrial","Dona Francisca","Espinheiros","Floresta","Fátima","Glória","Guanabara","Iririú","Itaum","Itinga","Jardim Iririú","Jardim Paraíso","Jardim Sofia","João Costa","Morro do Amaral","Morro do Meio","Nova Brasília","Paranaguamirim","Parque Guarani","Petrópolis","Pirabeiraba","Profipo","Quiriri","Rio Bonito","Saguaçu","Santa Catarina","Santo Antônio","São Marcos","Ulysses Guimarães","Vila Cubatão","Vila Nova"],
+"brancos":[346,142,271,22,927,366,335,149,87,108,377,427,82,39,214,396,458,230,227,564,267,169,535,628,126,415,24,289,216,863,239,432,252,110,20,183,276,74,113,66,182,116,645],
+"nulos":[365,171,395,20,1241,468,439,166,94,150,488,605,93,33,259,431,613,385,248,762,291,158,616,702,156,452,24,338,257,981,241,532,306,142,28,211,345,92,121,107,174,141,845],
+"candidatos":[
+{"numero":"22","nome":"JORGINHO MELLO","partido":"PL","situacao":"Eleito","valido":true,"votos":[6002,4789,11302,805,17776,7891,6317,4191,1901,5003,6201,11687,2192,512,3635,10760,8515,9136,5255,14834,5695,2958,9360,7397,2602,8160,358,4396,5389,11588,3902,9430,5732,2413,458,2946,10793,1968,3342,2353,1908,1262,14414]},
+{"numero":"40","nome":"GELSON MERÍSIO","partido":"PSB","situacao":"Não eleito","valido":true,"votos":[1086,1081,2289,202,3500,1630,1149,831,525,1074,1484,2086,652,27,800,2069,1588,1650,1115,2629,1123,623,1824,1602,409,1298,85,824,716,2340,693,1520,666,426,57,304,2047,375,549,347,460,211,2001]},
+{"numero":"55","nome":"JOÃO RODRIGUES","partido":"PSD","situacao":"Não eleito","valido":true,"votos":[472,353,879,38,1460,646,559,276,199,379,538,693,171,82,322,776,708,583,404,1101,507,219,729,817,241,721,49,365,340,1122,439,817,873,198,144,702,784,159,203,170,211,126,1049]},
+{"numero":"14","nome":"MARCELO BRIGADEIRO","partido":"MISSÃO","situacao":"Não eleito","valido":true,"votos":[127,95,179,28,300,163,129,96,59,76,97,264,82,2,72,216,113,174,110,266,93,72,182,137,45,144,1,80,104,217,76,153,72,42,3,52,196,46,65,48,38,22,216]},
+{"numero":"80","nome":"LAÍS CHAUD","partido":"UP","situacao":"Não eleito","valido":true,"votos":[49,78,102,9,169,75,45,58,37,76,45,170,44,1,24,104,66,99,41,117,58,15,81,72,31,73,1,35,31,109,26,83,35,16,3,12,102,13,45,26,22,5,111]},
+{"numero":"25","nome":"RALF ZIMMER","partido":"PRD","situacao":"Não eleito","valido":true,"votos":[14,16,41,5,41,30,13,24,5,19,17,26,6,1,2,31,14,29,17,32,17,6,39,7,7,25,1,13,13,31,5,17,22,2,1,14,36,6,6,7,10,0,25]},
+{"numero":"16","nome":"PROFESSOR MARCUS SODRÉ","partido":"PSTU","situacao":"Não eleito","valido":true,"votos":[11,14,35,4,34,16,12,10,7,12,17,30,12,1,8,32,21,31,21,41,19,7,18,18,14,15,0,12,4,29,7,25,7,9,1,5,27,8,9,1,7,1,35]},
+{"numero":"29","nome":"BRUNO PEDREIRO DO PCO","partido":"PCO","situacao":"Não eleito","valido":true,"votos":[4,2,7,1,14,5,3,6,2,0,4,7,7,0,1,10,6,8,2,12,2,7,8,13,1,7,0,3,2,8,3,3,6,2,0,3,14,1,1,0,5,0,12]}
+]}

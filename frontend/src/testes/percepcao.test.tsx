@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import App from '../App';
-import { APOIO_BASE, APOIO_NA_CIDADE, juntarBairros, semAcento } from '../data/percepcaoPorBairro';
+import { APOIO_BASE, APOIO_NA_CIDADE, juntarBairros } from '../data/percepcaoPorBairro';
+import { semAcento } from '../utils/texto';
 import { Percepcao } from '../views/PercepcaoView';
 
 const linhasDaTabela = () => screen.getAllByRole('row').slice(1).map((l) => l.textContent ?? '');

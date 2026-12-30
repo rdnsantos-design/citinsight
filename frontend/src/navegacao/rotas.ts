@@ -64,6 +64,7 @@ export type Rota =
   | ({ secao: 'pastas'; aba?: AbaPastas; filtro?: string; meta?: string } & PastaNaRota)
   | { secao: 'colegiado' }
   | { secao: 'banco' }
+  | { secao: 'eleicoes' }
   | { secao: 'indices'; aba?: AbaIndices }
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
@@ -81,6 +82,7 @@ const BASE: Record<Exclude<NavSection, 'prefeita'>, string> = {
   ouvidoria: '/ouvidoria',
   benchmarking: '/comparar',
   banco: '/status-do-banco',
+  eleicoes: '/eleicoes',
   arrecadacao: '/arrecadacao',
   cidadao: '/cidadao',
   tecnico: '/configuracoes',
@@ -166,6 +168,8 @@ export function lerEndereco(endereco: string): Rota | null {
       return partes.length === 1 ? { secao: 'colegiado' } : null;
     case 'status-do-banco':
       return partes.length === 1 ? { secao: 'banco' } : null;
+    case 'eleicoes':
+      return partes.length === 1 ? { secao: 'eleicoes' } : null;
     case 'rankings':
       return comAba({ secao: 'indices' as const }, ABAS_INDICES);
     case 'comparar':
@@ -223,6 +227,7 @@ export function montarEndereco(rota: Rota): string {
       return rota.aba ? `${BASE.cidadao}/${rota.aba}` : BASE.cidadao;
     case 'colegiado':
     case 'banco':
+    case 'eleicoes':
       return BASE[rota.secao];
     case 'desatualizados':
       return comBusca('/dados-desatualizados', 'item', rota.item);

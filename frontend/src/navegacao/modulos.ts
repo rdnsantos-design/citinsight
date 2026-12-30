@@ -13,6 +13,7 @@ import {
   House,
   Landmark,
   ListChecks,
+  MapPinned,
   MessageSquareText,
   Percent,
   ReceiptText,
@@ -122,7 +123,7 @@ export const MODULOS: Record<ModuloId, Modulo> = {
       daSecao('cidadao', 'Serviços', HeartHandshake, 'Serviços'),
       doCidadao('indicadores', 'O que tem indicador', ListChecks),
       doCidadao('catalogo', 'Catálogo de serviços', BookOpenText, 'Catálogo'),
-      doCidadao('percepcao', 'Percepção da população', Vote, 'Percepção'),
+      doCidadao('percepcao', 'Percepção da população', MapPinned, 'Percepção'),
       daSecao('ouvidoria', 'Ouvidoria', MessageSquareText, 'Ouvidoria'),
     ],
   },
@@ -133,6 +134,7 @@ export const IDS_MODULOS = Object.keys(MODULOS) as ModuloId[];
 export const CONSULTAR: ItemMenu[] = [
   daSecao('indices', 'Índices', ChartNoAxesColumn),
   daSecao('benchmarking', 'Comparar cidades', Scale),
+  daSecao('eleicoes', 'Eleições', Vote),
 ];
 /** De quem cuida do sistema: também nos três módulos, no pé do menu. */
 export const SOBRE_OS_DADOS: ItemMenu[] = [
