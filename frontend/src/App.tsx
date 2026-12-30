@@ -160,7 +160,7 @@ function AppShell() {
       (rota.secao === 'pastas' && !rota.pasta));
 
   // As telas trocadas para o desenho novo entram aqui, uma de cada vez.
-  const visualNovo = rota !== null && montarEndereco(rota) === '/';
+  const visualNovo = rota !== null && ['/', '/implantacao'].includes(montarEndereco(rota));
 
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
   useEffect(() => {

@@ -416,16 +416,19 @@ const PassoRegras: React.FC<PassoProps> = ({ dados, ocupado, podeEditar, executa
 
 const TEXTOS = [
   {
-    titulo: (ano: string) => `O que importa para Joinville em ${ano}?`,
-    apoio: 'Veja onde a cidade está pior e escolha até cinco prioridades. A IA só opina quando você pedir.',
+    parte: 'Seleção de Prioridades',
+    titulo: 'Escolha até 5 prioridades',
+    apoio: 'Primeiro os fatos. A IA só sugere quando você pedir, e a escolha é sua.',
   },
   {
-    titulo: () => 'Quanto queremos melhorar, e até quando?',
+    parte: 'Metas',
+    titulo: 'Quanto queremos melhorar, e até quando?',
     apoio:
       'Cada prioridade tem um alvo, um prazo e uma única forma de medir. A Pasta confirma antes de a meta valer.',
   },
   {
-    titulo: () => 'Como a IA deve cobrar por você?',
+    parte: 'Regras de cobrança',
+    titulo: 'Como a IA deve cobrar por você?',
     apoio: 'A IA cobra em seu nome e sempre se identifica.',
   },
 ];
@@ -530,11 +533,12 @@ export const ImplantacaoView: React.FC<{ onVoltar: () => void }> = ({ onVoltar }
           </button>
         ))}
       </nav>
-      <header className="max-w-3xl space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
-          {TEXTOS[passo].titulo(implantacao.ciclo)}
-        </h1>
-        <p className="text-base text-slate-600">{TEXTOS[passo].apoio}</p>
+      <header className="max-w-3xl">
+        <p className="text-sm font-bold text-petroleo">
+          {TEXTOS[passo].parte} · {implantacao.ciclo}
+        </p>
+        <h1 className="text-3xl font-extrabold text-marinho">{TEXTOS[passo].titulo}</h1>
+        <p className="mt-1 text-base text-slate-600">{TEXTOS[passo].apoio}</p>
       </header>
       {!podeEditar && <AcessoMetas />}
       {passo === 0 && <PassoPrioridades {...props} />}

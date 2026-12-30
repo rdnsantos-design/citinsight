@@ -9,7 +9,6 @@ const NOMES_DE_ACAO: readonly RegExp[] = [
   /^não enviar$/i,
   /^levar ao colegiado$/i,
   /^registrar medição$/i,
-  /^continuar para as metas$/i, // Grava as prioridades escolhidas.
   /^criar e ir para gestão$/i,
   /^remover indicador operacional/i,
   /^executar etl/i,
@@ -39,6 +38,8 @@ function nomeDoControle(el: Element): string {
 }
 
 export function gravaOuEnvia(el: Element): boolean {
+  // Tem nome de gravação, mas só abre a revisão antes dela.
+  if (el.hasAttribute('data-so-abre')) return false;
   if (el.hasAttribute('data-grava')) return true;
   const nome = nomeDoControle(el);
   const algum = (lista: readonly RegExp[]) => lista.some((padrao) => padrao.test(nome));

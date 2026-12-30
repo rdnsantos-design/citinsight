@@ -24,14 +24,14 @@ test('a chave do alto liga a faixa, vale na tela seguinte e desliga', async () =
   const chave = alto.getByRole('switch', { name: 'Modo apresentação' });
   expect(chave.getAttribute('aria-checked')).toBe('false');
   fireEvent.click(chave);
-  expect(screen.getByText(/Salvar, aprovar e enviar estão bloqueados/)).toBeTruthy();
+  expect(screen.getByText(/salvar e enviar estão bloqueados/)).toBeTruthy();
   expect(window.localStorage.getItem('citinsight-modo-apresentacao')).toBe('sim');
 
   fireEvent.click(alto.getByText('Arrecadação'));
-  expect(screen.getByText(/Salvar, aprovar e enviar estão bloqueados/)).toBeTruthy();
+  expect(screen.getByText(/salvar e enviar estão bloqueados/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Sair do modo apresentação' }));
   expect(chave.getAttribute('aria-checked')).toBe('false');
-  expect(screen.queryByText(/Salvar, aprovar e enviar/)).toBeNull();
+  expect(screen.queryByText(/salvar e enviar/)).toBeNull();
 });
 
 test.each([
@@ -47,7 +47,7 @@ test.each([
   'Ativar o acompanhamento',
   'Registrar medição',
   'Gravar no caso',
-  'Continuar para as metas',
+  'Confirmar e continuar',
   'Criar e ir para Gestão',
   'Excluir',
   'Desfazer',
@@ -149,13 +149,28 @@ test('mesmo sem passar pelo botão, nenhuma gravação sai do navegador; consult
   expect(pedido).toHaveBeenCalledTimes(3);
 });
 
+test('botão que só abre a revisão segue livre, mesmo com nome de gravação', () => {
+  const abrir = vi.fn();
+  render(
+    <>
+      <FaixaApresentacao />
+      <button type="button" data-so-abre="" onClick={abrir}>
+        Salvar prioridades e continuar
+      </button>
+    </>
+  );
+  ligar();
+  fireEvent.click(screen.getByRole('button', { name: 'Salvar prioridades e continuar' }));
+  expect(abrir).toHaveBeenCalledOnce();
+});
+
 test('ligar em uma aba vale para as outras', () => {
   render(<FaixaApresentacao />);
   window.localStorage.setItem('citinsight-modo-apresentacao', 'sim');
   act(() => {
     window.dispatchEvent(new StorageEvent('storage', { key: 'citinsight-modo-apresentacao' }));
   });
-  expect(screen.getByText(/Modo apresentação ligado/)).toBeTruthy();
+  expect(screen.getByText(/Somente leitura/)).toBeTruthy();
 });
 
 test.each([null, undefined, '', '  ', 'null', Number.NaN])('%s vira "Sem dado", com o motivo', (valor) => {

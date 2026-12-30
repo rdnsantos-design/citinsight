@@ -1,4 +1,5 @@
 import React from 'react';
+import { Building2 } from 'lucide-react';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { LinkInterno } from '../navegacao/LinkInterno';
 import { IDS_MODULOS, MODULOS, type ModuloId } from '../navegacao/modulos';
@@ -10,9 +11,12 @@ export const BarraModulos: React.FC<{ modulo: ModuloId }> = ({ modulo }) => {
   const { cidadeAtiva } = useCidadeAtiva();
   return (
     <header className="print:hidden sticky top-0 z-40 flex h-14 items-center border-b border-slate-200 bg-white px-2 lg:h-18 lg:pl-0 lg:pr-8">
-      <div className="hidden w-64 shrink-0 px-6 lg:block">
-        <p className="font-sans text-xl font-bold leading-tight text-marinho">CitInsight</p>
-        <p className="truncate text-sm text-slate-600">Prefeitura de {cidadeAtiva.nome}</p>
+      <div className="hidden w-64 shrink-0 items-center gap-2 px-6 lg:flex">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-marinho text-white">
+          <Building2 className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <p className="font-sans text-lg font-extrabold text-marinho">CitInsight</p>
+        <p className="truncate text-sm font-medium text-slate-600">{cidadeAtiva.nome}</p>
       </div>
       <nav aria-label="Módulos" className="flex min-w-0 flex-1 gap-1 lg:gap-2">
         {IDS_MODULOS.map((id) => {

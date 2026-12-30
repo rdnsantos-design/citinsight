@@ -26,7 +26,7 @@ export const BotaoApresentacao: React.FC<{ variant: 'barra' | 'folha' }> = ({ va
       <span
         aria-hidden="true"
         className={`flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-          ativo ? 'bg-amber-400' : 'bg-slate-300'
+          ativo ? 'bg-amber-500' : 'bg-slate-300'
         }`}
       >
         <span
@@ -45,18 +45,16 @@ export const FaixaApresentacao: React.FC = () => {
   return (
     <section
       aria-label="Modo apresentação"
-      className="print:hidden flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950"
+      className="print:hidden flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-950"
     >
       <p role="status" className="flex items-center gap-2">
         <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>
-          <strong>Modo apresentação ligado.</strong> Salvar, aprovar e enviar estão bloqueados.
-        </span>
+        Somente leitura: salvar e enviar estão bloqueados.
       </p>
       <button
         type="button"
         onClick={() => mudarModoApresentacao(false)}
-        className="min-h-9 font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-amber-700 rounded"
+        className="min-h-9 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-amber-700 rounded"
       >
         Sair do modo apresentação
       </button>

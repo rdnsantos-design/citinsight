@@ -60,6 +60,10 @@ export function foraDoDestaque({ nota, congelado }: CandidataPrioridade): string
   return null;
 }
 
+/** Com menos de cinco, o título não promete cinco. */
+export const tituloDosPiores = (total: number) =>
+  `Os ${total === TOTAL_EM_DESTAQUE ? '5 ' : ''}assuntos em que Joinville está mais atrás`;
+
 /** Os cinco assuntos em que Joinville está mais atrás das cidades do mesmo porte. */
 export const cincoPiores = (candidatas: CandidataPrioridade[]): CandidataPrioridade[] =>
   ordenar(
