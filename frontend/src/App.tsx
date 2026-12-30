@@ -79,6 +79,9 @@ const CidadaoCartaView = telaSobDemanda(() =>
 const CidadaoView = telaSobDemanda(() =>
   import('./views/CidadaoView').then((m) => m.CidadaoView)
 );
+const EleicoesView = telaSobDemanda(() =>
+  import('./views/EleicoesView').then((m) => m.EleicoesView)
+);
 const PercepcaoView = telaSobDemanda(() =>
   import('./views/PercepcaoView').then((m) => m.PercepcaoView)
 );
@@ -164,6 +167,7 @@ function AppShell() {
     (['/', '/acompanhamento'].includes(montarEndereco(rota)) ||
       rota.secao === 'colegiado' ||
       rota.secao === 'banco' ||
+      rota.secao === 'eleicoes' ||
       rota.secao === 'arrecadacao' ||
       rota.secao === 'cidadao' ||
       (rota.secao === 'pastas' && !rota.pasta));
@@ -364,7 +368,7 @@ function AppShell() {
           <Suspense fallback={<Abrindo />}>
           {/* A aba de metas mostra a última lista recebida, e Arrecadação só mostra o que vem do
               servidor: as duas têm aviso próprio. */}
-          {mode !== 'live' && !(rota?.secao === 'pastas' && rota.aba === 'metas') && secao !== 'arrecadacao' && secao !== 'banco' && (
+          {mode !== 'live' && !(rota?.secao === 'pastas' && rota.aba === 'metas') && secao !== 'arrecadacao' && secao !== 'banco' && secao !== 'eleicoes' && (
             <AvisoServidor tentando={reconectando} onTentar={tentarReconectar} />
           )}
           {!rota && (
@@ -428,6 +432,8 @@ function AppShell() {
           )}
 
           {rota?.secao === 'banco' && <StatusBancoView />}
+
+          {rota?.secao === 'eleicoes' && <EleicoesView />}
 
           {rota?.secao === 'ouvidoria' &&
             (rota.pasta ? (

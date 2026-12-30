@@ -1,3 +1,4 @@
+import { semAcento } from '../utils/texto';
 import apoio from './apoioBase.json';
 
 /**
@@ -49,13 +50,6 @@ export const APOIO_NA_CIDADE = {
   locais: somar(APOIO_BASE.bairros, 'locais'),
   percentual: parte(somar(APOIO_BASE.bairros, 'votos'), somar(APOIO_BASE.bairros, 'validos')),
 };
-
-export const semAcento = (texto: string) =>
-  texto
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
 
 export interface LinhaDoBairro {
   bairro: string;

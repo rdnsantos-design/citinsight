@@ -25,6 +25,7 @@ const TELAS = [
   '/pastas/SEPROT',
   '/colegiado',
   '/status-do-banco',
+  '/eleicoes',
   '/metas',
   '/metas?pasta=SES',
   '/rankings',

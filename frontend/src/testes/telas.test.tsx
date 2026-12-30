@@ -20,6 +20,7 @@ test.each([
   ['Cidadão', 'Cidadão', 'Ouvidoria'],
   ['Arrecadação', 'Consultar', 'Índices'],
   ['Gestão', 'Consultar', 'Comparar cidades'],
+  ['Cidadão', 'Consultar', 'Eleições'],
   ['Cidadão', 'Sobre os dados', 'Status do banco'],
 ])('em %s, %s: %s abre mesmo com o servidor fora do ar', async (modulo, menu, nome) => {
   render(<App />);

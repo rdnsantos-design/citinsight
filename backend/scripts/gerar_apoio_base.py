@@ -29,12 +29,14 @@ NOMES = {
 }
 
 
-def linhas(arquivo: Path) -> Iterator[dict[str, str]]:
+def linhas(arquivo: Path, turnos: tuple[str, ...] = (TURNO,)) -> Iterator[dict[str, str]]:
     with zipfile.ZipFile(arquivo) as pacote:
-        nome = next(n for n in pacote.namelist() if n.endswith(".csv"))
+        # O pacote de candidatos traz um arquivo por estado; os outros trazem um só.
+        planilhas = [n for n in pacote.namelist() if n.endswith(".csv")]
+        nome = next((n for n in planilhas if n.endswith("_SC.csv")), planilhas[0])
         with pacote.open(nome) as bruto:
             for linha in csv.DictReader(io.TextIOWrapper(bruto, "latin-1"), delimiter=";"):
-                if linha["CD_MUNICIPIO"] == MUNICIPIO and linha["NR_TURNO"] == TURNO:
+                if linha["CD_MUNICIPIO"] == MUNICIPIO and linha["NR_TURNO"] in turnos:
                     yield linha
 
 

@@ -10,12 +10,12 @@ import {
   OUVIDORIA_POR_BAIRRO,
   PESQUISA_POR_BAIRRO,
   juntarBairros,
-  semAcento,
   type LinhaDoBairro,
   type OuvidoriaDoBairro,
   type PesquisaDoBairro,
 } from '../data/percepcaoPorBairro';
 import { LinkInterno } from '../navegacao/LinkInterno';
+import { semAcento } from '../utils/texto';
 
 const CAMPO =
   'block w-full min-h-11 mt-1 px-3 text-sm font-normal bg-white border border-slate-300 rounded-lg text-slate-900 focus-visible:outline-2 focus-visible:outline-teal-700';
@@ -225,7 +225,7 @@ export const Percepcao: React.FC<PercepcaoProps> = ({
 
 /** O que a população diz da gestão, por bairro: urna, Ouvidoria e pesquisa. */
 export const PercepcaoView: React.FC = () => (
-  <SoJoinville>
+  <SoJoinville titulo="Percepção da população" texto="Por enquanto, os votos por bairro são só de Joinville.">
     <Percepcao />
   </SoJoinville>
 );

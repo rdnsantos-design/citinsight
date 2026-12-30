@@ -1,0 +1,12 @@
+{"ano":2024,
+"turno":1,
+"bairros":["Adhemar Garcia","América","Anita Garibaldi","Atiradores","Aventureiro","Boa Vista","Boehmerwald","Bom Retiro","Bucarein","Centro","Comasa","Costa e Silva","Distrito Industrial","Dona Francisca","Espinheiros","Floresta","Fátima","Glória","Guanabara","Iririú","Itaum","Itinga","Jardim Iririú","Jardim Paraíso","Jardim Sofia","João Costa","Morro do Amaral","Morro do Meio","Nova Brasília","Paranaguamirim","Parque Guarani","Petrópolis","Pirabeiraba","Profipo","Quiriri","Rio Bonito","Saguaçu","Santa Catarina","Santo Antônio","São Marcos","Ulysses Guimarães","Vila Cubatão","Vila Nova"],
+"brancos":[221,90,195,11,541,207,228,86,48,100,216,305,75,31,114,249,272,177,140,366,160,108,286,357,89,243,9,169,133,485,140,297,170,80,17,119,190,33,88,39,81,45,452],
+"nulos":[190,115,248,10,749,277,265,129,56,110,265,463,75,43,134,316,311,281,159,533,195,127,354,351,96,302,9,211,154,526,200,389,263,109,23,189,258,52,90,89,87,58,609],
+"candidatos":[
+{"numero":"30","nome":"ADRIANO SILVA","partido":"NOVO","situacao":"Eleito","valido":true,"votos":[5979,4192,10350,476,18331,7695,6037,3649,1720,4200,6538,10244,2153,435,3728,9955,8534,8360,4887,13633,5037,2907,9445,7825,2595,7831,383,4491,4887,11827,3520,8677,5184,2348,512,3103,9596,1913,3082,2068,1950,1432,12612]},
+{"numero":"22","nome":"SARGENTO LIMA","partido":"PL","situacao":"Não eleito","valido":true,"votos":[750,609,1537,51,1973,1009,883,563,280,588,833,1784,240,123,419,1392,1189,1242,763,2197,925,368,1251,804,330,1176,39,535,862,1488,692,1449,1198,335,103,497,1478,247,453,434,250,95,2233]},
+{"numero":"13","nome":"CARLITO MERSS","partido":"PT","situacao":"Não eleito","valido":true,"votos":[473,555,1166,64,1422,795,594,401,266,550,677,947,291,19,333,1063,764,879,685,1284,603,345,797,646,191,706,49,354,356,1025,339,819,380,191,26,175,1059,206,321,208,192,67,995]},
+{"numero":"15","nome":"LUIZ CLAUDIO GUBERT","partido":"MDB","situacao":"Não eleito","valido":true,"votos":[98,127,272,9,191,157,85,59,46,133,130,169,45,13,70,151,146,179,83,268,111,33,114,80,37,168,25,38,40,210,72,160,119,32,13,56,224,32,60,24,12,9,185]},
+{"numero":"40","nome":"RODRIGO BORNHOLDT","partido":"PSB","situacao":"Não eleito","valido":true,"votos":[48,97,196,8,173,103,72,55,33,117,62,128,38,1,37,111,79,136,68,142,77,34,108,47,27,121,1,24,32,138,30,100,36,22,1,17,207,14,35,25,13,1,132]}
+]}
