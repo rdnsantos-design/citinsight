@@ -114,7 +114,6 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
   const { cidadeAtiva, ehJoinville } = useCidadeAtiva();
   const indices = useMemo(() => getIndicesCatalogoParaCidade(cidadeAtiva), [cidadeAtiva]);
   const acompanhamento = useAcompanhamento();
-  const acompanhada = Boolean(acompanhamento?.resumo);
   const { implantacao } = useImplantacao();
 
   const { dados: investigacoes } = useArrecadacao<Investigacoes>('investigacoes', {
@@ -126,16 +125,6 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
   const { dados, loading, baseDeApoio, carregar } = useLeituraPastas();
   const pastas = dados.semaforo_pastas ?? [];
-  const avisos = (
-    <Protecao parte="os avisos">
-      <Avisos />
-    </Protecao>
-  );
-  const outrosModulos = (
-    <Protecao parte="o que vem dos outros módulos">
-      <OutrosModulos casos={casos} ehJoinville={ehJoinville} />
-    </Protecao>
-  );
   const hoje = new Date().toLocaleDateString('pt-BR', {
     weekday: 'long',
     day: 'numeric',
@@ -145,7 +134,7 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
 
   return (
     <>
-      <div className="space-y-5 print:hidden">
+      <div className="space-y-8 print:hidden">
         {/* Sem conexão geral, o aviso já aparece no topo da página. */}
         {servidorConectado && baseDeApoio && (
           <AvisoServidor tentando={loading} onTentar={() => void carregar()} />
@@ -173,36 +162,15 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
         <AvisoModeloReferenciaBanner />
 
         <Protecao parte="a implantação do ano">
-          <Destaque onAbrirImplantacao={onAbrirImplantacao} />
-        </Protecao>
-
-        <div
-          className={
-            acompanhada
-              ? undefined
-              : 'grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start'
-          }
-        >
-          <Protecao parte="as prioridades">
-            <Prioridades onAbrir={onAbrirImplantacao} onSelectPasta={onSelectPasta} />
-          </Protecao>
-          {!acompanhada && (
-            <div className="space-y-5">
-              {avisos}
-              {outrosModulos}
-            </div>
-          )}
-        </div>
-
-        <Protecao parte="o assistente">
-          <LowPolyAssistant
-            semaforo={baseDeApoio ? undefined : pastas}
-            prioridades={prioridadesParaIa(implantacao, acompanhamento)}
+          <Destaque
+            onAbrirImplantacao={onAbrirImplantacao}
+            posicao={indices.find((i) => i.id === 'clp-2026')?.posicaoGeral ?? null}
           />
         </Protecao>
 
-        {acompanhada && avisos}
-        {acompanhada && outrosModulos}
+        <Protecao parte="as prioridades">
+          <Prioridades onAbrir={onAbrirImplantacao} onSelectPasta={onSelectPasta} />
+        </Protecao>
 
         <Protecao parte="o quadro das Pastas">
           <QuadroPastas
@@ -212,6 +180,23 @@ export const VisaoPrefeitaView: React.FC<VisaoPrefeitaViewProps> = ({
             onAbrirPastas={onAbrirPastas}
           />
         </Protecao>
+
+        <Protecao parte="o assistente">
+          <LowPolyAssistant
+            semaforo={baseDeApoio ? undefined : pastas}
+            prioridades={prioridadesParaIa(implantacao, acompanhamento)}
+          />
+        </Protecao>
+
+        {/* Sem avisos a mostrar, os outros módulos ocupam a largura toda. */}
+        <div className="grid items-start gap-5 lg:grid-flow-col lg:auto-cols-fr">
+          <Protecao parte="os avisos">
+            <Avisos />
+          </Protecao>
+          <Protecao parte="o que vem dos outros módulos">
+            <OutrosModulos casos={casos} ehJoinville={ehJoinville} />
+          </Protecao>
+        </div>
 
         <Protecao parte="as cobranças">
           <PainelCobrancas papel="PREFEITA" onSelectPasta={onSelectPasta} />

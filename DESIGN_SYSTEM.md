@@ -1,6 +1,6 @@
 # Design system do CitInsight
 
-Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. As telas atuais **ainda não** seguem este documento: ele é a referência para a troca.
+Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. A primeira tela trocada é a **Visão da Prefeita** (seção 10); as outras ainda seguem o visual anterior.
 
 ## 1. De onde veio cada coisa
 
@@ -11,13 +11,13 @@ Base visual das telas, tirada do projeto do UX Pilot em 30/12/2026. As telas atu
 
 ## 2. Cores
 
-A coluna Tailwind traz a classe equivalente. As três cores sem equivalente ainda não existem no código; entram em `frontend/src/index.css` (`@theme`) quando a primeira página for trocada.
+A coluna Tailwind traz a classe equivalente. As três cores sem equivalente estão em `frontend/src/index.css` (`@theme`): `marinho`, `petroleo` e `fundo`.
 
 | Uso | Cor | Tailwind |
 | :--- | :--- | :--- |
-| Azul-marinho: títulos, números, aba aberta, abertura, botão "Escrever meta" | `#0f2a43` | sem equivalente (`marinho`) |
-| Verde-petróleo: ação principal, links, seleção, IA | `#0b6e6e` | sem equivalente (`petroleo`) |
-| Fundo da página | `#f4f6f8` | sem equivalente (`fundo`) |
+| Azul-marinho: títulos, números, aba aberta, abertura, botão "Escrever meta" | `#0f2a43` | `marinho` |
+| Verde-petróleo: ação principal, links, seleção, IA | `#0b6e6e` | `petroleo` |
+| Fundo da página | `#f4f6f8` | `fundo` |
 | Cartão | `#ffffff` | `white` |
 | Fundo neutro: "Sem dado", etiquetas | `#f1f5f9` | `slate-100` |
 | Borda de cartão | `#e2e8f0` | `slate-200` |
@@ -40,6 +40,7 @@ Regras:
 
 - Vermelho e verde só com comparação calculada. Falta de dado é sempre neutra.
 - Cor nunca vem sozinha: há sempre o texto ("Atrás das pares", "Sem dado").
+- **Pede atenção** (`amber-500`, texto `amber-800`) é a terceira situação da Pasta, que o desenho não tem. Mantida, porque é regra do sistema.
 - **Contraste.** `#64748b` fica um pouco abaixo do mínimo de leitura (4,5) sobre `#f4f6f8` (4,4) e `#f1f5f9` (4,3); nesses fundos, usar `#475569`. `#94a3b8` como texto, usado em "Joinville" ao lado da marca, tem 2,6: também trocar por `#475569`.
 
 ## 3. Letras
@@ -147,3 +148,13 @@ A decidir antes de trocar cada página:
 5. **Os cinco assuntos.** Os do sistema são calculados e diferem dos do desenho.
 6. **"Atrás das pares"** deve ser "Atrás das cidades parecidas", como no resto da tela.
 7. **Celular.** O UX Pilot só tem as telas de computador.
+
+## 10. Visão da Prefeita: como o desenho foi aplicado
+
+- `visual-novo`, em `index.css`, troca as cores e a letra só dentro da tela. `App.tsx` põe a classe nas telas já trocadas. Os blocos usados também em outras telas não precisam de versão própria.
+- A barra dos três módulos é uma só para o sistema: ficou branca, com o módulo aberto em marinho, em todas as telas.
+- Do desenho: abertura marinho com o lugar no CLP, os cinco assuntos em linhas com os números lado a lado e um cartão por Pasta.
+- Mantido do sistema: três módulos, menu lateral, dados, "cidade do meio", régua das cidades, impacto para o cidadão, sugestão da IA só a pedido e todos os outros blocos.
+- **Fora, por mudar regra:** "Marcar prioridade" em cada linha. A escolha segue em "Começar", onde estão as condições para um assunto virar prioridade.
+- **Fora, por falta de base:** a etiqueta "a confirmar pela Pasta" em cada linha.
+- *Proposta* para celular: cada assunto empilha nome, números e régua; Pastas com dado em duas colunas, e sem dado em três, com o motivo numa frase só.

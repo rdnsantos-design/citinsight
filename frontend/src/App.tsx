@@ -159,6 +159,9 @@ function AppShell() {
       rota.secao === 'cidadao' ||
       (rota.secao === 'pastas' && !rota.pasta));
 
+  // As telas trocadas para o desenho novo entram aqui, uma de cada vez.
+  const visualNovo = rota !== null && montarEndereco(rota) === '/';
+
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
   useEffect(() => {
     document.title = `${titulo} | CitInsight`;
@@ -267,7 +270,9 @@ function AppShell() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] print:bg-white text-slate-900">
+    <div
+      className={`min-h-screen flex flex-col print:bg-white text-slate-900 ${visualNovo ? 'visual-novo bg-fundo' : 'bg-[#F8FAFC]'}`}
+    >
       <BarraModulos modulo={modulo} />
       <FaixaApresentacao />
       <div className="flex flex-1">
