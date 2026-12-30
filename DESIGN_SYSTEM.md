@@ -157,7 +157,7 @@ A decidir antes de trocar cada página:
 
 ## 10. Visão da Prefeita: como o desenho foi aplicado
 
-- `visual-novo`, em `index.css`, troca as cores e a letra só dentro da tela. `App.tsx` põe a classe nas telas já trocadas. Os blocos usados também em outras telas não precisam de versão própria.
+- `visual-novo`, em `index.css`, troca as cores e a letra só dentro da tela. `App.tsx` põe a classe nas telas já trocadas, listadas em `temVisualNovo` (`navegacao/modulos.ts`). Os blocos usados também em outras telas não precisam de versão própria.
 - A barra dos três módulos é uma só para o sistema: ficou branca, com o módulo aberto em marinho, em todas as telas.
 - Do desenho: abertura, cinco assuntos em linhas com os números lado a lado e um cartão por Pasta, com as medidas exatas.
 - Mantido do sistema: três módulos, menu lateral, dados, "cidade do meio", régua das cidades, impacto para o cidadão, sugestão da IA só a pedido, a situação "Pede atenção", o motivo em cada Pasta e todos os outros blocos.
@@ -189,3 +189,17 @@ A decidir antes de trocar cada página:
 - **Ver exemplo simulado** usa `data/acompanhamentoSimulado.ts`: alvos, medições e respostas inventados, sempre sob a faixa de simulação. Os botões ficam desligados e nada disso vai para a IA ou para outra tela.
 - Mantido do sistema, embaixo de cada meta: caminho até o alvo, mês a mês e ritmo. No fim, o que a IA fez e o que foi para o colegiado.
 - **Diferente do desenho:** "confirmada pela Pasta" no lugar de "meta aprovada", porque quem confirma é a Pasta; "Pedir medição" abre a cobrança já escrita, para rever antes de enviar, e fica desligado se já há pedido aberto; sem as quatro caixas de contagem do placar anterior, que repetiam os cartões.
+
+## 14. Telas sem desenho próprio
+
+O UX Pilot só tem quatro telas. Estas seguem as mesmas regras, sem mudar conteúdo, regra nem endereço:
+
+- **Gestão:** Pastas e metas (três abas), página da Pasta, página da meta, formulário de meta e Colegiado.
+- **Arrecadação:** Oportunidades e a página de cada caso.
+- **Cidadão:** lista de serviços e a página de cada serviço.
+
+Peças comuns, em `components/prefeita/estilos.ts`: `TITULO_PAGINA`, `ABERTURA` (faixa marinho, uma por tela, para o que vem primeiro), `FAIXA_ABAS` e `classeAba`. Abas dentro de uma aba são pílulas, como os filtros.
+
+- Peça usada também em tela antiga muda só com a variante `novo:` (vale dentro de `.visual-novo`).
+- Botão que chama a IA é contornado em petróleo; o que grava é cheio. Texto da IA leva `SeloRascunho`.
+- **Ainda no visual antigo:** as outras partes da Arrecadação, Ouvidoria, Percepção da população, Catálogo, O que tem indicador, *Consultar* e *Sobre os dados*.

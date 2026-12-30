@@ -39,6 +39,13 @@ import {
 import { PASTAS_JOINVILLE_CATALOGO } from '../data/okrsLocalStore';
 import { useCidadeAtiva } from '../context/CidadeContext';
 
+const classeParte = (aberta: boolean) =>
+  `min-h-11 px-4 rounded-full border text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+    aberta
+      ? 'bg-teal-100 border-teal-700 text-teal-900'
+      : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+  }`;
+
 type AbaIndicadores = 'CAMINHO' | 'ALVO' | 'MATRIZ_IMPACTO' | 'CONSULTOR_PASTA';
 type FiltroNivelImpacto = 'TODOS' | NivelImpactoOperacional;
 type FiltroStatusEsteira = 'TODOS' | StatusEsteiraOperacional;
@@ -176,18 +183,14 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
       <div
         role="tablist"
         aria-label="Indicadores e ações"
-        className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+        className="flex flex-wrap gap-2"
       >
         <button
           type="button"
           role="tab"
           aria-selected={abaAtiva === 'CAMINHO'}
           onClick={() => setAbaAtiva('CAMINHO')}
-          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            abaAtiva === 'CAMINHO'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          className={classeParte(abaAtiva === 'CAMINHO')}
         >
           Do índice à meta
         </button>
@@ -196,11 +199,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           role="tab"
           aria-selected={abaAtiva === 'ALVO'}
           onClick={() => setAbaAtiva('ALVO')}
-          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            abaAtiva === 'ALVO'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          className={classeParte(abaAtiva === 'ALVO')}
         >
           Quanto falta para o alvo
         </button>
@@ -209,11 +208,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           role="tab"
           aria-selected={abaAtiva === 'MATRIZ_IMPACTO'}
           onClick={() => setAbaAtiva('MATRIZ_IMPACTO')}
-          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            abaAtiva === 'MATRIZ_IMPACTO'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          className={classeParte(abaAtiva === 'MATRIZ_IMPACTO')}
         >
           {temAcoes
             ? `Ações que melhoram os índices (${matrizImpacto?.totais.total_vinculos})`
@@ -224,11 +219,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
           role="tab"
           aria-selected={abaAtiva === 'CONSULTOR_PASTA'}
           onClick={() => setAbaAtiva('CONSULTOR_PASTA')}
-          className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-teal-700 ${
-            abaAtiva === 'CONSULTOR_PASTA'
-              ? 'bg-white text-teal-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          className={classeParte(abaAtiva === 'CONSULTOR_PASTA')}
         >
           Especialista por Pasta
         </button>
@@ -1032,7 +1023,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                 <div
                   role="group"
                   aria-label="Filtrar por nível de impacto"
-                  className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+                  className="flex flex-wrap gap-2"
                 >
                   {(
                     [

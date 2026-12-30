@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `novo:` vale só nas telas já trocadas (classe `visual-novo`). Serve às peças usadas também nas outras. */
+@custom-variant novo (.visual-novo &);
+
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;

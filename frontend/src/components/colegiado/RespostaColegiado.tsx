@@ -5,7 +5,7 @@ import { LinkInterno } from '../../navegacao/LinkInterno';
 import type { Rota } from '../../navegacao/rotas';
 import type { ColegiadoFonte } from '../../services/api';
 import { FormularioCobranca } from '../cobrancas/FormularioCobranca';
-import { BOTAO, CARTAO, LINK, TITULO } from '../prefeita/estilos';
+import { ABERTURA, BOTAO, CARTAO, LINK, TITULO } from '../prefeita/estilos';
 
 const idDaFonte = (numero: number) => `fonte-${numero}`;
 
@@ -28,7 +28,7 @@ const ComFontes: React.FC<{ texto: string; claro?: boolean }> = ({ texto, claro 
             aria-label={`Ver a fonte ${numero}`}
             onClick={() => irParaFonte(Number(numero))}
             className={`ml-0.5 px-0.5 text-[13px] font-bold rounded hover:underline focus-visible:outline-2 ${
-              claro ? 'text-teal-200 focus-visible:outline-white' : 'text-teal-700 focus-visible:outline-teal-700'
+              claro ? 'text-teal-300 focus-visible:outline-white' : 'text-teal-700 focus-visible:outline-teal-700'
             }`}
           >
             [{numero}]
@@ -91,9 +91,9 @@ export const RespostaColegiado: React.FC<{ troca: TrocaDoColegiado }> = ({ troca
   const { pastas, falta, fontes, resposta } = troca.resposta;
   return (
     <>
-      <section aria-label="Resposta" className="bg-teal-900 text-white rounded-xl p-5 sm:p-7">
-        <p className="text-sm text-teal-100">Pergunta</p>
-        <h2 className="mt-0.5 text-xl sm:text-2xl font-bold leading-tight break-words">{troca.pergunta}</h2>
+      <section aria-label="Resposta" className={ABERTURA}>
+        <p className="text-sm font-semibold text-teal-300">Pergunta</p>
+        <h2 className="mt-1 text-2xl font-extrabold leading-tight break-words">{troca.pergunta}</h2>
         <p className="mt-4 text-lg sm:text-xl leading-relaxed">
           <ComFontes texto={resposta} claro />
         </p>

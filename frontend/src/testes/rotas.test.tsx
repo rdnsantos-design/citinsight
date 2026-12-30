@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { temVisualNovo } from '../navegacao/modulos';
 import { lerEndereco, montarEndereco, type Rota } from '../navegacao/rotas';
 
 const ENDERECOS: [string, Rota][] = [
@@ -61,4 +62,12 @@ test.each([
   '/pastas/%',
 ])('%s não corresponde a nenhuma tela', (endereco) => {
   expect(lerEndereco(endereco)).toBeNull();
+});
+
+test('o visual novo vale só nas telas já trocadas', () => {
+  const novo = (endereco: string) => temVisualNovo(lerEndereco(endereco)!, true);
+  for (const e of ['/', '/implantacao', '/acompanhamento', '/pastas', '/pastas/SES', '/metas', '/colegiado', '/arrecadacao', '/arrecadacao/casos/divida_ativa', '/cidadao', '/cidadao/servicos/posto-de-saude'])
+    expect(novo(e), e).toBe(true);
+  for (const e of ['/indices/clp-2026', '/ouvidoria', '/cidadao/percepcao', '/eleicoes', '/status-do-banco'])
+    expect(novo(e), e).toBe(false);
 });

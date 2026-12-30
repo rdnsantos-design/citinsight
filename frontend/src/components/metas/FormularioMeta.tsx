@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, RotateCcw, X } from 'lucide-react';
 import type { OkrStatusApi } from '../../services/api';
-import type { PropostaOkr } from '../../services/metasApi';
+import type { IndicadorParaProposta, PropostaOkr } from '../../services/metasApi';
 import type { CongressLink } from '../../types/pastaConsultor';
 import { MODULOS, type ModuloId } from '../../navegacao/modulos';
 import type { StatusCoberturaOperacional } from '../../data/lacunasOperacionaisData';
@@ -28,6 +28,7 @@ import {
 } from './CamposMeta';
 import { EditorPlano } from './CicloMeta';
 import { PropostaIA } from './PropostaIA';
+import { BOTAO, BOTAO_PRINCIPAL } from '../prefeita/estilos';
 
 /** De onde a meta nasceu: um indicador da árvore ou uma sugestão do consultor. */
 export interface ContextoMeta {
@@ -134,7 +135,7 @@ function comProposta(form: EstadoFormulario, proposta: PropostaOkr): EstadoFormu
       baselineTexto:
         r.valor_inicial === null
           ? 'Medir antes de começar'
-          : `${comUnidade(r.valor_inicial, r.unidade)} (${r.ponto_de_partida})`,
+          : comUnidade(r.valor_inicial, r.unidade) + (r.ponto_de_partida ? ` (${r.ponto_de_partida})` : ''),
       valorInicial: escreverNumeroPtBr(r.valor_inicial),
       valorAlvo: escreverNumeroPtBr(r.valor_alvo),
       unidadeAlvo: r.unidade,
@@ -206,6 +207,12 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
 
   const modeloDaPasta = okr ? null : obterModeloOkr(form.pastaSigla);
   const semMedicao = contexto?.indicadorPropostaId === null;
+  const [escolhido, setEscolhido] = useState<IndicadorParaProposta | null>(null);
+  // Trocado o indicador na lista, a meta passa a ser sobre ele: o que veio com o primeiro não vale mais.
+  const daMeta = form.proposta?.indicador ?? escolhido;
+  const trocado =
+    contexto?.indicadorPropostaId && daMeta && daMeta.id !== contexto.indicadorPropostaId ? daMeta : null;
+  const doAssunto = trocado ? undefined : contexto;
 
   const preencherComModelo = () => {
     if (!modeloDaPasta) return;
@@ -286,13 +293,13 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
           responsavel: form.responsavel,
           prazo: form.prazo,
           origem: medido ? 'CONSULTOR_PASTA' : (contexto?.origem ?? 'MANUAL'),
-          indiceOrigem: contexto?.indiceNome ?? null,
-          indicadorOrigem: medido?.nome ?? contexto?.indicadorNome,
-          indicadorEstrategicoId: medido?.id ?? contexto?.indicadorId ?? null,
-          scoreAlavancagem: contexto?.scoreAlavancagem,
-          statusFepese: contexto?.statusFepese,
-          indicesImpactados: contexto?.indicesImpactados,
-          alertaClpPilar: contexto?.alertaClpPilar,
+          indiceOrigem: doAssunto?.indiceNome ?? null,
+          indicadorOrigem: (medido ?? trocado)?.nome ?? contexto?.indicadorNome,
+          indicadorEstrategicoId: (medido ?? trocado)?.id ?? contexto?.indicadorId ?? null,
+          scoreAlavancagem: doAssunto?.scoreAlavancagem,
+          statusFepese: doAssunto?.statusFepese,
+          indicesImpactados: doAssunto?.indicesImpactados,
+          alertaClpPilar: doAssunto?.alertaClpPilar,
           krs,
           planoAcao,
         });
@@ -319,7 +326,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
       <form
         onSubmit={(e) => void salvar(e)}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
+        className="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden"
       >
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
           <div>
@@ -332,7 +339,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             )}
             <h2
               id="modal-okr-crud-titulo"
-              className={`font-bold text-slate-900 ${vindoDe ? 'text-lg' : 'text-sm'}`}
+              className={`font-bold text-slate-900 text-xl`}
             >
               {okr
                 ? 'Editar meta da Pasta'
@@ -343,16 +350,16 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             type="button"
             onClick={onFechar}
             aria-label="Fechar"
-            className="p-1 text-slate-400 hover:text-slate-700 rounded"
+            className="grid h-10 w-10 shrink-0 place-items-center text-slate-600 hover:bg-slate-100 rounded-lg"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label className="sm:col-span-2 block space-y-1">
-              <span className="text-xs font-semibold text-slate-700">
+              <span className="text-sm font-semibold text-slate-700">
                 Pasta responsável
               </span>
               <select
@@ -365,7 +372,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                       : { ...prev, pastaSigla: e.target.value }
                   )
                 }
-                className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
               >
                 {PASTAS_JOINVILLE_CATALOGO.map((p) => (
                   <option key={p.sigla} value={p.sigla}>
@@ -376,7 +383,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             </label>
 
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-slate-700">Ciclo</span>
+              <span className="text-sm font-semibold text-slate-700">Ciclo</span>
               <input
                 type="text"
                 value={form.cicloReferencia}
@@ -387,20 +394,20 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                   }))
                 }
                 placeholder={cicloPadrao()}
-                className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
               />
             </label>
           </div>
 
           {contexto?.indicadorNome && (
-            <p className="text-xs text-slate-700">
-              Indicador: <strong>{contexto.indicadorNome}</strong>
-              {contexto.indiceNome ? ` (${contexto.indiceNome})` : ''}
+            <p className="text-sm text-slate-700">
+              Indicador: <strong>{trocado?.nome ?? contexto.indicadorNome}</strong>
+              {doAssunto?.indiceNome ? ` (${doAssunto.indiceNome})` : ''}
             </p>
           )}
 
           {!okr && semMedicao && !contexto?.semPropostaIa && (
-            <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+            <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
               A IA ainda não propõe meta para este assunto, porque ele não está entre os
               indicadores com ficha desta Pasta. Você pode escrever a meta à mão.
             </p>
@@ -414,11 +421,12 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
               indicadorInicial={contexto?.indicadorPropostaId}
               proposta={form.proposta}
               onProposta={preencherComProposta}
+              onIndicador={setEscolhido}
             />
           )}
 
           <label className="block space-y-1">
-            <span className="text-xs font-semibold text-slate-700">Objetivo</span>
+            <span className="text-sm font-semibold text-slate-700">Objetivo</span>
             <textarea
               required
               rows={2}
@@ -427,7 +435,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                 setForm((prev) => ({ ...prev, objetivo: e.target.value }))
               }
               placeholder="Descreva o objetivo estratégico da Pasta..."
-              className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+              className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
             />
           </label>
 
@@ -442,7 +450,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
             <button
               type="button"
               onClick={preencherComModelo}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-950"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Preencher com o modelo de redação da {modeloDaPasta.pastaSigla}
@@ -451,7 +459,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-700">
+              <span className="text-sm font-semibold text-slate-700">
                 Resultados esperados
               </span>
               <button
@@ -473,7 +481,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                     ],
                   }))
                 }
-                className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 hover:text-teal-950"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Adicionar resultado
@@ -486,7 +494,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                 className="rounded-lg border border-slate-200 bg-slate-50/60 p-2.5 space-y-2"
               >
                 <div className="flex items-start gap-2">
-                  <span className="pt-2 font-mono text-xs font-bold text-teal-800 shrink-0">
+                  <span className="pt-2 text-sm font-bold text-teal-800 shrink-0">
                     Resultado {idx + 1}
                   </span>
                   <input
@@ -504,7 +512,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                       }))
                     }
                     placeholder="Resultado que dá para medir..."
-                    className="flex-1 px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+                    className="flex-1 px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
                   />
                   {form.krs.length > 1 && (
                     <button
@@ -536,7 +544,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                     }))
                   }
                   placeholder="De onde partimos e qual a fonte (opcional)"
-                  className="w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
+                  className="w-full px-3 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600"
                 />
                 <CamposAlvo
                   rotulo={`Resultado ${idx + 1}`}
@@ -580,13 +588,13 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
           )}
 
           {/* Vínculo Congress (Opcional — Fase 1) */}
-          <div className="rounded-lg border border-indigo-200/80 bg-indigo-50/35 p-3 space-y-2.5">
-            <p className="text-xs font-semibold text-indigo-950">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2.5">
+            <p className="text-sm font-semibold text-slate-900">
               Projeto no Congress (opcional)
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <label className="block space-y-1">
-                <span className="text-[11px] font-semibold text-slate-700">
+                <span className="text-xs font-semibold text-slate-700">
                   ID do Projeto no Congress
                 </span>
                 <input
@@ -596,11 +604,11 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                     setForm((prev) => ({ ...prev, congressProjetoId: e.target.value }))
                   }
                   placeholder="Ex: PRJ-2026-042"
-                  className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3 py-1.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
                 />
               </label>
               <label className="block space-y-1">
-                <span className="text-[11px] font-semibold text-slate-700">
+                <span className="text-xs font-semibold text-slate-700">
                   Link do Projeto (URL)
                 </span>
                 <input
@@ -610,7 +618,7 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
                     setForm((prev) => ({ ...prev, congressUrl: e.target.value }))
                   }
                   placeholder="https://congress..."
-                  className="w-full px-3 py-1.5 text-xs text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-indigo-600"
+                  className="w-full px-3 py-1.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:border-teal-600"
                 />
               </label>
             </div>
@@ -626,14 +634,14 @@ export const FormularioMeta: React.FC<FormularioMetaProps> = ({
           <button
             type="button"
             onClick={onFechar}
-            className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg"
+            className={BOTAO}
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={!form.objetivo.trim() || salvando}
-            className="px-4 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+            className={BOTAO_PRINCIPAL}
           >
             {salvando ? 'Salvando…' : okr ? 'Salvar alterações' : vindoDe ? 'Criar e ir para Gestão' : 'Criar meta'}
           </button>

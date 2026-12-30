@@ -4,7 +4,7 @@ import { okrParaIa } from '../components/assistant/okrParaIa';
 import { PautaDaPrefeita } from '../components/colegiado/PautaDaPrefeita';
 import { RespostaColegiado } from '../components/colegiado/RespostaColegiado';
 import { prazoVencido } from '../components/metas/CamposMeta';
-import { BOTAO, BOTAO_PRINCIPAL, CARTAO, LINK, TITULO } from '../components/prefeita/estilos';
+import { ABERTURA, BOTAO, BOTAO_PRINCIPAL, CARTAO, LINK, TITULO, TITULO_PAGINA } from '../components/prefeita/estilos';
 import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { useCidadeAtiva } from '../context/CidadeContext';
 import { useAcompanhamento } from '../data/acompanhamentoStore';
@@ -120,7 +120,7 @@ export const ColegiadoView: React.FC<{ onAbrirImplantacao: () => void }> = ({ on
       className={`${CARTAO} flex flex-col sm:flex-row sm:items-end gap-3`}
     >
       <label className="flex-1 min-w-0 space-y-2">
-        <span className="block font-semibold text-slate-900">{rotulo}</span>
+        <span className="block text-base font-bold text-slate-900">{rotulo}</span>
         <input
           type="text"
           value={texto}
@@ -142,11 +142,11 @@ export const ColegiadoView: React.FC<{ onAbrirImplantacao: () => void }> = ({ on
   );
 
   return (
-    <div ref={topo} className="max-w-4xl mx-auto space-y-4 scroll-mt-6">
+    <div ref={topo} className="max-w-4xl mx-auto space-y-5 scroll-mt-6">
       <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Colegiado</h1>
-          <p className="mt-1 text-sm sm:text-base text-slate-600">
+          <h1 className={TITULO_PAGINA}>Colegiado</h1>
+          <p className="mt-1 text-base text-slate-600">
             Uma pergunta para todas as Pastas e a Arrecadação. A IA junta o que cada uma tem e mostra de onde
             veio.
           </p>
@@ -169,10 +169,10 @@ export const ColegiadoView: React.FC<{ onAbrirImplantacao: () => void }> = ({ on
       <AvisoModeloReferenciaBanner />
 
       {emCurso ? (
-        <section role="status" className="bg-teal-900 text-white rounded-xl p-5 sm:p-7">
-          <p className="text-sm text-teal-100">Pergunta</p>
-          <h2 className="mt-0.5 text-xl sm:text-2xl font-bold leading-tight break-words">{emCurso}</h2>
-          <p className="mt-4 text-lg text-teal-50">
+        <section role="status" className={ABERTURA}>
+          <p className="text-sm font-semibold text-teal-300">Pergunta</p>
+          <h2 className="mt-1 text-2xl font-extrabold leading-tight break-words">{emCurso}</h2>
+          <p className="mt-4 text-lg text-slate-200">
             Consultando as Pastas e conferindo as fontes. Costuma levar uns 10 segundos.
           </p>
         </section>

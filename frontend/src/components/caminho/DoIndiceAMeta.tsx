@@ -94,7 +94,7 @@ const Detalhe: React.FC<{
   const visiveis = todas ? item.perguntas : item.perguntas.slice(0, PERGUNTAS_POR_VEZ);
   const resto = item.perguntas.length - visiveis.length;
   return (
-    <div className="mt-4 p-4 rounded-lg bg-slate-100 space-y-4 text-sm text-slate-800">
+    <div className="mt-4 p-4 rounded-xl bg-fundo space-y-4 text-sm text-slate-800">
       {item.perguntas.length > 0 ? (
         <div>
           <h4 className="font-semibold text-slate-900">Perguntas da FEPESE ligadas a este assunto</h4>
@@ -173,14 +173,14 @@ const Linha: React.FC<{
     <li className="px-5 py-4 border-t border-slate-200">
       <div className="grid gap-3 md:gap-4 items-start md:grid-cols-[minmax(0,1.25fr)_1.25rem_minmax(0,1fr)_1.25rem_minmax(0,0.8fr)]">
         <div className="space-y-0.5 text-sm text-slate-600">
-          <h3 className="text-base font-semibold text-slate-900">
+          <h3 className="text-base font-bold text-slate-900">
             {item.assunto} <span className={SIGLA}>{item.pasta}</span>
           </h3>
           {posicao === null || total === null ? (
             <p>Sem posição entre as cidades</p>
           ) : (
             <p className="text-slate-800">
-              <strong className={`text-lg ${posicao / total > 0.6 ? 'text-orange-700' : 'text-slate-900'}`}>
+              <strong className={`text-lg ${posicao / total > 0.6 ? 'text-rose-700' : 'text-slate-900'}`}>
                 {posicao}º
               </strong>{' '}
               de {total} cidades do mesmo porte
@@ -260,7 +260,7 @@ export const DoIndiceAMeta: React.FC = () => {
 
       <ol
         aria-label="O caminho em números"
-        className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 p-5 bg-white border border-slate-200 rounded-xl"
+        className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 p-5 sm:p-6 bg-white border border-slate-200 rounded-2xl"
       >
         {PASSOS.map(({ total, nome, apoio }, i) => (
           <li key={nome} className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 md:flex-1">
@@ -268,7 +268,7 @@ export const DoIndiceAMeta: React.FC = () => {
               <ArrowRight className="w-5 h-5 shrink-0 rotate-90 md:rotate-0 text-teal-700" aria-hidden="true" />
             )}
             <span>
-              <strong className="block text-3xl font-bold tabular-nums text-slate-900">{total}</strong>
+              <strong className="block text-3xl font-extrabold tabular-nums text-slate-900">{total}</strong>
               <span className="block text-sm font-semibold text-slate-900">{nome}</span>
               <span className="block text-sm text-slate-600">{apoio}</span>
             </span>
@@ -278,7 +278,7 @@ export const DoIndiceAMeta: React.FC = () => {
 
       <section
         aria-labelledby="caminho-interrompido"
-        className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+        className="bg-white border border-slate-200 rounded-2xl overflow-hidden"
       >
         <div className="p-5 space-y-4">
           <h3 id="caminho-interrompido" className={TITULO}>
@@ -295,7 +295,7 @@ export const DoIndiceAMeta: React.FC = () => {
                 type="button"
                 aria-pressed={situacao === s}
                 onClick={() => mudar(() => setSituacao(s))}
-                className={`flex lg:flex-col items-center lg:items-start gap-3 lg:gap-1.5 min-h-14 px-3.5 py-3 text-left rounded-lg border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                className={`flex lg:flex-col items-center lg:items-start gap-3 lg:gap-1.5 min-h-14 px-3.5 py-3 text-left rounded-xl border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
                   situacao === s ? 'border-teal-700 bg-teal-50' : 'border-slate-200 bg-white hover:bg-slate-50'
                 }`}
               >

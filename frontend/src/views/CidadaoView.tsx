@@ -6,9 +6,11 @@ import {
   dataBr,
 } from '../components/arrecadacao/comuns';
 import { SinalSituacao } from '../components/caminho/SinalSituacao';
+import { SemDado } from '../components/dados/SemDado';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { CaminhoDoCaso } from '../components/modulos/CaminhoDoCaso';
 import { LevarParaGestao } from '../components/modulos/LevarParaGestao';
+import { BOTAO, TITULO, TITULO_PAGINA } from '../components/prefeita/estilos';
 import { formatarValorComparativo } from '../data/comparativoIndicadores';
 import { OUVIDORIA_EVOLUCAO_2024_2025 } from '../data/ouvidoria2025Data';
 import {
@@ -30,7 +32,6 @@ import {
 import { LinkInterno } from '../navegacao/LinkInterno';
 import type { ServicoCidadao } from '../navegacao/rotas';
 
-const TITULO = 'text-lg font-bold text-slate-900';
 const LINK = 'text-teal-800 underline';
 const TOTAL_PERGUNTAS = Object.keys(PERGUNTAS).length;
 
@@ -56,7 +57,7 @@ const Destaque: React.FC<{ servico: Servico }> = ({ servico }) => {
     const { linha } = pior;
     return (
       <div>
-        <p className="font-display text-2xl font-bold text-slate-900">
+        <p className="text-2xl font-extrabold text-slate-900">
           {linha.posicaoFoco}º{' '}
           <span className="text-base font-semibold text-slate-600">de {linha.comDado} cidades</span>
         </p>
@@ -69,7 +70,7 @@ const Destaque: React.FC<{ servico: Servico }> = ({ servico }) => {
   const reclamacoes = reclamacoesDe(servico);
   return (
     <div>
-      <p className="font-display text-2xl font-bold text-slate-900">Sem comparação</p>
+      <p className="text-2xl font-extrabold text-slate-900">Sem comparação</p>
       {reclamacoes && (
         <p className="mt-0.5 text-sm text-slate-700">
           {reclamacoes.valor2025.toLocaleString('pt-BR')} reclamações na Ouvidoria em 2025
@@ -82,8 +83,8 @@ const Destaque: React.FC<{ servico: Servico }> = ({ servico }) => {
 const Lista: React.FC = () => (
   <div className="space-y-6">
     <header>
-      <h1 className="text-2xl font-bold text-slate-900">Cidadão</h1>
-      <p className="mt-1 max-w-3xl text-base text-slate-700">
+      <h1 className={TITULO_PAGINA}>Cidadão</h1>
+      <p className="mt-1 max-w-3xl text-base text-slate-600">
         Onde os serviços da Prefeitura entregam menos ao cidadão do que poderiam, e o que pode explicar.
       </p>
     </header>
@@ -106,7 +107,7 @@ const Lista: React.FC = () => (
             </div>
             <LinkInterno
               para={{ secao: 'cidadao', servico: servico.id }}
-              className="inline-flex min-h-11 items-center gap-1 rounded font-semibold text-teal-800 focus-visible:outline-2 focus-visible:outline-teal-700"
+              className={`${BOTAO} w-full`}
             >
               Abrir caso
               <span className="sr-only">: {servico.nome}</span>
@@ -118,7 +119,7 @@ const Lista: React.FC = () => (
     </ul>
 
     <section className={`${CARTAO} text-sm text-slate-700 leading-relaxed`}>
-      <h2 className="font-semibold text-slate-900">Como ler</h2>
+      <h2 className="text-base font-bold text-slate-900">Como ler</h2>
       <ul className="mt-2 list-disc pl-5 space-y-1">
         <li>
           Os três primeiros serviços testam o modelo. Estão em ordem: primeiro os que ficam mais
@@ -243,7 +244,7 @@ const PerguntasFepese: React.FC<{ codigos: string[] }> = ({ codigos }) => (
 
 const Bloco: React.FC<{ titulo: string; children: React.ReactNode }> = ({ titulo, children }) => (
   <div>
-    <h3 className="text-sm font-semibold text-slate-900">{titulo}</h3>
+    <h3 className="text-base font-bold text-slate-900">{titulo}</h3>
     <div className="mt-1.5 text-sm text-slate-700 leading-relaxed">{children}</div>
   </div>
 );
@@ -308,8 +309,8 @@ const Estudo: React.FC<{ servico: Servico }> = ({ servico }) => {
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Serviços
         </LinkInterno>
-        <h1 className="text-2xl font-bold text-slate-900">{servico.nome}</h1>
-        <p className="mt-1 max-w-3xl text-base text-slate-700">{servico.resumo}</p>
+        <h1 className={TITULO_PAGINA}>{servico.nome}</h1>
+        <p className="mt-1 max-w-3xl text-base text-slate-600">{servico.resumo}</p>
         <p className="mt-1 text-sm text-slate-600">
           Pasta {servico.pasta}. {servico.controle}
         </p>
@@ -347,14 +348,13 @@ const Estudo: React.FC<{ servico: Servico }> = ({ servico }) => {
         <div className="mt-3 divide-y divide-slate-200">
           {servico.respostas.map((r) => (
             <div key={r.pergunta} className="py-4 lg:grid lg:grid-cols-[16rem_1fr] lg:gap-6">
-              <h3 className="text-base font-semibold text-slate-900">{PERGUNTAS[r.pergunta]}</h3>
+              <h3 className="text-base font-bold text-slate-900">{PERGUNTAS[r.pergunta]}</h3>
               <div className="mt-2 space-y-4 lg:mt-0">
                 {'falta' in r ? (
-                  <div className="text-sm text-slate-700">
-                    <p>
-                      <strong className="font-semibold text-slate-900">Sem dado.</strong> {r.falta}
-                    </p>
-                    <p className="mt-0.5 text-slate-600">Onde buscar: {r.ondeBuscar}</p>
+                  <div className="space-y-1.5 text-sm text-slate-700">
+                    <SemDado />
+                    <p>{r.falta}</p>
+                    <p className="text-slate-600">Onde buscar: {r.ondeBuscar}</p>
                   </div>
                 ) : (
                   r.medidas.map((m) => <BlocoMedida key={m.nome} medida={m} />)

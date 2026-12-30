@@ -10,7 +10,7 @@ export const consultor: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Base real da Ouvidoria 2025 e transparência sobre notas sem comparativo municipal',
     descricao:
-      'O enquadramento de prioridade da Pasta SEINFRA usa os dados reais do Relatório de Manifestações à Ouvidoria 2025 (21.871 processos · 1º lugar da Prefeitura; sem recorte por bairro: null). Onde não há nota comparativa municipal auditada em ranking oficial, o desempenho permanece explicitamente como null até implantação de painel operacional próprio.',
+      'O enquadramento de prioridade da Pasta SEINFRA usa os dados reais do Relatório de Manifestações à Ouvidoria 2025 (21.871 processos · 1º lugar da Prefeitura; sem recorte por bairro). Onde não há nota comparativa municipal auditada em ranking oficial, o desempenho permanece sem dado até implantação de painel operacional próprio.',
   },
   coberturaFepese: coberturaDaPasta('SEINFRA'),
   diagnostico: [
@@ -19,7 +19,7 @@ export const consultor: PastaConsultorData = {
       valor: '21.871 (28,94%)',
       referencia: 'Ouvidoria 2025 · 1º despacho',
       status: 'critico',
-      nota: 'Maior volume de demandas entre todas as Pastas; recorte por bairro ainda indisponível (null).',
+      nota: 'Maior volume de demandas entre todas as Pastas; recorte por bairro ainda sem dado.',
     },
     {
       label: 'Principais reclamações na Ouvidoria 2025',
@@ -106,7 +106,7 @@ export const consultor: PastaConsultorData = {
       prazoSugerido: 'Curto prazo (3–6 meses)',
       acoes: [
         'Criar painel operacional mensal da Pasta SEINFRA cobrindo iluminação, asfalto, drenagem e patrolamento (hoje com 0 perguntas diretas na FEPESE).',
-        'Solicitar padronização de localização nos registros da Ouvidoria para habilitar futuramente a leitura por bairro (hoje null).',
+        'Solicitar padronização de localização nos registros da Ouvidoria para habilitar futuramente a leitura por bairro (hoje sem dado).',
       ],
     },
   ],

@@ -5,7 +5,7 @@ import { AvisoModeloReferenciaBanner } from '../components/SeletorCidade';
 import { useEstadoMetas } from '../components/metas/AcessoMetas';
 import { FormularioMeta } from '../components/metas/FormularioMeta';
 import { SituacaoPastas, type FiltroSituacao } from '../components/pastas/SituacaoPastas';
-import { BOTAO_PRINCIPAL } from '../components/prefeita/estilos';
+import { BOTAO_PRINCIPAL, FAIXA_ABAS, TITULO_PAGINA, classeAba } from '../components/prefeita/estilos';
 import { OKRS_UPDATED_EVENT, carregarOkrs, type OkrSalvoPasta } from '../data/okrsLocalStore';
 import { useAbaVisivel } from '../hooks/useAbaVisivel';
 import { useLeituraPastas } from '../hooks/useLeituraPastas';
@@ -67,14 +67,14 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
   const pastas = dados.semaforo_pastas ?? [];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {servidorConectado && baseDeApoio && !loading && aba === undefined && (
         <AvisoServidor tentando={loading} onTentar={() => void carregar()} />
       )}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Pastas e metas</h1>
-          <p className="mt-0.5 text-sm sm:text-base text-slate-600">
+          <h1 className={TITULO_PAGINA}>Pastas e metas</h1>
+          <p className="mt-1 text-base text-slate-600">
             As {pastas.length} Pastas em uma lista só. Abra uma para ver metas, indicadores e o
             especialista de IA.
           </p>
@@ -91,18 +91,14 @@ export const PastasEMetasView: React.FC<PastasEMetasViewProps> = ({
       <nav
         ref={abasRef}
         aria-label="Partes de Pastas e metas"
-        className="flex gap-x-6 overflow-x-auto border-b border-slate-300"
+        className={FAIXA_ABAS}
       >
         {ABAS.map(({ id, nome }) => (
           <LinkInterno
             key={nome}
             para={{ secao: 'pastas', aba: id }}
             aria-current={aba === id ? 'page' : undefined}
-            className={`inline-flex items-center min-h-11 text-sm sm:text-base font-semibold whitespace-nowrap border-b-3 focus-visible:outline-2 focus-visible:outline-teal-700 ${
-              aba === id
-                ? 'border-teal-700 text-teal-700'
-                : 'border-transparent text-slate-700 hover:text-slate-900'
-            }`}
+            className={classeAba(aba === id)}
           >
             {nome}
           </LinkInterno>

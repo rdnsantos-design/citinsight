@@ -17,7 +17,7 @@ export const CaminhoDoCaso: React.FC<{ modulo: ModuloDeCasos; etapa: 1 | 2 | 3 }
   return (
     <ol
       aria-label="Caminho deste caso"
-      className="flex justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3.5 sm:justify-start sm:gap-8 sm:px-6"
+      className="flex justify-between gap-2 rounded-xl novo:rounded-2xl border border-slate-200 bg-white px-4 py-3.5 sm:justify-start sm:gap-8 sm:px-6"
     >
       {etapas.map(({ nome, onde }, i) => {
         const atual = i + 1 === etapa;

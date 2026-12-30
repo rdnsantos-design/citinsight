@@ -6,7 +6,7 @@ import { Sidebar } from './components/Sidebar';
 import { AbrirDesatualizadosContext } from './components/dados/DadoDesatualizado';
 import { getIndiceCatalogoParaCidade } from './data/indicesCatalogoHome';
 import { LinkInterno } from './navegacao/LinkInterno';
-import { MODULOS, itemDaRota, nomeDaSecao } from './navegacao/modulos';
+import { MODULOS, itemDaRota, nomeDaSecao, temVisualNovo } from './navegacao/modulos';
 import { navegar, useEndereco } from './navegacao/navegador';
 import {
   lerEndereco,
@@ -172,8 +172,7 @@ function AppShell() {
       rota.secao === 'cidadao' ||
       (rota.secao === 'pastas' && !rota.pasta));
 
-  // As telas trocadas para o desenho novo entram aqui, uma de cada vez.
-  const visualNovo = rota !== null && ['/', '/implantacao', '/acompanhamento'].includes(montarEndereco(rota));
+  const visualNovo = rota !== null && temVisualNovo(rota, ehJoinville);
 
   const titulo = trilha.map((passo) => passo.nome).reverse().join(' · ');
   useEffect(() => {

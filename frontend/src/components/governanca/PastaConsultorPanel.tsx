@@ -96,10 +96,10 @@ const FAIXA_PRIORIDADE_ESTILO: Record<FaixaPrioridade, string> = {
 };
 
 function montarTooltipPrioridade(detalhe: PrioridadeIpaItemDetalhe): string {
-  const gapTxt = detalhe.gapPerformance !== null ? `${detalhe.gapPerformance}` : 'null';
-  const impTxt = detalhe.importanciaIpa !== null ? `${detalhe.importanciaIpa}` : 'null';
+  const gapTxt = detalhe.gapPerformance !== null ? `${detalhe.gapPerformance}` : 'sem dado';
+  const impTxt = detalhe.importanciaIpa !== null ? `${detalhe.importanciaIpa}` : 'sem dado';
   if (detalhe.ouvidoriaNull) {
-    return `Pesos 60/40 (Ouvidoria null — sem vínculo direto, nunca convertido em zero) · Distância no desempenho: ${gapTxt} · Importância: ${impTxt}`;
+    return `Pesos 60/40 (sem dado da Ouvidoria ligado a este assunto) · Distância no desempenho: ${gapTxt} · Importância: ${impTxt}`;
   }
   const ouvTxt =
     detalhe.volumeOuvidoria !== null
@@ -354,8 +354,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               </h3>
             </div>
             <p className="text-xs text-slate-600">
-              Itens com importância ou desempenho igual a <code className="font-mono">null</code>{' '}
-              são alocados automaticamente na faixa Sem painel de acompanhamento / Sem dados.
+              Itens sem dado de importância ou desempenho são alocados automaticamente na faixa Sem painel de acompanhamento / Sem dados.
             </p>
           </div>
 
@@ -379,7 +378,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               Ordenação Executiva por Score de Prioridade — Pasta {data.pastaSigla}
             </p>
             <span className="text-[11px] text-slate-500">
-              Fórmula: 45% distância + 30% importância + 25% Ouvidoria (ou 60/40 quando Ouvidoria = null)
+              Fórmula: 45% distância + 30% importância + 25% Ouvidoria (ou 60/40 sem dado da Ouvidoria)
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -597,7 +596,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                   Sem painel de acompanhamento / Sem dados
                 </p>
                 <p className="text-[11px] text-amber-900">
-                  Indicadores sem medição disponível (<code className="font-mono">null</code>)
+                  Indicadores sem medição disponível,
                   retidos fora de Q3/Q4 até a implantação do painel operacional
                 </p>
               </div>

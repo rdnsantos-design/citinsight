@@ -11,7 +11,7 @@ export const consultor: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Calibração da percepção cidadã (Ouvidoria 156) e lacunas de Acesso (Pré-escola)',
     descricao:
-      'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156 e o painel operacional de Pré-escola (4–5 anos) permanecem explicitamente como null até integração.',
+      'Os indicadores de Qualidade e Acesso refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156 e o painel operacional de Pré-escola (4–5 anos) permanecem sem dado até integração.',
   },
   coberturaFepese: coberturaDaPasta('SED'),
   diagnostico: [
@@ -41,7 +41,7 @@ export const consultor: PastaConsultorData = {
       valor: null,
       referencia: 'FEPESE · 45/91 prontas (42 backlog)',
       status: 'sem_dado',
-      nota: 'Sem painel FEPESE planejado para Pré-escola (4–5 anos) e sem série comparativa municipal calibrada de Ouvidoria 156 (null).',
+      nota: 'Sem painel FEPESE planejado para Pré-escola (4–5 anos) e sem série comparativa municipal calibrada de Ouvidoria 156 (sem dado).',
     },
   ],
   matrizIpa: [

@@ -8,12 +8,13 @@ import {
 } from '../../services/metasApi';
 import { dadoCongelado } from '../../data/dadosDesatualizados';
 import { AcoesCongeladas, SeloDesatualizado } from '../dados/DadoDesatualizado';
+import { SeloRascunho } from '../dados/SeloRascunho';
 import { comUnidade } from './CamposMeta';
 
 const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ indicador }) => {
   const { comparacao, unidade } = indicador;
   return (
-    <div className="space-y-1 text-xs text-slate-700">
+    <div className="space-y-1 text-sm text-slate-700">
       <p>
         Joinville hoje: <strong>{comUnidade(indicador.valor, unidade)}</strong> ({indicador.ano})
       </p>
@@ -35,7 +36,7 @@ const SituacaoIndicador: React.FC<{ indicador: IndicadorParaProposta }> = ({ ind
           {r.valor === null ? '.' : `: ${comUnidade(r.valor, unidade)}.`}
         </p>
       ))}
-      <p className="text-[11px] text-slate-500">
+      <p className="text-xs text-slate-500">
         Fonte: {indicador.fonte}. {indicador.observacao}
       </p>
     </div>
@@ -49,7 +50,9 @@ export const PropostaIA: React.FC<{
   indicadorInicial?: string | null;
   proposta: PropostaOkr | null;
   onProposta: (proposta: PropostaOkr) => void;
-}> = ({ pastaSigla, ciclo, indicadorInicial, proposta, onProposta }) => {
+  /** A pessoa trocou o indicador na lista. */
+  onIndicador?: (indicador: IndicadorParaProposta | null) => void;
+}> = ({ pastaSigla, ciclo, indicadorInicial, proposta, onProposta, onIndicador }) => {
   const [indicadores, setIndicadores] = useState<IndicadorParaProposta[]>([]);
   const [indicadorId, setIndicadorId] = useState('');
   const [pedindo, setPedindo] = useState(false);
@@ -89,15 +92,18 @@ export const PropostaIA: React.FC<{
   return (
     <section
       aria-label="Proposta com IA"
-      className="rounded-lg border border-teal-200 bg-teal-50/50 p-3 space-y-2.5"
+      className="rounded-xl border border-teal-200 bg-teal-50/50 p-4 space-y-2.5"
     >
       <label className="block space-y-1">
-        <span className="text-xs font-semibold text-teal-950">Partir de um indicador da Pasta</span>
+        <span className="text-sm font-semibold text-teal-950">Partir de um indicador da Pasta</span>
         <select
           value={indicadorId}
-          onChange={(e) => setIndicadorId(e.target.value)}
+          onChange={(e) => {
+            setIndicadorId(e.target.value);
+            onIndicador?.(indicadores.find((item) => item.id === e.target.value) ?? null);
+          }}
           disabled={pedindo}
-          className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
+          className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600"
         >
           {indicadores.map((item) => (
             <option key={item.id} value={item.id}>
@@ -115,20 +121,21 @@ export const PropostaIA: React.FC<{
         type="button"
         onClick={() => void pedir()}
         disabled={pedindo || dadoCongelado(indicador.id) !== null}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg"
+        className="inline-flex min-h-11 items-center gap-2 px-4 text-sm font-bold text-petroleo bg-white border-2 border-petroleo hover:bg-teal-50 disabled:opacity-60 rounded-xl"
       >
         <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
         {pedindo ? 'A IA está escrevendo…' : proposta ? 'Pedir outra proposta' : 'Pedir uma meta à IA'}
       </button>
       {erro && (
-        <p role="alert" className="text-xs text-rose-800">
+        <p role="alert" className="text-sm text-rose-800">
           {erro}
         </p>
       )}
       {proposta && (
-        <div role="status" className="space-y-1.5 border-t border-teal-200 pt-2.5 text-xs text-slate-700">
-          <p className="font-semibold text-teal-950">
-            Rascunho da IA. Confira e ajuste abaixo; nada foi gravado.
+        <div role="status" className="space-y-1.5 border-t border-teal-200 pt-2.5 text-sm text-slate-700">
+          <p className="flex flex-wrap items-center gap-2 font-semibold text-teal-950">
+            <SeloRascunho forte />
+            Escrito pela IA. Confira e ajuste abaixo; nada foi gravado.
           </p>
           {proposta.resultados.map((r, idx) => (
             <p key={r.descricao}>
