@@ -140,8 +140,7 @@ export const OuvidoriaView: React.FC<OuvidoriaViewProps> = ({ onSelectPasta }) =
           <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">
             <strong className="font-semibold">Transparência dos dados:</strong> Relatório anual sem
-            recorte por bairro (<code className="font-mono text-[11px]">recortePorBairro: null</code>
-            ). Os números abaixo refletem exclusivamente o consolidado oficial da Ouvidoria 2025
+            recorte por bairro (sem dado). Os números abaixo refletem exclusivamente o consolidado oficial da Ouvidoria 2025
             (corte em {OUVIDORIA_2025_RESUMO.dataCorte}), sem estimativas territoriais.
           </p>
         </div>

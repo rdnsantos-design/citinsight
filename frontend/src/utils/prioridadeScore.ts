@@ -184,7 +184,7 @@ export function calcularScorePrioridade({
 
 export function formatarSeloPesos(pesos: PesosPrioridade, ouvidoriaNull: boolean): string {
   if (ouvidoriaNull || pesos.ouvidoria === 0) {
-    return '60/40 · Ouvidoria null';
+    return '60/40 · sem dado da Ouvidoria';
   }
   return '45/30/25';
 }

@@ -1402,6 +1402,26 @@ def _gerar_resposta_deterministica(
 
 
 
+_NULL_POR_EXTENSO = (
+    (r"\(REM-F e recortePorBairro\)", "(REM-F e recorte por bairro)"),
+    (r"recorte ?por ?bairro: null", "sem recorte por bairro"),
+    (r"null \(sem dados?\)", "sem dado"),
+    (r"congress: null", "Congress: sem vínculo"),
+    (r"ouvidoria null", "sem dado da Ouvidoria"),
+    (r"dados null", "os dados que faltam"),
+    (r"como null", "sem dado"),
+    (r"(?:/null| \((?:status: )?null\)|: null(?=\)))", ""),
+    (r"\bnull\b", "sem dado"),
+)
+
+
+def _sem_a_palavra_null(texto: str) -> str:
+    """Na tela, a falta de dado aparece em palavras. No código e na API, o valor segue `null`."""
+    for padrao, extenso in _NULL_POR_EXTENSO:
+        texto = re.sub(padrao, extenso, texto, flags=re.IGNORECASE)
+    return texto
+
+
 def _avisar_sem_ia(resposta: str, pasta_sigla: str | None) -> str:
     """Deixa claro que a síntese é geral, e não a resposta à pergunta feita."""
     alvo = f"da Pasta {pasta_sigla}" if pasta_sigla else "da cidade"
@@ -1543,7 +1563,7 @@ def responder_pergunta_assistente(
     if lista_da_tela:
         resposta_det = "\n".join([*_linhas_prioridades_da_tela(lista_da_tela), resposta_det])
     return {
-        "resposta": _avisar_sem_ia(resposta_det, pasta_limpa),
+        "resposta": _avisar_sem_ia(_sem_a_palavra_null(resposta_det), pasta_limpa),
         "modo": "FALLBACK_DETERMINISTICO",
         "fontes_usadas": fontes_det,
         "citacoes": [],

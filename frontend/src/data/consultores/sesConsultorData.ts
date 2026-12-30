@@ -11,7 +11,7 @@ export const consultor: PastaConsultorData = {
   avisoCalibracao: {
     titulo: 'Calibração da percepção cidadã (Ouvidoria 156) e séries clínicas isoladas',
     descricao:
-      'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156 e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem explicitamente como null até entrega ou integração.',
+      'Os indicadores de Acesso e Qualidade da Saúde refletem dados oficiais auditados do IDGM 2024 e do CLP 2026. A percepção cidadã da Ouvidoria 156 e os painéis operacionais de Mortalidade Infantil, Pré-natal (7+) e DCNT seguem sem dado até entrega ou integração.',
   },
   coberturaFepese: coberturaDaPasta('SES'),
   diagnostico: [
@@ -41,7 +41,7 @@ export const consultor: PastaConsultorData = {
       valor: null,
       referencia: 'FEPESE · 3/34 prontas (31 backlog)',
       status: 'sem_dado',
-      nota: 'Mortalidade prematura por DCNT, pré-natal (7+) e mortalidade infantil estão fora do escopo FEPESE (null).',
+      nota: 'Mortalidade prematura por DCNT, pré-natal (7+) e mortalidade infantil estão fora do escopo FEPESE (sem dado).',
     },
   ],
   matrizIpa: [

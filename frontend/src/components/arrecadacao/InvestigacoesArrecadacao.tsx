@@ -24,6 +24,7 @@ import {
   useMetaDoCaso,
   valorDoNumero,
 } from './CasosEmGestao';
+import { TITULO, TITULO_PAGINA } from '../prefeita/estilos';
 import { AchadosDoCaso } from './AchadosDoCaso';
 import { LeiturasDoIss } from './LeiturasDoIss';
 import { MatrizOportunidades, agruparCasos } from './MatrizOportunidades';
@@ -64,7 +65,7 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
   <div className="overflow-x-auto coluna-fixa">
     <table className="w-full text-sm tabular-nums">
       <thead>
-        <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+        <tr className="border-b border-slate-200 text-xs text-slate-600 text-right">
           <th className="py-2 pr-3 text-left font-medium">O que se vê</th>
           <th className="py-2 px-2 font-medium">{cidade}</th>
           <th className="py-2 px-2 font-medium">Cidade do meio entre as outras</th>
@@ -72,11 +73,11 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
           <th className="py-2 pl-2 font-medium">Com dado</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+      <tbody className="divide-y divide-slate-200 text-right text-slate-700">
         {caso.numeros.map((n) => (
           <tr key={n.nome}>
             <th className="py-2 pr-3 text-left font-normal text-slate-900">
-              {n.nome} <span className="text-xs text-slate-500">({n.ano})</span>
+              {n.nome} <span className="text-xs text-slate-600">({n.ano})</span>
             </th>
             <td className="py-2 px-2 font-semibold text-slate-900 whitespace-nowrap">
               {valorDoNumero(n.unidade, n.valor)}
@@ -95,7 +96,7 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
 
 const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ dados, cidade }) => (
   <div>
-    <h3 className="text-sm font-semibold text-slate-900">
+    <h3 className="text-base font-bold text-slate-900">
       {dados.servicos.length} serviços na lista a rever
     </h3>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
@@ -106,7 +107,7 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
     <div className="mt-3 overflow-x-auto coluna-fixa">
       <table className="w-full text-sm tabular-nums">
         <thead>
-          <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+          <tr className="border-b border-slate-200 text-xs text-slate-600 text-right">
             <th className="py-2 pr-3 text-left font-medium">Serviço</th>
             <th className="py-2 px-2 font-medium">{cidade}</th>
             <th className="py-2 px-2 font-medium">Mesmo porte ({dados.cidades_grupo})</th>
@@ -116,13 +117,13 @@ const TabelaARever: React.FC<{ dados: AliquotasARever; cidade: string }> = ({ da
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+        <tbody className="divide-y divide-slate-200 text-right text-slate-700">
           {dados.servicos.map((s) => (
             <tr key={s.codigo}>
               <th className="py-2 pr-3 text-left font-normal text-slate-900">
                 {s.codigo} {s.nome}
                 {s.pago_no_local && (
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-xs text-slate-600">
                     O imposto é pago onde a obra acontece
                   </span>
                 )}
@@ -169,7 +170,7 @@ const Certeza: React.FC<{
   ];
   return (
     <div>
-      <h3 className="text-sm font-semibold text-slate-900">Até onde dá para afirmar</h3>
+      <h3 className="text-base font-bold text-slate-900">Até onde dá para afirmar</h3>
       <dl className="mt-2 space-y-2 text-sm leading-relaxed">
         {linhas.map(
           ([nome, texto]) =>
@@ -191,7 +192,7 @@ const TabelaSimples: React.FC<{ dados: SimplesNacional; codigoIbge: string }> = 
   codigoIbge,
 }) => (
   <div>
-    <h3 className="text-sm font-semibold text-slate-900">Empresas do Simples Nacional</h3>
+    <h3 className="text-base font-bold text-slate-900">Empresas do Simples Nacional</h3>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
       No Simples, uma tabela do país define quanto a empresa paga, e não a lei da cidade. Por isso,
       é a comparação mais próxima de regra igual que há hoje.
@@ -209,13 +210,13 @@ const TabelaSimples: React.FC<{ dados: SimplesNacional; codigoIbge: string }> = 
       <div className="mt-2 overflow-x-auto coluna-fixa">
         <table className="w-full text-sm tabular-nums">
           <thead>
-            <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+            <tr className="border-b border-slate-200 text-xs text-slate-600 text-right">
               <th className="py-2 pr-3 text-left font-medium">Por habitante, em {dados.ano}</th>
               <th className="py-2 px-2 font-medium">Repasse do Simples</th>
               <th className="py-2 pl-2 font-medium">ISS total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+          <tbody className="divide-y divide-slate-200 text-right text-slate-700">
             {dados.cidades.map((c) => {
               const destaque = c.codigo_ibge === codigoIbge ? 'font-semibold text-slate-900' : '';
               return (
@@ -288,7 +289,7 @@ const PerguntaAIa: React.FC<{
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-slate-900">Pergunte à IA sobre este caso</h3>
+      <h3 className="text-base font-bold text-slate-900">Pergunte à IA sobre este caso</h3>
       <div aria-live="polite" className="space-y-3">
         {trocas.map((t, i) => (
           <div key={i} className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
@@ -296,7 +297,7 @@ const PerguntaAIa: React.FC<{
             <p className="mt-1.5 text-sm text-slate-800 leading-relaxed whitespace-pre-line">
               {t.resposta.replace(/\*\*/g, '')}
             </p>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-slate-600">
               Escrito pela IA. Ela não decide nem muda o caso.
               {t.diretriz && ` Recebeu a diretriz ${t.diretriz} do módulo.`}
             </p>
@@ -352,12 +353,12 @@ const CidadesEmEstudo: React.FC<{
   dados: NonNullable<Investigacoes['cidades_em_estudo']>;
 }> = ({ dados }) => (
   <div>
-    <h3 className="text-sm font-semibold text-slate-900">Cidades em estudo para o ISS</h3>
+    <h3 className="text-base font-bold text-slate-900">Cidades em estudo para o ISS</h3>
     <p className="mt-1 text-xs text-slate-600 leading-relaxed">{dados.aviso}</p>
     <div className="mt-2 overflow-x-auto coluna-fixa">
       <table className="w-full text-sm tabular-nums">
         <thead>
-          <tr className="border-b border-slate-200 text-xs text-slate-500 text-right">
+          <tr className="border-b border-slate-200 text-xs text-slate-600 text-right">
             <th className="py-2 pr-3 text-left font-medium">Por habitante, em {dados.ano}</th>
             <th className={CABECALHO_ESTUDO}>ISS total</th>
             <th className={CABECALHO_ESTUDO}>Sem multa, juros e dívida</th>
@@ -366,7 +367,7 @@ const CidadesEmEstudo: React.FC<{
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 text-right text-slate-700">
+        <tbody className="divide-y divide-slate-200 text-right text-slate-700">
           {dados.cidades.map((c) => (
             <tr key={c.codigo_ibge}>
               <th className="py-2 pr-3 text-left font-normal text-slate-900">
@@ -386,7 +387,7 @@ const CidadesEmEstudo: React.FC<{
 /** Práticas com documento: o tipo e o limite vêm junto, porque plano e norma não provam resultado. */
 const PraticasComDocumento: React.FC<{ praticas: PraticaDocumentada[] }> = ({ praticas }) => (
   <div>
-    <h3 className="text-sm font-semibold text-slate-900">O que há em documento</h3>
+    <h3 className="text-base font-bold text-slate-900">O que há em documento</h3>
     <ul className="mt-2 space-y-3">
       {praticas.map((p) => (
         <li key={p.id} className="text-sm text-slate-700 leading-relaxed">
@@ -427,10 +428,10 @@ const Caso: React.FC<{
   const confirmada = caso.situacao === 'causa_confirmada';
   const concluido = confirmada || caso.situacao === 'descartado';
   return (
-    <article className="space-y-4">
+    <article className="space-y-5">
       <header>
         <VoltarParaCasos />
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">{caso.titulo}</h1>
+        <h1 className={TITULO_PAGINA}>{caso.titulo}</h1>
         <p className="mt-1 text-base text-slate-700">{caso.pergunta}</p>
         <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600">
           <Etiqueta situacao={caso.situacao} />
@@ -457,10 +458,10 @@ const Caso: React.FC<{
       )}
 
       <section className={`${CARTAO} space-y-4`}>
-        <p className="text-base text-slate-900">{numeroPrincipal(caso)}.</p>
+        <p className="text-lg font-bold text-slate-900">{numeroPrincipal(caso)}.</p>
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Próximo passo</h2>
-          <p className="mt-1 text-sm text-slate-700">{caso.proximo_passo}</p>
+          <h2 className="text-base font-bold text-slate-900">Próximo passo</h2>
+          <p className="mt-1 text-base text-slate-700">{caso.proximo_passo}</p>
         </div>
         {caso.meta && (
           <div className="border-t border-slate-200 pt-4">
@@ -475,19 +476,19 @@ const Caso: React.FC<{
         )}
       </section>
 
-      <section className={`${CARTAO} space-y-6`} aria-label="O estudo">
+      <section className={`${CARTAO} space-y-7`} aria-label="O estudo">
       <AchadosDoCaso caso={caso} ocultos={Boolean(dados.achados_ocultos)} />
       {!pai && <Numeros caso={caso} cidade={cidade.nome} />}
       {linhas.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-base font-bold text-slate-900">
             Perguntas sobre o trabalho da Prefeitura
           </h3>
           <p className="mt-1 text-xs text-slate-600">
             São hipóteses do que pode explicar o caso. Cada uma pode ser confirmada ou descartada
             sozinha.
           </p>
-          <ul className="mt-2 divide-y divide-slate-100">
+          <ul className="mt-2 divide-y divide-slate-200">
             {linhas.map((linha) => (
               <li key={linha.id} className="space-y-1 py-3">
                 <LinkInterno
@@ -523,7 +524,7 @@ const Caso: React.FC<{
       )}
 
       <div>
-        <h3 className="text-sm font-semibold text-slate-900">
+        <h3 className="text-base font-bold text-slate-900">
           {concluido && caso.achados?.length
             ? 'O que se supunha antes do achado da equipe'
             : 'O que pode explicar'}
@@ -536,7 +537,7 @@ const Caso: React.FC<{
               </strong>
               {e.texto}{' '}
               {e.finalidade === 'P2' && (
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-slate-600">
                   Trata da regra do imposto: estudo complementar.{' '}
                 </span>
               )}
@@ -566,7 +567,7 @@ const Caso: React.FC<{
 
       {caso.falta.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">O que falta saber</h3>
+          <h3 className="text-base font-bold text-slate-900">O que falta saber</h3>
           <ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-700">
             {caso.falta.map((f) => (
               <li key={f}>{f}</li>
@@ -577,7 +578,7 @@ const Caso: React.FC<{
 
       {caso.caminhos.length > 0 && caso.situacao !== 'descartado' && (
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-base font-bold text-slate-900">
             Caminhos possíveis{!confirmada && ', se a causa se confirmar'}
           </h3>
           <ul className="mt-2 space-y-2.5">
@@ -595,7 +596,7 @@ const Caso: React.FC<{
                     {c.fonte}
                   </a>
                 ) : (
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-600">
                     Sugestão, sem resultado publicado de outra cidade.
                   </span>
                 )}
@@ -662,7 +663,7 @@ export const InvestigacoesArrecadacao: React.FC<{
         <Caso key={caso.id} caso={caso} dados={dados} filtros={filtros} />
       ) : (
         <section className={CARTAO}>
-            <h2 className="text-base font-semibold text-slate-900">Onde {cidade.nome} pode melhorar</h2>
+            <h2 className={TITULO}>Onde {cidade.nome} pode melhorar</h2>
             <p className="mt-1 text-sm text-slate-700">
               Cada caso junta o que os dados públicos mostram, o que pode explicar e o que falta saber. O
               foco é processo, gestão, treinamento e ferramenta; mudar a regra do imposto é estudo complementar.

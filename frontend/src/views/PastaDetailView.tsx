@@ -12,7 +12,7 @@ import { contextoDaSugestao, contextoDoIndicador } from '../components/metas/con
 import { IndicadoresPasta } from '../components/pasta/IndicadoresPasta';
 import { MetasPasta } from '../components/pasta/MetasPasta';
 import { ResumoPasta } from '../components/pasta/ResumoPasta';
-import { SIGLA } from '../components/prefeita/estilos';
+import { FAIXA_ABAS, SIGLA, TITULO_PAGINA, classeAba } from '../components/prefeita/estilos';
 import { CONSULTORES_POR_PASTA } from '../data/consultores';
 import {
   calcularLacunasOperacionais,
@@ -216,7 +216,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <header className="space-y-1.5">
         <button
           type="button"
@@ -227,13 +227,13 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
           {breadcrumbPrefix}
         </button>
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            {pastaInfo.nome} <span className={`${SIGLA} sm:text-sm tracking-normal`}>{siglaNorm}</span>
+          <h1 className={TITULO_PAGINA}>
+            {pastaInfo.nome} <span className={`${SIGLA} sm:text-sm`}>{siglaNorm}</span>
           </h1>
           {leitura && (
             <span
               title={REGRA_SEMAFORO}
-              className={`rounded px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${COR_SITUACAO_PASTA[leitura.semaforo_status].fundo} ${COR_SITUACAO_PASTA[leitura.semaforo_status].texto}`}
+              className={`rounded-md px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${COR_SITUACAO_PASTA[leitura.semaforo_status].fundo} ${COR_SITUACAO_PASTA[leitura.semaforo_status].texto}`}
             >
               {ROTULO_SITUACAO_PASTA[leitura.semaforo_status]}
             </span>
@@ -255,7 +255,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
         ref={abasRef}
         role="tablist"
         aria-label={`Partes da página da ${siglaNorm}`}
-        className="scroll-mt-20 flex gap-x-5 sm:gap-x-6 overflow-x-auto [scrollbar-width:none] border-b border-slate-300"
+        className={`scroll-mt-36 ${FAIXA_ABAS}`}
       >
         {abas.map(({ id, nome }) => (
           <button
@@ -267,11 +267,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               setResponderId(undefined);
               onMudarAba(id);
             }}
-            className={`min-h-11 text-sm sm:text-base font-semibold whitespace-nowrap border-b-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700 ${
-              abaAtiva === id
-                ? 'border-teal-700 text-teal-700'
-                : 'border-transparent text-slate-700 hover:text-slate-900'
-            }`}
+            className={classeAba(abaAtiva === id)}
           >
             {nome}
           </button>

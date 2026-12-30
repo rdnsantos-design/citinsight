@@ -8,7 +8,7 @@ import type {
   Tributo,
 } from '../../services/arrecadacaoApi';
 
-export const CARTAO = 'bg-white border border-slate-200 rounded-xl p-5';
+export const CARTAO = 'bg-white border border-slate-200 rounded-xl novo:rounded-2xl p-5 novo:sm:p-6';
 
 /** Os casos e as fichas foram escritos só para esta cidade. */
 export const CIDADE_COM_CASOS = '4209102';
@@ -189,7 +189,7 @@ export const SITUACOES: Record<SituacaoCaso, { nome: string; explica: string; cl
   causa_confirmada: {
     nome: 'Causa confirmada',
     explica: 'O motivo foi provado, e a ação já pode ser escolhida.',
-    classe: 'bg-slate-900 border-slate-900 text-white',
+    classe: 'bg-marinho border-marinho text-white',
   },
   descartado: {
     nome: 'Descartado',
@@ -200,7 +200,7 @@ export const SITUACOES: Record<SituacaoCaso, { nome: string; explica: string; cl
 
 export const Etiqueta: React.FC<{ situacao: SituacaoCaso }> = ({ situacao }) => (
   <span
-    className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${SITUACOES[situacao].classe}`}
+    className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${SITUACOES[situacao].classe}`}
   >
     {SITUACOES[situacao].nome}
   </span>

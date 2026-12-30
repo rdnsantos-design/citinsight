@@ -317,7 +317,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Para ${cidadeAtiva.nome}/${cidadeAtiva.uf}, o CitInsight exibe ${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com dados oficiais carregados. O diagnóstico detalhado de 24 Pastas, cobertura FEPESE e Ouvidoria 2025 pertence ao modelo-referência de Joinville/SC (IBGE 4209102); demais dados municipais permanecem como null.`,
+        resposta: `Para ${cidadeAtiva.nome}/${cidadeAtiva.uf}, o CitInsight exibe ${dadosReais.comDadoCidade.length} de ${indicesCidade.length} rankings com dados oficiais carregados. O diagnóstico detalhado de 24 Pastas, cobertura FEPESE e Ouvidoria 2025 pertence ao modelo-referência de Joinville/SC (IBGE 4209102); demais dados municipais estão sem dado.`,
         fontesUsadas: ['Catálogo Multi-Cidade CitInsight (dados oficiais)'],
       };
     }
@@ -347,8 +347,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
         if (norm.includes('ouvidoria') || norm.includes('meta') || norm.includes('okr')) {
           const linhaOuv =
             ouvPasta.volumePrimeiroDespacho !== null
-              ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · ${ouvPasta.posicaoRankingPastas}º lugar entre as Pastas; recortePorBairro: null).`
-              : '• Ouvidoria 2025: sem registro nominal separado no consolidado anual (null).';
+              ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · ${ouvPasta.posicaoRankingPastas}º lugar entre as Pastas; sem recorte por bairro).`
+              : '• Ouvidoria 2025: sem registro nominal separado no consolidado anual.';
           const okrsSugeridos = consultor.okrsSugeridos
             .slice(0, 2)
             .map((o, idx) => `• OKR sugerido ${idx + 1} (${o.quadranteOrigem}): ${o.objetivo}`);
@@ -367,11 +367,11 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
 
         const linhasDiag = consultor.diagnostico
           .slice(0, 3)
-          .map((d) => `• ${d.label}: ${d.valor !== null ? d.valor : 'sem dado municipal (null)'}`);
+          .map((d) => `• ${d.label}: ${d.valor !== null ? d.valor : 'sem dado municipal'}`);
         const linhaOuv =
           ouvPasta.volumePrimeiroDespacho !== null
-            ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · recortePorBairro: null).`
-            : '• Ouvidoria 2025: sem registro nominal separado no consolidado (null).';
+            ? `• Ouvidoria 2025: ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · sem recorte por bairro).`
+            : '• Ouvidoria 2025: sem registro nominal separado no consolidado.';
         return {
           pergunta,
           modo: 'FALLBACK_DETERMINISTICO',
@@ -386,8 +386,8 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
 
       const linhaOuv =
         ouvPasta.volumePrimeiroDespacho !== null
-          ? `Na Ouvidoria 2025, a Pasta ${siglaAlvo} registrou ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · recortePorBairro: null).`
-          : `A Pasta ${siglaAlvo} não possui registro nominal separado na Ouvidoria 2025 (null).`;
+          ? `Na Ouvidoria 2025, a Pasta ${siglaAlvo} registrou ${ouvPasta.volumePrimeiroDespacho.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(ouvPasta.percentualTotal, 2)}% · sem recorte por bairro).`
+          : `A Pasta ${siglaAlvo} não possui registro nominal separado na Ouvidoria 2025.`;
       const totalFichas = FICHAS_POR_PASTA[siglaAlvo];
       const base = totalFichas
         ? `a biblioteca desta Pasta tem ${totalFichas} fichas com fonte, mas elas só respondem a perguntas com o servidor e a inteligência artificial disponíveis.`
@@ -411,7 +411,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       return {
         pergunta,
         modo: 'FALLBACK_DETERMINISTICO',
-        resposta: `Orquestrador da Prefeita · Ouvidoria 2025 de Joinville: ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(OUVIDORIA_2025_RESUMO.respondidosPct, 2)}% respondidos), sendo 31.113 reclamações e 12.495 denúncias.\nAs Pastas SEINFRA, SAMA e SES concentram 65,9% (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos) no 1º despacho. O relatório anual não traz recorte por bairro (recortePorBairro: null).`,
+        resposta: `Orquestrador da Prefeita · Ouvidoria 2025 de Joinville: ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (${formatarNumeroPtBr(OUVIDORIA_2025_RESUMO.respondidosPct, 2)}% respondidos), sendo 31.113 reclamações e 12.495 denúncias.\nAs Pastas SEINFRA, SAMA e SES concentram 65,9% (${OUVIDORIA_2025_RESUMO.top3PastasConcentracao.totalProcessos.toLocaleString('pt-BR')} processos) no 1º despacho. O relatório anual não traz recorte por bairro.`,
         fontesUsadas: ['Ouvidoria 2025 (Joinville)'],
       };
     }
@@ -448,7 +448,7 @@ export const LowPolyAssistant: React.FC<LowPolyAssistantProps> = ({
       modo: 'FALLBACK_DETERMINISTICO',
       resposta: [
         `Orquestrador da Prefeita · Joinville/SC (IBGE 4209102): IPS 2026 em #35 BR (${dadosReais.ips?.scoreTextoOficial ?? '69,93 pts'}), CSC 2026 em #${CSC_2026_JOINVILLE.posicaoTop100} (Δ +${CSC_2026_JOINVILLE.deltaPosicao}) e CLP 2026 em #${CLP_2026_JOINVILLE.geral.colocacao} (${dadosReais.totalPilaresCriticosClp} pilares > 100ª).`,
-        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; recortePorBairro: null) · metas: ${dadosReais.textoOkrsAtivos}. O REM-F segue indisponível (null).`,
+        `Na Ouvidoria 2025 foram ${OUVIDORIA_2025_RESUMO.totalProcessos.toLocaleString('pt-BR')} processos (SEINFRA, SAMA e SES concentram 65,9%; sem recorte por bairro) · metas: ${dadosReais.textoOkrsAtivos}. O REM-F segue indisponível.`,
       ].join('\n'),
       fontesUsadas: ['IPS Brasil 2026', 'CSC 2026', 'CLP 2026', 'Ouvidoria 2025 (Joinville)'],
     };

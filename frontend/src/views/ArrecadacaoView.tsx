@@ -56,9 +56,9 @@ const VALORES: { id: BaseValor; nome: string }[] = [
 ];
 
 function classeBotao(ativo: boolean): string {
-  return `max-lg:min-h-10 px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+  return `max-lg:min-h-10 px-3.5 py-1.5 novo:min-h-11 novo:px-4 text-xs novo:text-sm font-semibold rounded-lg novo:rounded-full border transition-colors whitespace-nowrap ${
     ativo
-      ? 'bg-teal-50 border-teal-300 text-teal-900'
+      ? 'bg-teal-50 border-teal-300 text-teal-900 novo:bg-teal-100 novo:border-teal-700'
       : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
   }`;
 }
@@ -128,7 +128,7 @@ const Painel: React.FC<{
             type="button"
             aria-expanded={filtroAberto}
             onClick={() => setFiltroAberto((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-700/20 rounded-lg whitespace-nowrap self-start"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 novo:min-h-11 novo:px-4 text-xs novo:text-sm font-medium novo:font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-700/20 rounded-lg whitespace-nowrap self-start"
           >
             {filtroAberto ? 'Fechar filtro' : 'Mudar cidades'}
             <ChevronDown
@@ -323,11 +323,11 @@ export const ArrecadacaoView: React.FC<ArrecadacaoViewProps> = ({
       {/* O caso tem título próprio. */}
       {!caso && (
         <header>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-3xl novo:text-3xl font-bold novo:font-extrabold tracking-tight novo:tracking-normal text-slate-900">
             {aba === 'oportunidades' ? nome : menu.find((item) => item.id === aba)?.nome}
           </h1>
           {aba === 'oportunidades' && (
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-base text-slate-600">
               Onde a cidade pode arrecadar melhor com processo, gestão, treinamento e ferramenta, e
               como ela fica ao lado de outras cidades nas contas oficiais.
             </p>

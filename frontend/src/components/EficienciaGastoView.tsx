@@ -91,7 +91,7 @@ export const EficienciaGastoView: React.FC<EficienciaGastoViewProps> = ({
         <div className="space-y-1">
           <p>
             <strong>Cálculo próprio do CitInsight, não é a nota da Folha.</strong> Nota oficial do
-            REM-F: <code className="font-mono">null</code> (conteúdo pago, não carregado).
+            REM-F: sem dado (conteúdo pago, não carregado).
           </p>
           <p>
             <strong>Valores em conferência na fonte oficial</strong>

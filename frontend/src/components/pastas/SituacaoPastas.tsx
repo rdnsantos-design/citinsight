@@ -145,7 +145,7 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
       </div>
 
       {linhas.length > 0 && (
-        <ul className="bg-white border border-slate-200 rounded-xl px-4 sm:px-5 py-2 divide-y divide-slate-200">
+        <ul className="bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-2 divide-y divide-slate-200">
           {linhas.map((pasta) => {
             const cor = COR_SITUACAO_PASTA[pasta.semaforo_status];
             const totalMetas = metasDe(pasta.sigla);
@@ -155,13 +155,13 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectPasta(pasta.sigla)}
-                  className="group w-full py-3.5 text-left grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 items-center lg:grid-cols-[minmax(0,17rem)_10rem_minmax(0,1fr)_6rem_auto] focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
+                  className="group w-full py-4 text-left grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 items-center lg:grid-cols-[minmax(0,13rem)_8.5rem_minmax(0,1fr)_5rem_auto] xl:grid-cols-[minmax(0,17rem)_10rem_minmax(0,1fr)_6rem_auto] focus-visible:outline-2 focus-visible:outline-teal-700 rounded"
                 >
-                  <span className="text-base font-semibold text-slate-900 leading-snug group-hover:underline">
+                  <span className="text-base font-bold text-slate-900 leading-snug group-hover:underline">
                     {pasta.nome} <span className={SIGLA}>{pasta.sigla}</span>
                   </span>
                   <span
-                    className={`justify-self-start rounded px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${cor.fundo} ${cor.texto}`}
+                    className={`justify-self-start rounded-md px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${cor.fundo} ${cor.texto}`}
                   >
                     {ROTULO_SITUACAO_PASTA[pasta.semaforo_status]}
                   </span>

@@ -321,8 +321,7 @@ export const RadarComparativoCidades: React.FC = () => {
           </div>
           <p className="text-xs text-slate-600 max-w-2xl">
             Escala compatível de 0 a 100 usando exclusivamente dados oficiais carregados. Eixos sem
-            nota publicada para uma das séries nunca são zerados — aparecem listados abaixo como{' '}
-            <code className="font-mono">null</code>.
+            nota publicada para uma das séries nunca são zerados — aparecem listados abaixo como “Sem dado”.
           </p>
         </div>
 
@@ -559,8 +558,7 @@ export const RadarComparativoCidades: React.FC = () => {
           <div className="flex items-center gap-2 text-xs font-semibold text-amber-950">
             <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
             <span>
-              Eixo sem dado comparável ({eixosSemDado.length}) — preservado como{' '}
-              <code className="font-mono">null</code> (nunca convertido em 0)
+              Eixo sem dado comparável ({eixosSemDado.length}) — mostrado como “Sem dado”, nunca como 0
             </span>
           </div>
           <ul className="space-y-1 text-[11px] text-amber-950/90 pl-6 list-disc">

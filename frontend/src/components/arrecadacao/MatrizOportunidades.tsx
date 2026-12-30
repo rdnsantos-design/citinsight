@@ -28,7 +28,7 @@ const COLUNAS = 'lg:grid lg:grid-cols-[1.2fr_1.5fr_1fr_1.7fr_1.1fr] lg:gap-4';
 /** O nome da coluna aparece junto do valor no celular, onde a lista vira cartões. */
 const Celula: React.FC<{ rotulo: string; children: React.ReactNode }> = ({ rotulo, children }) => (
   <div className="mt-2 lg:mt-0">
-    <span className="block text-xs text-slate-500 lg:sr-only">{rotulo}</span>
+    <span className="block text-xs font-semibold text-slate-600 lg:sr-only">{rotulo}</span>
     {children}
   </div>
 );
@@ -57,7 +57,7 @@ export const MatrizOportunidades: React.FC<{
   const link = (caso: CasoArrecadacao) => (
     <LinkInterno
       para={{ secao: 'arrecadacao', caso: caso.id }}
-      className="font-medium text-teal-800 underline"
+      className="text-base font-bold text-slate-900 leading-snug hover:underline"
     >
       {caso.titulo}
     </LinkInterno>
@@ -74,7 +74,7 @@ export const MatrizOportunidades: React.FC<{
       <div className="mt-4 text-sm text-slate-700">
         <div
           aria-hidden="true"
-          className={`hidden ${COLUNAS} border-b border-slate-200 pb-2 text-xs font-medium text-slate-500`}
+          className={`hidden ${COLUNAS} border-b border-slate-200 pb-2 text-xs font-semibold text-slate-600`}
         >
           <span>Oportunidade</span>
           <span>O que se vê</span>
@@ -82,11 +82,11 @@ export const MatrizOportunidades: React.FC<{
           <span>O que fazer agora</span>
           <span>Acompanhamento</span>
         </div>
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-slate-200">
           {agruparCasos(dados.casos).map(({ caso, linhas }) => (
-            <li key={caso.id} className="py-3.5">
+            <li key={caso.id} className="py-5">
               <div className={COLUNAS}>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   {link(caso)}
                   <span className="block">
                     <Etiqueta situacao={caso.situacao} />
@@ -104,22 +104,22 @@ export const MatrizOportunidades: React.FC<{
                   {caso.cidades_estudo?.length ? (
                     caso.cidades_estudo.join(', ')
                   ) : (
-                    <span className="text-slate-500">Ainda não escolhidas</span>
+                    <span className="text-slate-600">Ainda não escolhidas</span>
                   )}
                 </Celula>
                 <Celula rotulo="O que fazer agora">{caso.proximo_passo}</Celula>
                 <Celula rotulo="Acompanhamento">{acompanhamento(caso)}</Celula>
               </div>
               {linhas.length > 0 && (
-                <details className="mt-3 rounded-lg bg-slate-50 px-3 py-2">
-                  <summary className="cursor-pointer text-xs font-medium text-slate-700">
+                <details className="mt-4 rounded-xl bg-fundo px-4 py-3">
+                  <summary className="cursor-pointer text-sm font-semibold text-slate-800">
                     {linhas.length} perguntas de trabalho dentro deste caso
                   </summary>
                   <ul className="mt-2 space-y-2.5">
                     {linhas.map((l) => (
                       <li key={l.id}>
                         {link(l)}
-                        <span className="block text-xs text-slate-600">
+                        <span className="block text-sm text-slate-600">
                           {numeroPrincipal(l)}. {acompanhamento(l)}.
                         </span>
                       </li>

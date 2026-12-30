@@ -4,9 +4,9 @@ import type { KeyResultSalvo, OkrSalvoPasta } from '../../data/okrsLocalStore';
 import { dadoCongelado } from '../../data/dadosDesatualizados';
 
 const CLASSE_CAMPO =
-  'w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600';
+  'w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600';
 const CLASSE_CAMPO_KR =
-  'w-full px-3 py-1.5 text-[11px] text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600';
+  'w-full px-3 py-1.5 text-sm text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-teal-600';
 
 /** Número no formato brasileiro: 30, 1.800 ou 88,5. */
 const PADRAO_NUMERO = '-?([0-9]{1,3}([.][0-9]{3})+|[0-9]+)(,[0-9]+)?';
@@ -59,7 +59,7 @@ export const CamposResponsavelPrazo: React.FC<{
 }> = ({ responsavel, prazo, onResponsavel, onPrazo }) => (
   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <label className="sm:col-span-2 block space-y-1">
-      <span className="text-xs font-semibold text-slate-700">Responsável (opcional)</span>
+      <span className="text-sm font-semibold text-slate-700">Responsável (opcional)</span>
       <input
         type="text"
         maxLength={160}
@@ -70,7 +70,7 @@ export const CamposResponsavelPrazo: React.FC<{
       />
     </label>
     <label className="block space-y-1">
-      <span className="text-xs font-semibold text-slate-700">Prazo (opcional)</span>
+      <span className="text-sm font-semibold text-slate-700">Prazo (opcional)</span>
       <input
         type="date"
         min="2020-01-01"

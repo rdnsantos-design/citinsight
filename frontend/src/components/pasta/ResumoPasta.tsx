@@ -28,7 +28,7 @@ import { LowPolyAssistant } from '../assistant/LowPolyAssistant';
 import { AbrirDesatualizadosContext } from '../dados/DadoDesatualizado';
 import { useEstadoMetas } from '../metas/AcessoMetas';
 import { comUnidade, formatarPrazo } from '../metas/CamposMeta';
-import { BOTAO, CARTAO, LINK, TITULO } from '../prefeita/estilos';
+import { ABERTURA, BOTAO, CARTAO, LINK, TITULO } from '../prefeita/estilos';
 import { LinhaIndicador } from './LinhaIndicador';
 
 const RITMO: Record<NonNullable<RitmoMeta>, { nome: string; cor: string }> = {
@@ -45,18 +45,18 @@ const Faixa: React.FC<{ passo: PassoDaPasta; onAgir: (acao: AcaoPasso) => void }
 }) => (
   <section
     aria-label="Próximo passo"
-    className="bg-teal-900 text-white rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-7"
+    className={`${ABERTURA} flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8`}
   >
     <div className="min-w-0">
-      <p className="text-sm font-semibold text-teal-100">Próximo passo</p>
-      <h2 className="mt-1 text-xl font-bold leading-tight text-balance">{passo.titulo}</h2>
-      <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-teal-100">{passo.texto}</p>
+      <p className="text-sm font-semibold text-teal-300">Próximo passo</p>
+      <h2 className="mt-1 text-2xl font-extrabold leading-tight text-balance">{passo.titulo}</h2>
+      <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-slate-200">{passo.texto}</p>
     </div>
     <div className="shrink-0 flex flex-col gap-1">
       <button
         type="button"
         onClick={() => onAgir(passo.principal.acao)}
-        className="min-h-12 px-6 text-base font-bold text-teal-900 bg-white hover:bg-teal-50 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="min-h-12 px-6 text-base font-bold text-marinho bg-white hover:bg-slate-100 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {passo.principal.rotulo}
       </button>
@@ -116,7 +116,7 @@ const LinhaMeta: React.FC<{ meta: OkrSalvoPasta; onAbrir: () => void }> = ({ met
         </span>
         {situacao && (
           <span
-            className={`justify-self-start rounded px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${RITMO[situacao].cor}`}
+            className={`justify-self-start rounded-md px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${RITMO[situacao].cor}`}
           >
             {RITMO[situacao].nome}
           </span>
@@ -266,7 +266,7 @@ const Resumo: React.FC<
         (abertas.length === 0 ? (
           <section
             aria-label="Metas e cobranças"
-            className="bg-white border border-slate-200 rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="bg-white border border-slate-200 rounded-2xl px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <p className="text-base text-slate-900">
               <strong className="font-semibold">Metas e cobranças:</strong>{' '}
@@ -392,7 +392,7 @@ const Resumo: React.FC<
 
       <section
         aria-label="Ouvidoria 2025"
-        className="bg-white border border-slate-200 rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3"
+        className="bg-white border border-slate-200 rounded-2xl px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3"
       >
         <p className="text-base text-slate-900 tabular-nums">
           <strong className="font-semibold">Ouvidoria 2025:</strong>{' '}

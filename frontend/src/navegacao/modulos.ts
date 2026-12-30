@@ -181,3 +181,22 @@ export function itemDaRota(rota: Rota | null, ehJoinville: boolean): string | nu
   if (rota.secao === 'prefeita' && rota.acompanhamento) return 'acompanhamento';
   return rota.secao;
 }
+
+/** Telas já trocadas para o desenho do DESIGN_SYSTEM.md. As outras entram aqui, uma de cada vez. */
+export function temVisualNovo(rota: Rota, ehJoinville: boolean): boolean {
+  switch (rota.secao) {
+    case 'prefeita':
+      return Boolean(rota.pasta) || !rota.indice;
+    case 'pastas':
+    case 'colegiado':
+      return true;
+    case 'arrecadacao':
+      return abaDaArrecadacao(rota, ehJoinville) === 'oportunidades';
+    case 'cidadao':
+      return !rota.aba;
+    case 'ouvidoria':
+      return Boolean(rota.pasta);
+    default:
+      return false;
+  }
+}

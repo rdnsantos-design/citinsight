@@ -59,7 +59,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
         self.assertIn("Agente Orquestrador da Prefeita", resultado["resposta"])
         self.assertIn("65,9%", resultado["resposta"])
         self.assertIn("75.577", resultado["resposta"])
-        self.assertIn("null", resultado["resposta"].lower())
+        self.assertNotIn("null", resultado["resposta"].lower())
         self.assertNotIn("Secretarias", resultado["resposta"])
 
         for doc in (
@@ -108,7 +108,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
                     self.assertIn("Agente Especialista", resultado["resposta"])
                     self.assertIn(sigla, resultado["resposta"])
                     self.assertIn(trecho_esperado, resultado["resposta"])
-                    self.assertIn("null", resultado["resposta"].lower())
+                    self.assertNotIn("null", resultado["resposta"].lower())
                     self.assertNotIn("Secretarias", resultado["resposta"])
                     self.assertIn(arquivo_esperado, resultado["fontes_usadas"])
 
@@ -306,7 +306,7 @@ class TestAssistantServiceFallback(unittest.TestCase):
         self.assertEqual(res_det["modo"], "FALLBACK_DETERMINISTICO")
         self.assertIn("78,0", res_det["resposta"])
         self.assertIn("77,0", res_det["resposta"])
-        self.assertIn("60/40 · ouvidoria null", res_det["resposta"])
+        self.assertIn("60/40 · sem dado da Ouvidoria", res_det["resposta"])
         self.assertIn("45% Performance / 30% IPA / 25% Ouvidoria", res_det["resposta"])
         self.assertIn("Score de Prioridade IPA (45/30/25)", res_det["fontes_usadas"])
         self.assertLess(res_det["resposta"].index("78,0"), res_det["resposta"].index("77,0"))
@@ -416,11 +416,11 @@ class TestAssistantServiceFallback(unittest.TestCase):
 
         self.assertEqual(res_colegiado["modo"], "FALLBACK_DETERMINISTICO")
         self.assertIn("CG-2026-014", res_colegiado["resposta"])
-        self.assertIn("Congress: null", res_colegiado["resposta"])
+        self.assertIn("Congress: sem vínculo", res_colegiado["resposta"])
         self.assertIn("Ampliar cobertura de creches", res_colegiado["resposta"])
         self.assertIn("Joinville (SC)", res_colegiado["resposta"])
         self.assertIn("74,2", res_colegiado["resposta"])
-        self.assertIn("null (Sem dados)", res_colegiado["resposta"])
+        self.assertIn("sem dado", res_colegiado["resposta"])
         self.assertIn("Carteira de OKRs / Congress", res_colegiado["fontes_usadas"])
         self.assertIn("Comparativo de Cidades (Radar 0–100)", res_colegiado["fontes_usadas"])
 
@@ -614,7 +614,7 @@ class TestAssistantApiEndpoint(unittest.TestCase):
             self.assertEqual(resp_com_prio.status_code, 200)
             body_com_prio = resp_com_prio.json()
             self.assertIn("78,0", body_com_prio["resposta"])
-            self.assertIn("60/40 · ouvidoria null", body_com_prio["resposta"])
+            self.assertIn("60/40 · sem dado da Ouvidoria", body_com_prio["resposta"])
             self.assertIn("Score de Prioridade IPA (45/30/25)", body_com_prio["fontes_usadas"])
 
             resp_sem_prio = client.post(

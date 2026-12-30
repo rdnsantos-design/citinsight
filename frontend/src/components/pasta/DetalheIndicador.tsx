@@ -166,9 +166,9 @@ export const DetalheIndicador: React.FC<{
             <span
               title={
                 item.status === 'INEXISTENTE'
-                  ? 'Status técnico: INEXISTENTE (operacional = null)'
+                  ? 'Status técnico: INEXISTENTE (sem indicador operacional)'
                   : item.status === 'BACKLOG_FEPESE'
-                    ? 'Status técnico: BACKLOG_FEPESE (painel = null)'
+                    ? 'Status técnico: BACKLOG_FEPESE (painel ainda não entregue)'
                     : 'Status técnico: PRONTO'
               }
               className="font-mono text-xs font-bold px-2 py-0.5 rounded border bg-white border-slate-200 text-slate-700"
