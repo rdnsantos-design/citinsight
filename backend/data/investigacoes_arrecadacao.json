@@ -1,5 +1,5 @@
 {
- "escrito_em": "2026-12-29",
+ "escrito_em": "2026-12-31",
  "cidade": "4209102",
  "casos": [
   {
@@ -829,19 +829,21 @@
    "pergunta": "O cadastro de imóveis mostra a cidade como ela é hoje?",
    "explicacoes": [
     {
-     "texto": "A receita por habitante está perto da cidade do meio. Os dados públicos não indicam um problema, mas também não mostram se há construção fora do cadastro.",
+     "texto": "A receita por habitante está perto da cidade do meio. Ela não mostra se há construção fora do cadastro.",
      "apoio": "tem_indicio"
     },
     {
-     "texto": "Pode haver imóvel ampliado ou construído que ainda paga como terreno ou como casa menor.",
-     "apoio": "sem_dado"
+     "texto": "Parte do cadastro estava diferente da cidade: a revisão para 2027 mudou 15.547 das 285.731 unidades. Falta saber quanto ainda não foi conferido.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 02/12/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-comeca-a-distribuir-os-carnes-do-iptu-2027/"
     }
    ],
    "falta": [
-    "Data da última atualização do cadastro e diferença entre a área cadastrada e a construída. Só a Prefeitura tem.",
+    "Quantos imóveis o levantamento contratado já analisou e quantos faltam. Só a Prefeitura tem.",
     "Quanto foi lançado de IPTU e quanto foi pago no prazo. Só a Prefeitura tem."
    ],
-   "proximo_passo": "Localizar, em contratos e editais publicados, quando foi feito o último levantamento aéreo da cidade.",
+   "proximo_passo": "Pedir à SEFAZ o andamento do contrato 223/2025, que atualiza o mapa e o cadastro: imóveis analisados, corrigidos e pendentes.",
    "caminhos": [
     {
      "tipo": "ferramenta",
@@ -864,7 +866,7 @@
     "tributo": "IPTU",
     "regime": "Não se aplica",
     "atividade": "Imóveis urbanos",
-    "evidencia": "E0",
+    "evidencia": "E1",
     "dimensoes": [
      "FERRAMENTA_TECNOLOGIA",
      "INFORMACAO"
@@ -875,12 +877,12 @@
     },
     "encaminhamento": "BUSCAR_DADOS",
     "busca": {
-     "fonte": "Contratos e editais publicados e, depois, o cadastro de imóveis da Prefeitura",
+     "fonte": "Contrato 223/2025 e cadastro de imóveis da Prefeitura",
      "responsavel_proposto": "SEFAZ",
      "escopo": "Totais e amostra, sem nome de proprietário",
      "criterio": "Data do último levantamento e área cadastrada comparada com a construída em uma amostra"
     },
-    "limites": "A receita está perto da mediana. Não há sinal de problema nos dados públicos, só uma pergunta em aberto.",
+    "limites": "A receita está perto da cidade do meio. A revisão de 2027 mostra que havia diferença no cadastro, e não quanto dinheiro ela representa.",
     "gatilho": "Aprofundar quando a amostra mostrar construção fora do cadastro.",
     "historico": [
      {
@@ -888,14 +890,580 @@
       "situacao": "falta_dado",
       "evidencia": "E0",
       "motivo": "Primeiro registro com a CP-01."
+     },
+     {
+      "data": "2026-12-31",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "O contrato do levantamento foi localizado, e a revisão para 2027 mudou 15.547 unidades."
      }
     ]
    },
    "cidades_estudo": [
-    "São José dos Campos (SP)"
+    "São José dos Campos (SP)",
+    "Londrina (PR)",
+    "Campo Grande (MS)"
    ],
    "refuta": "Uma amostra mostra que a área do cadastro é igual à construída.",
-   "medida": "Imóveis da amostra com diferença de área e IPTU pago sobre o lançado."
+   "medida": "Imóveis da amostra com diferença de área e IPTU pago sobre o lançado.",
+   "contagens": [
+    {
+     "nome": "Unidades sujeitas ao IPTU de 2027",
+     "valor": 285731,
+     "data": "2026-12-02",
+     "fonte": "Prefeitura de Joinville",
+     "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-comeca-a-distribuir-os-carnes-do-iptu-2027/",
+     "nota": "Inclui apartamentos e salas, um a um."
+    },
+    {
+     "nome": "Unidades no cadastro, por bairro",
+     "valor": 276718,
+     "data": "2025",
+     "fonte": "Joinville Cidade em Dados 2025",
+     "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Joinville-Cidade-em-Dados-2025-Ambiente-Construido.pdf#page=15",
+     "nota": "É o total impresso. A soma dos bairros dá 282.472: a diferença está no documento."
+    },
+    {
+     "nome": "Lotes no mapa da Prefeitura",
+     "valor": 144183,
+     "data": "2026-12-29",
+     "fonte": "SIMGeo, mapa da Prefeitura",
+     "url": "https://www.joinville.sc.gov.br/servicos/acessar-sistema-de-informacoes-municipais-georreferenciadas-simgeo/",
+     "nota": "Conta terrenos. Um prédio inteiro é um lote."
+    },
+    {
+     "nome": "Imóveis declarados ao IBGE",
+     "valor": 142852,
+     "data": "2025",
+     "fonte": "IBGE, pesquisa MUNIC 2025",
+     "url": "https://ftp.ibge.gov.br/Perfil_Municipios/2025/Base_de_Dados/Base_MUNIC_2025.xlsx",
+     "nota": "A Prefeitura não informou quantos têm construção."
+    },
+    {
+     "nome": "Imóveis no cadastro nacional (CIB)",
+     "valor": 55495,
+     "data": "2026-12-28",
+     "fonte": "Receita Federal, cadastro nacional de imóveis",
+     "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/sinter/cib",
+     "nota": "Cadastro novo, ainda sendo preenchido. A data dos dados não é informada."
+    }
+   ]
+  },
+  {
+   "id": "iptu_deducoes",
+   "codigo": "IPTU-H02",
+   "parte_de": "iptu",
+   "titulo": "Descontos no IPTU de 2025",
+   "situacao": "em_investigacao",
+   "pergunta": "Por que o valor descontado do IPTU ficou tão maior em 2025?",
+   "sinal": null,
+   "explicacoes": [
+    {
+     "texto": "Na declaração ao Tesouro, os descontos no IPTU foram de R$ 199,7 mil em 2024 e de R$ 16,1 milhões em 2025. O imposto do ano ficou negativo em dezembro de 2025, sinal de que o registro foi feito nesse mês.",
+     "apoio": "tem_indicio",
+     "fonte": "Tesouro Nacional, contas anuais e mensais de Joinville",
+     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
+    },
+    {
+     "texto": "Pode ser o desconto de quem pagou à vista, que passou a ser registrado à parte. Nesse caso, nada mudou no que a cidade recebe.",
+     "apoio": "sem_dado"
+    },
+    {
+     "texto": "Pode ser devolução, cancelamento ou correção de cobrança feita a mais.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "O motivo do registro e a separação por tipo: desconto à vista, devolução, cancelamento ou isenção. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Ler as notas explicativas do balanço de 2025 e pedir à SEFAZ a composição do valor lançado em dezembro.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Registrar cada tipo de desconto em conta própria, todo mês, para o número ser lido sem surpresa no fim do ano."
+    }
+   ],
+   "cidades_estudo": [],
+   "refuta": "O motivo é só a forma de registrar o desconto de quem paga à vista.",
+   "medida": "Descontos do IPTU por tipo e por mês.",
+   "meta": {
+    "objetivo": "Explicar o aumento dos descontos do IPTU de Joinville em 2025",
+    "resultados": [
+     "Motivo do registro de dezembro de 2025 documentado",
+     "Valor de 2025 separado por tipo de desconto"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Imóveis urbanos",
+    "evidencia": "E1",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Sem o motivo dos descontos, o valor líquido de Joinville em 2025 não se compara com o das outras cidades."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Balanço de 2025 e contabilidade da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Valor e motivo por tipo, sem nome de contribuinte",
+     "criterio": "Soma por tipo igual ao total declarado ao Tesouro"
+    },
+    "limites": "O desconto não é perda, erro nem dinheiro a recuperar até o motivo ser conhecido.",
+    "gatilho": "Aprofundar se a explicação não for só forma de registro.",
+    "historico": [
+     {
+      "data": "2026-12-31",
+      "situacao": "em_investigacao",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro. Sinal nas contas oficiais, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iptu_area",
+   "codigo": "IPTU-H03",
+   "parte_de": "iptu",
+   "titulo": "Construção que o cadastro ainda não mostra",
+   "situacao": "falta_dado",
+   "pergunta": "Quantos imóveis ainda têm no cadastro uma área diferente da construída?",
+   "sinal": "Para 2027, a Prefeitura reviu 15.547 das 285.731 unidades (5,4%), depois de um levantamento contratado",
+   "explicacoes": [
+    {
+     "texto": "A revisão para 2027 pegou aumentos de pelo menos 18% ou 60,2 m² na área construída. Diferenças menores podem ter ficado de fora.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 02/12/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-comeca-a-distribuir-os-carnes-do-iptu-2027/"
+    },
+    {
+     "texto": "O contrato 223/2025 prevê atualizar parte do mapa e do cadastro técnico da cidade. O trabalho pode já resolver o caso.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, edital de 2025",
+     "url": "https://www.joinville.sc.gov.br/editalpublico/consulta/cod_edital/5318/secretaria/11"
+    },
+    {
+     "texto": "Pode haver também imóvel cobrado por área maior do que a que existe.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantos imóveis o levantamento analisou, quantos apontou e quantos foram confirmados, para mais e para menos. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Pedir à SEFAZ o andamento do contrato 223/2025: imóveis analisados, apontados, confirmados e corrigidos.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Acompanhar cada imóvel apontado até a correção, com prazo para conferir e responder."
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Conferir também uma amostra dos imóveis que o levantamento não apontou."
+    }
+   ],
+   "cidades_estudo": [
+    "São José dos Campos (SP)",
+    "Londrina (PR)"
+   ],
+   "refuta": "Uma amostra dos imóveis não apontados mostra área igual à do cadastro.",
+   "medida": "Imóveis analisados, apontados, confirmados e corrigidos, para mais e para menos.",
+   "meta": {
+    "objetivo": "Saber quanto do cadastro de imóveis de Joinville já foi conferido",
+    "resultados": [
+     "Imóveis analisados, apontados, confirmados e corrigidos pelo contrato 223/2025",
+     "Amostra de imóveis não apontados com a área conferida"
+    ]
+   },
+   "praticas": [
+    "M04Q10200",
+    "M04Q10202"
+   ],
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Imóveis com construção",
+    "evidencia": "E1",
+    "dimensoes": [
+     "PROCESSO",
+     "FERRAMENTA_TECNOLOGIA",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica, no mesmo ano, o valor dos imóveis, o imposto lançado e quanto dele foi pago."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Relatórios do contrato 223/2025",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por etapa, sem endereço nem proprietário",
+     "criterio": "Total analisado igual à soma de apontados e não apontados"
+    },
+    "limites": "Imóvel revisto não é imposto recuperado, e as 81.805 situações achadas em São José dos Campos usam outro critério.",
+    "gatilho": "Aprofundar quando houver o total analisado pelo contrato.",
+    "historico": [
+     {
+      "data": "2026-12-31",
+      "situacao": "falta_dado",
+      "evidencia": "E1",
+      "motivo": "Primeiro registro. A revisão mostra que havia diferença em parte do cadastro."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iptu_eventos",
+   "codigo": "IPTU-H01",
+   "parte_de": "iptu",
+   "titulo": "Obra, venda e divisão de imóvel chegando ao cadastro",
+   "situacao": "falta_dado",
+   "pergunta": "Quanto tempo leva para uma obra pronta, uma venda ou uma divisão de imóvel chegar ao cadastro do IPTU?",
+   "sinal": "Joinville declarou ter regra que obriga cartórios a informar vendas. Não há dado público do tempo até o cadastro mudar",
+   "explicacoes": [
+    {
+     "texto": "As contagens públicas de imóveis de Joinville vão de 55.495 a 285.731, porque cada uma conta uma coisa. Nenhuma diz quantos ainda não foram ligados entre os sistemas.",
+     "apoio": "tem_indicio"
+    },
+    {
+     "texto": "Pode haver informação que chega em papel ou por arquivo e espera alguém digitar.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantas obras prontas, vendas e divisões aconteceram no ano e quantas já estão no cadastro. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Escolher um mês de 2026 e conferir, na Prefeitura, quantas obras prontas e vendas daquele mês já estão no cadastro do IPTU.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Definir prazo e responsável para cada tipo de mudança chegar ao cadastro."
+    },
+    {
+     "tipo": "ferramenta",
+     "texto": "Ligar os sistemas que a Prefeitura já tem, antes de pensar em outro."
+    }
+   ],
+   "cidades_estudo": [
+    "Londrina (PR)"
+   ],
+   "refuta": "As mudanças do mês conferido já estão no cadastro, dentro do prazo.",
+   "medida": "Mudanças do mês que chegaram ao cadastro e dias até chegar.",
+   "meta": {
+    "objetivo": "Medir o tempo entre a mudança no imóvel e o cadastro do IPTU",
+    "resultados": [
+     "Obras prontas e vendas de um mês conferidas com o cadastro",
+     "Dias entre a mudança e a atualização"
+    ]
+   },
+   "praticas": [
+    "M04Q02252",
+    "M04Q02253"
+   ],
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Imóveis com obra, venda ou divisão",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "FERRAMENTA_TECNOLOGIA",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica, no mesmo ano, o valor dos imóveis, o imposto lançado e quanto dele foi pago."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Cadastro de imóveis, licenças de obra e ITBI",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais de um mês, sem nome nem endereço",
+     "criterio": "Cada mudança do mês marcada como atualizada ou pendente"
+    },
+    "limites": "As contagens públicas têm datas e definições diferentes. A diferença entre elas não é imóvel escondido.",
+    "gatilho": "Aprofundar se parte importante do mês conferido estiver pendente.",
+    "historico": [
+     {
+      "data": "2026-12-31",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa IPTU05A, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iptu_pagamento",
+   "codigo": "IPTU-H04",
+   "parte_de": "iptu",
+   "titulo": "Entrega do carnê e pagamento no ano",
+   "situacao": "falta_dado",
+   "pergunta": "Quanto do IPTU lançado no ano é pago, e o que atrapalha quem quer pagar?",
+   "sinal": "Em 08/01/2026, cerca de 30 mil carnês ainda não tinham chegado, por causa da greve dos Correios. O vencimento com desconto maior era no dia seguinte",
+   "explicacoes": [
+    {
+     "texto": "A Prefeitura avisou como emitir a segunda via pelo aplicativo, pelo site e no atendimento presencial.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 08/01/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/joinvilenses-podem-emitir-a-segunda-via-do-carne-do-iptu-2026/"
+    },
+    {
+     "texto": "O carnê digital de 2027 foi lançado antes do vencimento, com aviso por e-mail para quem se cadastra.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 02/12/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-comeca-a-distribuir-os-carnes-do-iptu-2027/"
+    },
+    {
+     "texto": "Pode haver quem desista de pagar por não achar o carnê, não entender o valor ou não conseguir usar o site.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quanto foi lançado e quanto desse mesmo lançamento foi pago até o fim do ano, sem dívida antiga. Só a Prefeitura tem.",
+    "Quantos abriram o carnê digital e quantos pagaram por ele. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Combinar com a SEFAZ três datas para medir o IPTU de 2027: depois da cota única de janeiro, depois da de fevereiro e no fim do ano.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Avisar quem ainda não abriu nem pagou antes do vencimento, pelos canais que a Prefeitura já usa."
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Acompanhar, nas mesmas datas todo ano, quanto do lançado foi pago, por faixa de valor do imóvel."
+    }
+   ],
+   "cidades_estudo": [
+    "Campo Grande (MS)",
+    "São José dos Campos (SP)",
+    "Curitiba (PR)",
+    "Cuiabá (MT)"
+   ],
+   "refuta": "A parte paga no ano é alta em todas as faixas, e quem usa os canais consegue pagar.",
+   "medida": "Parte do lançado paga em cada data, por faixa de valor, sem dívida antiga.",
+   "meta": {
+    "objetivo": "Saber quanto do IPTU lançado em 2027 é pago no próprio ano",
+    "resultados": [
+     "Lançado e pago do IPTU de 2027 em três datas",
+     "Parte paga por faixa de valor do imóvel"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Todos os imóveis tributados",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica, no mesmo ano, o valor dos imóveis, o imposto lançado e quanto dele foi pago."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Sistema de arrecadação da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por faixa de valor e data, sem nome",
+     "criterio": "Lançado e pago do mesmo ano, com dívida antiga e taxa de lixo à parte"
+    },
+    "limites": "Carnê não entregue não é imposto perdido. Pagar à vista também não é o mesmo que pagar no ano.",
+    "gatilho": "Aprofundar depois da primeira medição do IPTU de 2027.",
+    "historico": [
+     {
+      "data": "2026-12-31",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa IPTU05A, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iptu_valor",
+   "codigo": "IPTU-H05",
+   "parte_de": "iptu",
+   "titulo": "Valor dos imóveis no cadastro",
+   "situacao": "falta_dado",
+   "pergunta": "O valor do imóvel no cadastro está calculado da forma certa e com dado atual?",
+   "sinal": "Joinville declarou que a base do IPTU se atualiza sozinha no sistema, e que a lei não obriga a rever o valor dos imóveis de tempos em tempos",
+   "explicacoes": [
+    {
+     "texto": "O contrato 223/2025 também prevê uma proposta técnica para rever a tabela de valores dos imóveis.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, edital de 2025",
+     "url": "https://www.joinville.sc.gov.br/editalpublico/consulta/cod_edital/5318/secretaria/11"
+    },
+    {
+     "texto": "Pode haver imóvel com erro de conta, para mais ou para menos, por causa de dado antigo de terreno, padrão ou uso.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Comparação entre o valor do cadastro e o preço de venda, por bairro e tipo de imóvel. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Conferir uma amostra de imóveis vendidos em 2025 e 2026: valor no cadastro, preço da venda e conta do imposto.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Conferir a conta do sistema com casos de teste a cada mudança de regra ou de tabela."
+    },
+    {
+     "tipo": "treinamento",
+     "texto": "Treinar quem lança e quem atende para explicar como o valor é calculado."
+    }
+   ],
+   "cidades_estudo": [
+    "Uberlândia (MG)",
+    "Campo Grande (MS)"
+   ],
+   "refuta": "Na amostra, o valor do cadastro acompanha o preço de venda do mesmo jeito em todos os bairros.",
+   "medida": "Valor do cadastro sobre o preço de venda, por bairro e tipo, e erros de conta achados.",
+   "meta": {
+    "objetivo": "Saber se o valor dos imóveis no cadastro está calculado certo",
+    "resultados": [
+     "Amostra de vendas com o valor do cadastro ao lado do preço",
+     "Erros de conta achados na amostra, para mais e para menos"
+    ]
+   },
+   "praticas": [
+    "M04Q00510",
+    "M04Q00550"
+   ],
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Imóveis vendidos",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "CAPACITACAO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica, no mesmo ano, o valor dos imóveis, o imposto lançado e quanto dele foi pago."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "ITBI e cadastro de imóveis",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por bairro e tipo, sem nome nem endereço",
+     "criterio": "Amostra com vendas de vários bairros e tipos de imóvel"
+    },
+    "limites": "Conferir a conta é trabalho interno. Mudar a tabela de valores é decisão da Prefeitura e da Câmara e não é proposta daqui.",
+    "gatilho": "Aprofundar se a amostra mostrar diferença grande entre bairros.",
+    "historico": [
+     {
+      "data": "2026-12-31",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa IPTU05A, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iptu_revisao",
+   "codigo": "IPTU-H06",
+   "parte_de": "iptu",
+   "titulo": "Pedido de revisão do IPTU",
+   "situacao": "falta_dado",
+   "pergunta": "Quanto tempo leva um pedido de revisão, e que erros ele mostra?",
+   "sinal": "O prazo publicado para o parecer é de até 180 dias. O tempo real não é público",
+   "explicacoes": [
+    {
+     "texto": "O pedido é feito pela internet, com ajuda por WhatsApp e atendimento marcado. Para 2027, o prazo vai de 05/01 a 05/02.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, carta de serviços",
+     "url": "https://www.joinville.sc.gov.br/servicos/requerer-revisao-de-iptu/"
+    },
+    {
+     "texto": "Pode haver erro que se repete e que seria resolvido uma vez só no cadastro.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantos pedidos entraram, por qual motivo, quantos tinham razão e em quantos dias saiu a resposta. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Pedir à SEFAZ os pedidos de revisão de 2026 por motivo, resultado e tempo de resposta.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Usar os motivos mais comuns para corrigir a causa no cadastro, e não só o caso de cada um."
+    },
+    {
+     "tipo": "gestao",
+     "texto": "Publicar o tempo médio de resposta ao lado do prazo."
+    }
+   ],
+   "cidades_estudo": [
+    "Contagem (MG)",
+    "São José dos Campos (SP)"
+   ],
+   "refuta": "As respostas saem rápido, e poucos pedidos têm razão pelo mesmo motivo.",
+   "medida": "Pedidos por motivo e resultado, e dias até a resposta.",
+   "meta": {
+    "objetivo": "Conhecer os motivos e o tempo dos pedidos de revisão do IPTU",
+    "resultados": [
+     "Pedidos de 2026 por motivo e resultado",
+     "Dias até a resposta: metade dos pedidos e os mais demorados"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "IPTU",
+    "regime": "Não se aplica",
+    "atividade": "Imóveis com pedido de revisão",
+    "evidencia": "E0",
+    "dimensoes": [
+     "PROCESSO",
+     "INFORMACAO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica, no mesmo ano, o valor dos imóveis, o imposto lançado e quanto dele foi pago."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Autosserviço da Prefeitura",
+     "responsavel_proposto": "SEFAZ",
+     "escopo": "Totais por motivo, sem nome nem número do processo",
+     "criterio": "Todo pedido de 2026 com motivo, resultado e datas"
+    },
+    "limites": "Pedido aceito pode diminuir o imposto, e isso também é cadastro certo.",
+    "gatilho": "Aprofundar quando houver os motivos de 2026.",
+    "historico": [
+     {
+      "data": "2026-12-31",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa IPTU05A, sem causa confirmada."
+     }
+    ]
+   }
   },
   {
    "id": "divida_ativa",

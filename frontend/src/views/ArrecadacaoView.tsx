@@ -1,19 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import {
+  FAIXA_PADRAO,
   FiltroGrupoCidades,
   criarGrupoPadrao,
   limitesDaFaixa,
   type CidadeFiltro,
   type GrupoCidades,
 } from '../components/FiltroGrupoCidades';
-import { AliquotasArrecadacao } from '../components/arrecadacao/AliquotasArrecadacao';
+import { AliquotasIssArrecadacao } from '../components/arrecadacao/AliquotasArrecadacao';
 import { CompararArrecadacao } from '../components/arrecadacao/CompararArrecadacao';
 import { BaseArrecadacaoSecao } from '../components/arrecadacao/BaseArrecadacao';
 import { EconomiaArrecadacao } from '../components/arrecadacao/EconomiaArrecadacao';
 import { EvolucaoArrecadacao } from '../components/arrecadacao/EvolucaoArrecadacao';
 import { InvestigacoesArrecadacao } from '../components/arrecadacao/InvestigacoesArrecadacao';
 import { PraticasArrecadacao } from '../components/arrecadacao/PraticasArrecadacao';
+import { IptuMesmoImovelSecao } from '../components/arrecadacao/IptuMesmoImovel';
+import { LegislacaoArrecadacao } from '../components/arrecadacao/LegislacaoArrecadacao';
 import { MensalArrecadacao } from '../components/arrecadacao/MensalArrecadacao';
 import { QualidadeArrecadacao } from '../components/arrecadacao/QualidadeArrecadacao';
 import { ResumoArrecadacao } from '../components/arrecadacao/ResumoArrecadacao';
@@ -40,6 +43,17 @@ const OPORTUNIDADES: { id: Oportunidade; nome: string }[] = [
   { id: 'casos', nome: 'Oportunidades de arrecadação' },
   { id: 'fiscal', nome: 'Como as cidades cobram' },
   { id: 'ti', nome: 'Governança de tecnologia' },
+];
+type Regra = 'iss' | 'iptu';
+
+const REGRAS: { id: Regra; nome: string }[] = [
+  { id: 'iss', nome: 'ISS por serviço' },
+  { id: 'iptu', nome: 'IPTU do mesmo imóvel' },
+];
+/** Grupos prontos. O primeiro é o padrão do módulo. */
+const GRUPOS = [
+  { nome: '500 mil a 1 milhão', ...FAIXA_PADRAO },
+  { nome: 'Todas acima de 500 mil', popMinInput: FAIXA_PADRAO.popMinInput, popMaxInput: '50000000' },
 ];
 type Comparacao = 'lista' | 'posicao' | 'principal';
 
@@ -93,6 +107,7 @@ const Painel: React.FC<{
 
   const [oportunidade, setOportunidade] = useState<Oportunidade>('casos');
   const [comparacao, setComparacao] = useState<Comparacao>('lista');
+  const [regra, setRegra] = useState<Regra>('iss');
 
   const { popMin, popMax, valida } = limitesDaFaixa(grupo);
   const livre = grupo.modo === 'livre';
@@ -105,6 +120,12 @@ const Painel: React.FC<{
   };
   const cidadeBase = cidades.find((c) => c.codigo_ibge === codigoBase) ?? inicial;
   const milhares = (n: number) => n.toLocaleString('pt-BR');
+  const semTeto = popMax >= Number(GRUPOS[1].popMaxInput);
+  const cidadesNaFaixa = (g: (typeof GRUPOS)[number]) =>
+    cidades.filter(
+      (c) =>
+        c.populacao_estimada >= Number(g.popMinInput) && c.populacao_estimada <= Number(g.popMaxInput)
+    ).length;
   const selecaoAno = <Selecao rotulo="Ano" valor={ano} opcoes={ANOS} onMudar={setAno} />;
   const selecaoBase = (
     <Selecao rotulo="Valor" valor={base} opcoes={VALORES} onMudar={setBase} />
@@ -122,7 +143,9 @@ const Painel: React.FC<{
               ? `ao lado de ${grupo.pares.length} ${
                   grupo.pares.length === 1 ? 'cidade escolhida' : 'cidades escolhidas'
                 }`
-              : `ao lado das cidades de ${milhares(popMin)} a ${milhares(popMax)} habitantes`}
+              : semTeto
+                ? `ao lado das cidades com mais de ${milhares(popMin)} habitantes`
+                : `ao lado das cidades de ${milhares(popMin)} a ${milhares(popMax)} habitantes`}
           </p>
           <button
             type="button"
@@ -135,6 +158,30 @@ const Painel: React.FC<{
               className={`w-3.5 h-3.5 transition-transform ${filtroAberto ? 'rotate-180' : ''}`}
             />
           </button>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Grupo de cidades">
+          {GRUPOS.map((g) => {
+            const ativo =
+              !livre && grupo.popMinInput === g.popMinInput && grupo.popMaxInput === g.popMaxInput;
+            return (
+              <button
+                key={g.nome}
+                type="button"
+                aria-pressed={ativo}
+                onClick={() =>
+                  setGrupo({
+                    ...grupo,
+                    modo: 'faixa',
+                    popMinInput: g.popMinInput,
+                    popMaxInput: g.popMaxInput,
+                  })
+                }
+                className={classeBotao(ativo)}
+              >
+                {g.nome} ({cidadesNaFaixa(g)})
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -254,7 +301,24 @@ const Painel: React.FC<{
             />
           )}
           {aba === 'economia' && <EconomiaArrecadacao filtros={filtros} />}
-          {aba === 'aliquotas' && <AliquotasArrecadacao filtros={filtros} />}
+          {aba === 'aliquotas' && (
+            <div className="print:hidden flex flex-wrap gap-1.5" role="group" aria-label="Imposto">
+              {REGRAS.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  aria-pressed={regra === r.id}
+                  onClick={() => setRegra(r.id)}
+                  className={classeBotao(regra === r.id)}
+                >
+                  {r.nome}
+                </button>
+              ))}
+            </div>
+          )}
+          {aba === 'aliquotas' && regra === 'iss' && <AliquotasIssArrecadacao filtros={filtros} />}
+          {aba === 'aliquotas' && regra === 'iptu' && <IptuMesmoImovelSecao filtros={filtros} />}
+          {aba === 'legislacao' && <LegislacaoArrecadacao key={codigoBase} filtros={filtros} />}
           {aba === 'oportunidades' && !casoId && (
             <div
               className="print:hidden flex flex-wrap gap-1.5"

@@ -178,7 +178,7 @@ const ContaDeEquilibrio: React.FC = () => {
   );
 };
 
-export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ filtros }) => {
+export const AliquotasIssArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = ({ filtros }) => {
   const [servico, setServico] = useState(SERVICO_INICIAL);
   const [conjunto, setConjunto] = useState(CONJUNTOS[0].id);
   const [situacao, setSituacao] = useState<SituacaoAliquota>('abaixo');
@@ -395,7 +395,7 @@ export const AliquotasArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> = (
       <Historico dados={dados} />
       <ContaDeEquilibrio />
       <RodapeFontes fontes={dados.fontes}>
-        Mostra só o ISS: não há cadastro nacional parecido para IPTU, ITBI e taxas.
+        Mostra só o ISS: não há cadastro nacional parecido para os outros impostos.
       </RodapeFontes>
     </div>
   );

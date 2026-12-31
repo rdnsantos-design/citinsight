@@ -25,6 +25,7 @@ import {
   valorDoNumero,
 } from './CasosEmGestao';
 import { TITULO, TITULO_PAGINA } from '../prefeita/estilos';
+import { AlertasJuridicos } from './AlertaJuridico';
 import { AchadosDoCaso } from './AchadosDoCaso';
 import { LeiturasDoIss } from './LeiturasDoIss';
 import { MatrizOportunidades, agruparCasos } from './MatrizOportunidades';
@@ -75,7 +76,7 @@ const Numeros: React.FC<{ caso: CasoArrecadacao; cidade: string }> = ({ caso, ci
       </thead>
       <tbody className="divide-y divide-slate-200 text-right text-slate-700">
         {caso.numeros.map((n) => (
-          <tr key={n.nome}>
+          <tr key={`${n.nome}-${n.ano}`}>
             <th className="py-2 pr-3 text-left font-normal text-slate-900">
               {n.nome} <span className="text-xs text-slate-600">({n.ano})</span>
             </th>
@@ -414,6 +415,49 @@ const LeiturasDoCaso: React.FC<{ filtros: FiltrosArrecadacao }> = ({ filtros }) 
   return dados && <LeiturasDoIss dados={dados} />;
 };
 
+/** Cada fonte conta uma coisa. A tabela não soma nem subtrai. */
+const ContagensDeImoveis: React.FC<{
+  contagens: NonNullable<CasoArrecadacao['contagens']>;
+  cidade: string;
+}> = ({ contagens, cidade }) => (
+  <div>
+    <h3 className="text-base font-bold text-slate-900">Quantos imóveis tem {cidade}?</h3>
+    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+      Depende do que se conta. As datas e as definições mudam, e a diferença entre dois números não é
+      imóvel escondido. Nenhum deles diz quantos imóveis pagaram.
+    </p>
+    <div className="mt-2 overflow-x-auto coluna-fixa">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-slate-200 text-xs text-slate-600 text-left">
+            <th className="py-2 pr-3 font-medium">O que foi contado</th>
+            <th className="py-2 px-2 font-medium text-right">Total</th>
+            <th className="py-2 px-2 font-medium">Data</th>
+            <th className="py-2 pl-2 font-medium">Cuidado e fonte</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-200 text-slate-700">
+          {contagens.map((c) => (
+            <tr key={c.nome} className="align-top">
+              <th className="py-2 pr-3 text-left font-normal text-slate-900">{c.nome}</th>
+              <td className="py-2 px-2 text-right font-semibold text-slate-900 tabular-nums">
+                {c.valor.toLocaleString('pt-BR')}
+              </td>
+              <td className="py-2 px-2 whitespace-nowrap">{dataBr(c.data)}</td>
+              <td className="py-2 pl-2 min-w-52">
+                {c.nota}{' '}
+                <a href={c.url} target="_blank" rel="noreferrer" className="text-xs text-teal-800 underline">
+                  {c.fonte}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+);
+
 /** Página de um caso: o que se vê, o que fazer agora e a passagem para Gestão; depois, o estudo. */
 const Caso: React.FC<{
   caso: CasoArrecadacao;
@@ -476,9 +520,12 @@ const Caso: React.FC<{
         )}
       </section>
 
+      {caso.id === 'iptu' && <AlertasJuridicos alertas={dados.alertas ?? []} />}
+
       <section className={`${CARTAO} space-y-7`} aria-label="O estudo">
       <AchadosDoCaso caso={caso} ocultos={Boolean(dados.achados_ocultos)} />
-      {!pai && <Numeros caso={caso} cidade={cidade.nome} />}
+      {(!pai || !caso.sinal) && <Numeros caso={caso} cidade={cidade.nome} />}
+      {caso.contagens && <ContagensDeImoveis contagens={caso.contagens} cidade={cidade.nome} />}
       {linhas.length > 0 && (
         <div>
           <h3 className="text-base font-bold text-slate-900">

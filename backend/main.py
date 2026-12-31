@@ -43,7 +43,7 @@ from .acompanhamento import router as acompanhamento_router
 from .achados import router as achados_router
 from .arrecadacao import memoria_dados, obter_dados
 from .arrecadacao_investigacoes import casos_para_ia
-from .arrecadacao_posicao import router as arrecadacao_router
+from .arrecadacao_legislacao import router as arrecadacao_router
 from .arrecadacao_praticas import governanca_ti_para_ia
 from .cobrancas import router as cobrancas_router
 from .implantacao import router as implantacao_router

@@ -1,0 +1,3412 @@
+{
+ "coletado_em": "2026-12-30",
+ "versao": "LEG01 v0.2 e LEG02-A v0.1",
+ "fontes": {
+  "pesquisa": {
+   "fonte": "Leis e páginas oficiais das cidades, reunidas nas pesquisas LEG01 e LEG02-A (o link abre as publicações da Prefeitura de Joinville)",
+   "url": "https://www.joinville.sc.gov.br/jornal/"
+  }
+ },
+ "documentos": {
+  "L001": {
+   "nome": "Decreto 63698/2024 - anexo consolidação",
+   "url": "https://legislacao.prefeitura.sp.gov.br/decreto-63698-de-27-de-agosto-de-2024/anexo/6abfbd66532d9baf4b25dd99/Anexo_Unico___Consolidacao_das_Leis_Tributarias.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L002": {
+   "nome": "Decreto 65599/2026 - consolidação",
+   "url": "https://legislacao.prefeitura.sp.gov.br/decreto-65599-de-1-de-outubro-de-2026/consolidado",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L003": {
+   "nome": "Consolidação legislação RJ até 31/03/2024",
+   "url": "https://aplicnt.camara.rj.gov.br/apl/Legislativos/contlei.nsf/b24a2da5a077847c032564f4005d4bf2/eda5d6a190cd4993032576ac00738dc8/%24FILE/CONSOLIDA%C3%87%C3%83O%20DAS%20LEIS%20TRIBUT%C3%81RIAS%20EM%20VIGOR%20atualizado%20at%C3%A9%2031.03.2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L004": {
+   "nome": "Consolidação legislação RJ até 28/02/2026",
+   "url": "https://aplicnt.camara.rj.gov.br/APL/Legislativos/contlei.nsf/7cb7d306c2b748cb0325796000610ad8/eda5d6a190cd4993032576ac00738dc8/%24FILE/1%20LEIS%20-%20REDA%C3%87%C3%83O%20ATUAL%20atualizado%20at%C3%A9%2028.02.2026.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "b9dbee4752f30d57698f35273285e6c65ff4d58f77d21ef9afcc692870477ff0",
+   "consulta": "2026-12-30"
+  },
+  "L005": {
+   "nome": "Decreto 28445/2007",
+   "url": "https://www.sinj.df.gov.br/sinj/Norma/56344/exec_dec_28445_2007.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "12e3496ee15e1030b38d30b6b66d3d528cce1b1d3480691aefe62b1a6afece07",
+   "consulta": "2026-12-30"
+  },
+  "L006": {
+   "nome": "Decreto 25508/2005",
+   "url": "https://egov.df.gov.br/wp-content/uploads/2024/02/Decreto-n.-25.508-de-19-de-janeiro-2005.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L007": {
+   "nome": "Lei 6945/1981",
+   "url": "https://www.sinj.df.gov.br/sinj/Norma/590aeae75b2f48b7a1a562291e2b434d/Lei_federal_6945_1981.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "bfc802ec13323c7de7a9cf4a0d2fdcd15526e1de80953bc8307010af85a52363",
+   "consulta": "2026-12-30"
+  },
+  "L008": {
+   "nome": "LC 159/2013 consolidada dez 2025",
+   "url": "https://www.sefin.fortaleza.ce.gov.br/anexoCT/26/fb3kr1hds.gpg1424/pdf/C%C3%B3digo%20Tribut%C3%A1rio%20do%20Munic%C3%ADpio%20de%20Fortaleza%20atualizado%20at%C3%A9%20Dez-2025%20-%20LC%20452-2025",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "21f79b9a178e15ed8a51b65dc8873f411365a07193e521729bb740bb9f788aaa",
+   "consulta": "2026-12-30"
+  },
+  "L009": {
+   "nome": "LC 159/2013 PGM",
+   "url": "https://legislacao.pgm.fortaleza.ce.gov.br/index.php/Lei_Complementar_n%C2%B0_0159%2C_de_23_de_dezembro_de_2013",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "286c2a5b1eeede16874770950e0be7e3c90de12dd33f0b799a504a1de3dfc843",
+   "consulta": "2026-12-30"
+  },
+  "L010": {
+   "nome": "Lei 7186/2006 consolidada 2026",
+   "url": "https://www2.sefaz.salvador.ba.gov.br/storage/11075/CTRMS---CONSOLIDADO---ate-10.029-2026.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L011": {
+   "nome": "Índice Lei 7186/2006 e anexos ISS",
+   "url": "https://www2.sefaz.salvador.ba.gov.br/legislacao/leis/lei-1?filtro=ISS",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L012": {
+   "nome": "Lei 5641/1989",
+   "url": "https://fazenda.pbh.gov.br/internet/legislacao/findkey.asp?key=L5641",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "2efc4a6f1b37decef2ca9017b4fd0eb513a51ff4b71972ef145137b2f0d5846d",
+   "consulta": "2026-12-30"
+  },
+  "L013": {
+   "nome": "Lei 8725/2003",
+   "url": "https://fazenda.pbh.gov.br/internet/legislacao/findkey.asp?key=L8725",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "a2ab96c87f59a782edb7cddd5c90f9996271d6e302b9fa68b568be1dd91ca6ec",
+   "consulta": "2026-12-30"
+  },
+  "L014": {
+   "nome": "Código Tributário Manaus - SISLEG",
+   "url": "https://sisleg.manaus.am.gov.br/semefatende/consulta/visualizarPdf/id/572",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L015": {
+   "nome": "Lei 3447/2024",
+   "url": "https://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2024/7790/lei_n_3447_de_30_dez_2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L016": {
+   "nome": "LC 40/2001 texto original",
+   "url": "https://legisladocexterno.curitiba.pr.gov.br/VisualizarHTML.aspx?id=41",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "99c07b1fd1c0df403189586aedf4c820d3eacfafc351f3695a6cc84c7903f989",
+   "consulta": "2026-12-30"
+  },
+  "L017": {
+   "nome": "LC 40/2001 compilação 2023",
+   "url": "https://mid.curitiba.pr.gov.br/2023/00391224.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "a8dcba238a4f3929ce1afdfbdd846ef8a8568922b6973074022e3d7b9d893c61",
+   "consulta": "2026-12-30"
+  },
+  "L018": {
+   "nome": "Lei 15563/1991 CTM anotado",
+   "url": "https://recifeemdia.recife.pe.gov.br/sites/default/files/CTM_ANOTADO.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "68763ddf2398921f1024e10b9b310526bd1801afd5f4347fadc850575ee55c37",
+   "consulta": "2026-12-30"
+  },
+  "L019": {
+   "nome": "LC 344/2021 Código Tributário",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2021/lC_20210930_000000344.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "6f5984be63bf831ec884719dbdb2c44f707817cff337e9eafad88a73e37f3ad4",
+   "consulta": "2026-12-30"
+  },
+  "L020": {
+   "nome": "Lei 7056/1977 livro segundo",
+   "url": "https://cge.pa.gov.br/sites/default/files/2023-01/lei-municipal-no-7056-de-30-de-dezembro-de-1977-livro-segundo_0.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L021": {
+   "nome": "Lei 7056/1977 livro terceiro",
+   "url": "https://www.cge.pa.gov.br/sites/default/files/2023-01/lei-municipal-no-7056-de-30-de-dezembro-de-1977-livro-terceiro.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L022": {
+   "nome": "Lei 7056/1977 compilação espelho",
+   "url": "https://leis.org/camara/pa/belem/lei/lei-ordinaria/1977/7056/lei-ordinaria-n-7056-1977-da-nova-redacao-ao-codigo-tributario-e-de-rendas-do-municipio-de-belem",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L023": {
+   "nome": "LC 7/1973 consolidada LC1024/2024",
+   "url": "https://prefeitura.poa.br/sites/default/files/usu_doc/hotsites/smf/iptu/Lei%20Complementar%20n%C2%BA%2007%2C%20de%201973.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "de5eeeb003f49625ab94efae1d1a69fc82ef7647abfd922434fa2484ca97ddfe",
+   "consulta": "2026-12-30"
+  },
+  "L024": {
+   "nome": "Coletânea ISS 2024",
+   "url": "https://prefeitura.poa.br/sites/default/files/usu_doc/sites/smf/Colet%C3%A2nea%20da%20legisla%C3%A7%C3%A3o%20do%20ISS%20-%202024%20v10_04_2024%20VF.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "832f70b60db5c5074ff54709f32a9e3c395f3edfacaf1436b51169b776242638",
+   "consulta": "2026-12-30"
+  },
+  "L025": {
+   "nome": "Lei 7166/2013 IPTU",
+   "url": "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/leis_download/07166lei.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "e05c5f8905b55cc0d58cfe253cbbb1ba8376295e3a38c76f19392e88f39c30f8",
+   "consulta": "2026-12-30"
+  },
+  "L026": {
+   "nome": "Lei 5986/2003 ISS - espelho",
+   "url": "https://leggicomunali.it/issqn-iss-guarulhos-sp",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "ae09ef6f05a2db767508961889750813a7e5760fdf08318ce9051cc294d707bf",
+   "consulta": "2026-12-30"
+  },
+  "L027": {
+   "nome": "Decreto 22557 - regulamento",
+   "url": "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/decretos_download/22557decr.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "294062bd31839fea441f9d321d6d6603ff39aa60a759e49e091a69830f3b3719",
+   "consulta": "2026-12-30"
+  },
+  "L028": {
+   "nome": "Lei 5767 - conferir escopo taxas",
+   "url": "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/leis_download/05767lei.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "5cba076c52356a2b31c787f1fdf61d75eeb5f8e06446b786721ba24a23f1af5a",
+   "consulta": "2026-12-30"
+  },
+  "L029": {
+   "nome": "Lei 12392/2005 ISS",
+   "url": "https://bibliotecajuridica.campinas.sp.gov.br/index/visualizaratualizada/id/85556",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "92e8f8c0b1cba7ad83c7376808958507e04c5bf6c659a304d551a29d59ede1fc",
+   "consulta": "2026-12-30"
+  },
+  "L030": {
+   "nome": "LC 443/2023 taxas polícia",
+   "url": "https://bibliotecajuridica.campinas.sp.gov.br/index/visualizaratualizada/id/141611/redirect/1",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "92e8f8c0b1cba7ad83c7376808958507e04c5bf6c659a304d551a29d59ede1fc",
+   "consulta": "2026-12-30"
+  },
+  "L031": {
+   "nome": "Índice Taxas poder polícia",
+   "url": "https://portal-adm.campinas.sp.gov.br/node/116583",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "dc71e6a2d8470f848de6ae8ca28c5547f86ad899b1e0149a650813e72e81270e",
+   "consulta": "2026-12-30"
+  },
+  "L032": {
+   "nome": "Lei 11111/2001 cálculo IPTU",
+   "url": "https://www.campinas.sp.gov.br/secretaria/financas/pagina/calculo-do-iptu",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "4c398447370d44314e36f3d5594fb0a9e98c3e10e1874e6b6fac4f678971d936",
+   "consulta": "2026-12-30"
+  },
+  "L033": {
+   "nome": "Lei 6289/2017 CTM",
+   "url": "https://www.semfaz.saoluis.ma.gov.br/fckeditor/userfiles/CTM%20LEI%206289.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "8d0d2bcecd5445d4c30a8fdcf56319726e39c5d332147ac0dbbb7bcfe28458d3",
+   "consulta": "2026-12-30"
+  },
+  "L034": {
+   "nome": "Lei 41/2003 consolidada jan 2024",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-consolidada-ate-19-01-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L035": {
+   "nome": "Lei 41/2003 consolidada abr 2021",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2021/04/lei-041-consolidado_29-04-2021.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L036": {
+   "nome": "LC 01/2017 índice e alterações",
+   "url": "https://fazenda.campos.rj.gov.br/legislacao/leis-complementares/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "9cd2f7f72f06d3a549d33eb071a2d941e421287e2c4cc511655442c509a2c04b",
+   "consulta": "2026-12-30"
+  },
+  "L037": {
+   "nome": "LC 01/2017 fonte indicada por Prefeitura",
+   "url": "https://leismunicipais.com.br/a/rj/c/campos-dos-goytacazes/lei-complementar/2017/1/1/lei-complementar-n-1-2017-institui-o-codigo-tributario-do-municipio-de-campos-dos-goytacazes-e-da-outras-providencias?q=01%2F2017",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L038": {
+   "nome": "Lei 7303/97 compilação indicada portal julho 2025",
+   "url": "https://www.cml.pr.gov.br/softcam/proposicao_print_pdf.php?assinatura=0&item=39849",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L039": {
+   "nome": "Compilação tributária Fazenda",
+   "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-fazenda/legislacao/56552-legislacao-tributaria/file",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "550e3bb44325ebd2849f1e6bf6a8ae4ac66520193beaae77e49c1cd376cd6033",
+   "consulta": "2026-12-30"
+  },
+  "L040": {
+   "nome": "LC 43/1997 compilação encaminhada Câmara dez25",
+   "url": "https://legislativo.camaracuiaba.mt.gov.br/Arquivo/Documents/PLC/PLC662025/1062338-202512111135232432954UW13U.pdf?identificador=3100360032003500330032003A00540052004100",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "d8e89cbf0984333ea184acadd6848327f9dc2b3870c96c16197bfbdea035166b",
+   "consulta": "2026-12-30"
+  },
+  "L041": {
+   "nome": "LC 178/2003 alteração 702/2022",
+   "url": "https://riopreto.siscam.com.br/arquivo?Id=493515",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "074657c3e88f92bb2b13fce191dc583c864112639066115dccd2c40a138441ec",
+   "consulta": "2026-12-30"
+  },
+  "L042": {
+   "nome": "LC 75/2005 espelho institucional",
+   "url": "https://transparencia.prefeituradebelfordroxo.rj.gov.br/ver20230623/tmp/lai_lei_ISS/9C7BADFE-2CDA-4062-8D0F-E57E63B8C3A8LEI_COMPLEMENTAR_075.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "a05333b9cf5f2fad63ee9398f68669b7f45b652d0f6afd808f847c43077e38cc",
+   "consulta": "2026-12-30"
+  },
+  "L043": {
+   "nome": "LC 4974/2016 portal",
+   "url": "https://legis.teresina.pi.gov.br/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "043afd23c8d71227db449fadaa1c2748d312e97413d553da0c6889850d90f004",
+   "consulta": "2026-12-30"
+  },
+  "L044": {
+   "nome": "CTM compilado Fazenda",
+   "url": "https://www.sefaz.feiradesantana.ba.gov.br/arquivos/CTM.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "8e18cdceb38b3b2c97c4d4882cc2692a1dbba824a98e85fad71a65af4b4f1cca",
+   "consulta": "2026-12-30"
+  },
+  "L045": {
+   "nome": "LC 878/2021 Código Tributário e Rendas",
+   "url": "https://semfaz.portovelho.ro.gov.br/uploads/arquivos/2023/01/31787/1675091699lei-complementar-no-878-2021-novo-ctm-com-indice.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "fba72a00d11f83d37d58886a880f967d67066cb1b8b530406fca9d9030914b91",
+   "consulta": "2026-12-30"
+  },
+  "L046": {
+   "nome": "LC 7/2002 CTM",
+   "url": "https://cmni.rj.gov.br/legislacao/cod_trib/lei_complementar/lc007.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "5ba036d1be268bba9500f0ad57031bc32e205b683f9589e9fad45d710ea35a68",
+   "consulta": "2026-12-30"
+  },
+  "L047": {
+   "nome": "Lei 1664 CTM compilação 2026",
+   "url": "https://duquedecaxias.rj.gov.br/arquivos/Lei_1664_CTM/consolidado_2026.pdf",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "e783f661787609568937b497437c758abb0a10dabd780004c6f5b1093100d4ad",
+   "consulta": "2026-12-30"
+  },
+  "L048": {
+   "nome": "Lei 3833/2011 CTM",
+   "url": "https://legislacao.serra.es.gov.br/Arquivo/Documents/legislacao/html/l38332011.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "9dda27b9e8c70a3d62fa3fcc13139e65511bac10b168d51c4ec7c02a2ce2c7a1",
+   "consulta": "2026-12-30"
+  },
+  "L049": {
+   "nome": "Lei 1466/1973 CTM",
+   "url": "https://prefcg-repositorio.campogrande.ms.gov.br/wp-cdn/uploads/sites/29/2016/11/1lein-1-466de26-10-1973cdigotributriomunicipal-prefcg-1651550200.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "31eae470a3b2870264b4cb3c6cc45beed75b645f819d54ffa19f4ae1e898a38e",
+   "consulta": "2026-12-30"
+  },
+  "L050": {
+   "nome": "CTMA compilação 22/01/2025",
+   "url": "https://transparencia.aracaju.se.gov.br/wp-content/uploads/desoneracoes/CTMA_ATUALIZADO_2025.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "b5565ea263444c05b283e128aef128f663483cf59899f38af1072bc6969c3190",
+   "consulta": "2026-12-30"
+  },
+  "L051": {
+   "nome": "Lei 7186 compilada até Lei9823/2024",
+   "url": "https://www2.sefaz.salvador.ba.gov.br/storage/8952/CTRMS---CONSOLIDADO---ate-PL-9.823-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L052": {
+   "nome": "Decreto 25508/2005 texto compilado",
+   "url": "https://www.sinj.df.gov.br/sinj/Norma/46110/Decreto_25508_19_01_2005.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "e0c4a9968a74179b2f6115d3d738cd6878562648fcce74835505560537761151",
+   "consulta": "2026-12-30"
+  },
+  "L053": {
+   "nome": "Lei 2251/2017 ISS",
+   "url": "https://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2017/2329/lei_n_2251_de_02_out_2017_.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "98402fefac9c19bcb45229ecd04fc94662ec048a8b465a34005e8d4c715eb494",
+   "consulta": "2026-12-30"
+  },
+  "L054": {
+   "nome": "Lei 1611/1983 compilada até LC357/2023",
+   "url": "https://fazenda.contagem.mg.gov.br/downloads/?chave=CTMC",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "894cf2c7857604948a575f0dfc981b9d352b65021a5c67ae5ff3bf6af482d69b",
+   "consulta": "2026-12-30"
+  },
+  "L055": {
+   "nome": "Lei 5546/1978 CTM",
+   "url": "https://www.camarajf.mg.gov.br/sal/norma.php?njc=A&njn=5546&njt=LEI&t=0",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "1051c632fbfd28281158cfc76a50f3c8f488dcf56a169ea779c08617bbbc0586",
+   "consulta": "2026-12-30"
+  },
+  "L056": {
+   "nome": "Coletânea atualizada até 30/11/2025",
+   "url": "https://www.fazenda.niteroi.rj.gov.br/site/wp-content/uploads/2026/02/Coletanea-da-Legislacao-Tributaria-Municipal-Atualizada-ate-30.11.2025.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L057": {
+   "nome": "Lei 2597/2008 compilada hospedada prefeitura",
+   "url": "https://urbanismo.niteroi.rj.gov.br/anexos/legislacoes/C%C3%B3digo%20Tribut%C3%A1rio/Lei%20Municipal%20n%C2%BA%202597.2008%20-%20C%C3%B3digo%20Tribut%C3%A1rio.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "2bf66e412cd0eb7a5abab3e74353c930e78d620cb10e09bbdfdda8d48ad6ced8",
+   "consulta": "2026-12-30"
+  },
+  "L058": {
+   "nome": "LC 404/2022 CTM espelho",
+   "url": "https://leggicomunali.it/codigo-tributario-osasco-sp",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "090066d563ee2d1d596943c1d4169d2cfffb225a6831181934d7869891d6ee1d",
+   "consulta": "2026-12-30"
+  },
+  "L059": {
+   "nome": "LC 404/2022 legislação oficial",
+   "url": "https://sf.osasco.sp.gov.br/pages/servicos/iptu/legislacao",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "f990534ed97bc95ac5b77c4905fc3e4e4295ad1e91c0b6c505e5b03adc62328b",
+   "consulta": "2026-12-30"
+  },
+  "L060": {
+   "nome": "Lei 2415/1970 compilação 2024",
+   "url": "https://ctmrp.net/ctmrp_PDF/04.CTM_2024_Integral_25.01.24_compressed.pdf",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "174795d556a743ab56b737b3d94e0bf7c805e0ecfe1b88187f2c3113a838b128",
+   "consulta": "2026-12-30"
+  },
+  "L061": {
+   "nome": "Lei 2415/1970 portal oficial",
+   "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei-impressao/31894",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "123f9b3c4648ace8ee1f2635abfb60bad5032b03a52538fcaba56c71fb9cf6aa",
+   "consulta": "2026-12-30"
+  },
+  "L062": {
+   "nome": "LC 46/2011 CTM (API Casa Civil)",
+   "url": "https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/111755/pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "ccaa15939d0ee150877185d7afc566cfcd1582a3371ea759f089916ad261c230",
+   "consulta": "2026-12-30"
+  },
+  "L063": {
+   "nome": "Lei 1715/1979 CTM",
+   "url": "https://www.joinville.sc.gov.br/arquivo/download/codigo/665-iss_lei_1715-79.html",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L064": {
+   "nome": "CTM versão compilada 28/10/2026",
+   "url": "https://leggicomunali.it/a1/codigo-tributario-joinville-sc-2026-10-28-versao-compilada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "9cdc6ba15ef5f55a6b4b96a3e5a645c3f7ee83bbaab87bdd964ccb0b6d26013e",
+   "consulta": "2026-12-30"
+  },
+  "L065": {
+   "nome": "LC 178/2003 ISS",
+   "url": "https://www.legislacaodigital.com.br/SaoJoseDoRioPreto-SP/LeisComplementares/178?Export=Pdf&SemTimbre=True",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L066": {
+   "nome": "LC 7/1997 CTM (hospedagem Sinduscon)",
+   "url": "https://sinduscon-fpolis.org.br/wp-content/uploads/2022/02/lei-complementar-n-7-1997-codigo-tributario-municipal.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L067": {
+   "nome": "Lei 1444/1966 CTM (espelho)",
+   "url": "https://www.issdigitalthe.com.br/legislacao/lei1444.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "L068": {
+   "nome": "CTM publicado 20/12/2025 (espelho diário oficial)",
+   "url": "https://www.escavador.com/diarios/6188685/DOMSA-SP/P/2025-12-20",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "E02C_1100205_complementar": {
+   "nome": "LC 878/2021 (complementar)",
+   "url": "https://semfaz.portovelho.ro.gov.br/arquivos/download/50976/codigo-tributario-e-de-rendas-do-municipio-de-porto-velho",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "dcddf8e0ca59147ec39259b68ed0df2bd8da7c86ee7b87e31e1c403f79dcb0eb",
+   "consulta": "2026-12-26"
+  },
+  "E02C_1500800_primaria": {
+   "nome": "LC 2181/2005 (primaria)",
+   "url": "https://www.ananindeua.pa.gov.br/midias/anexos/1516_ctm_consolidacao_2024.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "9a070f917460ab5c6c0b9ec8a41c6c0d33e14c94dd169ef41d6ce870137cde7e",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2211001_primaria": {
+   "nome": "LC 4974/2016 (primaria)",
+   "url": "https://legis.teresina.pi.gov.br/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "043afd23c8d71227db449fadaa1c2748d312e97413d553da0c6889850d90f004",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2408102_primaria": {
+   "nome": "Lei 3882/1989 (primaria)",
+   "url": "https://natal.rn.gov.br/sefin/legislacao/lei/LEI3882-1989_2025.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "f993a323954ea1bbce4bcd877940d3f6865413f5a39804249dae47f7a3ad6a78",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2408102_complementar": {
+   "nome": "Lei 3882/1989 (complementar)",
+   "url": "https://natal.rn.gov.br/sefin/legislacao.php",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "b78618d8ad85bf13e35c6055a4b6bcfb38fafafc1ae588571511e6f60a70c982",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2507507_primaria": {
+   "nome": "LC 53/2008 (primaria)",
+   "url": "https://sapl.joaopessoa.pb.leg.br/norma/14201",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "064110da86b63f80b019479ad0195854110e7546e85b3e6db9516435cc9508c6",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2507507_complementar": {
+   "nome": "LC 53/2008 (complementar)",
+   "url": "https://receita.joaopessoa.pb.gov.br/itbi/paginas/portal/pdfs/lei1.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "5946a599c7a46103c0699470a0b563b59ed36f184173bf093865f5505929f00f",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2607901_primaria": {
+   "nome": "Lei 155/1991 (primaria)",
+   "url": "https://portaldatransparencia.jaboatao.pe.gov.br/pdf/renuncias-de-receitas/Lei-155-1991-CTM-Jaboatao-dos-Guararapes.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "dfabf71c9c39e3f33f530cb8a2deafbb650138a171fcd643ed7d5c401a7e7036",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2607901_complementar": {
+   "nome": "Lei 155/1991 (complementar)",
+   "url": "https://diariooficial.jaboatao.pe.gov.br/2024/12/30/30-de-dezembro-de-2024-xxxiii-no-243-jaboatao-dos-guararapes-edicao-extraordinaria/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "067e6853305cbd87e816579e887a9018fa976978321d306c70d1b3194f39345d",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2704302_primaria": {
+   "nome": "Lei 6685/2017 (primaria)",
+   "url": "https://www.servicos.maceio.al.gov.br/servicos/faces/servicos/servico1.xhtml?id=7",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "b07a89823ea2d8cc7ee900505ce8986631cc9f454c21ae69cd52efd8b36ea4e7",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2704302_complementar": {
+   "nome": "Lei 6685/2017 (complementar)",
+   "url": "https://semecmaceio.com/NCTM.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "ee22f1a8626b1fa3e53590819abc91dfc1c45cb14943a749368475287d41b5ff",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2800308_primaria": {
+   "nome": "Lei 1547/1989 (primaria)",
+   "url": "https://slim.aracaju.se.gov.br/home/legislacoes/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "60f73bed9a1db75b224a892bc1924d2c69267340fd8f76e9d2ca28d1693da39f",
+   "consulta": "2026-12-26"
+  },
+  "E02C_2910800_complementar": {
+   "nome": "LC 3/2000 e LC 14/2003 (complementar)",
+   "url": "https://diariooficial.feiradesantana.ba.gov.br/detalhes.asp?edicao=3179&publicacao=1&tipo=4",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "404bf587e390d904fe83126ffb99c56d5612b820f1c4b3a659b4c2d32c0396a7",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3118601_primaria": {
+   "nome": "Lei 1611/1983 (primaria)",
+   "url": "https://legislacao.contagem.mg.gov.br/legislacao/view/405740",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "036ae82e50fdd3f3ff7836dfb90c845c6639bdc7e3d3593612c9339fe19e6cea",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3118601_complementar": {
+   "nome": "Lei 1611/1983 (complementar)",
+   "url": "https://fazenda.contagem.mg.gov.br/downloads/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "c9ff43b004aacc28525a6b1724b9055d3eceedb89d77e0c48e2a69337213edaf",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3136702_primaria": {
+   "nome": "Lei 10630/2003 (primaria)",
+   "url": "https://nfse.pjf.mg.gov.br/Tutoriais?finalidade=11",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "0e07ef944421e0161dadd457bd06011381583b965fd9a80da9e69d20d0108512",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3136702_complementar": {
+   "nome": "Lei 10630/2003 (complementar)",
+   "url": "https://www.camarajf.mg.gov.br/sal/mostrapft.php?n=287294",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "bfc5932a667fa034261e1dd5e0ca0a2a97039c50a7be9ea3d5ca96d032298363",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3170206_complementar": {
+   "nome": "LC 336/2003 (complementar)",
+   "url": "https://www.uberlandia.mg.gov.br/wp-content/uploads/2019/07/4307.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "777524763a9874ee980339cc38e167513f562eb347a7c0c5640704383bc2d366",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3205002_primaria": {
+   "nome": "Lei 3833/2011 (primaria)",
+   "url": "https://legislacao.serra.es.gov.br/legislacao/norma.aspx?id=5950",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "2ef9c74a069e85aa922e1f9cbec711bc3650c40968391f3ed80d94422bf0830f",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3205002_complementar": {
+   "nome": "Lei 3833/2011 (complementar)",
+   "url": "https://www.serra.es.gov.br/pagina/codigo-tributario-municipal",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "b4912aa65697e73c150170159c691da0b549672df0f535a1b6f2539122fbb93c",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3205200_primaria": {
+   "nome": "Lei 3375/1997; Lei 4127/2003 (primaria)",
+   "url": "https://vilavelha.splonline.com.br/Arquivo/Documents/PL/PL262024-202410111404083025012T8NJP%28241022%29.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "90b4b4ac4cfa9c1f240d17146f71dd77923de32d4fb374ceef2ad67604550a30",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3205200_complementar": {
+   "nome": "Lei 3375/1997; Lei 4127/2003 (complementar)",
+   "url": "https://vilavelha.splonline.com.br/Arquivo/Documents/PL/PL332024-202412031626097738136KR4X0%28241022%29.pdf",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "2912b74ee0fd3cbf432ce5e1a9220f422c95c622b57e005ed00edfb1cc3beaf8",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3300456_primaria": {
+   "nome": "LC 75/2005 (primaria)",
+   "url": "https://transparencia.prefeituradebelfordroxo.rj.gov.br/ver20230623/tmp/lai_lei_ISS/9C7BADFE-2CDA-4062-8D0F-E57E63B8C3A8LEI_COMPLEMENTAR_075.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "a05333b9cf5f2fad63ee9398f68669b7f45b652d0f6afd808f847c43077e38cc",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3301009_primaria": {
+   "nome": "LC 1/2017 (primaria)",
+   "url": "https://fazenda.campos.rj.gov.br/taxas/issqn/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "b72b0fec9e40428d2b8d2b848bc2e9d109e80b1580a4e8371195069a180aac1f",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3301702_primaria": {
+   "nome": "Lei 1664/2002 (primaria)",
+   "url": "https://portalcontribuinte.duquedecaxias.rj.gov.br/legislacao",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "505a4ab8258f97e8c2110205ba857c8566d27573a9eb4438ee3a3ddbb5935006",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3301702_complementar": {
+   "nome": "Lei 1664/2002 (complementar)",
+   "url": "https://duquedecaxias.rj.gov.br/arquivos/Lei_1664_CTM/consolidado_2026.pdf",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "e783f661787609568937b497437c758abb0a10dabd780004c6f5b1093100d4ad",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3303302_primaria": {
+   "nome": "Lei 2597/2008 (primaria)",
+   "url": "https://www.fazenda.niteroi.rj.gov.br/site/iss/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "57bb7707b4355cd9bdc6bf6ae85bc9501c132b569f75399c809e69fc2255e9fd",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3303302_complementar": {
+   "nome": "Lei 2597/2008 (complementar)",
+   "url": "https://www.fazenda.niteroi.rj.gov.br/site/taxas-e-multas-valores/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "f41e7c9669f4ab5cf9c3cea9722791405c410d2e499da34ddd45d2a10e4c284d",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3303500_primaria": {
+   "nome": "LC 3411/2002; LC 010/2003 (confirmar espécie normativa) (primaria)",
+   "url": "https://novaiguacu.rj.gov.br/legislacao/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "5afebb3481007eca0d525b421e49927291ac35ad356f2ff2067301d7d2997f2b",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3303500_complementar": {
+   "nome": "LC 3411/2002; LC 010/2003 (confirmar espécie normativa) (complementar)",
+   "url": "https://www.novaiguacu.rj.gov.br/wp/wp-content/uploads/2023/07/pmni_de_14-07-2023_-_sexta-feira_finalizado_3_13074426.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "83315f728d7edf0f5ce993b0d3ad994a03361da9fc143b075f56e39efd9d09e8",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3534401_primaria": {
+   "nome": "LC 404/2022 (primaria)",
+   "url": "https://nfe.osasco.sp.gov.br/EissnfeWebApp/portal/Legislacao.aspx",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "6d85e347fc1953d681e6e957fdf51b962871f32a0eabcfc1cbc3c3f1cf985bc2",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3543402_primaria": {
+   "nome": "Lei 2415/1970 (primaria)",
+   "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei-impressao/5188",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "92ac52d9db6330f89611671f61f2b38c14bd265e3c0cb104b63f18a7917496e9",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3543402_complementar": {
+   "nome": "Lei 2415/1970 (complementar)",
+   "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei-impressao/39390",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "3818c1c1090946b907ca8e2f528b34ec073a206bc914d8b166b8c01b3e2cd824",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3547809_primaria": {
+   "nome": "Lei 7614/1997 (ISS; confirmar escopo) (primaria)",
+   "url": "https://web.santoandre.sp.gov.br/legislacao--leis-e-decretos-de-apoio",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "91d95aec7d5796ce93b2f2dcca95485cf96788d615a26e25f42935d6a050d2f1",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3547809_complementar": {
+   "nome": "Lei 7614/1997 (ISS; confirmar escopo) (complementar)",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/DOC/2025/12/04/202512041255276123834JW5DS%281666%29.pdf?identificador=3100380031003800380034003A00540052004100",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "08ec2556daac565817a168774559f97a9993229d958f9b57b837f5f5b2dbe9c3",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3548708_primaria": {
+   "nome": "Lei 1802/1969 (primaria)",
+   "url": "https://guiadeservicos.saobernardo.sp.gov.br/guia-de-servicos/formularios/LEI%20MUNICIPAL%201802.1969.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "6f879d0b3d257d1578616e11dde0ead381872911c0067478efe85c5f6cc99351",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3549904_primaria": {
+   "nome": "LC 272/2003; LC 355/2008 (primaria)",
+   "url": "https://www.sjc.sp.gov.br/servicos/gestao-administrativa-e-financas/iss-e-taxas/iss-fixo/legislacao/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "1a226b8f800077bc8380eccc9c45ff8e962751887f9cbf8e844fc7ae61470172",
+   "consulta": "2026-12-26"
+  },
+  "E02C_3552205_primaria": {
+   "nome": "Lei 4994/1995; Lei 3444/1990 (primaria)",
+   "url": "https://fazenda.sorocaba.sp.gov.br/fiscalizacao/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "91b365a4f4b7a36eb6473dfdc96c507d4895592eecfc97c14e1450af4db1d663",
+   "consulta": "2026-12-26"
+  },
+  "E02C_4113700_primaria": {
+   "nome": "Lei 7303/1997 (primaria)",
+   "url": "https://portal.londrina.pr.gov.br/legislacao-tributaria/codigo-tributario-municipal-fazenda",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "9d1861007e890ff75745807b002d3fafa88e0152441bdc3f87660ee7659ab80d",
+   "consulta": "2026-12-26"
+  },
+  "E02C_4113700_complementar": {
+   "nome": "Lei 7303/1997 (complementar)",
+   "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-fazenda/ggf/tabelas-iss",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "a654b2931ca7e7f53fc4309db2af74327659522c597c39c0bcbc3cffbe138c2e",
+   "consulta": "2026-12-26"
+  },
+  "E02C_4205407_primaria": {
+   "nome": "LC 007/1997; LC 769/2024 (primaria)",
+   "url": "https://www.diariomunicipal.sc.gov.br/arquivosbd/atos/2024/12/1734733915_lei_complementar_n._769_de_20_de_dezembro_de_2024..pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "149b2bca8d0bb2936aed417371a948a87c0a9921af6d4866d6da80b12ee3c8ed",
+   "consulta": "2026-12-26"
+  },
+  "E02C_4209102_primaria": {
+   "nome": "Lei 1715/1979; LC 155/2003; LC 161/2004; LC 398/2013 (primaria)",
+   "url": "https://www.joinville.sc.gov.br/arquivo/download/codigo/662-iss_lei_155_issqn.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "c82bd2260b2d9b09352d1607f6d476c8f6ec1266eb700cb89e82a4f88275beaa",
+   "consulta": "2026-12-26"
+  },
+  "E02C_5002704_complementar": {
+   "nome": "LC 59/2003 (complementar)",
+   "url": "https://www.campogrande.ms.gov.br/servicos/iss/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "dee4cd684379bd2648edf902a2f437a9393702dfce0aecdefa92534df7a0adf0",
+   "consulta": "2026-12-26"
+  },
+  "E02C_5103403_primaria": {
+   "nome": "LC 43/1997 (primaria)",
+   "url": "https://legislativo.camaracuiaba.mt.gov.br/Arquivo/Documents/PLC/PLC72025/787316-202502251026584505214O70A6.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "1db8f3dfd5e9952ce1282b66da36412e98535c711dec946bf6ca3ef10d7de37b",
+   "consulta": "2026-12-26"
+  },
+  "E02C_5103403_complementar": {
+   "nome": "LC 43/1997 (complementar)",
+   "url": "https://cuiaba.mt.gov.br/noticias/-28",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "0a8902471672aef8d1a9d9bd0e01abce02009f0d800b38920d47bd24d22f64f1",
+   "consulta": "2026-12-26"
+  },
+  "E02C_5201405_primaria": {
+   "nome": "LC 46/2011 (primaria)",
+   "url": "https://legisla.casacivil.go.gov.br/pesquisa_legislacao/111755/lei-complementar-46",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "94e51d118d25edefee51c1bc110a0e1056dbc664194627e15c1eb40dfec0e897",
+   "consulta": "2026-12-26"
+  },
+  "E02C_5201405_complementar": {
+   "nome": "LC 46/2011 (complementar)",
+   "url": "https://legisla.casacivil.go.gov.br/aparecida-de-goiania/pesquisa_legislacao/111948/lei-complementar-248",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "94e51d118d25edefee51c1bc110a0e1056dbc664194627e15c1eb40dfec0e897",
+   "consulta": "2026-12-26"
+  },
+  "P01": {
+   "nome": "LC 398/2013 taxas",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/138e2fecf3cf0eb1bb38888347d62953.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "018d528008e32f58df32b53e439d81122c7d1a5dce5b7203958947bd53f788eb",
+   "consulta": "2026-12-30"
+  },
+  "P02": {
+   "nome": "LC 272/2003 ISS",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2003/LC_2003_00000272.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "62bafbbe29609c628957d516fa72c653fbe8e6f2a68779a8b91a352eb3e5aaac",
+   "consulta": "2026-12-30"
+  },
+  "P03": {
+   "nome": "LC 341/2007 altera ISS",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2007/LC_2007_00000341.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "6d6c43c22b448a0eeef08b3460b832f57a1647e0cdf31be357df9ef956ee309a",
+   "consulta": "2026-12-30"
+  },
+  "P04": {
+   "nome": "LC 389/2013 IPTU",
+   "url": "https://diariomunicipal.sc.gov.br/arquivosbd/atos/2013/09/1648474812_leicomplementar3892013joinvillesc.docx",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "91d897022010d6fdfbb313dd2cef598d51abfbe7fcd2a49e5f9b38b5f1938daf",
+   "consulta": "2026-12-30"
+  },
+  "P05": {
+   "nome": "LC 319/2007 IPTU",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2007/LC_2007_00000319.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "302de3246d098086eb4054d2fe2790d07c9bf3e767ff2f1a17a23f7fbfda07f1",
+   "consulta": "2026-12-30"
+  },
+  "P06": {
+   "nome": "LC 775/2024 IPTU, DOM 7002",
+   "url": "https://www.uberlandia.mg.gov.br/wp-content/uploads/2024/12/7002.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "fe3643aa3e65c45e45ccd2954c942c716c1a6d0a91b4857d3e20d83dbe7e1ff1",
+   "consulta": "2026-12-30"
+  },
+  "P07": {
+   "nome": "LC 556/2025 recadastramento e regularização",
+   "url": "https://portal-adm.campinas.sp.gov.br/sites/default/files/publicacoes-dom/dom/1770671339111213391117706711.pdf#page=3",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "96183d468b9f1968eaf121dac9ff17fb71e91037b768057aaef3aa290839c2f7",
+   "consulta": "2026-12-30"
+  },
+  "B001": {
+   "nome": "Decreto 63698/2024",
+   "url": "https://www.legisweb.com.br/legislacao/?id=463667",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "c91a671ebab1a0165fbb11940f9f5a8a532f5c5e0a4d7f05ae98e3ab52e2e943",
+   "consulta": "2026-12-30"
+  },
+  "B002": {
+   "nome": "Lei 7186/2006",
+   "url": "https://www.legisweb.com.br/legislacao/?id=178922",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "685f985084018c842a2fc2fddab0e5046143c9131241dca98c028a432badd607",
+   "consulta": "2026-12-30"
+  },
+  "B003": {
+   "nome": "Lei 7186/2006",
+   "url": "https://www.normasbrasil.com.br/norma/?id=178310",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "1ab9d8c14d6f6450e7816a40223cfab3462ae3416e929b718c8caa8448bd5a0b",
+   "consulta": "2026-12-30"
+  },
+  "B004": {
+   "nome": "Lei 7186/2006 compilação 2014",
+   "url": "https://www.sefaz.salvador.ba.gov.br/Arquivos/attachments/article/372/CTRMS%20-%20CONSOLIDADO%20-%20ate%20Lei%208.621-2014%20com%20capa%20Lei%20Comp.%20116.VERSAO%20PUBLICADA.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "e1fe53b6bb17a5593a5d73fb05bc7b8c9eee175ca09aaaac2538587156ee6d2e",
+   "consulta": "2026-12-30"
+  },
+  "B005": {
+   "nome": "Lei 7186/2006 compilação 2024",
+   "url": "https://www2.sefaz.salvador.ba.gov.br/storage/8952/CTRMS---CONSOLIDADO---ate-PL-9.823-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B006": {
+   "nome": "Lei 7056/1977",
+   "url": "https://www.normasbrasil.com.br/norma/lei-7056-1977-belem-pa_172592.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "a5b1a48b842c4a05a1b194560c754719eebeb7c974655fc28ce66f1bc0077466",
+   "consulta": "2026-12-30"
+  },
+  "B007": {
+   "nome": "Lei 7056/1977",
+   "url": "https://leis.org/municipais/pa/belem/lei/lei-ordinaria/1977/7056/lei-ordinaria-n-7056-1977-da-nova-redacao-ao-codigo-tributario-e-de-rendas-do-municipio-de",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B008": {
+   "nome": "Lei 7056/1977 Livro terceiro",
+   "url": "https://www.cge.pa.gov.br/sites/default/files/2023-01/lei-municipal-no-7056-de-30-de-dezembro-de-1977-livro-terceiro.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B009": {
+   "nome": "Lei 041/2003 compilada 19/01/2024",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-Compilada-ate-19-01-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B010": {
+   "nome": "Lei 041/2003 compilada 29/12/2023",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2023/12/Lei-041-03-Compilada-ate-29-12-2023.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B011": {
+   "nome": "Lei 041/2003 compilada 22/09/2021",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2021/10/Lei-041-03-Compilada-at%C3%A9-22-09-2021.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B012": {
+   "nome": "LC 4974/2016",
+   "url": "https://www.legisweb.com.br/legislacao/?id=334950",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "1a7b9f580045101709e5d0d27f30801d3fdc2ab23638d52f889f428c38a7e9be",
+   "consulta": "2026-12-30"
+  },
+  "B013": {
+   "nome": "LC 4974/2016",
+   "url": "https://www.lefisc.com.br/regulamentos/ctmTeresina/conteudo.asp",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "52230f0b18e4f245682745802b4b6b8c0a02b7349510c0f6ce256c1d130361f1",
+   "consulta": "2026-12-30"
+  },
+  "B014": {
+   "nome": "LC 6313/2025 alteração",
+   "url": "https://www.legisweb.com.br/legislacao/?id=488579",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "bf351b6f0f9e7c7bedf887a0cfc0f80e1ea4d0699865d3e96cc9b52c37ae0b1f",
+   "consulta": "2026-12-30"
+  },
+  "B015": {
+   "nome": "Lei 1664/2002 compilada 2023",
+   "url": "https://portalcontribuinte.duquedecaxias.rj.gov.br/pdfs/Lei_1664_CTM_%28consolidado_2023%29.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "7f9ce4bbc8ee7317c3c5b8b3c95602d0b94ed53e9e3bca412dd2778e41ec6614",
+   "consulta": "2026-12-30"
+  },
+  "B016": {
+   "nome": "Lei 1664/2002 compilada 2023",
+   "url": "https://leggicomunali.it/codigo-tributario-duque-de-caxias-rj-2023-07-03-versao-compilada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "125147aefe7210b2650f320e78d30a998cee0357d7ce76bafbddc369a8c3480c",
+   "consulta": "2026-12-30"
+  },
+  "B017": {
+   "nome": "Lei 1664/2002 compilada 2019",
+   "url": "https://leggicomunali.it/codigo-tributario-duque-de-caxias-rj-2019-12-30-versao-consolidada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "7e3864247f7684ab8a1cfe1f4f894779dd5709e3e0131b36f8dd35647ac9da4f",
+   "consulta": "2026-12-30"
+  },
+  "B018": {
+   "nome": "Diário Oficial 20/12/2025 CTM publicação",
+   "url": "https://www.escavador.com/diarios/6188685/DOMSA-SP/P/2025-12-20",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B019": {
+   "nome": "Ofício de tramitação 2026",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-202601051146285167029SWKD8%2891%29.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "b8861305e58c8c103549e6d0a8b82599a78b5b552b9e302825fc94cfbfa38784",
+   "consulta": "2026-12-30"
+  },
+  "B020": {
+   "nome": "Lei 1444/1966 (verificar município no texto)",
+   "url": "https://www.issdigitalthe.com.br/legislacao/lei1444.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B021": {
+   "nome": "Coletânea PGM 2023",
+   "url": "https://juridico.sorocaba.sp.gov.br/pgm/wp-content/uploads/sites/3/2022/07/temas-selecionados-de-direito-publico-n-6-2023-2-ed.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "755f5a1f1058d15051df1fa75b30e656f3b60eb312f50a9f0283b4d66830453b",
+   "consulta": "2026-12-30"
+  },
+  "B022": {
+   "nome": "LC 003/2000 CTM",
+   "url": "https://www.feiradesantana.ba.gov.br/leis/Leco20000003.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B023": {
+   "nome": "LC 149/2025 alteração",
+   "url": "https://diariooficial.feiradesantana.ba.gov.br/atos/executivo/15A3GOXH190320251740.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "98f933b53826e1763c70de7c975bfbe7a303be3f8651fea6ea0e8fb30a8d5d7a",
+   "consulta": "2026-12-30"
+  },
+  "B024": {
+   "nome": "LC 01/2017 CTM",
+   "url": "https://www.camaracampos.rj.gov.br/images/legislacao/leismunicipais/codigotributario.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "4287106dcc00806e96ccdcd14e0462b3af7fbd7f13b20651596bc5f050a4e964",
+   "consulta": "2026-12-30"
+  },
+  "B025": {
+   "nome": "Lei 1628/2011 IPTU",
+   "url": "https://www.manaus.am.gov.br/semef/wp-content/uploads/sites/7/2023/04/DOM-2838-30.12.2011-CAD1.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "5b6f2b6db8d45a6c0d59d9be033c629ca89acb25335ea0113afc148468b083f5",
+   "consulta": "2026-12-30"
+  },
+  "B026": {
+   "nome": "Lei 2383/2018 taxas TL TVF",
+   "url": "https://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2018/5023/lei_n_2383_de_27_dez_2018_juntada_.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "65d580103fff146f97dd229c7664ea955f0cbdd7adeddc6897d4519d2ee27186",
+   "consulta": "2026-12-30"
+  },
+  "B027": {
+   "nome": "Lei 1697/1983",
+   "url": "https://www.legisweb.com.br/legislacao/?id=175684",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "ce389a4f03deaf3a5ed2bbeb9dcd7c33e173ac3bbc17c8e3abd1ad8deb253f37",
+   "consulta": "2026-12-30"
+  },
+  "B028": {
+   "nome": "Lei 12392/2005",
+   "url": "https://anoregsp.org.br/ISSQN/Campinas/LEI%20N%C3%82%C2%B0%2012.392%20DE%2020%20DE%20OUTUBRO%20DE%202005.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "cdd9956486ec0b5e372e5ef9fcd8fb1cda4acf15717fce33e776c3bb5c8fdbaa",
+   "consulta": "2026-12-30"
+  },
+  "B029": {
+   "nome": "Lei 12392/2005 portal",
+   "url": "https://portal-adm.campinas.sp.gov.br/node/50954",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "29529bbba3e6a1a22746c13714dea67f3b95c7ab618500975a7a144a6a316548",
+   "consulta": "2026-12-30"
+  },
+  "B030": {
+   "nome": "LC 59/2003",
+   "url": "https://issdigital.pmcg.ms.gov.br/legislacao/LC59.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B031": {
+   "nome": "LC 59/2003",
+   "url": "https://www.normasbrasil.com.br/norma/lei-complementar-59-2003-campo-grande_172925.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "dbb472b88244a80fa1b92c3be4a4ebcbb6a594db4037060675e5b7193bbb8e6c",
+   "consulta": "2026-12-30"
+  },
+  "B032": {
+   "nome": "Coletânea CTM Lei 1448/1966 e LC 336/2003",
+   "url": "https://calculadireito.com.br/normas/itbi/uberlandia-ctm-consolidado.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "9e4cfd307b2a00a885d60a343f712932144cb481000dff11100572399b414182",
+   "consulta": "2026-12-30"
+  },
+  "B033": {
+   "nome": "CTM Lei 2415/1970 compilação 2024",
+   "url": "https://ctmrp.net/ctmrp_PDF/04.CTM_2024_Integral_25.01.24_compressed.pdf",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "174795d556a743ab56b737b3d94e0bf7c805e0ecfe1b88187f2c3113a838b128",
+   "consulta": "2026-12-30"
+  },
+  "B034": {
+   "nome": "LC 3012/2019 revogação benefício ISS",
+   "url": "https://www.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei-impressao/39390",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "89d47f4adac7cb4dd57ed9dbff0c5a573300ff0dc3e93bf27d31b5d265ef7f4c",
+   "consulta": "2026-12-30"
+  },
+  "B035": {
+   "nome": "LC 118/1994 coleta lixo",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/1994/LC_1994_00000118.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "486454c5bfa8bfc7f2900f4dbd2598324c83753b8e52c4b5cbec439619234392",
+   "consulta": "2026-12-30"
+  },
+  "B036": {
+   "nome": "LC 697/2025 e edição 2521 (verificar espécie)",
+   "url": "https://diariodomunicipio.sjc.sp.gov.br/portal/edicoes/download/2521",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "1a1e7f2546a20a8f74d30c827c02f3de0fe0ba175b255b59b64a42c53035c2a7",
+   "consulta": "2026-12-30"
+  },
+  "B037": {
+   "nome": "LC 7/1997",
+   "url": "https://paperlessgov-editor.cmf.sc.gov.br/visualizador/publico/anexo/22549/download/original",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B038": {
+   "nome": "LC 7/1997",
+   "url": "https://sinduscon-fpolis.org.br/wp-content/uploads/2022/02/lei-complementar-n-7-1997-codigo-tributario-municipal.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B039": {
+   "nome": "LC 7/1997 04/12/2026",
+   "url": "https://leggicomunali.it/codigo-tributario-florianopolis-sc-2026-12-04-versao-compilada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "e3114af315d02dd61fe8fb194ee8feeb2a3a4e6ba04c35da570d8f24823a2459",
+   "consulta": "2026-12-30"
+  },
+  "B040": {
+   "nome": "Lei 3359/1983 CTM",
+   "url": "https://legislacaodigital.com.br/SaoJoseDoRioPreto-SP/LeisOrdinarias/3359/09-11-1983?Export=Pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B041": {
+   "nome": "LC 703/2022 PGV IPTU",
+   "url": "https://www.legislacaodigital.com.br/SaoJoseDoRioPreto-SP/LeisComplementares/703-2022?Export=Pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B042": {
+   "nome": "Lei 6989/1966",
+   "url": "https://www.legisweb.com.br/legislacao/?id=179677",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "965aefdbbf377062b33102eb51c577e9381b991bcad97d3dc19627c6a9f7857a",
+   "consulta": "2026-12-30"
+  },
+  "B043": {
+   "nome": "Lei 13701/2003",
+   "url": "https://www.normasbrasil.com.br/norma/lei-13701-2003-sao-paulo_178904.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "9eae566afc9f46270c83f347511ea79f2bc78d0d7e4adcba308e5512c4fcc4fe",
+   "consulta": "2026-12-30"
+  },
+  "B044": {
+   "nome": "Lei 13477/2002 TFE",
+   "url": "https://www.legisweb.com.br/legislacao/?id=179525",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "0296110b5aa8b41fffbac9e8c082e8973bc23bbe1e090f8cb18b0bd1124d8678",
+   "consulta": "2026-12-30"
+  },
+  "B045": {
+   "nome": "LC 6/2025 texto relacionado ao autógrafo",
+   "url": "https://okai.com.br/prefeitura-santo-andre/documentos/2025-12-19/lei-complementar-no-6-de-19-de-dezembro-de-2025-codigo-tributario-municipal-texto-integral-aprovado-no-autografo-no-120-2025",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "118d4e55be19974929627a148f93d9674c73c449855f41c70fb7ff4f98f9a828",
+   "consulta": "2026-12-30"
+  },
+  "B046": {
+   "nome": "Lei 6582/1989 IPTU",
+   "url": "https://www.fenaclubes.com.br/wp-content/uploads/2021/05/Lei-n%C2%BA-6.582-de-06.12.1989-Santo-Andr%C3%A9-SP.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "e078cdb332d7301ae5e926d43dd6f1f753e32d18026d47531a43289b60783b94",
+   "consulta": "2026-12-30"
+  },
+  "B047": {
+   "nome": "Lei 4994/1995 compilação 13/10/2022",
+   "url": "https://leggicomunali.it/issqn-iss-sorocaba-sp-2022-10-13-versao-consolidada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "981d8842b9a014e253ac135a836002cecc62bea44720bad3e072ce1635bd690f",
+   "consulta": "2026-12-30"
+  },
+  "B048": {
+   "nome": "IN 01/2026 taxas",
+   "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/01/noticias.sorocaba.sp.gov.br-3873-14-de-janeiro-de-2026.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "0446d147db1a5be1f92340484ed5227e3ca64ea1dd82a7b3a6e85c8b02ab2f86",
+   "consulta": "2026-12-30"
+  },
+  "B049": {
+   "nome": "Lei 2252/1979",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Leis/1979/LE_1979_00002252.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "80c2673355aca918c55ca00b5f34247dba36f486e33694ef7fecb354bd9fc1d6",
+   "consulta": "2026-12-30"
+  },
+  "B050": {
+   "nome": "Alteração CTM ISS LC de 2017",
+   "url": "https://www.fazenda.ribeiraopreto.sp.gov.br/legislacao-municipal/pesquisa/lei-impressao/38050",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B051": {
+   "nome": "Lei migrada Câmara Vila Velha (confirmar espécie e objeto)",
+   "url": "https://cmvv.camarasempapel.com.br/Arquivo/Documents/Migrado/2018/3062/3062_texto_integral.pdf",
+   "estado": "PROJETO",
+   "espelho": false,
+   "sha256": "4608ce6dbfd7699df87ce62d6014b97d1ddc1e6df8a46807677c620223467fd6",
+   "consulta": "2026-12-30"
+  },
+  "B052": {
+   "nome": "Lei 041/2003 compilado anterior",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2021/04/codigo-tributario-municipal-compilado.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B053": {
+   "nome": "Decreto 036/2024 processo fiscal",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2024/04/Rito-Processual-_-Decreto-036.2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B054": {
+   "nome": "Calendário 2025",
+   "url": "https://www.pmsg.rj.gov.br/sao-goncalo-divulga-calendario-do-iptu-2025/",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B055": {
+   "nome": "LC 003/2000 CTM 2019",
+   "url": "https://www.sefaz.feiradesantana.ba.gov.br/arquivos/CTM2019.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "8e18cdceb38b3b2c97c4d4882cc2692a1dbba824a98e85fad71a65af4b4f1cca",
+   "consulta": "2026-12-30"
+  },
+  "B056": {
+   "nome": "LC 003/2000 CTM 2019",
+   "url": "https://sefaz.feiradesantana.ba.gov.br/archives/codigo-tributario-municipal-2019.pdf",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "ecd69d62aac407dbd7d8170e0149c42794e234a8d85c0fdc07ed4d393bf5b557",
+   "consulta": "2026-12-30"
+  },
+  "B057": {
+   "nome": "Lei 1444/1966 compilação 25/04/2025",
+   "url": "https://leggicomunali.it/codigo-tributario-sorocaba-sp-2025-04-25-versao-compilada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "4fb3da9a53a3ee2bfaf6b23be7a0ab6e55ffe500014e9179ec3727d016e99305",
+   "consulta": "2026-12-30"
+  },
+  "B058": {
+   "nome": "Lei 3359/1983 CTM 11/05/2020",
+   "url": "https://leggicomunali.it/codigo-tributario-sao-jose-do-rio-preto-sp-2020-05-11-versao-consolidada",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": true,
+   "sha256": "7302cd16b63ac3ca45960b63e505c02fed5d3c67fb19ed59f95ccfb2d9151a64",
+   "consulta": "2026-12-30"
+  },
+  "B059": {
+   "nome": "Decreto 20443 tabela 2026 (verificar exercício)",
+   "url": "https://riopreto.siscam.com.br/arquivo?Id=654437",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "68b2ea206e6acfbb43607541a257addf307c8d539c042e7552b2fd92726baeb9",
+   "consulta": "2026-12-30"
+  },
+  "B060": {
+   "nome": "Lei 4383/2006 descontos IPTU e taxas",
+   "url": "https://ioes.dio.es.gov.br/portal/edicoes/download/272",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "69a37769128873ac9c7f10e8950bdac80d5c0176074db60f2c4ab4db225812d2",
+   "consulta": "2026-12-30"
+  },
+  "B061": {
+   "nome": "Processo 6970/2024 índice publicação LC 6/2025",
+   "url": "https://santoandre.splonline.com.br/Sistema/Protocolo/Processo2/Digital.aspx?arquivo=Arquivo%2FDocuments%2FPLC%2FPLC12024-202411291724273621996HSF1V%28208%29.pdf&id=57819&identificador=350037003800310039003A005000&tipoId=P57819",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "633cf32857d9e637fddf2c49a800e270f5ba3711687e4a13487dbcaafd3dbba0",
+   "consulta": "2026-12-30"
+  },
+  "B062": {
+   "nome": "LC 6/2025 texto publicação (espelho)",
+   "url": "https://www.jusbrasil.com.br/legislacao/5447157406/lei-complementar-6-25-sp-santo-andre",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "b853f80c16f40d4e1f9393431d4c59c0fef18a95b8901291424fccb459792706",
+   "consulta": "2026-12-30"
+  },
+  "B063": {
+   "nome": "LC 6/2025 publicação página 1",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-202601051138216420022M3CED.pdf?identificador=3100380032003800350032003A00540052004100",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "ee8090060118bff0aa1a40bf9ecb33a4cc28f28a47fa47a561a71da33b235ea1",
+   "consulta": "2026-12-30"
+  },
+  "B064": {
+   "nome": "LC 6/2025 publicação página 2",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-202601051139559729470AI7RM.pdf?identificador=3100380032003800350033003A00540052004100",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "e76dc1d50cdf1eae3590bbd337d323977710d763ccc38e15831fc129ab8c6da8",
+   "consulta": "2026-12-30"
+  },
+  "B065": {
+   "nome": "LC 6/2025 publicação página 3",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-2026010511410545174863LQWL.pdf?identificador=3100380032003800350034003A00540052004100",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "cfd843dbbb7b50ef80035ff63abdfb4439bef3bbb495c119bd69891676cb802a",
+   "consulta": "2026-12-30"
+  },
+  "B066": {
+   "nome": "LC 6/2025 publicação página 4",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-202601051142343286702J165S.pdf?identificador=3100380032003800350035003A00540052004100",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "60116a5765f555d00fe57837ada75b54a6149fd1b41e3750ba4f6690fcc5dbcb",
+   "consulta": "2026-12-30"
+  },
+  "B067": {
+   "nome": "LC 6/2025 publicação página 5",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-202601051144409280533MZHKE.pdf?identificador=3100380032003800350036003A00540052004100",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "2c7ba4e060d4ca84b86f043500ccf41929215407523e212f49907235b58e6954",
+   "consulta": "2026-12-30"
+  },
+  "B068": {
+   "nome": "Lei 041/2003 compilada (espelho da Prefeitura)",
+   "url": "https://livrozilla.com/doc/1591428/c%C3%B3digo-tribut%C3%A1rio-do-munic%C3%ADpio-de-s%C3%A3o-gon%C3%A7alo",
+   "estado": "LOCALIZADA",
+   "espelho": true,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B069": {
+   "nome": "Lei 041/2003 compilada 19/01/2024 (host alternativo)",
+   "url": "https://pmsg.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-Compilada-ate-19-01-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B070": {
+   "nome": "Lei 041/2003 compilada 19/01/2024 (host prefeitura alternativo)",
+   "url": "https://www.saogoncalo.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-Compilada-ate-19-01-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B071": {
+   "nome": "Lei 041/2003 compilada 19/01/2024 (HTTP)",
+   "url": "http://www.pmsg.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-Compilada-ate-19-01-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "B072": {
+   "nome": "PL 33/2024 lista de tramitação",
+   "url": "https://vilavelha.splonline.com.br/spl/consulta-producao.aspx?ano_proposicao=2024&tipo=4",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "312b431e20075d6512bdbfade18012cfc1d5030fe1da4c0961f07544f1fa2e48",
+   "consulta": "2026-12-30"
+  },
+  "B073": {
+   "nome": "Processo 4787/2024 PL 33/2024",
+   "url": "https://vilavelha.splonline.com.br/spl/processo.aspx?id=284996&ano_proposicao=2024&tipo=4",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "29d4801ee2b6511a9a972f884d3f829cc86993ff0c20e96dd63b8a42acad7d76",
+   "consulta": "2026-12-30"
+  },
+  "B074": {
+   "nome": "Lei 4127/2003 ISS",
+   "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/L41272003.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "f152690bbfe854c21eab9f6617ffc9b02b1b7606769cf738930065ecf26f3a8c",
+   "consulta": "2026-12-30"
+  },
+  "B075": {
+   "nome": "Lei 7131/2024 alteração ISS",
+   "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/L71312024.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "63fa4ae33beb9dee7f28988423f6cbbd1cb6e3506c0bc0865129adafb8340a6b",
+   "consulta": "2026-12-30"
+  },
+  "B076": {
+   "nome": "Lei 7358/2025 alteração ISS",
+   "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/L73582025.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "e32942001fc16b455ff7d2cc6aaf509cfa1ad9fd574700964d264b2f16e2775c",
+   "consulta": "2026-12-30"
+  },
+  "B077": {
+   "nome": "Lei 3375/1997 CTM",
+   "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/L33751997.html",
+   "estado": "TEXTO_CANDIDATO",
+   "espelho": false,
+   "sha256": "cd83a9c88f2668467d6d64de14ea94707ca73e4fa2cd148cc469198b7b0f3c00",
+   "consulta": "2026-12-30"
+  },
+  "C001": {
+   "nome": "LC155/2003 versão 22/12/2022",
+   "url": "https://leggicomunali.it/issqn-iss-joinville-sc-2022-12-22-versao-compilada",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "4cc9dc5f0982a89b8c1a8195f5de3fe113ae17181ff072007f8f44e5010a4274",
+   "consulta": "2026-12-30"
+  },
+  "C002": {
+   "nome": "LC155/2003 versão 20/10/2025",
+   "url": "https://leggicomunali.it/issqn-iss-joinville-sc-2025-10-20-versao-compilada",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "dfd0281dc97f4cdd1b78418aebe5b00848b9db89cb4a2165c6ca99c8b9d9a91d",
+   "consulta": "2026-12-30"
+  },
+  "C003": {
+   "nome": "LC733/2025 publicação",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/5844352b82fc545ac29bf41579f2a62f.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "7367972352158d209bcc2e8ff3e7aabf83cd75015b13b256e74437af6cdd02b2",
+   "consulta": "2026-12-30"
+  },
+  "C004": {
+   "nome": "LC641/2022 publicação",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/1c6e204c7f141485e6f7b8cd95a51c19.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "d38c5b118b36f12dbd0eea1691c7d0da43959f9788424997ac6eb12997feb2c1",
+   "consulta": "2026-12-30"
+  },
+  "C005": {
+   "nome": "LC586/2021 publicação",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/3209523ae7390e45fda8e73329b42904.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C006": {
+   "nome": "LC765/2026 SEI",
+   "url": "https://sei.joinville.sc.gov.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=10000031853515&id_orgao_publicacao=0",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "0bb447f58b18bfec55f7c204f768b2ae9346c11b39c9342afe9ff1a768c476ff",
+   "consulta": "2026-12-30"
+  },
+  "C007": {
+   "nome": "LC575/2021 publicação",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/8f56771c3eef11e03c34e67c7010f3ab.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "4ca4d025ccb4740a8ba30232e7336b544b331d3a5b575a5961b675eb1d07bce3",
+   "consulta": "2026-12-30"
+  },
+  "C008": {
+   "nome": "LC727/2025 SEI",
+   "url": "https://sei.joinville.sc.gov.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=10000029365744&id_orgao_publicacao=0",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "df4ab29146c260ebfdea5d99a6e40b461c5ebec753c8e65d5552534779188a49",
+   "consulta": "2026-12-30"
+  },
+  "C009": {
+   "nome": "Decreto 63360/2024 IPTU2025",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/5f458d884d06fff40bec48dcc436ec47.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C010": {
+   "nome": "CTM 1715/1979 versão histórica",
+   "url": "https://leggicomunali.it/codigo-tributario-joinville-sc",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "217442277fe91e3bae5980ec57330a6e908b773dba042f7246b52fc9525c174f",
+   "consulta": "2026-12-30"
+  },
+  "C011": {
+   "nome": "UPM oficial 2025 série mensal",
+   "url": "https://www.joinville.sc.gov.br/publicacoes/tabela-de-valores-unidade-padrao-municipal-upm/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "813868db7f300cbc669ef73c47cce3dd7402945aaaf219708ca03f88dc3b6c69",
+   "consulta": "2026-12-30"
+  },
+  "C012": {
+   "nome": "LC721/2025 comunicação eletrônica",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/572038523513e9c0b1c1233ad453e589.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "4565671cec472465c04df0f4d2920a5a0be1d2ec1779caf6edaa4aa2f20ffd67",
+   "consulta": "2026-12-30"
+  },
+  "C013": {
+   "nome": "LC697/2025 institui taxa coleta",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2025/LC_2025_00000697.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "61915f79f6afa92b39736105ad27991572b4df73aca70ebf8745785f3b6e8f08",
+   "consulta": "2026-12-30"
+  },
+  "C014": {
+   "nome": "LC698/2025 PGV",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2025/LC_2025_00000698.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "59f8a0b861c15dad6551cdf94bb5907dfc14675a4bfc245af82b8fd681dfe9d4",
+   "consulta": "2026-12-30"
+  },
+  "C015": {
+   "nome": "LC699/2025 isenções",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2025/LC_2025_00000699.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "9e05ed6dc6a37ba320c2b6f31e931d7d060a5613dff4ae7fb9a06a93f25a308d",
+   "consulta": "2026-12-30"
+  },
+  "C016": {
+   "nome": "Página IPTU 2026 taxa de coleta",
+   "url": "https://sjc.sp.gov.br/servicos/gestao-administrativa-e-financas/iptu-2026/taxa-de-coleta-de-lixo/",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "cc591d63e4fab64d6529113a42fde65b6ae1c4b253035ccb79eb4993d07bc9a1",
+   "consulta": "2026-12-30"
+  },
+  "C017": {
+   "nome": "Legislação ISS 2025 índice",
+   "url": "https://web.santoandre.sp.gov.br/issqn/tmp/portal/diario-oficial",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "c6f1876bfb713b9b4642b90f64602e99931e61be66423b31f31e8cf705b1fb62",
+   "consulta": "2026-12-30"
+  },
+  "C018": {
+   "nome": "Lei 7614/1997 atualizada até Lei10523/2022",
+   "url": "https://www.jusbrasil.com.br/legislacao/4237032595/lei-ordinaria-7614-97-sp-santo-andre",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "3614df6ea9466694af445d0183b18ff1f6aa12bc227db1cf1da08e16a66d8469",
+   "consulta": "2026-12-30"
+  },
+  "C019": {
+   "nome": "Decreto 18223/2023 taxa licença",
+   "url": "https://www.jusbrasil.com.br/legislacao/4241828802/decreto-18223-23-sp-santo-andre",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "d9d6585d5be01c5fb4c20fcf9c424dcc34205452eb51a8b13b072d99fb1792e8",
+   "consulta": "2026-12-30"
+  },
+  "C020": {
+   "nome": "Coletânea tributária atualizada 30/11/2025",
+   "url": "https://www.fazenda.niteroi.rj.gov.br/site/wp-content/uploads/2026/02/Coletanea-da-Legislacao-Tributaria-Municipal-Atualizada-ate-30.11.2025.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C021": {
+   "nome": "CTM consolidado 19/01/2024",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-consolidada-ate-19-01-2024.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C022": {
+   "nome": "CTM consolidado 29/04/2021",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2021/04/lei-041-consolidado_29-04-2021.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C023": {
+   "nome": "CTM compilado 17/11/2021",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2021/11/lei_041-03_compilada_ate_17-11-2021.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C024": {
+   "nome": "Índice legislação NFS-e 2020",
+   "url": "https://www.pmsg.rj.gov.br/fazenda/nota-fiscal-eletronica-nfs-e-bkp/legislacao/",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C026": {
+   "nome": "TCRS página Fazenda",
+   "url": "https://www.floripa.sc.gov.br/entidades/fazenda/index.php?cms=taxa+de+coleta+de+residuos+solidos++tcrs+&menu=4&submenuid=dyn-193",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "e28f6fc81650438d4569d14ff04b74e0373fda3cafaef26d0f6535f473fb92f8",
+   "consulta": "2026-12-30"
+  },
+  "C027": {
+   "nome": "Lista Serviços Lei 10000/2017",
+   "url": "https://web.santoandre.sp.gov.br/arquivos/copia_de_lista_de_servicos_-_lei_10_000_27083357.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "e841f8eafa030c37d215d27fc05772f43feb0e4dbcabe8da4e10813ffd1f11b1",
+   "consulta": "2026-12-30"
+  },
+  "C028": {
+   "nome": "LC572/2021 vencimento IPTU",
+   "url": "https://sei.joinville.sc.gov.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=10000011556807&id_orgao_publicacao=0",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C029": {
+   "nome": "LC565/2020 ISS",
+   "url": "https://leis.org/municipais/sc/joinville/lei/lei-complementar/2020/565/lei-complementar-n-565-2020-altera-a-lei-complementar-n-155-de-19-dezembro-de-2003-e-da-outras-providencias",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C030": {
+   "nome": "LC582/2021 ISS",
+   "url": "https://leis.org/municipais/sc/joinville/lei/lei-complementar/2021/582/lei-complementar-n-582-2021-altera-a-lei-complementar-municipal-n-155-de-19-de-dezembro-de-2003-que-dispoe-acerca-do-imposto-sobre-servicos-de-qualquer-natureza-issqn-e-sua-lista-de-incidencias-e-da-outras-providencias",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C031": {
+   "nome": "LC484/2017 ISS",
+   "url": "https://leis.org/municipais/sc/joinville/lei/lei-complementar/2017/484/lei-complementar-n-484-2017-altera-a-lei-complementar-n-1552003-de-19-de-dezembro-de-2003-e-da-outras-providencias",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C032": {
+   "nome": "CTM versão de 15/09/2025",
+   "url": "https://leggicomunali.it/codigo-tributario-joinville-sc-2025-09-15-versao-consolidada",
+   "estado": "BAIXADA",
+   "espelho": true,
+   "sha256": "bb1d2bd14dbd30a394d94d1945f554974094bfe57ea00054f9272ea27ed8b4e1",
+   "consulta": "2026-12-30"
+  },
+  "C033": {
+   "nome": "LC688/2024 expansão urbana",
+   "url": "https://www.joinville.sc.gov.br/jornal/visualizardocs?docs=256525%2C",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "4373e357e446ef082212fb9d0e7cc702936a288d2944eab333cbfa6e8269cfff",
+   "consulta": "2026-12-30"
+  },
+  "C034": {
+   "nome": "LC582/2021 publicação",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/73ef66c42fc5caa31a3b6c78cbb64397.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C035": {
+   "nome": "LC565/2020 publicação",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/b0ffffe479c89c16f2b95202163c22bc.pdf",
+   "estado": "LOCALIZADA",
+   "espelho": false,
+   "sha256": null,
+   "consulta": "2026-12-30"
+  },
+  "C036": {
+   "nome": "LC572/2021 publicação",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/2575ad8a77711e68448458e0839dec5b.pdf",
+   "estado": "BAIXADA",
+   "espelho": false,
+   "sha256": "289a7deee883f88cf268ac7566006d20b300dab4d1c4c5ad1184925444826299",
+   "consulta": "2026-12-30"
+  }
+ },
+ "cidades": {
+  "3550308": {
+   "nome": "São Paulo - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B001",
+      "B042",
+      "L001",
+      "L002"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B001",
+      "B043",
+      "L001",
+      "L002"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B001",
+      "B044",
+      "L001",
+      "L002"
+     ]
+    }
+   }
+  },
+  "3304557": {
+   "nome": "Rio de Janeiro - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L003",
+      "L004"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L003",
+      "L004"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L003",
+      "L004"
+     ]
+    }
+   }
+  },
+  "5300108": {
+   "nome": "Brasília - DF",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L005"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L006",
+      "L052"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L007"
+     ]
+    }
+   }
+  },
+  "2304400": {
+   "nome": "Fortaleza - CE",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L008",
+      "L009"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L008",
+      "L009"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L008",
+      "L009"
+     ]
+    }
+   }
+  },
+  "2927408": {
+   "nome": "Salvador - BA",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "L010",
+      "L011",
+      "L051"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "L010",
+      "L011",
+      "L051"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "L010",
+      "L011",
+      "L051"
+     ]
+    }
+   }
+  },
+  "3106200": {
+   "nome": "Belo Horizonte - MG",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L012"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L013"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L012"
+     ]
+    }
+   }
+  },
+  "1302603": {
+   "nome": "Manaus - AM",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B025",
+      "L014",
+      "L015"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L014",
+      "L015",
+      "L053"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B026",
+      "B027",
+      "L014",
+      "L015"
+     ]
+    }
+   }
+  },
+  "4106902": {
+   "nome": "Curitiba - PR",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L016",
+      "L017"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L016",
+      "L017"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L016",
+      "L017"
+     ]
+    }
+   }
+  },
+  "2611606": {
+   "nome": "Recife - PE",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L018"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L018"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L018"
+     ]
+    }
+   }
+  },
+  "5208707": {
+   "nome": "Goiânia - GO",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L019"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L019"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L019"
+     ]
+    }
+   }
+  },
+  "1501402": {
+   "nome": "Belém - PA",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B006",
+      "B007",
+      "B008",
+      "L020",
+      "L021",
+      "L022"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B006",
+      "B007",
+      "B008",
+      "L020",
+      "L021",
+      "L022"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B006",
+      "B007",
+      "B008",
+      "L020",
+      "L021",
+      "L022"
+     ]
+    }
+   }
+  },
+  "4314902": {
+   "nome": "Porto Alegre - RS",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L023"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L023",
+      "L024"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L023"
+     ]
+    }
+   }
+  },
+  "3518800": {
+   "nome": "Guarulhos - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L025"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L026",
+      "L027"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L028"
+     ]
+    }
+   }
+  },
+  "3509502": {
+   "nome": "Campinas - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L032",
+      "P07"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B028",
+      "B029",
+      "L029"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L030",
+      "L031",
+      "P07"
+     ]
+    }
+   }
+  },
+  "2111300": {
+   "nome": "São Luís - MA",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L033"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L033"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L033"
+     ]
+    }
+   }
+  },
+  "2704302": {
+   "nome": "Maceió - AL",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2704302_complementar"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2704302_complementar"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2704302_complementar"
+     ]
+    }
+   }
+  },
+  "5002704": {
+   "nome": "Campo Grande - MS",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L049"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B030",
+      "B031",
+      "L049"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L049"
+     ]
+    }
+   }
+  },
+  "3304904": {
+   "nome": "São Gonçalo - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "LOCALIZADA",
+     "datas_em_parte": false,
+     "fontes": [
+      "B009",
+      "B010",
+      "B011",
+      "B052",
+      "B054",
+      "B068",
+      "B069",
+      "B070",
+      "B071",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "L034",
+      "L035"
+     ]
+    },
+    "ISS": {
+     "estado": "LOCALIZADA",
+     "datas_em_parte": false,
+     "fontes": [
+      "B009",
+      "B010",
+      "B011",
+      "B052",
+      "B054",
+      "B068",
+      "B069",
+      "B070",
+      "B071",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "L034",
+      "L035"
+     ]
+    },
+    "TAXAS": {
+     "estado": "LOCALIZADA",
+     "datas_em_parte": false,
+     "fontes": [
+      "B009",
+      "B010",
+      "B011",
+      "B052",
+      "B054",
+      "B068",
+      "B069",
+      "B070",
+      "B071",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "L034",
+      "L035"
+     ]
+    }
+   }
+  },
+  "2211001": {
+   "nome": "Teresina - PI",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B012",
+      "B013",
+      "L043"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B012",
+      "B013",
+      "B014",
+      "L043"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B012",
+      "B013",
+      "L043"
+     ]
+    }
+   }
+  },
+  "2507507": {
+   "nome": "João Pessoa - PB",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2507507_complementar"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2507507_complementar"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2507507_complementar"
+     ]
+    }
+   }
+  },
+  "3301702": {
+   "nome": "Duque de Caxias - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B015",
+      "B016",
+      "B017",
+      "L047"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B015",
+      "B016",
+      "B017",
+      "L047"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B015",
+      "B016",
+      "B017",
+      "L047"
+     ]
+    }
+   }
+  },
+  "3303500": {
+   "nome": "Nova Iguaçu - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L046"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L046"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L046"
+     ]
+    }
+   }
+  },
+  "3548708": {
+   "nome": "São Bernardo do Campo - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_3548708_primaria"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_3548708_primaria"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_3548708_primaria"
+     ]
+    }
+   }
+  },
+  "2408102": {
+   "nome": "Natal - RN",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2408102_primaria"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2408102_primaria"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2408102_primaria"
+     ]
+    }
+   }
+  },
+  "3547809": {
+   "nome": "Santo André - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B018",
+      "B045",
+      "B046",
+      "B061",
+      "B062",
+      "B063",
+      "B064",
+      "B065",
+      "B066",
+      "B067",
+      "L068"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "B018",
+      "B045",
+      "B061",
+      "B062",
+      "B063",
+      "B064",
+      "B065",
+      "B066",
+      "B067",
+      "C017",
+      "C018",
+      "C027",
+      "L068"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B018",
+      "B045",
+      "B061",
+      "B062",
+      "B063",
+      "B064",
+      "B065",
+      "B066",
+      "B067",
+      "C019",
+      "L068"
+     ]
+    }
+   }
+  },
+  "3552205": {
+   "nome": "Sorocaba - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B020",
+      "B021",
+      "B057",
+      "L067"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B020",
+      "B021",
+      "B047",
+      "B048",
+      "L067"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B020",
+      "B021",
+      "B048",
+      "B057",
+      "L067"
+     ]
+    }
+   }
+  },
+  "3170206": {
+   "nome": "Uberlândia - MG",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "P06"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B032"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B032"
+     ]
+    }
+   }
+  },
+  "3534401": {
+   "nome": "Osasco - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L058",
+      "L059"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L058",
+      "L059"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L058",
+      "L059"
+     ]
+    }
+   }
+  },
+  "3543402": {
+   "nome": "Ribeirão Preto - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L060",
+      "L061"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B033",
+      "B034",
+      "B050",
+      "L060",
+      "L061"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L060",
+      "L061"
+     ]
+    }
+   }
+  },
+  "3549904": {
+   "nome": "São José dos Campos - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "C014",
+      "C015",
+      "P05"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "P02",
+      "P03"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "B035",
+      "B036",
+      "B049",
+      "C013",
+      "C015",
+      "C016"
+     ]
+    }
+   }
+  },
+  "5103403": {
+   "nome": "Cuiabá - MT",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_5103403_primaria",
+      "L040"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_5103403_primaria",
+      "L040"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_5103403_primaria",
+      "L040"
+     ]
+    }
+   }
+  },
+  "2607901": {
+   "nome": "Jaboatão dos Guararapes - PE",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2607901_primaria"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2607901_primaria"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_2607901_primaria"
+     ]
+    }
+   }
+  },
+  "4209102": {
+   "nome": "Joinville - SC",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "C007",
+      "C008",
+      "C009",
+      "C012",
+      "C028",
+      "C033",
+      "C036",
+      "L063",
+      "L064",
+      "P04"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C006",
+      "C012",
+      "C029",
+      "C030",
+      "C031",
+      "C034",
+      "C035",
+      "E02C_4209102_primaria",
+      "L063",
+      "L064"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "C010",
+      "C011",
+      "C012",
+      "C032",
+      "L063",
+      "L064",
+      "P01"
+     ]
+    }
+   }
+  },
+  "2910800": {
+   "nome": "Feira de Santana - BA",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B022",
+      "B023",
+      "B055",
+      "B056",
+      "L044"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B022",
+      "B023",
+      "B055",
+      "B056",
+      "L044"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B022",
+      "B023",
+      "B055",
+      "B056",
+      "L044"
+     ]
+    }
+   }
+  },
+  "3118601": {
+   "nome": "Contagem - MG",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L054"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L054"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L054"
+     ]
+    }
+   }
+  },
+  "2800308": {
+   "nome": "Aracaju - SE",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L050"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L050"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L050"
+     ]
+    }
+   }
+  },
+  "4205407": {
+   "nome": "Florianópolis - SC",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B037",
+      "B038",
+      "B039",
+      "L066"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B037",
+      "B038",
+      "B039",
+      "L066"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B037",
+      "B038",
+      "B039",
+      "C026",
+      "E02C_4205407_primaria",
+      "L066"
+     ]
+    }
+   }
+  },
+  "4113700": {
+   "nome": "Londrina - PR",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L038",
+      "L039"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L038",
+      "L039"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L038",
+      "L039"
+     ]
+    }
+   }
+  },
+  "3205002": {
+   "nome": "Serra - ES",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L048"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L048"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L048"
+     ]
+    }
+   }
+  },
+  "3136702": {
+   "nome": "Juiz de Fora - MG",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L055"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L055"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L055"
+     ]
+    }
+   }
+  },
+  "5201405": {
+   "nome": "Aparecida de Goiânia - GO",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L062"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L062"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L062"
+     ]
+    }
+   }
+  },
+  "3301009": {
+   "nome": "Campos dos Goytacazes - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B024",
+      "L036",
+      "L037"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B024",
+      "L036",
+      "L037"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B024",
+      "L036",
+      "L037"
+     ]
+    }
+   }
+  },
+  "3300456": {
+   "nome": "Belford Roxo - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_3300456_primaria",
+      "L042"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_3300456_primaria",
+      "L042"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_3300456_primaria",
+      "L042"
+     ]
+    }
+   }
+  },
+  "1100205": {
+   "nome": "Porto Velho - RO",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L045"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L045"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "L045"
+     ]
+    }
+   }
+  },
+  "3303302": {
+   "nome": "Niterói - RJ",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "C020",
+      "L056",
+      "L057"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "C020",
+      "L056",
+      "L057"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "C020",
+      "L056",
+      "L057"
+     ]
+    }
+   }
+  },
+  "1500800": {
+   "nome": "Ananindeua - PA",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_1500800_primaria"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_1500800_primaria"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "E02C_1500800_primaria"
+     ]
+    }
+   }
+  },
+  "3205200": {
+   "nome": "Vila Velha - ES",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B060",
+      "B072",
+      "B073",
+      "B077"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": true,
+     "fontes": [
+      "B072",
+      "B073",
+      "B074",
+      "B075",
+      "B076",
+      "B077"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B051",
+      "B060",
+      "B072",
+      "B073",
+      "B077"
+     ]
+    }
+   }
+  },
+  "3549805": {
+   "nome": "São José do Rio Preto - SP",
+   "tributos": {
+    "IPTU": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B040",
+      "B041",
+      "B058",
+      "B059"
+     ]
+    },
+    "ISS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B040",
+      "L041",
+      "L065"
+     ]
+    },
+    "TAXAS": {
+     "estado": "TEXTO_CANDIDATO",
+     "datas_em_parte": false,
+     "fontes": [
+      "B040",
+      "B058",
+      "B059"
+     ]
+    }
+   }
+  }
+ }
+}

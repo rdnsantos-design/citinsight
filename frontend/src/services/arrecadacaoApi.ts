@@ -506,6 +506,100 @@ export interface CasoArrecadacao {
   achados?: AchadoCaso[];
   /** Ausente enquanto o servidor publicado for anterior à cláusula. */
   cp01?: ContratoCp01;
+  /** Quantos imóveis cada fonte conta. As definições mudam: nunca se subtraem. */
+  contagens?: {
+    nome: string;
+    valor: number;
+    data: string;
+    fonte: string;
+    url: string;
+    nota: string;
+  }[];
+}
+
+/** Decisão que pode atingir uma regra da cidade, até a conferência jurídica. */
+export interface AlertaJuridico {
+  id: string;
+  tributo: string;
+  titulo: string;
+  situacao: string;
+  decisao: string;
+  alcance: string;
+  nao_conclui: string[];
+  fonte: string;
+  url: string;
+  na_cidade: { texto: string; limite: string; proximo_passo: string };
+}
+
+export interface ImovelDeExemplo {
+  id: string;
+  nome: string;
+  uso: 'residencial' | 'servico' | 'comercio' | 'industria';
+  valor_cadastro: number;
+  area_construida_m2: number;
+  area_terreno_m2: number;
+  imposto: number | null;
+  mediana: number | null;
+  n: number;
+  N: number;
+}
+
+/** Simulação da regra de cada cidade no mesmo valor de cadastro. Sem posição entre cidades. */
+export interface IptuMesmoImovel {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  ano: number;
+  avisos: string[];
+  perfis: ImovelDeExemplo[];
+  escolhido: {
+    id: string;
+    linhas: (CidadeResumida & {
+      imposto: number;
+      aliquota_media: number;
+      iptu_por_habitante: number | null;
+      url: string | null;
+    })[];
+    ausentes: { cidade: string; motivo: string }[];
+  };
+  para_estudar: string[];
+  alertas: AlertaJuridico[];
+  formas: { id: string; nome: string; pergunta: string; falta: string[] }[];
+  fontes: FonteReceita[];
+}
+
+export interface LegislacaoTributaria {
+  cidade: CidadeResumida;
+  escolhida: CidadeResumida;
+  cidades: CidadeResumida[];
+  resumo: { tributo: string; com_texto: number; conferidas: number; n: number; N: number }[];
+  /** Vazio quando a cidade está fora da pesquisa. */
+  tributos: {
+    id: string;
+    nome: string;
+    estado: string;
+    datas_em_parte: boolean;
+    documentos: {
+      id: string;
+      nome: string;
+      url: string;
+      espelho: boolean;
+      consulta: string;
+      sha256: string | null;
+      estado: string;
+    }[];
+  }[];
+  eventos: {
+    tributo: string;
+    ato: string;
+    data: string;
+    desde: string | null;
+    titulo: string;
+    texto: string;
+    limite: string;
+    url: string;
+  }[];
+  alertas: AlertaJuridico[];
+  fontes: FonteReceita[];
 }
 
 /** Resposta da cidade a um Tribunal de Contas, ao lado das outras do grupo. Não é auditoria. */
@@ -622,6 +716,8 @@ export interface Investigacoes {
   /** Ano do questionário e nome das cidades do grupo, para ler as respostas declaradas. */
   ano_das_respostas?: number;
   nomes?: Record<string, string>;
+  /** Ausente enquanto o servidor publicado for anterior. */
+  alertas?: AlertaJuridico[];
   /** Há registro da equipe, e falta o código para ler. */
   achados_ocultos?: boolean;
   fontes: FonteReceita[];

@@ -1,0 +1,3089 @@
+{
+ "coletado_em": "2026-12-30",
+ "ano": 2025,
+ "versao": "IPTU04D v0.5",
+ "conferencia": {
+  "casos": 720,
+  "com_valor": 331,
+  "sem_valor": 389,
+  "sha256_da_matriz": "ac3feb61085b2c5b05c597b3bceb2d8b8141036336b46f57e45a381c235c2e34"
+ },
+ "fontes": {
+  "pesquisa": {
+   "fonte": "Leis e atos de IPTU das cidades, reunidos na pesquisa IPTU04D v0.5 (o link abre a lei de Joinville para usos não residenciais)",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/8f56771c3eef11e03c34e67c7010f3ab.pdf"
+  }
+ },
+ "perfis": [
+  {
+   "id": "C01",
+   "nome": "Casa de 65 m²",
+   "uso": "residencial",
+   "valor_cadastro": 80000,
+   "area_construida_m2": 65,
+   "area_terreno_m2": 180,
+   "comparavel": true
+  },
+  {
+   "id": "C02",
+   "nome": "Casa de 80 m²",
+   "uso": "residencial",
+   "valor_cadastro": 150000,
+   "area_construida_m2": 80,
+   "area_terreno_m2": 200,
+   "comparavel": true
+  },
+  {
+   "id": "C03",
+   "nome": "Casa de 100 m²",
+   "uso": "residencial",
+   "valor_cadastro": 300000,
+   "area_construida_m2": 100,
+   "area_terreno_m2": 300,
+   "comparavel": true
+  },
+  {
+   "id": "C04",
+   "nome": "Casa de 200 m²",
+   "uso": "residencial",
+   "valor_cadastro": 300000,
+   "area_construida_m2": 200,
+   "area_terreno_m2": 400,
+   "comparavel": true
+  },
+  {
+   "id": "C05",
+   "nome": "Casa de 350 m²",
+   "uso": "residencial",
+   "valor_cadastro": 800000,
+   "area_construida_m2": 350,
+   "area_terreno_m2": 600,
+   "comparavel": true
+  },
+  {
+   "id": "A01",
+   "nome": "Apartamento de 80 m²",
+   "uso": "residencial",
+   "valor_cadastro": 300000,
+   "area_construida_m2": 80,
+   "area_terreno_m2": 150,
+   "comparavel": true
+  },
+  {
+   "id": "A02",
+   "nome": "Apartamento de 160 m²",
+   "uso": "residencial",
+   "valor_cadastro": 600000,
+   "area_construida_m2": 160,
+   "area_terreno_m2": 220,
+   "comparavel": true
+  },
+  {
+   "id": "S01",
+   "nome": "Sala de serviços de 150 m²",
+   "uso": "servico",
+   "valor_cadastro": 500000,
+   "area_construida_m2": 150,
+   "area_terreno_m2": 250,
+   "comparavel": true
+  },
+  {
+   "id": "M01",
+   "nome": "Loja de 250 m²",
+   "uso": "comercio",
+   "valor_cadastro": 1000000,
+   "area_construida_m2": 250,
+   "area_terreno_m2": 500,
+   "comparavel": true
+  },
+  {
+   "id": "I01",
+   "nome": "Indústria de 600 m²",
+   "uso": "industria",
+   "valor_cadastro": 1000000,
+   "area_construida_m2": 600,
+   "area_terreno_m2": 1500,
+   "comparavel": true
+  },
+  {
+   "id": "I02",
+   "nome": "Indústria de 3.000 m²",
+   "uso": "industria",
+   "valor_cadastro": 5000000,
+   "area_construida_m2": 3000,
+   "area_terreno_m2": 6000,
+   "comparavel": true
+  },
+  {
+   "id": "I03",
+   "nome": "Indústria de 6.000 m²",
+   "uso": "industria",
+   "valor_cadastro": 10000000,
+   "area_construida_m2": 6000,
+   "area_terreno_m2": 10000,
+   "comparavel": true
+  },
+  {
+   "id": "T01",
+   "nome": "Terreno de 500 m², zona 1",
+   "uso": "terreno",
+   "valor_cadastro": 300000,
+   "area_construida_m2": 0,
+   "area_terreno_m2": 500,
+   "comparavel": false
+  },
+  {
+   "id": "T02",
+   "nome": "Terreno de 500 m², zona 2",
+   "uso": "terreno",
+   "valor_cadastro": 300000,
+   "area_construida_m2": 0,
+   "area_terreno_m2": 500,
+   "comparavel": false
+  },
+  {
+   "id": "T03",
+   "nome": "Terreno de 500 m², zona 3",
+   "uso": "terreno",
+   "valor_cadastro": 300000,
+   "area_construida_m2": 0,
+   "area_terreno_m2": 500,
+   "comparavel": false
+  }
+ ],
+ "cidades": {
+  "3550308": {
+   "nome": "São Paulo - SP",
+   "url": "https://legislacao.prefeitura.sp.gov.br/lei-6989-de-29-de-dezembro-de-1966",
+   "ato": "Lei 6.989/1966 arts. 7, 7-A, 8, 8-A, 27 e 28; Decreto 63.995/2024",
+   "pendencia": "Confirmar texto histórico integral, benefícios, limites anuais e PGV efetiva por imóvel; não aplicar desconto cota única.",
+   "valores": {
+    "C01": {
+     "imposto": 560.0
+    },
+    "C02": {
+     "imposto": 1050.0
+    },
+    "C03": {
+     "imposto": 2400.0
+    },
+    "C04": {
+     "imposto": 2400.0
+    },
+    "C05": {
+     "imposto": 8300.0
+    },
+    "A01": {
+     "imposto": 2400.0
+    },
+    "A02": {
+     "imposto": 5700.0
+    },
+    "S01": {
+     "imposto": 6600.0
+    },
+    "M01": {
+     "imposto": 14900.0
+    },
+    "I01": {
+     "imposto": 14900.0
+    },
+    "I02": {
+     "imposto": 90500.0
+    },
+    "I03": {
+     "imposto": 185500.0
+    },
+    "T01": {
+     "imposto": 3600.0
+    },
+    "T02": {
+     "imposto": 3600.0
+    },
+    "T03": {
+     "imposto": 3600.0
+    }
+   }
+  },
+  "3304557": {
+   "nome": "Rio de Janeiro - RJ",
+   "url": "https://www2.rio.rj.gov.br/conlegis/legis_consulta/55429Lei%206250_2017.pdf#page=6",
+   "ato": "Lei 6.250/2017 art. 67; edital anual 2025, DO 13/01/2025 p. 58 (tabela oficial confirmada em download)",
+   "pendencia": "Edital primário 2025 confirmado; modelar descontos automáticos, isenções, excesso de terreno e limites aplicáveis; apenas alíquota bruta legal.",
+   "valores": {
+    "C01": {
+     "imposto": 800.0
+    },
+    "C02": {
+     "imposto": 1500.0
+    },
+    "C03": {
+     "imposto": 3000.0
+    },
+    "C04": {
+     "imposto": 3000.0
+    },
+    "C05": {
+     "imposto": 8000.0
+    },
+    "A01": {
+     "imposto": 3000.0
+    },
+    "A02": {
+     "imposto": 6000.0
+    },
+    "S01": {
+     "imposto": 12500.0
+    },
+    "M01": {
+     "imposto": 25000.0
+    },
+    "I01": {
+     "imposto": 25000.0
+    },
+    "I02": {
+     "imposto": 125000.0
+    },
+    "I03": {
+     "imposto": 250000.0
+    },
+    "T01": {
+     "imposto": 9000.0
+    },
+    "T02": {
+     "imposto": 9000.0
+    },
+    "T03": {
+     "imposto": 9000.0
+    }
+   }
+  },
+  "5300108": {
+   "nome": "Brasília - DF",
+   "url": "https://www.receita.fazenda.df.gov.br/aplicacoes/UltimasNormasPublicadas/TelaSaidaDocumento.cfm?txtAno=2025&txtNumero=3&txtParte=.&txtTipo=453",
+   "ato": "Instrução 3/2025; pauta Lei 7.628/2024",
+   "pendencia": "Regime DF não municipal, benefícios, pauta e vigência integral; referência segregada, sem ranking.",
+   "valores": {
+    "C01": {
+     "imposto": 240.0
+    },
+    "C02": {
+     "imposto": 450.0
+    },
+    "C03": {
+     "imposto": 900.0
+    },
+    "C04": {
+     "imposto": 900.0
+    },
+    "C05": {
+     "imposto": 2400.0
+    },
+    "A01": {
+     "imposto": 900.0
+    },
+    "A02": {
+     "imposto": 1800.0
+    },
+    "S01": {
+     "imposto": 5000.0
+    },
+    "M01": {
+     "imposto": 10000.0
+    },
+    "I01": {
+     "imposto": 10000.0
+    },
+    "I02": {
+     "imposto": 50000.0
+    },
+    "I03": {
+     "imposto": 100000.0
+    },
+    "T01": {
+     "imposto": 9000.0
+    },
+    "T02": {
+     "imposto": 9000.0
+    },
+    "T03": {
+     "imposto": 9000.0
+    }
+   }
+  },
+  "2304400": {
+   "nome": "Fortaleza - CE",
+   "url": "https://sapl.fortaleza.ce.leg.br/ta/1029/text/vigencia/4192%2C2023-07-21%2C2025-12-26%3A8x8ZWvlBfkAPCvyWXwMA5ytonm0/",
+   "ato": "LC159/2013 art279 versão 2023–2025 e fontes 2025",
+   "pendencia": "0/15; faixas da dissertação e do Programa Nota Fortaleza; tabela tributária primária de 2025 por confirmar; infraestrutura territorial",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A regra depende dos serviços que existem na rua."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A regra depende dos serviços que existem na rua."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A regra depende dos serviços que existem na rua."
+    }
+   }
+  },
+  "2927408": {
+   "nome": "Salvador - BA",
+   "url": "https://www2.sefaz.salvador.ba.gov.br/storage/8152/IPTU-2025.pdf",
+   "ato": "Tabela oficial 2025; Lei 9.823/2024 (limites 2025/26)",
+   "pendencia": "Limite de crescimento legal, histórico lançamento, excesso territorial, PGV e benefícios; fato gerador especial em 02/02/2025.",
+   "valores": {
+    "C01": {
+     "imposto": 132.31
+    },
+    "C02": {
+     "imposto": 408.9
+    },
+    "C03": {
+     "imposto": 1426.2
+    },
+    "C04": {
+     "imposto": 1426.2
+    },
+    "C05": {
+     "imposto": 6081.56
+    },
+    "A01": {
+     "imposto": 1426.2
+    },
+    "A02": {
+     "imposto": 4081.56
+    },
+    "S01": {
+     "imposto": 6253.28
+    },
+    "M01": {
+     "imposto": 13445.65
+    },
+    "I01": {
+     "imposto": 13445.65
+    },
+    "I02": {
+     "imposto": 73445.65
+    },
+    "I03": {
+     "imposto": 148445.65
+    },
+    "T01": {
+     "imposto": 4900.28
+    },
+    "T02": {
+     "imposto": 4900.28
+    },
+    "T03": {
+     "imposto": 4900.28
+    }
+   }
+  },
+  "3106200": {
+   "nome": "Belo Horizonte - MG",
+   "url": "https://fazenda.pbh.gov.br/legislacao/formkey.asp?key=1319",
+   "ato": "Lei 5.641/1989; Portaria SMFA 135 de 27/12/2024 (tabela 2025)",
+   "pendencia": "PGV, condições de uso, redutores/isenções e transição a validar; não usar limites atuais do portal.",
+   "valores": {
+    "C01": {
+     "imposto": 480.0
+    },
+    "C02": {
+     "imposto": 900.0
+    },
+    "C03": {
+     "imposto": 1921.99
+    },
+    "C04": {
+     "imposto": 1921.99
+    },
+    "C05": {
+     "imposto": 5610.05
+    },
+    "A01": {
+     "imposto": 1921.99
+    },
+    "A02": {
+     "imposto": 4099.46
+    },
+    "S01": {
+     "imposto": 6710.73
+    },
+    "M01": {
+     "imposto": 13710.73
+    },
+    "I01": {
+     "imposto": 13710.73
+    },
+    "I02": {
+     "imposto": 76372.86
+    },
+    "I03": {
+     "imposto": 156372.86
+    },
+    "T01": {
+     "imposto": 4265.99
+    },
+    "T02": {
+     "imposto": 4265.99
+    },
+    "T03": {
+     "imposto": 4265.99
+    }
+   }
+  },
+  "1302603": {
+   "nome": "Manaus - AM",
+   "url": "https://sapl.cmm.am.gov.br/media/sapl/public/normajuridica/2019/386/lei_n_2564_de_26_dez_2019.pdf",
+   "ato": "Leis1628/2011, 2564/2019 art11 e 3437/2024",
+   "pendencia": "15/15 nominais condicionais; falta validar cadeia integral, isenções, piso, base e lançamento",
+   "valores": {
+    "C01": {
+     "imposto": 720.0
+    },
+    "C02": {
+     "imposto": 1350.0
+    },
+    "C03": {
+     "imposto": 2700.0
+    },
+    "C04": {
+     "imposto": 2700.0
+    },
+    "C05": {
+     "imposto": 7200.0
+    },
+    "A01": {
+     "imposto": 2700.0
+    },
+    "A02": {
+     "imposto": 5400.0
+    },
+    "S01": {
+     "imposto": 6000.0
+    },
+    "M01": {
+     "imposto": 12000.0
+    },
+    "I01": {
+     "imposto": 12000.0
+    },
+    "I02": {
+     "imposto": 60000.0
+    },
+    "I03": {
+     "imposto": 120000.0
+    },
+    "T01": {
+     "imposto": 6000.0
+    },
+    "T02": {
+     "imposto": 6000.0
+    },
+    "T03": {
+     "imposto": 6000.0
+    }
+   }
+  },
+  "4106902": {
+   "nome": "Curitiba - PR",
+   "url": "https://mid.curitiba.pr.gov.br/2025/00460011.pdf",
+   "ato": "Decreto 1.996/2024 tabelas 2025; LC 136/2022",
+   "pendencia": "Limite 7% e lançamento anterior, PGV, isenções, grupos de terreno sem correspondência com zonas de Joinville. Ambiguidade de um centavo no limiar superior; simular dois tratamentos, liberar só se o resultado em centavos for idêntico.",
+   "valores": {
+    "C01": {
+     "imposto": 160.0
+    },
+    "C02": {
+     "imposto": 300.0
+    },
+    "C03": {
+     "imposto": 821.26
+    },
+    "C04": {
+     "imposto": 821.26
+    },
+    "C05": {
+     "imposto": 4014.84
+    },
+    "A01": {
+     "imposto": 821.26
+    },
+    "A02": {
+     "imposto": 2714.84
+    },
+    "S01": {
+     "imposto": 4244.87
+    },
+    "M01": {
+     "imposto": 10994.87
+    },
+    "I01": {
+     "imposto": 10994.87
+    },
+    "I02": {
+     "imposto": 64994.87
+    },
+    "I03": {
+     "imposto": 132494.87
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A zona da cidade não tem equivalente nas outras."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A zona da cidade não tem equivalente nas outras."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A zona da cidade não tem equivalente nas outras."
+    }
+   }
+  },
+  "2611606": {
+   "nome": "Recife - PE",
+   "url": "https://recifeemdia.recife.pe.gov.br/sites/default/files/CTM_ANOTADO.pdf#page=23",
+   "ato": "Lei 15563/1991 art 30; CTM anotado 2024; Portaria 29/2024 art 10",
+   "pendencia": "15/15 nominal; revisar texto histórico integral, PGV, descontos, benefícios; limites monetários reconstruídos",
+   "valores": {
+    "C01": {
+     "imposto": 640.0
+    },
+    "C02": {
+     "imposto": 1200.0
+    },
+    "C03": {
+     "imposto": 3000.0
+    },
+    "C04": {
+     "imposto": 3000.0
+    },
+    "C05": {
+     "imposto": 9600.0
+    },
+    "A01": {
+     "imposto": 3000.0
+    },
+    "A02": {
+     "imposto": 7200.0
+    },
+    "S01": {
+     "imposto": 7500.0
+    },
+    "M01": {
+     "imposto": 17500.0
+    },
+    "I01": {
+     "imposto": 17500.0
+    },
+    "I02": {
+     "imposto": 100000.0
+    },
+    "I03": {
+     "imposto": 200000.0
+    },
+    "T01": {
+     "imposto": 9000.0
+    },
+    "T02": {
+     "imposto": 9000.0
+    },
+    "T03": {
+     "imposto": 9000.0
+    }
+   }
+  },
+  "5208707": {
+   "nome": "Goiânia - GO",
+   "url": "https://www.goiania.go.gov.br/wp-content/uploads/2025/04/Anexo.pdf#page=53",
+   "ato": "LC344/2021 art178 e IN10/2024",
+   "pendencia": "Oito perfis idênticos nas duas cadeias testadas; sete bloqueios marco inicial/piso; transição e A2 não liberadas",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C05": {
+     "imposto": 4000.0
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "A02": {
+     "imposto": 2400.0
+    },
+    "S01": {
+     "imposto": 4250.0
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "I02": {
+     "imposto": 50000.0
+    },
+    "I03": {
+     "imposto": 100000.0
+    },
+    "T01": {
+     "imposto": 7500.0
+    },
+    "T02": {
+     "imposto": 7500.0
+    },
+    "T03": {
+     "imposto": 7500.0
+    }
+   }
+  },
+  "1501402": {
+   "nome": "Belém - PA",
+   "url": "https://agencia.belem.pa.gov.br/prefeitura-agiliza-entrega-de-guias-de-pagamento-do-iptu-2025/",
+   "ato": "Notícia lançamento 2025 e Sefin base venal",
+   "pendencia": "0/15; alíquotas e tabela de cálculo 2025 não confirmadas; universo tributado divulgado",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "As alíquotas de 2025 não foram localizadas."
+    }
+   }
+  },
+  "4314902": {
+   "nome": "Porto Alegre - RS",
+   "url": "https://prefeitura.poa.br/sites/default/files/usu_doc/hotsites/smf/iptu/Lei%20Complementar%20n%C2%BA%2007%2C%20de%201973.pdf",
+   "ato": "LC 7/1973 art. 5 §§8/9 e Tabela IX; LC 912/2021; UFM 2025 = R$ 5,771",
+   "pendencia": "Conferir decreto antigo com 0,9% transitório não residencial frente à LC 912/2021 que revogou transição (lei indica 0,8%); não comparar até reconciliar. Zonas territoriais locais não equivalentes; PGV/limites/benefícios pendentes.",
+   "valores": {
+    "C01": {
+     "imposto": 0.0
+    },
+    "C02": {
+     "imposto": 259.36
+    },
+    "C03": {
+     "imposto": 964.36
+    },
+    "C04": {
+     "imposto": 964.36
+    },
+    "C05": {
+     "imposto": 3666.21
+    },
+    "A01": {
+     "imposto": 964.36
+    },
+    "A02": {
+     "imposto": 2509.35
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "Os textos da lei se contradizem para este uso."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "Os textos da lei se contradizem para este uso."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "Os textos da lei se contradizem para este uso."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "Os textos da lei se contradizem para este uso."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "Os textos da lei se contradizem para este uso."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A zona da cidade não tem equivalente nas outras."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A zona da cidade não tem equivalente nas outras."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A zona da cidade não tem equivalente nas outras."
+    }
+   }
+  },
+  "3518800": {
+   "nome": "Guarulhos - SP",
+   "url": "https://www.guarulhos.sp.gov.br/06_prefeitura/leis/leis_download/07166lei.pdf",
+   "ato": "Lei 7166/2013; Decreto 42022/2024 (IN IPREF 1/2025); Lei 8328/2024",
+   "pendencia": "15/15 nominal; homologar cadeia integral; confirmar fórmula e UFG histórica para desconto, PGV e benefícios",
+   "valores": {
+    "C01": {
+     "imposto": 309.79
+    },
+    "C02": {
+     "imposto": 839.15
+    },
+    "C03": {
+     "imposto": 2395.76
+    },
+    "C04": {
+     "imposto": 2395.76
+    },
+    "C05": {
+     "imposto": 9395.76
+    },
+    "A01": {
+     "imposto": 2395.76
+    },
+    "A02": {
+     "imposto": 6595.76
+    },
+    "S01": {
+     "imposto": 6834.91
+    },
+    "M01": {
+     "imposto": 15834.91
+    },
+    "I01": {
+     "imposto": 15834.91
+    },
+    "I02": {
+     "imposto": 95128.55
+    },
+    "I03": {
+     "imposto": 195128.55
+    },
+    "T01": {
+     "imposto": 10500.0
+    },
+    "T02": {
+     "imposto": 10500.0
+    },
+    "T03": {
+     "imposto": 10500.0
+    }
+   }
+  },
+  "3509502": {
+   "nome": "Campinas - SP",
+   "url": "https://www.campinas.sp.gov.br/secretaria/financas/pagina/calculo-do-iptu",
+   "ato": "Lei 11.111/2001 arts 19/19-A; LC181/2017, LC316/2021, LC366/2022; IN10/2025 (série UFIC)",
+   "pendencia": "13/15 nominal; I02/I03 bloqueados (galpão); trava 2017, redação histórica integral, PGV, benefícios e lei a lei pendentes",
+   "valores": {
+    "C01": {
+     "imposto": 320.0
+    },
+    "C02": {
+     "imposto": 607.17
+    },
+    "C03": {
+     "imposto": 1507.17
+    },
+    "C04": {
+     "imposto": 1507.17
+    },
+    "C05": {
+     "imposto": 4819.12
+    },
+    "A01": {
+     "imposto": 1507.17
+    },
+    "A02": {
+     "imposto": 3419.12
+    },
+    "S01": {
+     "imposto": 5523.9
+    },
+    "M01": {
+     "imposto": 12071.7
+    },
+    "I01": {
+     "imposto": 12071.7
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A regra muda conforme o tipo de galpão."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A regra muda conforme o tipo de galpão."
+    },
+    "T01": {
+     "imposto": 7863.15
+    },
+    "T02": {
+     "imposto": 7863.15
+    },
+    "T03": {
+     "imposto": 7863.15
+    }
+   }
+  },
+  "2111300": {
+   "nome": "São Luís - MA",
+   "url": "https://www.semfaz.saoluis.ma.gov.br/arquivos/1515076325.pdf#page=43",
+   "ato": "Lei6289/2017 Tabela I, art170, Lei7699/2024 e Dec61447/2025",
+   "pendencia": "8/15 nominais condicionais; sete residenciais bloqueados por atualização monetária; ato 2025 texto em espelho",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "Falta confirmar as faixas ou os descontos da regra de 2025."
+    },
+    "S01": {
+     "imposto": 6000.0
+    },
+    "M01": {
+     "imposto": 12000.0
+    },
+    "I01": {
+     "imposto": 12000.0
+    },
+    "I02": {
+     "imposto": 60000.0
+    },
+    "I03": {
+     "imposto": 120000.0
+    },
+    "T01": {
+     "imposto": 7800.0
+    },
+    "T02": {
+     "imposto": 7800.0
+    },
+    "T03": {
+     "imposto": 7800.0
+    }
+   }
+  },
+  "2704302": {
+   "nome": "Maceió - AL",
+   "url": "https://semecmaceio.com/NCTM.pdf#page=1",
+   "ato": "Lei6685/2017 art.117",
+   "pendencia": "Conferir alterações e benefícios 2025",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "5002704": {
+   "nome": "Campo Grande - MS",
+   "url": "https://prefcg-repositorio.campogrande.ms.gov.br/wp-cdn/uploads/sites/29/2016/11/1lein-1-466de26-10-1973cdigotributriomunicipal-prefcg-1651550200.pdf#page=24",
+   "ato": "Lei1466/1973 CTM art.148 (IPTU02 + primária); CTM Lei1466 art.148 e Decreto16080/2024 (espelho); Informativo SEFAZ 2026",
+   "pendencia": "Art.148 e dados de cota por faixa; benefícios e condição de dívida pendentes; informativo 2026 não regra 2025.",
+   "valores": {
+    "C01": {
+     "imposto": 800.0
+    },
+    "C02": {
+     "imposto": 1500.0
+    },
+    "C03": {
+     "imposto": 3000.0
+    },
+    "C04": {
+     "imposto": 3000.0
+    },
+    "C05": {
+     "imposto": 8000.0
+    },
+    "A01": {
+     "imposto": 3000.0
+    },
+    "A02": {
+     "imposto": 6000.0
+    },
+    "S01": {
+     "imposto": 5000.0
+    },
+    "M01": {
+     "imposto": 10000.0
+    },
+    "I01": {
+     "imposto": 10000.0
+    },
+    "I02": {
+     "imposto": 50000.0
+    },
+    "I03": {
+     "imposto": 100000.0
+    },
+    "T01": {
+     "imposto": 10500.0
+    },
+    "T02": {
+     "imposto": 10500.0
+    },
+    "T03": {
+     "imposto": 10500.0
+    }
+   }
+  },
+  "3304904": {
+   "nome": "São Gonçalo - RJ",
+   "url": "https://www.pmsg.rj.gov.br/wp-content/uploads/2024/01/Lei-041-03-consolidada-ate-19-01-2024.pdf#page=96",
+   "ato": "Lei041/2003 compilação 19/01/2024 art.200",
+   "pendencia": "Tabelas históricas sobrepostas; não extrair regra sem exercício e deduções",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "2211001": {
+   "nome": "Teresina - PI",
+   "url": "https://www.legisweb.com.br/legislacao/?id=334950",
+   "ato": "LC4974/2016 arts. 16–17",
+   "pendencia": "Buscar atos/índices de 2025 na fonte oficial https://legis.teresina.pi.gov.br/",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "2507507": {
+   "nome": "João Pessoa - PB",
+   "url": "https://receita.joaopessoa.pb.gov.br/itbi/paginas/portal/pdfs/lei1.pdf#page=92",
+   "ato": "LC53/2008 art.193",
+   "pendencia": "Conferir vigência, especial, infraestrutura e descontos",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "3301702": {
+   "nome": "Duque de Caxias - RJ",
+   "url": "https://duquedecaxias.rj.gov.br/arquivos/Lei_1664_CTM/consolidado_2026.pdf#page=30",
+   "ato": "Lei1664 CTM consolidado 2026",
+   "pendencia": "Não retroagir compilação 2026",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3303500": {
+   "nome": "Nova Iguaçu - RJ",
+   "url": "https://cmni.rj.gov.br/legislacao/cod_trib/lei_complementar/lc007.pdf#page=9",
+   "ato": "LC7 CTM arts.10/12",
+   "pendencia": "Tabela anual e vigência",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3548708": {
+   "nome": "São Bernardo do Campo - SP",
+   "url": "https://guiadeservicos.saobernardo.sp.gov.br/guia-de-servicos/formularios/LEI%20MUNICIPAL%201802.1969.pdf#page=28",
+   "ato": "Lei1802/1969 art.106",
+   "pendencia": "Tabelas antigas; atualização anual e legislação superveniente",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "2408102": {
+   "nome": "Natal - RN",
+   "url": "https://natal.rn.gov.br/sefin/legislacao/lei/LEI3882-1989_2025.pdf#page=29",
+   "ato": "Lei3882/1989 compilação 2025 arts. 43-A,44–45",
+   "pendencia": "Art45 condições especiais e progressão; não presumir ausência de aplicação; art43-A compartilhamento formal",
+   "valores": {
+    "C01": {
+     "imposto": 480.0
+    },
+    "C02": {
+     "imposto": 900.0
+    },
+    "C03": {
+     "imposto": 1800.0
+    },
+    "C04": {
+     "imposto": 1800.0
+    },
+    "C05": {
+     "imposto": 4800.0
+    },
+    "A01": {
+     "imposto": 1800.0
+    },
+    "A02": {
+     "imposto": 3600.0
+    },
+    "S01": {
+     "imposto": 5000.0
+    },
+    "M01": {
+     "imposto": 10000.0
+    },
+    "I01": {
+     "imposto": 10000.0
+    },
+    "I02": {
+     "imposto": 50000.0
+    },
+    "I03": {
+     "imposto": 100000.0
+    },
+    "T01": {
+     "imposto": 3000.0
+    },
+    "T02": {
+     "imposto": 3000.0
+    },
+    "T03": {
+     "imposto": 3000.0
+    }
+   }
+  },
+  "3547809": {
+   "nome": "Santo André - SP",
+   "url": null,
+   "ato": "Atos legislativos pesquisados; 2025 não confirmado",
+   "pendencia": "Não usar autógrafo de dezembro de 2025 para lançamento janeiro de 2025",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3552205": {
+   "nome": "Sorocaba - SP",
+   "url": "https://juridico.sorocaba.sp.gov.br/pgm/wp-content/uploads/sites/3/2023/03/direito-financeiro-e-tributario-temas-selecionados-pela-pgm-n-6-2023.pdf#page=96",
+   "ato": "PGM coletânea 2023; CTM Lei1444/1966",
+   "pendencia": "Não é regra líquida; reduções e vigência 2025 pendentes",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "3170206": {
+   "nome": "Uberlândia - MG",
+   "url": "https://www.uberlandia.mg.gov.br/wp-content/uploads/2024/12/7002.pdf#page=3",
+   "ato": "LC775/2024 arts.16,21–24,30–31",
+   "pendencia": "Regra de referência antes de isenções/reduções; confirmar atos supervenientes; não calcular líquido",
+   "valores": {
+    "C01": {
+     "imposto": 140.0
+    },
+    "C02": {
+     "imposto": 262.5
+    },
+    "C03": {
+     "imposto": 525.0
+    },
+    "C04": {
+     "imposto": 525.0
+    },
+    "C05": {
+     "imposto": 2240.0
+    },
+    "A01": {
+     "imposto": 525.0
+    },
+    "A02": {
+     "imposto": 1680.0
+    },
+    "S01": {
+     "imposto": 1250.0
+    },
+    "M01": {
+     "imposto": 2800.0
+    },
+    "I01": {
+     "imposto": 2800.0
+    },
+    "I02": {
+     "imposto": 15000.0
+    },
+    "I03": {
+     "imposto": 30000.0
+    },
+    "T01": {
+     "imposto": 1050.0
+    },
+    "T02": {
+     "imposto": 1050.0
+    },
+    "T03": {
+     "imposto": 1050.0
+    }
+   }
+  },
+  "3534401": {
+   "nome": "Osasco - SP",
+   "url": "https://sf.osasco.sp.gov.br/pages/servicos/iptu/legislacao",
+   "ato": "Portal de legislação IPTU",
+   "pendencia": "Identificar lei e anualização",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3543402": {
+   "nome": "Ribeirão Preto - SP",
+   "url": "https://www.administracao.ribeiraopreto.sp.gov.br/portal/pdf/fazenda49202110.pdf#page=9",
+   "ato": "CTM compilação antiga arts.178–179",
+   "pendencia": "Reduções por faixas de valor; não usar limiares antigos em 2025",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "3549904": {
+   "nome": "São José dos Campos - SP",
+   "url": "https://siteprefeitura.sjc.sp.gov.br/servicos/gestao-administrativa-e-financas/iptu-e-tributos-de-imoveis/base-de-calculo-e-aliquota/",
+   "ato": "LC319/2007 + tabela histórica 2025 (IPTU02); LC319 art.26 e tabela 2025; Boletim 2419/2017",
+   "pendencia": "Marginal confirmado; A2 depende das travas e histórico.",
+   "valores": {
+    "C01": {
+     "imposto": 156.0
+    },
+    "C02": {
+     "imposto": 295.38
+    },
+    "C03": {
+     "imposto": 605.77
+    },
+    "C04": {
+     "imposto": 605.77
+    },
+    "C05": {
+     "imposto": 1728.09
+    },
+    "A01": {
+     "imposto": 902.31
+    },
+    "A02": {
+     "imposto": 1832.31
+    },
+    "S01": {
+     "imposto": 2926.92
+    },
+    "M01": {
+     "imposto": 5876.92
+    },
+    "I01": {
+     "imposto": 7998.47
+    },
+    "I02": {
+     "imposto": 40679.25
+    },
+    "I03": {
+     "imposto": 81679.25
+    },
+    "T01": {
+     "imposto": 3357.71
+    },
+    "T02": {
+     "imposto": 3357.71
+    },
+    "T03": {
+     "imposto": 3357.71
+    }
+   }
+  },
+  "5103403": {
+   "nome": "Cuiabá - MT",
+   "url": "https://www.cuiaba.mt.gov.br/",
+   "ato": "Decreto 2025 e portal (IPTU02); Decreto10698/2024 e prorrogação Decreto10917/2025 (notícia oficial)",
+   "pendencia": "Calendário original corrigido para 31/03; A2 e vigência integral da PGV pendentes.",
+   "valores": {
+    "C01": {
+     "imposto": 320.0
+    },
+    "C02": {
+     "imposto": 600.0
+    },
+    "C03": {
+     "imposto": 1200.0
+    },
+    "C04": {
+     "imposto": 1200.0
+    },
+    "C05": {
+     "imposto": 3200.0
+    },
+    "A01": {
+     "imposto": 1200.0
+    },
+    "A02": {
+     "imposto": 2400.0
+    },
+    "S01": {
+     "imposto": 2000.0
+    },
+    "M01": {
+     "imposto": 4000.0
+    },
+    "I01": {
+     "imposto": 4000.0
+    },
+    "I02": {
+     "imposto": 20000.0
+    },
+    "I03": {
+     "imposto": 40000.0
+    },
+    "T01": {
+     "imposto": 6000.0
+    },
+    "T02": {
+     "imposto": 6000.0
+    },
+    "T03": {
+     "imposto": 6000.0
+    }
+   }
+  },
+  "2607901": {
+   "nome": "Jaboatão dos Guararapes - PE",
+   "url": "https://portaldatransparencia.jaboatao.pe.gov.br/pdf/renuncias-de-receitas/Lei-155-1991-CTM-Jaboatao-dos-Guararapes.pdf#page=181",
+   "ato": "Lei155/1991 CTM e ato anual",
+   "pendencia": "Localizar artigo certo e ato de lançamento 2025; não confundir ISS",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "4209102": {
+   "nome": "Joinville - SC",
+   "url": "https://diariomunicipal.sc.gov.br/arquivosbd/atos/2013/09/1648474812_leicomplementar3892013joinvillesc.docx",
+   "ato": "LC389/2013, LC575/2021 e LC727/2025 (IPTU02); Decreto 63360/2024 e edital 150/2023",
+   "pendencia": "Regras de calendário e atualização; histórico individual, regimes de transição e AL01 pendentes.",
+   "valores": {
+    "C01": {
+     "imposto": 400.0
+    },
+    "C02": {
+     "imposto": 750.0
+    },
+    "C03": {
+     "imposto": 1500.0
+    },
+    "C04": {
+     "imposto": 1950.0
+    },
+    "C05": {
+     "imposto": 6400.0
+    },
+    "A01": {
+     "imposto": 1500.0
+    },
+    "A02": {
+     "imposto": 3900.0
+    },
+    "S01": {
+     "imposto": 5000.0
+    },
+    "M01": {
+     "imposto": 15000.0
+    },
+    "I01": {
+     "imposto": 25000.0
+    },
+    "I02": {
+     "imposto": 125000.0
+    },
+    "I03": {
+     "imposto": 250000.0
+    },
+    "T01": {
+     "imposto": 6000.0
+    },
+    "T02": {
+     "imposto": 15000.0
+    },
+    "T03": {
+     "imposto": 21000.0
+    }
+   }
+  },
+  "2910800": {
+   "nome": "Feira de Santana - BA",
+   "url": "https://www.sefaz.feiradesantana.ba.gov.br/arquivos/CTM.pdf#page=134",
+   "ato": "CTM art.89 e tabela",
+   "pendencia": "Extrair tabela e cadeia vigente 2025",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3118601": {
+   "nome": "Contagem - MG",
+   "url": "https://legislacao.contagem.mg.gov.br/legislacao/view/19105%20",
+   "ato": "Decreto 1446/2024 art.3 para exercício 2025; Decreto1446/2024 art.3,6,7",
+   "pendencia": "Sobreposição de centavo e referência 2024 art.7 permanecem; I02/I03 bloqueados.",
+   "valores": {
+    "C01": {
+     "imposto": 112.0
+    },
+    "C02": {
+     "imposto": 210.0
+    },
+    "C03": {
+     "imposto": 509.29
+    },
+    "C04": {
+     "imposto": 509.29
+    },
+    "C05": {
+     "imposto": 2751.22
+    },
+    "A01": {
+     "imposto": 509.29
+    },
+    "A02": {
+     "imposto": 1773.07
+    },
+    "S01": {
+     "imposto": 2920.67
+    },
+    "M01": {
+     "imposto": 6420.67
+    },
+    "I01": {
+     "imposto": 6420.67
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "Duas faixas da lei se sobrepõem neste valor."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "Duas faixas da lei se sobrepõem neste valor."
+    },
+    "T01": {
+     "imposto": 6000.0
+    },
+    "T02": {
+     "imposto": 6000.0
+    },
+    "T03": {
+     "imposto": 6000.0
+    }
+   }
+  },
+  "2800308": {
+   "nome": "Aracaju - SE",
+   "url": "https://transparencia.aracaju.se.gov.br/wp-content/uploads/desoneracoes/CTMA_ATUALIZADO_2025.pdf#page=80",
+   "ato": "CTM atualizado 2025 art.147; CTM publicado 22/01/2025 art.147; LC182/2022 art.4; Dec7899/2024; Dec7436/2023 (espelho)",
+   "pendencia": "7 casos residenciais estáveis em quatro hipóteses de atualização; apenas A bruto condicional; alcance aos limites e cap histórico não homologados.",
+   "valores": {
+    "C01": {
+     "imposto": 400.0
+    },
+    "C02": {
+     "imposto": 975.0
+    },
+    "C03": {
+     "imposto": 2250.0
+    },
+    "C04": {
+     "imposto": 2250.0
+    },
+    "C05": {
+     "imposto": 6400.0
+    },
+    "A01": {
+     "imposto": 2250.0
+    },
+    "A02": {
+     "imposto": 4800.0
+    },
+    "S01": {
+     "imposto": 8000.0
+    },
+    "M01": {
+     "imposto": 16000.0
+    },
+    "I01": {
+     "imposto": 24000.0
+    },
+    "I02": {
+     "imposto": 120000.0
+    },
+    "I03": {
+     "imposto": 240000.0
+    },
+    "T01": {
+     "imposto": 9000.0
+    },
+    "T02": {
+     "imposto": 9000.0
+    },
+    "T03": {
+     "imposto": 9000.0
+    }
+   }
+  },
+  "4205407": {
+   "nome": "Florianópolis - SC",
+   "url": "https://sinduscon-fpolis.org.br/wp-content/uploads/2022/02/lei-complementar-n-7-1997-codigo-tributario-municipal.pdf#page=66",
+   "ato": "LC7/1997 art.228 redação LC230/2006",
+   "pendencia": "Cadeia municipal, vigência e Tema1455; não declarar invalidade",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "4113700": {
+   "nome": "Londrina - PR",
+   "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-fazenda/legislacao/56552-legislacao-tributaria/file",
+   "ato": "CTM Lei7303 art.174 e tabela II (IPTU02); CTM Lei7303 e Decreto1558/2024",
+   "pendencia": "Desconto variável conforme histórico; A2 depende do histórico e regra de excedente; lançamento de abertura não é devido líquido final.",
+   "valores": {
+    "C01": {
+     "imposto": 480.0
+    },
+    "C02": {
+     "imposto": 900.0
+    },
+    "C03": {
+     "imposto": 1800.0
+    },
+    "C04": {
+     "imposto": 1800.0
+    },
+    "C05": {
+     "imposto": 4800.0
+    },
+    "A01": {
+     "imposto": 1800.0
+    },
+    "A02": {
+     "imposto": 3600.0
+    },
+    "S01": {
+     "imposto": 3000.0
+    },
+    "M01": {
+     "imposto": 6000.0
+    },
+    "I01": {
+     "imposto": 6000.0
+    },
+    "I02": {
+     "imposto": 30000.0
+    },
+    "I03": {
+     "imposto": 60000.0
+    },
+    "T01": {
+     "imposto": 5400.0
+    },
+    "T02": {
+     "imposto": 5400.0
+    },
+    "T03": {
+     "imposto": 5400.0
+    }
+   }
+  },
+  "3205002": {
+   "nome": "Serra - ES",
+   "url": "https://legislacao.serra.es.gov.br/Arquivo/Documents/legislacao/html/l38332011.html",
+   "ato": "Lei3833/2011 art.381",
+   "pendencia": "Conferir vigência 2025, benefícios e condições especiais",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "3136702": {
+   "nome": "Juiz de Fora - MG",
+   "url": "https://www.camarajf.mg.gov.br/sal/norma.php?njc=&njn=14544&njt=LEI&t=0",
+   "ato": "Lei14544/2022 art.17",
+   "pendencia": "Conferir atos de atualização 2025 e alterações; proposta não é lei",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "5201405": {
+   "nome": "Aparecida de Goiânia - GO",
+   "url": "https://legisla.casacivil.go.gov.br/pesquisa_legislacao/111755",
+   "ato": "LC46 e LC248/2025 (posterior)",
+   "pendencia": "Não retroagir ato posterior; buscar texto do exercício",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3301009": {
+   "nome": "Campos dos Goytacazes - RJ",
+   "url": "https://fazenda.campos.rj.gov.br/taxas/iptu/",
+   "ato": "Portal de tributos/IPTU",
+   "pendencia": "Localizar CTM e tabela 2025",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3300456": {
+   "nome": "Belford Roxo - RJ",
+   "url": null,
+   "ato": "Pesquisa pública sem regra IPTU confirmada",
+   "pendencia": "Não confundir LC75 (ISS) com IPTU",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei não foi localizada."
+    }
+   }
+  },
+  "1100205": {
+   "nome": "Porto Velho - RO",
+   "url": "https://semfaz.portovelho.ro.gov.br/uploads/arquivos/2023/01/31787/1675091699lei-complementar-no-878-2021-novo-ctm-com-indice.pdf#page=60",
+   "ato": "LC878/2021 arts. 212–214",
+   "pendencia": "Conferir alterações até fato gerador; separar progressivo no tempo",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A lei encontrada é antiga. Falta confirmar se valia em 2025."
+    }
+   }
+  },
+  "3303302": {
+   "nome": "Niterói - RJ",
+   "url": "https://diariooficial.niteroi.rj.gov.br/do/2024/11_Nov/09.pdf#page=3",
+   "ato": "Lei2597/2008 art10 + DO 09/11/2024 Anexo 2025",
+   "pendencia": "Benefícios e vigência integral; DCA/MSC divergente",
+   "valores": {
+    "C01": {
+     "imposto": 480.0
+    },
+    "C02": {
+     "imposto": 1200.0
+    },
+    "C03": {
+     "imposto": 3000.0
+    },
+    "C04": {
+     "imposto": 3000.0
+    },
+    "C05": {
+     "imposto": 8000.0
+    },
+    "A01": {
+     "imposto": 3000.0
+    },
+    "A02": {
+     "imposto": 6000.0
+    },
+    "S01": {
+     "imposto": 6000.0
+    },
+    "M01": {
+     "imposto": 12000.0
+    },
+    "I01": {
+     "imposto": 12000.0
+    },
+    "I02": {
+     "imposto": 60000.0
+    },
+    "I03": {
+     "imposto": 120000.0
+    },
+    "T01": {
+     "imposto": 10500.0
+    },
+    "T02": {
+     "imposto": 10500.0
+    },
+    "T03": {
+     "imposto": 10500.0
+    }
+   }
+  },
+  "1500800": {
+   "nome": "Ananindeua - PA",
+   "url": "https://www.ananindeua.pa.gov.br/midias/legislacao/1249_republicacao_lei_complementar_n_3.280_de_03_de_novembro_de_2022.pdf#page=1",
+   "ato": "LC3280/2022 art. 10",
+   "pendencia": "Cronograma explícito; conferir alterações, PGV e benefícios",
+   "valores": {
+    "C01": {
+     "imposto": 284.8
+    },
+    "C02": {
+     "imposto": 534.0
+    },
+    "C03": {
+     "imposto": 1068.0
+    },
+    "C04": {
+     "imposto": 1068.0
+    },
+    "C05": {
+     "imposto": 2848.0
+    },
+    "A01": {
+     "imposto": 1068.0
+    },
+    "A02": {
+     "imposto": 2136.0
+    },
+    "S01": {
+     "imposto": 1780.0
+    },
+    "M01": {
+     "imposto": 3560.0
+    },
+    "I01": {
+     "imposto": 3560.0
+    },
+    "I02": {
+     "imposto": 17800.0
+    },
+    "I03": {
+     "imposto": 35600.0
+    },
+    "T01": {
+     "imposto": 2133.0
+    },
+    "T02": {
+     "imposto": 2133.0
+    },
+    "T03": {
+     "imposto": 2133.0
+    }
+   }
+  },
+  "3205200": {
+   "nome": "Vila Velha - ES",
+   "url": null,
+   "ato": "Lei3375/1997 art.149 citado em estudo",
+   "pendencia": "Referência acadêmica aponta 0,25% e 1,5%; não transcrever como vigente sem primária",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  },
+  "3549805": {
+   "nome": "São José do Rio Preto - SP",
+   "url": null,
+   "ato": "PGV LC703/2022 e LC798/2025 localizada",
+   "pendencia": "Nova LC efetiva em 2026; buscar regra 2025",
+   "valores": {
+    "C01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C04": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "C05": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "A02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "S01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "M01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "I03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T01": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T02": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    },
+    "T03": {
+     "imposto": null,
+     "motivo": "A pesquisa ainda não confirmou a regra que valia em 2025."
+    }
+   }
+  }
+ }
+}

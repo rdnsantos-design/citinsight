@@ -70,6 +70,10 @@ Pedido de Rodrigo na rodada v1.8, com as cláusulas CP-02 e CP-03. Só leitura, 
 
 A matriz de oportunidades virou a primeira tela, o caso do ISS ganhou seis perguntas de trabalho, e entraram as práticas declaradas, a governança de tecnologia, as leituras do ISS e o conector da NFS-e, desligado. Matriz de conformidade, decisões e pendências em [09](09-iss05e.md).
 
+## Rodada v3.9 (31/12/2026)
+
+Perguntas do IPTU, simulação do IPTU do mesmo imóvel, Legislação, alerta do STF e grupo de 47 cidades. Matriz do pedido, testes e pendências em [10](10-rodada-v39.md). Da S3, falta a conferência jurídica das leis.
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |
