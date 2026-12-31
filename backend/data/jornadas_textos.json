@@ -1,0 +1,542 @@
+{
+ "papeis": {
+  "ATENDIMENTO": {
+   "nome": "Atendimento",
+   "passos": [
+    "Chegada ou pedido",
+    "Triagem",
+    "Atendimento",
+    "Retorno ou encaminhamento"
+   ],
+   "termina": "A pessoa foi atendida. Isso não diz se ela melhorou.",
+   "conta": "Atendimentos, separados de pessoas",
+   "cuidado": "Dois atendimentos da mesma pessoa no mês são dois atendimentos, e não um repetido."
+  },
+  "INSCRICAO": {
+   "nome": "Inscrição ou matrícula",
+   "passos": [
+    "Informação",
+    "Inscrição",
+    "Indicação da vaga",
+    "Matrícula",
+    "Frequência"
+   ],
+   "termina": "A pessoa está matriculada. Isso não diz se ela aprendeu ou concluiu.",
+   "conta": "Pedidos, inscrições e matrículas, cada um à parte",
+   "cuidado": "Inscrição não é matrícula. Matrícula, rematrícula e transferência são coisas diferentes."
+  },
+  "ZELADORIA": {
+   "nome": "Pedido de conserto ou manutenção",
+   "passos": [
+    "Pedido",
+    "Vistoria",
+    "Ordem de serviço",
+    "Conserto conferido",
+    "Retorno a quem pediu"
+   ],
+   "termina": "O conserto foi feito e conferido, ou a recusa foi explicada.",
+   "conta": "Pedidos, ordens de serviço e consertos, cada um à parte",
+   "cuidado": "Vários pedidos podem falar do mesmo problema. Reclamação recebida não é conserto feito."
+  },
+  "INFORMACAO": {
+   "nome": "Informação",
+   "passos": [
+    "Dúvida",
+    "Consulta",
+    "Informação encontrada"
+   ],
+   "termina": "A pessoa achou a informação. Isso não diz que o serviço foi feito.",
+   "conta": "Consultas à informação, se houver registro",
+   "cuidado": "Acesso repetido não é pessoa nova, e consulta não é serviço entregue."
+  },
+  "PROCEDIMENTO": {
+   "nome": "Procedimento de saúde",
+   "passos": [
+    "Indicação",
+    "Agendamento",
+    "Procedimento",
+    "Resultado ou retorno"
+   ],
+   "termina": "O procedimento foi feito. Isso não diz quantas pessoas são.",
+   "conta": "Procedimentos, separados de pessoas",
+   "cuidado": "Uma pessoa pode fazer vários procedimentos no mesmo dia. Cada um conta, mas a pessoa é uma só."
+  },
+  "LICENCIAMENTO": {
+   "nome": "Licença ou alvará",
+   "passos": [
+    "Protocolo",
+    "Conferência dos papéis",
+    "Análise",
+    "Decisão",
+    "Documento ou vistoria"
+   ],
+   "termina": "O pedido foi decidido. Negar com motivo também é uma resposta.",
+   "conta": "Pedidos, decisões e documentos, cada um à parte",
+   "cuidado": "Exigência, vistoria e documento do mesmo processo não são novos pedidos."
+  },
+  "DECISAO_ADMINISTRATIVA": {
+   "nome": "Pedido que depende de decisão",
+   "passos": [
+    "Pedido",
+    "Conferência dos papéis",
+    "Análise",
+    "Decisão",
+    "Efeito na conta da pessoa"
+   ],
+   "termina": "O pedido foi decidido e a decisão valeu na prática.",
+   "conta": "Pedidos, decisões e efeitos, cada um à parte",
+   "cuidado": "Valor em reais não é quantidade de pedidos. A mesma pessoa pode fazer pedidos diferentes."
+  },
+  "DENUNCIA": {
+   "nome": "Denúncia",
+   "passos": [
+    "Denúncia",
+    "Triagem",
+    "Verificação",
+    "Providência",
+    "Retorno, quando possível"
+   ],
+   "termina": "Houve uma providência. Isso não prova a denúncia nem que o problema acabou.",
+   "conta": "Denúncias, ocorrências e ações, cada uma à parte",
+   "cuidado": "Duas denúncias podem ser sobre o mesmo caso. Só quem recebe consegue juntar."
+  },
+  "CADASTRO": {
+   "nome": "Cadastro",
+   "passos": [
+    "Pedido",
+    "Conferência",
+    "Cadastro",
+    "Atualização"
+   ],
+   "termina": "O cadastro está válido. Isso não é o benefício, a moradia ou o livro entregue.",
+   "conta": "Pedidos, cadastros e atualizações, cada um à parte",
+   "cuidado": "Atualizar um cadastro não cria outra pessoa ou outra família."
+  },
+  "PARTICIPACAO": {
+   "nome": "Programa com inscrição",
+   "passos": [
+    "Inscrição",
+    "Vaga confirmada",
+    "Participação",
+    "Frequência"
+   ],
+   "termina": "A pessoa participou. Isso não diz qual foi o efeito.",
+   "conta": "Inscrições e presenças, separadas de pessoas",
+   "cuidado": "Uma pessoa com muitas presenças, ou em duas turmas, continua sendo uma pessoa."
+  },
+  "BENEFICIO": {
+   "nome": "Benefício",
+   "passos": [
+    "Pedido",
+    "Conferência das regras",
+    "Decisão",
+    "Entrega"
+   ],
+   "termina": "O benefício chegou à pessoa. Aprovar não prova a entrega.",
+   "conta": "Pedidos, aprovações e entregas, cada um à parte",
+   "cuidado": "Uma família pode ter direito a benefícios diferentes. Eles não são repetidos."
+  },
+  "DOCUMENTO": {
+   "nome": "Emissão de documento",
+   "passos": [
+    "Pedido",
+    "Conferência",
+    "Decisão",
+    "Documento emitido"
+   ],
+   "termina": "O documento saiu e a pessoa conseguiu pegar.",
+   "conta": "Pedidos e documentos, separados de pessoas",
+   "cuidado": "Imprimir de novo não é um documento novo."
+  },
+  "REGISTRO": {
+   "nome": "Registro de ocorrência",
+   "passos": [
+    "Ocorrência",
+    "Declaração",
+    "Conferência",
+    "Registro ou encaminhamento"
+   ],
+   "termina": "A ocorrência ficou registrada. Isso não repara o dano.",
+   "conta": "Registros, separados de ocorrências e de pessoas",
+   "cuidado": "Um mesmo fato pode gerar mais de um registro."
+  },
+  "MANIFESTACAO": {
+   "nome": "Pedido com resposta",
+   "passos": [
+    "Recebimento",
+    "Encaminhamento",
+    "Resposta",
+    "Recurso, quando couber"
+   ],
+   "termina": "A resposta saiu no prazo. Resposta não prova solução nem satisfação.",
+   "conta": "Pedidos recebidos e respondidos, no mesmo período",
+   "cuidado": "Recurso é parte do pedido original, e não um pedido novo."
+  },
+  "VISITACAO": {
+   "nome": "Visita",
+   "passos": [
+    "Informação",
+    "Chegada",
+    "Visita",
+    "Avaliação, se existir"
+   ],
+   "termina": "A visita aconteceu.",
+   "conta": "Visitas, separadas de visitantes",
+   "cuidado": "Agendar não é visitar. A mesma pessoa pode voltar várias vezes."
+  },
+  "INFORMACAO_INDIVIDUAL": {
+   "nome": "Informação sobre a própria pessoa",
+   "passos": [
+    "Exame ou etapa escolar anterior",
+    "Informação pronta",
+    "Acesso"
+   ],
+   "termina": "A pessoa recebeu a informação dela.",
+   "conta": "Acessos ou entregas da informação",
+   "cuidado": "Ver um resultado não é fazer outro exame nem outra matrícula."
+  },
+  "CANAL": {
+   "nome": "Canal de acesso",
+   "passos": [
+    "Acesso",
+    "Identificação, quando precisa",
+    "Escolha do serviço",
+    "Acompanhamento"
+   ],
+   "termina": "O canal funcionou. A entrega é a do serviço que a pessoa pediu por ele.",
+   "conta": "Acessos ao canal",
+   "cuidado": "O mesmo pedido, contado no canal e no serviço, vira dois. Só vale uma vez."
+  },
+  "DISPENSACAO": {
+   "nome": "Entrega de medicamento",
+   "passos": [
+    "Receita",
+    "Pedido",
+    "Conferência do estoque",
+    "Entrega",
+    "Orientação"
+   ],
+   "termina": "O medicamento foi entregue. Entrega de parte da receita não é receita completa.",
+   "conta": "Itens entregues, separados de receitas e de pessoas",
+   "cuidado": "Uma receita pode ter vários itens. Item não é pessoa."
+  },
+  "ATENDIMENTO_SOCIAL": {
+   "nome": "Abordagem social",
+   "passos": [
+    "Pedido ou busca nas ruas",
+    "Abordagem",
+    "Encaminhamento",
+    "Acompanhamento"
+   ],
+   "termina": "A pessoa foi abordada e encaminhada. Isso não diz que saiu da rua.",
+   "conta": "Abordagens, separadas de pessoas",
+   "cuidado": "A mesma pessoa pode ser abordada muitas vezes. Os dois números interessam, separados."
+  },
+  "ORIENTACAO": {
+   "nome": "Orientação para o trabalho",
+   "passos": [
+    "Busca",
+    "Conferência do perfil",
+    "Encaminhamento",
+    "Resultado, se houver registro"
+   ],
+   "termina": "A pessoa foi orientada ou encaminhada. Isso não diz que foi contratada.",
+   "conta": "Encaminhamentos, separados de vagas",
+   "cuidado": "Vaga aberta, encaminhamento e contratação são três números diferentes."
+  },
+  "ATENDIMENTO_COMPARTILHADO": {
+   "nome": "Atendimento dividido com o governo federal",
+   "passos": [
+    "Atendimento na cidade ou pela internet",
+    "Pedido",
+    "Análise federal",
+    "Resultado"
+   ],
+   "termina": "A Prefeitura atendeu. Quem decide e paga é o governo federal.",
+   "conta": "Atendimentos da Prefeitura, separados dos pedidos federais",
+   "cuidado": "Não somar os pedidos feitos ao governo federal aos atendimentos da Prefeitura."
+  },
+  "PAGAMENTO": {
+   "nome": "Pagamento",
+   "passos": [
+    "Guia",
+    "Pagamento",
+    "Baixa"
+   ],
+   "termina": "O pagamento entrou. Isso não mede satisfação.",
+   "conta": "Pagamentos, separados de contribuintes e de reais",
+   "cuidado": "Parcela, imóvel e contribuinte são coisas diferentes."
+  },
+  "ANIMAL_PROCEDIMENTO": {
+   "nome": "Procedimento em animal",
+   "passos": [
+    "Pedido",
+    "Agendamento",
+    "Procedimento",
+    "Retorno"
+   ],
+   "termina": "O procedimento foi feito. Isso não diz que a fila acabou.",
+   "conta": "Procedimentos, separados de animais",
+   "cuidado": "Agendar e fazer não são dois procedimentos."
+  },
+  "ANIMAL_ADOCAO": {
+   "nome": "Adoção",
+   "passos": [
+    "Animal pronto para adoção",
+    "Interesse",
+    "Adoção",
+    "Acompanhamento"
+   ],
+   "termina": "A adoção foi feita. Isso não diz que o animal ficou para sempre.",
+   "conta": "Adoções, separadas de animais e de pessoas",
+   "cuidado": "A mesma adoção pode estar no registro da feira e em outro. Conta uma vez."
+  },
+  "ANIMAL_SOCORRO": {
+   "nome": "Socorro a animal",
+   "passos": [
+    "Chamado",
+    "Triagem",
+    "Socorro",
+    "Destino do animal"
+   ],
+   "termina": "O animal foi socorrido, nos casos que a página cobre.",
+   "conta": "Chamados e socorros, separados de animais",
+   "cuidado": "Dois chamados podem ser sobre o mesmo animal."
+  },
+  "ADESAO": {
+   "nome": "Adesão a programa de obra",
+   "passos": [
+    "Interesse",
+    "Regras e acordo",
+    "Projeto",
+    "Obra",
+    "Entrega"
+   ],
+   "termina": "A rua foi entregue. Aderir não prova que a obra foi feita.",
+   "conta": "Adesões, projetos e trechos, cada um à parte",
+   "cuidado": "Famílias, metros de rua e reais não se somam."
+  },
+  "DEFESA": {
+   "nome": "Defesa contra multa",
+   "passos": [
+    "Notificação",
+    "Defesa",
+    "Análise",
+    "Decisão",
+    "Recurso, quando couber"
+   ],
+   "termina": "A defesa foi analisada. Perder a defesa não é, por si só, mau atendimento.",
+   "conta": "Defesas e decisões, por etapa",
+   "cuidado": "Defesa e recursos fazem parte da mesma multa, mas são etapas próprias."
+  },
+  "EMISSAO_FISCAL": {
+   "nome": "Emissão de nota fiscal",
+   "passos": [
+    "Acesso",
+    "Preenchimento",
+    "Emissão",
+    "Correção ou cancelamento"
+   ],
+   "termina": "A nota foi emitida.",
+   "conta": "Notas emitidas, separadas de quem emite",
+   "cuidado": "Nota cancelada e emitida de novo não são duas vendas."
+  }
+ },
+ "etapas": {
+  "jlle_84225": "A pessoa chega à urgência, é acolhida e atendida.",
+  "jlle_96825": "A criança ou o adolescente entra no CAPS infantojuvenil e segue em cuidado.",
+  "jlle_96978": "A pessoa passa pela avaliação especializada e é encaminhada.",
+  "jlle_87575": "A consulta com o especialista acontece.",
+  "jlle_83864": "A consulta médica no posto acontece.",
+  "jlle_102600": "A pessoa retira o medicamento.",
+  "jlle_96224": "A pessoa entra em cuidado por álcool e outras drogas.",
+  "jlle_96529": "O adulto entra em cuidado de saúde mental.",
+  "jlle_84172": "A vacina é aplicada.",
+  "jlle_89732": "A amostra é colhida para o exame.",
+  "jlle_84242": "O preventivo é colhido.",
+  "jlle_84247": "A mamografia é feita.",
+  "jlle_93276": "A pessoa é atendida logo após a violência.",
+  "jlle_89052": "A família consulta o itinerário do transporte escolar.",
+  "jlle_4967": "O jovem ou adulto entra na EJA.",
+  "jlle_70550": "A família pede a vaga e chega à matrícula na creche.",
+  "jlle_103145": "A criança de fora da rede entra na pré-escola.",
+  "jlle_104936": "O aluno de fora da rede entra no Ensino Fundamental.",
+  "jlle_162515": "A equipe aborda a pessoa em situação de rua e encaminha.",
+  "jlle_109957": "A pessoa descobre onde a mulher pode ser atendida.",
+  "jlle_124298": "A suspeita é registrada e encaminhada.",
+  "jlle_89398": "A família entra no cadastro e o mantém atualizado.",
+  "jlle_74200": "A família entra no Cadastro Habitacional.",
+  "jlle_149070": "O pedido é analisado, aprovado e o auxílio é entregue.",
+  "jlle_201122": "O morador consulta o dia da coleta.",
+  "jlle_89048": "O passageiro consulta o itinerário do ônibus.",
+  "jlle_89617": "O pedido sobre a árvore é registrado e tratado.",
+  "jlle_89594": "O pedido sobre a drenagem é registrado e tratado.",
+  "jlle_89591": "O chamado sobre a lâmpada é registrado e tratado.",
+  "jlle_89555": "O pedido sobre a rede de esgoto é registrado e tratado.",
+  "jlle_89585": "O pedido sobre a sinalização é registrado e tratado.",
+  "jlle_89603": "A rua sem pavimento recebe manutenção.",
+  "jlle_89608": "A rua pavimentada recebe manutenção.",
+  "jlle_63262": "A credencial da pessoa com deficiência é emitida.",
+  "jlle_67952": "A pessoa procura vaga e é encaminhada.",
+  "jlle_66145": "O alvará da empresa é analisado e decidido.",
+  "jlle_56518": "A Prefeitura vê se a regra se aplica ao MEI e decide.",
+  "jlle_101713": "O projeto e o alvará de construção são analisados.",
+  "jlle_68176": "A Prefeitura ajuda a pessoa a pedir o seguro-desemprego.",
+  "jlle_76708": "O contribuinte paga o IPTU.",
+  "jlle_89023": "A certidão é emitida.",
+  "jlle_63812": "O pedido de isenção é analisado.",
+  "jlle_96251": "O parcelamento é fechado e acompanhado.",
+  "jlle_138438": "O morador registra os danos e prejuízos.",
+  "jlle_83050": "A suspeita de foco é registrada e triada.",
+  "jlle_15418": "A denúncia de barulho é registrada e triada.",
+  "jlle_2437": "A manifestação é registrada, encaminhada e respondida.",
+  "jlle_83947": "A consulta com o dentista no posto acontece.",
+  "jlle_96828": "A pessoa é avaliada, entra no serviço e segue em cuidado.",
+  "jlle_86697": "O alvará sanitário é analisado e decidido.",
+  "jlle_127692": "O pedido é analisado, aprovado e o auxílio é entregue.",
+  "jlle_183325": "O pedido é analisado, aprovado e o auxílio é entregue.",
+  "jlle_100801": "A castração é feita.",
+  "jlle_102259": "O animal é adotado e acompanhado.",
+  "jlle_3220": "O chamado passa por triagem e o animal é socorrido.",
+  "jlle_117089": "A pessoa se inscreve e participa.",
+  "jlle_83223": "A criança ou o jovem se inscreve e frequenta.",
+  "jlle_165247": "A pessoa se inscreve e participa dos jogos.",
+  "jlle_2468": "O pedido de informação recebe resposta final.",
+  "jlle_88713": "A pesquisa de preços é publicada e consultada.",
+  "jlle_145415": "A pessoa se informa, se inscreve e se matricula no curso.",
+  "jlle_72138": "A pessoa visita o museu.",
+  "jlle_100852": "A licença ambiental é analisada e decidida.",
+  "jlle_84149": "A consulta com o enfermeiro no posto acontece.",
+  "jlle_93377": "A consulta com outro profissional acontece, depois do encaminhamento.",
+  "jlle_85279": "O curativo indicado é feito.",
+  "jlle_89761": "A pessoa recebe o resultado do exame.",
+  "jlle_86028": "A pessoa consulta a posição na fila.",
+  "jlle_83985": "O teste é feito e a pessoa é encaminhada, se for o caso.",
+  "jlle_73490": "A criança que já está na rede passa para a pré-escola.",
+  "jlle_88351": "O aluno da rede renova a matrícula.",
+  "jlle_75854": "O aluno muda de escola.",
+  "jlle_77560": "A família vê o boletim.",
+  "jlle_82924": "A pessoa fica habilitada a pegar livros.",
+  "jlle_155684": "A pessoa entra no curso de português.",
+  "jlle_67457": "O morador descobre como descartar cada tipo de resíduo.",
+  "jlle_67499": "O morador pede a coleta e o móvel é retirado.",
+  "jlle_66011": "O pedido sobre a ponte é registrado, avaliado e tratado.",
+  "jlle_153903": "A rua adere ao programa e a obra é feita.",
+  "jlle_135134": "A pessoa descobre onde o migrante pode ser atendido.",
+  "jlle_207568": "A pessoa entra no programa, é orientada e encaminhada.",
+  "jlle_74205": "A família atualiza os dados do cadastro que já tem.",
+  "jlle_76895": "O pedido de revisão é analisado e decidido.",
+  "jlle_82096": "O pedido sobre o ITBI é analisado, conforme o tipo.",
+  "jlle_89982": "O direito é reconhecido e o valor é devolvido ou descontado.",
+  "jlle_63258": "A credencial da pessoa idosa é emitida.",
+  "jlle_62696": "A defesa contra a multa é analisada.",
+  "jlle_129856": "O acidente é declarado.",
+  "jlle_90671": "A nota fiscal é emitida.",
+  "jlle_89299": "A obra passa por vistoria e recebe o certificado.",
+  "jlle_130806": "A pessoa entra no aplicativo e usa.",
+  "jlle_81035": "A pessoa entra no portal e faz o pedido.",
+  "jlle_3105": "A denúncia passa por triagem e gera providência.",
+  "jlle_70022": "A pessoa visita o parque."
+ },
+ "jornadas": {
+  "JF_REGULACAO": {
+   "nome": "Da fila à consulta com especialista",
+   "cuidado": "Olhar a fila não é ter a consulta marcada. A fila pública também traz exames e cirurgias, e não só a Policlínica."
+  },
+  "JF_APS": {
+   "nome": "Cuidado no posto de saúde",
+   "cuidado": "Consulta e curativo são coisas diferentes, e cada um conta. As pessoas é que não se somam: a mesma pode ter passado pelos quatro."
+  },
+  "JF_LABORATORIO": {
+   "nome": "Da coleta ao resultado do exame",
+   "cuidado": "Abrir o resultado não é fazer outra coleta nem ser outro paciente. Um pedido pode ter vários exames."
+  },
+  "JF_PRE_ESCOLA": {
+   "nome": "Entrada na pré-escola",
+   "cuidado": "São crianças de origens diferentes. Uma página não repete a outra."
+  },
+  "JF_FUNDAMENTAL": {
+   "nome": "Vida escolar no Ensino Fundamental",
+   "cuidado": "Matrícula, rematrícula, transferência e boletim não são quatro alunos. Nem todo aluno passa pelos quatro."
+  },
+  "JF_HABITACAO": {
+   "nome": "Cadastro Habitacional",
+   "cuidado": "Atualizar não é outra família na fila. Estar no cadastro também não é ter a moradia."
+  },
+  "JF_RESIDUOS": {
+   "nome": "Informação sobre a coleta de resíduos",
+   "cuidado": "As duas são informação. Consulta não é coleta feita."
+  },
+  "JF_OBRA": {
+   "nome": "Do projeto à obra concluída",
+   "cuidado": "Exigência, vistoria e certificado do mesmo endereço não são novas obras."
+  },
+  "JF_IPTU": {
+   "nome": "IPTU: pagar, pedir isenção ou revisão",
+   "cuidado": "São pedidos diferentes, e não uma sequência. Não se somam como contribuintes."
+  },
+  "JF_ACESSO_DIGITAL": {
+   "nome": "Canais digitais",
+   "cuidado": "O mesmo pedido pode aparecer no canal e no serviço. Só vale uma vez."
+  }
+ },
+ "relacoes": {
+  "jlle_20930>jlle_67952": "Ver as vagas é uma consulta. Ser encaminhado para uma delas é outro atendimento.",
+  "jlle_132360>jlle_67952": "O portal é um canal. Entrar nele não é ser atendido nem contratado.",
+  "jlle_672>jlle_76708": "Tirar a segunda via do carnê vem antes de pagar. Guia impressa não é imposto pago.",
+  "jlle_89041>jlle_66145": "Imprimir um alvará que já existe não é um alvará novo.",
+  "jlle_154027>jlle_70550": "Olhar a lista de espera não é um novo pedido de vaga.",
+  "jlle_103520>jlle_70550": "Renovar a vaga na creche pública não é uma criança nova.",
+  "jlle_89913>jlle_70550": "Renovar a vaga na creche credenciada não é uma criança nova, e a rede é outra.",
+  "jlle_86791>jlle_86697": "Renovar o alvará sanitário tem prazo próprio. O tempo das empresas novas não vale para ele.",
+  "jlle_23181>jlle_81035": "São dois sistemas diferentes. Assinar um documento não é ter o pedido atendido.",
+  "jlle_81027>jlle_81035": "Ter o acesso liberado não é ter o pedido feito nem atendido.",
+  "jlle_89732>jlle_89761": "O resultado vem depois da coleta. Abrir o resultado não é outra coleta.",
+  "jlle_74200>jlle_74205": "Só atualiza quem já está no cadastro. Não é outra família.",
+  "jlle_103145>jlle_73490": "Uma recebe quem vem de fora da rede. A outra, quem já está nela.",
+  "jlle_104936>jlle_88351": "Uma é entrada na rede. A outra é continuação de quem já está nela.",
+  "jlle_88351>jlle_75854": "O aluno pode renovar e também mudar de escola. Nem todos passam pelas duas.",
+  "jlle_104936>jlle_77560": "O boletim vem depois da matrícula. Consultar o boletim não é matrícula nova.",
+  "jlle_101713>jlle_89299": "Entre o projeto e o certificado está a obra. Os papéis não são obras a mais.",
+  "jlle_76708>jlle_63812": "Pagar e pedir isenção são caminhos diferentes.",
+  "jlle_76708>jlle_76895": "Pedir revisão é um direito à parte do pagamento.",
+  "jlle_66145>jlle_56518": "A regra para o MEI ainda precisa de confirmação. Não vale o que vale para as outras empresas.",
+  "jlle_83864>jlle_84149": "As duas consultas podem fazer parte do mesmo cuidado. Mesmo assim, são dois atendimentos.",
+  "jlle_83864>jlle_93377": "Só vai a esses profissionais quem é encaminhado. Nem todos passam pelas duas.",
+  "jlle_84149>jlle_85279": "O curativo pode vir da consulta. Cada um conta à parte.",
+  "jlle_84149>jlle_84242": "O preventivo pode ser colhido na consulta com o enfermeiro. As duas contagens podem ser da mesma mulher.",
+  "jlle_87575>jlle_86028": "A fila mostra a espera por consultas, exames e cirurgias, e não só da Policlínica.",
+  "jlle_201122>jlle_67457": "Uma diz o dia da coleta. A outra, como descartar.",
+  "jlle_67457>jlle_67499": "A orientação pode levar ao pedido de coleta. Só a retirada conta como entrega.",
+  "jlle_89603>jlle_89608": "São tipos de rua e de obra diferentes. Os pedidos não se juntam.",
+  "jlle_153903>jlle_89608": "Uma é obra nova, com adesão dos moradores. A outra é manutenção.",
+  "jlle_63262>jlle_63258": "Têm públicos e regras próprias. Credencial não é vaga livre na rua.",
+  "jlle_135134>jlle_155684": "Quem consulta a rede pode chegar ao curso. Consulta não é matrícula.",
+  "jlle_207568>jlle_67952": "O programa pode encaminhar para uma vaga. Oficina, encaminhamento e contratação são números diferentes.",
+  "jlle_3105>jlle_3220": "Podem ser sobre o mesmo animal, mas nem toda denúncia vira socorro.",
+  "jlle_3220>jlle_102259": "O animal socorrido pode ser adotado depois. Não são dois animais.",
+  "jlle_100801>jlle_102265": "O microchip pode ser posto no mesmo dia. Não são dois animais.",
+  "jlle_72136>jlle_72138": "Agendar não é visitar.",
+  "jlle_145415>jlle_146544": "A rematrícula vem depois da matrícula. Não é outra pessoa.",
+  "jlle_2468>jlle_76532": "O recurso é parte do pedido, e não um pedido novo.",
+  "jlle_62696>jlle_62879": "O primeiro recurso vem depois da defesa. A multa é a mesma.",
+  "jlle_62879>jlle_62913": "O segundo recurso vem depois do primeiro. A multa é a mesma."
+ },
+ "avisos": {
+  "jlle_123837": "A página diz que não dá para fazer o pedido, sem informar a data.",
+  "jlle_130496": "A página diz que o prazo acabou em 02/06/2022.",
+  "jlle_191813": "A página diz que, no momento, não há empresa credenciada.",
+  "jlle_80801": "A página diz que a Estação Ferroviária está temporariamente fechada. O texto é de 05/11/2021.",
+  "jlle_129555": "A página diz que o canal foi descontinuado, mas mantém o passo a passo. Falta a Pasta confirmar.",
+  "jlle_142122": "A página diz que, em 2026, outra atração ficou no lugar da pista e não precisa de agendamento.",
+  "jlle_92423": "A página diz que os cursos de 2027 ainda não foram definidos."
+ },
+ "avisosPassados": [
+  "jlle_89398",
+  "jlle_133853",
+  "jlle_88905"
+ ],
+ "descricoes": {
+  "jlle_145415": "Página com as informações de inscrição e matrícula nos cursos da Casa da Cultura para 2027."
+ }
+}

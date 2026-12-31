@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { EtapaNaJornada } from '../components/cidadao/EtapaNaJornada';
 import { Comparacoes, ListaDePerguntas, OutrasCidades, Prazo } from '../components/cidadao/ligacoes';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { NumeroComAno } from '../components/dados/NumeroComAno';
@@ -7,7 +8,8 @@ import { SemDado } from '../components/dados/SemDado';
 import { BOTAO, CARTAO, TITULO, TITULO_PAGINA } from '../components/prefeita/estilos';
 import { FICHAS, PERGUNTAS_LIGADAS, ligacaoDe, temComparacao } from '../data/cartaServicos';
 import { POR_QUE_NAO_COMPARA } from '../data/comparacaoServicos';
-import { NOME_LEITURA, QUESTOES, type Questao } from '../data/servicosObservados';
+import { DESCRICOES } from '../data/jornadasServicos';
+import { NOME_GRUPO, NOME_LEITURA, QUESTOES, type Questao } from '../data/servicosObservados';
 import {
   FONTES,
   NOME_TIPO,
@@ -109,9 +111,9 @@ const Pagina: React.FC<{ servico: ServicoObservado }> = ({ servico }) => {
       <header>
         <Voltar />
         <h1 className={TITULO_PAGINA}>{nome}</h1>
-        {ficha && <p className="mt-1 max-w-3xl text-base text-slate-600">{ficha.descricao}</p>}
+        <p className="mt-1 max-w-3xl text-base text-slate-600">{ficha?.descricao ?? DESCRICOES[id]}</p>
         <p className="mt-1 text-sm text-slate-600">
-          Pasta {pasta}. <strong className="font-semibold text-slate-900">{NOME_LEITURA[observado.leitura]}.</strong>
+          Pasta {pasta}. {NOME_GRUPO[observado.grupo]}. <strong className="font-semibold text-slate-900">{NOME_LEITURA[observado.leitura]}.</strong>
         </p>
       </header>
 
@@ -182,6 +184,8 @@ const Pagina: React.FC<{ servico: ServicoObservado }> = ({ servico }) => {
           </div>
         )}
       </section>
+
+      <EtapaNaJornada id={id} />
 
       <section className={`${CARTAO} space-y-2 text-sm text-slate-700`} aria-labelledby="titulo-cidades">
         <h2 id="titulo-cidades" className={TITULO}>

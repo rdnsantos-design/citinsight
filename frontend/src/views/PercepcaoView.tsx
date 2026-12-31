@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { NumeroComAno } from '../components/dados/NumeroComAno';
 import { SemDado } from '../components/dados/SemDado';
-import { CARTAO, LINK, TITULO } from '../components/prefeita/estilos';
+import { CARTAO, LINK, TITULO, TITULO_PAGINA } from '../components/prefeita/estilos';
 import {
   APOIO_BASE,
   APOIO_NA_CIDADE,
@@ -80,7 +80,7 @@ export const Percepcao: React.FC<PercepcaoProps> = ({
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold text-slate-900">Percepção da população</h1>
+        <h1 className={TITULO_PAGINA}>Percepção da população</h1>
         <p className="mt-1 max-w-3xl text-base text-slate-700">O que cada bairro diz da gestão.</p>
       </header>
 

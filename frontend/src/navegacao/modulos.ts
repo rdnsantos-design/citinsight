@@ -17,6 +17,7 @@ import {
   MessageSquareText,
   Percent,
   ReceiptText,
+  Route,
   Scale,
   Search,
   SlidersHorizontal,
@@ -124,6 +125,7 @@ export const MODULOS: Record<ModuloId, Modulo> = {
       daSecao('cidadao', 'Serviços', HeartHandshake, 'Serviços'),
       doCidadao('indicadores', 'O que tem indicador', ListChecks),
       doCidadao('catalogo', 'Catálogo de serviços', BookOpenText, 'Catálogo'),
+      doCidadao('jornadas', 'Jornadas', Route),
       doCidadao('percepcao', 'Percepção da população', MapPinned, 'Percepção'),
       daSecao('ouvidoria', 'Ouvidoria', MessageSquareText, 'Ouvidoria'),
     ],
@@ -194,7 +196,7 @@ export function temVisualNovo(rota: Rota, ehJoinville: boolean): boolean {
     case 'arrecadacao':
       return ['oportunidades', 'legislacao'].includes(abaDaArrecadacao(rota, ehJoinville));
     case 'cidadao':
-      return !rota.aba;
+      return true;
     case 'ouvidoria':
       return Boolean(rota.pasta);
     default:
