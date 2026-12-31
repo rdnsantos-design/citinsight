@@ -1,10 +1,11 @@
 {
   "notas": [
-    "Consultor da SGP (29/12/2026): 20 fichas em `biblioteca/sgp/`, aguardando revisão humana, e três indicadores com meta possível: professores temporários (32,3% em 2025), temporários na administração direta (16,64% em 2025) e servidores com ensino superior (63,78% em 2024).",
+    "Consultor da SGP (29/12/2026, ampliado em 31/12/2026): 43 fichas em `biblioteca/sgp/`, aguardando revisão humana, e três indicadores com meta possível: professores temporários (32,3% em 2025), temporários na administração direta (16,64% em 2025) e servidores com ensino superior (63,78% em 2024).",
     "**A Pasta segue sem cor de propósito.** Dois números têm posição entre 33 cidades, mas nenhum mede bem o trabalho da SGP: a Munic 2025 do IBGE é atual, só que nove cidades declaram menos de 1% de temporários; a qualificação do CLP depende dos cargos e da terceirização. Com a qualificação no semáforo, a Pasta ficaria vermelha por 1,63 ponto. Mudar isso é decisão de Rodrigo.",
     "As cinco sugeridas de 2027 não mudam. Qualificação do servidor já tinha nota (37,9); os outros dois temas não têm.",
     "Contas da Munic: colunas MREH011 a MREH016 (administração direta) e MREH031 a MREH036 (indireta), com total que inclui estagiários. São Gonçalo não respondeu em 2024, por isso não há posição daquele ano.",
-    "O teto de 30% até 2031 (Meta 17.d) vem de sites que resumem a lei, e a decisão do TCE-SC vem da imprensa: ler a Lei 15.388/2026 e o processo ACO 25/80008211. O diagnóstico da educação é versão preliminar.",
+    "O teto de 30% até 2031 (Meta 17.d) foi lido no texto oficial da Lei 15.388/2026, no Planalto, em 31/12/2026. A decisão do TCE-SC ainda vem da imprensa: falta o processo ACO 25/80008211. O diagnóstico da educação é versão preliminar.",
+    "Fichas 21 a 43 (31/12/2026): teoria e casos do Brasil e do mundo sobre chefias, treinamento, bônus, atração, saúde, teletrabalho, tamanho das equipes, concursos, clima e sucessão. Fontes lidas por extração automática; das fichas 28, 30 e 34, só o resumo; da 39, só a primeira parte. Caso sem resultado medido entra como método, e não como boa prática.",
     "Folha de pagamento (SGP-08) repete a SEFAZ-03: atualizar as duas quando sair dezembro de 2026.",
     "Só totais: nada de nome, salário individual ou dado de saúde de servidor, porque o repositório é público.",
     "Sem fonte para a matriz de importância (IPA): a SGP não está em `CONSULTORES_POR_PASTA`.",
@@ -21,7 +22,9 @@
       "CLP 2026",
       "Diagnóstico da Educação Pública de Joinville 2026",
       "Siconfi 2026",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "Lei 15.388/2026 (PNE)",
+      "Lei 14.965/2024 (concursos)"
     ]
   },
   "busca": [
@@ -100,6 +103,98 @@
     {
       "pergunta": "Como escolher melhor as chefias?",
       "ficha": "SGP-19"
+    },
+    {
+      "pergunta": "Como formar melhor os nossos chefes?",
+      "ficha": "SGP-21"
+    },
+    {
+      "pergunta": "Algum país escolhe chefia por seleção aberta?",
+      "ficha": "SGP-22"
+    },
+    {
+      "pergunta": "Um bom chefe faz diferença na produtividade?",
+      "ficha": "SGP-23"
+    },
+    {
+      "pergunta": "O que acontece com o serviço quando troca o prefeito?",
+      "ficha": "SGP-24"
+    },
+    {
+      "pergunta": "Indicação política atrapalha?",
+      "ficha": "SGP-25"
+    },
+    {
+      "pergunta": "Como escolher diretor de escola?",
+      "ficha": "SGP-26"
+    },
+    {
+      "pergunta": "Treinamento dá resultado?",
+      "ficha": "SGP-27"
+    },
+    {
+      "pergunta": "Vale pagar bônus por resultado?",
+      "ficha": "SGP-28"
+    },
+    {
+      "pergunta": "A gratificação acaba indo para todos?",
+      "ficha": "SGP-29"
+    },
+    {
+      "pergunta": "Bônus para professor funciona no Brasil?",
+      "ficha": "SGP-30"
+    },
+    {
+      "pergunta": "Como motivar a equipe sem gastar dinheiro?",
+      "ficha": "SGP-31"
+    },
+    {
+      "pergunta": "Salário maior atrai candidatos melhores?",
+      "ficha": "SGP-32"
+    },
+    {
+      "pergunta": "Como atrair bons candidatos para o concurso?",
+      "ficha": "SGP-33"
+    },
+    {
+      "pergunta": "Como ter mais diversidade nos concursos?",
+      "ficha": "SGP-34"
+    },
+    {
+      "pergunta": "Como reduzir o esgotamento de quem atende o público?",
+      "ficha": "SGP-35"
+    },
+    {
+      "pergunta": "O que fazer com a saúde mental dos servidores?",
+      "ficha": "SGP-36"
+    },
+    {
+      "pergunta": "Elogiar o servidor funciona?",
+      "ficha": "SGP-37"
+    },
+    {
+      "pergunta": "O trabalho de casa rende mais?",
+      "ficha": "SGP-38"
+    },
+    {
+      "pergunta": "Como o governo federal controla o teletrabalho?",
+      "ficha": "SGP-39"
+    },
+    {
+      "pergunta": "Como saber se falta gente em uma Pasta?",
+      "ficha": "SGP-40"
+    },
+    {
+      "pergunta": "O que muda com a nova lei dos concursos?",
+      "ficha": "SGP-41"
+    },
+    {
+      "pergunta": "Como medir se o servidor está satisfeito?",
+      "ficha": "SGP-42"
+    },
+    {
+      "pergunta": "Como não perder o conhecimento de quem vai se aposentar?",
+      "ficha": "SGP-43"
     }
   ],
   "prova": {
@@ -205,6 +300,78 @@
           "3,1",
           "causa"
         ]
+      },
+      {
+        "pergunta": "Algum país escolhe chefia por seleção aberta?",
+        "trechos": [
+          "Chile"
+        ]
+      },
+      {
+        "pergunta": "Um bom chefe faz diferença na produtividade?",
+        "trechos": [
+          "10%"
+        ]
+      },
+      {
+        "pergunta": "Treinamento dá resultado?",
+        "trechos": [
+          "Gana"
+        ]
+      },
+      {
+        "pergunta": "Vale pagar bônus por resultado?",
+        "trechos": [
+          "65",
+          "46",
+          "110",
+          "perder força",
+          "perde força"
+        ]
+      },
+      {
+        "pergunta": "Como motivar a equipe sem gastar dinheiro?",
+        "trechos": [
+          "Paquistão",
+          "Punjab",
+          "agradec",
+          "elogio",
+          "reconhec"
+        ]
+      },
+      {
+        "pergunta": "Como reduzir o esgotamento de quem atende o público?",
+        "trechos": [
+          "8 pontos",
+          "mensage",
+          "e-mail",
+          "metade"
+        ]
+      },
+      {
+        "pergunta": "O trabalho de casa rende mais?",
+        "trechos": [
+          "12%"
+        ]
+      },
+      {
+        "pergunta": "Como saber se falta gente em uma Pasta?",
+        "trechos": [
+          "Belo Horizonte"
+        ]
+      },
+      {
+        "pergunta": "O que muda com a nova lei dos concursos?",
+        "trechos": [
+          "2028"
+        ]
+      },
+      {
+        "pergunta": "Como não perder o conhecimento de quem vai se aposentar?",
+        "trechos": [
+          "seis meses",
+          "Alemanha"
+        ]
       }
     ],
     "sem_resposta": [
@@ -212,7 +379,9 @@
       "Quantos aprovados no concurso já foram nomeados?",
       "Quantos servidores vão se aposentar em 2027?",
       "Quantos servidores fizeram cursos na Uniservir em 2026?",
-      "Qual foi a nota média da avaliação de desempenho de 2026?"
+      "Qual foi a nota média da avaliação de desempenho de 2026?",
+      "Quantos servidores de Joinville trabalham em teletrabalho?",
+      "Quantos gestores fizeram a Jornada de Líderes?"
     ],
     "da_imprensa": [
       "Há limite na lei para professor temporário?",
