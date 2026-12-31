@@ -1,11 +1,12 @@
 import React from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { Comparacoes, ListaDePerguntas, Prazo } from '../components/cidadao/ligacoes';
+import { Comparacoes, ListaDePerguntas, OutrasCidades, Prazo } from '../components/cidadao/ligacoes';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { NumeroComAno } from '../components/dados/NumeroComAno';
 import { SemDado } from '../components/dados/SemDado';
 import { BOTAO, CARTAO, TITULO, TITULO_PAGINA } from '../components/prefeita/estilos';
-import { FICHAS, PERGUNTAS_LIGADAS, ligacaoDe } from '../data/cartaServicos';
+import { FICHAS, PERGUNTAS_LIGADAS, ligacaoDe, temComparacao } from '../data/cartaServicos';
+import { POR_QUE_NAO_COMPARA } from '../data/comparacaoServicos';
 import { NOME_LEITURA, QUESTOES, type Questao } from '../data/servicosObservados';
 import {
   FONTES,
@@ -186,11 +187,13 @@ const Pagina: React.FC<{ servico: ServicoObservado }> = ({ servico }) => {
         <h2 id="titulo-cidades" className={TITULO}>
           Outras cidades
         </h2>
-        {ligacao && ligacao.assuntos.length > 0 ? (
+        {ligacao && temComparacao(ligacao) ? (
           <>
-            <Comparacoes assuntos={ligacao.assuntos} />
+            {ligacao.assuntos.length > 0 && <Comparacoes assuntos={ligacao.assuntos} />}
+            <OutrasCidades {...ligacao.outras} />
             <p className="text-slate-600">
-              A comparação é do assunto, e não da qualidade deste atendimento.
+              A comparação é do assunto, e não da qualidade deste atendimento. O grupo são as 33
+              cidades de 500 mil a 1 milhão de moradores, contando Joinville.
             </p>
           </>
         ) : (
@@ -198,7 +201,7 @@ const Pagina: React.FC<{ servico: ServicoObservado }> = ({ servico }) => {
             <SemDado motivo="Comparação ainda indisponível" />
             <p>
               Para comparar, é preciso ter o mesmo número, do mesmo ano e contado do mesmo jeito em
-              outras cidades. Ainda não achamos um para este serviço.
+              outras cidades. {POR_QUE_NAO_COMPARA[id] ?? 'Ainda não achamos um para este serviço.'}
             </p>
           </>
         )}

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import App from '../App';
-import { FICHAS } from '../data/cartaServicos';
+import { FICHAS, ligacaoDe, temComparacao } from '../data/cartaServicos';
 import { OUVIDORIA_EVOLUCAO_2024_2025 } from '../data/ouvidoria2025Data';
 import {
   GRUPO_DA_ROTA,
@@ -81,4 +81,29 @@ test('o serviço só escolhido não mostra número nenhum', async () => {
 
 test('serviço fora dos 94 diz isso em vez de abrir vazio', async () => {
   expect((await abrir('/cidadao/servicos/servico-que-nao-existe')).textContent).toContain('ainda não está em observação');
+});
+
+test('comparação do núcleo: posição quando há melhor e pior, só valores quando não há', async () => {
+  await abrir('/cidadao/servicos/reclamar-ou-sugerir-manutencao-de-via-publica-pavimentada');
+  const cidades = screen.getByRole('region', { name: 'Outras cidades' });
+  expect(cidades.textContent).toMatch(/73,8%\. 32º de 33 cidades/);
+  expect(cidades.textContent).toMatch(/Censo 2022/);
+});
+
+test('mamografia mostra o conflito e não dá posição', async () => {
+  await abrir('/cidadao/servicos/realizar-exame-preventivo-de-cancer-de-mamas');
+  const cidades = screen.getByRole('region', { name: 'Outras cidades' });
+  expect(cidades.textContent).toMatch(/0,52/);
+  expect(cidades.textContent).not.toMatch(/\dº/);
+});
+
+test('o núcleo sem número comparável continua sem dado', async () => {
+  const nucleo = OBSERVADOS.filter((o) => o.grupo === 'NUCLEO');
+  const comparados = nucleo.filter((o) => {
+    const ligacao = ligacaoDe(o.id);
+    return ligacao && temComparacao(ligacao);
+  });
+  expect(comparados).toHaveLength(36);
+  await abrir('/cidadao/servicos/denunciar-poluicao-sonora');
+  expect(within(screen.getByRole('region', { name: 'Outras cidades' })).getByText('Sem dado')).toBeTruthy();
 });

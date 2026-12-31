@@ -43,3 +43,23 @@ Para refazer: `python3 -m backend.scripts.gerar_transparencia avaliacoes_pntp_20
 - **CGU:** as Prefeituras podem contestar até 1º de janeiro de 2027; conferir de novo depois disso.
 
 **Continua sem dado:** mortes prematuras por doenças crônicas (IDGM), expectativa de vida depois de 2010, áreas verdes, praças e cultura. O MonitorAr de 2025 não tem estação de Joinville. O ministério informa famílias em situação de rua que recebem o Bolsa Família (23 em dezembro de 2026), que não é o total de pessoas nessa situação.
+
+## Outras cidades nos serviços do núcleo do Cidadão (31/12/2026)
+
+Para refazer: `python3 -m backend.scripts.gerar_comparacao_servicos --munic-2023 … --munic-2024 … --sinopse … --censo-escolar …`. Saída em `frontend/src/data/comparacaoServicos.json`; a ligação com cada serviço está em `comparacaoServicos.ts` e é leitura nossa.
+
+| Medida | Ano | Fonte |
+| :--- | :--- | :--- |
+| Urgência, especialista e exames de laboratório por 100 moradores | 2025 | [SIA/SUS por local de atendimento](http://tabnet.datasus.gov.br/cgi/tabcgi.exe?sia/cnv/qabr.def): procedimentos 0301060029, 0301060061 e 0301060096; 0301010072; subgrupo 0202 |
+| Preventivo e mamografia | 2025 | [SIA/SUS por residência](http://tabnet.datasus.gov.br/cgi/tabcgi.exe?sia/cnv/qbbr.def): 0203010019, 0203010060 e 0203010086, mulheres de 25 a 64; 0204030188, de 50 a 69 |
+| CAPS por 100 mil moradores | dez. 2025 | [CNES](http://tabnet.datasus.gov.br/cgi/tabcgi.exe?cnes/cnv/estabbr.def) |
+| Violência contra crianças e adolescentes; dengue | 2025 | Sinan, por residência ([violência](http://tabnet.datasus.gov.br/cgi/tabcgi.exe?sinannet/cnv/violebr.def), [dengue](http://tabnet.datasus.gov.br/cgi/tabcgi.exe?sinannet/cnv/denguebbr.def)) |
+| Rua com pavimento, boca de lobo, iluminação e ponto de ônibus | 2022 | [Censo, tabela 6591](https://sidra.ibge.gov.br/tabela/6591) |
+| EJA no fundamental, rede pública | 2025 | [Sinopse do Censo Escolar](https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip), aba EJA 1.49, sobre a [tabela 10061](https://sidra.ibge.gov.br/tabela/10061) do Censo |
+| Transporte escolar público, rede municipal | 2025 | [Microdados do Censo Escolar](https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip) |
+| Serviços que a Prefeitura diz ter | 2023 e 2024 | [Munic, IBGE](https://ftp.ibge.gov.br/Perfil_Municipios/), bases `Base_MUNIC_2023.xlsx` e `Base_MUNIC_2024_20251107.xlsx` |
+
+- **População das taxas do SUS:** estimativa de 2025 do próprio DataSUS.
+- **Mamografia:** sem posição. A base nacional dá 0,11 para Joinville e a Prefeitura publica 0,52.
+- **Gasto com remédios:** ficou fora. No Siconfi (função 10.303, 2025), vai de cerca de R$ 2 a mais de R$ 100 por morador, sinal de registro diferente entre cidades.
+- **Sem dado comparável:** reabilitação física, remédios, sinalização, credencial de estacionamento, vagas de emprego, alvará do MEI, alvará de construção, seguro-desemprego, isenção de IPTU, parcelamento e poluição sonora.
