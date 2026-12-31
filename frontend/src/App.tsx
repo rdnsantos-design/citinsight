@@ -73,6 +73,9 @@ const StatusBancoView = telaSobDemanda(() =>
 const ArrecadacaoView = telaSobDemanda(() =>
   import('./views/ArrecadacaoView').then((m) => m.ArrecadacaoView)
 );
+const CidadaoJornadasView = telaSobDemanda(() =>
+  import('./views/CidadaoJornadasView').then((m) => m.CidadaoJornadasView)
+);
 const CidadaoCartaView = telaSobDemanda(() =>
   import('./views/CidadaoCartaView').then((m) => m.CidadaoCartaView)
 );
@@ -485,6 +488,8 @@ function AppShell() {
           {rota?.secao === 'cidadao' &&
             (rota.aba === 'percepcao' ? (
               <PercepcaoView />
+            ) : rota.aba === 'jornadas' ? (
+              <CidadaoJornadasView />
             ) : rota.aba ? (
               <CidadaoCartaView key={rota.grupo} aba={rota.aba} grupo={rota.grupo} />
             ) : rota.ficha ? (

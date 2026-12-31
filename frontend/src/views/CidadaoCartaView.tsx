@@ -4,7 +4,7 @@ import { SinalSituacao } from '../components/caminho/SinalSituacao';
 import { Comparacoes, OutrasEmResumo, Perguntas, Prazo } from '../components/cidadao/ligacoes';
 import { PainelObservados } from '../components/cidadao/PainelObservados';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
-import { BOTAO, CARTAO, LINK, SIGLA, TITULO } from '../components/prefeita/estilos';
+import { BOTAO, CARTAO, LINK, SIGLA, TITULO, TITULO_PAGINA } from '../components/prefeita/estilos';
 import { formatarDia } from '../data/cobrancasStore';
 import {
   CARTA_LIDA_EM,
@@ -20,6 +20,7 @@ import {
   type Ligacao,
   type SituacaoPrazo,
 } from '../data/cartaServicos';
+import { AVISOS } from '../data/jornadasServicos';
 import {
   GRUPO_DA_ROTA,
   NOME_LEITURA,
@@ -140,7 +141,7 @@ const Indicadores: React.FC = () => {
   return (
   <div className="space-y-6">
     <header>
-      <h1 className="text-2xl font-bold text-slate-900">O que tem indicador</h1>
+      <h1 className={TITULO_PAGINA}>O que tem indicador</h1>
       <p className="mt-1 max-w-3xl text-base text-slate-700">O que já dá para medir em cada serviço, e onde ainda não há número nenhum.</p>
     </header>
 
@@ -197,7 +198,7 @@ const Indicadores: React.FC = () => {
     </section>
 
     <section
-      className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+      className="overflow-hidden rounded-xl novo:rounded-2xl border border-slate-200 bg-white"
       aria-labelledby="servico-por-servico"
     >
       <div className="p-5">
@@ -271,6 +272,9 @@ const ItemCatalogo: React.FC<{ ficha: Ficha }> = ({ ficha }) => {
         <span className="text-slate-600">Quanto tempo leva: </span>
         <Prazo ficha={ficha} />
       </p>
+      {AVISOS[ficha.id] && (
+        <p className="max-w-3xl text-sm font-semibold text-orange-800">{AVISOS[ficha.id]}</p>
+      )}
       {observado && (
         <p className="flex flex-wrap items-center gap-x-3 text-sm text-slate-800">
           <span>Em observação. {NOME_LEITURA[observado.leitura]}.</span>
@@ -394,10 +398,10 @@ const Catalogo: React.FC<{ grupoInicial?: GrupoNaRota }> = ({ grupoInicial = '' 
   return (
     <div className="space-y-6">
       <header>
-      <h1 className="text-2xl font-bold text-slate-900">Catálogo de serviços</h1>
+      <h1 className={TITULO_PAGINA}>Catálogo de serviços</h1>
       <p className="mt-1 max-w-3xl text-base text-slate-700">Tudo o que a Prefeitura diz oferecer na Carta de Serviços, e quanto tempo diz que leva.</p>
     </header>
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <section className="overflow-hidden rounded-xl novo:rounded-2xl border border-slate-200 bg-white">
         <div className="space-y-3.5 p-5">
           <label className="block text-sm font-semibold text-slate-900">
             Buscar serviço
@@ -473,7 +477,7 @@ const Catalogo: React.FC<{ grupoInicial?: GrupoNaRota }> = ({ grupoInicial = '' 
 
 /** Carta de Serviços: o catálogo com busca e o que já se mede em cada serviço. */
 export const CidadaoCartaView: React.FC<{
-  aba: Exclude<AbaCidadao, 'percepcao'>;
+  aba: Exclude<AbaCidadao, 'percepcao' | 'jornadas'>;
   grupo?: GrupoNaRota;
 }> = ({ aba, grupo }) => (
   <SoJoinville>{aba === 'catalogo' ? <Catalogo grupoInicial={grupo} /> : <Indicadores />}</SoJoinville>

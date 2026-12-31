@@ -196,10 +196,10 @@ O UX Pilot só tem quatro telas. Estas seguem as mesmas regras, sem mudar conte�
 
 - **Gestão:** Pastas e metas (três abas), página da Pasta, página da meta, formulário de meta e Colegiado.
 - **Arrecadação:** Oportunidades e a página de cada caso.
-- **Cidadão:** lista de serviços e a página de cada serviço.
+- **Cidadão:** todas as telas do módulo: lista e página de cada serviço, O que tem indicador, Catálogo, Jornadas e Percepção da população. Em Jornadas, a abertura marinho traz o achado, cada caminho é um cartão e a etiqueta "hipótese" marca o que ninguém confirmou.
 
 Peças comuns, em `components/prefeita/estilos.ts`: `TITULO_PAGINA`, `ABERTURA` (faixa marinho, uma por tela, para o que vem primeiro), `FAIXA_ABAS` e `classeAba`. Abas dentro de uma aba são pílulas, como os filtros.
 
 - Peça usada também em tela antiga muda só com a variante `novo:` (vale dentro de `.visual-novo`).
 - Botão que chama a IA é contornado em petróleo; o que grava é cheio. Texto da IA leva `SeloRascunho`.
-- **Ainda no visual antigo:** as outras partes da Arrecadação, Ouvidoria, Percepção da população, Catálogo, O que tem indicador, *Consultar* e *Sobre os dados*.
+- **Ainda no visual antigo:** as outras partes da Arrecadação, Ouvidoria, *Consultar* e *Sobre os dados*.

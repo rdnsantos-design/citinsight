@@ -29,6 +29,7 @@ const ENDERECOS: [string, Rota][] = [
   ['/arrecadacao/casos/iss', { secao: 'arrecadacao', caso: 'iss' }],
   ['/cidadao', { secao: 'cidadao' }],
   ['/cidadao/indicadores', { secao: 'cidadao', aba: 'indicadores' }],
+  ['/cidadao/jornadas', { secao: 'cidadao', aba: 'jornadas' }],
   ['/cidadao/catalogo', { secao: 'cidadao', aba: 'catalogo' }],
   ['/cidadao/catalogo?grupo=nucleo', { secao: 'cidadao', aba: 'catalogo', grupo: 'nucleo' }],
   ['/cidadao/servicos/obter-vacinas', { secao: 'cidadao', ficha: 'obter-vacinas' }],
@@ -68,8 +69,8 @@ test.each([
 
 test('o visual novo vale só nas telas já trocadas', () => {
   const novo = (endereco: string) => temVisualNovo(lerEndereco(endereco)!, true);
-  for (const e of ['/', '/implantacao', '/acompanhamento', '/pastas', '/pastas/SES', '/metas', '/colegiado', '/arrecadacao', '/arrecadacao/casos/divida_ativa', '/cidadao', '/cidadao/servicos/posto-de-saude'])
+  for (const e of ['/', '/implantacao', '/acompanhamento', '/pastas', '/pastas/SES', '/metas', '/colegiado', '/arrecadacao', '/arrecadacao/casos/divida_ativa', '/cidadao', '/cidadao/catalogo', '/cidadao/jornadas', '/cidadao/percepcao', '/cidadao/servicos/posto-de-saude'])
     expect(novo(e), e).toBe(true);
-  for (const e of ['/indices/clp-2026', '/ouvidoria', '/cidadao/percepcao', '/eleicoes', '/status-do-banco'])
+  for (const e of ['/indices/clp-2026', '/ouvidoria', '/eleicoes', '/status-do-banco'])
     expect(novo(e), e).toBe(false);
 });
