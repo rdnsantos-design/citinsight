@@ -118,7 +118,7 @@ MAX_FICHAS_POR_PERGUNTA = 4
 CORTE_RELATIVO = 0.35
 _PESO_DESTAQUE = 3
 _PALAVRAS_VAZIAS = frozenset(
-    "ainda algum alguma antes aos aqui cada com como das depois dos ela ele eles entre era essa "
+    "ainda algum alguma antes aos aqui bom cada com como das depois dia dos ela ele eles entre era essa "
     "esse esta estao este estou fazer foi fez hoje isso joinville mais maior mas menos mesmo muito nas nos nossa "
     "nossas nosso nossos onde para pasta pela pelo pelos por porque posso pode podemos quais qual "
     "quando quanta quantas quanto quantos que quem sao sem ser seu seus sobre sua suas tem temos "
