@@ -18,6 +18,7 @@ palavras: morte de bebês, óbito, menores de 1 ano, recém-nascido, nascidos vi
 - A meta de 2024 era ficar abaixo de 8 ([Relatório de Gestão 2024](https://www.joinville.sc.gov.br/wp-content/uploads/2025/05/Relatorio-de-Gestao-em-Saude-do-Municipio-de-Joinville-2024.pdf), p. 36).
 
 ## Outra medição
+- Em 2025, pelos registros de cartório: 7,67 por mil nascidos vivos, 5º lugar entre 33 cidades de 500 mil a 1 milhão de habitantes ([IBGE, Registro Civil](https://sidra.ibge.gov.br/tabela/2654), com conta do CitInsight). A base é outra: não comparar com os 8,5 de 2024.
 - 2º quadrimestre de 2025: 5,9, contra 8,2 no mesmo período de 2024 e meta de 8 ([prestação de contas](https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Apresentacao-Prestacao-de-Contas-Saude-Municipio-de-Joinville-2o-quadrimestre-2025.pdf)).
 
 ## Leitura para Joinville

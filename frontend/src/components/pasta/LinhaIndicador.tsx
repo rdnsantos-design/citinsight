@@ -1,5 +1,5 @@
 import React from 'react';
-import { valorComUnidade, valorCurto, type IndicadorDaTela } from '../../utils/resumoPasta';
+import { numeroAnterior, valorComUnidade, valorCurto, type IndicadorDaTela } from '../../utils/resumoPasta';
 
 const PILULA = 'inline-block rounded px-2.5 py-1 text-sm font-semibold whitespace-nowrap';
 
@@ -26,6 +26,7 @@ export const LinhaIndicador: React.FC<{ indicador: IndicadorDaTela }> = ({ indic
         </span>
         <span className="block mt-0.5 text-sm text-slate-600 leading-relaxed tabular-nums">
           {valorComUnidade(indicador.valor, unidade)}, em {indicador.ano}.
+          {indicador.medido?.anterior && ` ${numeroAnterior(indicador.medido.anterior, unidade)}`}
           {typeof comparado?.mediana === 'number' &&
             !congelado &&
             ` Na cidade do meio, ${valorCurto(comparado.mediana, unidade)}.`}

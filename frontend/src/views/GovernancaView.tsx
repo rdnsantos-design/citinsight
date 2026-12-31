@@ -606,16 +606,16 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
               </div>
 
               {/* Card de Destaque: Cegueira Operacional (15 Pastas fora do escopo FEPESE) */}
-              <div className="xl:col-span-5 bg-rose-50/40 border border-rose-200 rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div className="xl:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
                 <div className="space-y-3">
                   <div className="flex items-start gap-2.5">
-                    <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-sm font-semibold text-rose-950">
-                        Sem painel de acompanhamento ({PANORAMA_FEPESE_REAL.pastasForaEscopo} Pastas fora
+                      <h3 className="text-sm font-semibold text-slate-900">
+                        Falta o indicador do dia a dia ({PANORAMA_FEPESE_REAL.pastasForaEscopo} Pastas fora
                         do escopo FEPESE)
                       </h3>
-                      <p className="text-[11px] text-rose-900/80 mt-0.5">
+                      <p className="text-[11px] text-slate-600 mt-0.5">
                         Áreas críticas nos índices oficiais (IPS, CSC, IEGM e IDGM) sem perguntas
                         operacionais ou sem indicadores de resultado no escopo atual da FEPESE.
                       </p>
@@ -629,7 +629,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                         className={`rounded-lg border p-3 ${
                           item.destaqueSitec
                             ? 'bg-teal-50/80 border-teal-300'
-                            : 'bg-white border-rose-200/80'
+                            : 'bg-white border-slate-200'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -644,7 +644,7 @@ export const GovernancaView: React.FC<GovernancaViewProps> = ({
                             className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
                               item.destaqueSitec
                                 ? 'bg-white border-teal-300 text-teal-800'
-                                : 'bg-rose-50 border-rose-200 text-rose-800'
+                                : 'bg-slate-100 border-slate-300 text-slate-700'
                             }`}
                           >
                             {item.statusTag}

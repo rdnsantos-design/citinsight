@@ -32,7 +32,7 @@ import { buscarAoConectar } from '../utils/buscarAoConectar';
 import {
   COR_SITUACAO_PASTA,
   REGRA_SEMAFORO,
-  ROTULO_SITUACAO_PASTA,
+  rotuloDaPasta,
   carregarLeituraPastas,
 } from '../utils/leituraPasta';
 import {
@@ -235,7 +235,7 @@ export const PastaDetailView: React.FC<PastaDetailViewProps> = ({
               title={REGRA_SEMAFORO}
               className={`rounded-md px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${COR_SITUACAO_PASTA[leitura.semaforo_status].fundo} ${COR_SITUACAO_PASTA[leitura.semaforo_status].texto}`}
             >
-              {ROTULO_SITUACAO_PASTA[leitura.semaforo_status]}
+              {rotuloDaPasta(leitura)}
             </span>
           )}
         </div>

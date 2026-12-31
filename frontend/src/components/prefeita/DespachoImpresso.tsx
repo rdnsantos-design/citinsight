@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ApiPrefeitaSemaforoPasta } from '../../services/api';
 import { formatarEsforcoAlvo } from '../../utils/benchmarkStats';
-import { COR_TEXTO_SEMAFORO, ROTULO_SITUACAO_PASTA } from '../../utils/leituraPasta';
+import { COR_TEXTO_SEMAFORO, rotuloDaPasta } from '../../utils/leituraPasta';
 import { ROTULO_STATUS } from '../metas/CicloMeta';
 
 function formatarValor(valor: number | null, unidade: string): string {
@@ -61,7 +61,7 @@ export const DespachoImpresso: React.FC<{
                 ) : (
                   <>
                     <p className={`text-sm ${COR_TEXTO_SEMAFORO[pasta.semaforo_status]}`}>
-                      {ROTULO_SITUACAO_PASTA[pasta.semaforo_status]}
+                      {rotuloDaPasta(pasta)}
                     </p>
                     <p className="text-[11px] text-slate-600 max-w-[200px]">
                       {pasta.semaforo_motivos.join(' · ')}

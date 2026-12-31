@@ -98,7 +98,7 @@ test('Pasta sem dado fica neutra, com o motivo, e toda Pasta abre a página dela
       onSelectPasta={abrir}
       pastas={[
         pasta('GAP', 'SEM_DADOS'),
-        pasta('SEPROT', 'SEM_DADOS', [{ desatualizado: true, ano_competencia: 2022, valor_base: 8 }]),
+        pasta('SEPROT', 'SEM_DADOS', [{ nome: 'Área de risco', desatualizado: true, ano_competencia: 2022, valor_base: 8 }]),
         pasta('SES', 'VERMELHO', [
           { ano_competencia: 2024, valor_base: 1 },
           { ano_competencia: 2025, valor_base: 2 },
@@ -108,9 +108,9 @@ test('Pasta sem dado fica neutra, com o motivo, e toda Pasta abre a página dela
     />
   );
   expect(screen.getByRole('button', { name: /^SES/ }).textContent).toContain('Dados de 2024 a 2025');
-  expect(screen.getByRole('button', { name: /^GAP/ }).textContent).toContain('Sem dadoSem indicador para comparar');
+  expect(screen.getByRole('button', { name: /^GAP/ }).textContent).toContain('GabineteNão é medido por indicador');
   const seprot = screen.getByRole('button', { name: /^SEPROT/ });
-  expect(seprot.textContent).toContain('O número é de 2022');
+  expect(seprot.textContent).toContain('o número é de 2022');
   expect(seprot.className).not.toMatch(/rose|emerald/);
   fireEvent.click(seprot);
   expect(abrir).toHaveBeenCalledWith('SEPROT');

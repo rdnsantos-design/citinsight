@@ -47,6 +47,10 @@
     "unidade": "visitas",
     "valor": 86240,
     "ano": "2025",
+    "anterior": {
+      "valor": 62988,
+      "ano": "2024"
+    },
     "fonte": "Prefeitura de Joinville, Observatório do Turismo, soma de sete museus e espaços de memória",
     "ficha": "SECULT-01",
     "comparacao": null,
@@ -87,6 +91,10 @@
     "unidade": "%",
     "valor": 63.75,
     "ano": "2025",
+    "anterior": {
+      "valor": 64.27,
+      "ano": "2024"
+    },
     "fonte": "Sindicato dos hotéis (SIHRBES), no Observatório do Turismo da Prefeitura de Joinville",
     "ficha": "SECULT-11",
     "comparacao": null,

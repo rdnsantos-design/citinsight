@@ -2877,10 +2877,10 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "IDEB - Ensino fundamental anos iniciais",
-    "valor": 6.9,
+    "nome": "anos iniciais, rede municipal",
+    "valor": 7.1,
     "unidade": "nota de 0 a 10",
-    "ano": "2023",
+    "ano": "2025",
     "posicao": 1,
     "total": 33
    },
@@ -3518,11 +3518,11 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "% de resíduos sólidos urbanos reciclados",
-    "valor": 5.37,
+    "nome": "Lixo reciclado ou compostado",
+    "valor": 5.97,
     "unidade": "%",
-    "ano": "2024",
-    "posicao": 5,
+    "ano": "2025",
+    "posicao": 4,
     "total": 33
    },
    "situacao": "SEM_OPERACIONAL",
@@ -4450,11 +4450,11 @@
    "municipal": false,
    "congelado": false,
    "medida": {
-    "nome": "Abandono no Ensino Médio",
-    "valor": 4.46,
+    "nome": "Abandono no ensino médio",
+    "valor": 3.2,
     "unidade": "%",
-    "ano": "edição 2026",
-    "posicao": 26,
+    "ano": "2025",
+    "posicao": 25,
     "total": 33
    },
    "situacao": "SEM_OPERACIONAL",
@@ -4852,12 +4852,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-Amb — Meio Ambiente",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.59,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 6,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "SEM_OPERACIONAL",
    "mede": [],
@@ -4877,12 +4878,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-Plan — Planejamento",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.4,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 68,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "SEM_OPERACIONAL",
    "mede": [],
@@ -4927,12 +4929,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-Educ — Educação",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.52,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 113,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "DEFINIDO",
    "mede": [],
@@ -4957,12 +4960,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-Fiscal — Gestão Fiscal",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.65,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 152,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "DEFINIDO",
    "mede": [],
@@ -5012,12 +5016,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "Despesas com infraestrutura de águas pluviais (% orçamento)",
-    "valor": null,
+    "nome": "Drenagem: parte da despesa do município",
+    "valor": 0.56,
     "unidade": "%",
-    "ano": "2024",
-    "posicao": null,
-    "total": null
+    "ano": "2025",
+    "grupo": "cidades do mesmo porte, de quem gasta mais para quem gasta menos",
+    "posicao": 13,
+    "total": 33
    },
    "situacao": "DEFINIDO",
    "mede": [],
@@ -5181,12 +5186,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-Cidade — Proteção dos Cidadãos (Defesa Civil)",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.67,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 13,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "PRONTO",
    "mede": [],
@@ -5212,12 +5218,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-Saúde — Saúde",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.55,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 219,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "PRONTO",
    "mede": [],
@@ -5274,12 +5281,13 @@
    "municipal": true,
    "congelado": false,
    "medida": {
-    "nome": "i-GovTI — Governança em Tecnologia da Informação",
-    "valor": null,
-    "unidade": null,
+    "nome": null,
+    "valor": 0.43,
+    "unidade": "nota de 0 a 1",
     "ano": "2024",
-    "posicao": null,
-    "total": null
+    "posicao": 99,
+    "total": 295,
+    "grupo": "cidades de Santa Catarina"
    },
    "situacao": "SEM_OPERACIONAL",
    "mede": [],

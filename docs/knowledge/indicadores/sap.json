@@ -7,6 +7,10 @@
     "unidade": "dias",
     "valor": 56,
     "ano": "2025",
+    "anterior": {
+      "valor": 38,
+      "ano": "2024"
+    },
     "fonte": "Prefeitura de Joinville, lista de editais, com conta do CitInsight sobre 236 pregões",
     "ficha": "SAP-02",
     "comparacao": null,
@@ -62,6 +66,10 @@
     "unidade": "%",
     "valor": 8.5,
     "ano": "2025",
+    "anterior": {
+      "valor": 12.5,
+      "ano": "2024"
+    },
     "fonte": "Prefeitura de Joinville, lista de editais, com conta do CitInsight sobre 260 pregões",
     "ficha": "SAP-03",
     "comparacao": null,
@@ -114,6 +122,10 @@
     "unidade": "na escala de 0 a 1",
     "valor": 0.4,
     "ano": "2024",
+    "anterior": {
+      "valor": 0.34,
+      "ano": "2023"
+    },
     "fonte": "IEGM (i-Plan), TCE-SC e Instituto Rui Barbosa",
     "ficha": "SAP-08",
     "comparacao": null,

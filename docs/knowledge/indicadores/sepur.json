@@ -7,6 +7,10 @@
     "unidade": "km",
     "valor": 278.97,
     "ano": "2024",
+    "anterior": {
+      "valor": 271.76,
+      "ano": "2023"
+    },
     "fonte": "Prefeitura de Joinville, Joinville Cidade em Dados 2025, Tabela 3.9 (SEPUR e DETRANS)",
     "ficha": "SEPUR-03",
     "comparacao": null,

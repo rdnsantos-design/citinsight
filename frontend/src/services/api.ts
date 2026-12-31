@@ -336,6 +336,14 @@ export interface ApiPrefeitaSemaforoPasta {
   total_indicadores_abaixo_alvo: number;
   total_okrs: number;
   total_metas_vencidas: number;
+  /** Números da Pasta sem comparação entre cidades. Ausente em servidor anterior. */
+  numeros_proprios?: Array<{
+    nome: string;
+    valor: number;
+    unidade: string;
+    ano: string;
+    anterior: { valor: number; ano: string } | null;
+  }>;
   total_alavancas: number;
   alavancas_bloqueadas_alto_impacto: number;
   alavancas_backlog_alto_impacto: number;

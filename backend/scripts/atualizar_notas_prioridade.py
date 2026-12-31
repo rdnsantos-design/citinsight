@@ -12,6 +12,8 @@ Depois de rodar, refazer os avisos com `gerar_quedas_prioridade`.
 from __future__ import annotations
 
 import json
+from pathlib import Path
+from statistics import median
 from typing import Any
 
 from backend.scripts.gerar_comparativos import SAIDA_CLP
@@ -20,6 +22,7 @@ from backend.scripts.gerar_quedas_prioridade import JOINVILLE, PROPOSTAS_DIR, RE
 NOTAS = PROPOSTAS_DIR / "2027-notas.json"
 AUTONOMIA = PROPOSTAS_DIR / "2027-autonomia.json"
 EDICAO_CLP = "CLP 2026"
+TELAS = Path(__file__).resolve().parents[2] / "frontend" / "src" / "data"
 # Medida do índice -> a mesma medida no SINISA, um ano mais nova.
 SINISA = {
     "Cobertura da coleta de esgoto": "Esgoto: população atendida pela rede de coleta",
@@ -42,6 +45,35 @@ def _medir(cidades: list[dict[str, Any]], item: dict[str, Any]) -> dict[str, Any
         "posicao": 1 + sum(sentido * v > sentido * nosso for v in valores.values()),
         "totalCidades": len(valores),
     }
+
+
+def _medianas() -> dict[str, list[tuple[float, float]]]:
+    """Por nome da medida: o valor de Joinville e o da cidade do meio, em cada fonte que publica os dois."""
+    pares: dict[str, list[tuple[float, float]]] = {}
+    for arquivo in (SAIDA_CLP, TELAS / "csc2026Comparativo.json", RECENTES):
+        dados = json.loads(arquivo.read_text(encoding="utf-8"))
+        for item in dados["indicadores"]:
+            valores = {c["ibge"]: v for c, v in zip(dados["cidades"], item["valores"]) if c["mesmoPorte"]}
+            comparaveis = [v for v in valores.values() if v is not None]
+            if valores.get(JOINVILLE) is not None and not item.get("naoComparavel"):
+                pares.setdefault(item["nome"], []).append((valores[JOINVILLE], median(comparaveis)))
+    ips = json.loads((TELAS / "planilhasIndicesSnapshot.json").read_text(encoding="utf-8"))["ips"]
+    for item in ips["resumos_por_ano"]["2026"]["indicadores"]:
+        if item.get("mediana_porte_500k_1m") is not None and item["valor_atual"] is not None:
+            pares.setdefault(item["nome"], []).append((item["valor_atual"], item["mediana_porte_500k_1m"]))
+    return pares
+
+
+def _do_meio(assunto: dict[str, Any], medianas: dict[str, list[tuple[float, float]]]) -> float | None:
+    """Só vale a mediana da mesma medida, conferida pelo valor de Joinville. Sem isso, null."""
+    if assunto["valor"] is None or assunto["posicao"] is None:
+        return None
+    nomes = {assunto["medidaMostrada"], SINISA.get(assunto["medidaMostrada"], "")}
+    for nome in nomes:
+        for nosso, meio in medianas.get(nome, []):
+            if abs(nosso - assunto["valor"]) <= 0.006:
+                return round(meio, 4)
+    return None
 
 
 def _distancia(medida: dict[str, Any]) -> float:
@@ -96,6 +128,9 @@ def atualizar(dados: dict[str, Any]) -> dict[str, Any]:
     for a in dados["assuntos"]:
         tem_lugar = a["nota"] is not None and a["municipal"]
         a["posicaoGeral"] = 1 + sum(n > a["nota"] for n in na_ordem) if tem_lugar else None
+    medianas = _medianas()
+    for a in dados["assuntos"]:
+        a["mediana"] = _do_meio(a, medianas)
     return dados
 
 

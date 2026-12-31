@@ -97,7 +97,7 @@ export const DetalheIndicador: React.FC<{
               </p>
             ) : (
               <p className="text-xs font-mono text-slate-500 leading-snug">
-                Sem comparação com outras cidades
+                Esta fonte não traz o indicador nas outras cidades
               </p>
             )}
           </div>
@@ -153,13 +153,13 @@ export const DetalheIndicador: React.FC<{
               ? 'border-emerald-200 bg-emerald-50/50'
               : item.status === 'BACKLOG_FEPESE'
                 ? 'border-amber-200 bg-amber-50/50'
-                : 'border-rose-200 bg-rose-50/45'
+                : 'border-slate-200 bg-slate-50'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-semibold text-slate-900 inline-flex items-center gap-1.5">
               {item.status === 'INEXISTENTE' && (
-                <EyeOff className="w-3.5 h-3.5 text-rose-700" />
+                <EyeOff className="w-3.5 h-3.5 text-slate-500" />
               )}
               Painel da FEPESE (Joinville 360)
             </span>
@@ -177,12 +177,12 @@ export const DetalheIndicador: React.FC<{
                 ? 'Painel entregue'
                 : item.status === 'BACKLOG_FEPESE'
                   ? 'Em fila FEPESE'
-                  : 'Sem painel de acompanhamento'}
+                  : 'Falta o indicador do dia a dia'}
             </span>
           </div>
           <p className="text-xs text-slate-700 leading-relaxed">
             {item.status === 'INEXISTENTE'
-              ? `${item.notaCobertura}.`
+              ? `O que falta aqui é um número mensal da equipe, não o do índice, que está acima. ${item.notaCobertura}`
               : item.notaCobertura}
           </p>
         </div>

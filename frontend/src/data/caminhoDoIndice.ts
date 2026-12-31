@@ -32,6 +32,8 @@ export interface AssuntoDoIndice {
     ano: string | null;
     posicao: number | null;
     total: number | null;
+    /** Com quem se compara, quando não são as cidades do mesmo porte. */
+    grupo?: string;
   };
   situacao: SituacaoAssunto;
   /** Perguntas que medem o próprio assunto; as outras só ajudam a mover o resultado. */
