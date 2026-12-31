@@ -102,6 +102,8 @@ export interface IndicadorParaProposta {
   valor: number;
   ano: string;
   sentido?: 'maior_melhor' | 'menor_melhor';
+  /** O mesmo número no ano ou na edição anterior, só quando a conta é a mesma. */
+  anterior?: { valor: number; ano: string } | null;
   /** Meta publicada para este número. */
   meta?: { texto: string; valor: number } | null;
   fonte: string;
@@ -257,6 +259,8 @@ export interface NotaPrioridade {
   posicao: number | null;
   totalCidades: number | null;
   /** Nome da medida de `medido` e `posicao`. */
+  /** Cidade do meio na medida de `medido`. Ausente em servidor anterior. */
+  meio?: number | null;
   medidaMostrada: string | null;
   observacao: string | null;
   /** Medição velha demais para o tema vir marcado. */

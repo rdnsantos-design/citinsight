@@ -28,7 +28,9 @@ export function fraseDoTema({ indicador, nota }: CandidataPrioridade): string | 
     }`;
   }
   if (nota?.medido == null) return null;
-  return `${comUnidade(nota.medido, nota.unidade)}${nota.ano ? `, ${/^edição/i.test(nota.ano) ? 'na' : 'em'} ${nota.ano}` : ''}.`;
+  const quando = nota.ano ? `, ${/^edição/i.test(nota.ano) ? 'na' : 'em'} ${nota.ano}` : '';
+  const meio = nota.meio == null ? '' : ` Na cidade do meio, ${comUnidade(nota.meio, nota.unidade === '%' ? '%' : null)}.`;
+  return `${comUnidade(nota.medido, nota.unidade)}${quando}.${meio}`;
 }
 
 export interface NumerosDoTema {
@@ -57,7 +59,7 @@ export function numerosDoTema({ indicador, nota }: CandidataPrioridade): Numeros
     };
   }
   if (nota?.medido == null) return null;
-  return { valor: nota.medido, unidade: nota.unidade, ano: nota.ano, meio: null, medida: null };
+  return { valor: nota.medido, unidade: nota.unidade, ano: nota.ano, meio: nota.meio ?? null, medida: null };
 }
 
 export function posicaoDoTema({ indicador, nota }: CandidataPrioridade): {

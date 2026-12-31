@@ -7,6 +7,10 @@
     "unidade": "reais a cada 100 pagos",
     "valor": 162.6,
     "ano": "2025",
+    "anterior": {
+      "valor": 149.6,
+      "ano": "edição anterior"
+    },
     "fonte": "Ministério da Previdência Social, Índice de Situação Previdenciária 2026, publicado em 17 de dezembro de 2026, com as contas de 2025",
     "ficha": "IPREVILLE-04",
     "comparacao": null,
@@ -42,6 +46,10 @@
     "unidade": "reais a cada 100 pagos",
     "valor": 119.3,
     "ano": "2025",
+    "anterior": {
+      "valor": 60.6,
+      "ano": "edição anterior"
+    },
     "fonte": "Ministério da Previdência Social, Índice de Situação Previdenciária 2026, publicado em 17 de dezembro de 2026, com as contas de 2025",
     "ficha": "IPREVILLE-04",
     "comparacao": null,

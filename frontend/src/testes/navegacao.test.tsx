@@ -112,7 +112,7 @@ test('a lista de Pastas filtra por situação e abre a página da Pasta', async 
   // Aqui o servidor respondeu: sem resposta, a lista não tem situação para filtrar.
   vi.spyOn(leitura, 'carregarLeituraPastas').mockResolvedValue(buildPrefeitaOverviewLocalFallback());
   abrir('/pastas');
-  fireEvent.click(await screen.findByRole('button', { name: /^Sem número atual/ }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Sem comparação/ }));
   fireEvent.click(await screen.findByRole('button', { name: /^SECOM,/ }));
   expect(window.location.pathname).toBe('/pastas/SECOM');
 });

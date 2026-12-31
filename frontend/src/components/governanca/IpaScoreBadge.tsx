@@ -25,8 +25,8 @@ export const IpaScoreBadge: React.FC<IpaScoreBadgeProps> = ({
 
   const texto = ehCegueira
     ? importanciaValida
-      ? `Y: ${Math.round(importancia!)} · X: n/d · Sem painel`
-      : 'X: n/d · Sem painel'
+      ? `Y: ${Math.round(importancia!)} · X: n/d · Sem medição`
+      : 'X: n/d · Sem medição'
     : `Y: ${importanciaValida ? Math.round(importancia!) : 'n/d'} · X: ${Math.round(
         desempenho!
       )} · ${quadrante}`;
@@ -40,7 +40,7 @@ export const IpaScoreBadge: React.FC<IpaScoreBadgeProps> = ({
         : 'border-slate-200 bg-slate-50 text-slate-700';
 
   const tituloPadrao = ehCegueira
-    ? 'Importância e desempenho: sem dado de desempenho (X: n/d · Sem painel de acompanhamento)'
+    ? 'Importância e desempenho: sem dado de desempenho (X: n/d)'
     : `Importância e desempenho · Eixo Y (Importância): ${
         importanciaValida ? Math.round(importancia!) : 'n/d'
       } · Eixo X (Desempenho): ${Math.round(desempenho!)} · Quadrante ${quadrante}`;

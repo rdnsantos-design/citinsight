@@ -167,7 +167,7 @@ const Linha: React.FC<{
   onAbrir: () => void;
   onCriarMeta: () => void;
 }> = ({ item, meta, aberta, onAbrir, onCriarMeta }) => {
-  const { nome, valor, unidade, ano, posicao, total } = item.medida;
+  const { nome, valor, unidade, ano, posicao, total, grupo } = item.medida;
   const seta = <ArrowRight className="hidden md:block w-5 h-5 mt-0.5 text-teal-700" aria-hidden="true" />;
   return (
     <li className="px-5 py-4 border-t border-slate-200">
@@ -183,11 +183,11 @@ const Linha: React.FC<{
               <strong className={`text-lg ${posicao / total > 0.6 ? 'text-rose-700' : 'text-slate-900'}`}>
                 {posicao}º
               </strong>{' '}
-              de {total} cidades do mesmo porte
+              de {total} {grupo ?? 'cidades do mesmo porte'}
             </p>
           )}
           <p>
-            {valor === null ? 'Sem número comparável' : `${comUnidade(valor, unidade)}, ${ano}`}
+            {valor === null ? 'A fonte não publica o número de Joinville' : `${comUnidade(valor, unidade)}, ${ano}`}
             {valor !== null && nome && nome !== item.assunto && ` (${nome})`}
           </p>
           <p>Medido por {listar(item.indices)}</p>

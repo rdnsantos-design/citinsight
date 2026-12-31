@@ -81,7 +81,8 @@
      "fonte": "SINISA 2026 (Ministério das Cidades)"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 93.19
   },
   {
    "assunto": "% da população exposta a alto risco de ameaças naturais",
@@ -111,7 +112,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência. Só 19 das 33 cidades têm dado.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 1.3558
   },
   {
    "assunto": "População em situação de rua",
@@ -141,7 +143,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Usa só o Cadastro Único de 2025. A medida do CSC, de 2021, saiu da conta em 28/12/2026.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 82.05
   },
   {
    "assunto": "Domicílios com Pisos Adequados",
@@ -171,7 +174,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "96,9% das famílias do Cadastro Único já têm piso adequado: resta um grupo pequeno. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 98.36
   },
   {
    "assunto": "Abastecimento de água",
@@ -247,7 +251,8 @@
      "fonte": "CSC 2026 / SINISA (Indicador IGR0001)"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 97.57
   },
   {
    "assunto": "Transparência municipal",
@@ -289,7 +294,8 @@
      "fonte": "CLP 2026 / Radar Nacional da Transparência Pública"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 77.57
   },
   {
    "assunto": "Domicílios com Iluminação Elétrica Adequada",
@@ -319,7 +325,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / ANEEL",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 79.94
   },
   {
    "assunto": "Suicídios",
@@ -350,7 +357,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 5.98
   },
   {
    "assunto": "Obesidade",
@@ -380,7 +388,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 28.5
   },
   {
    "assunto": "Tempo para abrir empresa",
@@ -433,7 +442,8 @@
      "fonte": "CSC 2026 / Mapa de Empresas"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 1.0417
   },
   {
    "assunto": "Praças e Parques em Áreas Urbanas",
@@ -463,7 +473,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 2.37
   },
   {
    "assunto": "Crescimento do emprego formal",
@@ -516,7 +527,8 @@
      "fonte": "CSC 2026 / CAGED"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 2.209
   },
   {
    "assunto": "Mortes no trânsito",
@@ -581,7 +593,8 @@
      "fonte": "CSC 2026 / DataSUS (SIM)"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 14.25
   },
   {
    "assunto": "Cobertura vacinal",
@@ -645,7 +658,8 @@
      "fonte": "CSC 2026 / Ministério da Saúde (SI-PNI)"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 83.4573
   },
   {
    "assunto": "Crescimento da renda média do trabalho formal",
@@ -687,7 +701,8 @@
      "fonte": "CLP 2026 / RAIS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 5.0485
   },
   {
    "assunto": "Cobertura de Internet Móvel (4G/5G)",
@@ -717,7 +732,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
    "observacao": "99,3% já têm cobertura. A posição é baixa, mas a diferença para a cidade do meio é menor que 3%.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 99.95
   },
   {
    "assunto": "Homicídios",
@@ -782,7 +798,8 @@
      "fonte": "CSC 2026 / IPEA / Atlas da Violência"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 22.99
   },
   {
    "assunto": "% de área da cidade sob zona branca / ponto morto",
@@ -812,7 +829,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 1.4579
   },
   {
    "assunto": "Alunos em tempo integral - Ensino fundamental",
@@ -854,7 +872,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 6.8701
   },
   {
    "assunto": "Tratamento de esgoto",
@@ -908,7 +927,8 @@
      "fonte": "CSC 2026 / SINISA"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 58.37
   },
   {
    "assunto": "Feminicídios e assassinatos de mulheres",
@@ -939,7 +959,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC / PMSC / Polícia Civil)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 1.2254
   },
   {
    "assunto": "Assassinatos de jovens",
@@ -992,7 +1013,8 @@
      "fonte": "CLP 2026 / Datasus"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 47.35
   },
   {
    "assunto": "Desmatamento",
@@ -1056,7 +1078,8 @@
      "fonte": "CLP 2026 / MapBiomas"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 46.51
   },
   {
    "assunto": "Leitos hospitalares por 100 mil habitantes",
@@ -1086,7 +1109,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "SUS Estadual (SES-SC) / Rede Privada",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 274.0851
   },
   {
    "assunto": "Equipe de enfermagem e obstetrícia por 100 mil hab.",
@@ -1116,7 +1140,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "SUS Estadual (SES-SC) / Rede Privada",
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 242.2025
   },
   {
    "assunto": "Taxa bruta de matrícula - Ensino superior",
@@ -1158,7 +1183,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 63.728
   },
   {
    "assunto": "Focos de Calor",
@@ -1188,7 +1214,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Corpo de Bombeiros Militar (CBMSC) / INPE",
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 8.26
   },
   {
    "assunto": "Vagas em creche e pré-escola",
@@ -1243,7 +1270,8 @@
      "fonte": "CSC 2026 / Censo Escolar INEP"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 48.5983
   },
   {
    "assunto": "% da população em domicílios em risco de insegurança alimentar",
@@ -1273,7 +1301,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 5.0
   },
   {
    "assunto": "Mortalidade materna",
@@ -1315,7 +1344,8 @@
      "fonte": "CLP 2026 / Datasus"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 48.6003
   },
   {
    "assunto": "Acesso à Cultura, Lazer e Esporte",
@@ -1345,7 +1375,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 10.0
   },
   {
    "assunto": "Acessos de telefonia móvel - 4G",
@@ -1387,7 +1418,8 @@
      "fonte": "CLP 2026 / ANATEL"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 58.9802
   },
   {
    "assunto": "Mortalidade por doenças crônicas",
@@ -1418,7 +1450,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 398.69
   },
   {
    "assunto": "Despesa com pessoal",
@@ -1460,7 +1493,8 @@
      "fonte": "CLP 2026 / Siconfi"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 46.08
   },
   {
    "assunto": "Médicos por 100 mil habitantes",
@@ -1490,7 +1524,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "SUS Estadual (SES-SC) / Rede Privada",
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 413.5925
   },
   {
    "assunto": "Matrícula na idade escolar",
@@ -1554,7 +1589,8 @@
      "fonte": "CSC 2026 / Censo Escolar INEP"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 95.2314
   },
   {
    "assunto": "Coleta de lixo domiciliar",
@@ -1619,7 +1655,8 @@
      "fonte": "CSC 2026 / SINISA (Indicador IRS0001)"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 92.55
   },
   {
    "assunto": "Acessos de telefonia móvel",
@@ -1683,7 +1720,8 @@
      "fonte": "CSC 2026 / Anatel"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 112.2683
   },
   {
    "assunto": "Mortalidade de crianças até 5 anos",
@@ -1748,7 +1786,8 @@
      "fonte": "CSC 2026 / DataSUS (SIM / SINASC)"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 14.8541
   },
   {
    "assunto": "% da força de trabalho em educação, pesquisa e desenvolvimento",
@@ -1778,7 +1817,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "MEC / Instituições de Ensino Superior e Setor Privado",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 6.022
   },
   {
    "assunto": "Acesso a Programas de Direitos Humanos",
@@ -1808,7 +1848,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 8.0
   },
   {
    "assunto": "Mortalidade Ajustada por Condições Sensíveis à Atenção Primária",
@@ -1838,7 +1879,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 129.48
   },
   {
    "assunto": "Perdas históricas por desastres como % do produto da cidade",
@@ -1868,7 +1910,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 0.0193
   },
   {
    "assunto": "% de domicílios cobertos por sinal 5G",
@@ -1898,7 +1941,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 98.1827
   },
   {
    "assunto": "Índice de Vulnerabilidade Climática dos Municípios (IVCM)",
@@ -1928,7 +1972,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 8.01
   },
   {
    "assunto": "Acessos de banda larga - Fibra ótica",
@@ -1970,7 +2015,8 @@
      "fonte": "CLP 2026 / ANATEL"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 75.409
   },
   {
    "assunto": "Número de automóveis privados per capita",
@@ -2000,7 +2046,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Detran-SC / Senatran",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 0.6188
   },
   {
    "assunto": "Hospitalizações por Condições Sensíveis à Atenção Primária",
@@ -2030,7 +2077,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 706.73
   },
   {
    "assunto": "Desnutrição infantil",
@@ -2083,7 +2131,8 @@
      "fonte": "CLP 2026 / SISVAN"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 3.85
   },
   {
    "assunto": "Acessos de banda larga fixa",
@@ -2147,7 +2196,8 @@
      "fonte": "CSC 2026 / Anatel"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 32.5094
   },
   {
    "assunto": "Renda do trabalho formal",
@@ -2200,7 +2250,8 @@
      "fonte": "CSC 2026 / RAIS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 3361.005
   },
   {
    "assunto": "Áreas recuperadas",
@@ -2242,7 +2293,8 @@
      "fonte": "CLP 2026 / MapBiomas"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": -0.1119
   },
   {
    "assunto": "% de separação entre esgoto e drenagem pluvial",
@@ -2272,7 +2324,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 100.0
   },
   {
    "assunto": "Cobertura da atenção primária",
@@ -2315,7 +2368,8 @@
      "fonte": "CLP 2026 / e-Gestor Atenção Primária à Saúde"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 74.48
   },
   {
    "assunto": "Pré-natal com 7 ou mais consultas",
@@ -2358,7 +2412,8 @@
      "fonte": "CLP 2026 / Datasus"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 76.0707
   },
   {
    "assunto": "Morbidade hospitalar por acidentes nos transportes",
@@ -2400,7 +2455,8 @@
      "fonte": "CLP 2026 / Datasus"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 12.5846
   },
   {
    "assunto": "Áreas verdes urbanas",
@@ -2431,7 +2487,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 1.79
   },
   {
    "assunto": "Alunos em tempo integral - Educação infantil",
@@ -2473,7 +2530,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 33.6969
   },
   {
    "assunto": "Relação estudante/professor no ensino primário",
@@ -2503,7 +2561,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 18.1802
   },
   {
    "assunto": "Escolas com acesso à internet banda larga",
@@ -2533,7 +2592,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 84.4107
   },
   {
    "assunto": "Acessos de banda larga - Alta velocidade",
@@ -2575,7 +2635,8 @@
      "fonte": "CLP 2026 / ANATEL"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 97.0827
   },
   {
    "assunto": "Recursos para pesquisa e desenvolvimento científico",
@@ -2617,7 +2678,8 @@
      "fonte": "CLP 2026 / CNPQ"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 52.6215
   },
   {
    "assunto": "Crianças alfabetizadas ao fim do 2º ano",
@@ -2647,7 +2709,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "CLP, IPS e CSC não medem este assunto, então o peso nos índices é zero. O IGMA mede, mas não entra nesta conta.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 59
   },
   {
    "assunto": "Perdas de água",
@@ -2723,7 +2786,8 @@
      "fonte": "CSC 2026 / SINISA"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 35.95
   },
   {
    "assunto": "Alocação de fundos de reserva para desastres (% orçamento)",
@@ -2753,7 +2817,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.1989
   },
   {
    "assunto": "Consumo doméstico de água per capita (L/hab.dia)",
@@ -2783,7 +2848,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 146.06
   },
   {
    "assunto": "Mortalidade entre 15 e 50 anos",
@@ -2813,7 +2879,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 203.76
   },
   {
    "assunto": "Trabalhadores com ensino superior",
@@ -2866,7 +2933,8 @@
      "fonte": "CLP 2026 / RAIS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 27.3483
   },
   {
    "assunto": "Domicílios com Paredes Adequadas",
@@ -2896,7 +2964,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 84.88
   },
   {
    "assunto": "Ideb do ensino fundamental",
@@ -2973,7 +3042,8 @@
      "fonte": "CSC 2026 / Censo Escolar INEP / Saeb"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 5.6
   },
   {
    "assunto": "% de edifícios públicos acessíveis PcD (escolas)",
@@ -3003,7 +3073,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 43.9854
   },
   {
    "assunto": "Existência de Ações para Direitos de Minorias",
@@ -3033,7 +3104,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 8.0
   },
   {
    "assunto": "Abandono no Ensino Fundamental",
@@ -3063,7 +3135,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.66
   },
   {
    "assunto": "Mortalidade por causas evitáveis",
@@ -3105,7 +3178,8 @@
      "fonte": "CLP 2026 / Datasus"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 154.6428
   },
   {
    "assunto": "População vulnerável",
@@ -3147,7 +3221,8 @@
      "fonte": "CLP 2026 / Ministério da Cidadania"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 35.2681
   },
   {
    "assunto": "Emissões de gases de efeito estufa",
@@ -3211,7 +3286,8 @@
      "fonte": "CSC 2026 / SEEG Municípios"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 1.7857
   },
   {
    "assunto": "% de energia elétrica de sistemas descentralizados (solar/GD)",
@@ -3241,7 +3317,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / ANEEL e Setor Privado",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 2.3821
   },
   {
    "assunto": "Qualidade da informação contábil e fiscal",
@@ -3283,7 +3360,8 @@
      "fonte": "CLP 2026 / Tesouro Nacional"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 93.664
   },
   {
    "assunto": "Mortes por causas indeterminadas",
@@ -3325,7 +3403,8 @@
      "fonte": "CLP 2026 / Datasus"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 29.8122
   },
   {
    "assunto": "% anual da população diretamente afetada por ameaças naturais",
@@ -3355,7 +3434,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 0.0
   },
   {
    "assunto": "Taxa bruta de matrícula - Ensino técnico e profissionalizante",
@@ -3397,7 +3477,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 10.3826
   },
   {
    "assunto": "Consumo final total de energia per capita (GJ/ano)",
@@ -3427,7 +3508,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / ANEEL e Setor Privado",
    "observacao": "CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 32.0528
   },
   {
    "assunto": "Crédito per capita",
@@ -3469,7 +3551,8 @@
      "fonte": "CLP 2026 / Banco Central"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 17205.6
   },
   {
    "assunto": "Dependência fiscal",
@@ -3511,7 +3594,8 @@
      "fonte": "CLP 2026 / Siconfi"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 56.2316
   },
   {
    "assunto": "Investimento público",
@@ -3564,7 +3648,8 @@
      "fonte": "CSC 2026 / Siconfi"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 4.9328
   },
   {
    "assunto": "Gravidez na Adolescência (<19 anos)",
@@ -3594,7 +3679,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 9.88
   },
   {
    "assunto": "Crescimento do número de empresas formais (exceto MEI)",
@@ -3624,7 +3710,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Receita Federal / JUCESC / Setor Privado",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 0.8455
   },
   {
    "assunto": "Média de alunos por turma (9º ano público)",
@@ -3654,7 +3741,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 29.6
   },
   {
    "assunto": "Consumo de Ultraprocessados",
@@ -3684,7 +3772,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 81.17
   },
   {
    "assunto": "Despesas com ativos de serviços urbanos (% orçamento)",
@@ -3714,7 +3803,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 10.3741
   },
   {
    "assunto": "% de veículos registrados de baixa emissão",
@@ -3744,7 +3834,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Detran-SC / Senatran",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 0.9095
   },
   {
    "assunto": "% de resíduos sólidos urbanos reciclados",
@@ -3774,7 +3865,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.87
   },
   {
    "assunto": "Formalidade no mercado de trabalho",
@@ -3816,7 +3908,8 @@
      "fonte": "CLP 2026 / RAIS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 39.9473
   },
   {
    "assunto": "Total da área agrícola urbana (m²/100 mil hab.)",
@@ -3846,7 +3939,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 31.1753
   },
   {
    "assunto": "Qualidade de Internet Móvel",
@@ -3876,7 +3970,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Anatel / Operadoras de Telecomunicações",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 97.74
   },
   {
    "assunto": "Despesas anuais com serviços sociais e comunitários (% orçamento)",
@@ -3906,7 +4001,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 1.9874
   },
   {
    "assunto": "Obesidade na infância",
@@ -3948,7 +4044,8 @@
      "fonte": "CLP 2026 / SISVAN"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 4.99
   },
   {
    "assunto": "Qualificação do servidor",
@@ -3990,7 +4087,8 @@
      "fonte": "CLP 2026 / RAIS"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 65.4114
   },
   {
    "assunto": "% da quantidade total de resíduos plásticos reciclados",
@@ -4020,7 +4118,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "CSC: Estimativa do CSC com a média nacional de geração de plástico; por isso pode passar de 100%.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.0
   },
   {
    "assunto": "Cobertura de floresta natural",
@@ -4062,7 +4161,8 @@
      "fonte": "CLP 2026 / MapBiomas"
     }
    ],
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 22.7228
   },
   {
    "assunto": "Expectativa de Vida",
@@ -4092,7 +4192,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 75.08
   },
   {
    "assunto": "Endividamento",
@@ -4134,7 +4235,8 @@
      "fonte": "CLP 2026 / Siconfi"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 8.95
   },
   {
    "assunto": "PIB per capita",
@@ -4187,7 +4289,8 @@
      "fonte": "CSC 2026 / IBGE"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 10083.3
   },
   {
    "assunto": "Desempenho na gestão de obras públicas (OGU/FGTS)",
@@ -4217,7 +4320,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 3.0
   },
   {
    "assunto": "IFDM — Índice Firjan de Desenvolvimento Municipal",
@@ -4247,7 +4351,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 0.7303
   },
   {
    "assunto": "% do orçamento municipal em ações/tecnologias assistivas PcD",
@@ -4277,7 +4382,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.0
   },
   {
    "assunto": "% do orçamento anual em iniciativas de agricultura urbana",
@@ -4307,7 +4413,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.0027
   },
   {
    "assunto": "Empregos no setor criativo",
@@ -4349,7 +4456,8 @@
      "fonte": "CLP 2026 / RAIS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 1.6806
   },
   {
    "assunto": "Índice de Vulnerabilidade das Famílias do CadÚnico (IVCAD)",
@@ -4379,7 +4487,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo Federal (MDS — Cadastro Único)",
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 0.27
   },
   {
    "assunto": "CAPAG — Capacidade de Pagamento",
@@ -4409,7 +4518,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "CSC: Conversão do CSC: A+ = 100, A = 90, B+ = 80, B = 70, C = 40 e D = 10. Sem nota = sem dado.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 70.0
   },
   {
    "assunto": "Despesas com infraestruturas verde e azul (% orçamento)",
@@ -4439,7 +4549,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.3179
   },
   {
    "assunto": "Atualização Cadastral — Cadastro Único",
@@ -4469,7 +4580,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo Federal (MDS — Cadastro Único)",
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 85.5312
   },
   {
    "assunto": "Custo da função administrativa",
@@ -4511,7 +4623,8 @@
      "fonte": "CLP 2026 / Siconfi"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 9.4337
   },
   {
    "assunto": "Crescimento das empresas de economia criativa",
@@ -4541,7 +4654,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor Privado / Ecossistema Criativo",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 2.7562
   },
   {
    "assunto": "Complexidade econômica",
@@ -4583,7 +4697,8 @@
      "fonte": "CLP 2026 / RAIS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 2.1669
   },
   {
    "assunto": "Crescimento do PIB per capita",
@@ -4625,7 +4740,8 @@
      "fonte": "CLP 2026 / IBGE"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 8.8092
   },
   {
    "assunto": "Áreas permeáveis e drenantes (% da área territorial)",
@@ -4655,7 +4771,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 29.4959
   },
   {
    "assunto": "Coleta de resíduos sólidos municipais per capita (t/hab.)",
@@ -4685,7 +4802,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 0.4344
   },
   {
    "assunto": "% da população com prontuário eletrônico unificado on-line",
@@ -4715,7 +4833,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 72.9647
   },
   {
    "assunto": "Despesas anuais com planejamento e gerenciamento de emergências (% orçamento)",
@@ -4745,7 +4864,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.034
   },
   {
    "assunto": "% de áreas designadas para proteção natural",
@@ -4775,7 +4895,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": 19.174
   },
   {
    "assunto": "Concentração de empregos nos 3 maiores setores",
@@ -4805,7 +4926,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor Privado / Ministério do Trabalho (RAIS/CAGED)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 36.5697
   },
   {
    "assunto": "Dispositivos digitais de aprendizagem por 1.000 estudantes",
@@ -4835,7 +4957,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": null,
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 95.3937
   },
   {
    "assunto": "% da força de trabalho empregada no setor de TIC",
@@ -4865,7 +4988,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Setor Privado / Ministério do Trabalho (RAIS)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 1.9496
   },
   {
    "assunto": "Destinação do lixo",
@@ -4907,7 +5031,8 @@
      "fonte": "CLP 2026 / SINISA"
     }
    ],
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": 0.0
   },
   {
    "assunto": "Evasão no Ensino Médio",
@@ -4937,7 +5062,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 7.7
   },
   {
    "assunto": "Abandono no Ensino Médio",
@@ -4967,7 +5093,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 3.54
   },
   {
    "assunto": "Alunos em tempo integral - Ensino médio",
@@ -5009,7 +5136,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 16.6677
   },
   {
    "assunto": "Reprovação Escolar no Ensino Médio",
@@ -5039,7 +5167,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 5.36
   },
   {
    "assunto": "Índice de Atendimento à Demanda de Justiça",
@@ -5069,7 +5198,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Poder Judiciário (TJSC / CNJ)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 573.19
   },
   {
    "assunto": "Taxa líquida de matrícula - Ensino médio",
@@ -5111,7 +5241,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 77.1036
   },
   {
    "assunto": "IDEB - Ensino médio",
@@ -5153,7 +5284,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 4.1
   },
   {
    "assunto": "Resposta a Processos Familiares",
@@ -5183,7 +5315,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Poder Judiciário (TJSC / CNJ)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 58.13
   },
   {
    "assunto": "Nota no Enem",
@@ -5236,7 +5369,8 @@
      "fonte": "CLP 2026 / INEP"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 553.0671
   },
   {
    "assunto": "Taxa de Congestionamento Líquida de Processos",
@@ -5266,7 +5400,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Poder Judiciário (TJSC / CNJ)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 99.65
   },
   {
    "assunto": "Mulheres eleitas",
@@ -5297,7 +5432,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Poder Legislativo (Câmara Municipal) / Justiça Eleitoral (TRE-SC)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 0.27
   },
   {
    "assunto": "Participação dos eleitores nas últimas eleições municipais",
@@ -5327,7 +5463,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Justiça Eleitoral (TRE-SC / TSE)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 74.355
   },
   {
    "assunto": "Cobertura de saúde suplementar",
@@ -5369,7 +5506,8 @@
      "fonte": "CLP 2026 / ANS"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 37.99
   },
   {
    "assunto": "Distorção Idade-Série no Ensino Médio",
@@ -5399,7 +5537,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Governo do Estado de SC (SED-SC — Ensino Médio)",
    "observacao": null,
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 22.22
   },
   {
    "assunto": "Resposta a Processos Previdenciários",
@@ -5429,7 +5568,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Justiça Federal / INSS (CNJ)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 785.79
   },
   {
    "assunto": "Custo da função legislativa",
@@ -5471,7 +5611,8 @@
      "fonte": "CLP 2026 / Siconfi"
     }
    ],
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 2.2017
   },
   {
    "assunto": "Estações remotas de qualidade do ar em tempo real por km²",
@@ -5503,7 +5644,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Joinville não tem dado neste indicador.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": null
   },
   {
    "assunto": "i-Amb — Meio Ambiente",
@@ -5535,7 +5677,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "i-Plan — Planejamento",
@@ -5567,7 +5710,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "Mulheres Empregadas com Ensino Superior",
@@ -5597,7 +5741,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "MEC / Instituições de Ensino Superior e Setor Privado",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 112.2
   },
   {
    "assunto": "i-Educ — Educação",
@@ -5629,7 +5774,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "i-Fiscal — Gestão Fiscal",
@@ -5661,7 +5807,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "Paridade de Negros na Câmara Municipal",
@@ -5691,7 +5838,8 @@
    "competencia": "Externa",
    "orgaoExterno": "Poder Legislativo (Câmara Municipal) / Justiça Eleitoral (TRE-SC)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 0.67
   },
   {
    "assunto": "Despesas com infraestrutura de águas pluviais (% orçamento)",
@@ -5723,7 +5871,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "A unidade publicada pelo CSC não corresponde aos valores, então ficou fora da comparação.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "Estações de carregamento VE por veículo elétrico registrado",
@@ -5755,7 +5904,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Celesc / Iniciativa Privada",
    "observacao": "Vem de base privada e ficou fora da comparação.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": null
   },
   {
    "assunto": "% anual de propriedades residenciais inundadas",
@@ -5787,7 +5937,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Só 16 das 33 cidades têm dado, menos da metade, e por isso ficou sem nota. Joinville é a última entre as 16. CSC: A plataforma do CSC trata o valor maior como melhor; aqui vale o relatório, que tem zero como referência.",
-   "autonomia": 67
+   "autonomia": 67,
+   "mediana": null
   },
   {
    "assunto": "Violência contra Indígenas",
@@ -5817,7 +5968,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC) / FUNAI",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 34.28
   },
   {
    "assunto": "Violência contra Mulheres",
@@ -5847,7 +5999,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC / Polícia Civil)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 313.97
   },
   {
    "assunto": "Violência contra Negros",
@@ -5877,7 +6030,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Governo do Estado de SC (SSP-SC / Polícia Civil)",
    "observacao": "Peso no IPS incompleto.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": 204.02
   },
   {
    "assunto": "i-Cidade — Proteção dos Cidadãos (Defesa Civil)",
@@ -5909,7 +6063,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "i-Saúde — Saúde",
@@ -5941,7 +6096,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   },
   {
    "assunto": "Número de startups mapeadas na cidade",
@@ -5973,7 +6129,8 @@
    "competencia": "Compartilhada",
    "orgaoExterno": "Ecossistema de Inovação / Setor Privado",
    "observacao": "Vem de base privada e ficou fora da comparação.",
-   "autonomia": 33
+   "autonomia": 33,
+   "mediana": null
   },
   {
    "assunto": "i-GovTI — Governança em Tecnologia da Informação",
@@ -6005,7 +6162,8 @@
    "competencia": "Municipal",
    "orgaoExterno": null,
    "observacao": "Sem valor de Joinville e das outras cidades por indicador no sistema.",
-   "autonomia": 100
+   "autonomia": 100,
+   "mediana": null
   }
  ]
 }

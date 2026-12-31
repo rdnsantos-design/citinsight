@@ -123,7 +123,8 @@
     "ficha": "SES-05",
     "comparacao": null,
     "referencias": [
-      { "texto": "Meta de Joinville para 2024 (ficar abaixo)", "valor": 8, "ficha": "SES-05" }
+      { "texto": "Meta de Joinville para 2024 (ficar abaixo)", "valor": 8, "ficha": "SES-05" },
+      { "texto": "Em 2025, pelos registros de cartório, 5º lugar entre 33 cidades do mesmo porte. A conta é outra: não serve para dizer que caiu", "valor": 7.67, "ficha": "SES-05" }
     ],
     "observacao": "São poucas dezenas de óbitos por ano, e a taxa oscila bastante. Olhar também a média de três anos."
   },

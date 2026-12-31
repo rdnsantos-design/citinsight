@@ -5,6 +5,7 @@ import {
   type ApiPrefeitaSemaforoPasta,
   type SemaforoPastaStatus,
 } from '../services/api';
+import { comUnidade, escreverNumeroPtBr } from '../components/metas/CamposMeta';
 import { versoesDasMetas } from '../data/okrsLocalStore';
 import { RANKING_PRIORIDADE_INDICADORES } from './prioridadeScore';
 
@@ -20,8 +21,47 @@ export const ROTULO_SITUACAO_PASTA: Record<SemaforoPastaStatus, string> = {
   VERMELHO: 'Abaixo do alvo',
   AMARELO: 'Pede atenção',
   VERDE: 'No alvo',
-  SEM_DADOS: 'Sem número atual',
+  SEM_DADOS: 'Sem comparação',
 };
+
+const GABINETES = new Set(['GAP', 'GVP']);
+
+type PastaSemCor = Pick<ApiPrefeitaSemaforoPasta, 'sigla' | 'semaforo_status' | 'numeros_proprios'>;
+
+/** Gabinete não presta serviço ao cidadão: sem cor, fica fora da conta das Pastas sem comparação. */
+export const ehGabinete = (pasta: PastaSemCor): boolean =>
+  pasta.semaforo_status === 'SEM_DADOS' && GABINETES.has(pasta.sigla);
+
+/** O número da Pasta que representa o trabalho dela. O que tem ano anterior diz mais. */
+export const numeroProprio = ({ numeros_proprios: n }: PastaSemCor) => n?.find((i) => i.anterior) ?? n?.[0] ?? null;
+
+/** false também quando o servidor ainda não informa os números próprios. */
+export const semNumeroProprio = ({ numeros_proprios: n }: PastaSemCor): boolean => n?.length === 0;
+
+/** A situação de uma Pasta em poucas palavras. Sem cor, diz o que ela tem. */
+export function rotuloDaPasta(pasta: ApiPrefeitaSemaforoPasta): string {
+  if (pasta.semaforo_status !== 'SEM_DADOS') return ROTULO_SITUACAO_PASTA[pasta.semaforo_status];
+  if (ehGabinete(pasta)) return 'Gabinete';
+  if (pasta.indicadores.some((ind) => ind.desatualizado)) return 'Número antigo';
+  if (numeroProprio(pasta)) return 'Só número próprio';
+  return semNumeroProprio(pasta) ? 'Sem número próprio' : ROTULO_SITUACAO_PASTA.SEM_DADOS;
+}
+
+/** Por que a Pasta não tem cor, com o número que ela tem. */
+export function porQueSemCor(pasta: ApiPrefeitaSemaforoPasta): string {
+  if (ehGabinete(pasta)) return 'Não é medido por indicador';
+  const velho = pasta.indicadores.find((ind) => ind.desatualizado);
+  if (velho?.ano_competencia) return `${velho.nome}: o número é de ${velho.ano_competencia}`;
+  const proprio = numeroProprio(pasta);
+  if (!proprio) {
+    return semNumeroProprio(pasta) ? 'Falta um número que meça o trabalho dela' : 'Sem indicador para comparar';
+  }
+  const { nome, valor, unidade, ano, anterior } = proprio;
+  const antes = anterior
+    ? `; ${/^\d/.test(anterior.ano) ? 'em' : 'na'} ${anterior.ano}, ${escreverNumeroPtBr(anterior.valor)}${unidade === '%' ? '%' : ''}`
+    : '';
+  return `${nome}: ${comUnidade(valor, unidade)} em ${ano}${antes}`;
+}
 
 /** Sem resposta do servidor não se sabe a situação: não é o mesmo que Pasta sem número. */
 export const SITUACAO_NAO_CARREGADA = 'A situação das Pastas ainda não carregou';
@@ -55,6 +95,11 @@ export const REGRA_SEMAFORO =
   'O alvo é o nível das 20% melhores cidades do mesmo porte. Abaixo do alvo: algum número está pior que o da cidade do meio, ou uma ação de alto impacto está parada. Pede atenção: perto do alvo, meta com prazo vencido ou prioridade crítica. No alvo: nenhum desses avisos. Número desatualizado não conta.';
 
 const PRIORIDADE_CRITICA = 'Prioridade crítica: ';
+
+/** Número que os índices já trazem para a prioridade. Um teste confere com o IPS 2026. */
+export const NUMERO_DA_PRIORIDADE: Record<string, string> = {
+  'Coleta regular de resíduos sólidos': '97,29% das famílias do Cadastro Único atendidas, 6º de 33 cidades',
+};
 
 function lerPasta(pasta: ApiPrefeitaSemaforoPasta): ApiPrefeitaSemaforoPasta {
   const motivos = pasta.semaforo_motivos ?? [];
@@ -102,6 +147,7 @@ const maiuscula = (texto: string): string => texto.charAt(0).toUpperCase() + tex
 
 /** O que pesou na situação da Pasta, em uma linha. A lista completa fica na página dela. */
 export function motivoCurto(pasta: ApiPrefeitaSemaforoPasta): string {
+  if (pasta.semaforo_status === 'SEM_DADOS') return porQueSemCor(pasta);
   const partes: string[] = [];
   const vencidas = pasta.total_metas_vencidas;
   if (vencidas > 0) partes.push(`${vencidas} ${vencidas > 1 ? 'metas vencidas' : 'meta vencida'}`);
@@ -115,24 +161,14 @@ export function motivoCurto(pasta: ApiPrefeitaSemaforoPasta): string {
   for (const [posicao, nomes] of porPosicao) partes.push(`${nomes.join(' e ')}${posicao}`);
   if (partes.length === 0) {
     const critica = pasta.semaforo_motivos.find((m) => m.startsWith(PRIORIDADE_CRITICA));
-    if (critica) return `${critica.slice(PRIORIDADE_CRITICA.length)} é prioridade, ainda sem número para comparar`;
+    if (critica) {
+      const nome = critica.slice(PRIORIDADE_CRITICA.length);
+      const numero = NUMERO_DA_PRIORIDADE[nome];
+      return `${nome} é prioridade${numero ? `: ${numero}` : ', ainda sem número para comparar'}`;
+    }
     partes.push(...pasta.semaforo_motivos);
   }
   return maiuscula(partes.join('; '));
-}
-
-/** As Pastas sem número atual, separando as que têm um número velho das que não têm nenhum. */
-export function explicarSemNumero(pastas: ApiPrefeitaSemaforoPasta[]): string {
-  const velhas = pastas.flatMap((pasta) => {
-    const ano = pasta.indicadores.find((ind) => ind.desatualizado)?.ano_competencia;
-    return ano ? [`o da ${pasta.sigla} é de ${ano}`] : [];
-  });
-  const sem = pastas.length - velhas.length;
-  const partes = [
-    ...(sem > 0 ? [sem === 1 ? '1 ainda não tem indicador para comparar' : `${sem} ainda não têm indicador para comparar`] : []),
-    ...velhas,
-  ];
-  return partes.length > 0 ? `${maiuscula(partes.join(', e '))}.` : '';
 }
 
 let leituraEmCurso: { chave: string; resposta: Promise<ApiGovernancaPrefeitaOverview> } | null = null;

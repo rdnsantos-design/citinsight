@@ -17,6 +17,7 @@ palavras: lixo, reciclável, reciclagem, coleta, aterro, orgânico, separação,
 - Só 5,4% do que é coletado é recuperado, somando recicláveis e orgânicos. A média do estado é 4,6% e a do país, 2,2%.
 
 ## Outras medições
+- Em 2025, o SINISA 2026 registra 5,97% recuperado (indicador IRS3010, o mesmo desta ficha), 4º lugar entre 33 cidades de 500 mil a 1 milhão de habitantes ([SINISA](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa)).
 - Até outubro de 2024, a coleta seletiva somava 12.973 toneladas, cerca de 10,2% do lixo domiciliar do ano ([Primeira Pauta](https://primeirapauta.ielusc.br/index.php/2024/11/21/joinville-cresce-na-coleta-seletiva-mas-enfrenta-desafio-na-separacao-correta-de-lixo/)).
 - O aterro recebia cerca de 460 toneladas por dia, segundo a mesma notícia.
 

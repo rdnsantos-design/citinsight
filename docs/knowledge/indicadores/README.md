@@ -5,6 +5,7 @@ Um arquivo por Pasta (`sed.json`, `ses.json`). A IA parte destes valores para pr
 - Todo indicador tem `valor`, `ano` e `fonte`. Sem fonte, não entra.
 - `comparacao` fica `null` quando não há a mesma medida para outras cidades. Nunca usar uma medida parecida no lugar. Quando há comparação, `p80` é o valor a partir do qual a cidade fica entre as 20% melhores, e o indicador entra no semáforo da Pasta.
 - `sem_comparacao` (opcional) é a frase que a tela mostra quando `comparacao` é `null` por outro motivo que não a falta da medida nas outras cidades.
+- `anterior` (opcional) é o valor de Joinville no ano ou na edição anterior, com `valor` e `ano`, só quando a conta é a mesma. As telas o mostram ao lado do número novo, sem dizer se melhorou. Vale principalmente para a Pasta que não tem comparação entre cidades.
 - `substitui` (opcional) é o código de um indicador do banco, ainda sem conferência, que mede a mesma coisa. Ele sai do semáforo da Pasta, para não haver dois números para o mesmo assunto.
 - `sentido` diz se o indicador melhora quando sobe (`maior_melhor`) ou quando desce (`menor_melhor`).
 - `ficha` e `referencias[].ficha` apontam para a biblioteca da Pasta.

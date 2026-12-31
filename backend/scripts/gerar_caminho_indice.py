@@ -30,12 +30,83 @@ PROPOSTAS = TELAS / "propostasDeIndicadores.json"
 # Da melhor situação para a pior.
 SITUACOES = ("PRONTO", "DEFINIDO", "MAPEADO")
 SEM_OPERACIONAL = "SEM_OPERACIONAL"
+RECENTES = TELAS / "dadosOficiaisRecentes.json"
+JOINVILLE = "4209102"
+# Assunto: o mesmo dado, mais novo, na base oficial. A nota da prioridade segue com o número do índice.
+MAIS_NOVOS = {
+    "% de resíduos sólidos urbanos reciclados": "Lixo reciclado ou compostado",
+    "Abandono no Ensino Médio": "Abandono no ensino médio",
+    "Despesas com infraestrutura de águas pluviais (% orçamento)": "Drenagem: parte da despesa do município",
+}
+# O SINISA mede quanto se gasta: o lugar não diz quem faz melhor.
+GASTOS = {"Drenagem: parte da despesa do município": "cidades do mesmo porte, de quem gasta mais para quem gasta menos"}
 # O mesmo assunto, que as notas só ligam ao IPS.
 CSC_SEM_NOTA = {"csc-csc_hab_sem_teto": "População em situação de rua"}
 
 
+def _lugar(valores: list[float], joinville: float, maior_melhor: bool) -> dict[str, int]:
+    melhores = sum(v > joinville if maior_melhor else v < joinville for v in valores)
+    return {"posicao": melhores + 1, "total": len(valores)}
+
+
+def _recente(nome: str) -> dict[str, Any]:
+    """Medida da base oficial, com o lugar entre as cidades do mesmo porte."""
+    dados = json.loads(RECENTES.read_text(encoding="utf-8"))
+    item = next(i for i in dados["indicadores"] if i["nome"] == nome)
+    pares = list(zip(dados["cidades"], item["valores"], strict=True))
+    valor = next(v for c, v in pares if c["ibge"] == JOINVILLE)
+    porte = [v for c, v in pares if c["mesmoPorte"] and v is not None]
+    medida = {"nome": nome, "valor": valor, "unidade": item["unidade"], "ano": item["ano"]}
+    if nome in GASTOS:
+        medida["grupo"] = GASTOS[nome]
+    return medida | _lugar(porte, valor, item["polaridade"] == "maior_melhor")
+
+
+def _ideb() -> dict[str, Any]:
+    """Ideb da rede municipal, direto do Inep. O dos índices é de 2023."""
+    oficiais = json.loads((DADOS / "medicoes_oficiais.json").read_text(encoding="utf-8"))["medicoes"]
+    porte = {
+        c["ibge"]
+        for c in json.loads(RECENTES.read_text(encoding="utf-8"))["cidades"]
+        if c["mesmoPorte"]
+    }
+    valores = {
+        ibge: m["IDEB_ANOS_INICIAIS"]["2025"]
+        for ibge, m in oficiais.items()
+        if ibge in porte and m.get("IDEB_ANOS_INICIAIS", {}).get("2025") is not None
+    }
+    medida = {
+        "nome": "anos iniciais, rede municipal",
+        "valor": valores[JOINVILLE],
+        "unidade": "nota de 0 a 10",
+        "ano": "2025",
+    }
+    return medida | _lugar(list(valores.values()), valores[JOINVILLE], True)
+
+
+def _iegm(dimensao: str) -> dict[str, Any]:
+    """Nota de Joinville no Tribunal de Contas. Só 16 das 33 cidades do porte têm nota: o lugar é no estado."""
+    nota = json.loads((DADOS / "iegm_municipal.json").read_text(encoding="utf-8"))["joinville"]["2024"][dimensao]
+    return {
+        "nome": None,
+        "valor": nota["nota"],
+        "unidade": "nota de 0 a 1",
+        "ano": "2024",
+        "posicao": nota["sc"]["posicao"],
+        "total": nota["sc"]["total"],
+        "grupo": "cidades de Santa Catarina",
+    }
+
+
 def _medida(candidata: dict[str, Any], nota: dict[str, Any]) -> dict[str, Any]:
-    """Valor e lugar da mesma medida, com a mesma regra da lista de prioridades."""
+    """Valor e lugar da mesma medida, com a mesma regra da lista de prioridades, ou o dado oficial mais novo."""
+    assunto = nota["assunto"]
+    if assunto in MAIS_NOVOS:
+        return _recente(MAIS_NOVOS[assunto])
+    if assunto == "Ideb do ensino fundamental":
+        return _ideb()
+    if nota["valor"] is None and nota["indicadores"][0].startswith("iegm-"):
+        return _iegm(nota["indicadores"][0].removeprefix("iegm-"))
     indicador = candidata["indicador"]
     if indicador and indicador["comparacao"]:
         medida = {campo: indicador[campo] for campo in ("nome", "valor", "unidade", "ano")}

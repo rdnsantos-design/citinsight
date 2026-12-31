@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight, Landmark, Search } from 'lucide-react';
 import { COMPARATIVO_CLP_2026, COMPARATIVO_CSC_2026 } from '../../data/comparativoIndicadores';
 import { DADOS_OFICIAIS_RECENTES } from '../../data/dadosOficiaisRecentes';
 import { dadoCongelado } from '../../data/dadosDesatualizados';
+import { numeroNaLista } from '../../data/performanceComparativa';
 import type {
   CoberturaIndicadoresDaPasta,
   ItemCoberturaPastaDetalhe,
@@ -381,6 +382,9 @@ export const IndicadoresPasta: React.FC<IndicadoresPastaProps> = ({
                             {item.papelNaPasta === 'Corresponsável' &&
                               `, dividido com a ${item.pastaPrincipal}`}
                             {dadoCongelado(item.id) && ', número antigo'}
+                          </span>
+                          <span className="block text-sm font-semibold text-slate-800 tabular-nums empty:hidden">
+                            {numeroNaLista(item)}
                           </span>
                         </span>
                       }

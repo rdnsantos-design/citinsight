@@ -5,14 +5,51 @@
     "nome": "Lixo coletado que é recuperado (recicláveis e orgânicos)",
     "sentido": "maior_melhor",
     "unidade": "%",
-    "valor": 5.4,
-    "ano": "2024",
-    "fonte": "Instituto Água e Saneamento, com dados do SINISA 2024",
+    "valor": 5.97,
+    "ano": "2025",
+    "anterior": {
+      "valor": 5.4,
+      "ano": "2024"
+    },
+    "fonte": "SINISA 2026 (Ministério das Cidades), indicador IRS3010",
     "ficha": "SAMA-01",
-    "comparacao": null,
+    "comparacao": {
+      "grupo": "33 cidades de 500 mil a 1 milhão de habitantes",
+      "posicao": 4,
+      "total": 33,
+      "mediana": 0.86,
+      "p80": 1.84,
+      "melhores": [
+        {
+          "cidade": "Florianópolis (SC)",
+          "valor": 9.81
+        },
+        {
+          "cidade": "São José do Rio Preto (SP)",
+          "valor": 6.23
+        },
+        {
+          "cidade": "Niterói (RJ)",
+          "valor": 5.99
+        }
+      ]
+    },
     "referencias": [
-      {"texto": "Média de Santa Catarina", "valor": 4.6, "ficha": "SAMA-01"},
-      {"texto": "Média do país", "valor": 2.2, "ficha": "SAMA-01"}
+      {
+        "texto": "Joinville em 2024, na mesma medida",
+        "valor": 5.4,
+        "ficha": "SAMA-01"
+      },
+      {
+        "texto": "Média de Santa Catarina, em 2024",
+        "valor": 4.6,
+        "ficha": "SAMA-01"
+      },
+      {
+        "texto": "Média do país, em 2024",
+        "valor": 2.2,
+        "ficha": "SAMA-01"
+      }
     ],
     "observacao": "Coletado e recuperado são coisas diferentes: não misturar com as toneladas da coleta seletiva."
   }

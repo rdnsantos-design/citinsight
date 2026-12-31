@@ -5,7 +5,7 @@ import type { Cobranca, IndicadorParaProposta, PrioridadeImplantacao } from '../
 import { calcularProgressoOkr, type KeyResultSalvo, type OkrSalvoPasta } from '../data/okrsLocalStore';
 import { comUnidade, escreverNumeroPtBr, formatarPrazo, prazoVencido } from '../components/metas/CamposMeta';
 import { krTemMedicao } from '../components/metas/CicloMeta';
-import { motivoCurto, nomeCurto, type IndicadorDaPasta } from './leituraPasta';
+import { ehGabinete, motivoCurto, nomeCurto, numeroProprio, semNumeroProprio, type IndicadorDaPasta } from './leituraPasta';
 
 /** Um indicador da Pasta na tela. Junta a comparação do semáforo com o número que tem ficha. */
 export interface IndicadorDaTela {
@@ -35,6 +35,10 @@ export function valorCurto(valor: number, unidade: string): string {
   if (EM_REAIS.has(unidade)) return reais(valor);
   return unidade === '%' ? `${escreverNumeroPtBr(valor)}%` : escreverNumeroPtBr(valor);
 }
+
+/** "Em 2024, 38." ou "Na edição anterior, 149,6." O sentido da mudança fica para quem lê. */
+export const numeroAnterior = (anterior: { valor: number; ano: string }, unidade: string): string =>
+  `${/^\d/.test(anterior.ano) ? 'Em' : 'Na'} ${anterior.ano}, ${valorCurto(anterior.valor, unidade)}.`;
 
 const ORDEM_ALVO: Record<string, number> = { ABAIXO_DO_ALVO: 0, PROXIMO: 1, ACIMA_DO_ALVO: 2 };
 
@@ -119,8 +123,13 @@ export function fraseDaSituacao(pasta: ApiPrefeitaSemaforoPasta): string {
   }
   if (pasta.semaforo_status === 'SEM_DADOS') {
     const ano = pasta.indicadores.find((i) => i.desatualizado)?.ano_competencia;
-    return ano
-      ? `${inicio}: o número que existe é de ${ano} e não vale para a cor.`
+    if (ano) return `${inicio}: o número que existe é de ${ano} e não vale para a cor.`;
+    if (ehGabinete(pasta)) return 'É um gabinete: não é medido por indicador nem recebe cor.';
+    if (numeroProprio(pasta)) {
+      return `${inicio}: há número da própria Pasta, mas nenhum que dê para comparar de forma justa com outras cidades.`;
+    }
+    return semNumeroProprio(pasta)
+      ? `${inicio}: ainda não há número que meça o trabalho desta Pasta.`
       : `${inicio}: ainda não há número para comparar esta Pasta com outras cidades.`;
   }
   const abaixo = pasta.indicadores.filter(

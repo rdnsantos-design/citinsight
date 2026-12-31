@@ -6,11 +6,12 @@ import { useImplantacao } from '../../data/implantacaoStore';
 import type { OkrSalvoPasta } from '../../data/okrsLocalStore';
 import {
   COR_SITUACAO_PASTA,
-  ROTULO_SITUACAO_PASTA,
   SITUACAO_NAO_CARREGADA,
   SITUACOES_PASTA,
-  explicarSemNumero,
+  ehGabinete,
   motivoCurto,
+  numeroProprio,
+  rotuloDaPasta,
   rotuloSituacao,
 } from '../../utils/leituraPasta';
 import { CARTAO, SIGLA, TITULO } from '../prefeita/estilos';
@@ -112,11 +113,15 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
       (a, b) =>
         Number(pendencias.has(b.sigla)) - Number(pendencias.has(a.sigla)) || ordem(a) - ordem(b)
     );
-  // Pasta sem número entra na lista quando há algo a mostrar; as outras ficam nos botões de baixo.
+  // Pasta sem cor entra na lista quando há algo a mostrar; as outras ficam nos botões de baixo.
   const temLinha = (p: ApiPrefeitaSemaforoPasta) =>
-    p.semaforo_status !== 'SEM_DADOS' || pendencias.has(p.sigla) || metasDe(p.sigla) > 0;
+    p.semaforo_status !== 'SEM_DADOS' ||
+    numeroProprio(p) !== null ||
+    p.indicadores.some((ind) => ind.desatualizado) || pendencias.has(p.sigla) || metasDe(p.sigla) > 0;
   const linhas = visiveis.filter(temLinha);
-  const semNumero = visiveis.filter((p) => !temLinha(p));
+  const semLinha = visiveis.filter((p) => !temLinha(p));
+  const semNumero = semLinha.filter((p) => !ehGabinete(p));
+  const gabinetes = semLinha.filter(ehGabinete);
 
   return (
     <div className="space-y-5">
@@ -125,7 +130,7 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
           const total =
             opcao === 'TODAS'
               ? pastas.length
-              : pastas.filter((p) => p.semaforo_status === opcao).length;
+              : pastas.filter((p) => p.semaforo_status === opcao && !ehGabinete(p)).length;
           return (
             <button
               key={opcao}
@@ -163,7 +168,7 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
                   <span
                     className={`justify-self-start rounded-md px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${cor.fundo} ${cor.texto}`}
                   >
-                    {ROTULO_SITUACAO_PASTA[pasta.semaforo_status]}
+                    {rotuloDaPasta(pasta)}
                   </span>
                   <span className="col-span-2 lg:col-span-1 text-sm text-slate-700 leading-snug">
                     {motivoCurto(pasta)}
@@ -195,13 +200,25 @@ export const SituacaoPastas: React.FC<SituacaoPastasProps> = ({
         <section className={`${CARTAO} space-y-3`}>
           <div>
             <h2 className={TITULO}>
-              {contar(semNumero.length, 'Pasta sem número atual', 'Pastas sem número atual')}
+              {contar(semNumero.length, 'Pasta sem número próprio', 'Pastas sem número próprio')}
             </h2>
             <p className="mt-0.5 text-sm text-slate-600">
-              {explicarSemNumero(semNumero)} Todas podem ter metas.
+              Falta um número que meça o trabalho delas. Mesmo assim, todas podem ter metas.
             </p>
           </div>
           <BotoesPastas pastas={semNumero} onSelectPasta={onSelectPasta} />
+        </section>
+      )}
+
+      {gabinetes.length > 0 && (
+        <section className={`${CARTAO} space-y-3`}>
+          <div>
+            <h2 className={TITULO}>{contar(gabinetes.length, 'gabinete', 'gabinetes')}</h2>
+            <p className="mt-0.5 text-sm text-slate-600">
+              Não são medidos por indicador e ficam fora da contagem. Também podem ter metas.
+            </p>
+          </div>
+          <BotoesPastas pastas={gabinetes} onSelectPasta={onSelectPasta} />
         </section>
       )}
     </div>

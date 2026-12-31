@@ -26,6 +26,12 @@
       "ficha": "SAMA-08"
     }
   ],
+  "comparacoes": {
+    "sama-residuos-recuperados": {
+      "base": "recentes",
+      "coluna": "Lixo reciclado ou compostado"
+    }
+  },
   "prova": {
     "com_resposta": [
       {

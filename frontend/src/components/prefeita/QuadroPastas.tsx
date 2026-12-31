@@ -6,7 +6,10 @@ import {
   ROTULO_SITUACAO_PASTA,
   SITUACAO_NAO_CARREGADA,
   SITUACOES_PASTA,
+  ehGabinete,
   motivoCurto,
+  porQueSemCor,
+  rotuloDaPasta,
   rotuloSituacao,
 } from '../../utils/leituraPasta';
 import { TituloDaParte } from './TituloDaParte';
@@ -29,11 +32,6 @@ function anosDosNumeros({ indicadores }: ApiPrefeitaSemaforoPasta): string | nul
   if (anos.length === 0) return null;
   const [primeiro, ultimo] = [Math.min(...anos), Math.max(...anos)];
   return primeiro === ultimo ? `Dados de ${ultimo}` : `Dados de ${primeiro} a ${ultimo}`;
-}
-
-function porQueSemNumero({ indicadores }: ApiPrefeitaSemaforoPasta): string {
-  const ano = indicadores.find((ind) => ind.desatualizado)?.ano_competencia;
-  return ano ? `O número é de ${ano}` : 'Sem indicador para comparar';
 }
 
 const CartaoPasta: React.FC<{ pasta: ApiPrefeitaSemaforoPasta; aoAbrir: () => void }> = ({
@@ -68,9 +66,9 @@ const CartaoSemDado: React.FC<{ pasta: ApiPrefeitaSemaforoPasta; aoAbrir: () => 
     <strong className="text-sm font-bold text-marinho">{pasta.sigla}</strong>
     <span className="flex items-center gap-1 text-xs font-semibold text-slate-600">
       <CircleHelp className="h-3.5 w-3.5" aria-hidden="true" />
-      Sem dado
+      {rotuloDaPasta(pasta)}
     </span>
-    <span className="mt-1 text-[11px] leading-snug text-slate-600">{porQueSemNumero(pasta)}</span>
+    <span className="mt-1 text-[11px] leading-snug text-slate-600">{porQueSemCor(pasta)}</span>
   </button>
 );
 
@@ -107,7 +105,7 @@ export const QuadroPastas: React.FC<{
         {carregada && (
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-marinho">
             {SITUACOES_PASTA.map((situacao) => {
-              const total = doGrupo(situacao).length;
+              const total = doGrupo(situacao).filter((p) => !ehGabinete(p)).length;
               return (
                 <li key={situacao} className="flex items-center gap-1">
                   <span className={`h-3 w-3 rounded-full ${COR[situacao].ponto}`} aria-hidden="true" />
@@ -115,6 +113,7 @@ export const QuadroPastas: React.FC<{
                 </li>
               );
             })}
+            {pastas.some(ehGabinete) && <li>Gabinetes ({pastas.filter(ehGabinete).length})</li>}
           </ul>
         )}
       </TituloDaParte>

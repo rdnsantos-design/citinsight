@@ -57,6 +57,10 @@
     "unidade": "%",
     "valor": 16.64,
     "ano": "2025",
+    "anterior": {
+      "valor": 23.4,
+      "ano": "2024"
+    },
     "fonte": "IBGE, Munic 2025",
     "ficha": "SGP-02",
     "comparacao": null,
@@ -102,6 +106,10 @@
     "unidade": "%",
     "valor": 63.78,
     "ano": "2024",
+    "anterior": {
+      "valor": 61.75,
+      "ano": "2023"
+    },
     "fonte": "CLP 2026, com dados da RAIS de 2024",
     "ficha": "SGP-06",
     "comparacao": null,

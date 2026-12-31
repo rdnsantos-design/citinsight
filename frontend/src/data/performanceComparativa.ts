@@ -7,6 +7,12 @@ import {
   getIndicadoresDoIndice,
   type IndicadorIndiceDetalhe,
 } from './indicesCatalogoHome';
+import {
+  COMPARATIVO_CSC_2026,
+  formatarValorComparativo,
+  montarLinhas,
+  type LinhaComparativo,
+} from './comparativoIndicadores';
 import type { ItemCoberturaPastaDetalhe } from './lacunasOperacionaisData';
 
 export interface PerformanceComparativaJoinville {
@@ -15,7 +21,7 @@ export interface PerformanceComparativaJoinville {
   deltaEdicaoAnterior: string | null;
   notaScoreOficial: string | null;
   faixaEscopo: string;
-  /** null preserva ausência explícita: UI exibe "Sem comparativo municipal disponível (null)" */
+  /** null: esta fonte não traz o indicador das outras cidades. */
   gapReferencia: string | null;
   clpVinculado: PilarClp2026 | null;
 }
@@ -65,6 +71,39 @@ function buscarIndicadorPorNome(
       return n.includes(alvo) || alvo.includes(n);
     }) ?? null
   );
+}
+
+let linhasCsc: Map<string, LinhaComparativo> | null = null;
+
+/** O indicador do CSC entre as cidades do mesmo porte. A posição geral do ranking não diz nada sobre ele. */
+function linhaDoCsc(nome: string): LinhaComparativo | null {
+  linhasCsc ??= new Map(montarLinhas(COMPARATIVO_CSC_2026).map((l) => [normalizar(l.indicador.nome), l]));
+  const linha = linhasCsc.get(normalizar(nome));
+  return linha && linha.valorFoco !== null && linha.posicaoFoco !== null ? linha : null;
+}
+
+const comUnidadeCsc = (valor: number, unidade: string): string => {
+  const texto = formatarValorComparativo(valor, unidade);
+  return /^(%|R\$|US\$)/.test(unidade) ? texto : `${texto} ${unidade}`;
+};
+
+/** O número de Joinville em uma linha, para a lista. null: o índice não publica o número do indicador. */
+export function numeroNaLista(item: ItemCoberturaPastaDetalhe): string | null {
+  if (item.indiceId === 'csc-2026') {
+    const linha = linhaDoCsc(item.nome);
+    if (!linha || linha.valorFoco === null) return null;
+    return `${comUnidadeCsc(linha.valorFoco, linha.indicador.unidade)} (${linha.indicador.ano}), ${linha.posicaoFoco}º de ${linha.comDado} cidades`;
+  }
+  if (item.indiceId === 'ips-2026') {
+    const ips = buscarIndicadorPorNome(getIndicadoresIps(), item.nome);
+    if (!ips || ips.valorOficial === null) return null;
+    const porte = ips.termometroPorte;
+    return `${ips.valorOficialTexto} (edição 2026)${porte?.rank ? `, ${porte.rank}º de ${porte.total} cidades` : ''}`;
+  }
+  if (item.indiceId === 'iegm-2024') {
+    return buscarIndicadorPorNome(getIndicadoresIegm(), item.nome)?.valorOficialTexto ?? null;
+  }
+  return null;
 }
 
 const PALAVRAS_PILAR_CLP: Record<string, string[]> = {
@@ -201,6 +240,25 @@ export function resolverPerformanceComparativaJoinville(
   }
 
   if (item.indiceId === 'csc-2026') {
+    const linha = linhaDoCsc(item.nome);
+    if (linha && linha.valorFoco !== null) {
+      const { indicador, mediana } = linha;
+      return {
+        fonteIndice: 'Ranking CSC 2026',
+        posicaoOficial: `${linha.posicaoFoco}º de ${linha.comDado} cidades do mesmo porte`,
+        deltaEdicaoAnterior: null,
+        notaScoreOficial: comUnidadeCsc(linha.valorFoco, indicador.unidade),
+        faixaEscopo: `Ano do dado: ${indicador.ano}`,
+        gapReferencia: [
+          mediana !== null && `Cidade do meio: ${comUnidadeCsc(mediana, indicador.unidade)}`,
+          indicador.semJuizo && 'A ordem vai do maior ao menor, sem dizer o que é melhor',
+          indicador.aviso,
+        ]
+          .filter(Boolean)
+          .join('. '),
+        clpVinculado,
+      };
+    }
     const indCsc = buscarIndicadorPorNome(getIndicadoresCsc(), item.nome);
     const notaInd = indCsc?.valorOficialTexto ?? 'sem dado';
     return {
@@ -222,7 +280,7 @@ export function resolverPerformanceComparativaJoinville(
       deltaEdicaoAnterior: indIegm?.referenciaAuxiliar ?? null,
       notaScoreOficial: indIegm?.valorOficialTexto ?? `Nota geral ${textoNotaIegm(IEGM_JOINVILLE_2024.IEGM)}`,
       faixaEscopo: 'Municípios de Santa Catarina (TCE-SC)',
-      gapReferencia: null,
+      gapReferencia: 'A comparação é com as cidades de Santa Catarina. Só 16 das 33 do mesmo porte têm nota.',
       clpVinculado,
     };
   }

@@ -58,9 +58,9 @@ test('sem servidor, as edições anteriores do IPS continuam disponíveis', asyn
 test('sem servidor, a situação das Pastas não aparece como falta de número', async () => {
   render(<App />);
   expect(await screen.findByText(/A situação das Pastas ainda não carregou/)).toBeTruthy();
-  expect(screen.queryByText(/sem número atual/i)).toBeNull();
+  expect(screen.queryByText(/sem número próprio|sem comparação/i)).toBeNull();
   fireEvent.click(parte('Gestão').getByText('Pastas e metas'));
   expect(await screen.findByRole('heading', { name: /ainda não carregou/ })).toBeTruthy();
   expect(screen.getByRole('button', { name: /^SED,/ })).toBeTruthy();
-  expect(screen.queryByText(/sem número atual/i)).toBeNull();
+  expect(screen.queryByText(/sem número próprio|sem comparação/i)).toBeNull();
 });

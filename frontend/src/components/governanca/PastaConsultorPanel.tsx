@@ -282,7 +282,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
                 title="Indicadores sem painel operacional entregue na FEPESE (valor técnico: null)"
                 className="inline-flex items-center px-2 py-0.5 text-[11px] font-mono rounded border border-slate-200 bg-white text-slate-600 tabular-nums"
               >
-                Sem painel: {data.coberturaFepese.semDado}/
+                Sem painel da FEPESE: {data.coberturaFepese.semDado}/
                 {data.coberturaFepese.totalIndicadores}
               </span>
             </div>
@@ -354,7 +354,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               </h3>
             </div>
             <p className="text-xs text-slate-600">
-              Itens sem dado de importância ou desempenho são alocados automaticamente na faixa Sem painel de acompanhamento / Sem dados.
+              Itens sem dado de importância ou desempenho são alocados automaticamente na faixa Sem medição.
             </p>
           </div>
 
@@ -546,7 +546,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
             {q3Itens.length === 0 ? (
               <div className="rounded-lg border border-dashed border-slate-300 bg-white/70 p-3.5 text-xs text-slate-500">
                 Nenhum indicador com dados numéricos completos em Q3 (itens sem dado seguem na faixa
-                Sem painel de acompanhamento / Sem dados abaixo).
+                Sem medição abaixo).
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -593,7 +593,7 @@ export const PastaConsultorPanel: React.FC<PastaConsultorPanelProps> = ({
               <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-amber-950">
-                  Sem painel de acompanhamento / Sem dados
+                  Sem medição
                 </p>
                 <p className="text-[11px] text-amber-900">
                   Indicadores sem medição disponível,

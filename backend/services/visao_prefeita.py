@@ -96,6 +96,15 @@ def indicadores_com_fonte(pasta_sigla: str) -> tuple[list[dict[str, Any]], set[s
     return itens, substituidos
 
 
+def numeros_proprios(pasta_sigla: str) -> list[dict[str, Any]]:
+    """Números da Pasta sem comparação justa entre cidades: não dão cor, mas aparecem na tela."""
+    return [
+        {campo: ind.get(campo) for campo in ("nome", "valor", "unidade", "ano", "anterior")}
+        for ind in listar_indicadores(pasta_sigla)
+        if not ind["comparacao"] and not dado_congelado(ind["id"])
+    ]
+
+
 def _meta_vencida(okr: dict[str, Any], hoje: date) -> bool:
     """O prazo é o último dia para concluir: a meta só vence no dia seguinte."""
     prazo = okr.get("prazo")
@@ -394,6 +403,7 @@ def montar_painel_visao_prefeita(
                 "alavancas_bloqueadas_alto_impacto": alavancas_bloq_alto,
                 "alavancas_backlog_alto_impacto": alavancas_backlog_alto,
                 "indicadores": indicadores_pasta_detalhe,
+                "numeros_proprios": numeros_proprios(sigla) if usar_indicadores_com_fonte else [],
                 "alavancas": [
                     {
                         "id": a.get("id"),

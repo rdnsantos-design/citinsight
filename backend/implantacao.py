@@ -126,11 +126,13 @@ def id_sem_ficha(pasta: str, assunto: str) -> str:
 
 def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
     """Nota como a tela lê. Fração vira percentual, com três algarismos significativos."""
-    valor, unidade = a.get("valor"), a.get("unidade")
-    if unidade == "Porcentagem":
-        valor, unidade = None if valor is None else valor * 100, "%"
-    if valor is not None:
-        valor = round(valor, 1) if abs(valor) >= 100 else float(f"{valor:.3g}")
+    unidade = a.get("unidade")
+    fator = 100 if unidade == "Porcentagem" else 1
+    unidade = "%" if fator == 100 else unidade
+    valor, meio = (
+        None if v is None else round(v * fator, 1) if abs(v * fator) >= 100 else float(f"{v * fator:.3g}")
+        for v in (a.get("valor"), a.get("mediana"))
+    )
     if unidade and unidade.startswith("Nota normalizada de 0 a 10"):
         unidade = "na escala de 0 a 10"
     elif unidade and unidade[1:2].islower():
@@ -141,6 +143,7 @@ def _montar_nota(a: dict[str, Any], ciclo: str) -> dict[str, Any]:
         **{campo: a.get(campo) for campo in CAMPOS_NOTA},
         "valor": a["nota"],
         "medido": valor,
+        "meio": meio,
         "unidade": unidade,
         "ano": f"edição {ano.group()}" if edicao else a.get("ano"),
         "observacao": a.get("observacao") or None,
@@ -230,6 +233,7 @@ def listar_candidatas(ciclo: str) -> dict[str, dict[str, Any]]:
                 "posicao": indicador["comparacao"]["posicao"],
                 "totalCidades": indicador["comparacao"]["total"],
                 "medidaMostrada": None,
+                "meio": None,
                 "observacao": None,
             }
         elif indicador:
