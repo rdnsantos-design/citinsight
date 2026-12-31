@@ -1,11 +1,11 @@
 {
   "notas": [
-    "Consultor da SGP (29/12/2026, ampliado em 31/12/2026): 43 fichas em `biblioteca/sgp/`, aguardando revisão humana, e três indicadores com meta possível: professores temporários (32,3% em 2025), temporários na administração direta (16,64% em 2025) e servidores com ensino superior (63,78% em 2024).",
+    "Consultor da SGP (29/12/2026, ampliado em 31/12/2026): 44 fichas em `biblioteca/sgp/`, aguardando revisão humana, e três indicadores com meta possível: professores temporários (32,3% em 2025), temporários na administração direta (16,64% em 2025) e servidores com ensino superior (63,78% em 2024).",
     "**A Pasta segue sem cor de propósito.** Dois números têm posição entre 33 cidades, mas nenhum mede bem o trabalho da SGP: a Munic 2025 do IBGE é atual, só que nove cidades declaram menos de 1% de temporários; a qualificação do CLP depende dos cargos e da terceirização. Com a qualificação no semáforo, a Pasta ficaria vermelha por 1,63 ponto. Mudar isso é decisão de Rodrigo.",
     "As cinco sugeridas de 2027 não mudam. Qualificação do servidor já tinha nota (37,9); os outros dois temas não têm.",
     "Contas da Munic: colunas MREH011 a MREH016 (administração direta) e MREH031 a MREH036 (indireta), com total que inclui estagiários. São Gonçalo não respondeu em 2024, por isso não há posição daquele ano.",
     "O teto de 30% até 2031 (Meta 17.d) foi lido no texto oficial da Lei 15.388/2026, no Planalto, em 31/12/2026. A decisão do TCE-SC ainda vem da imprensa: falta o processo ACO 25/80008211. O diagnóstico da educação é versão preliminar.",
-    "Fichas 21 a 43 (31/12/2026): teoria e casos do Brasil e do mundo sobre chefias, treinamento, bônus, atração, saúde, teletrabalho, tamanho das equipes, concursos, clima e sucessão. Fontes lidas por extração automática; das fichas 28, 30 e 34, só o resumo; da 39, só a primeira parte. Caso sem resultado medido entra como método, e não como boa prática.",
+    "Fichas 21 a 44 (31/12/2026): teoria e casos do Brasil e do mundo sobre chefias, treinamento, bônus, atração, saúde, teletrabalho, tamanho das equipes, concursos, clima e sucessão. Fontes lidas por extração automática; das fichas 28, 30 e 34, só o resumo; da 39, só a primeira parte. Caso sem resultado medido entra como método, e não como boa prática.",
     "Folha de pagamento (SGP-08) repete a SEFAZ-03: atualizar as duas quando sair dezembro de 2026.",
     "Só totais: nada de nome, salário individual ou dado de saúde de servidor, porque o repositório é público.",
     "Sem fonte para a matriz de importância (IPA): a SGP não está em `CONSULTORES_POR_PASTA`.",
@@ -127,6 +127,10 @@
     {
       "pergunta": "Como escolher diretor de escola?",
       "ficha": "SGP-26"
+    },
+    {
+      "pergunta": "Escolher diretor de escola por mérito melhora o aprendizado?",
+      "ficha": "SGP-44"
     },
     {
       "pergunta": "Treinamento dá resultado?",
