@@ -53,6 +53,8 @@ const TELAS = [
   '/cidadao/catalogo?grupo=todos',
   '/cidadao/percepcao',
   '/cidadao/servicos/obter-atendimento-de-emergencia-em-saude',
+  '/cidadao/servicos/reclamar-ou-sugerir-manutencao-de-via-publica-pavimentada',
+  '/cidadao/servicos/obter-certidao-negativa-de-debitos-cnd',
   '/cidadao/servicos/acionar-servico-especializado-em-abordagem-social-seas',
   '/cidadao/servicos/registrar-manifestacao-a-ouvidoria',
   '/cidadao/servicos/requerer-castracao-de-animal-domestico',

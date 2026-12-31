@@ -1,5 +1,6 @@
 import carta from './cartaServicos.json';
 import { ASSUNTOS, type AssuntoDoIndice, type SituacaoOperacional } from './caminhoDoIndice';
+import { COMPARACOES, type ComparacaoDoServico } from './comparacaoServicos';
 import ligacoes from './ligacoesCarta.json';
 import type { ServicoCidadao } from '../navegacao/rotas';
 
@@ -30,6 +31,8 @@ export interface Ligacao {
   ficha: Ficha;
   perguntas: string[];
   assuntos: AssuntoDoIndice[];
+  /** Dados oficiais do mesmo assunto em outras cidades, fora dos índices. */
+  outras: Pick<ComparacaoDoServico, 'linhas' | 'ofertas'>;
   estudo: ServicoCidadao | null;
 }
 
@@ -49,12 +52,25 @@ function achar<T>(mapa: Map<string, T>, id: string): T {
   return item;
 }
 
-export const LIGACOES: Ligacao[] = ligacoes.ligacoes.map((l) => ({
-  ficha: achar(fichas, l.ficha),
-  perguntas: l.perguntas,
-  assuntos: l.assuntos.map((id) => achar(assuntos, id)),
-  estudo: l.estudo as ServicoCidadao | null,
-}));
+const lidas = new Map(ligacoes.ligacoes.map((l) => [l.ficha, l]));
+
+export const LIGACOES: Ligacao[] = [...new Set([...lidas.keys(), ...COMPARACOES.keys()])].map((id) => {
+  const lida = lidas.get(id);
+  const comparacao = COMPARACOES.get(id);
+  return {
+    ficha: achar(fichas, id),
+    perguntas: lida?.perguntas ?? [],
+    assuntos: [
+      ...(lida?.assuntos ?? []).map((assunto) => achar(assuntos, assunto)),
+      ...(comparacao?.assuntos ?? []),
+    ],
+    outras: { linhas: comparacao?.linhas ?? [], ofertas: comparacao?.ofertas ?? [] },
+    estudo: (lida?.estudo ?? null) as ServicoCidadao | null,
+  };
+});
+
+export const temComparacao = ({ assuntos: a, outras }: Ligacao) =>
+  a.length + outras.linhas.length + outras.ofertas.length > 0;
 
 export const ligacaoDe = (id: string) => LIGACOES.find((l) => l.ficha.id === id);
 
@@ -85,7 +101,7 @@ export const RESUMO_POR_TEMA: ResumoTema[] = [...new Set(FICHAS.flatMap((f) => f
       servicos: doTema.length,
       semTempo: contarPrazo('NAO_INFORMA', doTema),
       comPergunta: ligadas.filter((l) => l.perguntas.length > 0).length,
-      comComparacao: ligadas.filter((l) => l.assuntos.length > 0).length,
+      comComparacao: ligadas.filter(temComparacao).length,
     };
   })
   .sort((a, b) => b.semTempo / b.servicos - a.semTempo / a.servicos);

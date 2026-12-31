@@ -7,6 +7,7 @@ import {
   participacao,
   type Questao,
 } from '../../data/servicosObservados';
+import { ligacaoDe, temComparacao } from '../../data/cartaServicos';
 import { formatarValorComparativo } from '../../data/comparativoIndicadores';
 import { LinkInterno } from '../../navegacao/LinkInterno';
 import { SemDado } from '../dados/SemDado';
@@ -16,6 +17,10 @@ const TOTAL = OBSERVADOS.length;
 const nucleo = contarObservados((o) => o.grupo === 'NUCLEO');
 const aprofundados = contarObservados((o) => o.grupo === 'APROFUNDADO');
 const selecionados = contarObservados((o) => o.grupo === 'SELECIONADO');
+const comparados = contarObservados((o) => {
+  const ligacao = ligacaoDe(o.id);
+  return o.grupo === 'NUCLEO' && ligacao !== undefined && temComparacao(ligacao);
+});
 const comBaseFepese = contarObservados((o) => o.fepese === 'BASE_RELACIONADA_DISPONIVEL');
 
 const RESPOSTAS = (Object.entries(QUESTOES) as [Questao, string][]).map(([questao, nome]) => ({
@@ -59,6 +64,13 @@ export const PainelObservados: React.FC = () => (
         Reclamações e totais da rede inteira não contam aqui, porque não medem o serviço. A FEPESE diz
         ter uma base sobre o assunto de {comBaseFepese} dos {nucleo} do núcleo. Ainda não vimos os
         números.
+      </p>
+      <p className="max-w-3xl text-sm text-slate-900">
+        <strong>
+          {comparados} dos {nucleo} do núcleo têm comparação com outras cidades
+        </strong>
+        , sempre do assunto, e não da qualidade do atendimento. Os outros {nucleo - comparados} seguem sem
+        dado.
       </p>
       <LinkInterno para={{ secao: 'cidadao', aba: 'catalogo', grupo: 'todos' }} className={BOTAO}>
         Ver os {TOTAL} no catálogo

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, Search } from 'lucide-react';
 import { SinalSituacao } from '../components/caminho/SinalSituacao';
-import { Comparacoes, Perguntas, Prazo } from '../components/cidadao/ligacoes';
+import { Comparacoes, OutrasEmResumo, Perguntas, Prazo } from '../components/cidadao/ligacoes';
 import { PainelObservados } from '../components/cidadao/PainelObservados';
 import { SoJoinville } from '../components/cidadao/SoJoinville';
 import { BOTAO, CARTAO, LINK, SIGLA, TITULO } from '../components/prefeita/estilos';
@@ -15,6 +15,7 @@ import {
   contarPrazo,
   enderecoDaFicha,
   ligacaoDe,
+  temComparacao,
   type Ficha,
   type Ligacao,
   type SituacaoPrazo,
@@ -91,10 +92,13 @@ const LinhaLigada: React.FC<{ ligacao: Ligacao }> = ({ ligacao }) => {
         )}
       </Celula>
       <Celula nome="Comparação entre cidades">
-        {assuntos.length > 0 ? (
-          <Comparacoes assuntos={assuntos} />
+        {temComparacao(ligacao) ? (
+          <div className="space-y-2">
+            {assuntos.length > 0 && <Comparacoes assuntos={assuntos} />}
+            <OutrasEmResumo {...ligacao.outras} />
+          </div>
         ) : (
-          <span className="text-slate-600">Nenhum índice compara</span>
+          <span className="text-slate-600">Sem comparação ainda</span>
         )}
       </Celula>
     </li>
@@ -115,9 +119,9 @@ const NUMEROS = [
     apoio: 'Ligação feita por nós, a confirmar',
   },
   {
-    total: LIGACOES.filter((l) => l.assuntos.length > 0).length,
+    total: LIGACOES.filter(temComparacao).length,
     nome: 'Com comparação entre cidades',
-    apoio: 'Algum índice trata do mesmo assunto',
+    apoio: 'Índice ou dado oficial do mesmo assunto',
   },
 ];
 
@@ -201,8 +205,8 @@ const Indicadores: React.FC = () => {
           Serviço por serviço
         </h2>
         <p className="mt-0.5 max-w-3xl text-sm text-slate-600">
-          Os {LIGACOES.length} serviços que já ligamos a uma pergunta da FEPESE, a um índice ou a um
-          estudo. Os outros {FICHAS.length - LIGACOES.length} ainda não foram ligados a nada: estão
+          Os {LIGACOES.length} serviços que já ligamos a uma pergunta da FEPESE, a um dado de
+          outras cidades ou a um estudo. Os outros {FICHAS.length - LIGACOES.length} ainda não foram ligados a nada: estão
           no catálogo.
         </p>
       </div>
