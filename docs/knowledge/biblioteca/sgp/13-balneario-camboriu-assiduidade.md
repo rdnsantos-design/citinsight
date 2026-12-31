@@ -16,7 +16,7 @@ palavras: outra cidade, exemplo, falta, faltas, atestado, bônus, prêmio, assid
 - Muitos atestados médicos e dias sem trabalho.
 
 ## Cidade referência + Fonte oficial
-- Balneário Camboriú (SC), cidade menor que Joinville. Números da Prefeitura, publicados pela imprensa.
+- Balneário Camboriú (SC), cidade menor que Joinville. Os números foram dados pela Prefeitura à imprensa: não são dado oficial conferido.
 
 ## Ação executada + Resultado medido
 - Auxílio de R$ 400 por mês para quem cumpre toda a jornada, criado por lei em dezembro de 2025. Férias, doação de sangue e um dia de licença de saúde, entre outros casos, não tiram o direito.
