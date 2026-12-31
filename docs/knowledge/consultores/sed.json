@@ -33,6 +33,58 @@
     {
       "pergunta": "Quantas crianças sabem ler no 2º ano?",
       "ficha": "SED-03"
+    },
+    {
+      "pergunta": "Vale a pena comprar tablets para as escolas?",
+      "ficha": "SED-16"
+    },
+    {
+      "pergunta": "O método fônico funciona?",
+      "ficha": "SED-17"
+    },
+    {
+      "pergunta": "Quantos alunos deve ter um grupo de reforço?",
+      "ficha": "SED-18"
+    },
+    {
+      "pergunta": "A creche ajuda a renda da família?",
+      "ficha": "SED-20"
+    },
+    {
+      "pergunta": "Ampliar creche pode prejudicar as crianças?",
+      "ficha": "SED-21"
+    },
+    {
+      "pergunta": "Como melhorar a qualidade das creches, e não só abrir vagas?",
+      "ficha": "SED-22"
+    },
+    {
+      "pergunta": "Que casos de outros países ajudam a alfabetizar melhor?",
+      "ficha": "SED-23"
+    },
+    {
+      "pergunta": "O que fazer para melhorar a matemática nos anos finais?",
+      "ficha": "SED-24"
+    },
+    {
+      "pergunta": "Tempo integral melhora a aprendizagem?",
+      "ficha": "SED-26"
+    },
+    {
+      "pergunta": "Como melhorar o Ideb dos anos finais?",
+      "ficha": "SED-27"
+    },
+    {
+      "pergunta": "Como reduzir as faltas dos alunos?",
+      "ficha": "SED-28"
+    },
+    {
+      "pergunta": "Como apoiar alunos com autismo na escola comum?",
+      "ficha": "SED-30"
+    },
+    {
+      "pergunta": "Como formar melhor os professores?",
+      "ficha": "SED-31"
     }
   ],
   "comparacoes": {
@@ -148,6 +200,63 @@
           "0,078",
           "pequen"
         ]
+      },
+      {
+        "pergunta": "Vale a pena comprar tablets para as escolas?",
+        "trechos": [
+          "só equipamento",
+          "apenas equipamento",
+          "sem mudar",
+          "formação"
+        ]
+      },
+      {
+        "pergunta": "Quantos alunos deve ter um grupo de reforço?",
+        "trechos": [
+          "2 a 5",
+          "até 5"
+        ]
+      },
+      {
+        "pergunta": "Ampliar creche sem cuidar da qualidade pode prejudicar as crianças?",
+        "trechos": [
+          "Quebec"
+        ]
+      },
+      {
+        "pergunta": "Tempo integral melhora a aprendizagem?",
+        "trechos": [
+          "Mais Educação",
+          "0,47",
+          "sete"
+        ]
+      },
+      {
+        "pergunta": "O que fazer para melhorar a matemática nos anos finais?",
+        "trechos": [
+          "Chicago",
+          "tutor"
+        ]
+      },
+      {
+        "pergunta": "Como reduzir as faltas dos alunos?",
+        "trechos": [
+          "mensagens",
+          "mensagem"
+        ]
+      },
+      {
+        "pergunta": "Como apoiar alunos com autismo na escola comum?",
+        "trechos": [
+          "auxiliar"
+        ]
+      },
+      {
+        "pergunta": "Reprovar no 3º ano ajuda na leitura?",
+        "trechos": [
+          "um quarto",
+          "Mississippi"
+        ]
       }
     ],
     "sem_resposta": [
@@ -155,7 +264,9 @@
       "Qual o salário médio dos professores da rede?",
       "Quantas crianças estão na fila de creche no bairro Aventureiro?",
       "Quantas ações judiciais por vaga de creche Joinville respondeu em 2026?",
-      "Qual foi o Ideb de Joinville em 2024?"
+      "Qual foi o Ideb de Joinville em 2024?",
+      "Qual a nota de Joinville no Pisa?",
+      "Quantos alunos do ensino fundamental estudam em tempo integral em Joinville?"
     ],
     "da_imprensa": [
       "Quantas crianças estão na fila de creche?"

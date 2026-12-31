@@ -42,7 +42,7 @@ PROVAS: dict[str, dict[str, Any]] = {
 # O plano gratuito também limita a 500 chamadas por dia, por projeto do Google; cada prova gasta de 13 a 20.
 INTERVALO_S = 5.0
 _ADMITE_FALTA = re.compile(
-    r"não (há|está|estão|foi|foram|consta|constam|possu|tem|dispõe|informa|traz|existe|contém|é possível|cita|apresenta|menciona)"
+    r"não (há|encontramos|localizamos|está|estão|foi|foram|consta|constam|possu|tem|dispõe|informa|traz|existe|contém|é possível|cita|apresenta|menciona)"
     r"|não disponíve(l|is)|\bnull\b|indisponível|sem (dado|recorte|registro|informaç)|pendente|falta",
     re.IGNORECASE,
 )
