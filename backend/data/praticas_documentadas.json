@@ -1,5 +1,5 @@
 {
- "consultado_em": "2026-12-28",
+ "consultado_em": "2026-12-31",
  "praticas": [
   {
    "id": "SOR-2026",
@@ -151,6 +151,136 @@
    "casos": [
     "iss",
     "iss_malha"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "LON-2025",
+   "cidade": "4113700",
+   "data": "2025",
+   "tipo": "PAGINA",
+   "texto": "Avisou 78.311 contribuintes com diferença na metragem e fez 5.718 mudanças no cadastro, 755 avaliações e 524 vistorias.",
+   "limite": "O relatório não diz quantos avisos viraram imposto pago.",
+   "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-fazenda/73802-relatorio-smf-2025-novo-formato-1/file",
+   "casos": [
+    "iptu_area"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "LON-ITBI",
+   "cidade": "4113700",
+   "data": "2025",
+   "tipo": "PAGINA",
+   "texto": "Implantou o ITBI digital, que recebe a venda do imóvel pela internet.",
+   "limite": "O relatório não diz em quanto tempo a venda chega ao cadastro.",
+   "url": "https://repositorio.londrina.pr.gov.br/index.php/menu-fazenda/73802-relatorio-smf-2025-novo-formato-1/file",
+   "casos": [
+    "iptu_eventos"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SJC-IMG",
+   "cidade": "3549904",
+   "data": "2026-11",
+   "tipo": "PAGINA",
+   "texto": "Comparou imagens com o cadastro e achou 81.805 imóveis: 74.360 a regularizar e 7.445 com redução do imposto.",
+   "limite": "São imóveis apontados, e não já corrigidos. Não há resultado em dinheiro.",
+   "url": "https://www.sjc.sp.gov.br/noticias/2026/novembro/26/prefeitura-quer-regularizar-cadastro-de-81-mil-imoveis/",
+   "casos": [
+    "iptu_area"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SJC-PAG",
+   "cidade": "3549904",
+   "data": "2025-02-18",
+   "tipo": "PAGINA",
+   "texto": "Publicou, antes do vencimento, quantos imóveis já tinham pago: 110.100, sendo 77.370 à vista.",
+   "limite": "É uma contagem parcial, e não a parte paga no ano.",
+   "url": "https://www.sjc.sp.gov.br/noticias/2025/fevereiro/18/70-dos-contribuintes-optam-por-pagar-o-iptu-a-vista-em-sao-jose/",
+   "casos": [
+    "iptu_pagamento"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CGR-FAIXA",
+   "cidade": "5002704",
+   "data": "2026-01",
+   "tipo": "PAGINA",
+   "texto": "Mediu o pagamento à vista por faixa de valor do imóvel. Em 2025, foi de 35,3% nos imóveis de até R$ 50 mil, contra 65,9% em 2024.",
+   "limite": "Mede só o pagamento à vista. O desconto também mudou no período.",
+   "url": "https://cdn.campogrande.ms.gov.br/portal/prod/uploads/sites/29/2026/01/Informativo-SEFAZ-IPTU-e-Taxa-de-Lixo-2026.pdf",
+   "casos": [
+    "iptu_pagamento"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CGR-CURSO",
+   "cidade": "5002704",
+   "data": "2026-05-31",
+   "tipo": "PAGINA",
+   "texto": "Treinou servidores no sistema de cadastro de imóveis e de cálculo do IPTU e do ITBI.",
+   "limite": "Não informa quantos foram treinados nem o resultado.",
+   "url": "https://www.campogrande.ms.gov.br/cgnoticias/noticia/servidores-da-sefaz-passam-por-capacitacao-no-siat/",
+   "casos": [
+    "iptu_valor"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CWB-VISTA",
+   "cidade": "4106902",
+   "data": "2025-04-03",
+   "tipo": "PAGINA",
+   "texto": "Publicou que 389.560 dos 837.763 lançamentos foram pagos à vista (46,5%).",
+   "limite": "Cerca de 135 mil lançamentos são de imóveis isentos, e pagar à vista não é o total pago no ano.",
+   "url": "https://www.curitiba.pr.gov.br/noticias/iptu-2025-foi-pago-a-vista-em-quase-metade-dos-imoveis-da-cidade/76786",
+   "casos": [
+    "iptu_pagamento"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CBA-ZAP",
+   "cidade": "5103403",
+   "data": "2026-11-04",
+   "tipo": "PAGINA",
+   "texto": "Emite a guia do IPTU por WhatsApp. O canal fez mais de 30 mil atendimentos desde maio, 58% sem precisar de servidor.",
+   "limite": "Conta todos os serviços do canal, e não quantos pagaram.",
+   "url": "https://www.cuiaba.mt.gov.br/noticias/prefeitura-de-cuiaba-lanca-canal-oficial-de-whatsapp-para-atendimento-e-servicos-de-iptu",
+   "casos": [
+    "iptu_pagamento"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CON-REV",
+   "cidade": "3118601",
+   "data": "2025",
+   "tipo": "PAGINA",
+   "texto": "Separa o pedido de revisão do IPTU pelo motivo.",
+   "limite": "É orientação ao contribuinte: não mostra tempo nem resultado.",
+   "url": "https://receita.contagem.mg.gov.br/duvidas/?area=62&duvida=407",
+   "casos": [
+    "iptu_revisao"
+   ],
+   "conferido_na_fonte": false
+  },
+  {
+   "id": "JOI-CERT",
+   "cidade": "4209102",
+   "data": "2026-02-12",
+   "tipo": "PAGINA",
+   "texto": "Juntou três certidões do cadastro de imóveis em uma, grátis e pela internet.",
+   "limite": "Facilita a consulta. Não mostra se o cadastro está certo.",
+   "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-promove-desburocratizacao-e-unifica-servicos-relacionados-ao-cadastro-imobiliario/",
+   "casos": [
+    "iptu_eventos"
    ],
    "conferido_na_fonte": true
   }

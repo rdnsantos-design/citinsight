@@ -107,10 +107,11 @@ class TestPraticas(unittest.TestCase):
 class TestLinhasDeInvestigacao(unittest.TestCase):
     def setUp(self) -> None:
         self.casos = {c["id"]: c for c in ler(CAMINHO_CASOS)["casos"]}
-        self.linhas = {k: c for k, c in self.casos.items() if c.get("parte_de")}
+        # As linhas do IPTU têm testes próprios em test_rodada_v39.py.
+        self.linhas = {k: c for k, c in self.casos.items() if c.get("parte_de") and k.startswith("iss")}
 
     def test_sete_hipoteses_sem_duplicar_o_caso_do_iss(self) -> None:
-        codigos = sorted(c["codigo"] for c in self.casos.values() if c.get("codigo"))
+        codigos = sorted(c["codigo"] for k, c in self.casos.items() if c.get("codigo") and k.startswith("iss"))
         self.assertEqual(
             codigos,
             ["ISS-H01", "ISS-H02", "ISS-H02a", "ISS-H03", "ISS-H04", "ISS-H05", "ISS-H06"],

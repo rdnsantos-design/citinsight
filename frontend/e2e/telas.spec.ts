@@ -46,6 +46,8 @@ const TELAS = [
   '/arrecadacao/comparar',
   '/arrecadacao/economia',
   '/arrecadacao/aliquotas',
+  '/arrecadacao/legislacao',
+  '/arrecadacao/casos/iptu_deducoes',
   '/arrecadacao/fontes',
   '/cidadao',
   '/cidadao/indicadores',

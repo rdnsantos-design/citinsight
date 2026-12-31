@@ -1,0 +1,225 @@
+{
+ "escrito_em": "2026-12-31",
+ "eventos": [
+  {
+   "cidade": "4209102",
+   "tributo": "IPTU",
+   "ato": "Lei Complementar 389/2013",
+   "data": "2013-09-27",
+   "desde": null,
+   "titulo": "Alíquotas das casas e apartamentos",
+   "texto": "0,5%, 0,65% ou 0,8%, conforme a área construída.",
+   "limite": "Texto do arquivo da pesquisa, a conferir no original. Atingida pelo alerta do STF.",
+   "url": "https://diariomunicipal.sc.gov.br/arquivosbd/atos/2013/09/1648474812_leicomplementar3892013joinvillesc.docx"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "IPTU",
+   "ato": "Lei Complementar 575/2021",
+   "data": "2021-10-08",
+   "desde": "2022-01-01",
+   "titulo": "Alíquotas dos usos não residenciais",
+   "texto": "Serviços 1%, comércio 1,5%, indústria 2,5%, cooperativa de crédito 3% e banco 5%.",
+   "limite": "Conferida na publicação oficial. Faltam as regras de cada caso.",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/8f56771c3eef11e03c34e67c7010f3ab.pdf"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "IPTU",
+   "ato": "Lei Complementar 572/2021",
+   "data": "2021-09-29",
+   "desde": "2022-01-01",
+   "titulo": "Vencimento do IPTU",
+   "texto": "O vencimento passa a ser depois do quinto dia útil do mês.",
+   "limite": "As datas de cada ano saem em outro ato.",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/2575ad8a77711e68448458e0839dec5b.pdf"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "IPTU",
+   "ato": "Decreto 63.360/2024",
+   "data": "2024-11-29",
+   "desde": "2025-01-01",
+   "titulo": "Correção do IPTU de 2025",
+   "texto": "Reajuste de 4,42% para 2025.",
+   "limite": "A pesquisa leu o índice oficial e não conseguiu guardar o arquivo.",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/5f458d884d06fff40bec48dcc436ec47.pdf"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "IPTU",
+   "ato": "Lei Complementar 727/2025",
+   "data": "2025-09-29",
+   "desde": "2025-09-29",
+   "titulo": "Áreas que passaram a ser urbanas",
+   "texto": "Cria transição para as áreas novas, com dois anos de alíquota zero.",
+   "limite": "Falta concluir se atinge o imposto de 2025.",
+   "url": "https://sei.joinville.sc.gov.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=10000029365744&id_orgao_publicacao=0"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "ISS",
+   "ato": "Lei Complementar 155/2003, versão de 22/12/2022",
+   "data": "2022-12-22",
+   "desde": null,
+   "titulo": "Lista de serviços do ISS",
+   "texto": "Versão mais próxima de 2025 que a pesquisa achou, com 205 itens.",
+   "limite": "É cópia em site que não é da Prefeitura. A data é a da versão, e não a da lei.",
+   "url": "https://leggicomunali.it/issqn-iss-joinville-sc-2022-12-22-versao-compilada"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "ISS",
+   "ato": "Lei Complementar 641/2022",
+   "data": "2022-12-22",
+   "desde": "2022-12-22",
+   "titulo": "Redução para seis serviços",
+   "texto": "Seis itens passam para 2%.",
+   "limite": "Falta confirmar o alcance de cada item.",
+   "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/1c6e204c7f141485e6f7b8cd95a51c19.pdf"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "ISS",
+   "ato": "Lei Complementar 733/2025",
+   "data": "2025-10-20",
+   "desde": "2026-01-01",
+   "titulo": "Redução para armazenagem e terminais",
+   "texto": "Os itens 11.04, 20.01, 20.02 e 20.03 ficam em 2%.",
+   "limite": "Vale desde 2026: não explica a receita de 2025.",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/5844352b82fc545ac29bf41579f2a62f.pdf"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "ISS",
+   "ato": "Lei Complementar 765/2026",
+   "data": "2026-04-30",
+   "desde": null,
+   "titulo": "Local de cobrança, base e incentivos do ISS",
+   "texto": "Muda onde o imposto é devido e separa o item 15.10 em 5% e 2%.",
+   "limite": "Vale desde a publicação, que falta confirmar. Não vale para 2025.",
+   "url": "https://sei.joinville.sc.gov.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=10000031853515&id_orgao_publicacao=0"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "TODOS",
+   "ato": "Lei Complementar 721/2025",
+   "data": "2025-09-02",
+   "desde": null,
+   "titulo": "Aviso eletrônico ao contribuinte",
+   "texto": "A comunicação eletrônica passa a ser a preferida nos processos tributários.",
+   "limite": "A lei não prova que já é usada nem que aumentou a receita.",
+   "url": "https://wwwold.joinville.sc.gov.br/public/portaladm/pdf/jornal/572038523513e9c0b1c1233ad453e589.pdf"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "TAXAS",
+   "ato": "Lei 1.715/1979, com a mudança de 2023",
+   "data": "2023",
+   "desde": null,
+   "titulo": "Conta da taxa de licença",
+   "texto": "Usa a unidade fiscal (UPM), o risco da atividade e o tamanho da empresa.",
+   "limite": "É cópia em site que não é da Prefeitura. Falta a publicação da Lei Complementar 644/2023.",
+   "url": "https://leggicomunali.it/codigo-tributario-joinville-sc-2025-09-15-versao-consolidada"
+  },
+  {
+   "cidade": "4209102",
+   "tributo": "TAXAS",
+   "ato": "Tabela mensal da UPM",
+   "data": "2025",
+   "desde": "2025-01-01",
+   "titulo": "Valor da unidade fiscal em 2025",
+   "texto": "Foi de R$ 398,11 em janeiro a R$ 415,13 em dezembro.",
+   "limite": "Vale o mês do fato. Não se usa a média do ano.",
+   "url": "https://www.joinville.sc.gov.br/publicacoes/tabela-de-valores-unidade-padrao-municipal-upm/"
+  },
+  {
+   "cidade": "3549904",
+   "tributo": "TAXAS",
+   "ato": "Lei Complementar 697/2025",
+   "data": "2025-09-23",
+   "desde": "2026-01-01",
+   "titulo": "Nova taxa de coleta de lixo",
+   "texto": "Cria a taxa e revoga as regras anteriores.",
+   "limite": "Não vale para 2025.",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2025/LC_2025_00000697.pdf"
+  },
+  {
+   "cidade": "3549904",
+   "tributo": "IPTU",
+   "ato": "Lei Complementar 698/2025",
+   "data": "2025-09-23",
+   "desde": "2026-01-01",
+   "titulo": "Novo valor dos imóveis",
+   "texto": "Atualiza a planta de valores, com limites de aumento em 2026 e 2027.",
+   "limite": "Não vale para 2025.",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2025/LC_2025_00000698.pdf"
+  },
+  {
+   "cidade": "3549904",
+   "tributo": "TODOS",
+   "ato": "Lei Complementar 699/2025",
+   "data": "2025-09-23",
+   "desde": "2026-01-01",
+   "titulo": "Isenções da taxa de coleta e do IPTU",
+   "texto": "Define quem fica isento. O artigo do ITBI vale desde a publicação.",
+   "limite": "Não vale para 2025, menos o ITBI.",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/LeisComplementares/2025/LC_2025_00000699.pdf"
+  },
+  {
+   "cidade": "3547809",
+   "tributo": "TODOS",
+   "ato": "Lei Complementar 6/2025",
+   "data": "2025-12-20",
+   "desde": "2026-04-01",
+   "titulo": "Novo código tributário",
+   "texto": "Substitui as regras antigas a partir de abril de 2026.",
+   "limite": "Para 2025, valem as leis anteriores.",
+   "url": "https://santoandre.splonline.com.br/Arquivo/Documents/PLC/PLC12024/447067-202601051138216420022M3CED.pdf?identificador=3100380032003800350032003A00540052004100"
+  },
+  {
+   "cidade": "3547809",
+   "tributo": "ISS",
+   "ato": "Leis 8.581/2003 e 10.000/2017",
+   "data": "2017-09-29",
+   "desde": null,
+   "titulo": "Lista de serviços do ISS",
+   "texto": "Traz o código da cidade ao lado do código nacional, que podem ser diferentes.",
+   "limite": "A lista de 2017 não prova a regra de 2025.",
+   "url": "https://web.santoandre.sp.gov.br/arquivos/copia_de_lista_de_servicos_-_lei_10_000_27083357.pdf"
+  },
+  {
+   "cidade": "3547809",
+   "tributo": "TAXAS",
+   "ato": "Decreto 18.223/2023",
+   "data": "2023-12-27",
+   "desde": null,
+   "titulo": "Taxa de fiscalização e licença",
+   "texto": "Cobrada no primeiro dia do ano, menos para atividade eventual.",
+   "limite": "Só há um trecho. Faltam o texto inteiro e a tabela de valores.",
+   "url": "https://www.jusbrasil.com.br/legislacao/4241828802/decreto-18223-23-sp-santo-andre"
+  },
+  {
+   "cidade": "3205200",
+   "tributo": "ISS",
+   "ato": "Lei 7.131/2024",
+   "data": "2024-12-31",
+   "desde": null,
+   "titulo": "Mudanças no ISS com prazo de 90 dias",
+   "texto": "A lei manda esperar 90 dias para o que aumenta imposto.",
+   "limite": "Falta a data de efeito de cada artigo.",
+   "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/L71312024.html"
+  },
+  {
+   "cidade": "3205200",
+   "tributo": "ISS",
+   "ato": "Lei 7.358/2025",
+   "data": "2025-12-23",
+   "desde": "2025-12-23",
+   "titulo": "Local de cobrança e materiais no ISS",
+   "texto": "Muda a retenção do item 14.14 e exclui o 4.24.",
+   "limite": "Valer desde a publicação não garante que já possa ser cobrada.",
+   "url": "https://legislacao.vilavelha.es.gov.br/Arquivo/Documents/legislacao/html/L73582025.html"
+  }
+ ]
+}

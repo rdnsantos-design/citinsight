@@ -19,6 +19,7 @@ export const ABAS_ARRECADACAO = [
   'comparar',
   'economia',
   'aliquotas',
+  'legislacao',
   'fontes',
 ] as const;
 export type AbaArrecadacao = (typeof ABAS_ARRECADACAO)[number];

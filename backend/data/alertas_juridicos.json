@@ -1,0 +1,29 @@
+{
+ "consultado_em": "2026-12-31",
+ "alertas": [
+  {
+   "id": "AL01",
+   "tributo": "IPTU",
+   "titulo": "O STF proibiu alíquota de IPTU definida pelo tamanho do imóvel",
+   "situacao": "A conferir pela Procuradoria (PGM) e pela SEFAZ",
+   "decisao": "No Tema 1.455, o STF decidiu que é inconstitucional lei municipal posterior à Emenda Constitucional 29, de 2000, que fixa a alíquota do IPTU pela área do imóvel.",
+   "desde": "2026-08-12",
+   "alcance": "Vale desde 12/08/2026. O STF preservou as cobranças e os pagamentos anteriores a essa data, menos os casos que já estavam em discussão na Prefeitura ou na Justiça.",
+   "nao_conclui": [
+    "Não diz que o carnê de Joinville é inválido nem que há dinheiro a devolver. Isso depende da análise jurídica.",
+    "Não diz qual alíquota ficaria no lugar.",
+    "A receita já recebida continua mostrada como está nas contas oficiais."
+   ],
+   "fonte": "Migalhas, 14/10/2026",
+   "url": "https://www.migalhas.com.br/quentes/466445/stf-limita-efeitos-de-decisao-que-proibiu-aliquota-de-iptu-pela-area",
+   "cidades": {
+    "4209102": {
+     "texto": "Pela pesquisa, a Lei Complementar 389/2013 cobra das casas e apartamentos 0,5%, 0,65% ou 0,8%, conforme a área construída. O IPTU de 2027 já está sendo cobrado, com primeiro vencimento em 11/01/2027.",
+     "limite": "O texto da lei veio do arquivo da pesquisa, e ainda não foi conferido no original. Não encontramos lei posterior que mude esse critério, o que não prova que ela não exista.",
+     "proximo_passo": "Pedir à PGM um parecer sobre o artigo 17 da Lei Complementar 389/2013 e o IPTU de 2027.",
+     "perfis": ["C01", "C02", "C03", "C04", "C05", "A01", "A02"]
+    }
+   }
+  }
+ ]
+}

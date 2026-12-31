@@ -111,6 +111,7 @@ export const MODULOS: Record<ModuloId, Modulo> = {
       doImposto('comparar', 'Comparar impostos', Scale, 'Comparar'),
       doImposto('economia', 'Economia', BriefcaseBusiness),
       doImposto('aliquotas', 'Alíquotas', Percent),
+      doImposto('legislacao', 'Legislação', BookOpenText),
       doImposto('fontes', 'Fontes e qualidade', FileCheck),
     ],
   },
@@ -191,7 +192,7 @@ export function temVisualNovo(rota: Rota, ehJoinville: boolean): boolean {
     case 'colegiado':
       return true;
     case 'arrecadacao':
-      return abaDaArrecadacao(rota, ehJoinville) === 'oportunidades';
+      return ['oportunidades', 'legislacao'].includes(abaDaArrecadacao(rota, ehJoinville));
     case 'cidadao':
       return !rota.aba;
     case 'ouvidoria':

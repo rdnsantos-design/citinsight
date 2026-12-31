@@ -38,9 +38,11 @@ from .arrecadacao_aliquotas import (
     router,
     uma_aliquota,
 )
+from .arrecadacao_iptu import iptu_para_ia
 from .arrecadacao_s2 import Mensal, _comparar, _fontes, obter_mensal
 from .database import get_db
 from .models import AchadoArrecadacao
+from .services.alertas_juridicos import alertas_da_cidade
 from .services.arrecadacao_aliquotas import (
     CAMINHO_ALIQUOTAS,
     CAMINHO_MUDANCAS,
@@ -473,8 +475,8 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
         antes, depois = simples[anos_simples[0]](c), simples[anos_simples[-1]](c)
         return None if not antes or depois is None else (depois / antes - 1) * 100
 
-    def desconto(c: str) -> float | None:
-        bruto, liquido = (dados.valor(c, ano, "COSIP", b) for b in ("bruta", "liquida"))
+    def desconto(c: str, tributo: str = "COSIP", ano_: int = ano) -> float | None:
+        bruto, liquido = (dados.valor(c, ano_, tributo, b) for b in ("bruta", "liquida"))
         return None if not bruto or liquido is None else (bruto - liquido) / bruto * 100
 
     return {
@@ -525,6 +527,10 @@ def _numeros(m: Mensal) -> dict[str, list[dict[str, Any]]]:
                 ano,
                 lambda c: m.parte_divida(c, ano, "IPTU"),
             ),
+        ],
+        "iptu_deducoes": [
+            linha("Parte descontada do IPTU", "pct", a, lambda c, a=a: desconto(c, "IPTU", a))
+            for a in (ano, ano - 1)
         ],
         "divida_ativa": [
             linha("Aumento do saldo no ano", "pct", ano, alta_do_saldo),
@@ -593,9 +599,8 @@ def _com_praticas(caso: dict[str, Any], consulta: Consulta) -> dict[str, Any]:
     return {
         **caso,
         # Sem outra cidade com resposta no grupo escolhido, não há sinal para contar.
-        "sinal": sinal_da_rotina(declaradas[0])
-        if declaradas and declaradas[0]["n"]
-        else caso.get("sinal") or None,
+        "sinal": caso.get("sinal")
+        or (sinal_da_rotina(declaradas[0]) if declaradas and declaradas[0]["n"] else None),
         "praticas_declaradas": declaradas,
         "praticas_documentadas": documentadas,
     }
@@ -631,15 +636,21 @@ def montar(m: Mensal, achados: Mapping[str, list[AchadoArrecadacao]]) -> dict[st
         "aliquotas_a_rever": None,
         "simples_nacional": None,
         "cidades_em_estudo": None,
+        "alertas": alertas_da_cidade(consulta.codigo_base),
         "fontes": [],
     }
     # Os textos foram escritos para uma cidade. Para outra, não há caso, e não um texto genérico.
     if consulta.codigo_base != documento["cidade"]:
         return resposta
     numeros = _numeros(m)
-    # As linhas de investigação do ISS partem do mesmo número do caso principal.
-    for caso in documento["casos"]:
-        numeros.setdefault(caso["id"], numeros["iss"][:1] if caso.get("parte_de") else [])
+    acima = {c["id"]: c.get("parte_de") for c in documento["casos"]}
+
+    def principal(id_: str) -> str:
+        return principal(acima[id_]) if acima[id_] else id_
+
+    # As linhas de investigação sem número próprio partem do mesmo número do caso principal.
+    for id_ in acima:
+        numeros.setdefault(id_, numeros[principal(id_)][:1] if acima[id_] else [])
     arquivos = (CAMINHO_MENSAL, CAMINHO_DIVIDA, CAMINHO_SETORES, CAMINHO_SIMPLES, CAMINHO_ALIQUOTAS, CAMINHO_DECLARADAS)
     return {
         **resposta,
@@ -716,6 +727,8 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
         "simples_nacional": resposta["simples_nacional"],
         "cidades_em_estudo": resposta["cidades_em_estudo"],
         "posicionamento": posicionamento_para_ia(consulta),
+        "alertas_juridicos": resposta["alertas"],
+        "iptu_mesmo_imovel": iptu_para_ia(consulta),
         "aliquotas_a_rever": rever
         and {
             "data_do_cadastro": rever["data_do_cadastro"],

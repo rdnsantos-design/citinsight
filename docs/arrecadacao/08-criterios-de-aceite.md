@@ -211,6 +211,20 @@ CP-01: PARCIAL. Finalidade P0. Evidência E1: há sinal nos números, e a causa 
 - [x] Cada caso tem página própria, com o próximo passo e a passagem para Gestão.
 - [x] Criada a meta, a pessoa vai para a página dela em Gestão e consegue voltar ao caso.
 - [x] Nenhum texto, número, ordem ou situação de caso mudou.
-- [ ] Aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] Aprovado por Rodrigo e conferido no site depois de publicado (PR 121, 29/12/2026).
 
 CP-01: CONFORME. Finalidade P0: a mudança aproxima o caso da ação e não altera evidência nem recomendação. CP-02: PARCIAL, porque os casos seguem só de Joinville. CP-03: NÃO APLICÁVEL, sem posição nem nota nova entre cidades.
+
+## Rodada v3.9: IPTU, legislação e alerta jurídico (31/12/2026)
+
+- [x] A comparação de IPTU aparece como simulação, sem posição, com a mediana das outras cidades e quantas têm valor.
+- [x] Toda falta de valor tem motivo. Zero só aparece quando a lei dá zero.
+- [x] Os grupos de 33 e de 47 cidades têm medianas próprias, iguais às da pesquisa. O padrão segue 33.
+- [x] As contagens de imóveis mostram data, fonte e cuidado, sem subtração entre elas.
+- [x] Nenhuma lei aparece como conferida, e projeto de lei não aparece como lei.
+- [x] O alerta do STF aparece só na cidade e nos imóveis atingidos, e não conclui sobre validade nem devolução.
+- [x] A receita com a mesma regra não aparece em tela, rota nem resposta da IA.
+- [x] Nenhuma tabela do banco mudou.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: CONFORME. CP-02: PARCIAL. CP-03: PARCIAL, com condições iguais BLOQUEADA. Detalhes em [10](10-rodada-v39.md).

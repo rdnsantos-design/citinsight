@@ -36,6 +36,8 @@ router = APIRouter(prefix="/api/v1/arrecadacao", tags=["Arrecadação"])
 JOINVILLE = "4209102"
 POP_MIN_PADRAO = 500_000
 POP_MAX_PADRAO = 1_000_000
+# A tela manda este número quando a faixa não tem limite de cima.
+SEM_TETO = 50_000_000
 # O grupo por população usa sempre o mesmo ano, para não mudar de cidade ao trocar o período.
 ANO_POPULACAO_GRUPO = 2025
 ANO_CENSO = 2022
@@ -255,7 +257,11 @@ def obter_consulta(
             if pop_min <= dados.populacao[c][ANO_POPULACAO_GRUPO] <= pop_max
         ]
         faixa = f"{pop_min:,} a {pop_max:,}".replace(",", ".")
-        descricao = f"Cidades de {faixa} habitantes"
+        descricao = (
+            f"Cidades com mais de {pop_min:,} habitantes".replace(",", ".")
+            if pop_max >= SEM_TETO
+            else f"Cidades de {faixa} habitantes"
+        )
     return Consulta(dados, codigo_base, grupo, descricao, base)
 
 
