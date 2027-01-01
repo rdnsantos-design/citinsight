@@ -1,4 +1,26 @@
 {
+  "notas": [
+    "Consultor da SEPROT ampliado em 01/01/2027: de 6 para 41 fichas. As 07 a 13 trazem números de Joinville; as 14 a 34, estudos e casos de encosta, alerta, mudança de famílias e drenagem; as 35 a 41, de segurança pública. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal. Estudo que só mostra associação, ou antes e depois, diz isso na ficha. Resultado fraco ou contestado entrou de propósito: fichas 19, 20, 27, 36 e 39.",
+    "O plano de riscos cita as sirenes de Nova Friburgo como exemplo de queda de mortes; o estudo da UFRJ achou 4% de saída de casa (ficha 19). Joinville não decidiu comprar sirenes: o plano pede estudo de viabilidade.",
+    "Somas nossas a partir das tabelas do Capítulo 10 do plano: 451 moradias nas 25 primeiras áreas de encosta; 57 áreas de inundação com 20.597 moradias, 28 delas com volta menor que dez anos (10.421 moradias). Os valores em reais são do próprio plano.",
+    "O indicador de população em alto risco segue congelado, e a Pasta, sem cor. Nada mudou em indicadores, metas ou telas.",
+    "Não localizado até 01/01/2027: início das obras de encosta, situação dos R$ 8,8 milhões do Novo PAC, adoção dos novos limites de chuva, início da Patrulha Maria da Penha e resultado das câmeras.",
+    "Várias fontes foram lidas por extração automática; em algumas, só o resumo (o campo `paginas` diz). As fichas 10, 11, 17 e 20 usam a imprensa."
+  ],
+  "contexto": {
+    "nome": "Proteção Civil e Segurança Pública",
+    "ouvidoria_2025": "771 processos (1,02%); 19 elogios (1,43%); recorte por bairro: null.",
+    "fepese": "34 perguntas de Segurança e Defesa Civil: 23 prontas em painel e 11 em fila de espera. Os valores não foram enviados (null).",
+    "rankings": "CLP 2026 Segurança em {clp:Segurança}; IEGM 2024 i-Cidade (proteção da cidade e defesa civil): {iegm:i-Cidade}.",
+    "prioridades": "Reduzir as famílias em área de risco, com obra, alerta e fiscalização da ocupação. O percentual de 15,71% da população em alto risco está desatualizado e em conferência: não usar como situação atual.",
+    "fontes": [
+      "Plano Municipal de Gestão de Riscos de Desastres 2026",
+      "Ouvidoria 2025 (Joinville)",
+      "CLP 2026",
+      "IEGM/TCE-SC"
+    ]
+  },
   "busca": [
     {
       "pergunta": "Como reduzir as famílias em área de alto risco?",
@@ -7,6 +29,66 @@
     {
       "pergunta": "A Prefeitura pode remover moradores de área de risco?",
       "ficha": "SEPROT-05"
+    },
+    {
+      "pergunta": "Quanto custam as obras nas encostas?",
+      "ficha": "SEPROT-07"
+    },
+    {
+      "pergunta": "Quanto de chuva liga o alerta hoje?",
+      "ficha": "SEPROT-08"
+    },
+    {
+      "pergunta": "Quantas moradias alagam com frequência?",
+      "ficha": "SEPROT-09"
+    },
+    {
+      "pergunta": "Quantas obras de macrodrenagem foram entregues?",
+      "ficha": "SEPROT-10"
+    },
+    {
+      "pergunta": "Quanto Joinville conseguiu do Novo PAC?",
+      "ficha": "SEPROT-11"
+    },
+    {
+      "pergunta": "O plano de riscos é oficial, tem decreto?",
+      "ficha": "SEPROT-13"
+    },
+    {
+      "pergunta": "Como Hong Kong reduziu os deslizamentos?",
+      "ficha": "SEPROT-14"
+    },
+    {
+      "pergunta": "Dá para fazer drenagem barata no morro com os moradores?",
+      "ficha": "SEPROT-15"
+    },
+    {
+      "pergunta": "A sirene faz as pessoas saírem de casa?",
+      "ficha": "SEPROT-19"
+    },
+    {
+      "pergunta": "Voluntários ajudam o aviso de enchente a chegar?",
+      "ficha": "SEPROT-21"
+    },
+    {
+      "pergunta": "O que acontece quando as famílias são levadas para longe?",
+      "ficha": "SEPROT-26"
+    },
+    {
+      "pergunta": "Vale a pena comprar as casas que alagam?",
+      "ficha": "SEPROT-28"
+    },
+    {
+      "pergunta": "Guarda municipal reduz homicídios?",
+      "ficha": "SEPROT-36"
+    },
+    {
+      "pergunta": "Iluminação nas ruas reduz crime?",
+      "ficha": "SEPROT-37"
+    },
+    {
+      "pergunta": "A Patrulha Maria da Penha funciona?",
+      "ficha": "SEPROT-40"
     }
   ],
   "comparacoes": {
@@ -14,5 +96,54 @@
       "base": "csc",
       "coluna": "% da população exposta a alto risco de ameaças naturais"
     }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quanto custam as obras nas encostas e por onde começar?",
+        "trechos": [
+          "13,3",
+          "95,3"
+        ]
+      },
+      {
+        "pergunta": "Vale a pena comprar sirenes para os morros?",
+        "trechos": [
+          "4%",
+          "viabilidade"
+        ]
+      },
+      {
+        "pergunta": "Quantas moradias alagam com frequência em Joinville?",
+        "trechos": [
+          "10.421"
+        ]
+      },
+      {
+        "pergunta": "Aumentar a guarda municipal reduz homicídios em Joinville?",
+        "trechos": [
+          "30%",
+          "pequenas"
+        ]
+      },
+      {
+        "pergunta": "Quanto Joinville conseguiu do Novo PAC para encostas?",
+        "trechos": [
+          "8,8"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantas casas já foram retiradas das áreas de risco em 2026?"
+    ],
+    "da_imprensa": [
+      "Quanto Joinville conseguiu do Novo PAC para encostas?"
+    ],
+    "prioridades_da_tela": [
+      {
+        "indicador": "Homicídios",
+        "score": 50.0
+      }
+    ]
   }
 }

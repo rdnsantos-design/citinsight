@@ -22,8 +22,8 @@ palavras: plano, área de risco, medida, obra, alerta, monitoramento, cheia, ocu
 - De 2000 a 2024, foram registrados 3.080 escorregamentos, 2.539 alagamentos, 587 inundações e 152 enxurradas ([Capítulo 2 do plano](https://www.joinville.sc.gov.br/wp-content/uploads/2026/06/Cap.-2-Anexo-III-Historico-dos-Desastres-no-Municipio-e-Situacao-Atual-na-Gestao-de-Riscos-PMGRD.pdf)).
 
 ## Leitura para Joinville
-- As medidas já estão escritas. Falta escolher as primeiras, com setor, prazo e recurso.
+- As medidas já estão escritas. A fila das obras, com prazo e custo, está na ficha SEPROT-07. Falta garantir o recurso.
 
 ## Limites
-- No trecho lido não há custo, prazo nem número de moradias por medida. O capítulo foi lido em parte.
+- Este capítulo não traz custo nem prazo, e foi lido em parte. Eles estão no Capítulo 10: a ficha SEPROT-07 traz as obras nas encostas, e a SEPROT-09, as áreas que alagam.
 - O próprio plano aponta limites no banco de registros de desastres.
