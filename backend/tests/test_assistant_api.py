@@ -267,6 +267,31 @@ class TestAssistantServiceFallback(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "", "LLM_API_KEY": ""}):
             self.assertIn("Próximo passo da Pasta: Criar a meta sobre prevenção", perguntar("SES")["resposta"])
 
+    def test_proximo_passo_so_vai_a_ia_quando_a_pergunta_pede(self) -> None:
+        """Com o passo na instrução, a IA abria com ele respostas sobre faltas, fila da habitação e radar."""
+        pedem = (
+            "Por onde começar?", "O que devo fazer primeiro?", "Qual é a prioridade da Pasta?", "O que é mais urgente?",
+            "Onde focar?", "E depois?", "O que devemos fazer agora?", "Como está a Pasta?", "Como está a SES?",
+            "Qual o maior problema da Pasta?", "Quais os próximos passos?", "Qual o nosso pior indicador?",
+            "Qual meta devo criar?", "Me dê um resumo da Pasta",
+        )
+        nao_pedem = (
+            "Como reduzir as faltas dos servidores?", "Como está a vacinação?", "Radar reduz acidentes?",
+            "Quantas famílias estão na fila da habitação?", "O que fazer para reduzir a fila de exames?",
+            "Como está a atenção primária?", "Onde está o foco de dengue?", "Quantos atendimentos de urgência houve?",
+            "Qual bairro tem o pior sinal de celular?", "O que é o plano de ação da dengue?",
+        )
+        passo = {"titulo": "Criar a meta sobre suicídio", "texto": "O assunto ainda não tem meta."}
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "teste"}), mock.patch(
+            "backend.services.assistant._chamar_gemini", return_value="ok"
+        ) as chamada:
+            for pergunta in (*pedem, *nao_pedem):
+                with self.subTest(pergunta=pergunta):
+                    responder_pergunta_assistente("4209102", pergunta, pasta_sigla="SES", proximo_passo=passo)
+                    self.assertEqual(chamada.call_args.kwargs["proximo_passo"], passo if pergunta in pedem else None)
+                    # O texto fixo de prioridades contradiz a página e continua fora.
+                    self.assertNotIn("prioridades", chamada.call_args.args[1]["pasta_foco"])
+
     def test_prioridades_contexto_injetadas_no_prompt_gemini_e_no_fallback(self) -> None:
         import json
 
