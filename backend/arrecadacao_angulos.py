@@ -357,6 +357,31 @@ def reducoes(consulta: Consulta = Depends(obter_consulta)) -> dict[str, Any]:
     }
 
 
+def _pct(valor: float) -> str:
+    return f"{valor:+.1f}%".replace(".", ",")
+
+
+def _reais(valor: float) -> str:
+    return "R$ " + f"{valor:,.2f}".translate(str.maketrans(",.", ".,"))
+
+
+def _angulos_por_extenso(x: dict[str, Any]) -> str:
+    """Uma frase por tributo: com campos soltos, a IA já leu percentual como reais e trocou de taxa."""
+    hab, pag, por_pag = x["por_habitante"], x["pagadores"], x["por_pagador"]
+    partes = [f"{x['nome']}, de {x['ano_inicio']} a {x['ano_fim']}, sem inflação."]
+    partes.append(f"Quem paga: {_pct(pag['variacao'])}." if pag else "Quem paga: sem dado.")
+    partes.append(f"Valor por pagador: {_pct(por_pag['variacao'])}." if por_pag else "Valor por pagador: sem dado.")
+    if hab["valor"] is None:
+        partes.append("Valor por habitante: sem dado.")
+    else:
+        partes.append(
+            f"Valor por habitante: de {_reais(hab['inicio'])} para {_reais(hab['fim'])} ({_pct(hab['valor'])})."
+        )
+    if hab["mediana"] is not None:
+        partes.append(f"No mesmo período, o valor por habitante na cidade do meio variou {_pct(hab['mediana'])}.")
+    return " ".join(partes)
+
+
 def angulos_para_ia(consulta: Consulta) -> dict[str, Any]:
     """Os ângulos de cada tributo e o resultado das reduções, com o que não dá para concluir."""
     registro = reducoes(consulta)["reducoes"]
@@ -368,10 +393,9 @@ def angulos_para_ia(consulta: Consulta) -> dict[str, Any]:
                 "nome": x["nome"],
                 "periodo": f"{x['ano_inicio']} a {x['ano_fim']}, sem inflação",
                 "regra_de_cobranca": x["regra"],
-                "pagadores_variacao_pct": x["pagadores"] and x["pagadores"]["variacao"],
-                "pagadores_aviso": x["pagadores"] and x["pagadores"]["nota"],
-                "por_pagador_variacao_pct": x["por_pagador"] and x["por_pagador"]["variacao"],
-                "por_habitante_variacao_pct": x["por_habitante"]["valor"],
+                "mudanca_na_regra": x["mudanca"],
+                "quatro_angulos": _angulos_por_extenso(x),
+                "aviso_dos_pagadores": x["pagadores"] and x["pagadores"]["nota"],
                 "leitura": x["leitura"],
                 "falta": x["falta"],
             }
@@ -382,10 +406,15 @@ def angulos_para_ia(consulta: Consulta) -> dict[str, Any]:
                 "setor": r["titulo"],
                 "desde": r["desde"],
                 "aliquota": f"de {r['aliquota_antes']:g}% para {r['aliquota_depois']:g}%",
-                "empresas_fora_do_simples": {
-                    k: r["depois"][k] for k in ("de", "ate", "inicio", "fim", "valor", "mediana", "n")
-                },
                 "conclusao": r["conclusao"]["texto"],
+                "empresas_fora_do_simples": {
+                    "em_joinville": {k: r["depois"][k] for k in ("de", "ate", "inicio", "fim")},
+                    "variacao_em_joinville_pct": r["depois"]["valor"],
+                    "cidades_que_seguem_em_5_pct": {
+                        "quantas": r["depois"]["n"],
+                        "variacao_da_cidade_do_meio_pct": r["depois"]["mediana"],
+                    },
+                },
                 "limite": r["limite"],
                 "receita": r["receita"],
             }
