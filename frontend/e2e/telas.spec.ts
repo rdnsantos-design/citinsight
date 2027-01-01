@@ -54,6 +54,7 @@ const TELAS = [
   '/cidadao/catalogo',
   '/cidadao/catalogo?grupo=todos',
   '/cidadao/jornadas',
+  '/cidadao/jornadas/exame-de-laboratorio',
   '/cidadao/percepcao',
   '/cidadao/servicos/obter-atendimento-de-emergencia-em-saude',
   '/cidadao/servicos/reclamar-ou-sugerir-manutencao-de-via-publica-pavimentada',

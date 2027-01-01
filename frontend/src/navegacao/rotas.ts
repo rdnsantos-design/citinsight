@@ -58,6 +58,10 @@ export type GrupoNaRota = (typeof GRUPOS_OBSERVADOS)[number];
 const ABAS_CIDADAO = ['indicadores', 'catalogo', 'jornadas', 'percepcao'] as const;
 export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
 
+/** Jornadas com página própria. */
+export const JORNADAS_COM_PAGINA = ['exame-de-laboratorio'] as const;
+export type JornadaComPagina = (typeof JORNADAS_COM_PAGINA)[number];
+
 interface PastaNaRota {
   pasta?: string;
   /** Aba da página da Pasta. */
@@ -76,7 +80,7 @@ export type Rota =
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
   // `ficha` é um serviço da Carta sem estudo; `grupo` filtra o catálogo.
-  | { secao: 'cidadao'; servico?: ServicoCidadao; ficha?: string; aba?: AbaCidadao; grupo?: GrupoNaRota }
+  | { secao: 'cidadao'; servico?: ServicoCidadao; ficha?: string; aba?: AbaCidadao; grupo?: GrupoNaRota; jornada?: JornadaComPagina }
   | { secao: 'tecnico'; aba?: AbaTecnico }
   | { secao: 'desatualizados'; item?: string };
 
@@ -190,6 +194,10 @@ export function lerEndereco(endereco: string): Rota | null {
       }
       return comAba({ secao: 'arrecadacao' as const }, ABAS_ARRECADACAO);
     case 'cidadao': {
+      if (segundo === 'jornadas' && partes.length === 3) {
+        const jornada = umDe(JORNADAS_COM_PAGINA, terceiro);
+        return jornada ? { secao: 'cidadao', aba: 'jornadas', jornada } : null;
+      }
       if (segundo !== 'servicos') {
         const grupo = umDe(GRUPOS_OBSERVADOS, url.searchParams.get('grupo'));
         return segundo === 'catalogo' && partes.length === 2 && grupo
@@ -240,6 +248,7 @@ export function montarEndereco(rota: Rota): string {
     case 'cidadao':
       if (rota.servico ?? rota.ficha) return `${BASE.cidadao}/servicos/${rota.servico ?? rota.ficha}`;
       if (rota.aba === 'catalogo') return comBusca(`${BASE.cidadao}/catalogo`, 'grupo', rota.grupo);
+      if (rota.jornada) return `${BASE.cidadao}/jornadas/${rota.jornada}`;
       return rota.aba ? `${BASE.cidadao}/${rota.aba}` : BASE.cidadao;
     case 'colegiado':
     case 'banco':

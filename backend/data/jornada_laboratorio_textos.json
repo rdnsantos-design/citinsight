@@ -1,0 +1,70 @@
+{
+  "etapas": {
+    "E00": {"nome": "A pessoa precisa do exame", "situacao": "carta", "sabemos": "A Carta pede uma consulta antes, no posto ou com especialista. Não sabemos quantas pessoas precisam do exame nem quantas não conseguem pedir."},
+    "E01": {"nome": "O pedido é autorizado", "situacao": "carta", "sabemos": "Quem pede o exame entrega a autorização com local, dia e hora da coleta. Um pedido pode ter vários exames."},
+    "E02": {"nome": "A coleta é marcada", "situacao": "numero", "sabemos": "É a única etapa com número próprio da Prefeitura: agendamentos e faltas, por ano. Não sabemos quantos foram cancelados ou remarcados."},
+    "E03": {"nome": "A pessoa se prepara", "situacao": "carta", "sabemos": "A Carta explica o jejum e o frasco. Não sabemos quantas coletas se perdem por falta de preparo."},
+    "E04": {"nome": "O sangue é colhido ou o frasco é entregue", "situacao": "carta", "sabemos": "São dois caminhos: o sangue é colhido na unidade, e urina e fezes vêm de casa. Nos dois, a pessoa recebe um protocolo."},
+    "E05": {"nome": "O laboratório confere se a amostra serve", "situacao": "fora_da_carta", "sabemos": "A Carta não fala desta parte. Não sabemos quantas amostras são recusadas nem quantas pessoas precisam voltar."},
+    "E06": {"nome": "O exame é feito", "situacao": "numero", "sabemos": "O Ministério da Saúde publica quantos exames são feitos na cidade. O número inclui as unidades do estado e pessoas de fora, e não só o Laboratório Municipal. Não mostra quanto cada exame demora."},
+    "E07": {"nome": "O resultado fica pronto", "situacao": "carta", "sabemos": "O dia e a hora vêm no protocolo de cada pessoa. A Carta não dá um prazo geral."},
+    "E08": {"nome": "A pessoa vê o resultado", "situacao": "carta", "sabemos": "Pode ser pela internet ou no balcão. \"Imediata\", na Carta, é a consulta pela internet depois do dia marcado no protocolo, e não o tempo do exame."},
+    "E09": {"nome": "O resultado volta para o cuidado", "situacao": "fora", "sabemos": "Ver o resultado não prova que houve retorno ao médico. Esta parte é da consulta, e não do laboratório."}
+  },
+  "medidas": {
+    "LAB18_DEMANDA": {"etapa": "E00", "nome": "Pedidos de exame recebidos"},
+    "LAB18_ESPERA": {"etapa": "E04", "nome": "Espera do pedido até a coleta"},
+    "LAB18_COLETAS": {"etapa": "E04", "nome": "Coletas feitas"},
+    "LAB18_APTIDAO": {"etapa": "E05", "nome": "Amostras que serviram para o exame"},
+    "LAB18_RECOLETA": {"etapa": "E05", "nome": "Pessoas chamadas para colher de novo"},
+    "LAB18_PROCESSAMENTO": {"etapa": "E06", "nome": "Tempo da chegada da amostra até o exame pronto"},
+    "LAB18_PRAZO_RESULTADO": {"etapa": "E07", "nome": "Resultados entregues no prazo"},
+    "LAB18_COMPLETUDE": {"etapa": "E07", "nome": "Pedidos com todos os exames prontos"},
+    "LAB18_ACESSO": {"etapa": "E08", "nome": "Resultados vistos pela internet e no balcão"},
+    "LAB18_PENDENCIAS": {"etapa": "E02", "nome": "Pedidos parados, em cada etapa"},
+    "LAB18_EXPERIENCIA": {"etapa": "E08", "nome": "O que a pessoa achou do atendimento"}
+  },
+  "regras": [
+    "Agendamento menos falta não é coleta feita. Pode ter havido cancelamento ou remarcação.",
+    "Uma pessoa pode ter vários pedidos, um pedido pode ter vários exames, e uma coleta pode ter várias amostras.",
+    "O primeiro resultado pronto não encerra um pedido com vários exames.",
+    "Quem ainda espera precisa aparecer na conta. Medir só quem já terminou faz a espera parecer menor.",
+    "Os números do Laboratório Municipal e dos postos ficam separados, até a Pasta dizer se algum agendamento está nos dois."
+  ],
+  "primeiras": ["SES08", "SES04", "SES03", "SES07", "SES02"],
+  "perguntas": {
+    "SES01": "O que conta como pedido de exame, e quais unidades entram na conta?",
+    "SES02": "Dá para seguir o mesmo caso do pedido ao resultado? O que liga um ao outro?",
+    "SES03": "Quais postos entram no número dos postos de coleta? O relatório de 2025 fala em 15, e a Carta lista 10.",
+    "SES04": "O que conta como falta, cancelamento e remarcação?",
+    "SES05": "Fica registrado quando a coleta não acontece por falta de preparo?",
+    "SES06": "Como se registra a amostra recusada e a nova coleta?",
+    "SES07": "Quais exames são feitos fora do Laboratório Municipal? O que marca o dia em que o resultado ficou pronto?",
+    "SES08": "Qual é o prazo de cada tipo de exame, e a partir de que dia ele conta?",
+    "SES09": "Quando um pedido com vários exames é dado como completo?",
+    "SES10": "Quantos resultados são vistos pela internet, quantos dão erro e quantos são entregues no balcão?",
+    "SES11": "Existe pesquisa de satisfação com quem fez exame?",
+    "SES12": "O que mudou no atendimento entre 2025 e a Carta atual, de julho de 2026?",
+    "FEP01": "Os dados de saúde que a FEPESE já recebeu incluem o laboratório e os postos de coleta? De que período?",
+    "FEP02": "Esses dados separam pedido, exame e agendamento?",
+    "FEP03": "Há outra base com amostras e resultados?",
+    "FEP04": "Os dados já ligam o pedido, a coleta e o resultado? Quantos ficam sem par?",
+    "FEP05": "Dá para refazer as faltas de 2025 e chegar ao mesmo número?",
+    "FEP06": "Os painéis previstos sobre filas e exames especializados incluem o exame de laboratório?",
+    "FEP07": "De quanto em quanto tempo os dados são atualizados, e como sairiam os totais?",
+    "FEP08": "Como os totais serão calculados na origem, para não expor ninguém em grupos pequenos?"
+  },
+  "condicoes": {
+    "G1": "A Pasta confirma o que entra na conta e desde quando.",
+    "G2": "Está claro como um caso passa de uma etapa para a outra, e quantos ficam sem ligação.",
+    "G3": "As faltas de 2025 são refeitas e batem, ou a diferença é explicada.",
+    "G4": "Quem ainda espera e quem cancelou aparecem na conta.",
+    "G5": "O começo e o fim de cada espera estão definidos.",
+    "G6": "Só totais, sem dados de pessoas.",
+    "G7": "A fonte existe, está liberada e pode ser lida de novo."
+  },
+  "faltas": [
+    {"nome": "Laboratório Municipal", "indicador": "CI47PUB_LAB_LMS", "ano": 2024, "agendamentos": 62362, "faltas": 20732, "taxa": 33.24},
+    {"nome": "Postos de coleta", "indicador": "CI47PUB_LAB_POSTOS", "ano": 2024, "agendamentos": 88937, "faltas": 24726, "taxa": 27.8}
+  ]
+}

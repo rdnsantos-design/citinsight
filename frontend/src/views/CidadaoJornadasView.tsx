@@ -9,12 +9,14 @@ import {
   JORNADAS,
   JORNADAS_EM,
   JORNADA_DOS_CANAIS,
+  PAGINA_DA_JORNADA,
   RELACOES,
   etapaDe,
   nomeDoServico,
   type Jornada,
   type Relacao,
 } from '../data/jornadasServicos';
+import { LinkInterno } from '../navegacao/LinkInterno';
 import { NOME_GRUPO, observadoPorId } from '../data/servicosObservados';
 
 const CAMINHOS = JORNADAS.filter((j) => j.id !== JORNADA_DOS_CANAIS);
@@ -48,6 +50,14 @@ const Caminho: React.FC<{ jornada: Jornada }> = ({ jornada }) => (
     <p className="mt-2 rounded-xl bg-fundo p-4 text-sm text-slate-700">
       <strong className="text-slate-900">Não somar.</strong> {jornada.cuidado}
     </p>
+    {PAGINA_DA_JORNADA[jornada.id] && (
+      <LinkInterno
+        para={{ secao: 'cidadao', aba: 'jornadas', jornada: PAGINA_DA_JORNADA[jornada.id] }}
+        className={`${BOTAO} mt-3`}
+      >
+        Ver etapa por etapa
+      </LinkInterno>
+    )}
   </li>
 );
 
