@@ -55,7 +55,8 @@ class TestConsultores(unittest.TestCase):
         self.assertEqual(contextos, {"SDE": {"nome": "Economia", "rankings": "Em 1º (X).", "fepese": None}})
 
     def test_sem_ia_nao_nega_a_biblioteca_que_existe(self) -> None:
-        with patch.dict("os.environ", {"GEMINI_API_KEY": "", "LLM_API_KEY": ""}):
+        with patch.dict("os.environ", {"GEMINI_API_KEY": "", "LLM_API_KEY": ""}), patch.dict(CONTEXTO_PASTAS):
+            CONTEXTO_PASTAS.pop("SAS")  # Pasta com fichas e sem contexto, seja qual for o estado dos arquivos.
             com = responder_pergunta_assistente("4209102", "Como estamos?", "SAS")["resposta"]
             sem = responder_pergunta_assistente("4209102", "Como estamos?", "NOVA")["resposta"]
         self.assertRegex(com, r"tem \d+ fichas com fonte")
