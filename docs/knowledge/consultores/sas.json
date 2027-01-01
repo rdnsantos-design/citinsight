@@ -1,4 +1,24 @@
 {
+  "notas": [
+    "Consultor da SAS ampliado em 01/01/2027: de 7 para 46 fichas. As fichas 8 a 14 trazem números de Joinville; as 15 a 18, regras e média do país; as 19 a 46, estudos e casos do Brasil e do mundo. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal; estudo e lei ficam em fichas separadas. Resultado nulo, contestado ou que pode ser acaso entrou de propósito e é dito na ficha: 31, 35, 36, 37, 44 e 46.",
+    "Fontes lidas por extração automática; em várias, só o resumo (o campo `paginas` diz). Não localizados: resultado da licitação do centro de acolhimento, unidades reservadas do Minha Casa, Minha Vida, e quantas pessoas saíram da rua de forma duradoura.",
+    "A conta de 27% dos acolhidos em famílias (ficha 13) é nossa e aproximada: soma do ano, e não quem está acolhido em um mesmo dia, que é a base da meta nacional de 25%.",
+    "`indicadores/sas.json` não mudou."
+  ],
+  "contexto": {
+    "nome": "Assistência Social",
+    "ouvidoria_2025": "519 processos (0,69%); recorte por bairro: null.",
+    "fepese": "22 perguntas em fila de espera e nenhuma pronta, com foco em violência contra a mulher.",
+    "rankings": "IPS Brasil 2026: 207,08 famílias em situação de rua a cada 10 mil do Cadastro Único, 31ª entre 33 cidades do mesmo porte.",
+    "prioridades": "Reduzir o número de pessoas em situação de rua, com saída para moradia e trabalho; proteger crianças, mulheres e idosos em risco.",
+    "fontes": [
+      "IPS Brasil 2026",
+      "Cadastro Único",
+      "Prefeitura de Joinville",
+      "Ouvidoria 2025 (Joinville)"
+    ]
+  },
   "busca": [
     {
       "pergunta": "Quantas pessoas em situação de rua há em Joinville?",
@@ -11,6 +31,106 @@
     {
       "pergunta": "Pode haver internação involuntária?",
       "ficha": "SAS-06"
+    },
+    {
+      "pergunta": "O que as pessoas em situação de rua dizem que ajudaria a sair?",
+      "ficha": "SAS-08"
+    },
+    {
+      "pergunta": "Quantas pessoas esperam vaga no acolhimento?",
+      "ficha": "SAS-09"
+    },
+    {
+      "pergunta": "O que o Tribunal de Contas pediu sobre situação de rua?",
+      "ficha": "SAS-10"
+    },
+    {
+      "pergunta": "Quantas pessoas o Consultório na Rua atendeu?",
+      "ficha": "SAS-11"
+    },
+    {
+      "pergunta": "Quantas famílias estão no Cadastro Único?",
+      "ficha": "SAS-12"
+    },
+    {
+      "pergunta": "Quantas crianças estão em família acolhedora em Joinville?",
+      "ficha": "SAS-13"
+    },
+    {
+      "pergunta": "Quantas mulheres a Casa Abrigo Viva Rosa acolheu?",
+      "ficha": "SAS-14"
+    },
+    {
+      "pergunta": "O Minha Casa Minha Vida reserva moradia para quem vive na rua?",
+      "ficha": "SAS-15"
+    },
+    {
+      "pergunta": "Qual a meta nacional para família acolhedora?",
+      "ficha": "SAS-17"
+    },
+    {
+      "pergunta": "Como a Finlândia reduziu o número de pessoas sem casa?",
+      "ficha": "SAS-19"
+    },
+    {
+      "pergunta": "Moradia com apoio reduz prisão e uso de abrigo?",
+      "ficha": "SAS-21"
+    },
+    {
+      "pergunta": "Quanto custa o moradia primeiro?",
+      "ficha": "SAS-22"
+    },
+    {
+      "pergunta": "Como evitar que a pessoa volte para a rua depois do acolhimento?",
+      "ficha": "SAS-23"
+    },
+    {
+      "pergunta": "Como evitar que famílias percam a casa por aluguel atrasado?",
+      "ficha": "SAS-24"
+    },
+    {
+      "pergunta": "Que cidade brasileira fez aluguel para quem vivia na rua?",
+      "ficha": "SAS-28"
+    },
+    {
+      "pergunta": "O tratamento obrigatório de drogas funciona?",
+      "ficha": "SAS-32"
+    },
+    {
+      "pergunta": "Operação para retirar pessoas da rua resolve?",
+      "ficha": "SAS-33"
+    },
+    {
+      "pergunta": "Criança acolhida vai melhor em família ou em abrigo?",
+      "ficha": "SAS-34"
+    },
+    {
+      "pergunta": "O Criança Feliz melhorou o desenvolvimento das crianças?",
+      "ficha": "SAS-35"
+    },
+    {
+      "pergunta": "O Bolsa Família reduz mortes de crianças?",
+      "ficha": "SAS-38"
+    },
+    {
+      "pergunta": "Como achar quem tem direito ao BPC e não recebe?",
+      "ficha": "SAS-39"
+    },
+    {
+      "pergunta": "É melhor dar cesta básica ou cartão?",
+      "ficha": "SAS-41"
+    },
+    {
+      "pergunta": "Como reduzir a solidão dos idosos?",
+      "ficha": "SAS-42"
+    },
+    {
+      "pergunta": "Como prevenir a violência contra a mulher no bairro?",
+      "ficha": "SAS-44"
+    },
+    {
+      "pergunta": "O que funciona com adolescentes em medida socioeducativa?",
+      "ficha": "SAS-46"
     }
   ],
   "comparacoes": {
@@ -18,5 +138,79 @@
       "base": "ips",
       "coluna": "Famílias em Situação de Rua"
     }
+  },
+  "prova": {
+    "com_resposta": [
+      {
+        "pergunta": "Quantas pessoas esperam vaga no acolhimento?",
+        "trechos": [
+          "34"
+        ]
+      },
+      {
+        "pergunta": "O que as pessoas em situação de rua dizem que ajudaria a sair?",
+        "trechos": [
+          "32%",
+          "35%"
+        ]
+      },
+      {
+        "pergunta": "O que o Tribunal de Contas pediu sobre situação de rua?",
+        "trechos": [
+          "julho de 2027",
+          "Centro Pop"
+        ]
+      },
+      {
+        "pergunta": "Como evitar que a pessoa volte para a rua depois do acolhimento?",
+        "trechos": [
+          "nove meses",
+          "5%",
+          "19%"
+        ]
+      },
+      {
+        "pergunta": "O tratamento obrigatório de drogas funciona?",
+        "trechos": [
+          "nove",
+          "não há prova",
+          "Não há prova",
+          "não mostra"
+        ]
+      },
+      {
+        "pergunta": "Como prevenir a violência contra a mulher no bairro?",
+        "trechos": [
+          "46%",
+          "acaso"
+        ]
+      },
+      {
+        "pergunta": "É melhor dar cesta básica ou cartão?",
+        "trechos": [
+          "11,50",
+          "3,30"
+        ]
+      },
+      {
+        "pergunta": "O Criança Feliz melhorou o desenvolvimento das crianças?",
+        "trechos": [
+          "nenhum efeito",
+          "sem efeito",
+          "não melhor",
+          "Não"
+        ]
+      }
+    ],
+    "sem_resposta": [
+      "Quantas pessoas saíram da rua de forma definitiva em 2026?",
+      "Qual o salário da equipe do CREAS?"
+    ],
+    "da_imprensa": [],
+    "prioridades_da_tela": [
+      {
+        "indicador": "População em situação de rua"
+      }
+    ]
   }
 }
