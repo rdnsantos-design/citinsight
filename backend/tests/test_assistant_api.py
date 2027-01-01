@@ -292,6 +292,30 @@ class TestAssistantServiceFallback(unittest.TestCase):
                     # O texto fixo de prioridades contradiz a página e continua fora.
                     self.assertNotIn("prioridades", chamada.call_args.args[1]["pasta_foco"])
 
+    def test_cor_da_pasta_so_vai_a_ia_quando_a_pergunta_pede(self) -> None:
+        cor = [{"pasta": "CAJ", "cor": "Vermelho", "motivos": ["Abaixo do alvo: coleta de esgoto"]}]
+        casos = (
+            ("CAJ", "Nossa perda de água é maior que a das outras cidades?", False),
+            ("CAJ", "Quanto custa a tarifa?", False),
+            ("CAJ", "Por que a Pasta está vermelha?", True),
+            ("CAJ", "Como está o esgoto?", True),
+            ("CAJ", "Qual indicador ficou abaixo do alvo?", True),
+            ("CAJ", "Por onde começar?", True),
+            (None, "Quanto custa a tarifa?", True),
+        )
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "teste"}), mock.patch(
+            "backend.services.assistant._chamar_gemini", return_value="ok"
+        ) as chamada:
+            for pasta, pergunta, vai in casos:
+                with self.subTest(pergunta=pergunta, pasta=pasta):
+                    responder_pergunta_assistente("4209102", pergunta, pasta_sigla=pasta, semaforo_contexto=cor)
+                    self.assertEqual(bool(chamada.call_args.kwargs["semaforo_contexto"]), vai)
+
+    def test_resumo_sem_ia_nao_mostra_none(self) -> None:
+        with mock.patch.dict(os.environ, _env_sem_chaves_llm(), clear=True):
+            resposta = responder_pergunta_assistente("4209102", "As aulas estão cheias?", pasta_sigla="SESPORTE")["resposta"]
+        self.assertNotIn("None", resposta)
+
     def test_prioridades_contexto_injetadas_no_prompt_gemini_e_no_fallback(self) -> None:
         import json
 
