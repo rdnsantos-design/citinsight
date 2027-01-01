@@ -24,6 +24,7 @@ TIPOS_DE_DOCUMENTO = {
     "PAGINA": "Página oficial",
     "CONTRATO": "Exigência de edital",
     "DECLARACAO": "Resposta oficial",
+    "NOTICIA": "Notícia",
 }
 SITUACOES_TI = ("A_CONFIRMAR", "CONFERIR_HOJE", "FALTA_DADO")
 

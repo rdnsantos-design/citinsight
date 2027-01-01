@@ -161,3 +161,14 @@ test('Voltar retorna à tela anterior no mesmo ponto da página', async ({ page 
     .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - antes))
     .toBeLessThan(150);
 });
+
+test('em Alíquotas, dá para comparar com uma cidade escolhida', async ({ page }) => {
+  await page.goto('/arrecadacao/aliquotas');
+  await esperarTela(page);
+  await page.getByLabel('Comparar com').selectOption({ label: 'São Bernardo do Campo (SP)' });
+  await expect(page.getByText(/A conta usa \d+ de 200 serviços/)).toBeVisible();
+  await page.getByRole('button', { name: /^Alíquota maior/ }).click();
+  await expect(page.getByRole('columnheader', { name: 'São Bernardo do Campo' })).toBeVisible();
+  const [largura, tela] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  expect(largura).toBeLessThanOrEqual(tela);
+});

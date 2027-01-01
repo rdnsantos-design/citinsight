@@ -7,6 +7,7 @@ import {
 } from '../../services/arrecadacaoApi';
 import { Protecao } from '../Protecao';
 import { ReducoesIssSecao } from './ReducoesIss';
+import { DuasCidadesSecao } from './DuasCidades';
 import { CARTAO, RodapeFontes, SemResposta, Selecao, dataBr, percentual } from './comuns';
 
 // Assessoria e consultoria em geral, o mesmo serviço que a API usa quando nenhum é informado.
@@ -392,6 +393,12 @@ export const AliquotasIssArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> 
             diferença de receita.
           </p>
         </section>
+      )}
+
+      {!semCadastro && (
+        <Protecao parte="a comparação com uma cidade escolhida">
+          <DuasCidadesSecao filtros={filtros} />
+        </Protecao>
       )}
 
       <Historico dados={dados} />

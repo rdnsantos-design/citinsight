@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 from backend.services.arrecadacao_aliquotas import (
     CAMINHO_ALIQUOTAS,
@@ -40,6 +41,8 @@ class TestExtracao(unittest.TestCase):
             "07.02.02.000;07.02.02.000;3;2025-05-28T00:00:00;",
         )
         self.assertEqual(vigentes, {"07.02": [3.0, 5.0]})
+        # Início no ano 26 é erro: a linha não entra.
+        self.assertEqual(self._extrair("04.02.05.003;04.02.05.003;4;0026-11-01T00:00:00;"), {})
 
 
 class TestAliquotasApi(TestArrecadacaoApi):
@@ -51,24 +54,42 @@ class TestAliquotasApi(TestArrecadacaoApi):
     def test_consultoria_em_joinville_e_no_grupo(self) -> None:
         dados = self._aliquotas()
         servico = next(s for s in dados["servicos"] if s["codigo"] == "17.01")
-        self.assertEqual((servico["aliquota"], servico["mediana"], servico["n"]), (5, 5, 22))
+        self.assertEqual((servico["aliquota"], servico["mediana"], servico["n"]), (5, 5, 32))
         escolhido = dados["escolhido"]
         com_dado = sum(len(p["cidades"]) for p in escolhido["por_aliquota"])
-        self.assertEqual((com_dado, com_dado + len(escolhido["ausentes"])), (22, dados["N"]))
+        self.assertEqual((com_dado, com_dado + len(escolhido["ausentes"])), (32, dados["N"]))
 
     def test_as_duas_leituras_aparecem_juntas(self) -> None:
         dados = self._aliquotas(incluir_repetidas="false")
-        self.assertEqual(len(dados["cidades_repetidas"]), 7)
+        self.assertEqual(len(dados["cidades_repetidas"]), 9)
         self.assertEqual(dados["resumo"]["todas"]["acima"], 0)
-        self.assertEqual(dados["resumo"]["sem_repetidas"]["acima"], 37)
-        self.assertEqual(sum(s["situacao"] == "acima" for s in dados["servicos"]), 37)
-        self.assertEqual(max(s["n"] for s in dados["servicos"]), 15)
+        self.assertEqual(dados["resumo"]["sem_repetidas"]["acima"], 24)
+        self.assertEqual(sum(s["situacao"] == "acima" for s in dados["servicos"]), 24)
+        self.assertEqual(max(s["n"] for s in dados["servicos"]), 24)
 
     def test_cidade_sem_cadastro_nao_recebe_aliquota(self) -> None:
-        dados = self._aliquotas(codigo_base="5002704")
+        documento = ler(CAMINHO_ALIQUOTAS)
+        sem = {c: v for c, v in documento["cidades"].items() if c != "5002704"}
+        with patch("backend.arrecadacao_aliquotas.ler") as falso:
+            falso.side_effect = lambda c: {**documento, "cidades": sem} if c == CAMINHO_ALIQUOTAS else ler(c)
+            dados = self._aliquotas(codigo_base="5002704")
         self.assertTrue(all(s["aliquota"] is None for s in dados["servicos"]))
         self.assertEqual(dados["resumo"]["todas"]["sem_comparacao"], len(dados["servicos"]))
         self.assertIsNone(dados["historico"])
+
+    def test_duas_cidades(self) -> None:
+        rota = f"{ROTA}/aliquotas/duas-cidades"
+        vazia = self.client.get(rota).json()
+        self.assertIsNone(vazia["comparacao"])
+        self.assertEqual(len(vazia["opcoes"]), 32)
+        c = self.client.get(rota, params={"outra": "3548708"}).json()["comparacao"]
+        self.assertEqual(c["resumo"], {"menor": 72, "igual": 79, "maior": 22})
+        self.assertEqual((sum(c["resumo"].values()), len(c["servicos"]), c["N"]), (c["n"], c["n"], 200))
+        iss = c["iss_por_habitante"]
+        self.assertEqual((iss["ano"], iss["cidade"], iss["outra"]), (2025, 866.23, 1117.64))
+        # A própria cidade e cidade fora do grupo não servem.
+        for codigo in (JOINVILLE, "3550308"):
+            self.assertEqual(self.client.get(rota, params={"outra": codigo}).status_code, 404)
 
     def test_mudancas_batem_com_o_cadastro(self) -> None:
         mudancas = self._aliquotas()["historico"]["mudancas"]

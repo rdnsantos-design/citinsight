@@ -241,3 +241,15 @@ CP-01: CONFORME. CP-02: PARCIAL. CP-03: PARCIAL, com condições iguais BLOQUEAD
 - [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
 
 CP-01: PARCIAL. Finalidade P2, complementar: informa o efeito de mudanças já feitas, sem recomendar. Evidência E1. Faltam pagadores e receita por serviço, que só a Prefeitura tem. CP-02: PARCIAL, porque a comparação serve a qualquer cidade e as regras só foram escritas para Joinville. CP-03: PARCIAL, sem nota nem posição de competitividade; a contagem de empresas é aproximação.
+
+## Rodada v4.0: cadastro novo de alíquotas e práticas (01/01/2027)
+
+- [x] O arquivo do governo tem a data interna e a impressão digital gravadas, e refazer a carga dá o mesmo resultado.
+- [x] As contas que usam as alíquotas foram refeitas e comparadas com as anteriores: nenhuma conclusão mudou.
+- [x] A comparação com uma cidade mostra quantos serviços entram na conta, o ISS por habitante das duas e nenhum ranking.
+- [x] Linha com data impossível não entra, e falta de alíquota não vira zero.
+- [x] Cada prática nova foi lida na fonte e diz o que não prova. As que não abriram ficaram de fora.
+- [x] Nenhuma recomendação de mudar alíquota. Nenhuma tabela do banco mudou.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: PARCIAL. Finalidade P0 nas práticas e P2, complementar, nas alíquotas. Evidência: documentos e cadastro públicos; falta conferir como Joinville trabalha. CP-02: CONFORME, a comparação serve a qualquer cidade com cadastro. CP-03: PARCIAL, com condições iguais BLOQUEADA. Detalhes em [11](11-rodada-v40.md).
