@@ -59,6 +59,25 @@ class TestConsultorSap(unittest.TestCase):
         fechado = self.anos["2025"]
         self.assertIn(f"{fechado['sem_vencedor']} de {fechado['sem_vencedor'] + fechado['homologados']}", self.fichas["SAP-03"])
 
+    def test_compras_entre_cidades_conferem_com_o_arquivo(self) -> None:
+        dados = json.loads((RAIZ / "backend/data/compras_entre_cidades.json").read_text(encoding="utf-8"))
+        for lista, posicao, meio in ((dados["tempo"], "11º de 17", "47"), (dados["tempo_mesmo_sistema"], "8º lugar", "52")):
+            joinville = next(c for c in lista if c["codigo_ibge"] == "4209102")
+            outras = [c["mediana_dias"] for c in lista if c is not joinville]
+            self.assertTrue(posicao.startswith(f"{sum(v < joinville['mediana_dias'] for v in outras) + 1}º"))
+            self.assertEqual(f"{statistics.median(outras):.0f}", meio)
+            for texto in (posicao, f"{joinville['mediana_dias']:g} dias", meio):
+                self.assertIn(texto, self.fichas["SAP-69"])
+        razoes = [r["joinville"] / r["mediana_das_outras"] for r in dados["remedios"]]
+        contagem = (len(razoes), sum(r < 0.97 for r in razoes), sum(0.97 <= r <= 1.03 for r in razoes), sum(r > 1.03 for r in razoes))
+        self.assertEqual(contagem, (83, 55, 11, 17))
+        self.assertAlmostEqual(statistics.median(razoes), 0.9, places=2)
+        self.assertTrue(all(r["cidades_comparadas"] >= 4 for r in dados["remedios"]))
+        gliclazida = next(r for r in dados["remedios"] if r["remedio"].startswith("Gliclazida"))
+        excesso = (gliclazida["joinville"] - gliclazida["mediana_das_outras"]) * gliclazida["quantidade_do_edital"]
+        self.assertEqual(round(excesso / 1000), 284)
+        self.assertIn("R$ 284 mil", self.fichas["SAP-70"])
+
     def test_nota_de_planejamento_confere_com_o_iegm(self) -> None:
         plano = json.loads((RAIZ / "backend/data/iegm_municipal.json").read_text(encoding="utf-8"))["joinville"]
         item = self.indicadores["sap-nota-planejamento"]
