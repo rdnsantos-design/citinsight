@@ -50,6 +50,12 @@ class TestConsultorSde(unittest.TestCase):
             ("SDE-10", "clp", "Renda média do trabalho formal", 2),
             ("SDE-10", "clp", "Crescimento da renda média do trabalho formal", 2),
             ("SDE-10", "clp", "Formalidade no mercado de trabalho", 2),
+            ("SDE-27", "csc", "% da força de trabalho empregada no setor de TIC", 2),
+            ("SDE-28", "csc", "% da força de trabalho em educação, pesquisa e desenvolvimento", 2),
+            ("SDE-28", "clp", "Recursos para pesquisa e desenvolvimento científico", 2),
+            ("SDE-29", "csc", "Crescimento do número de empresas formais (exceto MEI)", 2),
+            ("SDE-29", "csc", "Crescimento das empresas de economia criativa", 2),
+            ("SDE-29", "clp", "Empregos no setor criativo", 2),
         ):
             with self.subTest(nome):
                 valor, mediana, lugar = _medida(base, nome)

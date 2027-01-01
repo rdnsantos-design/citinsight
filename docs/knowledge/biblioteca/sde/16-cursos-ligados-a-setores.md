@@ -9,7 +9,7 @@ url: https://www.nber.org/papers/w28248
 paginas: resumo
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: estudo, evidência, prova, curso, qualificação, treinamento, funciona, vale a pena, renda, salário, empresas, setor, Senai, formação, desempregado
+palavras: estudo, evidência, prova, curso, qualificação, treinamento, funciona, vale a pena, renda, salário, empresas, setor, Senai, formação, desempregado, ganhar mais, pessoa, que curso faz
 ---
 
 ## O que a fonte mostra

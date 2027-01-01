@@ -25,6 +25,6 @@ palavras: emprego, empregos, vagas, carteira assinada, Caged, saldo, contrataç�
 
 ## Limites
 - Caged e Rais contam de formas diferentes: não subtrair 1,14% de 5,47%.
-- O saldo do ano inteiro de 2025 e o de 2026 depois de abril não foram localizados por município.
+- O saldo até novembro de 2026 está na ficha SDE-19. Os números de 2025 mudam um pouco entre as notícias, porque o Caged corrige meses anteriores.
 - A Prefeitura influencia o emprego, mas não o controla: juros, câmbio e decisões das empresas pesam mais.
 - O dado conta vagas em empresas da cidade, e não moradores empregados.

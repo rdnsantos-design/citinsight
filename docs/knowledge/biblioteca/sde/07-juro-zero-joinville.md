@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/servicos/aderir-ao-programa-juro-zero-de-jo
 paginas: página completa
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: juro zero, crédito, empréstimo, financiamento, microcrédito, MEI, microempresa, pequeno negócio, dinheiro emprestado, banco do empreendedor, Blusol, Sicredi, Sicoob
+palavras: juro zero, crédito, empréstimo, financiamento, microcrédito, MEI, microempresa, pequeno negócio, dinheiro emprestado, banco do empreendedor, Blusol, Sicredi, Sicoob, conseguir, consegue, onde pegar empréstimo
 ---
 
 ## O que a fonte mostra

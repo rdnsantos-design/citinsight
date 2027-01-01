@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/noticias/cepat-oferece-21-mil-vagas-de-empr
 paginas: notícia completa
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: falta de mão de obra, falta gente, vagas abertas, vaga de emprego, Cepat, Sine, trabalhador, contratar, apagão, aprendiz, pessoa com deficiência, feira de oportunidades, bairro
+palavras: falta de mão de obra, falta gente, vagas abertas, vaga de emprego, Cepat, Sine, trabalhador, contratar, apagão, aprendiz, pessoa com deficiência, feira de oportunidades, bairro, não acham trabalhador, empresas não acham, por que
 ---
 
 ## O que a fonte mostra
@@ -26,5 +26,5 @@ palavras: falta de mão de obra, falta gente, vagas abertas, vaga de emprego, Ce
 
 ## Limites
 - São vagas anunciadas no Cepat, e não todas as da cidade.
-- Não foi localizado quantas pessoas encaminhadas pelo Cepat foram contratadas. É o número que mais ajudaria a Pasta: confirmar se existe.
+- As colocações registradas pelo Cepat em 2024 estão na ficha SDE-20.
 - Não há dado oficial de desemprego só de Joinville nas fontes lidas.
