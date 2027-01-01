@@ -5,6 +5,8 @@ import {
   type FiltrosArrecadacao,
   type SituacaoAliquota,
 } from '../../services/arrecadacaoApi';
+import { Protecao } from '../Protecao';
+import { ReducoesIssSecao } from './ReducoesIss';
 import { CARTAO, RodapeFontes, SemResposta, Selecao, dataBr, percentual } from './comuns';
 
 // Assessoria e consultoria em geral, o mesmo serviço que a API usa quando nenhum é informado.
@@ -393,6 +395,9 @@ export const AliquotasIssArrecadacao: React.FC<{ filtros: FiltrosArrecadacao }> 
       )}
 
       <Historico dados={dados} />
+      <Protecao parte="o antes e depois das reduções do ISS">
+        <ReducoesIssSecao filtros={filtros} />
+      </Protecao>
       <ContaDeEquilibrio />
       <RodapeFontes fontes={dados.fontes}>
         Mostra só o ISS: não há cadastro nacional parecido para os outros impostos.

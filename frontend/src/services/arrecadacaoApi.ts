@@ -431,6 +431,97 @@ export interface BaseArrecadacao {
   fontes: FonteReceita[];
 }
 
+/** Um tributo pelos quatro ângulos. Variações em %, sem inflação, de `ano_inicio` a `ano_fim`. */
+export interface AngulosDoTributo {
+  tipo: string;
+  nome: string;
+  ano_inicio: number;
+  ano_fim: number;
+  regra: string | null;
+  mudanca: string | null;
+  ato: string | null;
+  url: string | null;
+  pagadores: {
+    nome: string;
+    nota: string;
+    fontes: { ano: number; fonte: string; url: string }[];
+    inicio: number;
+    fim: number;
+    variacao: number | null;
+  } | null;
+  por_pagador: { inicio: number; fim: number; variacao: number | null } | null;
+  por_habitante: VariacaoComparada;
+  leitura: string;
+  falta: string;
+}
+
+export interface AngulosArrecadacao {
+  cidade: CidadeResumida;
+  grupo: GrupoComparacao;
+  ano_precos: number;
+  linhas: AngulosDoTributo[];
+  fontes: FonteReceita[];
+}
+
+/** Empresas da cidade em dois anos e a variação ao lado das cidades que não reduziram. */
+export interface EmpresasComparadas {
+  de: number;
+  ate: number;
+  inicio: number;
+  fim: number;
+  valor: number | null;
+  mediana: number | null;
+  /** Limites da metade central das outras cidades. */
+  baixo: number | null;
+  alto: number | null;
+  posicao: number | null;
+  /** Cidades comparadas, sem a avaliada. */
+  n: number;
+  lugar: 'acima' | 'no_meio' | 'abaixo' | null;
+}
+
+export interface ReducaoIss {
+  id: string;
+  titulo: string;
+  desde: string;
+  ato: string;
+  url: string;
+  aliquota_antes: number;
+  aliquota_depois: number;
+  equilibrio_pct: number;
+  fora_da_conta: string;
+  limite: string;
+  depois: EmpresasComparadas;
+  antes: EmpresasComparadas;
+  outras_leituras: (EmpresasComparadas & { nome: string })[];
+  firme: boolean;
+  serie: { ano: number; fora: number; todas: number }[];
+  poucas: boolean;
+  conclusao: { id: string; texto: string };
+  receita: {
+    ano_antes: number;
+    ano_depois: number;
+    ano_precos: number;
+    antes: number;
+    depois: number;
+    variacao: number;
+    servicos_antes: number;
+    servicos_depois: number;
+    servicos_variacao: number;
+    fonte: string;
+    url: string;
+    limite: string;
+  } | null;
+  estimativa_de_queda: { valor: number; texto: string; fonte: string; url: string } | null;
+}
+
+export interface ReducoesIss {
+  cidade: CidadeResumida;
+  minimo_de_empresas: number;
+  reducoes: ReducaoIss[];
+  fontes: FonteReceita[];
+}
+
 export type SituacaoCaso = 'em_investigacao' | 'falta_dado' | 'causa_confirmada' | 'descartado';
 
 /** O que a Cláusula Pétrea CP-01 exige de cada caso. O servidor confere antes de enviar. */

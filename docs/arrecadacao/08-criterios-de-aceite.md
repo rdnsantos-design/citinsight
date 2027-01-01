@@ -225,6 +225,19 @@ CP-01: CONFORME. Finalidade P0: a mudança aproxima o caso da ação e não alte
 - [x] O alerta do STF aparece só na cidade e nos imóveis atingidos, e não conclui sobre validade nem devolução.
 - [x] A receita com a mesma regra não aparece em tela, rota nem resposta da IA.
 - [x] Nenhuma tabela do banco mudou.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado (PR 136, 31/12/2026).
 
 CP-01: CONFORME. CP-02: PARCIAL. CP-03: PARCIAL, com condições iguais BLOQUEADA. Detalhes em [10](10-rodada-v39.md).
+
+## Tributos por mais de um ângulo (01/01/2027)
+
+- [x] Cada tributo mostra juntos a regra de cobrança, quem paga, o valor por pagador e o valor por habitante, sem inflação.
+- [x] Sem contagem pública de pagadores, aparece "Sem dado" e o que falta (ITBI, taxas e COSIP).
+- [x] As 22 reduções do ISS foram refeitas a partir da lei de 2017 e do cadastro de 2026: 22 de 199 serviços, nenhum aumento.
+- [x] O antes e depois compara Joinville só com cidades que seguem em 5% em todos os serviços do setor.
+- [x] O resultado aparece mesmo quando não há efeito, com outras formas de fazer a conta e sem afirmar causa.
+- [x] O arquivo de empresas guarda só totais por cidade.
+- [x] Nenhuma recomendação de mudar alíquota. Nenhuma tabela do banco mudou.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: PARCIAL. Finalidade P2, complementar: informa o efeito de mudanças já feitas, sem recomendar. Evidência E1. Faltam pagadores e receita por serviço, que só a Prefeitura tem. CP-02: PARCIAL, porque a comparação serve a qualquer cidade e as regras só foram escritas para Joinville. CP-03: PARCIAL, sem nota nem posição de competitividade; a contagem de empresas é aproximação.
