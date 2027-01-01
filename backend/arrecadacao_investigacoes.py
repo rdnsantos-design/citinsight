@@ -592,6 +592,7 @@ def _com_praticas(caso: dict[str, Any], consulta: Consulta) -> dict[str, Any]:
             **{k: p[k] for k in ("id", "data", "texto", "limite", "url", "conferido_na_fonte")},
             "tipo": TIPOS_DE_DOCUMENTO[p["tipo"]],
             "cidade": consulta.cidade(p["cidade"]),
+            "funcoes": p.get("funcoes", []),
         }
         for p in ler(CAMINHO_DOCUMENTADAS)["praticas"]
         if caso["id"] in p["casos"]
@@ -688,6 +689,9 @@ def investigacoes(
 def _caso_para_ia(caso: dict[str, Any], consulta: Consulta) -> dict[str, Any]:
     # A meta sugerida fica fora: quem a cria é a pessoa, no formulário de Gestão.
     enxuto = {k: v for k, v in caso.items() if k not in ("meta", "praticas")}
+    enxuto["praticas_documentadas"] = [
+        {k: v for k, v in p.items() if k != "funcoes"} for p in caso["praticas_documentadas"]
+    ]
     # Quantas cidades deram cada resposta, com nome, no lugar do código.
     enxuto["praticas_declaradas"] = [
         {
@@ -709,9 +713,10 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
 
     Só Joinville tem casos escritos. As outras cidades recebem a posição delas, sem caso emprestado.
     """
-    # Importação tardia: os dois usam as rotas deste arquivo.
+    # Importação tardia: os três usam as rotas deste arquivo.
     from .arrecadacao_angulos import angulos_para_ia
     from .arrecadacao_posicao import posicionamento_para_ia
+    from .arrecadacao_praticas import como_fazem_para_ia
 
     try:
         dados = obter_dados(db)
@@ -727,6 +732,7 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
         "casos": casos,
         "simples_nacional": resposta["simples_nacional"],
         "cidades_em_estudo": resposta["cidades_em_estudo"],
+        "como_as_cidades_fazem": como_fazem_para_ia(consulta),
         "posicionamento": posicionamento_para_ia(consulta),
         "alertas_juridicos": resposta["alertas"],
         "iptu_mesmo_imovel": iptu_para_ia(consulta),

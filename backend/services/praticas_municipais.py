@@ -15,6 +15,7 @@ from .arrecadacao_complementos import PASTA_DADOS
 CAMINHO_DECLARADAS = PASTA_DADOS / "praticas_declaradas.json"
 CAMINHO_DOCUMENTADAS = PASTA_DADOS / "praticas_documentadas.json"
 CAMINHO_FICHAS_TI = PASTA_DADOS / "fichas_governanca_ti.json"
+CAMINHO_FUNCOES = PASTA_DADOS / "funcoes_iss.json"
 CAMINHO_EVENTOS = PASTA_DADOS / "eventos_receita.json"
 
 TIPOS_DE_DOCUMENTO = {
@@ -25,7 +26,12 @@ TIPOS_DE_DOCUMENTO = {
     "CONTRATO": "Exigência de edital",
     "DECLARACAO": "Resposta oficial",
     "NOTICIA": "Notícia",
+    "DEMONSTRACAO": "Demonstração de sistema",
+    "CONTRATADO": "Contrato",
+    "RELATO": "Número informado pela cidade",
 }
+# Resposta ao questionário entra na mesma lista dos documentos, com nome próprio.
+RESPOSTA_DECLARADA = "Resposta ao Tribunal de Contas"
 SITUACOES_TI = ("A_CONFIRMAR", "CONFERIR_HOJE", "FALTA_DADO")
 
 
@@ -105,3 +111,52 @@ def validar_ficha_ti(ficha: Mapping[str, Any], perguntas: Collection[str]) -> li
     if ficha.get("situacao") != "FALTA_DADO" and not ficha.get("depois_de_2024"):
         erros.append("sem o que se sabe depois de 2024")
     return erros
+
+
+def funcoes_por_cidade(
+    documento: Mapping[str, Any],
+    praticas: Collection[Mapping[str, Any]],
+    declaradas: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    """Cada função do trabalho com o ISS, com o que há publicado em cada cidade estudada.
+
+    `sem_documento` é desconhecido, e não falta da função: por isso não há contagem por cidade,
+    nota nem ordem entre elas.
+    """
+    perguntas = {p["codigo"]: p for p in declaradas["perguntas"]}
+    funcoes = []
+    for funcao in documento["funcoes"]:
+        registros = [
+            {
+                **{k: p[k] for k in ("id", "data", "texto", "limite", "url", "conferido_na_fonte")},
+                "tipo": TIPOS_DE_DOCUMENTO[p["tipo"]],
+                "cidade": p["cidade"],
+            }
+            for p in praticas
+            if funcao["id"] in p.get("funcoes", []) and p["cidade"] in documento["cidades"]
+        ]
+        if codigo := documento["pergunta_do_questionario"].get(funcao["id"]):
+            pergunta = perguntas[codigo]
+            registros += [
+                {
+                    "id": f"{codigo}-{c}",
+                    "data": str(declaradas["ano"]),
+                    "texto": f'Respondeu "{pergunta["respostas"][c]}" à pergunta: {pergunta["pergunta"]}',
+                    "limite": "É o que a cidade declarou, sem auditoria. Pode ter mudado depois.",
+                    "url": None,
+                    "conferido_na_fonte": True,
+                    "tipo": RESPOSTA_DECLARADA,
+                    "cidade": c,
+                }
+                for c in documento["cidades"]
+                if pergunta["respostas"].get(c)
+            ]
+        com_registro = {r["cidade"] for r in registros}
+        funcoes.append(
+            {
+                **funcao,
+                "registros": sorted(registros, key=lambda r: documento["cidades"].index(r["cidade"])),
+                "sem_documento": [c for c in documento["cidades"] if c not in com_registro],
+            }
+        )
+    return funcoes

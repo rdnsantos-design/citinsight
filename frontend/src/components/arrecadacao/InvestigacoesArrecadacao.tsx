@@ -27,6 +27,7 @@ import {
 import { TITULO, TITULO_PAGINA } from '../prefeita/estilos';
 import { AlertasJuridicos } from './AlertaJuridico';
 import { AchadosDoCaso } from './AchadosDoCaso';
+import { ComoFazemSecao } from './ComoFazem';
 import { LeiturasDoIss } from './LeiturasDoIss';
 import { MatrizOportunidades, agruparCasos } from './MatrizOportunidades';
 import { RespostaDeclarada } from './RespostaDeclarada';
@@ -470,6 +471,10 @@ const Caso: React.FC<{
   const pai = dados.casos.find((c) => c.id === caso.parte_de);
   const linhas = agruparCasos(dados.casos).find((g) => g.caso.id === caso.id)?.linhas ?? [];
   const confirmada = caso.situacao === 'causa_confirmada';
+  // No caso do ISS, estes documentos já estão em "Como as cidades fazem".
+  const documentos = (caso.praticas_documentadas ?? []).filter(
+    (p) => caso.id !== 'iss' || !p.funcoes?.length
+  );
   const concluido = confirmada || caso.situacao === 'descartado';
   return (
     <article className="space-y-5">
@@ -553,6 +558,7 @@ const Caso: React.FC<{
       )}
       {caso.id === 'iss' && <LeiturasDoCaso filtros={filtros} />}
       {caso.id === 'iss' && estudo && <CidadesEmEstudo dados={estudo} />}
+      {caso.id === 'iss' && <ComoFazemSecao filtros={filtros} />}
       {caso.praticas_declaradas?.map((p) => (
         <RespostaDeclarada
           key={p.codigo}
@@ -562,9 +568,7 @@ const Caso: React.FC<{
           nomes={dados.nomes ?? {}}
         />
       ))}
-      {Boolean(caso.praticas_documentadas?.length) && (
-        <PraticasComDocumento praticas={caso.praticas_documentadas ?? []} />
-      )}
+      {documentos.length > 0 && <PraticasComDocumento praticas={documentos} />}
       {caso.id === 'aliquotas' && aRever && <TabelaARever dados={aRever} cidade={cidade.nome} />}
       {caso.id === 'iss' && simples && (
         <TabelaSimples dados={simples} codigoIbge={cidade.codigo_ibge} />

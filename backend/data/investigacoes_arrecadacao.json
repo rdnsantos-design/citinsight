@@ -414,6 +414,12 @@
      "apoio": "tem_indicio"
     },
     {
+     "texto": "O sistema contratado pela Prefeitura mostrou, em 2023, relatórios de notas por serviço e por período. Pode bastar usar ou ajustar o que já existe.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, demonstração do sistema, 10/2023",
+     "url": "https://www.joinville.sc.gov.br/public/edital/anexo/f95ec54bc9a58f118caabc487fc467d6.pdf#page=5"
+    },
+    {
      "texto": "A rotina pode ter sido criada depois de 2024, ou o questionário pode ter sido respondido sem ouvir a fiscalização.",
      "apoio": "sem_dado"
     },
@@ -436,7 +442,7 @@
     },
     {
      "tipo": "ferramenta",
-     "texto": "Começar com uma lista simples, feita à mão, e só automatizar se ela se mostrar útil."
+     "texto": "Testar primeiro os relatórios do sistema atual. Começar com uma lista simples e só automatizar se ela se mostrar útil."
     }
    ],
    "cidades_estudo": [
@@ -818,6 +824,183 @@
       "situacao": "falta_dado",
       "evidencia": "E0",
       "motivo": "Primeiro registro. Hipótese da pesquisa ISS05E, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_notas_nacionais",
+   "codigo": "ISS-H07",
+   "parte_de": "iss",
+   "titulo": "Notas do portal nacional no sistema da Prefeitura",
+   "situacao": "falta_dado",
+   "pergunta": "Todas as notas emitidas no portal nacional chegam ao sistema da Prefeitura, sem falta nem repetição?",
+   "sinal": "Desde 20 de julho de 2026, a nota sai pelo portal nacional e o imposto é calculado no sistema da Prefeitura. Não há dado público sobre a passagem de um para o outro.",
+   "explicacoes": [
+    {
+     "texto": "São dois sistemas desde julho de 2026: a nota nasce em um e o imposto é calculado no outro.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, 07/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/emissao-da-nota-fiscal-de-servicos-eletronica-nfs-e-sera-feita-apenas-pelo-portal-nacional-a-partir-do-dia-20-de-julho/"
+    },
+    {
+     "texto": "A nota pode chegar com atraso, repetida ou sem o cancelamento, e atrapalhar a conferência do imposto.",
+     "apoio": "sem_dado"
+    },
+    {
+     "texto": "A passagem pode já estar completa e conferida todos os dias.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quantas notas o portal registrou e quantas chegaram, mês a mês. Só a Prefeitura tem.",
+    "Em quanto tempo as notas e os cancelamentos chegam. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Comparar, mês a mês desde julho de 2026, o total de notas do portal nacional com o total recebido no sistema da Prefeitura, sem abrir dado de empresa.",
+   "caminhos": [
+    {
+     "tipo": "processo",
+     "texto": "Conferir todo mês os dois totais e registrar a diferença e o motivo."
+    },
+    {
+     "tipo": "ferramenta",
+     "texto": "Pedir à empresa do sistema atual um relatório de notas recebidas, repetidas e canceladas, antes de pensar em outro sistema."
+    }
+   ],
+   "cidades_estudo": [
+    "São José dos Campos (SP)",
+    "São Bernardo do Campo (SP)"
+   ],
+   "refuta": "Os totais dos dois sistemas conferem e as notas chegam a tempo.",
+   "medida": "Notas recebidas sobre notas registradas no portal, e dias até a chegada.",
+   "meta": {
+    "objetivo": "Saber se as notas do portal nacional chegam completas à Prefeitura",
+    "resultados": [
+     "Totais do portal e da Prefeitura comparados, mês a mês",
+     "Notas em falta ou repetidas explicadas"
+    ]
+   },
+   "cuidado": "Conferir isto antes de comparar as notas de antes e depois de 20 de julho.",
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Todos",
+    "atividade": "Todos os serviços",
+    "evidencia": "E0",
+    "dimensoes": [
+     "FERRAMENTA_TECNOLOGIA",
+     "INFORMACAO",
+     "PROCESSO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Equipe de tecnologia e sistema da Prefeitura",
+     "responsavel_proposto": "SEFAZ, com apoio de tecnologia",
+     "escopo": "Totais de notas por mês e por tipo de evento, sem nome de empresa",
+     "criterio": "Notas no portal, notas recebidas, repetidas e canceladas, com a data de chegada"
+    },
+    "limites": "Nota que falta no sistema não é imposto perdido: ela pode ser de outra cidade, cancelada ou sem ISS devido.",
+    "gatilho": "Aprofundar quando houver os dois totais do mesmo mês.",
+    "historico": [
+     {
+      "data": "2027-01-01",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa IF03A, sem causa confirmada."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iss_relatorios",
+   "codigo": "ISS-H08",
+   "parte_de": "iss",
+   "titulo": "Relatórios para escolher o que fiscalizar",
+   "situacao": "falta_dado",
+   "pergunta": "A equipe de fiscalização tem relatórios que mostram onde conferir primeiro, e usa esses relatórios?",
+   "sinal": "Os relatórios foram demonstrados em 2023. Não há dado público sobre o uso deles.",
+   "explicacoes": [
+    {
+     "texto": "O sistema contratado pela Prefeitura mostrou, em 2023, relatórios de notas por serviço e por período.",
+     "apoio": "tem_indicio",
+     "fonte": "Prefeitura de Joinville, demonstração do sistema, 10/2023",
+     "url": "https://www.joinville.sc.gov.br/public/edital/anexo/f95ec54bc9a58f118caabc487fc467d6.pdf#page=5"
+    },
+    {
+     "texto": "O relatório pode existir e não juntar base, imposto devido e imposto pago.",
+     "apoio": "sem_dado"
+    },
+    {
+     "texto": "A equipe pode não ter sido treinada para usar, ou pode já usar bem.",
+     "apoio": "sem_dado"
+    }
+   ],
+   "falta": [
+    "Quais relatórios existem hoje e quem usa. Só a Prefeitura tem.",
+    "Quantas empresas escolhidas pelo relatório tinham mesmo uma diferença. Só a Prefeitura tem."
+   ],
+   "proximo_passo": "Listar com a Unidade de Fiscalização de Tributos os relatórios que o sistema atual já oferece, quem usa cada um e o que falta neles.",
+   "caminhos": [
+    {
+     "tipo": "treinamento",
+     "texto": "Treinar a equipe nos relatórios que já existem, com um caso de exemplo sem nome de empresa."
+    },
+    {
+     "tipo": "processo",
+     "texto": "Anotar o resultado de cada conferência, para saber quais relatórios acertam mais."
+    }
+   ],
+   "cidades_estudo": [
+    "São Bernardo do Campo (SP)",
+    "Sorocaba (SP)"
+   ],
+   "refuta": "Os relatórios atuais já bastam, a equipe usa e os resultados são anotados.",
+   "medida": "Conferências que confirmaram a diferença sobre o total de conferências, e dias até a análise.",
+   "meta": {
+    "objetivo": "Saber se a fiscalização do ISS usa bem a informação que já tem",
+    "resultados": [
+     "Lista dos relatórios que existem e de quem usa",
+     "Conferências com resultado anotado"
+    ]
+   },
+   "cp01": {
+    "versao": "1.0",
+    "finalidade": "P0",
+    "origem": "COMPARACAO",
+    "tributo": "ISS",
+    "regime": "Todos",
+    "atividade": "Todos os serviços",
+    "evidencia": "E0",
+    "dimensoes": [
+     "INFORMACAO",
+     "CAPACITACAO",
+     "PROCESSO"
+    ],
+    "normalizacao": {
+     "estado": "BLOQUEADO_DADOS",
+     "motivo": "Nenhuma cidade publica base, imposto devido e imposto pago por serviço e por regime."
+    },
+    "encaminhamento": "BUSCAR_DADOS",
+    "busca": {
+     "fonte": "Equipe de fiscalização da Prefeitura",
+     "responsavel_proposto": "SEFAZ, com apoio de tecnologia",
+     "escopo": "Lista de relatórios e contagem de conferências, sem nome de empresa",
+     "criterio": "Relatórios existentes, uso de cada um e quantas conferências confirmaram a diferença"
+    },
+    "limites": "Ter relatório não prova bom uso, e não ter documento público não prova falta de relatório.",
+    "gatilho": "Aprofundar quando a equipe apontar o que falta nos relatórios atuais.",
+    "historico": [
+     {
+      "data": "2027-01-01",
+      "situacao": "falta_dado",
+      "evidencia": "E0",
+      "motivo": "Primeiro registro. Hipótese da pesquisa IF03A, sem causa confirmada."
      }
     ]
    }

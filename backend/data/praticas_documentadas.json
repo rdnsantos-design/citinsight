@@ -28,7 +28,12 @@
     "iss_bancos",
     "iss_enquadramento"
    ],
-   "conferido_na_fonte": false
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F02",
+    "F07",
+    "F09"
+   ]
   },
   {
    "id": "SBC-2024",
@@ -42,7 +47,11 @@
     "iss_malha",
     "iss_orientacao"
    ],
-   "conferido_na_fonte": false
+   "conferido_na_fonte": false,
+   "funcoes": [
+    "F02",
+    "F17"
+   ]
   },
   {
    "id": "SJC-2020",
@@ -55,7 +64,10 @@
    "casos": [
     "iss_orientacao"
    ],
-   "conferido_na_fonte": true
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F17"
+   ]
   },
   {
    "id": "SJC-2019",
@@ -68,7 +80,10 @@
    "casos": [
     "iss_bancos"
    ],
-   "conferido_na_fonte": true
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F07"
+   ]
   },
   {
    "id": "CON-2020",
@@ -138,7 +153,10 @@
    "casos": [
     "iss_bancos"
    ],
-   "conferido_na_fonte": true
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F07"
+   ]
   },
   {
    "id": "JOI-DADOS",
@@ -152,7 +170,10 @@
     "iss",
     "iss_malha"
    ],
-   "conferido_na_fonte": true
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F02"
+   ]
   },
   {
    "id": "LON-2025",
@@ -296,7 +317,11 @@
     "iss_malha",
     "iss_cobranca"
    ],
-   "conferido_na_fonte": true
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F02",
+    "F09"
+   ]
   },
   {
    "id": "SOR-AVISO",
@@ -309,7 +334,10 @@
    "casos": [
     "iss_cobranca"
    ],
-   "conferido_na_fonte": true
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F09"
+   ]
   },
   {
    "id": "SOR-NOTA",
@@ -388,6 +416,348 @@
     "iptu_pagamento"
    ],
    "conferido_na_fonte": true
+  },
+  {
+   "id": "JOI-POC-NOTA",
+   "cidade": "4209102",
+   "data": "2023-10",
+   "tipo": "DEMONSTRACAO",
+   "texto": "Antes de contratar o sistema de gestão, a Prefeitura viu funcionar a consulta das notas emitidas e recebidas.",
+   "limite": "É demonstração de 2023, antes do contrato: não mostra se a função foi entregue nem se é usada.",
+   "url": "https://www.joinville.sc.gov.br/public/edital/anexo/f95ec54bc9a58f118caabc487fc467d6.pdf#page=5",
+   "casos": [
+    "iss"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F01"
+   ]
+  },
+  {
+   "id": "JOI-POC-REL",
+   "cidade": "4209102",
+   "data": "2023-10",
+   "tipo": "DEMONSTRACAO",
+   "texto": "O mesmo sistema mostrou relatórios de quem mais emite nota e da média de notas, por serviço e por período.",
+   "limite": "É demonstração de 2023, antes do contrato: não mostra se a função foi entregue nem se é usada. Relatório de média também não é aviso de queda por empresa.",
+   "url": "https://www.joinville.sc.gov.br/public/edital/anexo/f95ec54bc9a58f118caabc487fc467d6.pdf#page=5",
+   "casos": [
+    "iss_queda_notas",
+    "iss_relatorios"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F04"
+   ]
+  },
+  {
+   "id": "JOI-POC-DIV",
+   "cidade": "4209102",
+   "data": "2023-10",
+   "tipo": "DEMONSTRACAO",
+   "texto": "O mesmo sistema mostrou o lançamento de tributos, a certidão e a negociação de dívidas.",
+   "limite": "É demonstração de 2023, antes do contrato: não mostra se a função foi entregue nem se é usada.",
+   "url": "https://www.joinville.sc.gov.br/public/edital/anexo/f95ec54bc9a58f118caabc487fc467d6.pdf#page=2",
+   "casos": [
+    "iss_cobranca"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F09"
+   ]
+  },
+  {
+   "id": "JOI-PORTAL",
+   "cidade": "4209102",
+   "data": "2026-07",
+   "tipo": "PAGINA",
+   "texto": "Desde 20 de julho de 2026, a nota sai pelo portal nacional. O cálculo do ISS próprio e retido, a guia e os relatórios seguem no sistema da Prefeitura.",
+   "limite": "Não mostra se todas as notas do portal chegam ao sistema da Prefeitura, nem em quanto tempo.",
+   "url": "https://www.joinville.sc.gov.br/noticias/emissao-da-nota-fiscal-de-servicos-eletronica-nfs-e-sera-feita-apenas-pelo-portal-nacional-a-partir-do-dia-20-de-julho/",
+   "casos": [
+    "iss_notas_nacionais"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F05",
+    "F10"
+   ]
+  },
+  {
+   "id": "JOI-DEM",
+   "cidade": "4209102",
+   "data": "2026-11",
+   "tipo": "PAGINA",
+   "texto": "Joinville já tem o Domicílio Eletrônico Municipal, que avisa pela internet, também sobre impostos.",
+   "limite": "A adesão é escolha da pessoa ou da empresa. A página não diz quantas aderiram.",
+   "url": "https://www.joinville.sc.gov.br/servicos/aderir-ao-domicilio-eletronico-municipal-dem/",
+   "casos": [
+    "iss_orientacao"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F12"
+   ]
+  },
+  {
+   "id": "SBC-ED-FISC",
+   "cidade": "3548708",
+   "data": "2026-10",
+   "tipo": "CONTRATO",
+   "texto": "Pede que o sistema novo leia a declaração do Simples, liste sozinho as inconsistências e mostre queda ou falta de notas.",
+   "limite": "É exigência de compra, ainda sem vencedor publicado em 01/01/2027: não mostra o que a cidade usa hoje.",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+   "casos": [
+    "iss_malha",
+    "iss_queda_notas"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F02",
+    "F03",
+    "F16"
+   ]
+  },
+  {
+   "id": "SBC-ED-PAINEL",
+   "cidade": "3548708",
+   "data": "2026-10",
+   "tipo": "CONTRATO",
+   "texto": "Pede painéis por grupo de serviço, com base, imposto devido, imposto pago e devedores, e sugestões por inteligência artificial quando possível.",
+   "limite": "É exigência de compra, ainda sem vencedor publicado em 01/01/2027: não mostra o que a cidade usa hoje.",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+   "casos": [
+    "iss_relatorios",
+    "iss_cobranca"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F04",
+    "F09",
+    "F13"
+   ]
+  },
+  {
+   "id": "SBC-ED-SETOR",
+   "cidade": "3548708",
+   "data": "2026-10",
+   "tipo": "CONTRATO",
+   "texto": "Pede declarações próprias para obras, bancos e cartórios, com cada obra localizada no mapa.",
+   "limite": "É exigência de compra, ainda sem vencedor publicado em 01/01/2027: não mostra o que a cidade usa hoje.",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+   "casos": [
+    "iss",
+    "iss_bancos"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F06",
+    "F07",
+    "F08"
+   ]
+  },
+  {
+   "id": "SBC-ED-LIGA",
+   "cidade": "3548708",
+   "data": "2026-10",
+   "tipo": "CONTRATO",
+   "texto": "Pede receber as notas do portal nacional por ligação direta, avisar o sistema de certidões e exportar os dados.",
+   "limite": "É exigência de compra, ainda sem vencedor publicado em 01/01/2027: não mostra o que a cidade usa hoje.",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+   "casos": [
+    "iss_notas_nacionais"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F10",
+    "F11",
+    "F15"
+   ]
+  },
+  {
+   "id": "SBC-ED-CURSO",
+   "cidade": "3548708",
+   "data": "2026-10",
+   "tipo": "CONTRATO",
+   "texto": "Pede treinar os fiscais e os escritórios de contabilidade, com avaliação de quem participa.",
+   "limite": "É exigência de compra, ainda sem vencedor publicado em 01/01/2027: não mostra o que a cidade usa hoje.",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+   "casos": [
+    "iss_relatorios"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F14"
+   ]
+  },
+  {
+   "id": "SBC-NUMEROS",
+   "cidade": "3548708",
+   "data": "2025",
+   "tipo": "RELATO",
+   "texto": "Contou 516.002 declarações de bancos e 65.223 notas escrituradas pela construção civil em 2025. As duas contagens existem desde 2019.",
+   "limite": "Mostra que as declarações já existiam antes do sistema novo. Não mostra quantos bancos e obras deviam declarar, nem se alguém conferiu.",
+   "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+   "casos": [
+    "iss_bancos"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "SBC-AVISO",
+   "cidade": "3548708",
+   "data": "2025-09",
+   "tipo": "PAGINA",
+   "texto": "Abriu prazo para empresas corrigirem as declarações antes de seguir para a fiscalização.",
+   "limite": "Não diz quantas empresas foram avisadas, quantas corrigiram nem quanto entrou.",
+   "url": "https://www.saobernardo.sp.gov.br/documents/10181/2045904/NM%2B2562%2Bde%2B19.09.2025%2B-%2BConteu%CC%81do%2BIntegral.pdf/d2ecaa83-234e-f35f-520c-8c0b8904851c#page=37",
+   "casos": [
+    "iss_orientacao"
+   ],
+   "conferido_na_fonte": false,
+   "funcoes": [
+    "F17"
+   ]
+  },
+  {
+   "id": "SBC-TOMADOR",
+   "cidade": "3548708",
+   "data": "2025",
+   "tipo": "PAGINA",
+   "texto": "Quem contrata o serviço confirma no sistema a nota em que deve reter o ISS.",
+   "limite": "Não mostra quantas notas retidas são confirmadas nem se o pagamento confere.",
+   "url": "https://www.saobernardo.sp.gov.br/web/sbc/nota-fiscal-de-servicos-eletronica-nfs-e",
+   "casos": [
+    "iss"
+   ],
+   "conferido_na_fonte": false,
+   "funcoes": [
+    "F01",
+    "F05"
+   ]
+  },
+  {
+   "id": "SBC-DTE",
+   "cidade": "3548708",
+   "data": "2026-12",
+   "tipo": "NORMA",
+   "texto": "Lei nova prevê aviso eletrônico às empresas, com ciência pela leitura ou depois de 15 dias.",
+   "limite": "Foi publicada no fim de 2026: não explica a receita de 2025 e ainda depende de regulamento.",
+   "url": "https://dosp.com.br/diario/sp/sao-bernardo-do-campo/2026-12-23/ed-2728-926850-585e239fbd70.pdf#page=29",
+   "casos": [
+    "iss_orientacao"
+   ],
+   "conferido_na_fonte": false,
+   "funcoes": [
+    "F12"
+   ]
+  },
+  {
+   "id": "SOR-PAINEL",
+   "cidade": "3552205",
+   "data": "2025-05",
+   "tipo": "CONTRATADO",
+   "texto": "Contratou a manutenção dos sistemas da Fazenda e a implantação de painéis sobre os tributos.",
+   "limite": "Contrato não mostra se os painéis foram entregues nem se são usados.",
+   "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2025/05/noticias.sorocaba.sp.gov.br-3714-16-de-maio-de-2025.pdf#page=55",
+   "casos": [
+    "iss_relatorios"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F04"
+   ]
+  },
+  {
+   "id": "SOR-2024",
+   "cidade": "3552205",
+   "data": "2024-04",
+   "tipo": "PLANO",
+   "texto": "Previu cobrar o ISS retido e não pago e o ISS de obras concluídas, e acompanhar a declaração dos bancos.",
+   "limite": "É plano: não mostra se foi feito nem quanto rendeu.",
+   "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2024/04/noticias.sorocaba.sp.gov.br-3446-05-de-abril-de-2024.pdf#page=3",
+   "casos": [
+    "iss",
+    "iss_bancos"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F05",
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "SOR-CURSO",
+   "cidade": "3552205",
+   "data": "2022-04",
+   "tipo": "NOTICIA",
+   "texto": "Trocou a tecnologia do sistema de notas e apresentou a mudança, em três encontros, a empresas que emitem muitas notas.",
+   "limite": "É a situação de 2022. Não mostra efeito na receita.",
+   "url": "https://noticias.sorocaba.sp.gov.br/nota-fiscal-sorocabana-comeca-a-operacionalizar-novo-sistema-e-prefeitura/",
+   "casos": [
+    "iss_relatorios"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F14"
+   ]
+  },
+  {
+   "id": "SJC-GUIA",
+   "cidade": "3549904",
+   "data": null,
+   "tipo": "PAGINA",
+   "texto": "O sistema do ISS tem partes próprias para quem presta e quem contrata serviço, para obras e para bancos.",
+   "limite": "A página não tem data: não dá para dizer que tudo já funcionava em 2025.",
+   "url": "https://www.sjc.sp.gov.br/servicos/gestao-administrativa-e-financas/iss-e-taxas/emissao-da-nfe/iss-eletronico/",
+   "casos": [
+    "iss",
+    "iss_bancos"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F01",
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "SJC-2021",
+   "cidade": "3549904",
+   "data": "2021-06",
+   "tipo": "NORMA",
+   "texto": "Decreto disciplina a nota, o registro dos serviços prestados e contratados e a retenção do ISS por quem contrata.",
+   "limite": "É a regra de 2021. Falta conferir se vale hoje e se é cumprida.",
+   "url": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Decretos/2021/DE_2021_00018825.pdf",
+   "casos": [
+    "iss"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F01",
+    "F05"
+   ]
+  },
+  {
+   "id": "SJC-NACIONAL",
+   "cidade": "3549904",
+   "data": "2026-08",
+   "tipo": "CONTRATADO",
+   "texto": "Contratou um sistema que recebe e organiza as notas do portal nacional e planeja a fiscalização.",
+   "limite": "Começou em 31/08/2026: não explica a receita de 2025. O contrato não mostra se já está em uso.",
+   "url": "https://pncp.gov.br/app/contratos/46643466000106/2026/130",
+   "casos": [
+    "iss_notas_nacionais"
+   ],
+   "conferido_na_fonte": true,
+   "funcoes": [
+    "F10"
+   ]
   }
  ]
 }

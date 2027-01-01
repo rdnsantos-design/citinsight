@@ -89,6 +89,13 @@ PROMPT_BIBLIOTECA = (
     "- Só mencione Pastas e siglas que estejam no contexto."
 )
 
+# Vai no fim da instrução: no meio dela, o modelo respondia "não mede" onde só falta documento.
+PROMPT_NAO_SABEMOS = (
+    "\n\nAntes de escrever: se perguntarem se a Prefeitura, a equipe ou uma cidade faz, mede, compara ou usa algo, e "
+    "nenhum documento do contexto responde, a resposta começa por 'Não sabemos se' e diz que não achamos documento público. Começar por 'Não' ou 'Não, dado não "
+    "disponível' é erro: diz que a cidade não faz. Só diga que não faz quando a própria cidade respondeu 'Não'."
+)
+
 PROMPT_INVESTIGACOES = (
     "\n\nInvestigações de arrecadação (campo 'investigacoes_arrecadacao' do contexto): casos com o que se "
     "vê, o que pode explicar, o que falta saber e caminhos usados em outras cidades.\n"
@@ -129,6 +136,10 @@ PROMPT_INVESTIGACOES = (
     "- Só chame de indício a explicação com 'apoio' igual a 'tem_indicio'. As de 'sem_dado' são hipóteses.\n"
     "- 'praticas_documentadas' é documento de cidade: diga o tipo (plano, norma, caso) e o 'limite'. Plano "
     "ou norma não prova execução nem resultado. Só cite as que estão no caso.\n"
+    "- 'como_as_cidades_fazem' junta documentos por função do trabalho. 'nao_sabemos' é falta de documento "
+    "público: nunca diga que a cidade não faz. Não conte funções para comparar cidades, não compare valor de "
+    "contrato e não ligue sistema contratado em 2026 à receita de 2025. Edital, contrato e demonstração não provam uso. "
+    "Contrato mostra o que foi contratado: escreva 'contratou', não 'usa' nem 'utiliza'.\n"
     "- 'refuta' é o que faria descartar o caso, e 'medida' é como acompanhar. Use quando perguntarem como "
     "saber se é verdade ou como medir.\n"
     "- Não sugira comprar sistema: primeiro é preciso confirmar o que a Prefeitura já faz.\n"
@@ -918,7 +929,8 @@ def _montar_system_prompt(
         base += _formatar_bloco_cobrancas_prompt(cobrancas_contexto)
     base += _bloco_dados_desatualizados()
     hoje = datetime.now(FUSO_JOINVILLE).strftime("%d/%m/%Y")
-    return f"{base}\n\nHoje é {hoje}."
+    fim = PROMPT_NAO_SABEMOS if com_investigacoes else ""
+    return f"{base}\n\nHoje é {hoje}.{fim}"
 
 
 def _montar_contexto_e_fontes(

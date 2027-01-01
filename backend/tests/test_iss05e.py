@@ -110,11 +110,11 @@ class TestLinhasDeInvestigacao(unittest.TestCase):
         # As linhas do IPTU têm testes próprios em test_rodada_v39.py.
         self.linhas = {k: c for k, c in self.casos.items() if c.get("parte_de") and k.startswith("iss")}
 
-    def test_sete_hipoteses_sem_duplicar_o_caso_do_iss(self) -> None:
+    def test_hipoteses_sem_duplicar_o_caso_do_iss(self) -> None:
         codigos = sorted(c["codigo"] for k, c in self.casos.items() if c.get("codigo") and k.startswith("iss"))
         self.assertEqual(
             codigos,
-            ["ISS-H01", "ISS-H02", "ISS-H02a", "ISS-H03", "ISS-H04", "ISS-H05", "ISS-H06"],
+            ["ISS-H01", "ISS-H02", "ISS-H02a", "ISS-H03", "ISS-H04", "ISS-H05", "ISS-H06", "ISS-H07", "ISS-H08"],
         )
         self.assertEqual(self.casos["iss"]["codigo"], "ISS-H01")
         self.assertEqual(self.casos["iss_queda_notas"]["parte_de"], "iss_malha")

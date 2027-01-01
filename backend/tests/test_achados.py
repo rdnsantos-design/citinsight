@@ -86,7 +86,7 @@ class TestAchados(TestArrecadacaoApi):
 
     def test_todo_caso_aceita_as_tres_conclusoes_em_sequencia(self) -> None:
         ids = [c["id"] for c in self._get("investigacoes")["casos"]]
-        self.assertEqual(len(ids), 19)
+        self.assertEqual(len(ids), 21)
         for id_ in ids:
             for n, dados in enumerate((CONFIRMA, DESCARTA, CONTINUA)):
                 self._registrar(dados, chave=f"{id_}-{n}", caso=id_)

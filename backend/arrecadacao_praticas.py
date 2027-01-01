@@ -12,8 +12,11 @@ from .arrecadacao_investigacoes import nomes_do_grupo, router
 from .services.arrecadacao_complementos import ler
 from .services.praticas_municipais import (
     CAMINHO_DECLARADAS,
+    CAMINHO_DOCUMENTADAS,
     CAMINHO_FICHAS_TI,
+    CAMINHO_FUNCOES,
     comparar_resposta,
+    funcoes_por_cidade,
     validar_ficha_ti,
 )
 
@@ -66,6 +69,57 @@ def praticas(
         "fichas": fichas_ti(cidade) if dimensao == "ti" else [],
         "fontes": [
             {**f, "coletado_em": documento["coletado_em"]} for f in documento["fontes"].values()
+        ],
+    }
+
+
+def como_fazem(consulta: Consulta) -> dict[str, Any] | None:
+    """O estudo foi feito para Joinville e três cidades. Outra cidade não recebe estudo emprestado."""
+    documento = ler(CAMINHO_FUNCOES)
+    if consulta.codigo_base != documento["cidades"][0]:
+        return None
+    detalhe = documento["cidade_em_detalhe"]
+    return {
+        "aviso": documento["aviso"],
+        "consultado_em": documento["consultado_em"],
+        "cidades": [consulta.cidade(c) for c in documento["cidades"]],
+        "funcoes": funcoes_por_cidade(
+            documento, ler(CAMINHO_DOCUMENTADAS)["praticas"], ler(CAMINHO_DECLARADAS)
+        ),
+        "sistemas": [{**s, "cidade": consulta.cidade(s["cidade"])} for s in documento["sistemas"]],
+        "cidade_em_detalhe": {**detalhe, "cidade": consulta.cidade(detalhe["cidade"])},
+    }
+
+
+@router.get("/como-fazem")
+def como_as_cidades_fazem(consulta: Consulta = Depends(obter_consulta)) -> dict[str, Any] | None:
+    """Como quatro cidades trabalham o ISS, função por função, com o documento e o limite de cada um."""
+    return como_fazem(consulta)
+
+
+def como_fazem_para_ia(consulta: Consulta) -> dict[str, Any] | None:
+    """Versão curta: os textos dos documentos já chegam à IA dentro de cada caso."""
+    estudo = como_fazem(consulta)
+    if not estudo:
+        return None
+    nomes = {c["codigo_ibge"]: c["nome"] for c in estudo["cidades"]}
+    return {
+        "aviso": estudo["aviso"],
+        "funcoes": [
+            {
+                "nome": f["nome"],
+                "documentos": [f"{nomes[r['cidade']]}: {r['tipo']} ({r['data'] or 'sem data'})" for r in f["registros"]],
+                # Frase pronta: só com o nome da cidade, a IA respondia "não mede" onde falta documento.
+                "nao_sabemos": [
+                    f"Não sabemos se {nomes[c]} faz esta tarefa: não achamos documento público."
+                    for c in f["sem_documento"]
+                ],
+            }
+            for f in estudo["funcoes"]
+        ],
+        "sistemas": [
+            {"cidade": s["cidade"]["nome"], **{k: s[k] for k in ("fornecedor", "objeto", "inicio", "fim", "cobre")}}
+            for s in estudo["sistemas"]
         ],
     }
 
