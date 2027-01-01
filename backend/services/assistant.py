@@ -436,6 +436,20 @@ def _pergunta_pede_prioridade(pergunta: str, pasta_sigla: str) -> bool:
     return bool(_PEDE_PRIORIDADE.search(texto) or re.search(geral, texto))
 
 
+# Mesmo defeito com a cor: "nossa perda de água é maior?" abria com "Pasta CAJ: Vermelho" e o motivo, que era o esgoto.
+_PEDE_SITUACAO = re.compile(
+    r"\b(?:cor|semaforo|vermelh[oa]|amarel[oa]|verde|situacao|status|alvo|metas?|indicador(?:es)?|desempenho)\b"
+    r"|\b(?:esta|estao|estamos|vai|vao|vamos|anda|andam)\b|\bo que vai\b|\batras(?:o|ad|ando)|\b(?:ruim|ruins|mal)\b"
+)
+
+
+def _pergunta_pede_situacao(pergunta: str, pasta_sigla: str, historico: list[dict[str, str]]) -> bool:
+    if historico and _normalizar_texto(pergunta).startswith(("e ", "por que")):
+        # "E quem responde por ela?" continua a pergunta anterior.
+        pergunta = f"{historico[-1]['pergunta']} {pergunta}"
+    return bool(_PEDE_SITUACAO.search(_normalizar_texto(pergunta))) or _pergunta_pede_prioridade(pergunta, pasta_sigla)
+
+
 def _formatar_bloco_proximo_passo_prompt(passo: dict[str, str]) -> str:
     return "\n".join(
         [
@@ -1220,7 +1234,7 @@ def _gerar_resposta_deterministica(
                 partes.append(f"• Rankings: {info['rankings']}")
             if "ouvidoria_2025" in info:
                 partes.append(f"• Ouvidoria 2025: {info['ouvidoria_2025']}")
-            if "fepese" in info:
+            if info.get("fepese"):
                 partes.append(f"• Acompanhamento operacional: {info['fepese']}")
             if "prioridades" in info and not prioridades_contexto and not proximo_passo:
                 partes.append(f"• Onde focar: {info['prioridades']}")
@@ -1564,7 +1578,11 @@ def responder_pergunta_assistente(
             prioridades_contexto=prioridades_limpas or None,
             okrs_contexto=okrs_limpos or None,
             comparativo_contexto=comparativo_limpo,
-            semaforo_contexto=semaforo_limpo or None,
+            semaforo_contexto=(
+                semaforo_limpo
+                if semaforo_limpo and (not pasta_limpa or _pergunta_pede_situacao(pergunta_limpa, pasta_limpa, historico_limpo))
+                else None
+            ),
             historico=historico_limpo,
             cobrancas_contexto=_limpar_lista(cobrancas_contexto, 12, 1500),
             proximo_passo=passo_limpo if _pergunta_pede_prioridade(pergunta_limpa, pasta_limpa or "") else None,
