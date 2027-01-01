@@ -250,6 +250,18 @@ CP-01: PARCIAL. Finalidade P2, complementar: informa o efeito de mudanças já f
 - [x] Linha com data impossível não entra, e falta de alíquota não vira zero.
 - [x] Cada prática nova foi lida na fonte e diz o que não prova. As que não abriram ficaram de fora.
 - [x] Nenhuma recomendação de mudar alíquota. Nenhuma tabela do banco mudou.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado.
 
 CP-01: PARCIAL. Finalidade P0 nas práticas e P2, complementar, nas alíquotas. Evidência: documentos e cadastro públicos; falta conferir como Joinville trabalha. CP-02: CONFORME, a comparação serve a qualquer cidade com cadastro. CP-03: PARCIAL, com condições iguais BLOQUEADA. Detalhes em [11](11-rodada-v40.md).
+
+## Rodada v4.2: como as cidades trabalham o ISS (01/01/2027)
+
+- [x] Nenhum documento entra duas vezes, e cada um tem tipo, data ou "sem data", fonte e limite.
+- [x] Falta de documento aparece como "Não sabemos", nunca como falta da tarefa, e não há nota nem contagem por cidade.
+- [x] Edital, contrato e demonstração dizem que não provam uso. Sistema de 2026 não explica a receita de 2025.
+- [x] Os números do edital de São Bernardo não trocam a receita oficial nem viram pagadores.
+- [x] Outra cidade não recebe o estudo de Joinville.
+- [x] As duas perguntas novas cumprem a CP-01 e podem ser descartadas.
+- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+
+CP-01: PARCIAL. CP-02: PARCIAL. CP-03: PARCIAL, com condições iguais BLOQUEADA. Detalhes em [12](12-rodada-v42.md).

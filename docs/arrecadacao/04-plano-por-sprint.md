@@ -78,6 +78,10 @@ Perguntas do IPTU, simulação do IPTU do mesmo imóvel, Legislação, alerta do
 
 O governo trocou o cadastro da NFS-e em 30/12/2026, e agora as 33 cidades têm lista de serviços. Entraram também a comparação com uma cidade escolhida e oito práticas de outras cidades. O que foi feito, mudado e deixado de fora está em [11](11-rodada-v40.md).
 
+## Rodada v4.2 (01/01/2027)
+
+O caso do ISS mostra como Joinville e três cidades trabalham o imposto, com documento e limite, e ganhou duas perguntas. Conformidade, correções à pesquisa e bloqueios em [12](12-rodada-v42.md).
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |

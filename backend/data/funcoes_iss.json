@@ -1,0 +1,245 @@
+{
+ "consultado_em": "2027-01-01",
+ "cidades": [
+  "4209102",
+  "3548708",
+  "3552205",
+  "3549904"
+ ],
+ "aviso": "Sem documento achado quer dizer que não sabemos, e não que a cidade não faz. Plano, edital, contrato e demonstração também não provam uso.",
+ "funcoes": [
+  {
+   "id": "F01",
+   "nome": "Registro de quem presta e de quem contrata o serviço",
+   "caso": "iss"
+  },
+  {
+   "id": "F02",
+   "nome": "Comparar a nota com a declaração do Simples",
+   "caso": "iss_malha"
+  },
+  {
+   "id": "F03",
+   "nome": "Lista automática de diferenças",
+   "caso": "iss_malha"
+  },
+  {
+   "id": "F04",
+   "nome": "Painéis por tipo de serviço: base, imposto devido e pago",
+   "caso": "iss_relatorios"
+  },
+  {
+   "id": "F05",
+   "nome": "Conferir o ISS retido por quem contrata",
+   "caso": "iss"
+  },
+  {
+   "id": "F06",
+   "nome": "Acompanhar o ISS de cada obra",
+   "caso": "iss"
+  },
+  {
+   "id": "F07",
+   "nome": "Declaração dos bancos",
+   "caso": "iss_bancos"
+  },
+  {
+   "id": "F08",
+   "nome": "Declaração dos cartórios",
+   "caso": "iss"
+  },
+  {
+   "id": "F09",
+   "nome": "Ver quem declarou e não pagou, e a fila de cobrança",
+   "caso": "iss_cobranca"
+  },
+  {
+   "id": "F10",
+   "nome": "Receber as notas do portal nacional",
+   "caso": "iss_notas_nacionais"
+  },
+  {
+   "id": "F11",
+   "nome": "Ligar o ISS às certidões e aos outros sistemas",
+   "caso": "iss_notas_nacionais"
+  },
+  {
+   "id": "F12",
+   "nome": "Avisar a empresa pela internet",
+   "caso": "iss_orientacao"
+  },
+  {
+   "id": "F13",
+   "nome": "Inteligência artificial nos relatórios",
+   "caso": "iss_relatorios"
+  },
+  {
+   "id": "F14",
+   "nome": "Treinar quem usa o sistema",
+   "caso": "iss_relatorios"
+  },
+  {
+   "id": "F15",
+   "nome": "Exportar e guardar cópia dos dados",
+   "caso": "iss_notas_nacionais"
+  },
+  {
+   "id": "F16",
+   "nome": "Perceber quem para de emitir nota",
+   "caso": "iss_queda_notas"
+  },
+  {
+   "id": "F17",
+   "nome": "Deixar a empresa corrigir antes da fiscalização",
+   "caso": "iss_orientacao"
+  },
+  {
+   "id": "F18",
+   "nome": "Medir o resultado de cada ação",
+   "caso": "iss_relatorios"
+  }
+ ],
+ "pergunta_do_questionario": {
+  "F16": "M04Q01000"
+ },
+ "sistemas": [
+  {
+   "cidade": "4209102",
+   "fornecedor": "Pública Tecnologia",
+   "objeto": "Sistema de gestão da Prefeitura inteira, com suporte",
+   "inicio": "2023-10-17",
+   "fim": "2028-10-17",
+   "valor": 30000000.0,
+   "cobre": "Todo o contrato, de cinco anos. O ISS é só uma parte.",
+   "url": "https://pncp.gov.br/app/contratos/83169623000110/2023/259",
+   "conferido_na_fonte": true
+  },
+  {
+   "cidade": "3548708",
+   "fornecedor": "Eicon",
+   "objeto": "Manutenção e operação do sistema de ISS, que pertence à cidade",
+   "inicio": "2024-12-27",
+   "fim": null,
+   "valor": 4934161.44,
+   "cobre": "Renovação de 12 meses.",
+   "url": "https://www.saobernardo.sp.gov.br/documents/10181/2045904/NM%2B2495%2Bde%2B03.01.2025%2B-%2BConteu%CC%81do%2BIntegral.pdf/37274450-0c6b-7372-a091-c91fce087f4f#page=3",
+   "conferido_na_fonte": false
+  },
+  {
+   "cidade": "3552205",
+   "fornecedor": "DSF",
+   "objeto": "Manutenção dos sistemas da Fazenda e do Jurídico, e painéis sobre os tributos",
+   "inicio": "2025-03-25",
+   "fim": "2026-03-24",
+   "valor": 4578439.08,
+   "cobre": "Um ano, com sistemas que não são do ISS.",
+   "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2025/05/noticias.sorocaba.sp.gov.br-3714-16-de-maio-de-2025.pdf#page=55",
+   "conferido_na_fonte": true
+  },
+  {
+   "cidade": "3549904",
+   "fornecedor": "DSF",
+   "objeto": "Licença do sistema de ISS, nota, cadastro e fiscalização",
+   "inicio": "2025-06-06",
+   "fim": "2025-12-14",
+   "valor": 750834.0,
+   "cobre": "Cerca de seis meses.",
+   "url": "https://pncp.gov.br/app/contratos/46643466000106/2025/76",
+   "conferido_na_fonte": true
+  },
+  {
+   "cidade": "3549904",
+   "fornecedor": "Infisc",
+   "objeto": "Sistema de ISS, notas do portal nacional e planejamento da fiscalização",
+   "inicio": "2026-08-31",
+   "fim": "2028-11-30",
+   "valor": 1680000.0,
+   "cobre": "Dois anos e três meses. Não explica a receita de 2025.",
+   "url": "https://pncp.gov.br/app/contratos/46643466000106/2026/130",
+   "conferido_na_fonte": true
+  }
+ ],
+ "cidade_em_detalhe": {
+  "cidade": "3548708",
+  "ano": 2025,
+  "fonte": "Prefeitura de São Bernardo do Campo, termo de referência do novo sistema de ISS, item 13.17",
+  "url": "https://pncp.gov.br/pncp-api/v1/orgaos/46523239000147/compras/2026/491/arquivos/7",
+  "universo": [
+   {
+    "nome": "Empresas que prestam serviço e devem registrar as notas",
+    "valor": 114052
+   },
+   {
+    "nome": "Empresas que contratam serviço",
+    "valor": 132836
+   },
+   {
+    "nome": "Empresas da construção civil",
+    "valor": 11517
+   },
+   {
+    "nome": "Bancos",
+    "valor": 110
+   }
+  ],
+  "series": [
+   {
+    "nome": "Notas emitidas",
+    "valores": {
+     "2019": 7910738,
+     "2020": 7940661,
+     "2021": 9717301,
+     "2022": 11773716,
+     "2023": 12046769,
+     "2024": 12789493,
+     "2025": 13894995
+    }
+   },
+   {
+    "nome": "Notas registradas por quem contrata",
+    "valores": {
+     "2019": 211956,
+     "2020": 178370,
+     "2021": 198399,
+     "2022": 213229,
+     "2023": 221593,
+     "2024": 230425,
+     "2025": 238294
+    }
+   },
+   {
+    "nome": "Notas registradas pela construção civil",
+    "valores": {
+     "2019": 44566,
+     "2020": 40797,
+     "2021": 52205,
+     "2022": 58850,
+     "2023": 62145,
+     "2024": 64921,
+     "2025": 65223
+    }
+   },
+   {
+    "nome": "Declarações dos bancos",
+    "valores": {
+     "2019": 634670,
+     "2020": 846566,
+     "2021": 874554,
+     "2022": 702867,
+     "2023": 379070,
+     "2024": 380132,
+     "2025": 516002
+    }
+   }
+  ],
+  "receita_declarada": 900599471.89,
+  "limites": [
+   "Estes números não dizem quantas empresas pagaram. A mesma empresa pode estar em mais de uma linha: não somar nem dividir o imposto por elas.",
+   "O edital informa R$ 900,6 milhões de ISS em 2025, menos do que a declaração ao Tesouro. O documento não explica a diferença; aqui vale a do Tesouro."
+  ],
+  "depois": [
+   "O edital do sistema novo é de outubro de 2026 e não tinha vencedor publicado em 01/01/2027. A própria cidade diz que o sistema atual ficou obsoleto.",
+   "As leis de dezembro de 2026, sobre modernização da Fazenda, aviso eletrônico e ISS das obras, não explicam a receita de 2025."
+  ]
+ }
+}

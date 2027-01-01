@@ -19,6 +19,7 @@ O propósito do módulo está na [Cláusula Pétrea CP-01](../governance/README.
 | [09 Rodada ISS05E](09-iss05e.md) | O que o pedido de 28/12/2026 exigia, o que foi feito e o que falta |
 | [10 Rodada v3.9](10-rodada-v39.md) | Auditoria de 31/12/2026, IPTU, legislação, alerta do STF, grupo de 47 cidades e o que falta |
 | [11 Rodada v4.0](11-rodada-v40.md) | Alíquotas das 33 cidades, comparação com uma cidade escolhida e práticas novas |
+| [12 Rodada v4.2](12-rodada-v42.md) | Como quatro cidades trabalham o ISS, tarefa por tarefa, e duas perguntas novas |
 
 ## Regras que valem em todos os documentos
 

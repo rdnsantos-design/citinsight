@@ -39,6 +39,8 @@ const TELAS = [
   '/comparar/duas_torres',
   '/arrecadacao',
   '/arrecadacao/casos/iss',
+  '/arrecadacao/casos/iss_notas_nacionais',
+  '/arrecadacao/casos/iss_relatorios',
   '/arrecadacao/casos/iptu',
   '/arrecadacao/resumo',
   '/arrecadacao/mensal',
@@ -169,6 +171,22 @@ test('em Alíquotas, dá para comparar com uma cidade escolhida', async ({ page 
   await expect(page.getByText(/A conta usa \d+ de 200 serviços/)).toBeVisible();
   await page.getByRole('button', { name: /^Alíquota maior/ }).click();
   await expect(page.getByRole('columnheader', { name: 'São Bernardo do Campo' })).toBeVisible();
+  const [largura, tela] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  expect(largura).toBeLessThanOrEqual(tela);
+});
+
+test('no caso do ISS, dá para ver como as cidades fazem e filtrar', async ({ page }) => {
+  await page.goto('/arrecadacao/casos/iss');
+  await esperarTela(page);
+  await expect(page.getByText('18 tarefas. Abra uma para ver o que há em cada cidade.')).toBeVisible();
+  await page.getByText('Medir o resultado de cada ação').click();
+  await expect(page.getByText('Não sabemos:').last()).toBeVisible();
+  await page.getByText('Ver os sistemas contratados (5)').click();
+  await page.getByText('Ver o tamanho do trabalho em São Bernardo do Campo').click();
+  await page.getByLabel('O estudo').getByLabel(/^Cidade/).selectOption({ label: 'Sorocaba' });
+  await expect(page.getByText(/de 18 tarefas com documento neste filtro/)).toBeVisible();
+  await page.getByText('Perceber quem para de emitir nota').click();
+  await expect(page.getByText(/Respondeu "Sim, manualmente"/).first()).toBeVisible();
   const [largura, tela] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   expect(largura).toBeLessThanOrEqual(tela);
 });

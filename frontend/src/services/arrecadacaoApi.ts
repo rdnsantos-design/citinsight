@@ -749,6 +749,50 @@ export interface PraticaDocumentada {
   url: string;
   conferido_na_fonte: boolean;
   cidade: CidadeResumida;
+  /** Tarefas do ISS que o documento mostra. No caso do ISS, ele aparece em "Como as cidades fazem". */
+  funcoes?: string[];
+}
+
+/** Uma tarefa do trabalho com o ISS e o que há publicado em cada cidade estudada. */
+export interface FuncaoDoIss {
+  id: string;
+  nome: string;
+  caso: string;
+  registros: (Omit<PraticaDocumentada, 'cidade' | 'url' | 'funcoes'> & {
+    cidade: string;
+    url: string | null;
+  })[];
+  /** Não sabemos. Não quer dizer que a cidade não faz. */
+  sem_documento: string[];
+}
+
+export interface ComoFazem {
+  aviso: string;
+  consultado_em: string;
+  cidades: CidadeResumida[];
+  funcoes: FuncaoDoIss[];
+  sistemas: {
+    cidade: CidadeResumida;
+    fornecedor: string;
+    objeto: string;
+    inicio: string;
+    fim: string | null;
+    valor: number;
+    cobre: string;
+    url: string;
+    conferido_na_fonte: boolean;
+  }[];
+  cidade_em_detalhe: {
+    cidade: CidadeResumida;
+    ano: number;
+    fonte: string;
+    url: string;
+    universo: { nome: string; valor: number }[];
+    series: { nome: string; valores: Record<string, number> }[];
+    receita_declarada: number;
+    limites: string[];
+    depois: string[];
+  };
 }
 
 export interface FichaTecnologia {
