@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/wp-content/uploads/2026/03/Relatorio-de-Tra
 paginas: 32 e 33
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: seguidores, redes sociais, Instagram, Facebook, campanha, campanhas, publicidade, notícias, alcance, engajamento, site
+palavras: dão resultado, resultado das campanhas, seguidores, redes sociais, Instagram, Facebook, campanha, campanhas, publicidade, notícias, alcance, engajamento, site
 ---
 
 ## O que a fonte mostra
