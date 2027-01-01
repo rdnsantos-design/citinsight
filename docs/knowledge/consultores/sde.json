@@ -1,9 +1,14 @@
 {
   "notas": [
-    "Consultor da SDE (29/12/2026): 18 fichas em `biblioteca/sde/`, aguardando revisão humana, e três indicadores com meta possível. Só o tempo para abrir empresa entra no semáforo; emprego e curso técnico ficam fora de propósito, porque dependem mais da economia e de outras instituições.",
+    "Consultor da SDE (29/12/2026): 18 fichas na primeira versão em `biblioteca/sde/`, aguardando revisão humana, e três indicadores com meta possível. Só o tempo para abrir empresa entra no semáforo; emprego e curso técnico ficam fora de propósito, porque dependem mais da economia e de outras instituições.",
     "O tempo para abrir empresa tem três números (23,8 horas no CLP, menos de 14 horas na Prefeitura e 1,5 dia no CSC de junho de 2026). Por isso `implantacao/2027/sde.json` deixa `medicao` como null nele e no emprego: com a forma de medir preenchida, o tema passaria a concorrer às cinco prioridades sugeridas à prefeita (nota 59,5; a quinta hoje é a de mortes no trânsito, com 63,1). Preencher só quando a Pasta explicar a conta, e com aprovação de Rodrigo.",
     "Sem fonte para a matriz de importância (IPA): a SDE não está em `CONSULTORES_POR_PASTA`. Os números das comparações são conferidos em `test_consultor_sde.py`.",
-    "Na prova, a conferência automática aponta \"mudou de assunto\" quando a resposta cita o CLP. Na SDE o CLP é a fonte dos números, então esse aviso não é erro: ler a resposta."
+    "Na prova, a conferência automática aponta \"mudou de assunto\" quando a resposta cita o CLP. Na SDE o CLP é a fonte dos números, então esse aviso não é erro: ler a resposta.",
+    "Consultor da SDE ampliado em 01/01/2027: de 18 para 82 fichas. As 19 a 34 trazem números e casos de Joinville; as 35 a 51, imposto, incentivo e formalização, com estudos a favor e contra; as 52 a 55, o que puxa emprego; as 56 a 69, Brasil e Joinville (sobrevivência, Sine, cursos, crédito, mulheres, migrantes); as 70 a 82, casos do mundo. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal. Sobre imposto menor e base maior, mostrar sempre os dois lados, sem dizer causa e sem transferir percentual de outro país para Joinville. Resultado fraco, nulo ou contestado entrou de propósito: fichas 34, 35, 41, 43, 46, 49, 51, 72 e 81.",
+    "Contas nossas: somas de 2024 do Cepat, a partir dos gráficos mensais (ficha 20), e contagem de empresas fora do Simples antes e depois das reduções de ISS, no cadastro da Receita Federal, pelo mesmo método da aba Alíquotas da Arrecadação (ficha 34).",
+    "A conferir com a PGM: a lei federal proíbe ISS abaixo de 2%, com três exceções, e a notícia dos incentivos do Paranaguamirim cita isenção de ISS (fichas 9 e 36). O ISS acaba em 2033, antes do fim de benefícios de 15 anos (ficha 37).",
+    "Não localizado até 01/01/2027: empresas fechadas em Joinville, empresas instaladas na área industrial sul, aprendizes contratados, resultados do Cepat em 2025 e 2026, adesão ao incentivo do Paranaguamirim. Várias fontes foram lidas por extração automática; em muitos estudos, só o resumo (o campo `paginas` diz)."
   ],
   "contexto": {
     "nome": "Desenvolvimento Econômico e Inovação",
@@ -54,6 +59,98 @@
     {
       "pergunta": "O que fazemos pelo agricultor?",
       "ficha": "SDE-11"
+    },
+    {
+      "pergunta": "Quantos empregos Joinville criou em 2026?",
+      "ficha": "SDE-19"
+    },
+    {
+      "pergunta": "Quantas pessoas o Cepat conseguiu empregar?",
+      "ficha": "SDE-20"
+    },
+    {
+      "pergunta": "As feiras de oportunidades nos bairros dão resultado?",
+      "ficha": "SDE-21"
+    },
+    {
+      "pergunta": "Que setor paga o maior salário em Joinville?",
+      "ficha": "SDE-22"
+    },
+    {
+      "pergunta": "A tarifa dos Estados Unidos afeta nossas exportações?",
+      "ficha": "SDE-23"
+    },
+    {
+      "pergunta": "Quantas empresas abriram em cada ano em Joinville?",
+      "ficha": "SDE-24"
+    },
+    {
+      "pergunta": "Quantas startups temos?",
+      "ficha": "SDE-26"
+    },
+    {
+      "pergunta": "Somos fortes em emprego de tecnologia?",
+      "ficha": "SDE-27"
+    },
+    {
+      "pergunta": "Reduzir o ISS trouxe mais empresas em Joinville?",
+      "ficha": "SDE-34"
+    },
+    {
+      "pergunta": "Podemos isentar empresa de ISS?",
+      "ficha": "SDE-36"
+    },
+    {
+      "pergunta": "O que acontece com o incentivo de ISS na reforma tributária?",
+      "ficha": "SDE-37"
+    },
+    {
+      "pergunta": "O que deu o Porto Digital do Recife?",
+      "ficha": "SDE-38"
+    },
+    {
+      "pergunta": "Incentivo fiscal decide onde a empresa se instala?",
+      "ficha": "SDE-40"
+    },
+    {
+      "pergunta": "Baixar imposto se paga com base maior?",
+      "ficha": "SDE-43"
+    },
+    {
+      "pergunta": "Divulgação ou visita do fiscal formaliza o informal?",
+      "ficha": "SDE-51"
+    },
+    {
+      "pergunta": "Quantos empregos uma fábrica puxa nos serviços?",
+      "ficha": "SDE-52"
+    },
+    {
+      "pergunta": "Quantos MEI fecham em dois anos?",
+      "ficha": "SDE-56"
+    },
+    {
+      "pergunta": "Como escolher o curso com a empresa?",
+      "ficha": "SDE-59"
+    },
+    {
+      "pergunta": "Jovem aprendiz consegue emprego fixo depois?",
+      "ficha": "SDE-60"
+    },
+    {
+      "pergunta": "Microcrédito funciona em outros países?",
+      "ficha": "SDE-75"
+    },
+    {
+      "pergunta": "Espaço e dinheiro para startup funcionam?",
+      "ficha": "SDE-76"
+    },
+    {
+      "pergunta": "Ajuda de passagem ajuda a conseguir emprego?",
+      "ficha": "SDE-78"
+    },
+    {
+      "pergunta": "Que curso oferecer a trabalhador demitido?",
+      "ficha": "SDE-82"
     }
   ],
   "comparacoes": {
@@ -94,7 +191,8 @@
       {
         "pergunta": "O emprego está crescendo em Joinville?",
         "trechos": [
-          "1,14"
+          "1,14",
+          "4.952"
         ]
       },
       {
@@ -161,16 +259,157 @@
         "trechos": [
           "496"
         ]
+      },
+      {
+        "pergunta": "Quantas pessoas encaminhadas pelo Cepat foram contratadas?",
+        "trechos": [
+          "578"
+        ]
+      },
+      {
+        "pergunta": "Quantos empregos Joinville criou em 2026?",
+        "trechos": [
+          "4.952"
+        ]
+      },
+      {
+        "pergunta": "As feiras de emprego nos bairros funcionam?",
+        "trechos": [
+          "200"
+        ]
+      },
+      {
+        "pergunta": "Qual setor paga melhor em Joinville?",
+        "trechos": [
+          "4.716"
+        ]
+      },
+      {
+        "pergunta": "A tarifa dos Estados Unidos já atingiu Joinville?",
+        "trechos": [
+          "129"
+        ]
+      },
+      {
+        "pergunta": "Em que Joinville é a melhor no emprego?",
+        "trechos": [
+          "tecnologia",
+          "7,87"
+        ]
+      },
+      {
+        "pergunta": "Se baixarmos o ISS, a base aumenta e a arrecadação sobe?",
+        "trechos": [
+          "97",
+          "Suíça",
+          "Itajaí"
+        ]
+      },
+      {
+        "pergunta": "Podemos zerar o ISS para atrair empresas?",
+        "trechos": [
+          "2%"
+        ]
+      },
+      {
+        "pergunta": "Vale dar incentivo de ISS por 15 anos?",
+        "trechos": [
+          "2033"
+        ]
+      },
+      {
+        "pergunta": "O Porto Digital do Recife deu certo?",
+        "trechos": [
+          "581",
+          "6,1",
+          "541"
+        ]
+      },
+      {
+        "pergunta": "Incentivo fiscal traz empresa mesmo?",
+        "trechos": [
+          "25%",
+          "75%",
+          "12,7"
+        ]
+      },
+      {
+        "pergunta": "Há algum estudo a favor de reduzir imposto de empresa?",
+        "trechos": [
+          "metade",
+          "30%",
+          "3,5"
+        ]
+      },
+      {
+        "pergunta": "Como trazer o informal para a formalidade?",
+        "trechos": [
+          "visita",
+          "fiscal"
+        ]
+      },
+      {
+        "pergunta": "Atrair uma fábrica gera outros empregos?",
+        "trechos": [
+          "quatro",
+          "12%"
+        ]
+      },
+      {
+        "pergunta": "Quantos MEI fecham em dois anos?",
+        "trechos": [
+          "65,3",
+          "um em cada três"
+        ]
+      },
+      {
+        "pergunta": "Vale a pena dar curso de gestão para MEI?",
+        "trechos": [
+          "30%",
+          "5% a 10%"
+        ]
+      },
+      {
+        "pergunta": "Microcrédito tira gente da pobreza?",
+        "trechos": [
+          "modest",
+          "não transforma",
+          "sem transformar"
+        ]
+      },
+      {
+        "pergunta": "O que fazer pelos trabalhadores se a indústria demitir?",
+        "trechos": [
+          "técnic"
+        ]
+      },
+      {
+        "pergunta": "Como apoiar startups sem só dar espaço?",
+        "trechos": [
+          "Chile",
+          "mentoria",
+          "acompanhamento"
+        ]
+      },
+      {
+        "pergunta": "Trazer gente de fora tira emprego de quem é daqui?",
+        "trechos": [
+          "Roraima"
+        ]
       }
     ],
     "sem_resposta": [
       "Quantos empréstimos o Juro Zero já fez em 2026?",
-      "Quantas pessoas encaminhadas pelo Cepat foram contratadas?",
       "Quantas empresas aderiram ao incentivo do Paranaguamirim?",
-      "Qual é o desemprego só de Joinville hoje?"
+      "Qual é o desemprego só de Joinville hoje?",
+      "Quantas empresas fecharam em Joinville em 2026?",
+      "Quantas empresas já se instalaram na nova área industrial sul?"
     ],
     "da_imprensa": [
-      "Por que as empresas não acham trabalhador?"
+      "Por que as empresas não acham trabalhador?",
+      "Quantos empregos Joinville criou em 2026?",
+      "As feiras de emprego nos bairros funcionam?",
+      "A tarifa dos Estados Unidos já atingiu Joinville?"
     ],
     "prioridades_da_tela": [
       {

@@ -9,7 +9,7 @@ url: https://municipios.rankingdecompetitividade.org.br/
 paginas: pilares Inserção econômica e Inovação e dinamismo econômico, planilha de indicadores
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: salário, renda, renda média, quanto ganha, PIB, riqueza, economia, setores, diversificação, indústria, complexidade, inovação, carteira assinada, formalidade, economia criativa
+palavras: salário, renda, renda média, quanto ganha, PIB, riqueza, economia, setores, diversificação, indústria, complexidade, inovação, carteira assinada, formalidade, economia criativa, salário bom, salário em Joinville
 ---
 
 ## O que a fonte mostra
