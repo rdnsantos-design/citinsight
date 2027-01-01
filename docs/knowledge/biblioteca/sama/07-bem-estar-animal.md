@@ -23,9 +23,9 @@ palavras: maus-tratos, animal, cachorro, gato, castração, abandono, microchip,
 - Clínicas veterinárias devem comunicar suspeita de maus-tratos, pela Lei Complementar 691/2024 ([Prefeitura](https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-reforca-campanha-de-conscientizacao-e-combate-ao-abandono-de-animais-domesticos/)).
 
 ## Leitura para Joinville
-- Maus-tratos foi a principal denúncia da Pasta na Ouvidoria em 2025. Resgate trata a consequência; castração e identificação reduzem a causa. Publicar castrações por mês mostraria o equilíbrio.
+- Maus-tratos foi a principal denúncia da Pasta na Ouvidoria em 2025. Resgate trata a consequência; castração e identificação reduzem a causa. A Prefeitura já publica castrações por mês; falta medir o efeito.
 
 ## Limites
-- O número de castrações e a população de animais de Joinville não foram localizados.
+- As castrações feitas em Joinville estão na ficha SAMA-10; a população de animais é só estimada (ficha SAMA-11).
 - O resultado da apuração do Ministério Público não foi localizado. Não tratar a denúncia como fato provado.
 - O guia não informa o percentual de castração necessário.

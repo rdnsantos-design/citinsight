@@ -18,7 +18,7 @@ palavras: plano, meta, orgânico, aterro, compostagem, energia, prazo, lixo, san
 - No mesmo cenário, a recuperação de energia começa com 25% do lixo, com aumento depois.
 
 ## Leitura para Joinville
-- O cenário só fecha em 2044. Vale definir um número para cada ano até 2027. Um projeto de compostagem com grandes geradores, como feiras e restaurantes, daria o primeiro número (ficha SAMA-04).
+- O cenário só fecha em 2044. Para 2027, a meta oficial é 2% na área urbana. Um projeto de compostagem com grandes geradores, como feiras e restaurantes, daria o primeiro número (ficha SAMA-04).
 
 ## Limites
-- Os percentuais são projeções de um cenário, e não metas oficiais. O quadro oficial de metas de resíduos (Quadro 71, p. 179) ainda não foi lido.
+- Os percentuais são projeções de um cenário, e não metas oficiais. As metas oficiais, por prazo, estão na ficha SAMA-14.

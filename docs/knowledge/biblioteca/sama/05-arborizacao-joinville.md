@@ -22,4 +22,4 @@ palavras: árvore, arborização, verde, sombra, plantio, calor, muda, poda, ran
 
 ## Limites
 - O Censo mede se há árvore na via, e não quantidade, saúde ou sombra.
-- Não há dado por bairro nesta ficha.
+- Não há dado por bairro nesta ficha. O plantio desde 2022 está na ficha SAMA-22.
