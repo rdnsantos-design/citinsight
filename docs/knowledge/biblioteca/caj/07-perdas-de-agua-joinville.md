@@ -22,14 +22,14 @@ palavras: perdas, água perdida, vazamento, desperdício, desperdiça, desperdi�
 
 ## Outras medições
 - Segundo a imprensa, com números da companhia, as perdas eram de 41,4% no fim de 2022, 30,9% no fim de 2025 e 29,4% em março de 2026 ([NSC Total, 24 de março de 2026](https://www.nsctotal.com.br/colunista/saavedra/como-fim-de-remendos-ajudou-joinville-a-reduzir-perdas-de-agua)).
-- Em setembro de 2026, outra notícia informou média de 25%, a meta de 2033 ([Jornal de Joinville](https://jornaldejoinville.com.br/posts/com-sete-anos-de-antecedencia-joinville-alcanca-meta-de-perdas-de-agua-prevista-no-marco-do-saneamento-para-2033/)). A notícia não diz o período nem a forma de cálculo.
+- Em setembro de 2026, a Prefeitura informou 25%, a meta de 2033, pela conta do volume produzido menos o medido (ficha CAJ-30).
 
 ## Leitura para Joinville
 - O resultado de 2025 já está quase na meta de 2027 do plano, de 30,80%. Um alvo novo para 2027 precisa ir além dela.
-- Antes de anunciar que a meta de 2033 foi cumprida, conferir se os 25% são a média de 12 meses e se usam a conta do SINISA.
+- Antes de anunciar que a meta de 2033 foi cumprida, esperar o SINISA confirmar os 25%, que são conta da própria companhia.
 
 ## Limites
 - Os dados do SINISA são informados pelas próprias companhias.
 - O IPS Brasil 2026 mostra 41,35% para Joinville. É outra medida e outro período: não comparar com os 30,87% nem ler a diferença como melhora.
-- O número de vazamentos consertados por ano não foi localizado.
+- O número de vazamentos consertados em todo o ano de 2025 não foi localizado. O de janeiro a agosto de 2026 está na ficha CAJ-30.
 - Não há, nas fontes lidas, a divisão entre vazamento e água consumida sem medição. Confirmar com a Pasta.

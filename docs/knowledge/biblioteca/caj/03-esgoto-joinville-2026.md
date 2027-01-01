@@ -26,4 +26,4 @@ palavras: esgoto, obra, ETE Jardim Paraíso, ETE Vila Nova, tratamento, ligaçã
 
 ## Limites
 - Os 52% são de divulgação e não seguem a mesma conta do SINISA, que dá 46,44% em 2025 (ficha CAJ-02). Não misturar.
-- Os números de vistoria são de 2022. Não foi localizado se o subsídio foi implantado nem quantos imóveis seguem sem ligação. Confirmar com a Pasta.
+- Os números de vistoria são de 2022. O subsídio aparece em obra entregue em 2026 (ficha CAJ-18). Quantos imóveis da cidade seguem sem ligação não foi localizado. Confirmar com a Pasta.

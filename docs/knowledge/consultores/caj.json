@@ -1,6 +1,12 @@
 {
   "notas": [
-    "Consultor da CAJ (29/12/2026): 17 fichas (esgoto, perdas de água, abastecimento, tarifa e segurança da água), aguardando revisão humana. Dois indicadores novos em `indicadores/caj.json`, do SINISA 2025: perdas de água (30,87%, 13ª de 32) e atendimento de água (97,9%, para manter). Não comparar com as perdas do IPS, que usa outra conta. A importância (IPA) da CAJ segue sem fonte, por isso ela não está em `CONSULTORES_POR_PASTA`."
+    "Consultor da CAJ ampliado em 01/01/2027: de 17 para 77 fichas. As 18 a 45 trazem Joinville: obras de esgoto por bairro, parceria da Vertente Leste, perdas, paradas, qualidade da água, tarifa, investimento e Tribunal de Contas; as 46 a 58, outras cidades, estudos e normas do Brasil; as 59 a 77, estudos e casos do mundo. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal. Estudo que só mostra associação, ou antes e depois, diz isso na ficha. Resultado fraco ou nulo entrou de propósito: fichas 48, 54, 61, 62 e 71.",
+    "Quatro contas diferentes de esgoto, para não misturar: coleta do SINISA (46,44% em 2025, a do semáforo), cobertura da companhia (55,2% em maio de 2026), metas do plano municipal (ficha 01) e metas do plano de negócios publicadas pela imprensa (ficha 42).",
+    "Perdas: a Prefeitura informou 25% em agosto de 2026, por conta própria (ficha 30). O indicador segue no SINISA 2025 (30,87%), que é o comparável. A lei federal não fixa 25%, embora a notícia da Prefeitura diga que sim.",
+    "Contas nossas, marcadas nas fichas: 70% dos imóveis ligados no Parque Guarani e João Costa (18), custo por morador ou imóvel (20, 29, 45, 49), ritmo do esgoto por ano (42) e vazão média do Jarivatuba (24).",
+    "Não localizado até 01/01/2027: total de imóveis com rede e sem ligação, horas sem água por ano, lucro e balanço de 2025, resultado da pesquisa de satisfação de novembro de 2025, decisão sobre a parceria da Vertente Leste, aprovação do empréstimo do Paranaguamirim e regra da ARIS para fossa. O site da companhia não abriu nesta pesquisa; por isso as fontes são a Prefeitura e a imprensa.",
+    "Os três indicadores de `indicadores/caj.json` e a cor da Pasta não mudaram. Não comparar com as perdas do IPS, que usa outra conta. A importância (IPA) da CAJ segue sem fonte, por isso ela não está em `CONSULTORES_POR_PASTA`. Várias fontes foram lidas por extração automática; em algumas, só o resumo (o campo `paginas` diz)."
   ],
   "contexto": {
     "nome": "Companhia Águas de Joinville",
@@ -12,7 +18,9 @@
       "IPS Brasil 2026",
       "CSC 2026",
       "IDGM 2024",
-      "SINISA 2026"
+      "SINISA 2026",
+      "Plano Municipal de Saneamento 2025",
+      "Prefeitura de Joinville, notícias da companhia"
     ]
   },
   "busca": [
@@ -47,6 +55,86 @@
     {
       "pergunta": "Quem tem direito à tarifa social?",
       "ficha": "CAJ-17"
+    },
+    {
+      "pergunta": "Quantos imóveis já se ligaram no Parque Guarani?",
+      "ficha": "CAJ-18"
+    },
+    {
+      "pergunta": "Quando fica pronta a rede de esgoto do Itinga e do Profipo?",
+      "ficha": "CAJ-19"
+    },
+    {
+      "pergunta": "A parceria privada na Vertente Leste é privatização?",
+      "ficha": "CAJ-21"
+    },
+    {
+      "pergunta": "Como pagar a obra só pelo resultado?",
+      "ficha": "CAJ-22"
+    },
+    {
+      "pergunta": "Por que a estação Jarivatuba tem mau cheiro?",
+      "ficha": "CAJ-26"
+    },
+    {
+      "pergunta": "Quem mora na área rural e usa fossa tem algum serviço?",
+      "ficha": "CAJ-28"
+    },
+    {
+      "pergunta": "A água da torneira é segura para beber?",
+      "ficha": "CAJ-36"
+    },
+    {
+      "pergunta": "Por que a água está com gosto de terra?",
+      "ficha": "CAJ-37"
+    },
+    {
+      "pergunta": "Quanto a companhia investe por habitante?",
+      "ficha": "CAJ-38"
+    },
+    {
+      "pergunta": "Em que posição Joinville está no ranking do Trata Brasil?",
+      "ficha": "CAJ-39"
+    },
+    {
+      "pergunta": "O que aconteceu no acidente com ácido na serra?",
+      "ficha": "CAJ-35"
+    },
+    {
+      "pergunta": "Que cidade perto daqui resolveu o esgoto?",
+      "ficha": "CAJ-46"
+    },
+    {
+      "pergunta": "Empresa privada melhora o saneamento?",
+      "ficha": "CAJ-54"
+    },
+    {
+      "pergunta": "Fossa conta para a meta de 90%?",
+      "ficha": "CAJ-58"
+    },
+    {
+      "pergunta": "Esgoto reduz a diarreia das crianças?",
+      "ficha": "CAJ-52"
+    },
+    {
+      "pergunta": "Como baixar as perdas de 25% para 10%?",
+      "ficha": "CAJ-66"
+    },
+    {
+      "pergunta": "Vale a pena trocar por hidrômetro inteligente?",
+      "ficha": "CAJ-71"
+    },
+    {
+      "pergunta": "Como fazer o morador economizar água?",
+      "ficha": "CAJ-72"
+    },
+    {
+      "pergunta": "Como saber qual cano vai estourar?",
+      "ficha": "CAJ-69"
+    },
+    {
+      "pergunta": "Condomínio com um hidrômetro só paga quanto?",
+      "ficha": "CAJ-55"
     }
   ],
   "comparacoes": {
@@ -167,16 +255,84 @@
           "vistoria",
           "orientação"
         ]
+      },
+      {
+        "pergunta": "Quantos imóveis já se ligaram no Parque Guarani e no João Costa?",
+        "trechos": [
+          "4,5 mil",
+          "4.500",
+          "70%"
+        ]
+      },
+      {
+        "pergunta": "Quanto custa a parceria privada da Vertente Leste e já foi decidida?",
+        "trechos": [
+          "650"
+        ]
+      },
+      {
+        "pergunta": "Já chegamos a quanto de esgoto em 2024 e qual era a meta de 2026?",
+        "trechos": [
+          "50%",
+          "64%"
+        ]
+      },
+      {
+        "pergunta": "A água da torneira é segura para beber?",
+        "trechos": [
+          "24 mil",
+          "24.000"
+        ]
+      },
+      {
+        "pergunta": "Por que a água fica com gosto de terra?",
+        "trechos": [
+          "carvão"
+        ]
+      },
+      {
+        "pergunta": "Empresa privada melhora o saneamento?",
+        "trechos": [
+          "6,1"
+        ]
+      },
+      {
+        "pergunta": "Fossa conta para a meta de 90% de esgoto?",
+        "trechos": [
+          "agência",
+          "ARIS"
+        ]
+      },
+      {
+        "pergunta": "Como outras cidades baixaram as perdas para menos de 15%?",
+        "trechos": [
+          "Lisboa",
+          "Porto",
+          "Tóquio"
+        ]
+      },
+      {
+        "pergunta": "Que cidade catarinense resolveu o esgoto com companhia pública?",
+        "trechos": [
+          "Jaraguá"
+        ]
+      },
+      {
+        "pergunta": "Quantos imóveis têm rede de esgoto na rua e não estão ligados?",
+        "trechos": [
+          "1,9 mil",
+          "4,5 mil"
+        ]
       }
     ],
     "sem_resposta": [
       "Quantas vezes faltou água no bairro Aventureiro em 2026?",
       "Qual foi o lucro da Águas de Joinville em 2025?",
-      "Quantos imóveis têm rede de esgoto na rua e não estão ligados?",
-      "Quantos vazamentos foram consertados em 2025?"
+      "Quantos vazamentos foram consertados em 2025?",
+      "Qual foi o resultado da pesquisa de satisfação da Águas de Joinville?"
     ],
     "da_imprensa": [
-      "Já cumprimos a meta de perdas de 2033?"
+      "Já chegamos a quanto de esgoto em 2024 e qual era a meta de 2026?"
     ],
     "prioridades_da_tela": [
       {
