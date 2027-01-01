@@ -231,7 +231,7 @@ class TestPosicionamentoApi(TestArrecadacaoApi):
         )
         self.assertNotIn("receita_igualada", json.dumps(dados))
         prontos = {r["id"]: r["n"] for r in dados["requisitos"]}
-        self.assertEqual((prontos["total"], prontos["regra"], prontos["base"]), (32, 22, 0))
+        self.assertEqual((prontos["total"], prontos["regra"], prontos["base"]), (32, 33, 0))
         mudanca = dados["regras_que_mudaram_depois"][0]
         self.assertEqual(mudanca["ato"], "Lei Complementar 733/2025")
         self.assertEqual({s["em_2025"] for s in mudanca["servicos"]}, {5})

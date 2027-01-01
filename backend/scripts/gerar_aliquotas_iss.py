@@ -2,11 +2,14 @@
 
     python3 -m backend.scripts.gerar_aliquotas_iss
 
-Para uma edição nova, trocar `URL` e `DATA` pelo arquivo publicado em `PAGINA`.
+O governo troca o arquivo sem mudar o endereço: o nome segue com a data de setembro de 2026. Por isso a
+data do cadastro é a que está dentro do pacote, e a impressão digital (SHA-256) fica gravada. Se o
+endereço mudar, trocar `URL` pelo que está em `PAGINA`.
 """
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import zipfile
@@ -26,7 +29,7 @@ from backend.services.cidades_arrecadacao import codigos_do_modulo
 
 PAGINA = "https://www.gov.br/nfse/pt-br/biblioteca/aliquotas"
 URL = f"{PAGINA}/aliquotas-municipios-20260903-extr1.zip/@@download/file"
-DATA = "2026-09-03"
+GERAL = "aliquotas-issqn-geral.csv"
 # Início do código do IBGE das cidades de cada região.
 REGIOES = {"BR": ("Brasil", ""), "SC": ("Santa Catarina", "42")}
 
@@ -72,11 +75,12 @@ def main() -> None:
     codigos = set(codigos_do_modulo())
     todas: dict[str, Aliquotas] = {}
     with zipfile.ZipFile(io.BytesIO(resposta.content)) as pacote:
+        data = date(*pacote.getinfo(GERAL).date_time[:3]).isoformat()
         for nome in sorted(pacote.namelist()):
-            if nome.endswith(".csv"):
+            if nome.startswith("por-uf/") and nome.endswith(".csv"):
                 with pacote.open(nome) as arquivo:
                     texto = io.TextIOWrapper(arquivo, encoding="utf-8-sig")
-                    todas.update(extrair_vigentes(texto, None, DATA))
+                    todas.update(extrair_vigentes(texto, None, data))
     cidades = {c: v for c, v in todas.items() if c in codigos}
 
     servicos = json.loads(CAMINHO_SERVICOS.read_text(encoding="utf-8"))
@@ -86,7 +90,11 @@ def main() -> None:
     fonte = {"fonte": "Cadastro nacional da NFS-e, alíquotas informadas pelas cidades", "url": PAGINA}
     cabecalho = {
         "coletado_em": date.today().isoformat(),
-        "data_do_cadastro": DATA,
+        "data_do_cadastro": data,
+        "arquivo": {
+            "bytes": len(resposta.content),
+            "sha256": hashlib.sha256(resposta.content).hexdigest(),
+        },
         "fontes": {"nfse": fonte},
     }
     linhas = ",\n".join(f'  "{c}": {json.dumps(v)}' for c, v in sorted(cidades.items()))

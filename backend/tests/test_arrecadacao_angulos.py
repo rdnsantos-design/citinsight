@@ -69,7 +69,7 @@ class TestRotas(_Base):
         # A receita por pagador vezes os pagadores é a mesma por habitante vezes a população.
         self.assertEqual((iss["ano_fim"], iss["pagadores"]["fim"]), (2024, 52554))
         self.assertEqual((iptu["pagadores"]["variacao"], iptu["por_habitante"]["valor"]), (6.4, 1.9))
-        self.assertIn("22 dos 199 serviços", iss["mudanca"])
+        self.assertIn("22 dos 200 serviços", iss["mudanca"])
         for tipo in ("ITBI", "fiscalizacao", "sanitaria", "COSIP"):
             self.assertIsNone(linhas[tipo]["pagadores"])
             self.assertIsNone(linhas[tipo]["por_pagador"])

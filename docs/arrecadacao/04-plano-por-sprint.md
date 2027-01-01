@@ -74,6 +74,10 @@ A matriz de oportunidades virou a primeira tela, o caso do ISS ganhou seis pergu
 
 Perguntas do IPTU, simulação do IPTU do mesmo imóvel, Legislação, alerta do STF e grupo de 47 cidades. Matriz do pedido, testes e pendências em [10](10-rodada-v39.md). Da S3, falta a conferência jurídica das leis.
 
+## Rodada v4.0 (01/01/2027)
+
+O governo trocou o cadastro da NFS-e em 30/12/2026, e agora as 33 cidades têm lista de serviços. Entraram também a comparação com uma cidade escolhida e oito práticas de outras cidades. O que foi feito, mudado e deixado de fora está em [11](11-rodada-v40.md).
+
 ## S3 a S5, em linhas gerais
 
 | Sprint | Entrega | Depende de |

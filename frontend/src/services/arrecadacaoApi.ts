@@ -370,6 +370,33 @@ export interface AliquotasIss {
   fontes: FonteReceita[];
 }
 
+export type SituacaoDaOutra = 'menor' | 'igual' | 'maior';
+
+/** A alíquota da cidade ao lado da de uma cidade escolhida. Só serviços com alíquota única nas duas. */
+export interface AliquotasDuasCidades {
+  cidade: CidadeResumida;
+  data_do_cadastro: string;
+  opcoes: { codigo: string; nome: string }[];
+  comparacao: {
+    codigo: string;
+    nome: string;
+    n: number;
+    N: number;
+    resumo: Record<SituacaoDaOutra, number>;
+    /** A cidade escolhida informou a mesma alíquota em quase todos os serviços. */
+    repete: boolean;
+    servicos: {
+      codigo: string;
+      nome: string;
+      aliquota: number;
+      outra: number;
+      situacao: SituacaoDaOutra;
+    }[];
+    iss_por_habitante: { ano: number; cidade: number | null; outra: number | null };
+  } | null;
+  fontes?: FonteReceita[];
+}
+
 export type TipoTaxa =
   | 'fiscalizacao'
   | 'inspecao'

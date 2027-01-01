@@ -11,7 +11,7 @@ from typing import Any
 
 from fastapi import Depends, HTTPException, Query
 
-from .arrecadacao import Consulta, obter_consulta
+from .arrecadacao import Consulta, _fonte, obter_consulta
 from .arrecadacao_s2 import _fontes, router
 from .services.arrecadacao_aliquotas import (
     CAMINHO_ALIQUOTAS,
@@ -246,3 +246,72 @@ def aliquotas(
         "historico": _mudancas(consulta.codigo_base, nomes, atuais),
         "fontes": _fontes(CAMINHO_ALIQUOTAS),
     }
+
+
+@router.get("/aliquotas/duas-cidades")
+def duas_cidades(
+    consulta: Consulta = Depends(obter_consulta),
+    outra: str | None = Query(default=None, pattern=r"^\d{7}$"),
+) -> dict[str, Any]:
+    """A alíquota da cidade ao lado da de uma cidade escolhida, serviço por serviço.
+
+    Só entram serviços com uma alíquota única nas duas. Traz também o ISS por habitante das duas, porque
+    a alíquota sozinha não diz quanto a cidade recebe. Não aponta quem é melhor.
+    """
+    dados, codigo = consulta.dados, consulta.codigo_base
+    doc = ler(CAMINHO_ALIQUOTAS)
+    completas = {c: v for c, v in doc["cidades"].items() if len(v) >= MINIMO_DE_SERVICOS}
+
+    def nome(c: str) -> str:
+        return f"{dados.cidades[c].nome} ({dados.cidades[c].uf})"
+
+    opcoes = [c for c in consulta.grupo if c != codigo and c in completas]
+    saida: dict[str, Any] = {
+        "cidade": consulta.cidade(codigo),
+        "data_do_cadastro": doc["data_do_cadastro"],
+        "opcoes": sorted(({"codigo": c, "nome": nome(c)} for c in opcoes), key=lambda x: x["nome"]),
+        "comparacao": None,
+    }
+    if outra is None or codigo not in completas:
+        return saida
+    if outra not in opcoes:
+        raise HTTPException(404, "Cidade fora do grupo ou sem lista de serviços no cadastro.")
+
+    nomes: dict[str, str] = ler(CAMINHO_SERVICOS)
+    servicos = []
+    for servico, titulo in nomes.items():
+        propria, dela = (uma_aliquota(completas[c].get(servico)) for c in (codigo, outra))
+        if propria is not None and dela is not None:
+            servicos.append(
+                {
+                    "codigo": servico,
+                    "nome": titulo,
+                    "aliquota": propria,
+                    "outra": dela,
+                    # A leitura é da cidade escolhida em relação à avaliada.
+                    "situacao": "igual" if dela == propria else "menor" if dela < propria else "maior",
+                }
+            )
+    contagem = Counter(s["situacao"] for s in servicos)
+    ano = dados.anos[-1]
+    saida["comparacao"] = {
+        "codigo": outra,
+        "nome": dados.cidades[outra].nome,
+        "n": len(servicos),
+        "N": len(nomes),
+        "resumo": {s: contagem[s] for s in ("menor", "igual", "maior")},
+        "repete": repete(completas[outra]),
+        "servicos": servicos,
+        "iss_por_habitante": {
+            "ano": ano,
+            "cidade": _por_habitante(consulta, codigo, ano),
+            "outra": _por_habitante(consulta, outra, ano),
+        },
+    }
+    saida["fontes"] = [*_fontes(CAMINHO_ALIQUOTAS), _fonte(dados)]
+    return saida
+
+
+def _por_habitante(consulta: Consulta, codigo: str, ano: int) -> float | None:
+    valor = consulta.dados.por_habitante(codigo, ano, "ISS", "liquida")
+    return None if valor is None else round(valor, 2)

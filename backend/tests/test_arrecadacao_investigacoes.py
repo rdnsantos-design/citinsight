@@ -160,10 +160,10 @@ class TestInvestigacoesApi(TestArrecadacaoApi):
 
     def test_aliquota_no_estado_e_no_pais(self) -> None:
         estado, pais = self._get("aliquotas", servico="07.02", incluir_repetidas="false")["regioes"]
-        self.assertEqual((estado["sigla"], estado["cidades"], estado["mediana"]), ("SC", 262, 3))
-        self.assertEqual((pais["sigla"], pais["cidades"], pais["mediana"]), ("BR", 2848, 4))
+        self.assertEqual((estado["sigla"], estado["cidades"], estado["mediana"]), ("SC", 264, 3))
+        self.assertEqual((pais["sigla"], pais["cidades"], pais["mediana"]), ("BR", 2933, 4))
         self.assertEqual(sum(p["cidades"] for p in pais["por_aliquota"]), pais["n"])
-        self.assertEqual(sum(pais["resumo"].values()), 199)
+        self.assertEqual(sum(pais["resumo"].values()), 200)
         # Só há contagem estadual de Santa Catarina.
         self.assertEqual(
             [r["sigla"] for r in self._get("aliquotas", codigo_base="3549805")["regioes"]], ["BR"]

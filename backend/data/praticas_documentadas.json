@@ -1,5 +1,5 @@
 {
- "consultado_em": "2026-12-31",
+ "consultado_em": "2027-01-01",
  "praticas": [
   {
    "id": "SOR-2026",
@@ -281,6 +281,111 @@
    "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-de-joinville-promove-desburocratizacao-e-unifica-servicos-relacionados-ao-cadastro-imobiliario/",
    "casos": [
     "iptu_eventos"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SOR-MALHA",
+   "cidade": "3552205",
+   "data": "2024",
+   "tipo": "PAGINA",
+   "texto": "Relatou que passou a conferir as declarações das empresas do Simples e a acompanhar quem atrasa o pagamento com frequência.",
+   "limite": "O relatório não diz quantas empresas foram conferidas nem quanto entrou por causa disso.",
+   "url": "https://auditoria.sorocaba.sp.gov.br/wp-content/uploads/2025/05/rcifinal.pdf#page=115",
+   "casos": [
+    "iss_malha",
+    "iss_cobranca"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SOR-AVISO",
+   "cidade": "3552205",
+   "data": "2027-01",
+   "tipo": "PAGINA",
+   "texto": "Avisa a empresa do Simples sobre o ISS que ela declarou e não pagou, e publica como pedir a revisão desse aviso.",
+   "limite": "Mostra o caminho, e não quantos avisos viraram pagamento nem quantos foram revistos.",
+   "url": "https://fazenda.sorocaba.sp.gov.br/fiscalizacao/nfse/",
+   "casos": [
+    "iss_cobranca"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SOR-NOTA",
+   "cidade": "3552205",
+   "data": "2025",
+   "tipo": "PAGINA",
+   "texto": "Sorteia prêmios para quem pede a nota de serviço: 164 pessoas premiadas em 2025 e nenhuma em 2024, ano de eleição.",
+   "limite": "Conta pessoas premiadas. Não mostra se o sorteio fez emitir mais notas nem quanto custou.",
+   "url": "https://auditoria.sorocaba.sp.gov.br/wp-content/uploads/2026/04/rci3q2025.pdf#page=149",
+   "casos": [
+    "iss"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "SJC-NOTA",
+   "cidade": "3549904",
+   "data": "2026-08",
+   "tipo": "PAGINA",
+   "texto": "Sorteia prêmios em dinheiro todo mês, desde agosto de 2026, para quem se cadastra e pede a nota de serviço.",
+   "limite": "A página traz as regras e os prêmios, sem resultado em notas ou em imposto.",
+   "url": "https://sjc.sp.gov.br/servicos/gestao-administrativa-e-financas/iss-e-taxas/sorteio-da-nota-fiscal-eletronica/perguntas-e-respostas/",
+   "casos": [
+    "iss"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CAM-REGRA",
+   "cidade": "3509502",
+   "data": "2026-12-21",
+   "tipo": "NORMA",
+   "texto": "Decreto regula como o dono do imóvel recebe o aviso de diferença na área e responde pela internet, com atendimento presencial para quem não tem acesso.",
+   "limite": "É a regra. Não mostra quantos imóveis foram corrigidos nem quanto rendeu.",
+   "url": "https://portal-adm.campinas.sp.gov.br/sites/default/files/publicacoes-dom/dom/2148551575161215751621485522.pdf#page=9",
+   "casos": [
+    "iptu_area"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CAM-LOTE",
+   "cidade": "3509502",
+   "data": "2026-03-29",
+   "tipo": "NOTICIA",
+   "texto": "No primeiro lote, enviou cerca de 3,9 mil cartas sobre diferença na área. Até então, 603 donos tinham respondido, e 530 concordaram.",
+   "limite": "São números da Prefeitura publicados pela imprensa, antes do fim do prazo. Não dizem quantos imóveis mudaram nem quanto rendeu.",
+   "url": "https://vtvnews.com.br/campinas-e-regiao/recadastramento-imobiliario-campinas-rs/",
+   "casos": [
+    "iptu_area"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CAM-DONO",
+   "cidade": "3509502",
+   "data": "2027-01",
+   "tipo": "PAGINA",
+   "texto": "Troca o nome do dono no cadastro pela internet, e a lei dá 30 dias depois da compra para pedir.",
+   "limite": "Depende de o comprador pedir. Não mostra quantos pedem.",
+   "url": "https://portal-adm.campinas.sp.gov.br/node/140973",
+   "casos": [
+    "iptu_eventos"
+   ],
+   "conferido_na_fonte": true
+  },
+  {
+   "id": "CWB-IMOB",
+   "cidade": "4106902",
+   "data": "2026-12-01",
+   "tipo": "PAGINA",
+   "texto": "Abriu um portal em que a imobiliária autorizada pelo dono tira o boleto e confere a dívida de IPTU, e treinou mais de 150 corretores.",
+   "limite": "Não informa quantas imobiliárias usam nem o efeito no pagamento.",
+   "url": "https://www.curitiba.pr.gov.br/noticias/prefeitura-e-secovi-fazem-capacitacao-de-imobiliarias-para-uso-da-nova-plataforma-de-gestao-imobiliaria/86216",
+   "casos": [
+    "iptu_pagamento"
    ],
    "conferido_na_fonte": true
   }

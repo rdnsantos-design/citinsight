@@ -19,6 +19,8 @@ CAMINHO_REGIOES = PASTA / "aliquotas_iss_regioes.json"
 # Nome curto de cada serviço da lista federal (LC 116/2003), a partir da lista da LC 484/2017.
 CAMINHO_SERVICOS = PASTA / "servicos_iss.json"
 CAMINHO_MUDANCAS = PASTA / "mudancas_aliquota_iss.json"
+# Início de vigência antes disto é erro de digitação.
+ANO_POSSIVEL = "1900"
 
 
 def extrair_vigentes(
@@ -30,6 +32,7 @@ def extrair_vigentes(
 
     O cadastro detalha cada serviço em códigos nacionais. Quando os códigos de um serviço têm
     alíquotas diferentes, todas ficam na lista. Linha sem alíquota não vira zero: fica de fora.
+    Linha com início em ano impossível (há uma do ano 26) também fica: não se sabe desde quando vale.
     """
     achadas: dict[str, dict[str, set[float]]] = defaultdict(lambda: defaultdict(set))
     for linha in csv.DictReader(linhas, delimiter=";"):
@@ -37,7 +40,7 @@ def extrair_vigentes(
         if fora or not linha["aliquota"]:
             continue
         inicio, fim = linha["dt_ini"][:10], linha["dt_fim"][:10]
-        if inicio <= data and (not fim or fim >= data):
+        if ANO_POSSIVEL <= inicio <= data and (not fim or fim >= data):
             aliquota = float(linha["aliquota"].replace(",", "."))
             achadas[linha["codigo_ibge"]][linha["codigo_servico"][:5]].add(aliquota)
     return {
