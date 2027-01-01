@@ -26,4 +26,4 @@ palavras: área de risco, alto risco, deslizamento, inundação, encosta, moradi
 - O plano não informa quantas pessoas vivem nos setores.
 - A unidade homogênea não é o mesmo que edificação, e as duas contas não devem ser somadas.
 - Este mapeamento usa método diferente do dado federal de 15,71% (ficha SEPROT-02).
-- A aprovação do plano por decreto não foi confirmada.
+- O plano foi tornado oficial pelo Decreto 72.515, de 27/05/2026 (ficha SEPROT-13).
