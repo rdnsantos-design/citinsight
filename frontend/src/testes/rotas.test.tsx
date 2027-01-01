@@ -34,6 +34,10 @@ const ENDERECOS: [string, Rota][] = [
     '/cidadao/jornadas/exame-de-laboratorio',
     { secao: 'cidadao', aba: 'jornadas', jornada: 'exame-de-laboratorio' },
   ],
+  [
+    '/cidadao/jornadas/abordagem-social',
+    { secao: 'cidadao', aba: 'jornadas', jornada: 'abordagem-social' },
+  ],
   ['/cidadao/catalogo', { secao: 'cidadao', aba: 'catalogo' }],
   ['/cidadao/catalogo?grupo=nucleo', { secao: 'cidadao', aba: 'catalogo', grupo: 'nucleo' }],
   ['/cidadao/servicos/obter-vacinas', { secao: 'cidadao', ficha: 'obter-vacinas' }],

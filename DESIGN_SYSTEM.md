@@ -196,7 +196,7 @@ O UX Pilot só tem quatro telas. Estas seguem as mesmas regras, sem mudar conte�
 
 - **Gestão:** Pastas e metas (três abas), página da Pasta, página da meta, formulário de meta e Colegiado.
 - **Arrecadação:** Oportunidades e a página de cada caso.
-- **Cidadão:** todas as telas do módulo: lista e página de cada serviço, O que tem indicador, Catálogo, Jornadas e Percepção da população. Em Jornadas, a abertura marinho traz o achado, cada caminho é um cartão e a etiqueta "hipótese" marca o que ninguém confirmou. Uma jornada aberta etapa por etapa (`/cidadao/jornadas/exame-de-laboratorio`) é uma lista numerada dentro de um cartão: círculo cheio marinho quando há número, só o contorno quando não há. Sem funil nem cor de bom ou ruim.
+- **Cidadão:** todas as telas do módulo: lista e página de cada serviço, O que tem indicador, Catálogo, Jornadas e Percepção da população. Em Jornadas, a abertura marinho traz o achado, cada caminho é um cartão e a etiqueta "hipótese" marca o que ninguém confirmou. Uma jornada aberta etapa por etapa (`/cidadao/jornadas/exame-de-laboratorio` e `/cidadao/jornadas/abordagem-social`, com as peças de `components/cidadao/JornadaPorEtapas.tsx`) é uma lista numerada dentro de um cartão: círculo cheio marinho quando há número, só o contorno quando não há. Sem funil nem cor de bom ou ruim.
 
 Peças comuns, em `components/prefeita/estilos.ts`: `TITULO_PAGINA`, `ABERTURA` (faixa marinho, uma por tela, para o que vem primeiro), `FAIXA_ABAS` e `classeAba`. Abas dentro de uma aba são pílulas, como os filtros.
 

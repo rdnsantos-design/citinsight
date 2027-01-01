@@ -59,7 +59,7 @@ const ABAS_CIDADAO = ['indicadores', 'catalogo', 'jornadas', 'percepcao'] as con
 export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
 
 /** Jornadas com página própria. */
-export const JORNADAS_COM_PAGINA = ['exame-de-laboratorio'] as const;
+export const JORNADAS_COM_PAGINA = ['exame-de-laboratorio', 'abordagem-social'] as const;
 export type JornadaComPagina = (typeof JORNADAS_COM_PAGINA)[number];
 
 interface PastaNaRota {
