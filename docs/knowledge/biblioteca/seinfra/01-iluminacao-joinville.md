@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/noticias/modernizacao-da-iluminacao-publica
 paginas: notícia completa
 conferido_em: 2026-12-25
 situacao: aguardando_revisao
-palavras: lâmpada queimada, poste, luz, escuro, LED, PPP, concessionária, QLuz, conserto, 48 horas, chamado, troca de lâmpada
+palavras: tempo, trocar, demora, prazo, lâmpada queimada, poste, luz, escuro, LED, PPP, concessionária, QLuz, conserto, 48 horas, chamado, troca de lâmpada
 ---
 
 ## O que a fonte mostra

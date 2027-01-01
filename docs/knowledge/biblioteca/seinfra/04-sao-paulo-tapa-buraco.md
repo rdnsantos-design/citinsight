@@ -9,7 +9,7 @@ url: https://prefeitura.sp.gov.br/web/subprefeituras/w/noticias/356293
 paginas: notícia completa
 conferido_em: 2026-12-25
 situacao: aguardando_revisao
-palavras: buraco, asfalto, zeladoria, 156, ordem de serviço, prazo, manutenção, poda, atendimento, demora
+palavras: buraco, tapar, tapa-buraco, rápido, asfalto, zeladoria, 156, ordem de serviço, prazo, manutenção, poda, atendimento, demora
 ---
 
 ## Problema / Indicador alvo

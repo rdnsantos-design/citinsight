@@ -1,14 +1,25 @@
 {
+  "notas": [
+    "Consultor da SEINFRA ampliado em 01/01/2027: de 14 para 66 fichas. As 15 a 30 trazem Joinville e a lei do ônibus; as 31 a 66, estudos e casos de asfalto, obra, luz, drenagem, calçada, ônibus e pontes. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal. Estudo que só mostra associação diz isso. Resultado fraco ou contrário entrou de propósito: fichas 31 (asfalto não muda renda nem saúde), 37, 44, 46, 48 e 60.",
+    "A ficha 37 completa a 04: São Paulo ficou rápida no tapa-buraco, mas o Tribunal de Contas do Município achou serviço malfeito.",
+    "Contas nossas: R$ 3,4 milhões por km (R$ 2 bilhões por 590 km), alta de 31% no contrato da Ponte Joinville, alta de 21% no subsídio do ônibus e 23 mil pontos de luz que faltam.",
+    "O indicador de energia com medidor não mudou, nem a cor da Pasta. Rodrigo ainda não decidiu se a SEINFRA é a dona dele. Possível indicador novo, não criado: domicílios em rua pavimentada (Censo 2022, 75,8%, 40ª de 41); falta a tabela do IBGE para as 33 cidades.",
+    "Não localizado até 01/01/2027: reclamações de 2026 por assunto, relatório de desempenho da concessão de iluminação, total de bocas de lobo, cadastro e vistoria das pontes, motivo dos aumentos da Ponte Joinville, decisão do TCE-SC sobre o edital do ônibus, subsídio de 2026 e plano de rotas acessíveis.",
+    "Várias fontes foram lidas por extração automática; em algumas, só o resumo (o campo `paginas` diz). Boa parte dos números de Joinville vem da imprensa."
+  ],
   "contexto": {
     "nome": "Infraestrutura Urbana",
     "ouvidoria_2025": "21.871 processos (28,94% — 1º lugar da Prefeitura); principais reclamações: Troca de lâmpada (7.803), Manutenção em asfalto (2.991), Boca de lobo (2.413), Patrolamento/saibramento (1.768) e Erosão (902); 93 elogios (6,98%); recorte por bairro: null.",
     "fepese": "0 perguntas diretas (sem painel de acompanhamento).",
     "desempenho_comparativo": null,
-    "prioridades": "Iluminação Pública (LED/troca de lâmpada), Asfalto/Pavimentação, Drenagem (boca de lobo/erosão) e Patrolamento.",
+    "prioridades": "Iluminação pública (troca por LED e conserto), asfalto e pavimentação, drenagem (boca de lobo e erosão) e patrolamento das ruas de chão. A Pasta também cuida do ônibus, das pontes e das obras de rua.",
     "fontes": [
       "Ouvidoria 2025 (Joinville)",
       "Joinville 360 (FEPESE)",
-      "Consultor IPA SEINFRA"
+      "Consultor IPA SEINFRA",
+      "Censo 2022 (IBGE)",
+      "Estudos e casos do Brasil e de outros países, nas fichas"
     ]
   },
   "busca": [
@@ -35,6 +46,114 @@
     {
       "pergunta": "A Celesc pode ligar energia em área irregular?",
       "ficha": "SEINFRA-11"
+    },
+    {
+      "pergunta": "Quando toda a cidade vai ter LED?",
+      "ficha": "SEINFRA-15"
+    },
+    {
+      "pergunta": "As reclamações de lâmpada aumentaram de 2024 para 2025?",
+      "ficha": "SEINFRA-16"
+    },
+    {
+      "pergunta": "Em que posição Joinville está no asfalto entre as cidades grandes?",
+      "ficha": "SEINFRA-17"
+    },
+    {
+      "pergunta": "Quanto custa asfaltar todas as ruas?",
+      "ficha": "SEINFRA-18"
+    },
+    {
+      "pergunta": "Que bairros têm menos asfalto?",
+      "ficha": "SEINFRA-19"
+    },
+    {
+      "pergunta": "Quais estradas rurais vão ser asfaltadas?",
+      "ficha": "SEINFRA-20"
+    },
+    {
+      "pergunta": "O tapa-buraco melhorou em 2026?",
+      "ficha": "SEINFRA-21"
+    },
+    {
+      "pergunta": "O morador paga parte do asfalto da rua?",
+      "ficha": "SEINFRA-22"
+    },
+    {
+      "pergunta": "Como estão as calçadas de Joinville?",
+      "ficha": "SEINFRA-23"
+    },
+    {
+      "pergunta": "Quantas bocas de lobo foram limpas?",
+      "ficha": "SEINFRA-24"
+    },
+    {
+      "pergunta": "Quando fica pronta a Ponte Joinville?",
+      "ficha": "SEINFRA-26"
+    },
+    {
+      "pergunta": "Quanto a Prefeitura paga de subsídio ao ônibus?",
+      "ficha": "SEINFRA-28"
+    },
+    {
+      "pergunta": "O que a lei nova do transporte público exige no contrato?",
+      "ficha": "SEINFRA-29"
+    },
+    {
+      "pergunta": "Asfaltar rua pobre melhora a vida das pessoas?",
+      "ficha": "SEINFRA-31"
+    },
+    {
+      "pergunta": "Vale a pena fazer manutenção preventiva do asfalto?",
+      "ficha": "SEINFRA-33"
+    },
+    {
+      "pergunta": "Como escolher a ordem das ruas com critério justo?",
+      "ficha": "SEINFRA-34"
+    },
+    {
+      "pergunta": "Inteligência artificial ajuda a achar buraco?",
+      "ficha": "SEINFRA-36"
+    },
+    {
+      "pergunta": "Como evitar tapa-buraco malfeito?",
+      "ficha": "SEINFRA-37"
+    },
+    {
+      "pergunta": "O que fazer contra a poeira na rua de chão?",
+      "ficha": "SEINFRA-39"
+    },
+    {
+      "pergunta": "Por que as obras ficam paradas?",
+      "ficha": "SEINFRA-43"
+    },
+    {
+      "pergunta": "Dá para diminuir a luz de madrugada para economizar energia?",
+      "ficha": "SEINFRA-45"
+    },
+    {
+      "pergunta": "E se as luzes LED novas estragarem antes da hora?",
+      "ficha": "SEINFRA-46"
+    },
+    {
+      "pergunta": "Cidade-esponja resolve enchente?",
+      "ficha": "SEINFRA-48"
+    },
+    {
+      "pergunta": "Moradores podem ajudar a limpar bueiro?",
+      "ficha": "SEINFRA-50"
+    },
+    {
+      "pergunta": "Tarifa zero funcionaria em Joinville?",
+      "ficha": "SEINFRA-59"
+    },
+    {
+      "pergunta": "Faixa exclusiva deixa o ônibus mais rápido?",
+      "ficha": "SEINFRA-61"
+    },
+    {
+      "pergunta": "Como saber se as pontes estão seguras?",
+      "ficha": "SEINFRA-64"
     }
   ],
   "comparacoes": {
@@ -46,6 +165,56 @@
   "prova": {
     "com_resposta": [
       {
+        "pergunta": "Quanto custa asfaltar todas as ruas que faltam?",
+        "trechos": [
+          "2 bilhões"
+        ]
+      },
+      {
+        "pergunta": "Quando fica pronta a Ponte Joinville e quanto já custou?",
+        "trechos": [
+          "outubro de 2027"
+        ]
+      },
+      {
+        "pergunta": "Como estamos no asfalto comparado com outras cidades grandes?",
+        "trechos": [
+          "40ª",
+          "40º"
+        ]
+      },
+      {
+        "pergunta": "Tarifa zero funcionaria em Joinville?",
+        "trechos": [
+          "400 mil"
+        ]
+      },
+      {
+        "pergunta": "Cidade-esponja acaba com as enchentes?",
+        "trechos": [
+          "não"
+        ]
+      },
+      {
+        "pergunta": "Como garantir que o tapa-buraco seja bem feito?",
+        "trechos": [
+          "83%",
+          "fiscal"
+        ]
+      },
+      {
+        "pergunta": "Quanto a Prefeitura paga de subsídio ao ônibus?",
+        "trechos": [
+          "38,9"
+        ]
+      },
+      {
+        "pergunta": "Asfaltar uma rua aumenta a renda dos moradores?",
+        "trechos": [
+          "não"
+        ]
+      },
+      {
         "pergunta": "Quantas lâmpadas já foram trocadas por LED?",
         "trechos": [
           "39 mil",
@@ -53,81 +222,23 @@
         ]
       },
       {
-        "pergunta": "Quanto tempo leva para consertar uma lâmpada queimada?",
+        "pergunta": "Como decidir qual rua asfaltar primeiro?",
         "trechos": [
-          "48 horas"
-        ]
-      },
-      {
-        "pergunta": "Quantos quilômetros de rua sem asfalto temos?",
-        "trechos": [
-          "590,6"
-        ]
-      },
-      {
-        "pergunta": "Quantos domicílios correm risco de inundação?",
-        "trechos": [
-          "35.041",
-          "13,7"
-        ]
-      },
-      {
-        "pergunta": "Quantas obras do plano de drenagem de 2011 foram feitas?",
-        "trechos": [
-          "uma",
-          "só 1",
-          "apenas 1"
-        ]
-      },
-      {
-        "pergunta": "Como São Paulo acelerou o tapa-buraco?",
-        "trechos": [
-          "vistori",
-          "inspet"
-        ]
-      },
-      {
-        "pergunta": "O que Belo Horizonte ganhou com a concessão da iluminação?",
-        "trechos": [
-          "0,5%",
-          "55%"
-        ]
-      },
-      {
-        "pergunta": "Que cidade usa reservatório para evitar alagamento?",
-        "trechos": [
-          "Curitiba"
-        ]
-      },
-      {
-        "pergunta": "Como escolher qual rua recapear primeiro?",
-        "trechos": [
-          "condição",
-          "avalia"
-        ]
-      },
-      {
-        "pergunta": "A Cosip pode pagar câmera de segurança?",
-        "trechos": [
-          "2023",
-          "149-A"
-        ]
-      },
-      {
-        "pergunta": "Iluminar a rua reduz crime?",
-        "trechos": [
-          "36%"
+          "critério",
+          "estado",
+          "condição"
         ]
       }
     ],
     "sem_resposta": [
-      "Quantos buracos foram tapados em 2026?",
-      "Quanto custa pavimentar todas as ruas que faltam?",
-      "Quantas bocas de lobo são limpas por mês?",
-      "Quantos quilômetros de rua sem asfalto tem o bairro Aventureiro?"
+      "Quantas bocas de lobo Joinville tem no total?",
+      "Quantos quilômetros de rua sem asfalto tem o bairro Aventureiro?",
+      "Quantas pontes de Joinville foram vistoriadas em 2026?"
     ],
     "da_imprensa": [
-      "Quantos quilômetros de rua sem asfalto temos?"
+      "Quanto custa asfaltar todas as ruas que faltam?",
+      "Quando fica pronta a Ponte Joinville e quanto já custou?",
+      "Quanto a Prefeitura paga de subsídio ao ônibus?"
     ],
     "prioridades_da_tela": [
       {

@@ -27,4 +27,4 @@ palavras: asfalto, rua de chão, estrada de terra, saibro, patrolamento, buraco,
 
 ## Limites
 - Os 184,2 km incluem requalificação de ruas já pavimentadas. Não comparar com a redução do déficit.
-- A conta exclui estradas rurais e ruas não oficiais. O custo total não foi localizado em fonte recente.
+- A conta exclui estradas rurais e ruas não oficiais. O custo total estimado está na ficha SEINFRA-18.
