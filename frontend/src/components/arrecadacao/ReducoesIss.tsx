@@ -66,9 +66,9 @@ const Reducao: React.FC<{ r: ReducaoIss; cidade: string }> = ({ r, cidade }) => 
     {r.receita && (
       <div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm text-slate-700">
         <p>
-          <strong className="text-slate-900">A receita do setor subiu.</strong> Foi de{' '}
-          {milhoes(r.receita.antes)} em {r.receita.ano_antes} para {milhoes(r.receita.depois)} em{' '}
-          {r.receita.ano_depois}, {variacaoTexto(r.receita.variacao)} sem a inflação, mesmo com a
+          <strong className="text-slate-900">A receita do setor subiu.</strong> Em preços de{' '}
+          {r.receita.ano_depois}, foi de {milhoes(r.receita.antes)} em {r.receita.ano_antes} para {milhoes(r.receita.depois)} em{' '}
+          {r.receita.ano_depois}, {variacaoTexto(r.receita.variacao)}, mesmo com a
           alíquota menor. Para só empatar, o valor dos serviços tributados teria de ser{' '}
           {vezes(1 + r.equilibrio_pct / 100)} o de antes. Pela nossa conta, foi perto de{' '}
           {vezes(Math.round(1 + r.receita.servicos_variacao / 100))}.
