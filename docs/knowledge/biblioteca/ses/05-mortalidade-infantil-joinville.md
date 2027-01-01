@@ -18,6 +18,7 @@ palavras: morte de bebês, óbito, menores de 1 ano, recém-nascido, nascidos vi
 - A meta de 2024 era ficar abaixo de 8 ([Relatório de Gestão 2024](https://www.joinville.sc.gov.br/wp-content/uploads/2025/05/Relatorio-de-Gestao-em-Saude-do-Municipio-de-Joinville-2024.pdf), p. 36).
 
 ## Outra medição
+- Em 2025, o ano fechou em 8,2 por mil nascidos vivos, abaixo dos 8,5 de 2024, e nenhuma mãe morreu por causas ligadas à gravidez ou ao parto ([Relatório de Gestão 2025](https://www.joinville.sc.gov.br/wp-content/uploads/2026/05/Relatorio-de-Gestao-em-Saude-do-Municipio-de-Joinville-2025.pdf), p. 17).
 - Em 2025, pelos registros de cartório: 7,67 por mil nascidos vivos, 5º lugar entre 33 cidades de 500 mil a 1 milhão de habitantes ([IBGE, Registro Civil](https://sidra.ibge.gov.br/tabela/2654), com conta do CitInsight). A base é outra: não comparar com os 8,5 de 2024.
 - 2º quadrimestre de 2025: 5,9, contra 8,2 no mesmo período de 2024 e meta de 8 ([prestação de contas](https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Apresentacao-Prestacao-de-Contas-Saude-Municipio-de-Joinville-2o-quadrimestre-2025.pdf)).
 
@@ -26,5 +27,5 @@ palavras: morte de bebês, óbito, menores de 1 ano, recém-nascido, nascidos vi
 
 ## Limites
 - A prestação de contas de 2025 mostra o indicador com sinal de porcentagem. A unidade usual é por mil nascidos vivos. Confirmar com a Pasta.
-- O dado de 2025 é de parte do ano e não deve ser comparado com a taxa anual de 2024.
+- O dado do 2º quadrimestre de 2025 é de parte do ano e não deve ser comparado com taxas anuais.
 - As taxas de 2019 a 2021 estão em um gráfico que não foi transcrito. Causas de óbito e recorte por bairro não estão nesta ficha.

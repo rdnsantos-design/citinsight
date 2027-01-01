@@ -17,6 +17,7 @@ palavras: absenteísmo, não comparece, ausência, paciente faltoso, agenda, des
 - **Atenção especializada:** 19% em 2020, 20,83% em 2021, 21,59% em 2022, 19,26% em 2023 e 19,05% em 2024.
 
 ## Outras medições
+- Em 2025, as faltas na atenção primária foram de 19,18%, com meta de ficar em até 20% ([Relatório de Gestão 2025](https://www.joinville.sc.gov.br/wp-content/uploads/2026/05/Relatorio-de-Gestao-em-Saude-do-Municipio-de-Joinville-2025.pdf), p. 34).
 - Em 2024, foram 193.330 faltas na atenção primária, com custo estimado de R$ 2.853.550,80, ou R$ 14,76 por falta ([prestação de contas](https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Apresentacao-Prestacao-de-Contas-Saude-Municipio-de-Joinville-2o-quadrimestre-2025.pdf)).
 - Em 2025, foram 242 mil faltas a consultas e exames na atenção primária, com custo estimado de R$ 3,57 milhões ([Aconteceu em Joinville](https://aconteceuemjoinville.com.br/prestacao-de-contas-da-saude-revela-aumento-de-atendimentos-e-alto-numero-de-faltas/)).
 
