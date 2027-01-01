@@ -21,9 +21,10 @@ palavras: déficit, déficit habitacional, falta de moradia, faltam casas, quant
 
 ## Leitura para Joinville
 - O número da cidade é uma projeção antiga, e não uma contagem. Não serve de ponto de partida para meta.
-- Se o padrão nacional valer aqui, boa parte do problema é aluguel caro, que não se resolve só construindo casas. É preciso medir.
-- Uma saída é refazer a conta com o Cadastro Único e o Cadastro Habitacional.
+- Boa parte do problema é aluguel caro, que não se resolve só construindo casas.
+- Um estudo acadêmico refez a conta com o Cadastro Único de 2022: 16.452 famílias de baixa renda, e em 76,86% delas o problema é o aluguel (ficha SEHAB-21). Repetir essa conta todo ano dá um ponto de partida melhor.
 
 ## Limites
+- Os 11.493 e os 16.452 usam métodos diferentes e não se comparam.
 - Não foi localizado número oficial recente do déficit só de Joinville. A divulgação de 2024 da FJP lida não traz municípios.
 - Déficit não é igual à fila do Cadastro Habitacional: são contas diferentes.

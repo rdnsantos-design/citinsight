@@ -25,4 +25,5 @@ palavras: reforma, reformar, melhoria, melhorar a casa, material de construção
 
 ## Limites
 - Não foi localizado quantas casas foram melhoradas, o valor por casa, nem o investimento de 2024 a 2026.
+- Joinville não aparece na seleção federal de 2026 para reforma de casas (ficha SEHAB-35).
 - Entregar material não garante a obra pronta. Sem vistoria depois, não se sabe o resultado.
