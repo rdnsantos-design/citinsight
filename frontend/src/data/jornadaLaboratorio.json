@@ -1,0 +1,56 @@
+{"versao": "LAB18-0.1.0",
+"data": "2026-12-31",
+"etapas": [
+  {"id": "E00", "nome": "A pessoa precisa do exame", "situacao": "carta", "sabemos": "A Carta pede uma consulta antes, no posto ou com especialista. Não sabemos quantas pessoas precisam do exame nem quantas não conseguem pedir.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": ["Pedidos de exame recebidos"]},
+  {"id": "E01", "nome": "O pedido é autorizado", "situacao": "carta", "sabemos": "Quem pede o exame entrega a autorização com local, dia e hora da coleta. Um pedido pode ter vários exames.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": []},
+  {"id": "E02", "nome": "A coleta é marcada", "situacao": "numero", "sabemos": "É a única etapa com número próprio da Prefeitura: agendamentos e faltas, por ano. Não sabemos quantos foram cancelados ou remarcados.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": ["Pedidos parados, em cada etapa"]},
+  {"id": "E03", "nome": "A pessoa se prepara", "situacao": "carta", "sabemos": "A Carta explica o jejum e o frasco. Não sabemos quantas coletas se perdem por falta de preparo.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": []},
+  {"id": "E04", "nome": "O sangue é colhido ou o frasco é entregue", "situacao": "carta", "sabemos": "São dois caminhos: o sangue é colhido na unidade, e urina e fezes vêm de casa. Nos dois, a pessoa recebe um protocolo.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": ["Espera do pedido até a coleta", "Coletas feitas"]},
+  {"id": "E05", "nome": "O laboratório confere se a amostra serve", "situacao": "fora_da_carta", "sabemos": "A Carta não fala desta parte. Não sabemos quantas amostras são recusadas nem quantas pessoas precisam voltar.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": ["Amostras que serviram para o exame", "Pessoas chamadas para colher de novo"]},
+  {"id": "E06", "nome": "O exame é feito", "situacao": "numero", "sabemos": "O Ministério da Saúde publica quantos exames são feitos na cidade. O número inclui as unidades do estado e pessoas de fora, e não só o Laboratório Municipal. Não mostra quanto cada exame demora.", "servico": "realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial", "medidas": ["Tempo da chegada da amostra até o exame pronto"]},
+  {"id": "E07", "nome": "O resultado fica pronto", "situacao": "carta", "sabemos": "O dia e a hora vêm no protocolo de cada pessoa. A Carta não dá um prazo geral.", "servico": "obter-resultado-de-exame-laboratorial-de-sangue-urina-ou-fezes", "medidas": ["Resultados entregues no prazo", "Pedidos com todos os exames prontos"]},
+  {"id": "E08", "nome": "A pessoa vê o resultado", "situacao": "carta", "sabemos": "Pode ser pela internet ou no balcão. \"Imediata\", na Carta, é a consulta pela internet depois do dia marcado no protocolo, e não o tempo do exame.", "servico": "obter-resultado-de-exame-laboratorial-de-sangue-urina-ou-fezes", "medidas": ["Resultados vistos pela internet e no balcão", "O que a pessoa achou do atendimento"]},
+  {"id": "E09", "nome": "O resultado volta para o cuidado", "situacao": "fora", "sabemos": "Ver o resultado não prova que houve retorno ao médico. Esta parte é da consulta, e não do laboratório.", "servico": null, "medidas": []}
+],
+"faltas": [
+  {"nome": "Laboratório Municipal", "indicador": "CI47PUB_LAB_LMS", "ano": 2024, "agendamentos": 62362, "faltas": 20732, "taxa": 33.24},
+  {"nome": "Postos de coleta", "indicador": "CI47PUB_LAB_POSTOS", "ano": 2024, "agendamentos": 88937, "faltas": 24726, "taxa": 27.8}
+],
+"perguntas": [
+  {"id": "SES08", "quem": ["SES"], "texto": "Qual é o prazo de cada tipo de exame, e a partir de que dia ele conta?", "primeira": true},
+  {"id": "SES04", "quem": ["SES"], "texto": "O que conta como falta, cancelamento e remarcação?", "primeira": true},
+  {"id": "SES03", "quem": ["SES"], "texto": "Quais postos entram no número dos postos de coleta? O relatório de 2025 fala em 15, e a Carta lista 10.", "primeira": true},
+  {"id": "SES07", "quem": ["SES"], "texto": "Quais exames são feitos fora do Laboratório Municipal? O que marca o dia em que o resultado ficou pronto?", "primeira": true},
+  {"id": "SES02", "quem": ["SES"], "texto": "Dá para seguir o mesmo caso do pedido ao resultado? O que liga um ao outro?", "primeira": true},
+  {"id": "SES01", "quem": ["SES"], "texto": "O que conta como pedido de exame, e quais unidades entram na conta?", "primeira": false},
+  {"id": "SES05", "quem": ["SES"], "texto": "Fica registrado quando a coleta não acontece por falta de preparo?", "primeira": false},
+  {"id": "SES06", "quem": ["SES"], "texto": "Como se registra a amostra recusada e a nova coleta?", "primeira": false},
+  {"id": "SES09", "quem": ["SES"], "texto": "Quando um pedido com vários exames é dado como completo?", "primeira": false},
+  {"id": "SES10", "quem": ["SES"], "texto": "Quantos resultados são vistos pela internet, quantos dão erro e quantos são entregues no balcão?", "primeira": false},
+  {"id": "SES11", "quem": ["SES"], "texto": "Existe pesquisa de satisfação com quem fez exame?", "primeira": false},
+  {"id": "SES12", "quem": ["SES"], "texto": "O que mudou no atendimento entre 2025 e a Carta atual, de julho de 2026?", "primeira": false},
+  {"id": "FEP01", "quem": ["FEPESE"], "texto": "Os dados de saúde que a FEPESE já recebeu incluem o laboratório e os postos de coleta? De que período?", "primeira": false},
+  {"id": "FEP02", "quem": ["FEPESE"], "texto": "Esses dados separam pedido, exame e agendamento?", "primeira": false},
+  {"id": "FEP03", "quem": ["FEPESE"], "texto": "Há outra base com amostras e resultados?", "primeira": false},
+  {"id": "FEP04", "quem": ["FEPESE"], "texto": "Os dados já ligam o pedido, a coleta e o resultado? Quantos ficam sem par?", "primeira": false},
+  {"id": "FEP05", "quem": ["FEPESE"], "texto": "Dá para refazer as faltas de 2025 e chegar ao mesmo número?", "primeira": false},
+  {"id": "FEP06", "quem": ["FEPESE"], "texto": "Os painéis previstos sobre filas e exames especializados incluem o exame de laboratório?", "primeira": false},
+  {"id": "FEP07", "quem": ["FEPESE"], "texto": "De quanto em quanto tempo os dados são atualizados, e como sairiam os totais?", "primeira": false},
+  {"id": "FEP08", "quem": ["FEPESE", "SES"], "texto": "Como os totais serão calculados na origem, para não expor ninguém em grupos pequenos?", "primeira": false}
+],
+"regras": [
+  "Agendamento menos falta não é coleta feita. Pode ter havido cancelamento ou remarcação.",
+  "Uma pessoa pode ter vários pedidos, um pedido pode ter vários exames, e uma coleta pode ter várias amostras.",
+  "O primeiro resultado pronto não encerra um pedido com vários exames.",
+  "Quem ainda espera precisa aparecer na conta. Medir só quem já terminou faz a espera parecer menor.",
+  "Os números do Laboratório Municipal e dos postos ficam separados, até a Pasta dizer se algum agendamento está nos dois."
+],
+"condicoes": [
+  "A Pasta confirma o que entra na conta e desde quando.",
+  "Está claro como um caso passa de uma etapa para a outra, e quantos ficam sem ligação.",
+  "As faltas de 2025 são refeitas e batem, ou a diferença é explicada.",
+  "Quem ainda espera e quem cancelou aparecem na conta.",
+  "O começo e o fim de cada espera estão definidos.",
+  "Só totais, sem dados de pessoas.",
+  "A fonte existe, está liberada e pode ser lida de novo."
+]}

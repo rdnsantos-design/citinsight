@@ -4,6 +4,7 @@ import { formatarDia } from '../../data/cobrancasStore';
 import {
   JORNADAS_EM,
   PAGINAS_ANTIGAS,
+  PAGINA_DA_JORNADA,
   etapaDe,
   jornadaDe,
   ligadosA,
@@ -65,7 +66,10 @@ export const EtapaNaJornada: React.FC<{ id: string }> = ({ id }) => {
               <>
                 {' '}
                 Faz parte de{' '}
-                <LinkInterno para={{ secao: 'cidadao', aba: 'jornadas' }} className={LINK}>
+                <LinkInterno
+                  para={{ secao: 'cidadao', aba: 'jornadas', jornada: PAGINA_DA_JORNADA[jornada.id] }}
+                  className={LINK}
+                >
                   {jornada.nome}
                 </LinkInterno>
                 .

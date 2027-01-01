@@ -1,5 +1,6 @@
 import dados from './jornadasServicos.json';
 import { FICHAS } from './cartaServicos';
+import type { JornadaComPagina } from '../navegacao/rotas';
 import { observadoPorId } from './servicosObservados';
 
 /**
@@ -52,6 +53,11 @@ export const DESCRICOES: Record<string, string> = dados.descricoes;
 export const JORNADAS_EM = dados.data;
 /** Os canais são o jeito de chegar, e não um caminho: ficam à parte. */
 export const JORNADA_DOS_CANAIS = 'JF_ACESSO_DIGITAL';
+
+/** Jornada aberta etapa por etapa, em página própria. */
+export const PAGINA_DA_JORNADA: Record<string, JornadaComPagina | undefined> = {
+  JF_LABORATORIO: 'exame-de-laboratorio',
+};
 
 export const papelDe = ({ papel }: EtapaDoServico): Papel => dados.papeis[papel];
 const porId = new Map(ETAPAS.map((e) => [e.id, e]));
