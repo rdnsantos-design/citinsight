@@ -477,7 +477,7 @@ const Catalogo: React.FC<{ grupoInicial?: GrupoNaRota }> = ({ grupoInicial = '' 
 
 /** Carta de Serviços: o catálogo com busca e o que já se mede em cada serviço. */
 export const CidadaoCartaView: React.FC<{
-  aba: Exclude<AbaCidadao, 'percepcao' | 'jornadas'>;
+  aba: Exclude<AbaCidadao, 'percepcao' | 'jornadas' | 'oportunidades'>;
   grupo?: GrupoNaRota;
 }> = ({ aba, grupo }) => (
   <SoJoinville>{aba === 'catalogo' ? <Catalogo grupoInicial={grupo} /> : <Indicadores />}</SoJoinville>

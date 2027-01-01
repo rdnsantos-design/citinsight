@@ -82,6 +82,9 @@ const JornadaSeasView = telaSobDemanda(() =>
 const CidadaoJornadasView = telaSobDemanda(() =>
   import('./views/CidadaoJornadasView').then((m) => m.CidadaoJornadasView)
 );
+const CidadaoOportunidadesView = telaSobDemanda(() =>
+  import('./views/CidadaoOportunidadesView').then((m) => m.CidadaoOportunidadesView)
+);
 const CidadaoCartaView = telaSobDemanda(() =>
   import('./views/CidadaoCartaView').then((m) => m.CidadaoCartaView)
 );
@@ -494,6 +497,8 @@ function AppShell() {
           {rota?.secao === 'cidadao' &&
             (rota.aba === 'percepcao' ? (
               <PercepcaoView />
+            ) : rota.aba === 'oportunidades' ? (
+              <CidadaoOportunidadesView />
             ) : rota.jornada === 'abordagem-social' ? (
               <JornadaSeasView />
             ) : rota.jornada ? (
