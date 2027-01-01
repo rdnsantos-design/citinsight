@@ -11,6 +11,7 @@ import {
   JORNADA_DOS_CANAIS,
   PAGINA_DA_JORNADA,
   RELACOES,
+  SERVICOS_ETAPA_POR_ETAPA,
   etapaDe,
   nomeDoServico,
   type Jornada,
@@ -109,6 +110,27 @@ export const CidadaoJornadasView: React.FC = () => {
         <ul className="grid items-start gap-3 lg:grid-cols-2">
           {CAMINHOS.map((j) => (
             <Caminho key={j.id} jornada={j} />
+          ))}
+        </ul>
+      </Secao>
+
+      <Secao
+        id="um-servico"
+        titulo="Um serviço, etapa por etapa"
+        texto="Não junta serviços. Mostra o que acontece dentro de um só, do começo ao fim."
+      >
+        <ul className="grid items-start gap-3 lg:grid-cols-2">
+          {SERVICOS_ETAPA_POR_ETAPA.map((e) => (
+            <li key={e.id} className={CARTAO}>
+              <h3 className="text-base font-bold text-slate-900">{nomeDoServico(e.id)}</h3>
+              <p className="mt-0.5 text-sm text-slate-700">{e.etapa}</p>
+              <LinkInterno
+                para={{ secao: 'cidadao', aba: 'jornadas', jornada: PAGINA_DA_JORNADA[e.jornada] }}
+                className={`${BOTAO} mt-3`}
+              >
+                Ver etapa por etapa
+              </LinkInterno>
+            </li>
           ))}
         </ul>
       </Secao>

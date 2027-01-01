@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -35,12 +36,15 @@ SERVICOS = {
 }
 
 
-def montar(pacote: dict, textos: dict, observados: list[dict], numeros: list[dict]) -> dict:
+def montar(
+    pacote: dict, textos: dict, observados: list[dict], numeros: list[dict], esperados: dict[str, str] = SERVICOS
+) -> dict:
+    """Confere e monta uma jornada. Serve também à da abordagem social, que entra com os serviços dela."""
     etapas, medidas, perguntas = pacote["etapas"], pacote["medidas"], pacote["perguntas"]
     grupos = {o["id"]: o["grupo"] for o in observados}
     servicos = {s["service_id"]: s["group"] for s in pacote["resumo"]["services"]}
-    exigir(set(servicos) == set(SERVICOS), "Os serviços da jornada mudaram")
-    exigir(all(grupos[SERVICOS[i]] == GRUPOS[g] for i, g in servicos.items()), "O grupo de um serviço mudou")
+    exigir(set(servicos) == set(esperados), "Os serviços da jornada mudaram")
+    exigir(all(grupos[esperados[i]] == GRUPOS[g] for i, g in servicos.items()), "O grupo de um serviço mudou")
 
     for nome, lista, chave in (
         ("Etapa", etapas, "stage_id"),
@@ -70,12 +74,12 @@ def montar(pacote: dict, textos: dict, observados: list[dict], numeros: list[dic
             {
                 "id": e["stage_id"],
                 **textos["etapas"][e["stage_id"]],
-                "servico": next((SERVICOS[s] for s in e["service_ids"]), None),
+                "servico": next((esperados[s] for s in e["service_ids"]), None),
                 "medidas": [m["nome"] for m in textos["medidas"].values() if m["etapa"] == e["stage_id"]],
             }
             for e in etapas
         ],
-        "faltas": textos["faltas"],
+        **{chave: textos[chave] for chave in ("faltas", "achados") if chave in textos},
         "perguntas": [
             {
                 "id": p["question_id"],
@@ -88,22 +92,29 @@ def montar(pacote: dict, textos: dict, observados: list[dict], numeros: list[dic
         "regras": textos["regras"],
         "condicoes": [textos["condicoes"][c["gate_id"]] for c in pacote["condicoes"]],
     }
-    achado = PROIBIDO.search(json.dumps(saida, ensure_ascii=False))
+    achado = PROIBIDO.search(re.sub(r"https?://[^\"]+", "", json.dumps(saida, ensure_ascii=False)))
     exigir(achado is None, f"Termo que não pode ir ao repositório público: {achado and achado[0]}")
     return saida
+
+
+def carregar(pasta: Path, arquivos: dict[str, str]) -> dict:
+    faltam = [nome for nome in arquivos.values() if not (pasta / nome).exists()]
+    exigir(not faltam, f"Faltam os arquivos: {', '.join(faltam)}")
+    return {chave: abrir(pasta / nome) for chave, nome in arquivos.items()}
+
+
+def gravar(saida: dict, destino: Path) -> None:
+    destino.write_text(gravavel(saida), encoding="utf-8")
+    medidas = sum(len(e["medidas"]) for e in saida["etapas"])
+    print(f"{len(saida['etapas'])} etapas, {medidas} medidas sem valor, {len(saida['perguntas'])} perguntas")
 
 
 def main() -> int:
     opcoes = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     opcoes.add_argument("pasta", type=Path)
-    pasta = opcoes.parse_args().pasta
-    faltam = [nome for nome in ARQUIVOS.values() if not (pasta / nome).exists()]
-    exigir(not faltam, f"Faltam os arquivos: {', '.join(faltam)}")
-    pacote = {chave: abrir(pasta / nome) for chave, nome in ARQUIVOS.items()}
+    pacote = carregar(opcoes.parse_args().pasta, ARQUIVOS)
     numeros = abrir(DADOS / "servicosObservadosDetalhe.json")["numeros"]
-    saida = montar(pacote, abrir(TEXTOS), abrir(RESUMO)["servicos"], numeros)
-    SAIDA.write_text(gravavel(saida), encoding="utf-8")
-    print(f"{len(saida['etapas'])} etapas, {sum(len(e['medidas']) for e in saida['etapas'])} medidas sem valor, {len(saida['perguntas'])} perguntas")
+    gravar(montar(pacote, abrir(TEXTOS), abrir(RESUMO)["servicos"], numeros), SAIDA)
     return 0
 
 

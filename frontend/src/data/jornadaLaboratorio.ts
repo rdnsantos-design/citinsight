@@ -1,3 +1,4 @@
+import type { EtapaDaJornada, Pergunta } from '../components/cidadao/JornadaPorEtapas';
 import { COMPARACOES } from './comparacaoServicos';
 import dados from './jornadaLaboratorio.json';
 import { servicoObservado } from './servicosObservadosDetalhe';
@@ -6,30 +7,10 @@ import { servicoObservado } from './servicosObservadosDetalhe';
  * O caminho do exame de laboratório, do pedido ao resultado. Refeito por
  * `backend/scripts/importar_jornada_laboratorio.py`. A ordem das etapas é hipótese, e medida proposta não tem valor.
  */
-export type SituacaoDaEtapa = 'numero' | 'carta' | 'fora_da_carta' | 'fora';
-
-export interface EtapaDoExame {
-  id: string;
-  nome: string;
-  situacao: SituacaoDaEtapa;
-  sabemos: string;
-  servico: string | null;
-  /** O que se propõe medir. Nenhuma tem número ainda. */
-  medidas: string[];
-}
-
-export interface Pergunta {
-  id: string;
-  quem: string[];
-  texto: string;
-  /** As que destravam mais coisa, na escolha nossa. */
-  primeira: boolean;
-}
-
 export const COLETA = 'realizar-coleta-de-sangue-urina-ou-fezes-para-exame-laboratorial';
 export const RESULTADO = 'obter-resultado-de-exame-laboratorial-de-sangue-urina-ou-fezes';
 
-export const ETAPAS_DO_EXAME = dados.etapas as EtapaDoExame[];
+export const ETAPAS_DO_EXAME = dados.etapas as EtapaDaJornada[];
 export const PERGUNTAS: Pergunta[] = dados.perguntas;
 export const REGRAS: string[] = dados.regras;
 export const CONDICOES: string[] = dados.condicoes;

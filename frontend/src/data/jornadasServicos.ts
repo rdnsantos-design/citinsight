@@ -57,11 +57,16 @@ export const JORNADA_DOS_CANAIS = 'JF_ACESSO_DIGITAL';
 /** Jornada aberta etapa por etapa, em página própria. */
 export const PAGINA_DA_JORNADA: Record<string, JornadaComPagina | undefined> = {
   JF_LABORATORIO: 'exame-de-laboratorio',
+  JF_SEAS: 'abordagem-social',
 };
 
 export const papelDe = ({ papel }: EtapaDoServico): Papel => dados.papeis[papel];
 const porId = new Map(ETAPAS.map((e) => [e.id, e]));
 export const etapaDe = (id: string) => porId.get(id);
+/** Jornadas de um serviço só: não são caminho, mas têm página etapa por etapa. */
+export const SERVICOS_ETAPA_POR_ETAPA = ETAPAS.filter(
+  (e) => PAGINA_DA_JORNADA[e.jornada] && !JORNADAS.some((j) => j.id === e.jornada)
+);
 export const jornadaDe = (id: string) => JORNADAS.find((j) => j.servicos.includes(id));
 
 const nomes = new Map(FICHAS.map((f) => [f.id, f.nome]));

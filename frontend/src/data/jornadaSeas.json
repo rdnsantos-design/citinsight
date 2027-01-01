@@ -1,0 +1,63 @@
+{"versao": "SEAS19-0.1.0",
+"data": "2026-12-31",
+"etapas": [
+  {"id": "S00", "nome": "Alguém chama, ou a equipe encontra a pessoa", "situacao": "numero", "sabemos": "Há dois começos: um chamado de fora ou a equipe que percorre as ruas. Em 2024 houve chamados, denúncias e buscas ativas contados à parte, mas eles não explicam todas as abordagens do ano.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Todas as abordagens, separadas pelo que levou a equipe até lá"]},
+  {"id": "S01", "nome": "O chamado é registrado", "situacao": "carta", "sabemos": "A Carta dá telefone, WhatsApp e e-mail. Não sabemos quantos pedidos chegam nem quantos falam da mesma pessoa.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Chamados recebidos, sem repetir o mesmo caso"]},
+  {"id": "S02", "nome": "A equipe decide se vai e com que pressa", "situacao": "fora_da_carta", "sabemos": "A Carta diz que os canais funcionam 24 horas e não informa prazo. Em março de 2025, a entidade disse à Câmara que a abordagem ia até 1h e que, depois disso, os chamados eram atendidos conforme a prioridade. Não sabemos se continua assim.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Espera até a equipe decidir"]},
+  {"id": "S03", "nome": "A equipe sai e procura a pessoa", "situacao": "fora_da_carta", "sabemos": "Não sabemos quantas vezes a equipe vai e não encontra ninguém. Não encontrar não é recusa nem falha.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Espera até a equipe sair para procurar"]},
+  {"id": "S04", "nome": "A pessoa é abordada", "situacao": "numero", "sabemos": "É o que a Prefeitura publica: abordagens e pessoas. A mesma pessoa pode ser abordada muitas vezes.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Espera do chamado aceito até a abordagem", "Chamados que terminaram em abordagem", "Pessoas diferentes, sem contar ninguém duas vezes"]},
+  {"id": "S05", "nome": "A equipe escuta do que a pessoa precisa", "situacao": "fora_da_carta", "sabemos": "O plano da assistência social fala em resolver o que é urgente. Não achamos quantas pessoas precisavam de cada tipo de apoio.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": []},
+  {"id": "S06", "nome": "A equipe oferece ajuda e a pessoa decide", "situacao": "carta", "sabemos": "A Carta diz que o encaminhamento depende de a pessoa aceitar. Dizer não é um direito dela, e não uma falha do serviço.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Ajudas oferecidas", "O que a pessoa decidiu"]},
+  {"id": "S07", "nome": "A pessoa é encaminhada", "situacao": "numero", "sabemos": "Há encaminhamentos de 2024 para dois destinos. São encaminhamentos, e não pessoas, e não sabemos quantos chegaram lá.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": []},
+  {"id": "S08", "nome": "O destino recebe a pessoa", "situacao": "regra", "sabemos": "Só achamos regra para o alojamento de pernoite: a guia vale até as 20h do mesmo dia e, depois disso, a equipe liga para saber quem entrou. Para os outros destinos, não achamos como se confirma.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": []},
+  {"id": "S09", "nome": "A pessoa é atendida e acompanhada", "situacao": "regra", "sabemos": "Pela regra de 2024, o alojamento marca sim ou não para cada pernoite, em um controle dividido com a equipe de abordagem e o Centro Pop. Esse total pode já existir, mas não o encontramos publicado.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Encaminhados que foram mesmo atendidos"]},
+  {"id": "S10", "nome": "O chamado é encerrado", "situacao": "fora_da_carta", "sabemos": "Encerrar o chamado não quer dizer que a pessoa saiu da rua. Não sabemos se quem chamou recebe resposta.", "servico": "acionar-servico-especializado-em-abordagem-social-seas", "medidas": ["Casos em aberto, encerrados e reabertos", "O que acharam quem chamou e quem foi abordado"]}
+],
+"achados": {
+  "fontes": {"CIDADE": {"nome": "Joinville Cidade em Dados 2025, Desenvolvimento Social", "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2026/05/Joinville-Cidade-em-Dados-2025-Desenvolvimento-Social.pdf", "pagina": "página 22"}, "CAMARA": {"nome": "Câmara de Vereadores, relatório da comissão sobre pessoas em situação de rua, maio de 2025", "url": "https://portalelegis.alesc.sc.gov.br/documentos/n2787", "pagina": "páginas 48 a 50"}, "PROTOCOLO": {"nome": "Protocolo entre a abordagem social e o alojamento, agosto de 2024", "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2024/12/Protocolo-SAS-SEAS-AMINC-e-Servico-de-Alojamento-Social-Eis-me-Aqui.pdf", "pagina": "páginas 1 e 2"}},
+  "ano": 2024,
+  "abordagens": 10988,
+  "pessoas": 2382,
+  "origens": [{"nome": "respostas a chamados", "valor": 1862}, {"nome": "buscas ativas", "valor": 457}, {"nome": "atendimentos a denúncias", "valor": 195}],
+  "destinos": [{"nome": "Centro Pop", "valor": 2945}, {"nome": "Restaurante Popular", "valor": 1752}]
+},
+"perguntas": [
+  {"id": "SAS09", "quem": ["SAS"], "texto": "O alojamento marca se cada pessoa encaminhada dormiu lá. Qual é o total por mês? Os outros destinos também confirmam?", "primeira": true},
+  {"id": "SAS05", "quem": ["SAS"], "texto": "Quanto tempo passa entre o chamado e a abordagem? E quando a equipe vai e não encontra a pessoa?", "primeira": true},
+  {"id": "SAS03", "quem": ["SAS"], "texto": "Todo chamado fica registrado? O que acontece quando várias pessoas avisam do mesmo caso?", "primeira": true},
+  {"id": "SAS10", "quem": ["SAS"], "texto": "As 1.189 pessoas do primeiro semestre de 2025 são pessoas diferentes? E quais são os números do segundo semestre?", "primeira": true},
+  {"id": "FEP01", "quem": ["FEPESE"], "texto": "Os dados da assistência social que a FEPESE já recebeu incluem a abordagem de rua? De que período?", "primeira": true},
+  {"id": "SAS01", "quem": ["SAS"], "texto": "Quem cuida dos registros, a Pasta ou a entidade contratada, e desde quando?", "primeira": false},
+  {"id": "SAS02", "quem": ["SAS"], "texto": "Dá para separar as abordagens por chamado, busca nas ruas e acompanhamento?", "primeira": false},
+  {"id": "SAS04", "quem": ["SAS"], "texto": "Como a equipe decide qual chamado atender primeiro, e o que fica sem atendimento?", "primeira": false},
+  {"id": "SAS06", "quem": ["SAS"], "texto": "Dá para ligar o chamado, a abordagem e a pessoa, sem contar ninguém duas vezes?", "primeira": false},
+  {"id": "SAS07", "quem": ["SAS"], "texto": "Fica registrado quando a pessoa aceita, não aceita ou ainda não decidiu?", "primeira": false},
+  {"id": "SAS08", "quem": ["SAS"], "texto": "O que conta como encaminhamento: a oferta, a guia entregue ou a chegada ao destino?", "primeira": false},
+  {"id": "SAS11", "quem": ["SAS"], "texto": "Quem chamou recebe alguma resposta, sem expor a pessoa abordada?", "primeira": false},
+  {"id": "SAS12", "quem": ["SAS"], "texto": "Alguém já perguntou a quem chamou e a quem foi abordado o que acharam do serviço?", "primeira": false},
+  {"id": "FEP02", "quem": ["FEPESE"], "texto": "Chamados, buscas nas ruas e decisões da equipe estão na mesma base?", "primeira": false},
+  {"id": "FEP03", "quem": ["FEPESE"], "texto": "Os dados já ligam o chamado, a abordagem, o encaminhamento e o atendimento no destino?", "primeira": false},
+  {"id": "FEP04", "quem": ["FEPESE"], "texto": "Dá para refazer as 4.546 abordagens e as 1.189 pessoas e chegar aos mesmos números?", "primeira": false},
+  {"id": "FEP05", "quem": ["FEPESE"], "texto": "Há datas e confirmação do destino suficientes para medir a espera?", "primeira": false},
+  {"id": "FEP06", "quem": ["FEPESE"], "texto": "Existe painel ou pergunta prevista sobre a abordagem de rua?", "primeira": false},
+  {"id": "FEP07", "quem": ["FEPESE"], "texto": "De quanto em quanto tempo os dados são atualizados, e como sairiam os totais?", "primeira": false},
+  {"id": "FEP08", "quem": ["FEPESE", "SAS"], "texto": "Como os totais serão calculados na origem, para não expor ninguém em grupos pequenos?", "primeira": false}
+],
+"regras": [
+  "Não dividir abordagens por chamados. A equipe também sai sem ninguém chamar.",
+  "Não somar abordagens com pessoas, nem as pessoas de um mês com as do outro.",
+  "Encaminhar não é atender. Oferta, decisão, encaminhamento, chegada e atendimento são contas separadas.",
+  "Quem não deu retorno fica como \"não sabemos\". Não é recusa nem falta de atendimento.",
+  "Não criar meta de aceitação: a decisão é da pessoa.",
+  "O primeiro semestre de 2025 não vira ano cheio multiplicando por dois."
+],
+"condicoes": [
+  "A Pasta confirma quem opera, quem guarda os registros e desde quando.",
+  "Chamado, busca nas ruas e acompanhamento aparecem separados.",
+  "O começo e o fim de cada espera estão definidos, e quem ainda espera aparece.",
+  "Está claro como se liga o chamado à abordagem e à pessoa, e quantos ficam sem ligação.",
+  "Oferta, decisão, encaminhamento, chegada e atendimento são contados à parte.",
+  "Os dois números de 2025 são refeitos e batem, ou a diferença é explicada.",
+  "Só totais, sem dados de pessoas, e sem tratar a decisão da pessoa como falha.",
+  "A fonte existe, está liberada e pode ser lida de novo."
+]}

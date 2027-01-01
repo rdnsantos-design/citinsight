@@ -47,6 +47,7 @@ export const EtapaNaJornada: React.FC<{ id: string }> = ({ id }) => {
   const papel = papelDe(etapa);
   const jornada = jornadaDe(id);
   const ligados = ligadosA(id);
+  const pagina = PAGINA_DA_JORNADA[etapa.jornada];
   const antigas = PAGINAS_ANTIGAS.filter((p) => p.para === id);
 
   return (
@@ -67,12 +68,20 @@ export const EtapaNaJornada: React.FC<{ id: string }> = ({ id }) => {
                 {' '}
                 Faz parte de{' '}
                 <LinkInterno
-                  para={{ secao: 'cidadao', aba: 'jornadas', jornada: PAGINA_DA_JORNADA[jornada.id] }}
+                  para={{ secao: 'cidadao', aba: 'jornadas', jornada: pagina }}
                   className={LINK}
                 >
                   {jornada.nome}
                 </LinkInterno>
                 .
+              </>
+            )}
+            {!jornada && pagina && (
+              <>
+                {' '}
+                <LinkInterno para={{ secao: 'cidadao', aba: 'jornadas', jornada: pagina }} className={LINK}>
+                  Ver etapa por etapa
+                </LinkInterno>
               </>
             )}
           </p>
