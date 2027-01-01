@@ -8,16 +8,35 @@
   },
   "mudancas": [
    {
+    "id": "lazer",
     "desde": "2022-01-01",
+    "antes": "2021-11-30",
+    "servicos_comparados": ["12.05", "12.06", "12.07", "12.09", "12.10", "12.11", "12.12", "12.13", "12.14", "12.15", "12.16", "12.17"],
+    "atividades": ["9001902", "9001903", "9001905", "9001999", "9003500", "9319101", "9321200", "9329801", "9329802", "9329803", "9329804", "9329899"],
+    "fora_da_conta": "Ficam fora teatro, circo e cinema, que já pagavam 2%, e a montagem de som e luz, que pode estar em outro serviço.",
+    "limite": "Quase todo esse imposto é pago à cidade do evento, mesmo por produtora de outra cidade. Ela paga aqui e não aparece nesta contagem.",
     "titulo": "Lazer, shows e eventos",
     "servicos": ["12.05", "12.06", "12.07", "12.09", "12.10", "12.11", "12.12", "12.13", "12.14", "12.15", "12.16", "12.17"],
     "ato": "Lei Complementar 582/2021",
     "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/73ef66c42fc5caa31a3b6c78cbb64397.pdf",
     "observacao": "A Prefeitura divulgou que o ISS desses serviços passou de R$ 2,5 milhões em 2021 para R$ 8,7 milhões em 2025. Isso não prova que a redução causou a alta: 2021 ainda tinha restrições da pandemia, e os valores não descontam a inflação.",
+    "receita": {
+     "antes": {"ano": 2021, "valor": 2500000},
+     "depois": {"ano": 2025, "valor": 8700000},
+     "fonte": "Prefeitura de Joinville, 12/03/2026",
+     "url": "https://www.joinville.sc.gov.br/noticias/investimentos-qualificam-o-turismo-em-joinville-aumentam-arrecadacao-e-destacam-a-cidade-como-destino-turistico/",
+     "limite": "O ano de partida ainda tinha restrições da pandemia. A Prefeitura não publicou o valor de 2019, que seria a comparação justa."
+    },
     "observacao_url": "https://www.joinville.sc.gov.br/noticias/investimentos-qualificam-o-turismo-em-joinville-aumentam-arrecadacao-e-destacam-a-cidade-como-destino-turistico/"
    },
    {
+    "id": "festas",
     "desde": "2022-12-22",
+    "antes": "2022-11-30",
+    "servicos_comparados": ["03.03", "13.03", "17.08", "17.11", "37.01"],
+    "atividades": ["5620102", "7420001", "7420002", "7420003", "7420004", "7420005", "7740300", "8230002", "9002701"],
+    "fora_da_conta": "Ficam fora as palestras, que não têm atividade própria no cadastro, e a organização de feiras e festas, que mistura serviços que já pagavam 2%.",
+    "limite": "Conta empresas, e não o valor dos serviços. Um setor pode crescer com o mesmo número de empresas.",
     "titulo": "Festas, palestras, fotografia, artistas e franquias",
     "servicos": ["03.03", "13.03", "17.08", "17.11", "17.24", "37.01"],
     "ato": "Lei Complementar 641/2022",
@@ -26,11 +45,23 @@
     "observacao_url": null
    },
    {
+    "id": "logistica",
     "desde": "2026-01-01",
+    "antes": "2025-11-30",
+    "servicos_comparados": ["11.04", "20.01", "20.02", "20.03"],
+    "atividades": ["5211701", "5211702", "5211799", "5212500", "5222200", "5231101", "5231102", "5231103", "5240101", "5240199"],
+    "fora_da_conta": "Ficam fora a organização do transporte e as empresas que fazem a própria armazenagem.",
+    "limite": "A contagem vai só até novembro de 2026, 11 meses depois da mudança.",
     "titulo": "Armazenagem, portos, aeroportos e terminais",
     "servicos": ["11.04", "20.01", "20.02", "20.03"],
     "ato": "Lei Complementar 733/2025",
     "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/5844352b82fc545ac29bf41579f2a62f.pdf#page=12",
+    "estimativa_de_queda": {
+     "valor": 8300000,
+     "texto": "Antes da lei, a Prefeitura estimou até R$ 8,3 milhões a menos por ano.",
+     "fonte": "NSC Total, 04/08/2025, com estimativa da Prefeitura",
+     "url": "https://www.nsctotal.com.br/colunista/saavedra/de-olho-na-concorrencia-joinville-quer-reduzir-iss-da-logistica-impacto-chega-ate-r-8-milhoes-por-ano"
+    },
     "observacao": "Publicada em 20/10/2025, vale para serviços prestados desde 01/01/2026. Por isso, não explica a receita de 2025.",
     "observacao_url": null
    }

@@ -1,0 +1,55 @@
+{
+ "escrito_em": "2027-01-01",
+ "cidades": {
+  "4209102": {
+   "IPTU": {
+    "regra": "Casas e apartamentos: 0,5% a 0,8%, conforme a área. Serviços 1%, comércio 1,5%, indústria 2,5%.",
+    "mudanca": "Os percentuais de serviços, comércio e indústria valem desde 2022. Não achamos outra mudança até 2025.",
+    "ato": "Leis Complementares 389/2013 e 575/2021",
+    "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/8f56771c3eef11e03c34e67c7010f3ab.pdf",
+    "pagadores": {
+     "nome": "Imóveis no carnê ou no cadastro",
+     "anos": {"2022": 260000, "2025": 276718},
+     "nota": "É aproximação: 2022 é o número arredondado de carnês, e 2025, o de unidades no cadastro, com as isentas.",
+     "fontes": [
+      {"ano": 2022, "fonte": "Prefeitura de Joinville, notícia do IPTU 2022", "url": "https://www.joinville.sc.gov.br/noticias/prefeitura-emite-carnes-do-iptu-e-contribuinte-tera-prazo-maior-para-pagamento-com-desconto/"},
+      {"ano": 2025, "fonte": "Joinville Cidade em Dados 2025", "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Joinville-Cidade-em-Dados-2025-Ambiente-Construido.pdf#page=15"}
+     ]
+    },
+    "falta": "Quantos imóveis pagam de fato, ano a ano. Só a Prefeitura tem."
+   },
+   "ITBI": {
+    "regra": "2% do valor. No financiamento de longo prazo para moradia, 0,5% sobre a parte financiada, até um limite de valor.",
+    "mudanca": null,
+    "ato": "Lei Complementar 400/2013, no manual da Prefeitura de 2024",
+    "url": "https://www.joinville.sc.gov.br/wp-content/uploads/2024/07/Manual-para-Emissao-Automatica-do-ITBI-Financiamento-Imobiliario.pdf",
+    "pagadores": null,
+    "falta": "Quantas vendas de imóveis pagaram o imposto em cada ano."
+   },
+   "fiscalizacao": {
+    "regra": "Valor fixo, que depende do risco da atividade e do tamanho da empresa. Não é um percentual.",
+    "mudanca": null,
+    "ato": "Lei 1.715/1979, em cópia que não é da Prefeitura",
+    "url": "https://leggicomunali.it/codigo-tributario-joinville-sc-2025-09-15-versao-consolidada",
+    "pagadores": null,
+    "falta": "Quantas licenças e fiscalizações foram cobradas em cada ano. Só a Prefeitura tem."
+   },
+   "sanitaria": {
+    "regra": "Valor fixo, conforme o risco da atividade.",
+    "mudanca": "Desde janeiro de 2023, atividade de baixo risco é isenta.",
+    "ato": "Lei Complementar 643/2023",
+    "url": "https://www.joinville.sc.gov.br/public/portaladm/pdf/jornal/318301eba601bcfeaea383cad7ab3c9f.pdf",
+    "pagadores": null,
+    "falta": "Quantos estabelecimentos pagam a vigilância sanitária em cada ano. Só a Prefeitura tem."
+   },
+   "COSIP": {
+    "regra": null,
+    "mudanca": null,
+    "ato": null,
+    "url": null,
+    "pagadores": null,
+    "falta": "A tabela de cobrança e quantas contas de luz pagam em cada ano."
+   }
+  }
+ }
+}

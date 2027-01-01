@@ -8,6 +8,8 @@ import {
   type CidadeFiltro,
   type GrupoCidades,
 } from '../components/FiltroGrupoCidades';
+import { Protecao } from '../components/Protecao';
+import { AngulosTributosSecao } from '../components/arrecadacao/AngulosTributos';
 import { AliquotasIssArrecadacao } from '../components/arrecadacao/AliquotasArrecadacao';
 import { CompararArrecadacao } from '../components/arrecadacao/CompararArrecadacao';
 import { BaseArrecadacaoSecao } from '../components/arrecadacao/BaseArrecadacao';
@@ -256,6 +258,9 @@ const Painel: React.FC<{
                 onMudarTributo={setTributo}
                 selecoes={selecaoBase}
               />
+              <Protecao parte="os quatro ângulos de cada tributo">
+                <AngulosTributosSecao filtros={filtros} />
+              </Protecao>
               <BaseArrecadacaoSecao filtros={filtros} />
             </>
           )}

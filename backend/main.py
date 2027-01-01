@@ -41,6 +41,7 @@ from .models import (
 )
 from .acompanhamento import router as acompanhamento_router
 from .achados import router as achados_router
+from . import arrecadacao_angulos  # noqa: F401  (registra as rotas dos ângulos e das reduções)
 from .arrecadacao import memoria_dados, obter_dados
 from .arrecadacao_investigacoes import casos_para_ia
 from .arrecadacao_legislacao import router as arrecadacao_router

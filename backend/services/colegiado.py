@@ -339,6 +339,7 @@ def _fontes_da_arrecadacao(investigacoes: dict[str, Any] | None, completas: bool
         for chave, titulo, origem in (
             ("simples_nacional", "Repasse do Simples Nacional nas 33 cidades", "Banco do Brasil, 2022 e 2025"),
             ("posicionamento", "ISS por habitante e por empresa", "Tesouro Nacional e IBGE"),
+            ("angulos", "Tributos por pagador e por habitante, e as reduções do ISS", "Tesouro Nacional, IBGE e Receita Federal"),
             ("aliquotas_a_rever", "Alíquotas de ISS no cadastro nacional", "Cadastro da NFS-e nacional"),
         ):
             if investigacoes.get(chave):

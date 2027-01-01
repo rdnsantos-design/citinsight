@@ -709,7 +709,8 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
 
     Só Joinville tem casos escritos. As outras cidades recebem a posição delas, sem caso emprestado.
     """
-    # Importação tardia: a matriz usa as rotas deste arquivo.
+    # Importação tardia: os dois usam as rotas deste arquivo.
+    from .arrecadacao_angulos import angulos_para_ia
     from .arrecadacao_posicao import posicionamento_para_ia
 
     try:
@@ -729,6 +730,7 @@ def casos_para_ia(db: Session, cidade: str = JOINVILLE) -> dict[str, Any] | None
         "posicionamento": posicionamento_para_ia(consulta),
         "alertas_juridicos": resposta["alertas"],
         "iptu_mesmo_imovel": iptu_para_ia(consulta),
+        "angulos": angulos_para_ia(consulta),
         "aliquotas_a_rever": rever
         and {
             "data_do_cadastro": rever["data_do_cadastro"],
