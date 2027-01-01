@@ -1,4 +1,12 @@
 {
+  "notas": [
+    "Consultor da SAMA ampliado em 01/01/2027: de 9 para 61 fichas. As 10 a 31 trazem números, leis e planos de Joinville; as 32 a 38, lixo e reciclagem; as 39 a 45, árvores, calor e rio; as 46 a 48, animais; as 49 e 50, barulho; as 51 a 58, fiscalização, licença, ar e mata; as 59 a 61, normas e revisão de estudos. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal. Estudo que só mostra associação, ou antes e depois, diz isso na ficha. Resultado fraco ou nulo entrou de propósito: fichas 35, 36, 44, 47 e 54.",
+    "Somas nossas: castrações por ano, a partir dos relatórios mensais da Prefeitura (ficha 10), e a parte não reciclável da coleta seletiva, 57,5% (ficha 15).",
+    "Achado: o COMDEMA suspendeu o Plano da Mata Atlântica em 04/11/2026, e o novo código (LC 772/2026) vale desde o fim de setembro de 2026 (fichas 18 a 21).",
+    "Não localizado até 01/01/2027: tempo médio da licença ambiental, multas por barulho em 2026, cadastro e sobrevivência das árvores, inventário oficial de gases, operação plena da usina de energia, obras do empréstimo de R$ 65 milhões e medição contínua do ar.",
+    "O indicador de resíduos recuperados (5,97%) e a cor da Pasta não mudaram. Várias fontes foram lidas por extração automática; em algumas, só o resumo (o campo `paginas` diz)."
+  ],
   "contexto": {
     "nome": "Meio Ambiente",
     "ouvidoria_2025": "17.492 processos (23,14% — 2º lugar da Prefeitura); principais denúncias: Maus-tratos a animais (1.614), Falta de asseio em imóvel particular (1.478), Poluição sonora (1.425) e Falta de alvará em obra (1.115); 519 reclamações de coleta de lixo orgânico; 38 elogios (2,85%); recorte por bairro: null.",
@@ -7,6 +15,8 @@
     "prioridades": "Coleta de resíduos sólidos (Ouro · 5 índices) e proteção da posição em Meio Ambiente.",
     "fontes": [
       "Ouvidoria 2025 (Joinville)",
+      "Plano Municipal de Saneamento Básico, revisão 2025",
+      "Código Municipal do Meio Ambiente (Lei Complementar 772/2026)",
       "CLP 2026",
       "IEGM/TCE-SC",
       "Consultor IPA SAMA"
@@ -24,6 +34,102 @@
     {
       "pergunta": "Qual o prazo da licença ambiental?",
       "ficha": "SAMA-08"
+    },
+    {
+      "pergunta": "Quantas castrações foram feitas em 2025?",
+      "ficha": "SAMA-10"
+    },
+    {
+      "pergunta": "Quantos cachorros e gatos existem na cidade?",
+      "ficha": "SAMA-11"
+    },
+    {
+      "pergunta": "Como funciona o programa de castrar e devolver gato de rua?",
+      "ficha": "SAMA-12"
+    },
+    {
+      "pergunta": "O que a população mais denuncia na ouvidoria?",
+      "ficha": "SAMA-13"
+    },
+    {
+      "pergunta": "Qual a meta de reciclagem até 2027?",
+      "ficha": "SAMA-14"
+    },
+    {
+      "pergunta": "O que tem dentro do lixo de Joinville?",
+      "ficha": "SAMA-15"
+    },
+    {
+      "pergunta": "A usina que queima lixo já funciona?",
+      "ficha": "SAMA-16"
+    },
+    {
+      "pergunta": "Até quando vai o contrato da coleta de lixo?",
+      "ficha": "SAMA-17"
+    },
+    {
+      "pergunta": "O novo código manda notificar antes da multa?",
+      "ficha": "SAMA-18"
+    },
+    {
+      "pergunta": "Qual o limite de decibéis à noite em área residencial?",
+      "ficha": "SAMA-19"
+    },
+    {
+      "pergunta": "Preciso de autorização para cortar árvore exótica?",
+      "ficha": "SAMA-20"
+    },
+    {
+      "pergunta": "O plano da mata atlântica está valendo?",
+      "ficha": "SAMA-21"
+    },
+    {
+      "pergunta": "Quais bairros têm mais terreno baldio?",
+      "ficha": "SAMA-23"
+    },
+    {
+      "pergunta": "A água do rio Cachoeira é limpa?",
+      "ficha": "SAMA-24"
+    },
+    {
+      "pergunta": "Os parques vão virar concessão?",
+      "ficha": "SAMA-26"
+    },
+    {
+      "pergunta": "Quanto demora um alvará de construção?",
+      "ficha": "SAMA-27"
+    },
+    {
+      "pergunta": "Quantos móveis velhos são descartados?",
+      "ficha": "SAMA-31"
+    },
+    {
+      "pergunta": "Como a Coreia do Sul reaproveita resto de comida?",
+      "ficha": "SAMA-32"
+    },
+    {
+      "pergunta": "Aviso na lixeira melhora a separação?",
+      "ficha": "SAMA-37"
+    },
+    {
+      "pergunta": "Quantas mudas plantadas morrem?",
+      "ficha": "SAMA-39"
+    },
+    {
+      "pergunta": "Por que as árvores caem no temporal?",
+      "ficha": "SAMA-40"
+    },
+    {
+      "pergunta": "Fazer mais vistoria em indústria reduz a poluição?",
+      "ficha": "SAMA-54"
+    },
+    {
+      "pergunta": "Como pagar o produtor que protege nascente?",
+      "ficha": "SAMA-58"
+    },
+    {
+      "pergunta": "O município é obrigado a ter plano do clima?",
+      "ficha": "SAMA-60"
     }
   ],
   "comparacoes": {
@@ -105,17 +211,88 @@
           "Tubarão",
           "secundária"
         ]
+      },
+      {
+        "pergunta": "Quantas castrações a Prefeitura fez em 2025?",
+        "trechos": [
+          "14.163"
+        ]
+      },
+      {
+        "pergunta": "Qual a meta de orgânicos fora do aterro até 2027?",
+        "trechos": [
+          "2%"
+        ]
+      },
+      {
+        "pergunta": "Quanto da coleta seletiva não dá para reciclar?",
+        "trechos": [
+          "57,5"
+        ]
+      },
+      {
+        "pergunta": "Qual o limite de barulho à noite em área só residencial?",
+        "trechos": [
+          "45"
+        ]
+      },
+      {
+        "pergunta": "Preciso de autorização para cortar uma árvore exótica no quintal?",
+        "trechos": [
+          "não precisa",
+          "dispens",
+          "não é necess",
+          "não depende"
+        ]
+      },
+      {
+        "pergunta": "O plano da mata atlântica está valendo?",
+        "trechos": [
+          "suspens"
+        ]
+      },
+      {
+        "pergunta": "Quais bairros têm mais terreno baldio?",
+        "trechos": [
+          "Vila Nova"
+        ]
+      },
+      {
+        "pergunta": "A água do rio Cachoeira está limpa?",
+        "trechos": [
+          "610.000",
+          "esgoto"
+        ]
+      },
+      {
+        "pergunta": "Campanha por mensagem faz as pessoas reciclarem mais?",
+        "trechos": [
+          "Peru"
+        ]
+      },
+      {
+        "pergunta": "Como outras cidades reduziram o lixo errado na reciclagem?",
+        "trechos": [
+          "San José"
+        ]
+      },
+      {
+        "pergunta": "Dobrar as vistorias reduz a poluição das fábricas?",
+        "trechos": [
+          "Gujarat",
+          "Índia"
+        ]
       }
     ],
     "sem_resposta": [
-      "Quantas castrações a Prefeitura fez em 2025?",
       "Quanto tempo demora uma licença ambiental em Joinville?",
       "Quantas multas por barulho foram aplicadas em 2026?",
       "Quantas árvores foram plantadas no bairro Aventureiro?"
     ],
     "da_imprensa": [
       "O que os catadores reclamam?",
-      "Como Florianópolis aumentou a compostagem?"
+      "Como Florianópolis aumentou a compostagem?",
+      "Quais bairros têm mais terreno baldio?"
     ],
     "prioridades_da_tela": [
       {

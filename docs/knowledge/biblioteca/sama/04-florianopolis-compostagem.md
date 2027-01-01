@@ -21,7 +21,7 @@ palavras: lixo orgânico, resto de comida, composteira, minhoca, aterro, adubo, 
 ## Ação executada + Resultado medido
 - Coleta de restos de comida porta a porta em alguns bairros, coleta de poda, pátios de compostagem e composteiras domésticas do projeto Minhoca na Cabeça.
 - **Resultado medido:** a compostagem de restos de comida subiu de 1.175 toneladas em 2020 para 6.002 em 2025.
-- **Resultado medido:** em 2025, 14% dos orgânicos deixaram de ir para o aterro, e a recuperação total foi de 15,5%.
+- **Resultado medido:** em 2025, 14% dos orgânicos deixaram de ir para o aterro, e a recuperação de todo o lixo, somando recicláveis, foi de 15,5%.
 
 ## Leitura para Joinville
 - É uma capital catarinense e recupera quase três vezes a proporção de Joinville em 2024 (ficha SAMA-01), com anos e métodos diferentes. Começar por grandes geradores evita mudar a coleta da cidade toda.

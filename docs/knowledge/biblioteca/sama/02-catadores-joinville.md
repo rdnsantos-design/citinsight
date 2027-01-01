@@ -13,8 +13,8 @@ palavras: catador, cooperativa, galpão, rejeito, separação, reciclagem, lixo,
 ---
 
 ## O que a fonte mostra
-- **Segundo os catadores:** de 40% a 70% do material que chega aos galpões vira rejeito, e mais de 500 pessoas dependem da atividade.
-- **Segundo os catadores:** o aluguel dos galpões vai de R$ 13 mil a R$ 19 mil por mês.
+- **Segundo os catadores, ouvidos pela imprensa:** de 40% a 70% do material que chega aos galpões vira rejeito, e mais de 500 pessoas dependem da atividade.
+- **Segundo os catadores, ouvidos pela imprensa:** o aluguel dos galpões vai de R$ 13 mil a R$ 19 mil por mês.
 - **Segundo a Prefeitura:** as unidades credenciadas passaram de 6 para 18, e a separação na origem subiu de 5% em 2022 para 10% em 2026, com estimativa de chegar a 30%.
 
 ## Leitura para Joinville
