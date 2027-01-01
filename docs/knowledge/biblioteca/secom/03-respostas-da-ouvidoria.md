@@ -24,4 +24,4 @@ palavras: respondidas, respondidos, resposta, responder, prazo, 20 dias, em aber
 
 ## Limites
 - A data de corte e o total de processos mudam de um relatório para outro. Diferenças pequenas entre os anos não provam melhora nem piora.
-- Não há tempo médio de resposta nem pesquisa de satisfação nos relatórios.
+- Não há tempo médio de resposta nem pesquisa de satisfação nos relatórios. O aplicativo permite avaliar o atendimento desde 2022, mas não achamos o resultado publicado (ficha SECOM-11).

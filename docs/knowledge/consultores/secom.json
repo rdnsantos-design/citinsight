@@ -1,24 +1,30 @@
 {
   "notas": [
-    "Consultor da SECOM (29/12/2026), versão simples: 8 fichas em `biblioteca/secom/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "Consultor da SECOM ampliado em 01/01/2027: de 8 para 49 fichas em `biblioteca/secom/`, todas aguardando revisão humana, e nenhum indicador com meta pela IA. As fichas 9 a 12 trazem Joinville; 13, 18, 22, 34 e 49, o Brasil; 14 a 17, regras; as demais, estudos e casos do Brasil e do mundo.",
     "**Sem indicador e sem cor de propósito.** A parcela de manifestações com resposta (95,21% em 2025) conta parecer, não solução, e depende de todas as Pastas. Seguidores e campanhas medem volume.",
     "A resposta ao pedido de informação e a nota de transparência são tratadas no consultor da CGM (CGM-01, 09, 10 e 17): não repetir aqui.",
     "Achado: o relatório da Ouvidoria de 2025 deixou de informar quantos processos foram respondidos em até 20 dias. O de 2024 informava: 72.218 de 74.977 respondidos.",
     "Os totais da Ouvidoria mudam conforme o relatório e a data de extração (2024: 75.372 no relatório de 2025 e 77.657 na tabela de resposta do de 2024). Não juntar numa série sem dizer isso.",
     "O relatório de transparência de 2025 é imagem: os números das páginas 32 e 33 foram lidos na figura.",
     "Sem fonte para a matriz de importância (IPA): a SECOM não está em `CONSULTORES_POR_PASTA`.",
-    "A pedir à Pasta: tempo de resposta da Ouvidoria por Pasta em 2025, motivo das manifestações incompletas por canal, pesquisa de satisfação, gasto e resultado das campanhas, e regra própria de linguagem simples."
+    "A pedir à Pasta: tempo de resposta da Ouvidoria por Pasta em 2025, motivo das manifestações incompletas por canal, pesquisa de satisfação, gasto e resultado das campanhas, e regra própria de linguagem simples.",
+    "Resultado nulo, fraco ou contestado entrou de propósito e é dito na ficha: 20, 26, 28, 37, 39, 44, 46 e 47. As fichas 37 e 38 discordam sobre desmentir boato, e as duas dizem isso.",
+    "O corte de R$ 5,04 milhões na publicidade de 2027 (ficha 9) vem da imprensa. Não localizados: verba total de publicidade, sanção da lei, resultado final e contratos da Concorrência 023/2026, decisão final do TCE-SC no caso de Gaspar.",
+    "Primeiro número próprio possível, sem custo: a avaliação que o aplicativo Joinville Fácil pede desde 2022 (ficha 11) e o tempo médio de resposta por Pasta (ficha 22). Os dois dependem de a SECOM abrir o dado.",
+    "Fontes lidas por extração automática; em várias, só o resumo (o campo `paginas` diz). O site da Câmara de Joinville não abriu: a apresentação do orçamento da SECOM ficou sem leitura."
   ],
   "contexto": {
     "nome": "Comunicação",
     "ouvidoria_2025": "33 processos (0,04%) sobre a própria SECOM; recorte por bairro: null. A SECOM também administra a Ouvidoria da cidade toda.",
     "fepese": null,
     "rankings": "Sem posição que meça o trabalho da Pasta. A nota de transparência é tratada na CGM.",
-    "prioridades": "Voltar a publicar o prazo de resposta da Ouvidoria, reduzir as manifestações incompletas e repetidas, e reescrever em linguagem simples os textos que mais gente recebe, testando com moradores.",
+    "prioridades": "Publicar o prazo e a satisfação da Ouvidoria, reduzir as manifestações incompletas e repetidas, reescrever em linguagem simples os textos que mais gente recebe, testando com moradores, e medir o resultado de cada campanha.",
     "fontes": [
       "Relatórios da Ouvidoria 2023 a 2025 (Joinville)",
       "Relatórios de Transparência 2024 e 2025 (Joinville)",
-      "Lei 13.460/2017 e Lei 15.263/2025"
+      "Lei 13.460/2017 e Lei 15.263/2025",
+      "Imprensa local sobre o orçamento de 2027",
+      "Estudos e casos do Brasil e de outros países, nas fichas"
     ]
   },
   "busca": [
@@ -69,6 +75,174 @@
     {
       "pergunta": "Precisamos fazer pesquisa de satisfação?",
       "ficha": "SECOM-08"
+    },
+    {
+      "pergunta": "A Câmara cortou a verba de publicidade?",
+      "ficha": "SECOM-09"
+    },
+    {
+      "pergunta": "Quais agências venceram a licitação de publicidade?",
+      "ficha": "SECOM-10"
+    },
+    {
+      "pergunta": "O cidadão pode avaliar a resposta da Ouvidoria no aplicativo?",
+      "ficha": "SECOM-11"
+    },
+    {
+      "pergunta": "Quais Pastas recebem mais manifestações?",
+      "ficha": "SECOM-12"
+    },
+    {
+      "pergunta": "Quantas prefeituras atendem por WhatsApp?",
+      "ficha": "SECOM-13"
+    },
+    {
+      "pergunta": "A lei obriga a publicar os gastos com publicidade?",
+      "ficha": "SECOM-14"
+    },
+    {
+      "pergunta": "A prefeita pode aparecer na campanha?",
+      "ficha": "SECOM-15"
+    },
+    {
+      "pergunta": "O que diz o TCE sobre slogan de governo?",
+      "ficha": "SECOM-15"
+    },
+    {
+      "pergunta": "O que é proibido na publicidade em ano eleitoral?",
+      "ficha": "SECOM-16"
+    },
+    {
+      "pergunta": "O nome de quem reclama é sigiloso?",
+      "ficha": "SECOM-17"
+    },
+    {
+      "pergunta": "Conselho de usuários funciona?",
+      "ficha": "SECOM-18"
+    },
+    {
+      "pergunta": "Alguma cidade usa inteligência artificial no WhatsApp?",
+      "ficha": "SECOM-19"
+    },
+    {
+      "pergunta": "Quais os riscos de um robô de atendimento?",
+      "ficha": "SECOM-20"
+    },
+    {
+      "pergunta": "Que cidade mede a satisfação no 156?",
+      "ficha": "SECOM-21"
+    },
+    {
+      "pergunta": "Alguma cidade publica o tempo médio de resposta da Ouvidoria?",
+      "ficha": "SECOM-22"
+    },
+    {
+      "pergunta": "Simplificar a carta vale a pena?",
+      "ficha": "SECOM-23"
+    },
+    {
+      "pergunta": "Lembrete por mensagem reduz faltas?",
+      "ficha": "SECOM-24"
+    },
+    {
+      "pergunta": "Aviso mais curto funciona melhor?",
+      "ficha": "SECOM-25"
+    },
+    {
+      "pergunta": "Mandar mensagem pode não funcionar?",
+      "ficha": "SECOM-26"
+    },
+    {
+      "pergunta": "Quanto posso esperar de um ajuste de texto?",
+      "ficha": "SECOM-27"
+    },
+    {
+      "pergunta": "Como escrever sem causar vergonha em quem precisa de ajuda?",
+      "ficha": "SECOM-28"
+    },
+    {
+      "pergunta": "Linguagem simples ajuda o servidor?",
+      "ficha": "SECOM-29"
+    },
+    {
+      "pergunta": "Vale mostrar foto do conserto?",
+      "ficha": "SECOM-30"
+    },
+    {
+      "pergunta": "Mais reclamações é sinal ruim?",
+      "ficha": "SECOM-31"
+    },
+    {
+      "pergunta": "Dar retorno ao cidadão aumenta a participação?",
+      "ficha": "SECOM-32"
+    },
+    {
+      "pergunta": "Como divulgar o plano de metas e as promessas cumpridas?",
+      "ficha": "SECOM-33"
+    },
+    {
+      "pergunta": "O brasileiro confia no serviço público?",
+      "ficha": "SECOM-34"
+    },
+    {
+      "pergunta": "Quem não reclama na Ouvidoria?",
+      "ficha": "SECOM-35"
+    },
+    {
+      "pergunta": "Fechar o pedido rápido deixa o cidadão satisfeito?",
+      "ficha": "SECOM-36"
+    },
+    {
+      "pergunta": "Como desmentir boato sobre dengue?",
+      "ficha": "SECOM-37"
+    },
+    {
+      "pergunta": "Checagem de notícia falsa funciona?",
+      "ficha": "SECOM-38"
+    },
+    {
+      "pergunta": "Como prevenir fake news antes da campanha?",
+      "ficha": "SECOM-39"
+    },
+    {
+      "pergunta": "Como comunicar em uma enchente?",
+      "ficha": "SECOM-40"
+    },
+    {
+      "pergunta": "Vale impulsionar post no Instagram?",
+      "ficha": "SECOM-41"
+    },
+    {
+      "pergunta": "Campanha para não jogar lixo na boca de lobo funciona?",
+      "ficha": "SECOM-42"
+    },
+    {
+      "pergunta": "Quem deve falar no vídeo da campanha?",
+      "ficha": "SECOM-43"
+    },
+    {
+      "pergunta": "Vale contratar influenciador?",
+      "ficha": "SECOM-44"
+    },
+    {
+      "pergunta": "Qual texto de mensagem funciona para vacina?",
+      "ficha": "SECOM-45"
+    },
+    {
+      "pergunta": "Campanha no rádio dá resultado?",
+      "ficha": "SECOM-46"
+    },
+    {
+      "pergunta": "Campanha de beber e dirigir reduz acidentes?",
+      "ficha": "SECOM-47"
+    },
+    {
+      "pergunta": "O que funciona em campanhas de saúde?",
+      "ficha": "SECOM-48"
+    },
+    {
+      "pergunta": "O site da Prefeitura é acessível para pessoas com deficiência?",
+      "ficha": "SECOM-49"
     }
   ],
   "prova": {
@@ -132,14 +306,64 @@
         "trechos": [
           "30"
         ]
+      },
+      {
+        "pergunta": "A Câmara cortou a verba de publicidade de 2027?",
+        "trechos": [
+          "5,04"
+        ]
+      },
+      {
+        "pergunta": "A prefeita pode aparecer na campanha?",
+        "trechos": [
+          "promo",
+          "PGM"
+        ]
+      },
+      {
+        "pergunta": "Vale contratar influenciador?",
+        "trechos": [
+          "Indonésia",
+          "famosos"
+        ]
+      },
+      {
+        "pergunta": "Como desmentir boato sobre dengue?",
+        "trechos": [
+          "zika",
+          "verdade"
+        ]
+      },
+      {
+        "pergunta": "Mais reclamações na Ouvidoria é sinal ruim?",
+        "trechos": [
+          "Buenos Aires",
+          "confiança"
+        ]
+      },
+      {
+        "pergunta": "Quais os riscos de um robô de atendimento?",
+        "trechos": [
+          "Nova York"
+        ]
+      },
+      {
+        "pergunta": "As campanhas de comunicação mudam o comportamento?",
+        "trechos": [
+          "conhecimento",
+          "hábito"
+        ]
       }
     ],
     "sem_resposta": [
       "Quanto a Prefeitura gastou com publicidade em 2026?",
       "Qual o tempo médio de resposta da Ouvidoria em 2025?",
-      "Quantos moradores estão satisfeitos com o atendimento?"
+      "Quantos moradores estão satisfeitos com o atendimento?",
+      "Quanto é a verba total de publicidade de 2027?"
     ],
-    "da_imprensa": [],
+    "da_imprensa": [
+      "A Câmara cortou a verba de publicidade de 2027?"
+    ],
     "prioridades_da_tela": [
       {
         "indicador": "Troca de lâmpada",

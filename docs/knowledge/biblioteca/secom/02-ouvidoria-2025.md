@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/wp-content/uploads/2026/01/Relatorio-de-Man
 paginas: relatório completo
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: ouvidoria, manifestações, reclamação, reclamações, reclama, denúncia, elogio, cidadão, 156, lâmpada, asfalto, aplicativo, Joinville Fácil, assunto, assuntos
+palavras: ouvidoria, manifestações, recebeu, reclamação, reclamações, reclama, denúncia, elogio, cidadão, 156, lâmpada, asfalto, aplicativo, Joinville Fácil, assunto, assuntos
 ---
 
 ## O que a fonte mostra
