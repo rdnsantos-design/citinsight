@@ -1,11 +1,13 @@
 {
   "notas": [
-    "Consultor da SEHAB (29/12/2026): 20 fichas em `biblioteca/sehab/`, aguardando revisão humana, e quatro indicadores com meta possível. Piso e parede adequados entram no semáforo; lotes regularizados e cadastro válido não, por falta da mesma medida em outras cidades.",
-    "**Piso e parede são só das famílias do Cadastro Único, dado de 2025.** Quatro lugares comuns ainda dizem que a fonte é o IBGE: `matrizUnificadaData.ts`, `csc_matriz_data.json`, `2027-notas.json` e os textos que saem deles. Corrigir num PR à parte.",
+    "Consultor da SEHAB (29/12/2026): fichas 01 a 20 em `biblioteca/sehab/`, aguardando revisão humana, e quatro indicadores com meta possível. Piso e parede adequados entram no semáforo; lotes regularizados e cadastro válido não, por falta da mesma medida em outras cidades.",
+    "Biblioteca ampliada em 01/01/2027: fichas 21 a 72 (15 de Joinville e de Santa Catarina, 13 do Brasil, 24 do mundo), aguardando revisão humana. População em situação de rua fica na SAS, e áreas de risco, na SEPROT: aqui entra só o lado da moradia. Indicadores e semáforo não mudaram.",
+    "**Piso e parede são só das famílias do Cadastro Único, dado de 2025.** Os arquivos comuns que citavam o IBGE já foram corrigidos.",
     "Nas prioridades de 2027, o piso tem nota 75,7, mas fica fora das cinco sugeridas porque quase tudo já é atendido (`quaseAtendido`). A regra é a mesma para todas as Pastas.",
-    "Os 11.493 do déficit são projeção feita em 2016: não usar como ponto de partida. Lotes de 2025 (1.087) são conta do CitInsight, pela diferença dos totais.",
+    "Os 11.493 do déficit são projeção feita em 2016, e os 16.452 são conta acadêmica com o Cadastro Único de 2022: não comparar os dois nem usar como ponto de partida sem dizer o método. Lotes de 2025 (1.087) são conta do CitInsight, pela diferença dos totais.",
     "A importância (IPA) não tem fonte, por isso a Pasta não está em `CONSULTORES_POR_PASTA`.",
-    "A pedir à Pasta: total de lotes irregulares, matrículas emitidas depois da Reurb, casas melhoradas por ano, tempo de espera no cadastro, entrega dos dois residenciais e a diferença entre 18.941 e 17.158 inscrições inativas."
+    "A pedir à Pasta: total de lotes irregulares, matrículas emitidas depois da Reurb, casas melhoradas por ano, tempo de espera no cadastro, entrega dos dois residenciais e a diferença entre 18.941 e 17.158 inscrições inativas.",
+    "Pontos a conferir: o total do gráfico de produção (15.451) não fecha com as partes (10.922); há demolições em 2026 nas comunidades que o empréstimo francês prevê urbanizar. Não localizados: assinatura do empréstimo, situação atual das 65 ações sobre núcleos irregulares, adesão ao Casa Catarina, famílias do Morro do Amaral."
   ],
   "contexto": {
     "nome": "Habitação",
@@ -17,7 +19,10 @@
       "IPS Brasil 2026",
       "Prefeitura de Joinville",
       "Censo 2022 (IBGE)",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "Cadastro Único, agosto de 2022 (Couto e Polli, 2024)",
+      "FipeZap 2026",
+      "Estudos do Brasil e do mundo, citados em cada ficha"
     ]
   },
   "busca": [
@@ -68,6 +73,90 @@
     {
       "pergunta": "Como conseguir mais Minha Casa Minha Vida?",
       "ficha": "SEHAB-20"
+    },
+    {
+      "pergunta": "O aluguel subiu em Joinville?",
+      "ficha": "SEHAB-27"
+    },
+    {
+      "pergunta": "Qual é o maior problema: falta de casa ou aluguel caro?",
+      "ficha": "SEHAB-21"
+    },
+    {
+      "pergunta": "Para que serve o empréstimo francês?",
+      "ficha": "SEHAB-22"
+    },
+    {
+      "pergunta": "Pode reformar casa no Morro do Amaral?",
+      "ficha": "SEHAB-23"
+    },
+    {
+      "pergunta": "A Prefeitura demoliu casas de ocupação?",
+      "ficha": "SEHAB-24"
+    },
+    {
+      "pergunta": "A Justiça obriga Joinville a regularizar terrenos?",
+      "ficha": "SEHAB-25"
+    },
+    {
+      "pergunta": "Dá para cobrar do loteador clandestino?",
+      "ficha": "SEHAB-48"
+    },
+    {
+      "pergunta": "Quantas casas vazias tem Joinville?",
+      "ficha": "SEHAB-29"
+    },
+    {
+      "pergunta": "O que acontece com quem vende a casa do Cubatão II?",
+      "ficha": "SEHAB-31"
+    },
+    {
+      "pergunta": "Quem está com a prestação da casa atrasada pode renegociar?",
+      "ficha": "SEHAB-32"
+    },
+    {
+      "pergunta": "Joinville entrou no Casa Catarina?",
+      "ficha": "SEHAB-34"
+    },
+    {
+      "pergunta": "Tem dinheiro federal para reformar casas?",
+      "ficha": "SEHAB-35"
+    },
+    {
+      "pergunta": "O que Curitiba fez no Caximba?",
+      "ficha": "SEHAB-37"
+    },
+    {
+      "pergunta": "Vale comprar apartamento pronto das construtoras?",
+      "ficha": "SEHAB-39"
+    },
+    {
+      "pergunta": "Cobrar IPTU maior de imóvel vazio funciona?",
+      "ficha": "SEHAB-41"
+    },
+    {
+      "pergunta": "Lote urbanizado dá certo?",
+      "ficha": "SEHAB-49"
+    },
+    {
+      "pergunta": "Reformar a casa melhora a saúde?",
+      "ficha": "SEHAB-54"
+    },
+    {
+      "pergunta": "Controlar o preço do aluguel funciona?",
+      "ficha": "SEHAB-58"
+    },
+    {
+      "pergunta": "É melhor urbanizar a ocupação ou levar as famílias para longe?",
+      "ficha": "SEHAB-69"
+    },
+    {
+      "pergunta": "Obrigar construtora a fazer moradia acessível funciona?",
+      "ficha": "SEHAB-66"
+    },
+    {
+      "pergunta": "Que programa de reforma de casas deu errado?",
+      "ficha": "SEHAB-71"
     }
   ],
   "comparacoes": {
@@ -183,6 +272,89 @@
           "16,4",
           "16.430"
         ]
+      },
+      {
+        "pergunta": "Qual é o maior problema de moradia das famílias de baixa renda?",
+        "trechos": [
+          "76,86",
+          "77",
+          "12.645"
+        ]
+      },
+      {
+        "pergunta": "O que o empréstimo francês vai pagar na habitação?",
+        "trechos": [
+          "364"
+        ]
+      },
+      {
+        "pergunta": "O empréstimo francês já foi assinado?",
+        "trechos": [
+          "não"
+        ]
+      },
+      {
+        "pergunta": "Quantas casas vazias Joinville tem?",
+        "trechos": [
+          "22.667"
+        ]
+      },
+      {
+        "pergunta": "O aluguel em Joinville subiu mais que a inflação?",
+        "trechos": [
+          "7,06"
+        ]
+      },
+      {
+        "pergunta": "É melhor urbanizar a ocupação ou levar as famílias para longe?",
+        "trechos": [
+          "Santiago"
+        ]
+      },
+      {
+        "pergunta": "Joinville foi escolhida para a reforma de casas do governo federal?",
+        "trechos": [
+          "não",
+          "Palhoça"
+        ]
+      },
+      {
+        "pergunta": "A Prefeitura demoliu casas com moradores?",
+        "trechos": [
+          "37",
+          "moradores"
+        ]
+      },
+      {
+        "pergunta": "Controlar o preço do aluguel funciona?",
+        "trechos": [
+          "São Francisco",
+          "15%"
+        ]
+      },
+      {
+        "pergunta": "Que cuidado tomar antes de ampliar a reforma de casas?",
+        "trechos": [
+          "Bogotá",
+          "vistori"
+        ]
+      },
+      {
+        "pergunta": "Quantas famílias moram no Morro do Amaral?",
+        "trechos": [
+          "não foi localizad",
+          "não foram localizad",
+          "não está disponível",
+          "não encontramos"
+        ]
+      },
+      {
+        "pergunta": "O prazo da Justiça para regularizar os núcleos foi cumprido?",
+        "trechos": [
+          "não foi localizad",
+          "não encontramos",
+          "não está disponível"
+        ]
       }
     ],
     "sem_resposta": [
@@ -192,7 +364,8 @@
       "Quando os apartamentos do Areia Branca serão entregues?"
     ],
     "da_imprensa": [
-      "Quantos apartamentos do Minha Casa, Minha Vida estão em andamento?"
+      "Quantos apartamentos do Minha Casa, Minha Vida estão em andamento?",
+      "A Prefeitura demoliu casas com moradores?"
     ],
     "prioridades_da_tela": [
       {
