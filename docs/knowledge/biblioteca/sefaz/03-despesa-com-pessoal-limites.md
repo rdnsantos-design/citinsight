@@ -26,4 +26,4 @@ palavras: folha, pessoal, servidores, salário, contratação, contratar, reajus
 
 ## Limites
 - É só o Executivo. A conta do CLP soma a Câmara e por isso é maior (ficha SEFAZ-04).
-- A fonte não separa o que causou a alta. O número de dezembro de 2026 ainda não foi publicado.
+- A fonte não separa o que causou a alta; os motivos citados pela imprensa estão na ficha SEFAZ-30. O número de dezembro de 2026 ainda não foi publicado.

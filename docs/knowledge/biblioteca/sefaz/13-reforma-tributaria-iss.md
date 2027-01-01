@@ -26,5 +26,5 @@ palavras: reforma tributária, ISS, IBS, CBS, fim do ISS, acaba, transição, or
 - Alguém da Pasta SEFAZ precisa conferir o número da cidade em agosto de 2027, dentro dos 30 dias.
 
 ## Limites
-- A nota da confederação é orientação, e não lei. A regra que calcula a parte de cada cidade está na Lei Complementar 227/2026 e não foi lida para esta ficha.
+- A nota da confederação é orientação, e não lei. A regra que calcula a parte de cada cidade está resumida na ficha SEFAZ-38.
 - Quanto Joinville vai ganhar ou perder não foi localizado em fonte pública.

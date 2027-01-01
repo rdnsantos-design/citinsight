@@ -35,4 +35,4 @@ palavras: IPTU, cadastro, imóvel, imóveis, área construída, ampliação, ima
 
 ## Limites
 - O banco que financiou o programa é quem conta o resultado.
-- Não há dado público que mostre se o cadastro de Joinville está desatualizado. O IPTU por habitante daqui está perto da mediana.
+- Joinville corrigiu 15.547 imóveis no cadastro para o IPTU de 2027 (ficha SEFAZ-27). Quantos ainda estão desatualizados não foi localizado. O IPTU por habitante daqui está perto da mediana.
