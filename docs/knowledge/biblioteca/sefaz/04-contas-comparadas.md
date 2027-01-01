@@ -9,7 +9,7 @@ url: https://municipios.rankingdecompetitividade.org.br/
 paginas: pilares Sustentabilidade fiscal e Funcionamento da máquina pública, planilha de indicadores
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: comparação, ranking, posição, mesmo porte, contas, finanças, saúde financeira, investimento, endividamento, dependência, transferências, pessoal, folha, CLP, i-Fiscal
+palavras: nossas contas, contas comparadas, mesmo tamanho, mesmo porte, cidades parecidas, comparação, ranking, posição, contas, finanças, saúde financeira, investimento, endividamento, dependência, transferências, pessoal, folha, CLP, i-Fiscal
 ---
 
 ## O que a fonte mostra

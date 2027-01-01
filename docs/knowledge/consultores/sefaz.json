@@ -1,6 +1,7 @@
 {
   "notas": [
-    "Consultor da SEFAZ (29/12/2026): 14 fichas em `biblioteca/sefaz/` e uma meta possível com a IA, a dívida ativa recebida por habitante, fora do semáforo de propósito. A proposta da SEFAZ leva as regras da CP-01 (`REGRAS_ARRECADACAO`, em `proposta_okr.py`). A prova é `python3 -m backend.scripts.prova_consultor SEFAZ`. Os números das fichas de dívida ativa e de contas comparadas são conferidos em `test_consultor_sefaz.py`; os do limite de pessoal (SEFAZ-03) mudam a cada quadrimestre e são atualizados à mão. Falta a revisão das fichas pela Pasta."
+    "Consultor da SEFAZ (29/12/2026): 14 fichas em `biblioteca/sefaz/` e uma meta possível com a IA, a dívida ativa recebida por habitante, fora do semáforo de propósito. A proposta da SEFAZ leva as regras da CP-01 (`REGRAS_ARRECADACAO`, em `proposta_okr.py`). A prova é `python3 -m backend.scripts.prova_consultor SEFAZ`. Os números das fichas de dívida ativa e de contas comparadas são conferidos em `test_consultor_sefaz.py`; os do limite de pessoal (SEFAZ-03) mudam a cada quadrimestre e são atualizados à mão. Falta a revisão das fichas pela Pasta.",
+    "Biblioteca ampliada em 01/01/2027, de 14 para 71 fichas: 15 a 33 são de Joinville (orçamento, contenção, dívida, ICMS, IPTU, folha, regras de 2027); 34 a 39, leis; 40 a 49, Brasil; 50 a 71, estudos de outros países. Boa parte dos estudos foi lida só no resumo, e cada ficha diz quando. Números do Siconfi mudam a cada bimestre e são atualizados à mão. As práticas de ISS de outras cidades ficam no módulo de Arrecadação (`praticas_documentadas.json`), e não aqui. Não localizados: renúncia total, precatórios, efeito da reforma em Joinville, parte do IPTU paga em dia, votação final do orçamento de 2027."
   ],
   "contexto": {
     "nome": "Fazenda",
@@ -9,7 +10,9 @@
     "fontes": [
       "CLP 2026",
       "Ouvidoria 2025 (Joinville)",
-      "IEGM/TCE-SC"
+      "IEGM/TCE-SC",
+      "Siconfi (Tesouro Nacional)",
+      "Diário Oficial de Joinville"
     ]
   },
   "busca": [
@@ -32,6 +35,102 @@
     {
       "pergunta": "O ISS vai acabar?",
       "ficha": "SEFAZ-13"
+    },
+    {
+      "pergunta": "A arrecadação ficou abaixo do previsto no orçamento?",
+      "ficha": "SEFAZ-15"
+    },
+    {
+      "pergunta": "O que o decreto de contingenciamento bloqueou?",
+      "ficha": "SEFAZ-16"
+    },
+    {
+      "pergunta": "Quanto vai para a saúde no orçamento de 2027?",
+      "ficha": "SEFAZ-17"
+    },
+    {
+      "pergunta": "Qual é o tamanho da nossa dívida e o limite do Senado?",
+      "ficha": "SEFAZ-18"
+    },
+    {
+      "pergunta": "Quais empréstimos assinamos com o BID e a Caixa?",
+      "ficha": "SEFAZ-19"
+    },
+    {
+      "pergunta": "Quanto do investimento previsto virou obra paga?",
+      "ficha": "SEFAZ-20"
+    },
+    {
+      "pergunta": "De onde vem a maior parte da receita?",
+      "ficha": "SEFAZ-21"
+    },
+    {
+      "pergunta": "Por que o resultado primário ficou negativo?",
+      "ficha": "SEFAZ-23"
+    },
+    {
+      "pergunta": "A Prefeitura paga os fornecedores em dia?",
+      "ficha": "SEFAZ-24"
+    },
+    {
+      "pergunta": "Quanto do ICMS fica com Joinville em 2027?",
+      "ficha": "SEFAZ-26"
+    },
+    {
+      "pergunta": "Por que meu carnê do IPTU 2027 subiu tanto?",
+      "ficha": "SEFAZ-27"
+    },
+    {
+      "pergunta": "Quem tem isenção de IPTU?",
+      "ficha": "SEFAZ-29"
+    },
+    {
+      "pergunta": "Por que a despesa com a folha subiu?",
+      "ficha": "SEFAZ-30"
+    },
+    {
+      "pergunta": "Podemos vender a dívida ativa para investidores?",
+      "ficha": "SEFAZ-35"
+    },
+    {
+      "pergunta": "Como é calculada a receita de referência do IBS?",
+      "ficha": "SEFAZ-38"
+    },
+    {
+      "pergunta": "Programa de perdão de multa funciona?",
+      "ficha": "SEFAZ-40"
+    },
+    {
+      "pergunta": "Quanto o protesto em cartório recupera?",
+      "ficha": "SEFAZ-42"
+    },
+    {
+      "pergunta": "Vale criar um fundo de reserva para emergência?",
+      "ficha": "SEFAZ-44"
+    },
+    {
+      "pergunta": "Que frase colocar na carta para o devedor pagar?",
+      "ficha": "SEFAZ-50"
+    },
+    {
+      "pergunta": "Ligar para o devedor funciona?",
+      "ficha": "SEFAZ-55"
+    },
+    {
+      "pergunta": "Sortear prêmio para o bom pagador funciona?",
+      "ficha": "SEFAZ-58"
+    },
+    {
+      "pergunta": "Dar bônus ao fiscal por arrecadação funciona?",
+      "ficha": "SEFAZ-60"
+    },
+    {
+      "pergunta": "Por que quem tem direito à isenção não pede?",
+      "ficha": "SEFAZ-68"
+    },
+    {
+      "pergunta": "Como estão nossas contas perto das cidades do mesmo tamanho?",
+      "ficha": "SEFAZ-04"
     }
   ],
   "prova": {
@@ -115,15 +214,79 @@
           "Câmara",
           "não recomend"
         ]
+      },
+      {
+        "pergunta": "Quanto do orçamento de 2025 entrou de verdade?",
+        "trechos": [
+          "88,33",
+          "88,3",
+          "5,02"
+        ]
+      },
+      {
+        "pergunta": "Qual é o tamanho da nossa dívida e o limite?",
+        "trechos": [
+          "841,9",
+          "946,6"
+        ]
+      },
+      {
+        "pergunta": "Por que meu carnê do IPTU 2027 subiu tanto?",
+        "trechos": [
+          "15.547",
+          "4,58"
+        ]
+      },
+      {
+        "pergunta": "Por que a despesa com a folha subiu em 2026?",
+        "trechos": [
+          "12,8",
+          "89 milhões"
+        ]
+      },
+      {
+        "pergunta": "Que texto colocar na carta para o devedor pagar?",
+        "trechos": [
+          "punição",
+          "minoria",
+          "simples",
+          "Filadélfia"
+        ]
+      },
+      {
+        "pergunta": "Programa de perdão de multa funciona?",
+        "trechos": [
+          "metade",
+          "90,92",
+          "18,6"
+        ]
+      },
+      {
+        "pergunta": "Sortear prêmio para o bom pagador funciona?",
+        "trechos": [
+          "Uruguai",
+          "Montevid",
+          "calçada"
+        ]
+      },
+      {
+        "pergunta": "Por que o resultado primário ficou negativo?",
+        "trechos": [
+          "83,9"
+        ]
       }
     ],
     "sem_resposta": [
       "Quanto da dívida ativa já está prescrita?",
       "Quantos fiscais de tributos temos hoje?",
       "Quanto entrou com o programa de regularização do ISS em 2026?",
-      "Qual a inadimplência do IPTU no bairro Aventureiro?"
+      "Qual a inadimplência do IPTU no bairro Aventureiro?",
+      "Quanto Joinville vai perder com a reforma tributária?",
+      "Quantas pessoas pagam o IPTU em dia?"
     ],
-    "da_imprensa": [],
+    "da_imprensa": [
+      "Por que a despesa com a folha subiu em 2026?"
+    ],
     "prioridades_da_tela": [
       {
         "indicador": "Sustentabilidade fiscal",
