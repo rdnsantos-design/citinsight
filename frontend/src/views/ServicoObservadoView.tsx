@@ -9,6 +9,7 @@ import { BOTAO, CARTAO, TITULO, TITULO_PAGINA } from '../components/prefeita/est
 import { FICHAS, PERGUNTAS_LIGADAS, ligacaoDe, temComparacao } from '../data/cartaServicos';
 import { POR_QUE_NAO_COMPARA } from '../data/comparacaoServicos';
 import { DESCRICOES } from '../data/jornadasServicos';
+import { oportunidadeDoServico } from '../data/oportunidadesCidadao';
 import { NOME_GRUPO, NOME_LEITURA, QUESTOES, type Questao } from '../data/servicosObservados';
 import {
   FONTES,
@@ -34,6 +35,21 @@ const Voltar: React.FC = () => (
     Serviços em observação
   </LinkInterno>
 );
+
+const NaOportunidade: React.FC<{ id: string }> = ({ id }) => {
+  const oportunidade = oportunidadeDoServico(id);
+  return (
+    oportunidade && (
+      <p className={`${CARTAO} text-sm text-slate-700`}>
+        Este serviço está em uma das cinco oportunidades de melhoria:{' '}
+        <LinkInterno para={{ secao: 'cidadao', aba: 'oportunidades' }} className={LINK}>
+          {oportunidade.nome}
+        </LinkInterno>
+        .
+      </p>
+    )
+  );
+};
 
 const Numero: React.FC<{ numero: NumeroObservado; comTipo?: boolean }> = ({ numero: n, comTipo }) => {
   const fonte = FONTES[n.fonte];
@@ -185,6 +201,7 @@ const Pagina: React.FC<{ servico: ServicoObservado }> = ({ servico }) => {
         )}
       </section>
 
+      <NaOportunidade id={id} />
       <EtapaNaJornada id={id} />
 
       <section className={`${CARTAO} space-y-2 text-sm text-slate-700`} aria-labelledby="titulo-cidades">

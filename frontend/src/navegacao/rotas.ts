@@ -55,7 +55,7 @@ export const GRUPOS_OBSERVADOS = ['todos', 'nucleo', 'aprofundados', 'selecionad
 export type GrupoNaRota = (typeof GRUPOS_OBSERVADOS)[number];
 
 /** Sem aba, é a lista de estudos. */
-const ABAS_CIDADAO = ['indicadores', 'catalogo', 'jornadas', 'percepcao'] as const;
+const ABAS_CIDADAO = ['oportunidades', 'indicadores', 'catalogo', 'jornadas', 'percepcao'] as const;
 export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
 
 /** Jornadas com página própria. */

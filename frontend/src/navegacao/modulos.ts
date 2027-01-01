@@ -12,6 +12,7 @@ import {
   HeartHandshake,
   House,
   Landmark,
+  Lightbulb,
   ListChecks,
   MapPinned,
   MessageSquareText,
@@ -123,6 +124,7 @@ export const MODULOS: Record<ModuloId, Modulo> = {
     inicio: { secao: 'cidadao' },
     menu: [
       daSecao('cidadao', 'Serviços', HeartHandshake, 'Serviços'),
+      doCidadao('oportunidades', 'Oportunidades', Lightbulb),
       doCidadao('indicadores', 'O que tem indicador', ListChecks),
       doCidadao('catalogo', 'Catálogo de serviços', BookOpenText, 'Catálogo'),
       doCidadao('jornadas', 'Jornadas', Route),
