@@ -14,7 +14,7 @@ palavras: imóvel, imóveis, terreno, terrenos, prédio, leilão, vender, venda,
 
 ## O que a fonte mostra
 - No leilão de maio de 2025, três de quatro imóveis foram vendidos, por R$ 1.126.530 no total. Um ficou sem interessado.
-- Um novo leilão de imóveis foi marcado para 14 de dezembro de 2026 ([edital 159/2026](https://www.joinville.sc.gov.br/public/edital/anexo/41986870cb50024fcf58f48faec16598.pdf)). No site da Prefeitura, ele ainda aparecia como aguardando abertura em 29 de dezembro.
+- Um novo leilão de imóveis foi marcado para 14 de dezembro de 2026 ([edital 159/2026](https://www.joinville.sc.gov.br/public/edital/anexo/41986870cb50024fcf58f48faec16598.pdf)). No site da Prefeitura, ele ainda aparecia como aguardando abertura em 1º de janeiro de 2027.
 - Segundo a imprensa, os lances começavam entre R$ 235,7 mil e R$ 1,7 milhão, e a Prefeitura disse não ter projeto para esses terrenos ([SCC10](https://scc10.com.br/cidades/leilao-terrenos-prefeitura-joinville-sete-bairros/)).
 
 ## Leitura para Joinville

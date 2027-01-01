@@ -25,4 +25,4 @@ palavras: PPP, PPPs, em andamento, parceria, parcerias, concessão, concessões,
 
 ## Limites
 - Não achamos uma lista oficial das parcerias com etapa e prazo. É o primeiro documento a pedir à SAP.
-- Não confirmamos se a parceria das escolas já foi a leilão. A decisão de fazer ou não uma parceria é da prefeita e da Câmara.
+- A parceria das escolas não foi a leilão em 2026: segundo a imprensa, é esperada para 2027 (ver a ficha da parceria das 27 escolas). A decisão de fazer ou não uma parceria é da prefeita e da Câmara.
