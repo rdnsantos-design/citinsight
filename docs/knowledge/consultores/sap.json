@@ -1,6 +1,8 @@
 {
   "notas": [
-    "Consultor da SAP (29/12/2026): 20 fichas em `biblioteca/sap/`, aguardando revisão humana, e três indicadores com meta possível: dias do pregão (56 em 2025, 38 em 2024), pregões sem vencedor (8,5% em 2025) e nota em planejamento (i-Plan 0,40 em 2024).",
+    "Consultor da SAP (29/12/2026): fichas 1 a 20 em `biblioteca/sap/`, aguardando revisão humana, e três indicadores com meta possível: dias do pregão (56 em 2025, 38 em 2024), pregões sem vencedor (8,5% em 2025) e nota em planejamento (i-Plan 0,40 em 2024).",
+    "Biblioteca ampliada em 01/01/2027: de 20 para 68 fichas, todas aguardando revisão humana. As 21 a 26 trazem fatos de Joinville em 2026 (câmeras anuladas, sete creches, parceria das escolas, iluminação, fila de concessões, formas de compra); as 27 e 28, regras; as 29 a 31, comparação com o país; as 32 a 67, estudos e casos do Brasil e do mundo; a 68, sinais de cartel. Várias foram lidas só no resumo, e o campo `paginas` diz quais. Resultados nulos ou contrários entraram de propósito: auditoria que afasta da licitação (Chile), e-mail sem efeito (Estados Unidos), parceria que atrasa (Europa) e a que entrega antes (Belo Horizonte).",
+    "A ficha 26 conta editais por modalidade na lista pública, sem valor. As inexigibilidades passaram de 54 em 2025 para 328 em 2026, e a causa não foi localizada: pode ser credenciamento ou mudança na publicação. `indicadores/sap.json` não mudou.",
     "**A Pasta segue sem cor de propósito.** Tempo e fracasso de pregão não têm a mesma conta em outras cidades, e o i-Plan tem nota em só 16 das 33. O custo administrativo do CLP tem comparação (4,87%, 2ª menor de 33) e deixaria a Pasta verde, mas gastar pouco não prova bom trabalho: fica só na ficha SAP-09. Mudar isso é decisão de Rodrigo.",
     "Os números de licitação são contas nossas, em `backend/data/licitacoes_sap.json`; para refazer, `backend/scripts/gerar_licitacoes_sap.py`. O tempo usa a data de assinatura da homologação, e não a de publicação, porque a Prefeitura às vezes publica semanas depois (pela publicação, 62 dias em 2025 e 42 em 2024). A ficha SAP-04 usa a publicação.",
     "A situação no site muda depois: refazer a conta antes de citar 2026 como ano fechado.",
@@ -22,7 +24,9 @@
       "IEGM 2024 (TCE-SC)",
       "CLP 2026",
       "Relatório de Resultados 2025 do planejamento estratégico (Joinville)",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "TCE-SC",
+      "Senado Notícias"
     ]
   },
   "busca": [
@@ -113,6 +117,198 @@
     {
       "pergunta": "Temos dinheiro para terminar a Ponte Joinville?",
       "ficha": "SAP-20"
+    },
+    {
+      "pergunta": "Por que a licitação das câmeras foi anulada?",
+      "ficha": "SAP-21"
+    },
+    {
+      "pergunta": "O que aconteceu com a construtora das creches?",
+      "ficha": "SAP-22"
+    },
+    {
+      "pergunta": "Quanto vai custar a parceria das 27 escolas?",
+      "ficha": "SAP-23"
+    },
+    {
+      "pergunta": "A parceria da iluminação está dando resultado?",
+      "ficha": "SAP-24"
+    },
+    {
+      "pergunta": "Quais concessões estão na fila?",
+      "ficha": "SAP-25"
+    },
+    {
+      "pergunta": "Quantas dispensas e inexigibilidades fizemos?",
+      "ficha": "SAP-26"
+    },
+    {
+      "pergunta": "O estudo técnico preliminar é obrigatório?",
+      "ficha": "SAP-27"
+    },
+    {
+      "pergunta": "Existe seguro para terminar a obra se a empresa abandonar?",
+      "ficha": "SAP-28"
+    },
+    {
+      "pergunta": "Quanto tempo leva um pregão no governo federal?",
+      "ficha": "SAP-29"
+    },
+    {
+      "pergunta": "Estamos preparados para a nova lei de licitações?",
+      "ficha": "SAP-30"
+    },
+    {
+      "pergunta": "Por que tantas obras param no Brasil?",
+      "ficha": "SAP-31"
+    },
+    {
+      "pergunta": "Como comprar mais de empresas da cidade?",
+      "ficha": "SAP-32"
+    },
+    {
+      "pergunta": "Pagar em dia reduz o preço?",
+      "ficha": "SAP-33"
+    },
+    {
+      "pergunta": "Licitação exclusiva para pequenas empresas encarece?",
+      "ficha": "SAP-34"
+    },
+    {
+      "pergunta": "Como melhorar a pesquisa de preço de medicamentos?",
+      "ficha": "SAP-35"
+    },
+    {
+      "pergunta": "Vale a pena comprar remédio em consórcio?",
+      "ficha": "SAP-36"
+    },
+    {
+      "pergunta": "Qual o risco de abrir nossa ata para mau pagador?",
+      "ficha": "SAP-37"
+    },
+    {
+      "pergunta": "PPP de escola funciona em outra cidade?",
+      "ficha": "SAP-38"
+    },
+    {
+      "pergunta": "Inteligência artificial pode achar erro no edital?",
+      "ficha": "SAP-39"
+    },
+    {
+      "pergunta": "Auditoria por sorteio reduz irregularidade?",
+      "ficha": "SAP-40"
+    },
+    {
+      "pergunta": "Licitação gera emprego nas empresas?",
+      "ficha": "SAP-41"
+    },
+    {
+      "pergunta": "Ter mais propostas no pregão baixa o preço?",
+      "ficha": "SAP-42"
+    },
+    {
+      "pergunta": "Centralizar as compras ajuda?",
+      "ficha": "SAP-43"
+    },
+    {
+      "pergunta": "Dar mais autonomia ao comprador funciona?",
+      "ficha": "SAP-44"
+    },
+    {
+      "pergunta": "Controle demais pode atrapalhar a compra?",
+      "ficha": "SAP-45"
+    },
+    {
+      "pergunta": "Mais concorrência pode piorar a entrega?",
+      "ficha": "SAP-46"
+    },
+    {
+      "pergunta": "O menor preço em obra sai caro depois?",
+      "ficha": "SAP-47"
+    },
+    {
+      "pergunta": "Uma equipe de compras melhor reduz atraso e aditivo?",
+      "ficha": "SAP-48"
+    },
+    {
+      "pergunta": "Licitação eletrônica melhora a obra?",
+      "ficha": "SAP-49"
+    },
+    {
+      "pergunta": "Como comparar o preço do mesmo item entre hospitais?",
+      "ficha": "SAP-50"
+    },
+    {
+      "pergunta": "Como evitar cartel na merenda?",
+      "ficha": "SAP-51"
+    },
+    {
+      "pergunta": "Como fiscalizar material usado em obra?",
+      "ficha": "SAP-52"
+    },
+    {
+      "pergunta": "Mandar carta avisando do acompanhamento reduz custo de obra?",
+      "ficha": "SAP-53"
+    },
+    {
+      "pergunta": "É ruim comprar na correria de fim de ano?",
+      "ficha": "SAP-54"
+    },
+    {
+      "pergunta": "Como encurtar o tempo da compra?",
+      "ficha": "SAP-55"
+    },
+    {
+      "pergunta": "Mandar e-mail para contratar pequenas empresas funciona?",
+      "ficha": "SAP-56"
+    },
+    {
+      "pergunta": "Quais os riscos de uma PPP?",
+      "ficha": "SAP-57"
+    },
+    {
+      "pergunta": "Concessão costuma ser renegociada?",
+      "ficha": "SAP-58"
+    },
+    {
+      "pergunta": "Como prever o prazo e o estouro de uma obra?",
+      "ficha": "SAP-59"
+    },
+    {
+      "pergunta": "Cobrança demais atrapalha a equipe?",
+      "ficha": "SAP-60"
+    },
+    {
+      "pergunta": "Planejamento estratégico funciona mesmo?",
+      "ficha": "SAP-61"
+    },
+    {
+      "pergunta": "Basta medir os indicadores?",
+      "ficha": "SAP-62"
+    },
+    {
+      "pergunta": "Como evitar falta de remédio no estoque?",
+      "ficha": "SAP-63"
+    },
+    {
+      "pergunta": "Como conferir se o serviço contratado foi entregue, ligando para quem usa?",
+      "ficha": "SAP-64"
+    },
+    {
+      "pergunta": "Terreno público pode pagar obra?",
+      "ficha": "SAP-65"
+    },
+    {
+      "pergunta": "Como aproveitar prédios públicos vazios e reduzir aluguel?",
+      "ficha": "SAP-66"
+    },
+    {
+      "pergunta": "Como acompanhar o desempenho da empresa contratada?",
+      "ficha": "SAP-67"
+    },
+    {
+      "pergunta": "Como perceber empresas combinadas na licitação?",
+      "ficha": "SAP-68"
     }
   ],
   "prova": {
@@ -220,6 +416,76 @@
         "trechos": [
           "251,7"
         ]
+      },
+      {
+        "pergunta": "Por que a licitação das câmeras foi anulada?",
+        "trechos": [
+          "estudo",
+          "aluga"
+        ]
+      },
+      {
+        "pergunta": "O que aconteceu com a construtora das creches?",
+        "trechos": [
+          "111",
+          "63"
+        ]
+      },
+      {
+        "pergunta": "Quanto vai custar a parceria das 27 escolas?",
+        "trechos": [
+          "4,06"
+        ]
+      },
+      {
+        "pergunta": "PPP de escola funciona em outra cidade?",
+        "trechos": [
+          "10,9",
+          "Belo Horizonte"
+        ]
+      },
+      {
+        "pergunta": "Ter mais propostas no pregão baixa o preço?",
+        "trechos": [
+          "9,2",
+          "1,2"
+        ]
+      },
+      {
+        "pergunta": "Como encurtar o tempo da compra?",
+        "trechos": [
+          "Long Beach",
+          "56%",
+          "análise técnica"
+        ]
+      },
+      {
+        "pergunta": "Auditoria por sorteio reduz irregularidade?",
+        "trechos": [
+          "15"
+        ]
+      },
+      {
+        "pergunta": "Concessão costuma ser renegociada?",
+        "trechos": [
+          "68"
+        ]
+      },
+      {
+        "pergunta": "Quanto as obras públicas costumam atrasar e estourar no mundo?",
+        "trechos": [
+          "44",
+          "32"
+        ]
+      },
+      {
+        "pergunta": "O estudo técnico preliminar é obrigatório?",
+        "trechos": [
+          "2414",
+          "337",
+          "não pode ser dispensado",
+          "obrigat"
+        ]
       }
     ],
     "sem_resposta": [
@@ -227,10 +493,14 @@
       "Quanto a Prefeitura gasta com aluguel?",
       "Quantos dias a compra leva antes do edital?",
       "Quantos contratos vencem em 2027?",
-      "Quanto economizamos nos pregões de 2025?"
+      "Quanto economizamos nos pregões de 2025?",
+      "Quanto compramos de empresas de Joinville?",
+      "Em quantos dias a Prefeitura paga os fornecedores?"
     ],
     "da_imprensa": [
-      "Quanto já foi gasto na Ponte Joinville?"
+      "Quanto já foi gasto na Ponte Joinville?",
+      "O que aconteceu com a construtora das creches?",
+      "Quanto vai custar a parceria das 27 escolas?"
     ],
     "prioridades_da_tela": [
       {
