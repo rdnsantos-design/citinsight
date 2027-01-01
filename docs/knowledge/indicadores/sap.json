@@ -14,7 +14,7 @@
     "fonte": "Prefeitura de Joinville, lista de editais, com conta do CitInsight sobre 236 pregões",
     "ficha": "SAP-02",
     "comparacao": null,
-    "sem_comparacao": "Sem posição entre cidades: não achamos a mesma conta para as outras 32. A comparação é com Joinville em 2024, quando metade dos pregões levava até 38 dias.",
+    "sem_comparacao": "Pelo portal nacional, Joinville é a 11ª mais rápida entre 17 cidades do mesmo porte (55 dias, contra 47 na cidade do meio). As outras 16 têm dado incompleto e cada cidade usa um sistema, então o número não entra na cor da Pasta.",
     "referencias": [
       {
         "texto": "Joinville, nos editais de 2024",
@@ -30,6 +30,11 @@
         "texto": "Joinville, nos editais de 2026 já homologados, número que ainda pode subir",
         "valor": 52,
         "ficha": "SAP-02"
+      },
+      {
+        "texto": "Cidade do meio entre outras 16 do mesmo porte, em 2025, pelo portal nacional, em que Joinville tem 55 dias",
+        "valor": 47,
+        "ficha": "SAP-69"
       },
       {
         "texto": "Pregões com mais de 90 dias passaram de 13% em 2024 para 30% em 2025",
@@ -73,7 +78,7 @@
     "fonte": "Prefeitura de Joinville, lista de editais, com conta do CitInsight sobre 260 pregões",
     "ficha": "SAP-03",
     "comparacao": null,
-    "sem_comparacao": "Sem posição entre cidades: não achamos a mesma conta para as outras 32. A comparação é com Joinville em 2024, quando 12,5% ficaram sem vencedor.",
+    "sem_comparacao": "Sem posição entre cidades: no portal nacional, só 17 das 33 têm dado completo, e cada sistema registra a falha de um jeito. A comparação é com Joinville em 2024, quando 12,5% ficaram sem vencedor.",
     "referencias": [
       {
         "texto": "Joinville, nos editais de 2024",

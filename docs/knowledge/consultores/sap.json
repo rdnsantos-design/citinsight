@@ -3,10 +3,10 @@
     "Consultor da SAP (29/12/2026): fichas 1 a 20 em `biblioteca/sap/`, aguardando revisão humana, e três indicadores com meta possível: dias do pregão (56 em 2025, 38 em 2024), pregões sem vencedor (8,5% em 2025) e nota em planejamento (i-Plan 0,40 em 2024).",
     "Biblioteca ampliada em 01/01/2027: de 20 para 68 fichas, todas aguardando revisão humana. As 21 a 26 trazem fatos de Joinville em 2026 (câmeras anuladas, sete creches, parceria das escolas, iluminação, fila de concessões, formas de compra); as 27 e 28, regras; as 29 a 31, comparação com o país; as 32 a 67, estudos e casos do Brasil e do mundo; a 68, sinais de cartel. Várias foram lidas só no resumo, e o campo `paginas` diz quais. Resultados nulos ou contrários entraram de propósito: auditoria que afasta da licitação (Chile), e-mail sem efeito (Estados Unidos), parceria que atrasa (Europa) e a que entrega antes (Belo Horizonte).",
     "A ficha 26 conta editais por modalidade na lista pública, sem valor. As inexigibilidades passaram de 54 em 2025 para 328 em 2026, e a causa não foi localizada: pode ser credenciamento ou mudança na publicação. `indicadores/sap.json` não mudou.",
-    "**A Pasta segue sem cor de propósito.** Tempo e fracasso de pregão não têm a mesma conta em outras cidades, e o i-Plan tem nota em só 16 das 33. O custo administrativo do CLP tem comparação (4,87%, 2ª menor de 33) e deixaria a Pasta verde, mas gastar pouco não prova bom trabalho: fica só na ficha SAP-09. Mudar isso é decisão de Rodrigo.",
+    "**A Pasta segue sem cor de propósito.** O tempo do pregão tem comparação em 17 das 33 cidades (ficha 69), mas cada uma usa um sistema; o fracasso de pregão segue sem comparação segura, e o i-Plan tem nota em só 16 das 33. O custo administrativo do CLP tem comparação (4,87%, 2ª menor de 33) e deixaria a Pasta verde, mas gastar pouco não prova bom trabalho: fica só na ficha SAP-09. Mudar isso é decisão de Rodrigo.",
     "Os números de licitação são contas nossas, em `backend/data/licitacoes_sap.json`; para refazer, `backend/scripts/gerar_licitacoes_sap.py`. O tempo usa a data de assinatura da homologação, e não a de publicação, porque a Prefeitura às vezes publica semanas depois (pela publicação, 62 dias em 2025 e 42 em 2024). A ficha SAP-04 usa a publicação.",
     "A situação no site muda depois: refazer a conta antes de citar 2026 como ano fechado.",
-    "O portal nacional de contratações (pncp.gov.br) é bloqueado neste ambiente. Com ele, daria para comparar tempo, preço e itens fracassados com outras cidades.",
+    "Fichas 69 e 70 (01/01/2027): tempo e preço de remédios comparados com cidades do mesmo porte, pelo portal nacional (pncp.gov.br), em `backend/data/compras_entre_cidades.json`. A planilha com cada preço e os scripts da coleta estão nos arquivos do projeto, fora do repositório. Preço só vale para remédio em comprimido ou cápsula: nos outros produtos a descrição oficial cobre itens diferentes.",
     "Tecnologia: o site da Prefeitura a põe na SAP, e o CitInsight, na SITEC. Nenhuma meta de tecnologia foi posta aqui; quem responde é decisão de Rodrigo, ainda em aberto.",
     "As cinco sugeridas de 2027 não mudam. Custo administrativo (17,9) e índice Firjan (25,6) têm nota, mas são de classe Interno; o i-Plan não tem nota.",
     "Sem fonte para a matriz de importância (IPA): a SAP não está em `CONSULTORES_POR_PASTA`.",
@@ -21,6 +21,7 @@
     "fontes": [
       "Lista de editais da Prefeitura de Joinville",
       "Plano Anual de Contratações 2027 (Joinville)",
+      "Portal Nacional de Contratações Públicas (2025)",
       "IEGM 2024 (TCE-SC)",
       "CLP 2026",
       "Relatório de Resultados 2025 do planejamento estratégico (Joinville)",
@@ -309,10 +310,32 @@
     {
       "pergunta": "Como perceber empresas combinadas na licitação?",
       "ficha": "SAP-68"
+    },
+    {
+      "pergunta": "Nosso pregão é mais lento que o de outras cidades?",
+      "ficha": "SAP-69"
+    },
+    {
+      "pergunta": "Pagamos caro pelos remédios?",
+      "ficha": "SAP-70"
     }
   ],
   "prova": {
     "com_resposta": [
+      {
+        "pergunta": "Nosso pregão demora mais que o de outras cidades do mesmo porte?",
+        "trechos": [
+          "47",
+          "11"
+        ]
+      },
+      {
+        "pergunta": "Joinville paga mais caro pelos remédios que outras cidades?",
+        "trechos": [
+          "10%",
+          "55"
+        ]
+      },
       {
         "pergunta": "Quanto tempo leva um pregão?",
         "trechos": [
@@ -489,6 +512,7 @@
       }
     ],
     "sem_resposta": [
+      "Joinville paga caro em material de escritório, comparada com outras cidades?",
       "Quantos imóveis a Prefeitura tem sem uso?",
       "Quanto a Prefeitura gasta com aluguel?",
       "Quantos dias a compra leva antes do edital?",

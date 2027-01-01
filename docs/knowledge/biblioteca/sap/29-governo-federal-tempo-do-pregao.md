@@ -18,7 +18,7 @@ palavras: comparação, governo federal, CGU, quanto tempo, dias, média, outras
 - Em 85% dos órgãos, mais de 30% dos pregões custaram em trabalho da equipe mais do que economizaram no preço.
 
 ## Leitura para Joinville
-- É a única referência externa de tempo que achamos. Em Joinville, metade dos pregões levava até 38 dias em 2024 e até 56 em 2025.
+- É uma referência antiga e nacional; a comparação com cidades do mesmo porte, em 2025, está na ficha SAP-69. Em Joinville, metade dos pregões levava até 38 dias em 2024 e até 56 em 2025.
 - A ação é juntar compras pequenas e repetidas em um só pregão, com entrega ao longo do ano.
 
 ## Limites

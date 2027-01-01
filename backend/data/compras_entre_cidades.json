@@ -1,0 +1,1052 @@
+{
+ "fonte": "Portal Nacional de Contratações Públicas (PNCP)",
+ "url": "https://pncp.gov.br/app/editais",
+ "consultado_em": "2027-01-01",
+ "periodo": "pregões eletrônicos publicados em 2025",
+ "grupo": 33,
+ "tempo": [
+  {
+   "codigo_ibge": "3549904",
+   "cidade": "São José dos Campos - SP",
+   "pregoes": 350,
+   "medidos": 298,
+   "mediana_dias": 27.5,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 7.0,
+   "acima_de_90_dias_pct": 8,
+   "sem_vencedor_pct": 3.1
+  },
+  {
+   "codigo_ibge": "2910800",
+   "cidade": "Feira de Santana - BA",
+   "pregoes": 120,
+   "medidos": 85,
+   "mediana_dias": 33,
+   "dias_ate_propostas": 15,
+   "dias_das_propostas_ao_resultado": 18,
+   "acima_de_90_dias_pct": 21,
+   "sem_vencedor_pct": 19.3
+  },
+  {
+   "codigo_ibge": "3549805",
+   "cidade": "São José do Rio Preto - SP",
+   "pregoes": 588,
+   "medidos": 508,
+   "mediana_dias": 34.0,
+   "dias_ate_propostas": 16.0,
+   "dias_das_propostas_ao_resultado": 14.0,
+   "acima_de_90_dias_pct": 6,
+   "sem_vencedor_pct": 6.8
+  },
+  {
+   "codigo_ibge": "2800308",
+   "cidade": "Aracaju - SE",
+   "pregoes": 127,
+   "medidos": 109,
+   "mediana_dias": 39,
+   "dias_ate_propostas": 17,
+   "dias_das_propostas_ao_resultado": 21,
+   "acima_de_90_dias_pct": 8,
+   "sem_vencedor_pct": 0.9
+  },
+  {
+   "codigo_ibge": "3543402",
+   "cidade": "Ribeirão Preto - SP",
+   "pregoes": 233,
+   "medidos": 215,
+   "mediana_dias": 40,
+   "dias_ate_propostas": 14,
+   "dias_das_propostas_ao_resultado": 22,
+   "acima_de_90_dias_pct": 19,
+   "sem_vencedor_pct": 4.4
+  },
+  {
+   "codigo_ibge": "3301009",
+   "cidade": "Campos dos Goytacazes - RJ",
+   "pregoes": 100,
+   "medidos": 78,
+   "mediana_dias": 43.5,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 27.5,
+   "acima_de_90_dias_pct": 19,
+   "sem_vencedor_pct": 6.0
+  },
+  {
+   "codigo_ibge": "3303302",
+   "cidade": "Niterói - RJ",
+   "pregoes": 72,
+   "medidos": 63,
+   "mediana_dias": 46,
+   "dias_ate_propostas": 15,
+   "dias_das_propostas_ao_resultado": 30,
+   "acima_de_90_dias_pct": 16,
+   "sem_vencedor_pct": 3.1
+  },
+  {
+   "codigo_ibge": "3170206",
+   "cidade": "Uberlândia - MG",
+   "pregoes": 450,
+   "medidos": 404,
+   "mediana_dias": 46.5,
+   "dias_ate_propostas": 16.0,
+   "dias_das_propostas_ao_resultado": 28.0,
+   "acima_de_90_dias_pct": 15,
+   "sem_vencedor_pct": 5.2
+  },
+  {
+   "codigo_ibge": "2507507",
+   "cidade": "João Pessoa - PB",
+   "pregoes": 260,
+   "medidos": 214,
+   "mediana_dias": 48.0,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 27.0,
+   "acima_de_90_dias_pct": 19,
+   "sem_vencedor_pct": 5.3
+  },
+  {
+   "codigo_ibge": "2704302",
+   "cidade": "Maceió - AL",
+   "pregoes": 206,
+   "medidos": 159,
+   "mediana_dias": 52,
+   "dias_ate_propostas": 15,
+   "dias_das_propostas_ao_resultado": 35,
+   "acima_de_90_dias_pct": 9,
+   "sem_vencedor_pct": 2.5
+  },
+  {
+   "codigo_ibge": "4209102",
+   "cidade": "Joinville - SC",
+   "pregoes": 297,
+   "medidos": 258,
+   "mediana_dias": 55.0,
+   "dias_ate_propostas": 17.0,
+   "dias_das_propostas_ao_resultado": 35.0,
+   "acima_de_90_dias_pct": 30,
+   "sem_vencedor_pct": 7.5
+  },
+  {
+   "codigo_ibge": "1100205",
+   "cidade": "Porto Velho - RO",
+   "pregoes": 132,
+   "medidos": 106,
+   "mediana_dias": 56.0,
+   "dias_ate_propostas": 14.0,
+   "dias_das_propostas_ao_resultado": 35.0,
+   "acima_de_90_dias_pct": 30,
+   "sem_vencedor_pct": 9.4
+  },
+  {
+   "codigo_ibge": "2211001",
+   "cidade": "Teresina - PI",
+   "pregoes": 110,
+   "medidos": 88,
+   "mediana_dias": 59.0,
+   "dias_ate_propostas": 13.5,
+   "dias_das_propostas_ao_resultado": 43.5,
+   "acima_de_90_dias_pct": 23,
+   "sem_vencedor_pct": 3.3
+  },
+  {
+   "codigo_ibge": "3547809",
+   "cidade": "Santo André - SP",
+   "pregoes": 181,
+   "medidos": 142,
+   "mediana_dias": 60.0,
+   "dias_ate_propostas": 17.0,
+   "dias_das_propostas_ao_resultado": 37.0,
+   "acima_de_90_dias_pct": 30,
+   "sem_vencedor_pct": 9.9
+  },
+  {
+   "codigo_ibge": "3301702",
+   "cidade": "Duque de Caxias - RJ",
+   "pregoes": 125,
+   "medidos": 90,
+   "mediana_dias": 64.0,
+   "dias_ate_propostas": 17.0,
+   "dias_das_propostas_ao_resultado": 42.5,
+   "acima_de_90_dias_pct": 23,
+   "sem_vencedor_pct": 10.9
+  },
+  {
+   "codigo_ibge": "3552205",
+   "cidade": "Sorocaba - SP",
+   "pregoes": 259,
+   "medidos": 216,
+   "mediana_dias": 69.5,
+   "dias_ate_propostas": 16.0,
+   "dias_das_propostas_ao_resultado": 46.5,
+   "acima_de_90_dias_pct": 32,
+   "sem_vencedor_pct": 0.4
+  },
+  {
+   "codigo_ibge": "3304904",
+   "cidade": "São Gonçalo - RJ",
+   "pregoes": 73,
+   "medidos": 56,
+   "mediana_dias": 95.5,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 78.0,
+   "acima_de_90_dias_pct": 55,
+   "sem_vencedor_pct": 3.4
+  }
+ ],
+ "tempo_mesmo_sistema": [
+  {
+   "codigo_ibge": "3549904",
+   "cidade": "São José dos Campos - SP",
+   "pregoes": 75,
+   "medidos": 64,
+   "mediana_dias": 35.5,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 17.0,
+   "acima_de_90_dias_pct": 11,
+   "sem_vencedor_pct": 8.6
+  },
+  {
+   "codigo_ibge": "3303500",
+   "cidade": "Nova Iguaçu - RJ",
+   "pregoes": 46,
+   "medidos": 42,
+   "mediana_dias": 37.5,
+   "dias_ate_propostas": 14.0,
+   "dias_das_propostas_ao_resultado": 21.5,
+   "acima_de_90_dias_pct": 5,
+   "sem_vencedor_pct": 2.3
+  },
+  {
+   "codigo_ibge": "3543402",
+   "cidade": "Ribeirão Preto - SP",
+   "pregoes": 230,
+   "medidos": 215,
+   "mediana_dias": 40,
+   "dias_ate_propostas": 14,
+   "dias_das_propostas_ao_resultado": 22,
+   "acima_de_90_dias_pct": 19,
+   "sem_vencedor_pct": 4.4
+  },
+  {
+   "codigo_ibge": "3170206",
+   "cidade": "Uberlândia - MG",
+   "pregoes": 446,
+   "medidos": 401,
+   "mediana_dias": 46,
+   "dias_ate_propostas": 16,
+   "dias_das_propostas_ao_resultado": 28,
+   "acima_de_90_dias_pct": 15,
+   "sem_vencedor_pct": 5.2
+  },
+  {
+   "codigo_ibge": "3303302",
+   "cidade": "Niterói - RJ",
+   "pregoes": 67,
+   "medidos": 60,
+   "mediana_dias": 46.5,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 30.5,
+   "acima_de_90_dias_pct": 17,
+   "sem_vencedor_pct": 3.2
+  },
+  {
+   "codigo_ibge": "2507507",
+   "cidade": "João Pessoa - PB",
+   "pregoes": 237,
+   "medidos": 211,
+   "mediana_dias": 49,
+   "dias_ate_propostas": 15,
+   "dias_das_propostas_ao_resultado": 28,
+   "acima_de_90_dias_pct": 19,
+   "sem_vencedor_pct": 5.4
+  },
+  {
+   "codigo_ibge": "2704302",
+   "cidade": "Maceió - AL",
+   "pregoes": 206,
+   "medidos": 159,
+   "mediana_dias": 52,
+   "dias_ate_propostas": 15,
+   "dias_das_propostas_ao_resultado": 35,
+   "acima_de_90_dias_pct": 9,
+   "sem_vencedor_pct": 2.5
+  },
+  {
+   "codigo_ibge": "4209102",
+   "cidade": "Joinville - SC",
+   "pregoes": 288,
+   "medidos": 254,
+   "mediana_dias": 56.0,
+   "dias_ate_propostas": 17.0,
+   "dias_das_propostas_ao_resultado": 35.5,
+   "acima_de_90_dias_pct": 30,
+   "sem_vencedor_pct": 7.6
+  },
+  {
+   "codigo_ibge": "1100205",
+   "cidade": "Porto Velho - RO",
+   "pregoes": 125,
+   "medidos": 100,
+   "mediana_dias": 57.5,
+   "dias_ate_propostas": 14.0,
+   "dias_das_propostas_ao_resultado": 38.0,
+   "acima_de_90_dias_pct": 31,
+   "sem_vencedor_pct": 9.9
+  },
+  {
+   "codigo_ibge": "2211001",
+   "cidade": "Teresina - PI",
+   "pregoes": 109,
+   "medidos": 88,
+   "mediana_dias": 59.0,
+   "dias_ate_propostas": 13.5,
+   "dias_das_propostas_ao_resultado": 43.5,
+   "acima_de_90_dias_pct": 23,
+   "sem_vencedor_pct": 3.3
+  },
+  {
+   "codigo_ibge": "3301702",
+   "cidade": "Duque de Caxias - RJ",
+   "pregoes": 125,
+   "medidos": 90,
+   "mediana_dias": 64.0,
+   "dias_ate_propostas": 17.0,
+   "dias_das_propostas_ao_resultado": 42.5,
+   "acima_de_90_dias_pct": 23,
+   "sem_vencedor_pct": 10.9
+  },
+  {
+   "codigo_ibge": "4113700",
+   "cidade": "Londrina - PR",
+   "pregoes": 200,
+   "medidos": 150,
+   "mediana_dias": 73.0,
+   "dias_ate_propostas": 18.0,
+   "dias_das_propostas_ao_resultado": 52.5,
+   "acima_de_90_dias_pct": 42,
+   "sem_vencedor_pct": 3.8
+  },
+  {
+   "codigo_ibge": "3205200",
+   "cidade": "Vila Velha - ES",
+   "pregoes": 115,
+   "medidos": 101,
+   "mediana_dias": 87,
+   "dias_ate_propostas": 14,
+   "dias_das_propostas_ao_resultado": 72,
+   "acima_de_90_dias_pct": 45,
+   "sem_vencedor_pct": 2.9
+  },
+  {
+   "codigo_ibge": "3304904",
+   "cidade": "São Gonçalo - RJ",
+   "pregoes": 73,
+   "medidos": 56,
+   "mediana_dias": 95.5,
+   "dias_ate_propostas": 15.0,
+   "dias_das_propostas_ao_resultado": 78.0,
+   "acima_de_90_dias_pct": 55,
+   "sem_vencedor_pct": 3.4
+  }
+ ],
+ "remedios": [
+  {
+   "remedio": "Levotiroxina 25 mcg",
+   "joinville": 0.085,
+   "mediana_das_outras": 0.14475,
+   "cidades_comparadas": 17,
+   "quantidade_do_edital": 2612000
+  },
+  {
+   "remedio": "Codeina 30 mg",
+   "joinville": 0.55,
+   "mediana_das_outras": 0.935,
+   "cidades_comparadas": 7,
+   "quantidade_do_edital": 25000
+  },
+  {
+   "remedio": "Loperamida 2 mg",
+   "joinville": 0.083,
+   "mediana_das_outras": 0.13,
+   "cidades_comparadas": 7,
+   "quantidade_do_edital": 10000
+  },
+  {
+   "remedio": "Rivaroxabana 10 mg",
+   "joinville": 0.2,
+   "mediana_das_outras": 0.3,
+   "cidades_comparadas": 6,
+   "quantidade_do_edital": 1500
+  },
+  {
+   "remedio": "Haloperidol 5 mg",
+   "joinville": 0.09,
+   "mediana_das_outras": 0.13,
+   "cidades_comparadas": 17,
+   "quantidade_do_edital": 903500
+  },
+  {
+   "remedio": "Clonazepam 0.5 mg",
+   "joinville": 0.049,
+   "mediana_das_outras": 0.07,
+   "cidades_comparadas": 7,
+   "quantidade_do_edital": 12000
+  },
+  {
+   "remedio": "Hidroclorotiazida 25 mg",
+   "joinville": 0.018,
+   "mediana_das_outras": 0.024725,
+   "cidades_comparadas": 15,
+   "quantidade_do_edital": 9015000
+  },
+  {
+   "remedio": "Metadona 5 mg",
+   "joinville": 0.577,
+   "mediana_das_outras": 0.79,
+   "cidades_comparadas": 6,
+   "quantidade_do_edital": 15000
+  },
+  {
+   "remedio": "Diazepam 10 mg",
+   "joinville": 0.036,
+   "mediana_das_outras": 0.0486,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 110000
+  },
+  {
+   "remedio": "Carvedilol 6.25 mg",
+   "joinville": 0.0594,
+   "mediana_das_outras": 0.08,
+   "cidades_comparadas": 11,
+   "quantidade_do_edital": 4555000
+  },
+  {
+   "remedio": "Fluoxetina 20 mg",
+   "joinville": 0.0435,
+   "mediana_das_outras": 0.0577,
+   "cidades_comparadas": 22,
+   "quantidade_do_edital": 8012000
+  },
+  {
+   "remedio": "Sinvastatina 40 mg",
+   "joinville": 0.099,
+   "mediana_das_outras": 0.13,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 4800000
+  },
+  {
+   "remedio": "Anlodipino 5 mg",
+   "joinville": 0.0229,
+   "mediana_das_outras": 0.03,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 6550000
+  },
+  {
+   "remedio": "Ibuprofeno 600 mg",
+   "joinville": 0.107,
+   "mediana_das_outras": 0.14,
+   "cidades_comparadas": 10,
+   "quantidade_do_edital": 5050000
+  },
+  {
+   "remedio": "Loratadina 10 mg",
+   "joinville": 0.046,
+   "mediana_das_outras": 0.06,
+   "cidades_comparadas": 14,
+   "quantidade_do_edital": 1000000
+  },
+  {
+   "remedio": "Paracetamol 500 mg",
+   "joinville": 0.046,
+   "mediana_das_outras": 0.06,
+   "cidades_comparadas": 15,
+   "quantidade_do_edital": 6550000
+  },
+  {
+   "remedio": "Levotiroxina 50 mcg",
+   "joinville": 0.085,
+   "mediana_das_outras": 0.11,
+   "cidades_comparadas": 14,
+   "quantidade_do_edital": 2800000
+  },
+  {
+   "remedio": "Aciclovir 200 mg",
+   "joinville": 0.14,
+   "mediana_das_outras": 0.18,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 208000
+  },
+  {
+   "remedio": "Metformina 500 mg",
+   "joinville": 0.086,
+   "mediana_das_outras": 0.11,
+   "cidades_comparadas": 9,
+   "quantidade_do_edital": 7515000
+  },
+  {
+   "remedio": "Losartana 50 mg",
+   "joinville": 0.0306,
+   "mediana_das_outras": 0.03895,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 14540000
+  },
+  {
+   "remedio": "Clopidogrel 75 mg",
+   "joinville": 0.2723,
+   "mediana_das_outras": 0.34445,
+   "cidades_comparadas": 21,
+   "quantidade_do_edital": 330000
+  },
+  {
+   "remedio": "Finasterida 5 mg",
+   "joinville": 0.17,
+   "mediana_das_outras": 0.215,
+   "cidades_comparadas": 9,
+   "quantidade_do_edital": 602000
+  },
+  {
+   "remedio": "Enalapril 20 mg",
+   "joinville": 0.04,
+   "mediana_das_outras": 0.05,
+   "cidades_comparadas": 15,
+   "quantidade_do_edital": 8525000
+  },
+  {
+   "remedio": "Sinvastatina 20 mg",
+   "joinville": 0.049,
+   "mediana_das_outras": 0.06,
+   "cidades_comparadas": 18,
+   "quantidade_do_edital": 9075000
+  },
+  {
+   "remedio": "Cinarizina 75 mg",
+   "joinville": 0.3515,
+   "mediana_das_outras": 0.427,
+   "cidades_comparadas": 7,
+   "quantidade_do_edital": 131000
+  },
+  {
+   "remedio": "Carbonato de lítio 300 mg",
+   "joinville": 0.18,
+   "mediana_das_outras": 0.215,
+   "cidades_comparadas": 19,
+   "quantidade_do_edital": 1502000
+  },
+  {
+   "remedio": "Clonazepam 2 mg",
+   "joinville": 0.042,
+   "mediana_das_outras": 0.05,
+   "cidades_comparadas": 18,
+   "quantidade_do_edital": 25000
+  },
+  {
+   "remedio": "Clindamicina 300 mg",
+   "joinville": 0.851,
+   "mediana_das_outras": 1.0075,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 15000
+  },
+  {
+   "remedio": "Propranolol 40 mg",
+   "joinville": 0.0277,
+   "mediana_das_outras": 0.03275,
+   "cidades_comparadas": 15,
+   "quantidade_do_edital": 2206000
+  },
+  {
+   "remedio": "Atenolol 50 mg",
+   "joinville": 0.039,
+   "mediana_das_outras": 0.04605,
+   "cidades_comparadas": 15,
+   "quantidade_do_edital": 5525000
+  },
+  {
+   "remedio": "Glibenclamida 5 mg",
+   "joinville": 0.033,
+   "mediana_das_outras": 0.0385,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 1502000
+  },
+  {
+   "remedio": "Metformina 850 mg",
+   "joinville": 0.086,
+   "mediana_das_outras": 0.1,
+   "cidades_comparadas": 18,
+   "quantidade_do_edital": 9015000
+  },
+  {
+   "remedio": "Alopurinol 100 mg",
+   "joinville": 0.1,
+   "mediana_das_outras": 0.1148,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 720000
+  },
+  {
+   "remedio": "Amitriptilina 25 mg",
+   "joinville": 0.035,
+   "mediana_das_outras": 0.04,
+   "cidades_comparadas": 23,
+   "quantidade_do_edital": 4625000
+  },
+  {
+   "remedio": "Imipramina 25 mg",
+   "joinville": 0.35,
+   "mediana_das_outras": 0.399,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 1201000
+  },
+  {
+   "remedio": "Prometazina 25 mg",
+   "joinville": 0.11,
+   "mediana_das_outras": 0.125,
+   "cidades_comparadas": 14,
+   "quantidade_do_edital": 205000
+  },
+  {
+   "remedio": "Doxiciclina 100 mg",
+   "joinville": 0.4,
+   "mediana_das_outras": 0.45,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 9000
+  },
+  {
+   "remedio": "Verapamil 80 mg",
+   "joinville": 0.2475,
+   "mediana_das_outras": 0.27785,
+   "cidades_comparadas": 9,
+   "quantidade_do_edital": 201000
+  },
+  {
+   "remedio": "Metildopa 250 mg",
+   "joinville": 0.313,
+   "mediana_das_outras": 0.35,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 605000
+  },
+  {
+   "remedio": "Alopurinol 300 mg",
+   "joinville": 0.21,
+   "mediana_das_outras": 0.23475,
+   "cidades_comparadas": 7,
+   "quantidade_do_edital": 335000
+  },
+  {
+   "remedio": "Biperideno 2 mg",
+   "joinville": 0.22,
+   "mediana_das_outras": 0.245,
+   "cidades_comparadas": 19,
+   "quantidade_do_edital": 1203000
+  },
+  {
+   "remedio": "Dipirona 500 mg",
+   "joinville": 0.099,
+   "mediana_das_outras": 0.11,
+   "cidades_comparadas": 14,
+   "quantidade_do_edital": 5000000
+  },
+  {
+   "remedio": "Amiodarona 200 mg",
+   "joinville": 0.3108,
+   "mediana_das_outras": 0.345,
+   "cidades_comparadas": 19,
+   "quantidade_do_edital": 225000
+  },
+  {
+   "remedio": "Clorpromazina 100 mg",
+   "joinville": 0.3,
+   "mediana_das_outras": 0.33,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 751000
+  },
+  {
+   "remedio": "Nitrofurantoina 100 mg",
+   "joinville": 0.25,
+   "mediana_das_outras": 0.2745,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 402000
+  },
+  {
+   "remedio": "Furosemida 40 mg",
+   "joinville": 0.043,
+   "mediana_das_outras": 0.0472,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 2215000
+  },
+  {
+   "remedio": "Levomepromazina 100 mg",
+   "joinville": 0.56,
+   "mediana_das_outras": 0.6125,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 350000
+  },
+  {
+   "remedio": "Levotiroxina 100 mcg",
+   "joinville": 0.11,
+   "mediana_das_outras": 0.12,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 2012000
+  },
+  {
+   "remedio": "Ácido acetilsalicílico 100 mg (liberação especial)",
+   "joinville": 0.026,
+   "mediana_das_outras": 0.02835,
+   "cidades_comparadas": 5,
+   "quantidade_do_edital": 5535000
+  },
+  {
+   "remedio": "Sertralina 50 mg",
+   "joinville": 0.095,
+   "mediana_das_outras": 0.1031,
+   "cidades_comparadas": 17,
+   "quantidade_do_edital": 10000
+  },
+  {
+   "remedio": "Levomepromazina 25 mg",
+   "joinville": 0.42,
+   "mediana_das_outras": 0.455,
+   "cidades_comparadas": 14,
+   "quantidade_do_edital": 703000
+  },
+  {
+   "remedio": "Abiraterona 250 mg",
+   "joinville": 4.9905,
+   "mediana_das_outras": 5.3675,
+   "cidades_comparadas": 4,
+   "quantidade_do_edital": 55000
+  },
+  {
+   "remedio": "Cetoconazol 200 mg",
+   "joinville": 0.235,
+   "mediana_das_outras": 0.25,
+   "cidades_comparadas": 8,
+   "quantidade_do_edital": 25500
+  },
+  {
+   "remedio": "Propatilnitrato 10 mg",
+   "joinville": 0.456,
+   "mediana_das_outras": 0.4725,
+   "cidades_comparadas": 5,
+   "quantidade_do_edital": 601500
+  },
+  {
+   "remedio": "Azitromicina 500 mg",
+   "joinville": 0.7,
+   "mediana_das_outras": 0.7225,
+   "cidades_comparadas": 17,
+   "quantidade_do_edital": 453000
+  },
+  {
+   "remedio": "Sulfato ferroso 40 mg",
+   "joinville": 0.039,
+   "mediana_das_outras": 0.04,
+   "cidades_comparadas": 11,
+   "quantidade_do_edital": 2003000
+  },
+  {
+   "remedio": "Tiamina 300 mg",
+   "joinville": 0.2271,
+   "mediana_das_outras": 0.23,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 8000
+  },
+  {
+   "remedio": "Metronidazol 250 mg",
+   "joinville": 0.158,
+   "mediana_das_outras": 0.16,
+   "cidades_comparadas": 21,
+   "quantidade_do_edital": 310000
+  },
+  {
+   "remedio": "Simeticona 40 mg",
+   "joinville": 0.079,
+   "mediana_das_outras": 0.08,
+   "cidades_comparadas": 4,
+   "quantidade_do_edital": 12000
+  },
+  {
+   "remedio": "Isossorbida 20 mg",
+   "joinville": 0.183,
+   "mediana_das_outras": 0.18495,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 6500
+  },
+  {
+   "remedio": "Espironolactona 25 mg",
+   "joinville": 0.1683,
+   "mediana_das_outras": 0.17,
+   "cidades_comparadas": 17,
+   "quantidade_do_edital": 1820000
+  },
+  {
+   "remedio": "Norfloxacino 400 mg",
+   "joinville": 0.3267,
+   "mediana_das_outras": 0.3274,
+   "cidades_comparadas": 10,
+   "quantidade_do_edital": 2000
+  },
+  {
+   "remedio": "Hidralazina 25 mg",
+   "joinville": 0.37,
+   "mediana_das_outras": 0.3694,
+   "cidades_comparadas": 8,
+   "quantidade_do_edital": 30000
+  },
+  {
+   "remedio": "Albendazol 400 mg",
+   "joinville": 0.4158,
+   "mediana_das_outras": 0.413,
+   "cidades_comparadas": 10,
+   "quantidade_do_edital": 35000
+  },
+  {
+   "remedio": "Ácido fólico 5 mg",
+   "joinville": 0.0357,
+   "mediana_das_outras": 0.034975,
+   "cidades_comparadas": 15,
+   "quantidade_do_edital": 547500
+  },
+  {
+   "remedio": "Hidralazina 50 mg",
+   "joinville": 0.5,
+   "mediana_das_outras": 0.489,
+   "cidades_comparadas": 4,
+   "quantidade_do_edital": 15000
+  },
+  {
+   "remedio": "Bupropiona 150 mg",
+   "joinville": 0.3612,
+   "mediana_das_outras": 0.35,
+   "cidades_comparadas": 6,
+   "quantidade_do_edital": 60000
+  },
+  {
+   "remedio": "Clorpromazina 25 mg",
+   "joinville": 0.29,
+   "mediana_das_outras": 0.28,
+   "cidades_comparadas": 17,
+   "quantidade_do_edital": 513000
+  },
+  {
+   "remedio": "Baclofeno 10 mg",
+   "joinville": 0.15,
+   "mediana_das_outras": 0.144,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 5000
+  },
+  {
+   "remedio": "Alendronato 70 mg",
+   "joinville": 0.25,
+   "mediana_das_outras": 0.24,
+   "cidades_comparadas": 13,
+   "quantidade_do_edital": 180000
+  },
+  {
+   "remedio": "Pirimetamina 25 mg",
+   "joinville": 0.094,
+   "mediana_das_outras": 0.09,
+   "cidades_comparadas": 6,
+   "quantidade_do_edital": 8000
+  },
+  {
+   "remedio": "Fluconazol 150 mg",
+   "joinville": 0.45,
+   "mediana_das_outras": 0.4299,
+   "cidades_comparadas": 18,
+   "quantidade_do_edital": 95000
+  },
+  {
+   "remedio": "Propiltiouracil 100 mg",
+   "joinville": 0.634,
+   "mediana_das_outras": 0.6,
+   "cidades_comparadas": 4,
+   "quantidade_do_edital": 81500
+  },
+  {
+   "remedio": "Valproato 250 mg",
+   "joinville": 0.298,
+   "mediana_das_outras": 0.275,
+   "cidades_comparadas": 5,
+   "quantidade_do_edital": 700000
+  },
+  {
+   "remedio": "Dexclorfeniramina 2 mg",
+   "joinville": 0.045,
+   "mediana_das_outras": 0.0415,
+   "cidades_comparadas": 14,
+   "quantidade_do_edital": 12000
+  },
+  {
+   "remedio": "Carvedilol 25 mg",
+   "joinville": 0.11,
+   "mediana_das_outras": 0.1,
+   "cidades_comparadas": 9,
+   "quantidade_do_edital": 1412000
+  },
+  {
+   "remedio": "Varfarina 5 mg",
+   "joinville": 0.165,
+   "mediana_das_outras": 0.15,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 3000
+  },
+  {
+   "remedio": "Metoclopramida 10 mg",
+   "joinville": 0.0601,
+   "mediana_das_outras": 0.0541,
+   "cidades_comparadas": 16,
+   "quantidade_do_edital": 2500
+  },
+  {
+   "remedio": "Haloperidol 1 mg",
+   "joinville": 0.189,
+   "mediana_das_outras": 0.17,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 1000
+  },
+  {
+   "remedio": "Bisacodil 5 mg",
+   "joinville": 0.15,
+   "mediana_das_outras": 0.125,
+   "cidades_comparadas": 10,
+   "quantidade_do_edital": 11000
+  },
+  {
+   "remedio": "Metoprolol 50 mg (liberação especial)",
+   "joinville": 0.5069,
+   "mediana_das_outras": 0.421,
+   "cidades_comparadas": 9,
+   "quantidade_do_edital": 5000
+  },
+  {
+   "remedio": "Gliclazida 30 mg (liberação especial)",
+   "joinville": 0.1584,
+   "mediana_das_outras": 0.13,
+   "cidades_comparadas": 12,
+   "quantidade_do_edital": 10000000
+  },
+  {
+   "remedio": "Metoprolol 25 mg (liberação especial)",
+   "joinville": 0.41,
+   "mediana_das_outras": 0.252,
+   "cidades_comparadas": 7,
+   "quantidade_do_edital": 5000
+  }
+ ],
+ "indice_de_preco": [
+  {
+   "cidade": "Sorocaba - SP",
+   "indice": 87,
+   "remedios": 38
+  },
+  {
+   "cidade": "São José do Rio Preto - SP",
+   "indice": 90,
+   "remedios": 45
+  },
+  {
+   "cidade": "Uberlândia - MG",
+   "indice": 90,
+   "remedios": 42
+  },
+  {
+   "cidade": "Joinville - SC",
+   "indice": 90,
+   "remedios": 83
+  },
+  {
+   "cidade": "São José dos Campos - SP",
+   "indice": 93,
+   "remedios": 57
+  },
+  {
+   "cidade": "Campo Grande - MS",
+   "indice": 94,
+   "remedios": 30
+  },
+  {
+   "cidade": "Vila Velha - ES",
+   "indice": 94,
+   "remedios": 27
+  },
+  {
+   "cidade": "Florianópolis - SC",
+   "indice": 95,
+   "remedios": 44
+  },
+  {
+   "cidade": "Santo André - SP",
+   "indice": 99,
+   "remedios": 29
+  },
+  {
+   "cidade": "Juiz de Fora - MG",
+   "indice": 100,
+   "remedios": 27
+  },
+  {
+   "cidade": "São Gonçalo - RJ",
+   "indice": 100,
+   "remedios": 65
+  },
+  {
+   "cidade": "Cuiabá - MT",
+   "indice": 101,
+   "remedios": 51
+  },
+  {
+   "cidade": "Teresina - PI",
+   "indice": 101,
+   "remedios": 36
+  },
+  {
+   "cidade": "Aparecida de Goiânia - GO",
+   "indice": 101,
+   "remedios": 50
+  },
+  {
+   "cidade": "Duque de Caxias - RJ",
+   "indice": 104,
+   "remedios": 25
+  },
+  {
+   "cidade": "Contagem - MG",
+   "indice": 105,
+   "remedios": 21
+  },
+  {
+   "cidade": "Feira de Santana - BA",
+   "indice": 106,
+   "remedios": 40
+  },
+  {
+   "cidade": "Maceió - AL",
+   "indice": 108,
+   "remedios": 50
+  },
+  {
+   "cidade": "Aracaju - SE",
+   "indice": 111,
+   "remedios": 38
+  },
+  {
+   "cidade": "Belford Roxo - RJ",
+   "indice": 114,
+   "remedios": 61
+  },
+  {
+   "cidade": "São Bernardo do Campo - SP",
+   "indice": 130,
+   "remedios": 25
+  },
+  {
+   "cidade": "Ananindeua - PA",
+   "indice": 158,
+   "remedios": 39
+  },
+  {
+   "cidade": "Osasco - SP",
+   "indice": 192,
+   "remedios": 57
+  }
+ ]
+}

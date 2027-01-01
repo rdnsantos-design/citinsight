@@ -24,4 +24,4 @@ palavras: demora, demorado, quanto tempo, dias, prazo, pregão, licitação, com
 ## Limites
 - São contas do CitInsight, feitas edital por edital no site, e não um número divulgado pela Prefeitura. Entram 236 dos 238 pregões homologados de 2025: em dois, a data da assinatura não pôde ser lida.
 - Não inclui o tempo antes do edital: pedido da Pasta, pesquisa de preço e parecer jurídico. Essa parte pode ser a maior, e só a Prefeitura tem o dado.
-- A fonte não diz por que o tempo subiu. Não achamos a mesma conta em outras cidades.
+- A fonte não diz por que o tempo subiu. A comparação com outras cidades está na ficha SAP-69.
