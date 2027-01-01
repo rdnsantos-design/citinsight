@@ -1,4 +1,11 @@
 {
+  "notas": [
+    "Consultor da SES ampliado em 01/01/2027: de 26 para 61 fichas. As fichas 27 a 31 trazem números de Joinville do Relatório de Gestão 2025 e do Plano 2026-2029; as 32 a 61, estudos e casos do Brasil e do mundo. Todas aguardam revisão humana.",
+    "Regra seguida: uma ficha, uma fonte principal; estudo e lei ficam em fichas separadas. Resultado nulo ou contestado entrou de propósito: fichas 43, 55, 56 e 57.",
+    "Fontes lidas por extração automática; em várias, só o resumo (o campo `paginas` diz). Das fichas 38 e 52, a fonte é a notícia da universidade que fez o estudo; das 42 e 59, a imprensa.",
+    "O Relatório de Gestão 2025 se contradiz na mortalidade prematura por doença crônica: 277 por 100 mil no texto, com alta desde 2023, e queda na justificativa da meta.",
+    "`indicadores/ses.json` não mudou: poliomielite (89,8%), faltas (18,89%) e mortalidade infantil (8,5) são de 2024. O relatório de 2025 traz faltas de 19,18%, mortalidade infantil de 8,2 e 84% para poliomielite e pentavalente juntas, conta que pode ser outra."
+  ],
   "contexto": {
     "nome": "Saúde",
     "ouvidoria_2025": "10.428 processos (13,80% — 3º lugar entre as Pastas); Qualidade do serviço SES (1.459 reclamações) e Demora em consulta especializada (1.269 reclamações); 775 elogios (58,18% — 1º lugar em elogios); recorte por bairro: null.",
@@ -53,6 +60,78 @@
     {
       "pergunta": "A notificação de tentativa de suicídio é obrigatória?",
       "ficha": "SES-25"
+    },
+    {
+      "pergunta": "Quantos hipertensos estão em acompanhamento?",
+      "ficha": "SES-27"
+    },
+    {
+      "pergunta": "Como controlar melhor a pressão alta dos pacientes?",
+      "ficha": "SES-32"
+    },
+    {
+      "pergunta": "A teleconsulta funciona para diabetes?",
+      "ficha": "SES-36"
+    },
+    {
+      "pergunta": "Como aumentar o preventivo do colo do útero?",
+      "ficha": "SES-39"
+    },
+    {
+      "pergunta": "A vacina do HPV evita câncer?",
+      "ficha": "SES-38"
+    },
+    {
+      "pergunta": "Vale a pena abrir mais uma UPA?",
+      "ficha": "SES-43"
+    },
+    {
+      "pergunta": "Posto aberto à noite diminui a procura na UPA?",
+      "ficha": "SES-44"
+    },
+    {
+      "pergunta": "O que fazer com a lotação das UPAs?",
+      "ficha": "SES-45"
+    },
+    {
+      "pergunta": "Ter sempre o mesmo médico de família faz diferença?",
+      "ficha": "SES-46"
+    },
+    {
+      "pergunta": "Como outros países reduziram a fila de cirurgias?",
+      "ficha": "SES-50"
+    },
+    {
+      "pergunta": "Como evitar quedas de idosos?",
+      "ficha": "SES-53"
+    },
+    {
+      "pergunta": "Quantos bebês nasceram com sífilis em Joinville?",
+      "ficha": "SES-30"
+    },
+    {
+      "pergunta": "Pagar bônus por desempenho às equipes de saúde funciona?",
+      "ficha": "SES-57"
+    },
+    {
+      "pergunta": "Visitar gestantes em casa melhora o parto?",
+      "ficha": "SES-56"
+    },
+    {
+      "pergunta": "Como atender mais gente com depressão se faltam psicólogos?",
+      "ficha": "SES-52"
+    },
+    {
+      "pergunta": "A vacina da dengue do Butantan protege?",
+      "ficha": "SES-59"
+    },
+    {
+      "pergunta": "Como reduzir as faltas nas consultas?",
+      "ficha": "SES-60"
+    },
+    {
+      "pergunta": "A Saúde da Família reduz mortes de adultos?",
+      "ficha": "SES-47"
     }
   ],
   "comparacoes": {
@@ -174,6 +253,133 @@
           "7,04",
           "Florianópolis"
         ]
+      },
+      {
+        "pergunta": "Quantos hipertensos estão em acompanhamento?",
+        "trechos": [
+          "35,5"
+        ]
+      },
+      {
+        "pergunta": "Como controlar melhor a pressão alta dos pacientes?",
+        "trechos": [
+          "80%",
+          "31,2",
+          "3.014",
+          "53,2"
+        ]
+      },
+      {
+        "pergunta": "A teleconsulta funciona para diabetes?",
+        "trechos": [
+          "278",
+          "0,5"
+        ]
+      },
+      {
+        "pergunta": "Como aumentar o preventivo do colo do útero?",
+        "trechos": [
+          "80%",
+          "Indaiatuba",
+          "2,5"
+        ]
+      },
+      {
+        "pergunta": "A vacina do HPV evita câncer?",
+        "trechos": [
+          "87%"
+        ]
+      },
+      {
+        "pergunta": "Vale a pena abrir mais uma UPA?",
+        "trechos": [
+          "24%",
+          "2,6",
+          "certeza",
+          "conclusiva"
+        ]
+      },
+      {
+        "pergunta": "Posto aberto à noite diminui a procura na UPA?",
+        "trechos": [
+          "26,4"
+        ]
+      },
+      {
+        "pergunta": "O que fazer com a lotação das UPAs?",
+        "trechos": [
+          "Curitiba",
+          "19%",
+          "26,4"
+        ]
+      },
+      {
+        "pergunta": "Ter sempre o mesmo médico de família faz diferença?",
+        "trechos": [
+          "25%",
+          "28%",
+          "30%"
+        ]
+      },
+      {
+        "pergunta": "Como outros países reduziram a fila de cirurgias?",
+        "trechos": [
+          "Portugal"
+        ]
+      },
+      {
+        "pergunta": "Como evitar quedas de idosos?",
+        "trechos": [
+          "23%"
+        ]
+      },
+      {
+        "pergunta": "Quantos bebês nasceram com sífilis em Joinville?",
+        "trechos": [
+          "46"
+        ]
+      },
+      {
+        "pergunta": "Pagar bônus por desempenho às equipes de saúde funciona?",
+        "trechos": [
+          "incerto",
+          "27%"
+        ]
+      },
+      {
+        "pergunta": "Visitar gestantes em casa melhora o parto?",
+        "trechos": [
+          "26,9",
+          "não"
+        ]
+      },
+      {
+        "pergunta": "Como atender mais gente com depressão se faltam psicólogos?",
+        "trechos": [
+          "14%",
+          "Zimbábue"
+        ]
+      },
+      {
+        "pergunta": "A vacina da dengue do Butantan protege?",
+        "trechos": [
+          "80,5"
+        ]
+      },
+      {
+        "pergunta": "Como reduzir as faltas nas consultas?",
+        "trechos": [
+          "15%",
+          "78,6",
+          "30%"
+        ]
+      },
+      {
+        "pergunta": "A Saúde da Família reduz mortes de adultos?",
+        "trechos": [
+          "44%",
+          "13%"
+        ]
       }
     ],
     "sem_resposta": [
@@ -181,7 +387,9 @@
       "Quantas pessoas esperam por ortopedista em Joinville?",
       "Quantos casos de dengue teve o bairro Aventureiro?",
       "Qual o tempo médio de espera por consulta com especialista em Joinville?",
-      "Quantas equipes de Joinville foram classificadas como ótimas pelo Ministério da Saúde?"
+      "Quantas equipes de Joinville foram classificadas como ótimas pelo Ministério da Saúde?",
+      "Qual o tempo de espera nas UPAs de Joinville?",
+      "Qual a cobertura da vacina do HPV em Joinville?"
     ],
     "da_imprensa": [
       "Quantas pessoas esperam por reumatologista?",
