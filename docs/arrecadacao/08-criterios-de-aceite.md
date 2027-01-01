@@ -238,7 +238,7 @@ CP-01: CONFORME. CP-02: PARCIAL. CP-03: PARCIAL, com condições iguais BLOQUEAD
 - [x] O resultado aparece mesmo quando não há efeito, com outras formas de fazer a conta e sem afirmar causa.
 - [x] O arquivo de empresas guarda só totais por cidade.
 - [x] Nenhuma recomendação de mudar alíquota. Nenhuma tabela do banco mudou.
-- [ ] PR aprovado por Rodrigo e conferido no site depois de publicado.
+- [x] PR aprovado por Rodrigo e conferido no site depois de publicado.
 
 CP-01: PARCIAL. Finalidade P2, complementar: informa o efeito de mudanças já feitas, sem recomendar. Evidência E1. Faltam pagadores e receita por serviço, que só a Prefeitura tem. CP-02: PARCIAL, porque a comparação serve a qualquer cidade e as regras só foram escritas para Joinville. CP-03: PARCIAL, sem nota nem posição de competitividade; a contagem de empresas é aproximação.
 

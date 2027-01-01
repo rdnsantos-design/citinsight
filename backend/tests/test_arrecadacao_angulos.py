@@ -107,6 +107,16 @@ class TestRotas(_Base):
             angulos = casos_para_ia(db)["angulos"]
         self.assertIn("Não recomendar", angulos["aviso"])
         self.assertTrue(all(r["limite"] for r in angulos["reducoes_do_iss"]))
+        # Por extenso: com campos soltos, a IA já leu percentual como reais e trocou de taxa.
+        frases = {t["nome"]: t["quatro_angulos"] for t in angulos["tributos"]}
+        self.assertIn("de R$ 9,33 para R$ 5,99 (-35,8%)", frases["Vigilância sanitária"])
+        self.assertIn("Quem paga: sem dado", frases["Vigilância sanitária"])
+        self.assertIn("Valor por pagador: +3,2%", frases["IPTU"])
+        # O grupo de comparação vai com o nome certo: a IA já o chamou de "mesmo porte".
+        self.assertTrue(
+            all(r["empresas_fora_do_simples"]["cidades_que_seguem_em_5_pct"]["quantas"] >= 10
+                for r in angulos["reducoes_do_iss"])
+        )
 
 
 del _Base
