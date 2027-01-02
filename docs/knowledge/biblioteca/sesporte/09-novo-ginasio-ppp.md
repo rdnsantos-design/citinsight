@@ -19,9 +19,9 @@ palavras: ginásio, novo ginásio, PPP, parceria, concessão, consulta pública,
 - Segundo a [imprensa](https://www.nsctotal.com.br/colunista/saavedra/novo-ginasio-em-joinville-tera-ppp-de-quase-r-500-milhoes-concessao-sera-apresentada-em-novembro), o Tribunal de Contas analisa o projeto antes da licitação, prevista para 2027.
 
 ## Leitura para Joinville
-- É a maior decisão da Pasta em 2027, feita com a SAP. Para o colegiado, faltam dois números: quanto a Prefeitura pagará por ano e quantas horas o ginásio ficará aberto à comunidade.
+- É a maior decisão da Pasta em 2027, feita com a SAP. Para o colegiado, pesam dois números: o pagamento da Prefeitura, que parte de R$ 1,2 milhão por mês segundo a imprensa (ficha SESPORTE-20), e quantas horas o ginásio ficará aberto à comunidade.
 
 ## Limites
-- O pagamento anual da Prefeitura não foi encontrado nas notícias. Os estudos completos não foram lidos.
+- O pagamento final só será conhecido na licitação. Os estudos completos não foram lidos.
 - R$ 492 milhões não é o custo da obra: é a soma de 30 anos.
 - O Ginásio Ivan Rodrigues é outra obra, do governo do Estado. Segundo a [imprensa](https://ndmais.com.br/infraestrutura/ginasio-historico-de-joinville-reforma-26-61-por-cento-concluida/), estava 26,61% pronta em outubro de 2026, com fim previsto para fevereiro de 2028.
