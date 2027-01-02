@@ -1,6 +1,9 @@
 {
   "notas": [
-    "Consultor da SEGOV (29/12/2026): 19 fichas em `biblioteca/segov/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "Consultor da SEGOV (29/12/2026): fichas 1 a 19 em `biblioteca/segov/`, aguardando revisão humana, e nenhum indicador com meta pela IA.",
+    "Biblioteca ampliada em 01/01/2027: de 19 para 68 fichas, todas aguardando revisão humana. As 20 a 27 trazem Joinville em 2025 e 2026; 22, 28, 29 e 30, decisões de tribunais; 41 a 47, emendas e repasses; 31 a 40, metas, promessas e Câmaras em outras cidades; 48 a 51, região e obras; 52 a 63, como acompanhar metas; 64 a 68, participação. Várias foram lidas só no resumo, e o campo `paginas` diz quais. Resultado nulo ou contrário entrou de propósito: 31, 44, 52, 56, 58 e 67. As fichas 52 e 53 discordam sobre destacar os piores num painel, e as duas dizem isso.",
+    "Achados de 01/01/2027 a confirmar: julgamento do STF sobre emendas impositivas, suspenso em dezembro de 2026 (22); decisão do TJSC sobre o Conselho da Cidade, com prazo de 60 dias da intimação (25); se existe emenda impositiva em Joinville (21); valor de Joinville no painel de emendas do TCE-SC (41); pendência da cidade nas emendas Pix (43). O site da Câmara não abre para leitura automática.",
+    "Já tratados em outras Pastas e não repetidos aqui: Ponte Joinville e estouro de custo (SEINFRA), troca de prefeito e indicação política (SGP), orçamento participativo (SEFAZ), auditoria e corrupção (CGM), autonomia e cobrança na Nigéria (SAP).",
     "**Sem indicador e sem cor de propósito.** Os quatro números que os índices ligam à SEGOV (mulheres eleitas, participação dos eleitores, custo da Câmara e paridade racial na Câmara) dependem do eleitor ou da Câmara. Leis e decretos medem volume. Por isso não há `indicadores/segov.json`.",
     "Achado: a Lei Orgânica (artigo 77-A) exige Plano de Metas até 120 dias após a posse e relatório a cada seis meses. Com esse nome, o site da Prefeitura só tem o plano 2021-2024 e relatórios até junho de 2023. Existe, porém, o planejamento estratégico 2025-2028, com relatório de resultados de 2025 (SEGOV-19, a mesma fonte da SAP-10). Se um vale pelo outro, quem diz é a SEGOV com a PGM: não afirmar que falta o plano.",
     "O modelo de meta (`modelosMeta/segov.ts`) usa só obrigações da Lei Orgânica: o Plano de Metas com relatório e a resposta à Câmara em 30 dias. A cópia lida da Lei Orgânica é antiga: conferir o prazo com a PGM.",
@@ -25,7 +28,9 @@
       "Relatório de Resultados 2025 do planejamento estratégico (Joinville)",
       "Siconfi 2025",
       "CSC 2026 e CLP 2026",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "Imprensa local e decisões de tribunais, nas fichas",
+      "Estudos e casos do Brasil e de outros países, nas fichas"
     ]
   },
   "busca": [
@@ -116,6 +121,202 @@
     {
       "pergunta": "Quantos indicadores a Prefeitura monitora?",
       "ficha": "SEGOV-19"
+    },
+    {
+      "pergunta": "O que mudou no orçamento de 2027 com as emendas dos vereadores?",
+      "ficha": "SEGOV-20"
+    },
+    {
+      "pergunta": "Joinville tem emenda impositiva?",
+      "ficha": "SEGOV-21"
+    },
+    {
+      "pergunta": "O STF vai acabar com as emendas impositivas?",
+      "ficha": "SEGOV-22"
+    },
+    {
+      "pergunta": "Como foram as consultas públicas da Prefeitura?",
+      "ficha": "SEGOV-23"
+    },
+    {
+      "pergunta": "Quem é o titular da Pasta de Governo?",
+      "ficha": "SEGOV-24"
+    },
+    {
+      "pergunta": "O que a Justiça decidiu sobre o Conselho da Cidade?",
+      "ficha": "SEGOV-25"
+    },
+    {
+      "pergunta": "Quantos cargos a reforma administrativa criou?",
+      "ficha": "SEGOV-26"
+    },
+    {
+      "pergunta": "O que a AMUNESC pediu ao Estado?",
+      "ficha": "SEGOV-27"
+    },
+    {
+      "pergunta": "Um vereador sozinho pode pedir informação?",
+      "ficha": "SEGOV-28"
+    },
+    {
+      "pergunta": "Vereador pode propor lei que cria despesa?",
+      "ficha": "SEGOV-29"
+    },
+    {
+      "pergunta": "A lei do plano de metas pode ser inconstitucional?",
+      "ficha": "SEGOV-30"
+    },
+    {
+      "pergunta": "O plano de metas funciona nas outras cidades?",
+      "ficha": "SEGOV-31"
+    },
+    {
+      "pergunta": "Quantas metas São Paulo atingiu no primeiro ano?",
+      "ficha": "SEGOV-32"
+    },
+    {
+      "pergunta": "Como Curitiba ouve os moradores sobre prioridades?",
+      "ficha": "SEGOV-33"
+    },
+    {
+      "pergunta": "Quantos pedidos de informação ficam sem resposta em Curitiba?",
+      "ficha": "SEGOV-34"
+    },
+    {
+      "pergunta": "Quanto das promessas de campanha os prefeitos das capitais cumprem?",
+      "ficha": "SEGOV-35"
+    },
+    {
+      "pergunta": "Governos de outros países cumprem o que prometem?",
+      "ficha": "SEGOV-36"
+    },
+    {
+      "pergunta": "Existe um painel pronto para mostrar os compromissos do governo?",
+      "ficha": "SEGOV-37"
+    },
+    {
+      "pergunta": "Os planos de governo aberto são concluídos?",
+      "ficha": "SEGOV-38"
+    },
+    {
+      "pergunta": "Quais são os temas mais pedidos nas indicações de vereadores?",
+      "ficha": "SEGOV-39"
+    },
+    {
+      "pergunta": "Como os vereadores fiscalizam a prefeitura?",
+      "ficha": "SEGOV-40"
+    },
+    {
+      "pergunta": "Onde consultar as emendas que vieram para Santa Catarina?",
+      "ficha": "SEGOV-41"
+    },
+    {
+      "pergunta": "Quais erros o TCU achou nas emendas Pix?",
+      "ficha": "SEGOV-42"
+    },
+    {
+      "pergunta": "Podemos perder emenda por falta de documento?",
+      "ficha": "SEGOV-43"
+    },
+    {
+      "pergunta": "As emendas melhoram a saúde?",
+      "ficha": "SEGOV-44"
+    },
+    {
+      "pergunta": "Quantas cidades publicam as emendas?",
+      "ficha": "SEGOV-45"
+    },
+    {
+      "pergunta": "Ser aliado do presidente traz mais repasse?",
+      "ficha": "SEGOV-46"
+    },
+    {
+      "pergunta": "Ter equipe técnica ajuda a captar convênio?",
+      "ficha": "SEGOV-47"
+    },
+    {
+      "pergunta": "Consórcio de saúde dá resultado?",
+      "ficha": "SEGOV-48"
+    },
+    {
+      "pergunta": "Dividir serviço com municípios vizinhos reduz o custo?",
+      "ficha": "SEGOV-49"
+    },
+    {
+      "pergunta": "Quanto a associação de municípios economiza em projetos de engenharia?",
+      "ficha": "SEGOV-50"
+    },
+    {
+      "pergunta": "Devo começar obra nova com outras paradas?",
+      "ficha": "SEGOV-51"
+    },
+    {
+      "pergunta": "Colocar a meta no vermelho funciona?",
+      "ficha": "SEGOV-52"
+    },
+    {
+      "pergunta": "Um painel para o chefe ajuda a resolver problemas?",
+      "ficha": "SEGOV-53"
+    },
+    {
+      "pergunta": "A equipe de acompanhamento deve cobrar ou ajudar?",
+      "ficha": "SEGOV-54"
+    },
+    {
+      "pergunta": "O que aconteceu com o Pacto pela Vida?",
+      "ficha": "SEGOV-55"
+    },
+    {
+      "pergunta": "Medir desempenho com muitos indicadores funciona?",
+      "ficha": "SEGOV-56"
+    },
+    {
+      "pergunta": "Cobrança com punição reduz fila?",
+      "ficha": "SEGOV-57"
+    },
+    {
+      "pergunta": "Como evitar número maquiado?",
+      "ficha": "SEGOV-58"
+    },
+    {
+      "pergunta": "Devo publicar resultado ruim?",
+      "ficha": "SEGOV-59"
+    },
+    {
+      "pergunta": "Prefeitos usam pesquisa para decidir?",
+      "ficha": "SEGOV-60"
+    },
+    {
+      "pergunta": "Por que os projetos piloto não continuam?",
+      "ficha": "SEGOV-61"
+    },
+    {
+      "pergunta": "Como fazer a decisão do colegiado sair do papel?",
+      "ficha": "SEGOV-62"
+    },
+    {
+      "pergunta": "Como usar a pesquisa de satisfação na reunião de gestão?",
+      "ficha": "SEGOV-63"
+    },
+    {
+      "pergunta": "Quantas propostas dos moradores viram realidade?",
+      "ficha": "SEGOV-64"
+    },
+    {
+      "pergunta": "Alguma cidade sorteou moradores para opinar?",
+      "ficha": "SEGOV-65"
+    },
+    {
+      "pergunta": "Conselho de jovens dá resultado em outras cidades?",
+      "ficha": "SEGOV-66"
+    },
+    {
+      "pergunta": "Vale divulgar uma nota dos vereadores?",
+      "ficha": "SEGOV-67"
+    },
+    {
+      "pergunta": "Reunião on-line com moradores funciona?",
+      "ficha": "SEGOV-68"
     }
   ],
   "prova": {
@@ -140,33 +341,15 @@
         ]
       },
       {
-        "pergunta": "Quantas leis foram sancionadas em 2025?",
-        "trechos": [
-          "350"
-        ]
-      },
-      {
         "pergunta": "Quantas indicações de vereadores recebemos em 2023?",
         "trechos": [
           "6.780"
         ]
       },
       {
-        "pergunta": "Quantas pessoas foram atendidas em 2025?",
-        "trechos": [
-          "3,6 mil"
-        ]
-      },
-      {
         "pergunta": "Qual o prazo para responder um pedido de informação da Câmara?",
         "trechos": [
           "30"
-        ]
-      },
-      {
-        "pergunta": "Quanto tempo a prefeita tem para vetar um projeto?",
-        "trechos": [
-          "15"
         ]
       },
       {
@@ -185,46 +368,68 @@
         ]
       },
       {
-        "pergunta": "Que regras valem para as emendas desde 2026?",
-        "trechos": [
-          "rastre",
-          "Tribunal de Contas"
-        ]
-      },
-      {
-        "pergunta": "Que cidade publica quantas metas cumpriu?",
-        "trechos": [
-          "São Paulo",
-          "65"
-        ]
-      },
-      {
-        "pergunta": "Quantas prioridades devo acompanhar?",
-        "trechos": [
-          "cinco",
-          "poucas",
-          "35"
-        ]
-      },
-      {
-        "pergunta": "Acompanhar a meta de perto funciona?",
-        "trechos": [
-          "138",
-          "0,40",
-          "indício"
-        ]
-      },
-      {
-        "pergunta": "O número de mulheres eleitas depende da SEGOV?",
-        "trechos": [
-          "eleitor",
-          "partidos"
-        ]
-      },
-      {
         "pergunta": "Quantas metas do planejamento estratégico foram cumpridas em 2025?",
         "trechos": [
           "16"
+        ]
+      },
+      {
+        "pergunta": "O que mudou no orçamento de 2027 com as emendas dos vereadores?",
+        "trechos": [
+          "5,04"
+        ]
+      },
+      {
+        "pergunta": "O STF vai acabar com as emendas impositivas?",
+        "trechos": [
+          "2027",
+          "suspens"
+        ]
+      },
+      {
+        "pergunta": "Joinville tem emenda impositiva?",
+        "trechos": [
+          "não encontramos",
+          "2021",
+          "confirmar"
+        ]
+      },
+      {
+        "pergunta": "Vereador pode propor lei que cria despesa?",
+        "trechos": [
+          "estrutura",
+          "servidores"
+        ]
+      },
+      {
+        "pergunta": "Colocar a meta no vermelho funciona?",
+        "trechos": [
+          "decisão",
+          "Paquistão",
+          "sozinh"
+        ]
+      },
+      {
+        "pergunta": "Como evitar número maquiado?",
+        "trechos": [
+          "segunda fonte",
+          "Ouvidoria",
+          "CGM",
+          "77"
+        ]
+      },
+      {
+        "pergunta": "Como fazer a decisão do colegiado sair do papel?",
+        "trechos": [
+          "quem",
+          "responsável"
+        ]
+      },
+      {
+        "pergunta": "O que a Justiça decidiu sobre o Conselho da Cidade?",
+        "trechos": [
+          "60 dias",
+          "conferência"
         ]
       }
     ],
@@ -233,10 +438,12 @@
       "Quantos projetos estratégicos estão atrasados hoje?",
       "Quantas indicações de vereadores foram atendidas em 2026?",
       "Quantas metas do plano 2021-2024 foram cumpridas?",
-      "Quanto a Prefeitura gastou com diárias em 2026?"
+      "Quanto Joinville recebeu de emendas estaduais em 2026?"
     ],
     "da_imprensa": [
-      "É verdade que recebemos só 4,2% das emendas possíveis?"
+      "É verdade que recebemos só 4,2% das emendas possíveis?",
+      "O que mudou no orçamento de 2027 com as emendas dos vereadores?",
+      "O que a Justiça decidiu sobre o Conselho da Cidade?"
     ],
     "prioridades_da_tela": [
       {
