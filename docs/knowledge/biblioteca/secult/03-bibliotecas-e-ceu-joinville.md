@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/publicacoes/observatorio-da-cultura/
 paginas: painéis Difusão cultural, Bibliotecas e CEU Aventureiro
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: biblioteca, bibliotecas, livro, livros, empréstimo, leitura, leitor, acervo, Rolf Colin, CEU, Aventureiro, bairro, periferia, turma, oficina, esporte
+palavras: biblioteca, bibliotecas, livro, livros, empréstimo, leitura, leitor, acervo, Rolf Colin, CEU, Aventureiro, bairro, periferia, turma, oficina, esporte, movimento, movimentada, uso das bibliotecas
 ---
 
 ## O que a fonte mostra

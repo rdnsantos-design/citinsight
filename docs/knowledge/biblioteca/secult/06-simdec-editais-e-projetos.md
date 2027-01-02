@@ -24,6 +24,9 @@ palavras: SIMDEC, edital, editais, projeto, projetos, artista, artistas, produto
 ## Problemas já apontados
 - O Diagnóstico do Setor Cultural ([Univille, 2024](https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Diagnostico-do-Setor-Cultural-de-Joinville.pdf), páginas 87 a 92) mostra que não houve edital em 2017 e em 2020, que os resultados são pouco acompanhados e que a prestação de contas é um gargalo.
 
+## Nova lei
+- Uma lei de dezembro de 2026 mudou a divisão entre Fundo e Mecenato. Ver a ficha SECULT-20.
+
 ## Leitura para Joinville
 - O dinheiro voltou a crescer. Falta saber o que ele entrega: quantos projetos terminaram, quantas pessoas alcançaram e em que bairros.
 - Metas possíveis: edital todo ano em data fixa, prazo para analisar contas e público informado por projeto.
