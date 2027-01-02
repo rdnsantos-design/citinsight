@@ -62,6 +62,10 @@ export type AbaCidadao = (typeof ABAS_CIDADAO)[number];
 export const JORNADAS_COM_PAGINA = ['exame-de-laboratorio', 'abordagem-social'] as const;
 export type JornadaComPagina = (typeof JORNADAS_COM_PAGINA)[number];
 
+/** Entregas propostas em Oportunidades que têm material em página própria. */
+export const ENTREGAS_COM_PAGINA = ['orientar-na-entrada'] as const;
+export type EntregaComPagina = (typeof ENTREGAS_COM_PAGINA)[number];
+
 interface PastaNaRota {
   pasta?: string;
   /** Aba da página da Pasta. */
@@ -80,7 +84,15 @@ export type Rota =
   | { secao: 'benchmarking'; aba?: AbaComparar }
   | { secao: 'arrecadacao'; aba?: AbaArrecadacao; caso?: string }
   // `ficha` é um serviço da Carta sem estudo; `grupo` filtra o catálogo.
-  | { secao: 'cidadao'; servico?: ServicoCidadao; ficha?: string; aba?: AbaCidadao; grupo?: GrupoNaRota; jornada?: JornadaComPagina }
+  | {
+      secao: 'cidadao';
+      servico?: ServicoCidadao;
+      ficha?: string;
+      aba?: AbaCidadao;
+      grupo?: GrupoNaRota;
+      jornada?: JornadaComPagina;
+      entrega?: EntregaComPagina;
+    }
   | { secao: 'tecnico'; aba?: AbaTecnico }
   | { secao: 'desatualizados'; item?: string };
 
@@ -198,6 +210,10 @@ export function lerEndereco(endereco: string): Rota | null {
         const jornada = umDe(JORNADAS_COM_PAGINA, terceiro);
         return jornada ? { secao: 'cidadao', aba: 'jornadas', jornada } : null;
       }
+      if (segundo === 'oportunidades' && partes.length === 3) {
+        const entrega = umDe(ENTREGAS_COM_PAGINA, terceiro);
+        return entrega ? { secao: 'cidadao', aba: 'oportunidades', entrega } : null;
+      }
       if (segundo !== 'servicos') {
         const grupo = umDe(GRUPOS_OBSERVADOS, url.searchParams.get('grupo'));
         return segundo === 'catalogo' && partes.length === 2 && grupo
@@ -249,6 +265,7 @@ export function montarEndereco(rota: Rota): string {
       if (rota.servico ?? rota.ficha) return `${BASE.cidadao}/servicos/${rota.servico ?? rota.ficha}`;
       if (rota.aba === 'catalogo') return comBusca(`${BASE.cidadao}/catalogo`, 'grupo', rota.grupo);
       if (rota.jornada) return `${BASE.cidadao}/jornadas/${rota.jornada}`;
+      if (rota.entrega) return `${BASE.cidadao}/oportunidades/${rota.entrega}`;
       return rota.aba ? `${BASE.cidadao}/${rota.aba}` : BASE.cidadao;
     case 'colegiado':
     case 'banco':

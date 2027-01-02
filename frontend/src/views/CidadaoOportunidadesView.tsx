@@ -177,6 +177,11 @@ const CartaoDaEntrega: React.FC<{ e: Entrega; ordem: number }> = ({ e, ordem }) 
         Ver etapa por etapa
       </LinkInterno>
     )}
+    {e.material && (
+      <LinkInterno para={{ secao: 'cidadao', aba: 'oportunidades', entrega: e.material }} className={`${BOTAO} mt-2`}>
+        Ver o material em revisão
+      </LinkInterno>
+    )}
   </li>
 );
 
