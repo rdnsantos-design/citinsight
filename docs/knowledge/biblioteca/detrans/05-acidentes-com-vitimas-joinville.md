@@ -21,9 +21,11 @@ palavras: acidentes, feridos, vítimas, bombeiros, atropelamento, atropelado, qu
 - O registro nacional de acidentes (Renaest) traz 3.109,5 acidentes por 100 mil habitantes em Joinville em 2025. Inclui acidente sem vítima.
 
 ## Leitura para Joinville
-- Falta o número atual. É o primeiro dado a pedir à Pasta: acidentes com vítimas por mês, com rua, horário e tipo de veículo.
+- Em 2025, segundo a imprensa, os bombeiros voluntários fizeram 1.923 atendimentos de trânsito com ferido (ficha DETRANS-19, com as ruas). A contagem parece ser outra, e os dois não se comparam.
+- Falta a série oficial por mês, com rua, horário e tipo de veículo. É o primeiro dado a pedir à Pasta.
 
 ## Limites
-- Não foi localizado o total de acidentes com vítimas de 2024, 2025 e 2026.
+- Não foi localizado o total de 2024, 2025 e 2026 nesta mesma contagem.
+- Outra notícia da Prefeitura traz 236, 244 e 278 atropelamentos de 2021 a 2023 (ficha DETRANS-29). As fontes não explicam a diferença.
 - A fonte não explica o salto dos atropelamentos em 2023. Pode ser mudança no registro.
 - O Renaest não compara cidades, porque cada estado registra de um jeito. Também não se compara com o número dos bombeiros.

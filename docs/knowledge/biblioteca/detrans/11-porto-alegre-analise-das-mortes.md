@@ -31,9 +31,9 @@ palavras: outra cidade, exemplo, Porto Alegre, análise, comitê, investigar, ca
 - A análise usa dado de saúde e de polícia. Precisa de acordo entre os órgãos e de cuidado com dado pessoal.
 
 ## Leitura para Joinville
-- É a ação mais barata e a primeira: uma reunião mensal do DETRANS com Saúde, bombeiros e polícias para analisar cada morte e publicar o mapa.
+- Joinville criou um comitê parecido em abril de 2026, com reunião a cada dois meses (ficha DETRANS-18). O próximo passo é analisar cada morte, chamar bombeiros e polícias e publicar o mapa.
 
 ## Limites
 - O resultado é de dez meses e pequeno. A fonte não separa o efeito dos detectores.
 - As mortes de pedestres atingidos por motos subiram de 6 para 10 no período.
-- Não foi localizado se Joinville já tem um comitê assim. Confirmar com a Pasta.
+- Não foi localizado nenhum boletim do comitê de Joinville. Confirmar com a Pasta.

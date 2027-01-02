@@ -24,5 +24,6 @@ palavras: patinete, bicicleta elétrica, ciclomotor, cinquentinha, scooter, elé
 - É um risco novo e em alta. Vale acompanhar todo mês, separado das motos.
 
 ## Limites
+- Outra notícia, com contagem diferente, traz o horário dos acidentes e os recolhimentos (ficha DETRANS-35).
 - A alta pode vir também de mais equipamentos na rua ou de registro melhor. Não foi localizado quantos circulam na cidade.
 - A notícia não informa se houve mortes.

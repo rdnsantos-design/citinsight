@@ -27,6 +27,7 @@ palavras: radar, radares, lombada eletrônica, pardal, câmera, fiscalização, 
 - Os 50 meses do contrato assinado em junho de 2023 terminam por volta de agosto de 2027. A nova contratação precisa começar antes, para não repetir a parada de 2021.
 
 ## Limites
+- Pontos mudaram de lugar depois do contrato (ficha DETRANS-23), e o relatório oficial de 2024 traz outro total de infrações (ficha DETRANS-22).
 - O fim do contrato foi calculado pela data da notícia. A data exata e um possível aditivo precisam ser confirmados com a Pasta.
 - Número de multas mede fiscalização, e não segurança. Não serve de meta.
 - Os dois totais da imprensa usam contas diferentes e não se comparam.

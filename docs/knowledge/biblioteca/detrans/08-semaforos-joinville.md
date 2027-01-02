@@ -23,6 +23,6 @@ palavras: semáforo, sinaleiro, sinaleira, farol, semáforo inteligente, adaptat
 - Semáforo com tempo para pedestre perto de escola protege quem mais se fere quando é atropelado.
 
 ## Limites
-- Não foi localizado quantos dos 33 pontos estão funcionando.
+- Não foi localizado quantos dos 33 pontos estão funcionando. Em dezembro de 2025, eram dez instalados e cinco já ajustados, com melhora de 4% a 25% (ficha DETRANS-27).
 - A fonte não explica como mediu os 30% e não traz dado de acidentes.
 - Não há, nas fontes lidas, o tempo médio de viagem na cidade.
