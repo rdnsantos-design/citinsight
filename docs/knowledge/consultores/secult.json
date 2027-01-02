@@ -1,6 +1,8 @@
 {
   "notas": [
     "Consultor da SECULT (29/12/2026): 18 fichas, aguardando revisão humana, e três indicadores com meta possível: visitas aos museus (86.240 em 2025), ocupação da Casa da Cultura (49,31% em 2026) e ocupação dos hotéis (63,75% em 2025). Nenhum tem comparação entre cidades, então a Pasta segue sem cor.",
+    "Ampliação de 02/01/2027: fichas 19 a 74, aguardando revisão humana. 19 a 37 são de Joinville (muitas com número da imprensa, que a IA deve dizer), 38 a 41 de leis e controle, 42 a 52 do Brasil e 53 a 74 do mundo. Estudos lidos só pelo resumo trazem isso na própria ficha. Não mudam indicador, cor nem as cinco sugeridas de 2027.",
+    "A confirmar com a Pasta: número e texto da nova lei do SIMDEC (18/12/2026), orçamento completo da Cidadela e a decisão com prazo de novembro de 2029, data de reabertura da Estação da Memória, valor captado no Mecenato, custo do Natal, metas do contrato do Centreventos e se a conferência de cultura ocorreu em 2026.",
     "A cor continua \"sem número atual\" de propósito. O único dado que compara cidades é a Munic de 2021 (IPS, 9 pontos), congelada. A Munic de 2025 não tem bloco de cultura; o suplemento novo está em coleta em 2026, sem data de divulgação encontrada.",
     "Os três temas novos não têm nota de prioridade e não mudam as cinco sugeridas de 2027.",
     "Visitas aos museus: usar o Observatório do Turismo (sete lugares da Prefeitura). O Observatório da Cultura soma também o Instituto Juarez Machado e dá 87.314 em 2025.",
@@ -20,7 +22,9 @@
       "Observatório do Turismo 2026 (Joinville)",
       "Diagnóstico do Setor Cultural 2024 (Univille)",
       "Siconfi 2025",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "Imprensa local, nas fichas",
+      "Estudos e casos do Brasil e de outros países, nas fichas"
     ]
   },
   "busca": [
@@ -37,7 +41,63 @@
     { "pergunta": "Os hotéis estão cheios?", "ficha": "SECULT-11" },
     { "pergunta": "Que cidade leva curso de arte para os bairros?", "ficha": "SECULT-13" },
     { "pergunta": "Como outra cidade aumentou o público do museu?", "ficha": "SECULT-14" },
-    { "pergunta": "Aula de arte melhora a nota na escola?", "ficha": "SECULT-16" }
+    { "pergunta": "Aula de arte melhora a nota na escola?", "ficha": "SECULT-16" },
+    { "pergunta": "Quanto custa restaurar a Cidadela e qual é o prazo da Justiça?", "ficha": "SECULT-19" },
+    { "pergunta": "O que mudou com a nova lei do SIMDEC?", "ficha": "SECULT-20" },
+    { "pergunta": "Quantos projetos do Mecenato foram aprovados e quanto captaram?", "ficha": "SECULT-21" },
+    { "pergunta": "Quantos eventos o Centreventos recebeu?", "ficha": "SECULT-22" },
+    { "pergunta": "Quantas pessoas foram ao Natal de Joinville?", "ficha": "SECULT-23" },
+    { "pergunta": "Quanto o Festival de Dança movimenta na economia?", "ficha": "SECULT-24" },
+    { "pergunta": "O que a pesquisa de 2018 mostrou sobre as lojas no Festival de Dança?", "ficha": "SECULT-25" },
+    { "pergunta": "Quantos visitantes teve a Festa das Flores?", "ficha": "SECULT-26" },
+    { "pergunta": "Quanto gasta quem vem a evento em Joinville?", "ficha": "SECULT-27" },
+    { "pergunta": "Quem pagou o Museu da Dança?", "ficha": "SECULT-28" },
+    { "pergunta": "Quanto custou o anexo do Museu de Sambaqui?", "ficha": "SECULT-29" },
+    { "pergunta": "Quando a Estação da Memória vai reabrir?", "ficha": "SECULT-30" },
+    { "pergunta": "O dono de imóvel tombado paga IPTU?", "ficha": "SECULT-31" },
+    { "pergunta": "Há incentivo para reformar prédios antigos do Centro?", "ficha": "SECULT-32" },
+    { "pergunta": "O plano de ação da cultura foi aprovado no conselho?", "ficha": "SECULT-33" },
+    { "pergunta": "O aluno da Casa da Cultura perde a vaga por falta?", "ficha": "SECULT-34" },
+    { "pergunta": "O que o plano de turismo diz sobre as placas turísticas?", "ficha": "SECULT-35" },
+    { "pergunta": "Joinville está no Mapa do Turismo?", "ficha": "SECULT-36" },
+    { "pergunta": "Quem paga a Escola Bolshoi?", "ficha": "SECULT-37" },
+    { "pergunta": "Quantos municípios gastaram 60% da Aldir Blanc?", "ficha": "SECULT-38" },
+    { "pergunta": "Em quanto tempo a prestação de contas do artista deve ser analisada?", "ficha": "SECULT-39" },
+    { "pergunta": "O que o Supremo exige para contratar uma organização social?", "ficha": "SECULT-40" },
+    { "pergunta": "Qual é o risco de entregar um centro cultural a uma organização social em São Paulo?", "ficha": "SECULT-41" },
+    { "pergunta": "Como Blumenau usa a sobra da Oktoberfest?", "ficha": "SECULT-42" },
+    { "pergunta": "Como funciona o Natal Luz de Gramado?", "ficha": "SECULT-43" },
+    { "pergunta": "Como é o ônibus de turismo de Curitiba?", "ficha": "SECULT-44" },
+    { "pergunta": "Como Porto Alegre resolveu a Usina do Gasômetro?", "ficha": "SECULT-45" },
+    { "pergunta": "Que cidade conta os congressos e eventos que atrai?", "ficha": "SECULT-46" },
+    { "pergunta": "Como Pomerode aproveita as casas em enxaimel?", "ficha": "SECULT-47" },
+    { "pergunta": "Vale cobrar taxa de turista como Bombinhas?", "ficha": "SECULT-48" },
+    { "pergunta": "Cada real da Lei Rouanet traz quanto de volta?", "ficha": "SECULT-49" },
+    { "pergunta": "Santa Catarina tem muitos leitores de livros?", "ficha": "SECULT-50" },
+    { "pergunta": "Quantas visitas têm os museus do Brasil?", "ficha": "SECULT-51" },
+    { "pergunta": "Que biblioteca abre no domingo com atividades?", "ficha": "SECULT-52" },
+    { "pergunta": "Evento gera emprego e renda para a cidade, segundo os estudos?", "ficha": "SECULT-53" },
+    { "pergunta": "O que aconteceu com as Capitais Europeias da Cultura?", "ficha": "SECULT-54" },
+    { "pergunta": "O museu Guggenheim transformou Bilbao?", "ficha": "SECULT-55" },
+    { "pergunta": "Tombar um bairro histórico desvaloriza o imóvel?", "ficha": "SECULT-56" },
+    { "pergunta": "Investir em biblioteca melhora a leitura das crianças?", "ficha": "SECULT-57" },
+    { "pergunta": "Dá para abrir biblioteca à noite sem funcionário?", "ficha": "SECULT-58" },
+    { "pergunta": "Vale acabar com a multa por atraso na biblioteca?", "ficha": "SECULT-59" },
+    { "pergunta": "Dar livros para famílias com bebês funciona?", "ficha": "SECULT-60" },
+    { "pergunta": "O que Medellín fez com centros culturais nos bairros pobres?", "ficha": "SECULT-61" },
+    { "pergunta": "Orquestra melhora o comportamento das crianças?", "ficha": "SECULT-62" },
+    { "pergunta": "Levar alunos ao teatro traz resultado?", "ficha": "SECULT-63" },
+    { "pergunta": "Mandar mensagem reduz a desistência dos alunos do curso?", "ficha": "SECULT-64" },
+    { "pergunta": "Ter dia gratuito aumenta a visita ao museu?", "ficha": "SECULT-65" },
+    { "pergunta": "Como atrair jovens para o museu?", "ficha": "SECULT-66" },
+    { "pergunta": "Como é o vale cultura para jovens na França?", "ficha": "SECULT-67" },
+    { "pergunta": "A Irlanda paga renda básica para artistas?", "ficha": "SECULT-68" },
+    { "pergunta": "A Prefeitura pode completar a vaquinha de um projeto?", "ficha": "SECULT-69" },
+    { "pergunta": "Dança ajuda o idoso a cair menos?", "ficha": "SECULT-70" },
+    { "pergunta": "Ir ao museu faz bem para a saúde?", "ficha": "SECULT-71" },
+    { "pergunta": "Propaganda de turismo dá retorno?", "ficha": "SECULT-72" },
+    { "pergunta": "O Airbnb encarece o aluguel?", "ficha": "SECULT-73" },
+    { "pergunta": "Investir em turismo gera emprego?", "ficha": "SECULT-74" }
   ],
   "prova": {
     "com_resposta": [
@@ -54,17 +114,33 @@
       { "pergunta": "Que cidade aumentou o público de um museu e como?", "trechos": ["Campinas"] },
       { "pergunta": "Aula de arte aumenta a nota de matemática?", "trechos": ["não houve efeito", "matemática"] },
       { "pergunta": "Quem recebe mais projetos do SIMDEC, o centro ou os bairros?", "trechos": ["201"] },
-      { "pergunta": "O centro Compaz do Recife reduziu a violência?", "trechos": ["35%", "22%"] }
+      { "pergunta": "O centro Compaz do Recife reduziu a violência?", "trechos": ["35%", "22%"] },
+      { "pergunta": "Quanto custa restaurar a Cidadela e qual é o prazo da Justiça?", "trechos": ["70 milhões", "2029"] },
+      { "pergunta": "O que mudou com a nova lei do SIMDEC?", "trechos": ["35%"] },
+      { "pergunta": "Quanto o Festival de Dança movimenta na economia?", "trechos": ["130 milhões"] },
+      { "pergunta": "Quando a Estação da Memória vai reabrir?", "trechos": ["não", "Iphan"] },
+      { "pergunta": "Quantas pessoas foram ao Natal de Joinville?", "trechos": ["600 mil"] },
+      { "pergunta": "O aluno da Casa da Cultura perde a vaga por falta?", "trechos": ["25%", "75%"] },
+      { "pergunta": "Como Blumenau usa a sobra da Oktoberfest?", "trechos": ["48,8%"] },
+      { "pergunta": "Evento gera emprego e renda para a cidade, segundo os estudos?", "trechos": ["36", "zero"] },
+      { "pergunta": "Mandar mensagem reduz a desistência dos alunos do curso?", "trechos": ["36%"] },
+      { "pergunta": "O que Medellín fez com centros culturais nos bairros pobres?", "trechos": ["18"] }
     ],
     "sem_resposta": [
       "Quanto da Aldir Blanc já foi pago em Joinville?",
       "Quantas pessoas foram às visitas noturnas dos museus?",
       "Quantos imóveis tombados estão em risco de cair?",
-      "Quantas prestações de contas do SIMDEC estão atrasadas?"
+      "Quantas prestações de contas do SIMDEC estão atrasadas?",
+      "Quanto custou o Natal de Joinville?"
     ],
     "da_imprensa": [
       "Que cidade aumentou o público de um museu e como?",
-      "O centro Compaz do Recife reduziu a violência?"
+      "O centro Compaz do Recife reduziu a violência?",
+      "Quanto custa restaurar a Cidadela e qual é o prazo da Justiça?",
+      "O que mudou com a nova lei do SIMDEC?",
+      "Quanto o Festival de Dança movimenta na economia?",
+      "Quando a Estação da Memória vai reabrir?",
+      "Como Blumenau usa a sobra da Oktoberfest?"
     ],
     "prioridades_da_tela": [
       { "indicador": "Acesso à Cultura, Lazer e Esporte", "score": 53.7 }

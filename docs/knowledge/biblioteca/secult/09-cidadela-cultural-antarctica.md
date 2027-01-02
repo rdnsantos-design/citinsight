@@ -26,3 +26,4 @@ palavras: Cidadela, Antarctica, cervejaria, organização social, OS, gestão, c
 ## Limites
 - É um anúncio. Não há ainda organização escolhida, nem resultado.
 - O valor do repasse e as metas do contrato precisam ser lidos no edital e conferidos com a Pasta e a Procuradoria.
+- O repasse divulgado pela imprensa, o custo estimado da obra e o prazo da Justiça estão na ficha SECULT-19.
