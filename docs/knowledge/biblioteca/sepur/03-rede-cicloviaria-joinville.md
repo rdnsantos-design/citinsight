@@ -9,7 +9,7 @@ url: https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Joinville-Cidade
 paginas: p. 37, Tabela 3.9
 conferido_em: 2026-12-29
 situacao: aguardando_revisao
-palavras: bicicleta, bike, ciclovia, ciclofaixa, ciclorrota, rede, malha, quilômetros, extensão, pedalar, ciclista, quantos km, cresceu
+palavras: quantos km existem hoje, km de ciclovia, ciclovias existentes, bicicleta, bike, ciclovia, ciclofaixa, ciclorrota, rede, malha, quilômetros, extensão, pedalar, ciclista, quantos km, cresceu
 ---
 
 ## O que a fonte mostra
@@ -20,7 +20,7 @@ palavras: bicicleta, bike, ciclovia, ciclofaixa, ciclorrota, rede, malha, quilô
 ## Leitura para Joinville
 - O ritmo caiu: foram 41,43 km novos em 2022, 20,34 em 2023 e 7,21 em 2024.
 - Só 5% da rede é ciclovia separada dos carros. A meta pode olhar também a separação, e não só os quilômetros.
-- O Plano de Mobilidade previa 730 km até 2025 (ficha SEPUR-06). O Plano Viário de 2022 trabalha com cerca de 433 km no cenário final (ficha SEPUR-09).
+- O Plano de Mobilidade previa 730 km até 2025 (ficha SEPUR-06). O Plano Viário de 2022 trabalha com cerca de 433 km no cenário final (ficha SEPUR-09). O mapa oficial traz a rede ainda projetada (ficha SEPUR-35), e os acidentes de 2026 mostram onde começar (ficha SEPUR-34).
 
 ## Limites
 - O número oficial de 2025 e de 2026 não foi encontrado. Uma reportagem de estudantes fala em 285 km em outubro de 2026, sem dizer quem informou ([Primeira Pauta](https://primeirapauta.ielusc.br/index.php/2026/10/27/cidade-das-bicicletas-ainda-e-insegura-para-quem-pedala/)).

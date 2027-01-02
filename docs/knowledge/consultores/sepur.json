@@ -5,19 +5,25 @@
     "Área permeável (4º no CSC, dado de 2025) ficou fora dos indicadores de propósito: mede o município inteiro, com serra e mangue, e não o planejamento (ficha SEPUR-18).",
     "Os dados do Censo de 2022 (fichas SEPUR-04 e SEPUR-05) servem só de comparação na resposta da IA: a próxima medição só sai no novo Censo. As posições foram calculadas nas tabelas 6591, 10332 e 10333 do IBGE.",
     "A importância (IPA) não tem fonte, por isso a Pasta não está em `CONSULTORES_POR_PASTA`.",
-    "A pedir à Pasta: lista atual de praças com área, rede para bicicleta de 2025 e 2026, situação da revisão do Plano de Mobilidade, saldo e gastos do fundo, contrapartidas das operações urbanas e como foi feita a conta dos três meses."
+    "A pedir à Pasta: lista atual de praças com área, rede para bicicleta de 2025 e 2026, situação da revisão do Plano de Mobilidade, saldo do fundo e receita de 2026, contrapartidas das operações urbanas com valor e prazo, e como foi feita a conta dos três meses.",
+    "Biblioteca ampliada em 02/01/2027, de 19 para 68 fichas: 16 de Joinville, 13 do Brasil e 20 do mundo, aguardando revisão humana. Indicadores, cor da Pasta e sugestões da prefeita não mudaram.",
+    "Pontos a conferir: a receita do fundo em 2023 aparece com dois valores (R$ 8,77 milhões na planilha da Prefeitura e R$ 4,88 milhões no Portal da Transparência, ficha SEPUR-24); o Bairro a Bairro 2026 tem densidades que não fecham no Jardim Sofia e na área rural (ficha SEPUR-22); falta confirmar se os 341,56 km projetados são só o que falta (ficha SEPUR-35).",
+    "Não localizados: texto da Decisão 789/2025 do TCE-SC e plano de ação do Conselho da Cidade, texto final e número da lei da Viva Joinville, assinatura do contrato do Porto Cachoeira, custo de infraestrutura e serviços das áreas de expansão, saldo do fundo, valor e entrega das contrapartidas.",
+    "Ônibus, pavimentação e manutenção de praças são da SEINFRA; habitação, da SEHAB; drenagem urbana, da SEINFRA; fiscalização de trânsito, do DETRANS. As fichas apontam para essas Pastas e não repetem as delas."
   ],
   "contexto": {
     "nome": "Pesquisa e Planejamento Urbano",
     "ouvidoria_2025": "280 processos (0,37%); recorte por bairro: null.",
     "fepese": "0 perguntas diretas (sem painel de acompanhamento).",
     "rankings": "Sem posição atual que dependa da Pasta. Praças e parques (IPS 2026) usa dado de 2022 e está congelado; área permeável (CSC 2026) mede sobretudo serra e mangue.",
-    "prioridades": "Atualizar a lista de praças e parques, rever o Plano de Mobilidade, cujo prazo de dez anos terminou em março de 2025, retomar o ritmo da rede para bicicleta e manter em três meses a análise do estudo de vizinhança.",
+    "prioridades": "Atualizar a lista de praças e parques, rever o Plano de Mobilidade, cujo prazo de dez anos terminou em março de 2025, retomar o ritmo da rede para bicicleta e manter em três meses a análise do estudo de vizinhança. Publicar a conta do fundo e as contrapartidas das operações urbanas, e calcular o custo de atender as áreas de expansão antes de regulamentar as próximas.",
     "fontes": [
       "Joinville Cidade em Dados 2025",
+      "Joinville Bairro a Bairro 2026",
       "Censo 2022 (IBGE)",
       "Plano de Mobilidade e Plano Viário de Joinville",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "Tribunal de Contas de Santa Catarina (auditoria do Plano Diretor)"
     ]
   },
   "busca": [
@@ -80,6 +86,202 @@
     {
       "pergunta": "Quem cuida da licitação do ônibus?",
       "ficha": "SEPUR-19"
+    },
+    {
+      "pergunta": "Quanto cresceu o perímetro urbano?",
+      "ficha": "SEPUR-20"
+    },
+    {
+      "pergunta": "O que pode ser construído na Fazenda Pirabeiraba?",
+      "ficha": "SEPUR-21"
+    },
+    {
+      "pergunta": "Qual é o bairro com mais moradores por km²?",
+      "ficha": "SEPUR-22"
+    },
+    {
+      "pergunta": "Que bairros mais cresceram?",
+      "ficha": "SEPUR-23"
+    },
+    {
+      "pergunta": "O que o Tribunal de Contas disse do Plano Diretor?",
+      "ficha": "SEPUR-24"
+    },
+    {
+      "pergunta": "Quanto entrou no fundo da outorga em 2025?",
+      "ficha": "SEPUR-25"
+    },
+    {
+      "pergunta": "O que é a Viva Joinville?",
+      "ficha": "SEPUR-26"
+    },
+    {
+      "pergunta": "Quanto custa o Parque Porto Cachoeira?",
+      "ficha": "SEPUR-27"
+    },
+    {
+      "pergunta": "Como está o parque de Pirabeiraba?",
+      "ficha": "SEPUR-28"
+    },
+    {
+      "pergunta": "Qual a altura máxima dos prédios?",
+      "ficha": "SEPUR-29"
+    },
+    {
+      "pergunta": "Quem paga IPTU progressivo?",
+      "ficha": "SEPUR-30"
+    },
+    {
+      "pergunta": "Que obras as operações urbanas prometeram?",
+      "ficha": "SEPUR-31"
+    },
+    {
+      "pergunta": "Quando o trem sai do centro?",
+      "ficha": "SEPUR-32"
+    },
+    {
+      "pergunta": "A Almirante Jaceguay vai ser duplicada?",
+      "ficha": "SEPUR-33"
+    },
+    {
+      "pergunta": "Onde há mais acidentes com ciclistas?",
+      "ficha": "SEPUR-34"
+    },
+    {
+      "pergunta": "Quantos km de ciclovia ainda estão no projeto?",
+      "ficha": "SEPUR-35"
+    },
+    {
+      "pergunta": "Morar perto da ciclovia faz pedalar mais?",
+      "ficha": "SEPUR-36"
+    },
+    {
+      "pergunta": "Como medir se a ciclovia tirou gente do carro?",
+      "ficha": "SEPUR-37"
+    },
+    {
+      "pergunta": "Que cidade tem regra para gastar o dinheiro da outorga?",
+      "ficha": "SEPUR-38"
+    },
+    {
+      "pergunta": "Como funciona o leilão de CEPAC em Curitiba?",
+      "ficha": "SEPUR-39"
+    },
+    {
+      "pergunta": "Que operação urbana deu errado?",
+      "ficha": "SEPUR-40"
+    },
+    {
+      "pergunta": "Que cidade levou moradores de volta ao centro?",
+      "ficha": "SEPUR-41"
+    },
+    {
+      "pergunta": "Vale a pena dar subsídio para reforma de prédio no centro?",
+      "ficha": "SEPUR-42"
+    },
+    {
+      "pergunta": "As cidades brasileiras crescem para cima ou para os lados?",
+      "ficha": "SEPUR-43"
+    },
+    {
+      "pergunta": "Como fazer espaço para criança brincar gastando pouco?",
+      "ficha": "SEPUR-44"
+    },
+    {
+      "pergunta": "As medidas do estudo de vizinhança são fiscalizadas?",
+      "ficha": "SEPUR-45"
+    },
+    {
+      "pergunta": "É preciso exigir vaga de garagem?",
+      "ficha": "SEPUR-46"
+    },
+    {
+      "pergunta": "O que Florianópolis mudou no plano diretor?",
+      "ficha": "SEPUR-47"
+    },
+    {
+      "pergunta": "Bicicleta compartilhada funciona?",
+      "ficha": "SEPUR-48"
+    },
+    {
+      "pergunta": "Quanto custa atender um bairro longe?",
+      "ficha": "SEPUR-49"
+    },
+    {
+      "pergunta": "Como os donos de terreno podem ajudar a abrir ruas na área nova?",
+      "ficha": "SEPUR-50"
+    },
+    {
+      "pergunta": "Como reservar avenidas antes de a cidade crescer?",
+      "ficha": "SEPUR-51"
+    },
+    {
+      "pergunta": "Adensar a cidade vale a pena?",
+      "ficha": "SEPUR-52"
+    },
+    {
+      "pergunta": "Como aprovar projetos mais rápido?",
+      "ficha": "SEPUR-53"
+    },
+    {
+      "pergunta": "Quem participa das audiências públicas?",
+      "ficha": "SEPUR-54"
+    },
+    {
+      "pergunta": "Dá para cobrar contribuição de melhoria?",
+      "ficha": "SEPUR-55"
+    },
+    {
+      "pergunta": "Quantas viagens são de bicicleta em Paris?",
+      "ficha": "SEPUR-56"
+    },
+    {
+      "pergunta": "Ciclovia prejudica o comércio?",
+      "ficha": "SEPUR-57"
+    },
+    {
+      "pergunta": "O que são as superquadras de Barcelona?",
+      "ficha": "SEPUR-58"
+    },
+    {
+      "pergunta": "Como tirar o trânsito de passagem das ruas do bairro?",
+      "ficha": "SEPUR-59"
+    },
+    {
+      "pergunta": "Como tirar carros do centro sem fazer obra?",
+      "ficha": "SEPUR-60"
+    },
+    {
+      "pergunta": "Que cidade deu prioridade a quem anda a pé?",
+      "ficha": "SEPUR-61"
+    },
+    {
+      "pergunta": "Dá para testar uma praça antes de fazer a obra?",
+      "ficha": "SEPUR-62"
+    },
+    {
+      "pergunta": "Vale a pena fechar avenida no domingo para lazer?",
+      "ficha": "SEPUR-63"
+    },
+    {
+      "pergunta": "Fechar a rua da escola na entrada funciona?",
+      "ficha": "SEPUR-64"
+    },
+    {
+      "pergunta": "Como escolher que praças reformar primeiro?",
+      "ficha": "SEPUR-65"
+    },
+    {
+      "pergunta": "Parque novo encarece o aluguel?",
+      "ficha": "SEPUR-66"
+    },
+    {
+      "pergunta": "O que acontece se acabar a vaga obrigatória?",
+      "ficha": "SEPUR-67"
+    },
+    {
+      "pergunta": "Qual é a distância recomendada até uma área verde?",
+      "ficha": "SEPUR-68"
     }
   ],
   "prova": {
@@ -184,15 +386,124 @@
         "trechos": [
           "início de 2027"
         ]
+      },
+      {
+        "pergunta": "Quanto a área urbana de Joinville aumentou?",
+        "trechos": [
+          "52%",
+          "88%"
+        ]
+      },
+      {
+        "pergunta": "Qual é o bairro mais adensado?",
+        "trechos": [
+          "Jardim Iririú"
+        ]
+      },
+      {
+        "pergunta": "O que o Tribunal de Contas achou do acompanhamento do Plano Diretor?",
+        "trechos": [
+          "8.770",
+          "8,77",
+          "4.880",
+          "4,88"
+        ]
+      },
+      {
+        "pergunta": "Quanto o fundo da outorga recebeu em 2025 e em que gastou?",
+        "trechos": [
+          "7,4"
+        ]
+      },
+      {
+        "pergunta": "A Viva Joinville já é lei? O que ela dá a quem reforma prédio?",
+        "trechos": [
+          "IPTU"
+        ]
+      },
+      {
+        "pergunta": "Quanto vai custar a próxima parte do Parque Porto Cachoeira?",
+        "trechos": [
+          "52,5"
+        ]
+      },
+      {
+        "pergunta": "Quantos imóveis pagam IPTU progressivo em 2026?",
+        "trechos": [
+          "119"
+        ]
+      },
+      {
+        "pergunta": "Onde acontecem mais acidentes com ciclistas?",
+        "trechos": [
+          "Albano Schmidt",
+          "Aventureiro"
+        ]
+      },
+      {
+        "pergunta": "Quando sai o contorno ferroviário?",
+        "trechos": [
+          "2011",
+          "766",
+          "sem"
+        ]
+      },
+      {
+        "pergunta": "Quanto custa atender um bairro espalhado, comparado com um denso?",
+        "trechos": [
+          "Halifax"
+        ]
+      },
+      {
+        "pergunta": "Que cuidado o caso do Porto Maravilha ensina?",
+        "trechos": [
+          "10%",
+          "FGTS",
+          "contrapartida"
+        ]
+      },
+      {
+        "pergunta": "Quantas moradias ficaram prontas no Centro do Rio?",
+        "trechos": [
+          "1.891"
+        ]
+      },
+      {
+        "pergunta": "A ciclovia prejudica as lojas?",
+        "trechos": [
+          "Toronto"
+        ]
+      },
+      {
+        "pergunta": "Quem fala nas audiências públicas representa a cidade?",
+        "trechos": [
+          "Boston"
+        ]
+      },
+      {
+        "pergunta": "Como escolher quais praças reformar primeiro?",
+        "trechos": [
+          "Nova York"
+        ]
+      },
+      {
+        "pergunta": "Parque novo pode expulsar morador pelo aluguel?",
+        "trechos": [
+          "Chicago"
+        ]
       }
     ],
     "sem_resposta": [
       "Qual bairro tem menos praças por morador?",
-      "Quanto dinheiro há no fundo de desenvolvimento sustentável?",
+      "Qual é o saldo hoje do fundo de desenvolvimento sustentável?",
       "Quantos quilômetros de ciclovia foram feitos em 2026?",
-      "Quantas viagens de bicicleta a cidade tem hoje por dia?"
+      "Quantas viagens de bicicleta a cidade tem hoje por dia?",
+      "Quanto vai custar levar rua e esgoto para as novas áreas de expansão?"
     ],
-    "da_imprensa": [],
+    "da_imprensa": [
+      "Quanto o fundo da outorga recebeu em 2025 e em que gastou?",
+      "Quantos imóveis pagam IPTU progressivo em 2026?"
+    ],
     "prioridades_da_tela": [
       {
         "indicador": "Áreas permeáveis e drenantes",

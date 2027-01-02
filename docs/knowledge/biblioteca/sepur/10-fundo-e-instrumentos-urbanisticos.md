@@ -19,9 +19,10 @@ palavras: dinheiro, verba, recurso, fundo, outorga onerosa, construir mais, cont
 
 ## Leitura para Joinville
 - A SEPUR tem um caminho próprio para financiar praças, sem depender só do orçamento geral.
-- Uma boa pergunta para a Pasta: quanto entrou no fundo em 2025 e em 2026, e em que foi gasto?
+- Em 2025 entraram R$ 7,4 milhões, segundo a imprensa (ficha SEPUR-25). Falta saber o saldo e quanto entrou em 2026.
+- O Tribunal de Contas achou falhas no acompanhamento do fundo (ficha SEPUR-24).
 
 ## Limites
-- O saldo e os gastos do fundo não foram encontrados.
+- O saldo do fundo e a prestação de contas oficial não foram encontrados.
 - O texto lido vai até setembro de 2024. A [página de instrumentos urbanísticos](https://www.joinville.sc.gov.br/publicacoes/instrumentos-urbanisticos/) traz decretos novos de 2026, que mudam regras de cálculo.
 - É um resumo. Uso do dinheiro depende do conselho do fundo e da Procuradoria.
