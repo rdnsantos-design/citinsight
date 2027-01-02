@@ -1,26 +1,33 @@
 {
   "notas": [
-    "Consultor da SESPORTE (29/12/2026): 19 fichas, aguardando revisão humana, e três indicadores com meta possível: vagas ocupadas na Iniciação Esportiva (71,2% em junho de 2026), vagas ocupadas nas aulas para adultos (50% em março de 2026) e inscritos nos jogos da terceira idade (877 em 2026). Nenhum tem comparação entre cidades, então a Pasta segue sem cor.",
+    "Consultor da SESPORTE (29/12/2026): fichas 1 a 19, aguardando revisão humana, e três indicadores com meta possível: vagas ocupadas na Iniciação Esportiva (71,2% em junho de 2026), vagas ocupadas nas aulas para adultos (50% em março de 2026) e inscritos nos jogos da terceira idade (877 em 2026). Nenhum tem comparação entre cidades, então a Pasta segue sem cor.",
+    "Biblioteca ampliada em 02/01/2027: de 19 para 83 fichas, todas aguardando revisão humana. As 20 a 38 trazem Joinville; 39 a 55, outras cidades e o Brasil; 56 a 83, outros países. Lidas só no resumo: 61, 68 e 80; em parte: 51, 54 e 55. Resultado nulo, fraco ou contrário entrou de propósito: 45, 57, 60, 61, 62, 65, 74 e 79. As 57 e 58 discordam sobre vale-esporte, e as duas dizem isso. Indicadores, cor e as cinco sugeridas de 2027 não mudam.",
+    "Achado de 02/01/2027: segundo a imprensa, o pagamento mensal do novo ginásio parte de R$ 1,2 milhão, e vence quem pedir menos (20). A conta de R$ 14,4 milhões por ano é nossa. Conferir nos documentos da consulta pública.",
+    "Não localizados na ampliação: situação do centro esportivo do Morro do Meio, reforma do Ivo Varella, conselho de esporte depois de 2017, número de moradores nos eventos abertos, meninas por turma, entidades cadastradas e posição nos Joguinhos de 2026. A PeNSE de 2024 saiu, mas os números de atividade física não puderam ser lidos.",
+    "Lei 15.032/2024 (53): a PGM precisa dizer se alcança a bolsa, as parcerias e os núcleos da Prefeitura. Não afirmar descumprimento.",
+    "Prova da ampliação com a IA (02/01/2027): só 12 perguntas novas, para poupar o limite de chamadas. Passaram 11. Em 'Como atrair mais meninas para o esporte?', a resposta estava certa, mas abriu citando o IPS de 2021 sem necessidade.",
     "As duas porcentagens são conta nossa com números arredondados de notícias da Prefeitura. Trocar pelo dado do sistema de inscrições assim que a Pasta enviar.",
     "Os três temas novos não têm nota de prioridade e não mudam as cinco sugeridas de 2027.",
     "Não viram meta: gasto por habitante (Siconfi, 13º entre 33), título em competição e participantes do Jeville (2 mil em 2026 contra mais de 5 mil em 2024, contas talvez diferentes).",
     "A obesidade (IPS) é da SES; a SESPORTE é corresponsável e não deve ser cobrada por ela.",
     "Sem fonte para a matriz de importância (IPA): a SESPORTE não está em `CONSULTORES_POR_PASTA`.",
     "Não lidos: o edital das bolsas (sei.joinville.sc.gov.br) e o portal sesporte.joinville.sc.gov.br, bloqueados no ambiente. O portal lista as turmas e pode mostrar as vagas de cada uma.",
-    "A pedir à Pasta: vagas, alunos, presença e fila por modalidade e bairro; total final do Jeville de 2024 a 2026; valor total das bolsas; colocação no Jasc de 2026; lista e estado das instalações; pagamento anual previsto do novo ginásio; situação do conselho, do fundo e do plano de esporte; entrega do gramado da Arena."
+    "A pedir à Pasta: vagas, alunos, presença e fila por modalidade e bairro; total final do Jeville de 2024 a 2026; valor total das bolsas; colocação no Jasc de 2026; lista e estado das instalações; alunos por sexo e idade; fase do Morro do Meio e da reforma do Ivo Varella; entidades cadastradas e quais pararam; situação do conselho, do fundo e do plano de esporte; entrega do gramado da Arena."
   ],
   "contexto": {
     "nome": "Esportes",
     "ouvidoria_2025": "180 processos (0,24%); recorte por bairro: null.",
     "fepese": null,
     "rankings": "Sem posição atual entre cidades em esporte. O IPS Brasil 2026 traz 9 pontos em Acesso à Cultura, Lazer e Esporte, com dado de 2021, que está congelado.",
-    "prioridades": "Encher as vagas gratuitas que hoje sobram, para crianças e para adultos, antes de abrir outras; manter o paradesporto e a base; decidir o novo ginásio sabendo quanto a Prefeitura pagará por ano.",
+    "prioridades": "Encher as vagas gratuitas que hoje sobram, para crianças e para adultos, antes de abrir outras; manter o paradesporto e a base; decidir o novo ginásio sabendo o pagamento mensal da Prefeitura e as horas abertas à comunidade.",
     "fontes": [
       "Notícias e publicações da Prefeitura de Joinville 2023 a 2026",
       "Siconfi 2025",
       "IPS Brasil 2026",
       "Vigitel 2006-2024 (Ministério da Saúde)",
-      "Ouvidoria 2025 (Joinville)"
+      "Ouvidoria 2025 (Joinville)",
+      "Estudos nacionais e internacionais sobre esporte, 2007 a 2024",
+      "Imprensa de 2022 a 2026"
     ]
   },
   "busca": [
@@ -91,6 +98,262 @@
     {
       "pergunta": "O que a Lei Geral do Esporte exige do município?",
       "ficha": "SESPORTE-18"
+    },
+    {
+      "pergunta": "Quanto a Prefeitura vai pagar por mês pelo novo ginásio?",
+      "ficha": "SESPORTE-20"
+    },
+    {
+      "pergunta": "Quem paga os estudos da concessão da Arena?",
+      "ficha": "SESPORTE-21"
+    },
+    {
+      "pergunta": "Como está o centro esportivo do Morro do Meio?",
+      "ficha": "SESPORTE-22"
+    },
+    {
+      "pergunta": "O Ivo Varella tem goteira?",
+      "ficha": "SESPORTE-23"
+    },
+    {
+      "pergunta": "Como inscrevo meu filho e como ele perde a vaga?",
+      "ficha": "SESPORTE-24"
+    },
+    {
+      "pergunta": "Quanto ganha um atleta com bolsa da Prefeitura?",
+      "ficha": "SESPORTE-25"
+    },
+    {
+      "pergunta": "Quantos times jogam o Copão?",
+      "ficha": "SESPORTE-26"
+    },
+    {
+      "pergunta": "Como foi o JASTI em Joinville?",
+      "ficha": "SESPORTE-27"
+    },
+    {
+      "pergunta": "Quantas escolas receberam o festival paradesportivo?",
+      "ficha": "SESPORTE-28"
+    },
+    {
+      "pergunta": "Quantas medalhas ganhamos no Parajesc?",
+      "ficha": "SESPORTE-29"
+    },
+    {
+      "pergunta": "Quem venceu os Joguinhos Abertos de 2026?",
+      "ficha": "SESPORTE-30"
+    },
+    {
+      "pergunta": "A Prefeitura apoia projeto social de esporte?",
+      "ficha": "SESPORTE-31"
+    },
+    {
+      "pergunta": "Como uma empresa pode patrocinar um projeto de esporte?",
+      "ficha": "SESPORTE-32"
+    },
+    {
+      "pergunta": "Quanto custa uma quadra coberta?",
+      "ficha": "SESPORTE-33"
+    },
+    {
+      "pergunta": "Joinville tem conselho municipal de esporte?",
+      "ficha": "SESPORTE-34"
+    },
+    {
+      "pergunta": "O que tem de lazer para as crianças nas férias?",
+      "ficha": "SESPORTE-35"
+    },
+    {
+      "pergunta": "Onde dá para caminhar no Paranaguamirim?",
+      "ficha": "SESPORTE-36"
+    },
+    {
+      "pergunta": "O que é o Pernas Solidárias?",
+      "ficha": "SESPORTE-37"
+    },
+    {
+      "pergunta": "Sediar evento esportivo traz dinheiro para a cidade?",
+      "ficha": "SESPORTE-38"
+    },
+    {
+      "pergunta": "Como usar a lei de incentivo ao esporte?",
+      "ficha": "SESPORTE-39"
+    },
+    {
+      "pergunta": "Outra cidade usa IPTU para financiar esporte?",
+      "ficha": "SESPORTE-40"
+    },
+    {
+      "pergunta": "Como outra cidade escolhe os atletas da base?",
+      "ficha": "SESPORTE-41"
+    },
+    {
+      "pergunta": "O que Florianópolis faz no esporte?",
+      "ficha": "SESPORTE-42"
+    },
+    {
+      "pergunta": "Dá para usar os clubes da cidade para dar aula de graça?",
+      "ficha": "SESPORTE-43"
+    },
+    {
+      "pergunta": "A concessão de estádio pode dar errado?",
+      "ficha": "SESPORTE-44"
+    },
+    {
+      "pergunta": "O Estado pode repassar dinheiro para quem investe em esporte?",
+      "ficha": "SESPORTE-45"
+    },
+    {
+      "pergunta": "Por que as pessoas não fazem esporte?",
+      "ficha": "SESPORTE-46"
+    },
+    {
+      "pergunta": "Os adolescentes estão mais parados?",
+      "ficha": "SESPORTE-47"
+    },
+    {
+      "pergunta": "Aula de ginástica pública reduz mortes?",
+      "ficha": "SESPORTE-48"
+    },
+    {
+      "pergunta": "A bolsa atleta costuma atrasar?",
+      "ficha": "SESPORTE-49"
+    },
+    {
+      "pergunta": "O que impede a pessoa com deficiência de fazer esporte?",
+      "ficha": "SESPORTE-50"
+    },
+    {
+      "pergunta": "Como provar quantos alunos foram atendidos?",
+      "ficha": "SESPORTE-51"
+    },
+    {
+      "pergunta": "Como funciona o fundo de esporte de Curitiba?",
+      "ficha": "SESPORTE-52"
+    },
+    {
+      "pergunta": "O que a lei exige contra abuso no esporte infantil?",
+      "ficha": "SESPORTE-53"
+    },
+    {
+      "pergunta": "Vale a pena fechar uma rua para lazer no domingo?",
+      "ficha": "SESPORTE-54"
+    },
+    {
+      "pergunta": "As outras cidades têm uma Pasta só para o esporte?",
+      "ficha": "SESPORTE-55"
+    },
+    {
+      "pergunta": "Aula de graça faz as pessoas se exercitarem mais?",
+      "ficha": "SESPORTE-56"
+    },
+    {
+      "pergunta": "Dar um vale para a criança entrar no clube funciona?",
+      "ficha": "SESPORTE-57"
+    },
+    {
+      "pergunta": "O vale-esporte da Austrália deu certo?",
+      "ficha": "SESPORTE-58"
+    },
+    {
+      "pergunta": "O esporte ajuda a afastar os jovens das drogas?",
+      "ficha": "SESPORTE-59"
+    },
+    {
+      "pergunta": "Corrida gratuita toda semana no parque melhora a vida?",
+      "ficha": "SESPORTE-60"
+    },
+    {
+      "pergunta": "Um ginásio novo movimenta a economia?",
+      "ficha": "SESPORTE-61"
+    },
+    {
+      "pergunta": "Receber uma competição faz mais gente praticar esporte?",
+      "ficha": "SESPORTE-62"
+    },
+    {
+      "pergunta": "Treinar os professores diminui a desistência das crianças?",
+      "ficha": "SESPORTE-63"
+    },
+    {
+      "pergunta": "Como evitar que as crianças se machuquem no futebol?",
+      "ficha": "SESPORTE-64"
+    },
+    {
+      "pergunta": "Os aparelhos de ginástica da praça funcionam?",
+      "ficha": "SESPORTE-65"
+    },
+    {
+      "pergunta": "O esporte tira o jovem da violência?",
+      "ficha": "SESPORTE-66"
+    },
+    {
+      "pergunta": "É comum criança sofrer violência no esporte?",
+      "ficha": "SESPORTE-67"
+    },
+    {
+      "pergunta": "A seleção de talentos é justa com quem nasce no fim do ano?",
+      "ficha": "SESPORTE-68"
+    },
+    {
+      "pergunta": "O gramado sintético esquenta ou machuca mais?",
+      "ficha": "SESPORTE-69"
+    },
+    {
+      "pergunta": "Aula de dança no parque atrai mulheres?",
+      "ficha": "SESPORTE-70"
+    },
+    {
+      "pergunta": "Que cidade mostra as metas do esporte para a população?",
+      "ficha": "SESPORTE-71"
+    },
+    {
+      "pergunta": "Como fazer as crianças se mexerem mais na escola?",
+      "ficha": "SESPORTE-72"
+    },
+    {
+      "pergunta": "Grupo de caminhada faz bem para a saúde?",
+      "ficha": "SESPORTE-73"
+    },
+    {
+      "pergunta": "O posto de saúde deve encaminhar o paciente para a aula?",
+      "ficha": "SESPORTE-74"
+    },
+    {
+      "pergunta": "Abrir a quadra da escola no fim de semana funciona?",
+      "ficha": "SESPORTE-75"
+    },
+    {
+      "pergunta": "Como atrair homens para as aulas?",
+      "ficha": "SESPORTE-76"
+    },
+    {
+      "pergunta": "Criança deve treinar um esporte só?",
+      "ficha": "SESPORTE-77"
+    },
+    {
+      "pergunta": "Aula de natação evita afogamento?",
+      "ficha": "SESPORTE-78"
+    },
+    {
+      "pergunta": "Como atrair mais meninas para o esporte?",
+      "ficha": "SESPORTE-79"
+    },
+    {
+      "pergunta": "O esporte na escola muda o futuro das meninas?",
+      "ficha": "SESPORTE-80"
+    },
+    {
+      "pergunta": "Com que idade a criança deve começar a competir?",
+      "ficha": "SESPORTE-81"
+    },
+    {
+      "pergunta": "Quanto cada real investido em esporte devolve?",
+      "ficha": "SESPORTE-82"
+    },
+    {
+      "pergunta": "Exercício ajuda contra a depressão?",
+      "ficha": "SESPORTE-83"
     }
   ],
   "prova": {
@@ -190,17 +453,90 @@
           "diversão",
           "cobrança"
         ]
+      },
+      {
+        "pergunta": "Quanto a Prefeitura vai pagar por ano pelo novo ginásio?",
+        "trechos": [
+          "14,4",
+          "1,2 milhão"
+        ]
+      },
+      {
+        "pergunta": "O Ivo Varella tem goteira?",
+        "trechos": [
+          "goteira"
+        ]
+      },
+      {
+        "pergunta": "Quantos times jogam o Copão?",
+        "trechos": [
+          "65"
+        ]
+      },
+      {
+        "pergunta": "O que o edital da bolsa usa para definir o valor?",
+        "trechos": [
+          "resultado",
+          "2.265,78"
+        ]
+      },
+      {
+        "pergunta": "Dar um vale para a criança entrar no clube funciona?",
+        "trechos": [
+          "Saxônia",
+          "Alemanha"
+        ]
+      },
+      {
+        "pergunta": "Um ginásio novo movimenta a economia?",
+        "trechos": [
+          "limitado",
+          "fraco",
+          "130"
+        ]
+      },
+      {
+        "pergunta": "Por que as pessoas não fazem esporte?",
+        "trechos": [
+          "tempo",
+          "51,6"
+        ]
+      },
+      {
+        "pergunta": "Como atrair mais meninas para o esporte?",
+        "trechos": [
+          "ouvir",
+          "experiment",
+          "acolhedor"
+        ]
+      },
+      {
+        "pergunta": "O que a lei exige contra abuso no esporte infantil?",
+        "trechos": [
+          "compromisso",
+          "15.032"
+        ]
+      },
+      {
+        "pergunta": "Abrir a quadra da escola no fim de semana funciona?",
+        "trechos": [
+          "16 vezes",
+          "84%"
+        ]
       }
     ],
     "sem_resposta": [
       "Quantas pessoas estão na fila de espera das aulas de esporte?",
-      "Quanto a Prefeitura vai pagar por ano pelo novo ginásio?",
       "Em que lugar Joinville ficou no Jasc de 2026?",
-      "Quantos ginásios da Prefeitura precisam de reforma?"
+      "Quantos ginásios da Prefeitura precisam de reforma?",
+      "Quantas meninas treinam na Iniciação Esportiva?",
+      "Quando fica pronto o centro esportivo do Morro do Meio?"
     ],
     "da_imprensa": [
       "O gramado da Arena já foi entregue?",
-      "Que cidade mantém as turmas de esporte cheias?"
+      "Que cidade mantém as turmas de esporte cheias?",
+      "Quanto a Prefeitura vai pagar por ano pelo novo ginásio?",
+      "O Ivo Varella tem goteira?"
     ],
     "prioridades_da_tela": [
       {

@@ -23,4 +23,4 @@ palavras: lei, norma, regra, obrigação, Lei Geral do Esporte, plano municipal,
 
 ## Limites
 - É um resumo. O artigo 43 foi vetado e depois restaurado: a Procuradoria deve confirmar o texto em vigor.
-- Não confirmamos se Joinville tem conselho, fundo e plano de esporte em dia. Pendente de resposta da Pasta.
+- Não confirmamos se Joinville tem conselho, fundo e plano de esporte em dia. Em 2018, a Prefeitura não registrava conselho (ficha SESPORTE-34). Pendente de resposta da Pasta.
