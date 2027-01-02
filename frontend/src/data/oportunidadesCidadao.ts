@@ -1,4 +1,4 @@
-import type { JornadaComPagina, ServicoCidadao } from '../navegacao/rotas';
+import type { EntregaComPagina, JornadaComPagina, ServicoCidadao } from '../navegacao/rotas';
 import dados from './oportunidadesCidadao.json';
 import { FONTES, NUMEROS } from './servicosObservadosDetalhe';
 
@@ -38,6 +38,8 @@ export interface Entrega {
   ponto: string;
   medidas: string[];
   jornada?: JornadaComPagina;
+  /** Página com o material preparado para revisão. */
+  material?: EntregaComPagina;
 }
 
 export interface NumeroDaOportunidade {

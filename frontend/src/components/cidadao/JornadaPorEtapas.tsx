@@ -128,7 +128,7 @@ export const CuidadosDaConta: React.FC<{ regras: string[] }> = ({ regras }) => (
   </Secao>
 );
 
-const ListaDePerguntas: React.FC<{ perguntas: Pergunta[] }> = ({ perguntas }) => (
+export const ListaDePerguntas: React.FC<{ perguntas: Pergunta[] }> = ({ perguntas }) => (
   <ul className="divide-y divide-slate-100">
     {perguntas.map((p) => (
       <li key={p.id} className="py-2.5 text-sm">

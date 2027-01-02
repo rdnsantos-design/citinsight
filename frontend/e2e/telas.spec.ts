@@ -56,6 +56,7 @@ const TELAS = [
   '/cidadao/catalogo',
   '/cidadao/catalogo?grupo=todos',
   '/cidadao/oportunidades',
+  '/cidadao/oportunidades/orientar-na-entrada',
   '/cidadao/jornadas',
   '/cidadao/jornadas/exame-de-laboratorio',
   '/cidadao/jornadas/abordagem-social',
