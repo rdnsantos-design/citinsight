@@ -21,7 +21,8 @@ palavras: operação urbana consorciada, OUC, parceria, construtora, Cidade das 
 ## Leitura para Joinville
 - O que falta mostrar é o resultado: obras públicas entregues, valor e prazo de cada operação.
 - Uma lista pública de contrapartidas, com situação e data, é uma entrega simples e útil para a prefeita.
+- A lei da Viva Joinville foi assinada em dezembro de 2026 (ficha SEPUR-26). O que cada operação prometeu está na ficha SEPUR-31.
 
 ## Limites
 - A fonte é a própria Prefeitura. Prêmio não é resultado medido.
-- O valor e o andamento das contrapartidas não foram encontrados. A lei da Viva Joinville não aparecia na página consultada.
+- O valor e o andamento das contrapartidas não foram encontrados. O texto final da lei da Viva Joinville não foi localizado.

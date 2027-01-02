@@ -24,8 +24,8 @@ palavras: lei, obrigação, plano diretor, estatuto da cidade, revisão, dez ano
 - O art. 132 manda publicar a lista de indicadores, o método e a frequência de divulgação.
 
 ## Leitura para Joinville
-- O plano já pede os indicadores. Definir e publicar os primeiros é entrega da própria SEPUR.
+- O plano já pede os indicadores. Definir e publicar os primeiros é entrega da própria SEPUR. O Tribunal de Contas apontou falhas nesse acompanhamento (ficha SEPUR-24).
 
 ## Limites
 - É um resumo. Decisão sobre uso do solo ou do dinheiro depende da Procuradoria.
-- Entendimento do Tribunal de Contas de Santa Catarina: pendente de pesquisa.
+- O entendimento do Tribunal de Contas de Santa Catarina sobre cada instrumento segue pendente de pesquisa. A auditoria do Plano Diretor está na ficha SEPUR-24.

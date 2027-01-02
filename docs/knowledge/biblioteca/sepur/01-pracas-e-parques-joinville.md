@@ -21,7 +21,8 @@ palavras: praça, praças, parque, parques, área de lazer, quantas, quantidade,
 ## Leitura para Joinville
 - Não há número oficial atual de praças nem da área delas. Por isso a Pasta segue sem número neste assunto.
 - O primeiro passo é barato: refazer a lista de 2013, com área, situação e equipamentos de cada espaço, e publicar todo ano. Serve de primeira meta.
-- Com a lista pronta, dá para ver que bairros têm menos área de lazer por morador.
+- Com a lista pronta, dá para ver que bairros têm menos área de lazer por morador. A população e a densidade de cada bairro já existem (ficha SEPUR-22).
+- Parques em obra ou licitação: Porto Cachoeira (ficha SEPUR-27) e 25 de Julho (ficha SEPUR-28).
 
 ## Limites
 - O inventário não conta canteiros nem rotatórias.
