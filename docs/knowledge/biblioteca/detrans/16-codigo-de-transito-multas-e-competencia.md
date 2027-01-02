@@ -24,4 +24,4 @@ palavras: lei, obrigação, competência, responsabilidade, multa, dinheiro das 
 
 ## Limites
 - É um resumo. Decisão sobre gasto ou contrato depende da Procuradoria e do controle interno.
-- Entendimento do Tribunal de Contas de Santa Catarina sobre o uso das multas: pendente de pesquisa.
+- Exemplos do que o Tribunal de Contas de Santa Catarina recusou estão na ficha DETRANS-53.

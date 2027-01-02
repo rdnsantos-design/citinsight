@@ -26,5 +26,6 @@ palavras: faixa azul, moto, motociclista, corredor, faixa exclusiva, São Paulo,
 - Não há segurança para copiar agora. Se a ideia aparecer, exigir teste pequeno, com medição antes e depois e comparação com ruas parecidas.
 
 ## Limites
+- A autorização federal de São Paulo venceu em março de 2026 (ficha DETRANS-49).
 - O estudo aceitou margem de erro maior que a usual (confiança de 85%).
 - A queda do Infosiga compara só dois anos e não iguala as vias com e sem a faixa.

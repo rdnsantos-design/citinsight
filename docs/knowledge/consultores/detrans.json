@@ -1,22 +1,33 @@
 {
   "notas": [
-    "Consultor do DETRANS (29/12/2026): 17 fichas, aguardando revisão humana, e dois indicadores: mortes no trânsito por 100 mil habitantes (11,44 em 2025, 14ª de 33), que entra no semáforo, e motociclistas mortos (35 em 2025), sem comparação entre cidades.",
+    "Consultor do DETRANS: 76 fichas, aguardando revisão humana (17 de 29/12/2026 e 59 de 02/01/2027), e dois indicadores, que não mudaram: mortes no trânsito por 100 mil habitantes (11,44 em 2025, 14ª de 33), que entra no semáforo, e motociclistas mortos (35 em 2025), sem comparação entre cidades.",
     "Três contagens diferentes, que não se misturam: 76 mortes de moradores (DataSUS), 73 mortes ocorridas na cidade (DataSUS) e 72 informadas pelo DETRANS, todas de 2025.",
     "O 4º lugar do CLP em internações por acidente ficou fora dos indicadores de propósito: só 7,1% das internações por causas externas em Joinville são registradas como trânsito, contra 22,4% na cidade do meio (ficha DETRANS-07).",
     "A importância (IPA) não tem fonte, por isso a Pasta não está em `CONSULTORES_POR_PASTA`.",
-    "A pedir à Pasta: acidentes com vítimas de 2024 a 2026, mortes por rua e horário, pontos dos radares, destino do dinheiro das multas e fim do contrato dos radares."
+    "A pedir à Pasta: boletins do comitê de mortes, mortes por rua e horário, acidentes com vítimas de 2024 a 2026 na mesma contagem, pontos atuais dos radares e seus levantamentos técnicos, resultado do levantamento de velocidade de 2022, destino do dinheiro das multas, fim do contrato dos radares e testes de álcool por ano.",
+    "Ampliação de 02/01/2027: fichas 18 a 76, sendo 19 de Joinville, 19 do Brasil e de Santa Catarina e 21 do mundo. Cor, indicadores e sugeridas de 2027 não mudam.",
+    "Corrigidas as fichas 05, 06, 08, 11, 14, 16 e 17, que diziam faltar o que agora foi achado: comitê de mortes (Decreto 71.995/2026), ruas com mais acidentes em 2025 e o Tribunal de Contas sobre as multas.",
+    "Acidentes atendidos pelos bombeiros têm três contagens que não batem: 3.913 em 2022 (Prefeitura, ficha 05), 1.923 em 2025 (imprensa, ficha 19) e os totais por rua de 2023 e 2024 (Cidade em Dados, ficha 20). Não montar série com elas.",
+    "Infrações também: 377.137 pelos equipamentos em 2024 (relatório oficial, ficha 22) e 201.966 em 2025 (imprensa, ficha 06). Não dizer que as multas caíram.",
+    "Resultados sem efeito ou incertos ficaram de propósito, para a IA não prometer: cursos para motoristas (66), pilotagem (67), ensino de crianças (68), ciclofaixa pintada (72) e Vida no Trânsito (39).",
+    "Lidos só por resumo ou notícia, e a ficha diz: 39, 41, 43, 44, 49, 50, 60, 66, 67, 73 e as demais revisões Cochrane.",
+    "Não localizados: ruas com mais mortes, boletim do comitê, levantamento de velocidade de 2022, total de testes de álcool por ano, acidentes antes e depois do binário e dos semáforos, uso de capacete, decisão do Supremo no plenário sobre moto por aplicativo.",
+    "Prova com a IA em 02/01/2027, só 12 perguntas novas: 11 certas na primeira vez. A dos acidentes de 2025 não achava a ficha 19; corrigidas as palavras da ficha 19 e o texto da 05, passou."
   ],
   "contexto": {
     "nome": "Departamento de Trânsito",
     "ouvidoria_2025": "4.280 processos (5,71%); 653 reclamações de sinalização/placas e 672 denúncias de infração de trânsito; 20 elogios (1,50%); recorte por bairro: null.",
     "fepese": "Acompanhamento vinculado aos indicadores de segurança viária e mortalidade no trânsito (IPS/CSC).",
     "rankings": "CSC 2026: 14ª menor taxa de mortes no trânsito entre 33 cidades do mesmo porte (11,44 por 100 mil habitantes, dado de 2025).",
-    "prioridades": "Reduzir as mortes no trânsito, sobretudo de motociclistas, e saber em que ruas elas acontecem.",
+    "prioridades": "Reduzir as mortes no trânsito, sobretudo de motociclistas, e saber em que ruas elas acontecem. O comitê criado em abril de 2026 é o caminho para isso; não foi encontrado boletim dele.",
     "fontes": [
       "Ouvidoria 2025 (Joinville)",
       "IPS Brasil 2026",
       "CSC 2026",
-      "DataSUS (SIM) 2025"
+      "DataSUS (SIM) 2025",
+      "Decreto municipal 71.995/2026",
+      "Joinville Cidade em Dados 2025",
+      "Relatório de Transparência 2024"
     ]
   },
   "busca": [
@@ -59,6 +70,242 @@
     {
       "pergunta": "Existe uma meta nacional de mortes?",
       "ficha": "DETRANS-15"
+    },
+    {
+      "pergunta": "Joinville tem comitê para analisar as mortes no trânsito?",
+      "ficha": "DETRANS-18"
+    },
+    {
+      "pergunta": "Qual é a rua com mais acidentes em Joinville?",
+      "ficha": "DETRANS-19"
+    },
+    {
+      "pergunta": "Quantas batidas entre carro e moto acontecem por ano?",
+      "ficha": "DETRANS-20"
+    },
+    {
+      "pergunta": "Quantas motos existem em Joinville?",
+      "ficha": "DETRANS-21"
+    },
+    {
+      "pergunta": "Quantos flagrantes de radar acima de 80 km/h?",
+      "ficha": "DETRANS-22"
+    },
+    {
+      "pergunta": "Por que os radares mudaram de endereço?",
+      "ficha": "DETRANS-23"
+    },
+    {
+      "pergunta": "Quantos agentes de trânsito temos?",
+      "ficha": "DETRANS-24"
+    },
+    {
+      "pergunta": "Como foi a última blitz de bafômetro?",
+      "ficha": "DETRANS-25"
+    },
+    {
+      "pergunta": "O binário da Procópio Gomes funcionou?",
+      "ficha": "DETRANS-26"
+    },
+    {
+      "pergunta": "Quanto o semáforo inteligente melhorou em cada cruzamento?",
+      "ficha": "DETRANS-27"
+    },
+    {
+      "pergunta": "Tem semáforo com som para cegos?",
+      "ficha": "DETRANS-28"
+    },
+    {
+      "pergunta": "Os atropelamentos aumentaram?",
+      "ficha": "DETRANS-29"
+    },
+    {
+      "pergunta": "O que a Eptran faz nas escolas?",
+      "ficha": "DETRANS-30"
+    },
+    {
+      "pergunta": "Quanto vai custar o estacionamento rotativo?",
+      "ficha": "DETRANS-31"
+    },
+    {
+      "pergunta": "Quantas pessoas pedem lombada?",
+      "ficha": "DETRANS-32"
+    },
+    {
+      "pergunta": "Como fiscalizam caminhão com excesso de peso?",
+      "ficha": "DETRANS-33"
+    },
+    {
+      "pergunta": "Como reclamar de moto com escapamento barulhento?",
+      "ficha": "DETRANS-34"
+    },
+    {
+      "pergunta": "Em que horário acontecem os acidentes de ciclomotor?",
+      "ficha": "DETRANS-35"
+    },
+    {
+      "pergunta": "Dá para liberar o corredor de ônibus para moto?",
+      "ficha": "DETRANS-36"
+    },
+    {
+      "pergunta": "O que Campinas fez para reduzir as mortes?",
+      "ficha": "DETRANS-37"
+    },
+    {
+      "pergunta": "Como Curitiba reduziu as mortes no trânsito?",
+      "ficha": "DETRANS-38"
+    },
+    {
+      "pergunta": "O programa Vida no Trânsito funciona?",
+      "ficha": "DETRANS-39"
+    },
+    {
+      "pergunta": "O que acontece quando a cidade fica sem radar?",
+      "ficha": "DETRANS-40"
+    },
+    {
+      "pergunta": "Baixar o limite de velocidade vale a pena?",
+      "ficha": "DETRANS-41"
+    },
+    {
+      "pergunta": "A Lei Seca diminuiu as mortes em Santa Catarina?",
+      "ficha": "DETRANS-42"
+    },
+    {
+      "pergunta": "As mortes de moto estão crescendo no Brasil todo?",
+      "ficha": "DETRANS-43"
+    },
+    {
+      "pergunta": "Quanto custa um acidente de moto para o SUS?",
+      "ficha": "DETRANS-44"
+    },
+    {
+      "pergunta": "Os entregadores de aplicativo se acidentam mais?",
+      "ficha": "DETRANS-45"
+    },
+    {
+      "pergunta": "Como Brasília conseguiu que os carros parem na faixa?",
+      "ficha": "DETRANS-46"
+    },
+    {
+      "pergunta": "Por que os números de mortes no trânsito não batem entre si?",
+      "ficha": "DETRANS-47"
+    },
+    {
+      "pergunta": "As cidades do interior estão piores que as capitais no trânsito?",
+      "ficha": "DETRANS-48"
+    },
+    {
+      "pergunta": "Joinville pode pintar faixa azul para motos?",
+      "ficha": "DETRANS-49"
+    },
+    {
+      "pergunta": "Joinville pode proibir moto por aplicativo?",
+      "ficha": "DETRANS-50"
+    },
+    {
+      "pergunta": "O que a lei exige para instalar um radar?",
+      "ficha": "DETRANS-51"
+    },
+    {
+      "pergunta": "Onde pode fazer faixa elevada?",
+      "ficha": "DETRANS-52"
+    },
+    {
+      "pergunta": "O Tribunal de Contas aceita pagar obra com dinheiro de multa?",
+      "ficha": "DETRANS-53"
+    },
+    {
+      "pergunta": "Que limite de velocidade usar em rua de bairro e em avenida?",
+      "ficha": "DETRANS-54"
+    },
+    {
+      "pergunta": "Quanto tempo a mais leva com o limite de 50 km/h?",
+      "ficha": "DETRANS-55"
+    },
+    {
+      "pergunta": "Bogotá reduziu mortes com limite de velocidade?",
+      "ficha": "DETRANS-56"
+    },
+    {
+      "pergunta": "Alguma cidade conseguiu zerar as mortes no trânsito?",
+      "ficha": "DETRANS-57"
+    },
+    {
+      "pergunta": "Zona 30 reduz acidentes?",
+      "ficha": "DETRANS-58"
+    },
+    {
+      "pergunta": "O que aconteceu no País de Gales com o limite menor?",
+      "ficha": "DETRANS-59"
+    },
+    {
+      "pergunta": "Como ajustar o semáforo para proteger o pedestre?",
+      "ficha": "DETRANS-60"
+    },
+    {
+      "pergunta": "Vale pôr radar na porta da escola?",
+      "ficha": "DETRANS-61"
+    },
+    {
+      "pergunta": "Carro parado na esquina é perigoso?",
+      "ficha": "DETRANS-62"
+    },
+    {
+      "pergunta": "Como o rotativo pode melhorar o trânsito do Centro?",
+      "ficha": "DETRANS-63"
+    },
+    {
+      "pergunta": "Vale comprar mais semáforo inteligente ou reprogramar os atuais?",
+      "ficha": "DETRANS-64"
+    },
+    {
+      "pergunta": "Câmera que multa avanço de sinal reduz acidente?",
+      "ficha": "DETRANS-65"
+    },
+    {
+      "pergunta": "Palestra e curso reduzem acidentes?",
+      "ficha": "DETRANS-66"
+    },
+    {
+      "pergunta": "Curso de pilotagem reduz acidente de moto?",
+      "ficha": "DETRANS-67"
+    },
+    {
+      "pergunta": "Ensinar criança a atravessar a rua evita atropelamento?",
+      "ficha": "DETRANS-68"
+    },
+    {
+      "pergunta": "Blitz de bafômetro reduz mortes?",
+      "ficha": "DETRANS-69"
+    },
+    {
+      "pergunta": "Lombada funciona para reduzir acidente?",
+      "ficha": "DETRANS-70"
+    },
+    {
+      "pergunta": "Iluminar a rua reduz acidente?",
+      "ficha": "DETRANS-71"
+    },
+    {
+      "pergunta": "Ciclofaixa pintada protege o ciclista?",
+      "ficha": "DETRANS-72"
+    },
+    {
+      "pergunta": "Rotatória é mais segura que cruzamento?",
+      "ficha": "DETRANS-73"
+    },
+    {
+      "pergunta": "Tirar faixa de carro da avenida reduz acidente?",
+      "ficha": "DETRANS-74"
+    },
+    {
+      "pergunta": "Fiscalizar capacete reduz morte de motociclista?",
+      "ficha": "DETRANS-75"
+    },
+    {
+      "pergunta": "Que regra pôr para patinete alugado?",
+      "ficha": "DETRANS-76"
     }
   ],
   "comparacoes": {
@@ -165,16 +412,87 @@
         "trechos": [
           "105"
         ]
+      },
+      {
+        "pergunta": "Quantos acidentes com vítimas tivemos em 2025?",
+        "trechos": [
+          "1.923"
+        ]
+      },
+      {
+        "pergunta": "Quantos agentes de trânsito temos?",
+        "trechos": [
+          "64"
+        ]
+      },
+      {
+        "pergunta": "Joinville tem comitê para analisar as mortes no trânsito?",
+        "trechos": [
+          "abril",
+          "71.995",
+          "dois meses"
+        ]
+      },
+      {
+        "pergunta": "Em que ruas acontecem mais acidentes?",
+        "trechos": [
+          "Monsenhor Gercino"
+        ]
+      },
+      {
+        "pergunta": "Palestra e curso reduzem acidentes?",
+        "trechos": [
+          "Cochrane",
+          "não reduz",
+          "2%"
+        ]
+      },
+      {
+        "pergunta": "Quanto tempo a mais leva com o limite de 50 km/h?",
+        "trechos": [
+          "6 segundos",
+          "4,72"
+        ]
+      },
+      {
+        "pergunta": "Joinville pode proibir moto por aplicativo?",
+        "trechos": [
+          "Supremo",
+          "STF"
+        ]
+      },
+      {
+        "pergunta": "Posso pagar obra de rua com dinheiro de multa?",
+        "trechos": [
+          "Tribunal",
+          "sinalização"
+        ]
+      },
+      {
+        "pergunta": "Como ajustar o semáforo para proteger o pedestre?",
+        "trechos": [
+          "33%"
+        ]
+      },
+      {
+        "pergunta": "Vale comprar mais semáforo inteligente ou reprogramar os atuais?",
+        "trechos": [
+          "3%",
+          "25%"
+        ]
       }
     ],
     "sem_resposta": [
       "Qual rua de Joinville tem mais mortes no trânsito?",
-      "Quantos acidentes com vítimas tivemos em 2025?",
       "Quanto tempo o motorista perde no congestionamento em Joinville?",
-      "Quantos agentes de trânsito temos?"
+      "Quantos motoristas foram pegos bêbados em 2025?",
+      "Quantas mortes o comitê já analisou?"
     ],
     "da_imprensa": [
-      "Os acidentes com patinete e bicicleta elétrica aumentaram?"
+      "Os acidentes com patinete e bicicleta elétrica aumentaram?",
+      "Quantos acidentes com vítimas tivemos em 2025?",
+      "Em que ruas acontecem mais acidentes?",
+      "Joinville pode proibir moto por aplicativo?"
     ],
     "prioridades_da_tela": [
       {
