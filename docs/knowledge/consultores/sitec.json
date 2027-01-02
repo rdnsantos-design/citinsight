@@ -1,6 +1,9 @@
 {
   "notas": [
     "Consultor da SITEC (29/12/2026): 14 fichas em `biblioteca/sitec/` e três metas possíveis com a IA: nota em governança de tecnologia (i-GovTI), uso do Joinville Fácil e área sem sinal de celular. As três ficam fora do semáforo de propósito: a primeira tem nota em só 16 das 33 cidades do porte, a segunda não tem comparação e a terceira depende das operadoras (Regra de Ouro 3).",
+    "Ampliação de 02/01/2027: fichas 15 a 82, aguardando revisão humana. 15 a 28 são de Joinville e da região, 29 a 36 de leis, controle e pesquisas nacionais, 37 a 51 de casos do Brasil e 52 a 82 do mundo. Estudos lidos só pelo resumo ou pela imprensa trazem isso na própria ficha. Não mudam indicador, cor nem as cinco sugeridas de 2027. A ficha 08 foi corrigida: o pregão das câmeras foi anulado em outubro de 2026.",
+    "A confirmar com a Pasta: resultado do pregão de antivírus 092/2026 e dos tablets 076/2026, contratos saídos das duas consultas de inovação, testes feitos no sandbox (Lei Complementar 661/2023, texto final não lido), servidores capacitados em IA, contas com segunda confirmação de senha, onde ficam as cópias de segurança e adesão à Rede GOV.BR. Resposta sobre segurança fica fora do repositório, que é público.",
+    "Teste com a IA em 02/01/2027: 12 perguntas novas, com o `governanca_ti` que o site envia. Onze saíram certas e a do tempo de recuperação do Rio saiu errada; a ficha 40 foi reescrita e a resposta ficou certa.",
     "Os pontos do i-GovTI saem dos arquivos `respostas_iegm_<ano>_TCESC_i-Gov TI_nota.zip` do IRB, conferidos em 29/12/2026. O arquivo de Santa Catarina de 2025 segue vazio: quando sair, atualizar o indicador e a ficha SITEC-09.",
     "A área sem sinal fica sem `medicao` em `implantacao/2027/sitec.json` de propósito: com ela, o tema (nota 58,7) entraria entre as cinco sugestões da prefeita no lugar da fila de creche, e quem resolve é a operadora. A prefeita ainda pode escolhê-lo.",
     "A estrutura publicada no site da Prefeitura não tem uma Pasta SITEC: a tecnologia aparece na SAP, e a inovação, na SDE. Confirmar com o responsável pelo projeto quem responde por estas metas.",
@@ -16,7 +19,9 @@
       "CLP 2026",
       "IEGM/TCE-SC",
       "Joinville 360 (FEPESE)",
-      "Consultor IPA SITEC"
+      "Consultor IPA SITEC",
+      "Imprensa, nas fichas",
+      "Estudos e casos do Brasil e de outros países, nas fichas"
     ]
   },
   "busca": [
@@ -51,6 +56,278 @@
     {
       "pergunta": "Como fazer o morador usar mais o aplicativo?",
       "ficha": "SITEC-13"
+    },
+    {
+      "pergunta": "O servidor pode usar o ChatGPT?",
+      "ficha": "SITEC-15"
+    },
+    {
+      "pergunta": "O que fazer se vazarem dados pessoais?",
+      "ficha": "SITEC-16"
+    },
+    {
+      "pergunta": "Quanto custa o antivírus da Prefeitura?",
+      "ficha": "SITEC-17"
+    },
+    {
+      "pergunta": "Joinville gasta muito com tecnologia?",
+      "ficha": "SITEC-18"
+    },
+    {
+      "pergunta": "Temos mão de obra de TI em Joinville?",
+      "ficha": "SITEC-19"
+    },
+    {
+      "pergunta": "A internet fixa e a fibra são boas em Joinville?",
+      "ficha": "SITEC-20"
+    },
+    {
+      "pergunta": "Quantas propostas teve a segunda consulta de inovação?",
+      "ficha": "SITEC-21"
+    },
+    {
+      "pergunta": "Joinville tem sandbox para startup?",
+      "ficha": "SITEC-22"
+    },
+    {
+      "pergunta": "O que ficou digital em 2024, como o ITBI?",
+      "ficha": "SITEC-23"
+    },
+    {
+      "pergunta": "O que é o SIMGeo?",
+      "ficha": "SITEC-24"
+    },
+    {
+      "pergunta": "Quantos pedidos de informação caem no formulário errado?",
+      "ficha": "SITEC-25"
+    },
+    {
+      "pergunta": "Quantos processos de autosserviço digital foram entregues?",
+      "ficha": "SITEC-26"
+    },
+    {
+      "pergunta": "Os tablets funcionam na área rural?",
+      "ficha": "SITEC-27"
+    },
+    {
+      "pergunta": "Houve golpe na conta bancária de prefeitura da região?",
+      "ficha": "SITEC-28"
+    },
+    {
+      "pergunta": "Como contratar startup com contrato de teste?",
+      "ficha": "SITEC-29"
+    },
+    {
+      "pergunta": "Já existe lei de inteligência artificial no Brasil?",
+      "ficha": "SITEC-30"
+    },
+    {
+      "pergunta": "O que o ECA Digital exige da cidade?",
+      "ficha": "SITEC-31"
+    },
+    {
+      "pergunta": "A ANPD já puniu alguma prefeitura?",
+      "ficha": "SITEC-32"
+    },
+    {
+      "pergunta": "O que o TCU achou da segurança cibernética dos órgãos?",
+      "ficha": "SITEC-33"
+    },
+    {
+      "pergunta": "Uma pessoa cega consegue usar os sites públicos?",
+      "ficha": "SITEC-34"
+    },
+    {
+      "pergunta": "Quantas prefeituras usam IA?",
+      "ficha": "SITEC-35"
+    },
+    {
+      "pergunta": "O que ganhamos com a Rede GOV.BR?",
+      "ficha": "SITEC-36"
+    },
+    {
+      "pergunta": "Como reduzir faltas em consultas com IA?",
+      "ficha": "SITEC-37"
+    },
+    {
+      "pergunta": "Que cidade contratou startups por desafio e quantos testes deram certo?",
+      "ficha": "SITEC-38"
+    },
+    {
+      "pergunta": "Lembrete por WhatsApp reduz falta?",
+      "ficha": "SITEC-39"
+    },
+    {
+      "pergunta": "Quanto tempo o Rio levou para recuperar os sistemas do ataque?",
+      "ficha": "SITEC-40"
+    },
+    {
+      "pergunta": "Um servidor de dentro pode causar o ataque?",
+      "ficha": "SITEC-41"
+    },
+    {
+      "pergunta": "A nuvem ajudou na enchente do Rio Grande do Sul?",
+      "ficha": "SITEC-42"
+    },
+    {
+      "pergunta": "Qual plano de emergência salvou os sistemas em Porto Alegre?",
+      "ficha": "SITEC-43"
+    },
+    {
+      "pergunta": "Florianópolis tem assistente virtual?",
+      "ficha": "SITEC-44"
+    },
+    {
+      "pergunta": "Quanto Curitiba economizou com serviços digitais?",
+      "ficha": "SITEC-45"
+    },
+    {
+      "pergunta": "Como é o edital do SandboxCWB de Curitiba?",
+      "ficha": "SITEC-46"
+    },
+    {
+      "pergunta": "Vale a pena ter rede própria de fibra nos prédios públicos?",
+      "ficha": "SITEC-47"
+    },
+    {
+      "pergunta": "Dá para ter wifi grátis na praça?",
+      "ficha": "SITEC-48"
+    },
+    {
+      "pergunta": "Idoso usa serviço digital?",
+      "ficha": "SITEC-49"
+    },
+    {
+      "pergunta": "Que cidade dá curso de celular para idoso?",
+      "ficha": "SITEC-50"
+    },
+    {
+      "pergunta": "Como está Santa Catarina no índice da Anatel?",
+      "ficha": "SITEC-51"
+    },
+    {
+      "pergunta": "Quantos minutos por dia a IA poupa no Reino Unido?",
+      "ficha": "SITEC-52"
+    },
+    {
+      "pergunta": "A IA aumenta mesmo a produtividade ou inventou respostas?",
+      "ficha": "SITEC-53"
+    },
+    {
+      "pergunta": "Como foi o piloto de IA na Pensilvânia?",
+      "ficha": "SITEC-54"
+    },
+    {
+      "pergunta": "IA ajuda mais o atendente novato?",
+      "ficha": "SITEC-55"
+    },
+    {
+      "pergunta": "Treinamento contra e-mail falso funciona?",
+      "ficha": "SITEC-56"
+    },
+    {
+      "pergunta": "A autenticação em duas etapas evita invasão?",
+      "ficha": "SITEC-57"
+    },
+    {
+      "pergunta": "Quanto custou o ataque em Baltimore sem backup?",
+      "ficha": "SITEC-58"
+    },
+    {
+      "pergunta": "O que aconteceu com os dados de Hackney em Londres?",
+      "ficha": "SITEC-59"
+    },
+    {
+      "pergunta": "O seguro cobre ataque hacker?",
+      "ficha": "SITEC-60"
+    },
+    {
+      "pergunta": "O que o incêndio na Coreia ensina sobre cópia de dados?",
+      "ficha": "SITEC-61"
+    },
+    {
+      "pergunta": "O que deu errado na troca do sistema financeiro de Birmingham?",
+      "ficha": "SITEC-62"
+    },
+    {
+      "pergunta": "O que deu errado na folha de pagamento de Queensland?",
+      "ficha": "SITEC-63"
+    },
+    {
+      "pergunta": "Por que projeto de TI estoura o orçamento?",
+      "ficha": "SITEC-64"
+    },
+    {
+      "pergunta": "Por que a identidade digital britânica fracassou?",
+      "ficha": "SITEC-65"
+    },
+    {
+      "pergunta": "Podemos mandar só carta digital ao morador?",
+      "ficha": "SITEC-66"
+    },
+    {
+      "pergunta": "Como fazer os sistemas conversarem e não pedir comprovante de novo?",
+      "ficha": "SITEC-67"
+    },
+    {
+      "pergunta": "Quanto a Ucrânia economizou com o aplicativo Diia?",
+      "ficha": "SITEC-68"
+    },
+    {
+      "pergunta": "Quantas pessoas desistem do serviço pela internet?",
+      "ficha": "SITEC-69"
+    },
+    {
+      "pergunta": "O robô Boti de Buenos Aires deu certo?",
+      "ficha": "SITEC-70"
+    },
+    {
+      "pergunta": "A IA pode apontar fraude na assistência social?",
+      "ficha": "SITEC-71"
+    },
+    {
+      "pergunta": "Devemos publicar a lista de algoritmos da Prefeitura?",
+      "ficha": "SITEC-72"
+    },
+    {
+      "pergunta": "Por que San Diego desligou as câmeras dos postes?",
+      "ficha": "SITEC-73"
+    },
+    {
+      "pergunta": "O que aconteceu com o bairro inteligente de Toronto?",
+      "ficha": "SITEC-74"
+    },
+    {
+      "pergunta": "Totem de internet pago com publicidade dá certo?",
+      "ficha": "SITEC-75"
+    },
+    {
+      "pergunta": "Rede municipal de fibra gera emprego?",
+      "ficha": "SITEC-76"
+    },
+    {
+      "pergunta": "Subsídio para antena em área sem sinal funciona?",
+      "ficha": "SITEC-77"
+    },
+    {
+      "pergunta": "Vale abrir os dados do ônibus?",
+      "ficha": "SITEC-78"
+    },
+    {
+      "pergunta": "Bairro que reclama menos tem menos problema?",
+      "ficha": "SITEC-79"
+    },
+    {
+      "pergunta": "Vale trocar para software livre?",
+      "ficha": "SITEC-80"
+    },
+    {
+      "pergunta": "O que houve com as cidades inteligentes da Índia?",
+      "ficha": "SITEC-81"
+    },
+    {
+      "pergunta": "Como ensinar idoso a usar a internet?",
+      "ficha": "SITEC-82"
     }
   ],
   "prova": {
@@ -147,17 +424,96 @@
         "trechos": [
           "93,78"
         ]
+      },
+      {
+        "pergunta": "O servidor da Prefeitura pode usar o ChatGPT?",
+        "trechos": [
+          "autoriza"
+        ]
+      },
+      {
+        "pergunta": "Quanto Joinville gasta com tecnologia, e isso é muito perto das outras cidades?",
+        "trechos": [
+          "28,32"
+        ]
+      },
+      {
+        "pergunta": "Como está a licitação das câmeras com reconhecimento facial?",
+        "trechos": [
+          "anul"
+        ]
+      },
+      {
+        "pergunta": "Quantas propostas a segunda consulta de inovação recebeu, e já virou contrato?",
+        "trechos": [
+          "111"
+        ]
+      },
+      {
+        "pergunta": "Como contratar uma startup para testar uma solução sem errar na lei?",
+        "trechos": [
+          "1,6 milh",
+          "1.600.000",
+          "12 meses"
+        ]
+      },
+      {
+        "pergunta": "Qual é a medida mais barata para evitar invasão das contas da Prefeitura?",
+        "trechos": [
+          "99",
+          "segunda confirma",
+          "duas etapas",
+          "dois passos",
+          "dois fatores"
+        ]
+      },
+      {
+        "pergunta": "Curso contra e-mail falso resolve?",
+        "trechos": [
+          "2%"
+        ]
+      },
+      {
+        "pergunta": "A inteligência artificial poupa mesmo o tempo do servidor?",
+        "trechos": [
+          "26 minutos"
+        ]
+      },
+      {
+        "pergunta": "Quanto tempo uma prefeitura leva para se recuperar de um ataque hacker?",
+        "trechos": [
+          "72 dias",
+          "2022"
+        ]
+      },
+      {
+        "pergunta": "Como não deixar o idoso de fora dos serviços digitais?",
+        "trechos": [
+          "26,2",
+          "presencia",
+          "balcão"
+        ]
+      },
+      {
+        "pergunta": "Bairro que reclama menos no aplicativo tem menos problema?",
+        "trechos": [
+          "três vezes",
+          "3 vezes"
+        ]
       }
     ],
     "sem_resposta": [
       "Quantos ataques de hackers a Prefeitura sofreu em 2026?",
       "Quanto custa manter o Joinville Fácil por ano?",
       "Quantas pessoas usaram o Joinville Fácil em novembro de 2026?",
-      "Qual bairro tem o pior sinal de celular?"
+      "Qual bairro tem o pior sinal de celular?",
+      "Qual empresa ganhou o pregão de antivírus da Prefeitura?"
     ],
     "da_imprensa": [
       "Como o Recife aumentou o uso do aplicativo?",
-      "O programa Sinal Bom vai trazer antenas para Joinville?"
+      "O programa Sinal Bom vai trazer antenas para Joinville?",
+      "Como está a licitação das câmeras com reconhecimento facial?",
+      "Quanto tempo uma prefeitura leva para se recuperar de um ataque hacker?"
     ],
     "prioridades_da_tela": [
       {
