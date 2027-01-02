@@ -9,7 +9,7 @@ url: https://www.iadb.org/pt-br/noticias/servicos-digitais-geram-economia-de-74-
 paginas: notícia do BID e nota técnica IDB-TN-2500, p. 4 a 30
 conferido_em: 2026-12-25
 situacao: aguardando_revisao
-palavras: economia, custo, dinheiro, digitalizar, papel, retorno, investimento, serviço online, balcão
+palavras: economia, custo, dinheiro, digitalizar, papel, retorno, investimento, serviço online, balcão, vale a pena, digitalizar
 ---
 
 ## Problema / Indicador alvo
